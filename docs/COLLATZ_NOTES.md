@@ -715,3 +715,22 @@ Finally put one more 1 digit above all the chosen ones: it changes none of the s
 Example: ending 11011 gives 3,676,475 (binary 1110000001100100111011), which drops to 2,326,520 before its highest point.
 
 The other direction does not hold: some endings are never pioneers (anything leaving remainder 1 on division by 4, or 2 on division by 3). So an ending can rule pioneers out, but never in.
+
+## 35. Stage B: the base-3 side, and where it meets the literature (Nov 28)
+
+Labels as marked. Lean: `base3_law`.
+
+**Rounds.** In stage B the trip runs in rounds: a number y with b binary digits reads them all in b one-digit steps (u odd), landing on (3^u · y + offset)/2^b, the top part of 3^u · y. It grows only if u is above about 0.63 b. (27: seven rounds, odd shares 0.80, 0.71, 0.75, 0.67, 0.80, 0.50, 0.40.) The offset is under 2/2^u of the main term (proved, section 33's bound), so size is set by 3^u/2^b alone.
+
+**The base-3 law (proved, Lean `base3_law`).** 2^K times the landing point leaves the same remainder on division by 3^U as the offset. So the landing point's last U base-3 digits are set by the offset alone, and its last m base-3 digits by the last m odd steps alone (checked on 20,000 random cases). Base 2 steers what a number does next; base 3 records what it just did. Mod 3: after an odd step followed by h halvings the number leaves remainder 1 if h is even and 2 if h is odd; never 0.
+
+**Literature, as springboard.**
+- Tao (2019) works exactly on this base-3 side: his "Syracuse random variables" are the offset read modulo powers of 3, and his key estimate is that they spread out almost evenly. That gives "almost all", not "all".
+- Lagarias's Periodicity Conjecture (1985; Bernstein–Lagarias 1996): every rational 2-adic number has an eventually periodic parity vector. It would imply no divergent trajectories. In our terms: a runaway would be a whole number whose path through the fork table never repeats, while the shadows of −1, −5 and −17 are the paths that repeat for ever. So the runaway door is that conjecture's door.
+- Furstenberg's ×2, ×3 theorem (1967): an infinite closed set unchanged by both doubling and tripling is everything. Stage B is a ×3-and-halve process; showing the set of endless survivors has to respect both operations would be the rigidity route. A direction only.
+- Senge–Straus (1973) and Stewart (1980, effective, via Baker): only finitely many numbers have few non-zero digits in both base 2 and base 3, "two miracles cannot happen simultaneously". A long chain needs a base-2 miracle (a high odd share, shadows of −1, −5, −17) while its base-3 ending is fixed by short offsets; a proof along these lines would have to make that second miracle precise. A direction only.
+- Conway (1972): general maps of this kind can be undecidable, so a proof must use something particular to 3 and 2 (a power of 2 is never a power of 3; the loops −1, −5, −17). The base-3 law and the shadow rule are of that kind; most counting rules are not.
+
+**A path tried and dropped (measured).** Do smaller numbers join a sliver path early (merging from below on a descent)? Below 3 million, the first such merge comes at a median 97% of the way to the tide; 2,158 of 26,189 have none before it. So merging does not shorten stage B in a useful way.
+
+**Size of the endless survivors (derived).** The exact survivor counts grow like (2 × 0.966)^n, so the set of 2-adic numbers that never drop has dimension about 1 + log2 0.966 ≈ 0.95 inside the 2-adic integers: large, but containing no whole number if the conjecture holds.
