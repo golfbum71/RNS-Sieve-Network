@@ -1002,8 +1002,7 @@ private theorem tcarry (n : Nat) : ∀ r q : Nat,
         omega
       rw [e, ih (syr r) (3 * q)]
       simp only [tOdd, h, if_true]
-      rw [pow_succ']
-      ring_nf
+      ring
 
 theorem syr_carry_holds : syr_carry := by
   unfold syr_carry
