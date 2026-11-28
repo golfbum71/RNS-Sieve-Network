@@ -438,3 +438,18 @@ def digit_carry : Prop :=
     col^[n] r + 2 * 3 ^ oddCount (parityWord r n) * q
 
 end RNS.CollatzHub
+
+/-! ## The base-3 law -/
+
+namespace RNS.CollatzHub
+
+/-- **The base-3 law.** After any run of steps with `U` odd steps and `K` halvings,
+`2^K` times the number reached leaves the same remainder on division by `3^U` as
+the shape's offset. So the landing point's last `U` base-3 digits are fixed by the
+offset alone, whatever the start: base 2 reads a number's future, base 3 records
+its past. (This is the quantity Tao's Syracuse random variables track.) -/
+def base3_law : Prop :=
+  ∀ n x : Nat, (2 ^ halvingCount (parityWord x n) * col^[n] x) % 3 ^ oddCount (parityWord x n) =
+    shapeConst (parityWord x n) % 3 ^ oddCount (parityWord x n)
+
+end RNS.CollatzHub

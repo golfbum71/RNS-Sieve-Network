@@ -461,6 +461,19 @@ conclusions:
         note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-28). Recorded as noncompliant only because no Comparator receipt exists yet."
     designated: lean-proof
 
+  - id: base3_law
+    declaration: RNS.CollatzHub.base3_law
+    summary: "After any run of steps, 2^K times the landing point leaves the same remainder on division by 3^U as the shape's offset, so the landing point's last U base-3 digits are fixed by the offset alone."
+    imports: []
+    imports_status: none
+    justifications:
+      - id: lean-proof
+        kind: lean-draft
+        solution: RNSSolutions/CollatzHub.lean
+        declaration: RNS.CollatzHub.base3_law_holds
+        note: "Draft Lean proof, waiting for the GitHub build."
+    designated: lean-proof
+
 open_statements:
   - id: collatz_hub_form
     summary: "The Collatz conjecture in hub form: every index at least 1 reaches the fixed point 1 under the hub map."

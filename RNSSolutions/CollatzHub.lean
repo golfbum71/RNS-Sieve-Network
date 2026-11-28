@@ -865,6 +865,18 @@ theorem digit_carry_holds : digit_carry := by
 
 end RNS.CollatzHub
 
+
+/-! ## The base-3 law -/
+
+namespace RNS.CollatzHub
+
+theorem base3_law_holds : base3_law := by
+  unfold base3_law
+  intro n x
+  rw [landing_shape n x, add_comm, Nat.add_mul_mod_self_left]
+
+end RNS.CollatzHub
+
 #print axioms RNS.CollatzHub.hub_step_tracks_collatz_holds
 #print axioms RNS.CollatzHub.run_formula_holds
 #print axioms RNS.CollatzHub.exit_pairing_holds
@@ -898,3 +910,4 @@ end RNS.CollatzHub
 #print axioms RNS.CollatzHub.neg17_handoff_holds
 #print axioms RNS.CollatzHub.neg17_chain_holds
 #print axioms RNS.CollatzHub.digit_carry_holds
+#print axioms RNS.CollatzHub.base3_law_holds
