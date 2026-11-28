@@ -698,3 +698,19 @@ Use the step that reads one binary digit at a time: odd x goes to (3x + 1)/2, ev
 **What changes from level to level.** Only rule 2's threshold, (n + 1) × 0.6309. Because log3 2 is irrational, the threshold never repeats a pattern exactly; the levels where 2^(n+1) comes closest to a power of 3 (8 against 9, 2048 against 2187) are where the halving children nearly all die, and those are the lengths of the −5 and −17 cycles. The counts per level, 1, 1, 2, 3, 4, 8, 13, 19, 38, 64, 128, 226, 367, 734, …, follow from the two rules alone (OEIS A076227).
 
 **What this means for a whole number.** A positive number's digits are a single path down this tree, one digit per level. It stays in the sliver only while its actual digit at each level is a surviving choice. Its digits eventually become all 0s on the left. So the question is whether a path whose digits are eventually all 0 can keep landing on surviving choices forever; rule 1 says which digit survives at each level, and it is the opposite of the last digit of the landing point L, which the earlier digits decide.
+
+## 34. No ending forces a pioneer (Nov 28)
+
+Label: **proved** (on paper, below); checked by `scripts/collatz/non_pioneer_ending.py` for 1,200 random endings of 6 to 18 digits. Not yet in Lean. This replaces the earlier statement (section 26) that was only measured.
+
+**Claim.** For every ending of binary digits there is a number with that ending that is not a pioneer. So whether a number is a pioneer can never be read from its ending, however long.
+
+**Proof.** Even endings are never pioneers, so take an odd ending e of k digits. Use the step that reads one digit at a time (odd x to (3x + 1)/2, even x to x/2).
+1. Each digit after the ending chooses the parity of the next step freely: putting digit b in place i changes the value after i steps by 3^(odd steps) × b, an odd multiple of b, so it flips the next step's parity (the carry law).
+2. Choose digits that make the next steps halvings until 3^(odd steps) is below 2^(steps)/8. Then the number is below its start x (the small constant in the step formula is less than 3^(odd steps), which is less than x/8 once the number has that many digits). Call the value reached w; w < x.
+3. Then choose digits that make the next steps odd until 3^(odd steps)/2^(steps) is more than four times its largest value before. Every odd value from here on is above every odd value before the drop.
+4. So x's highest odd value P comes after it dropped to w. The path of w is the rest of x's path, so w reaches P too, and w is smaller than x. So x is not the smallest number with highest odd value P: it is not a pioneer.
+
+Example: ending 11011 gives 3,676,475 (binary 1110000001100100111011), which drops to 2,326,520 before its highest point.
+
+The other direction does not hold: some endings are never pioneers (anything leaving remainder 1 on division by 4, or 2 on division by 3). So an ending can rule pioneers out, but never in.
