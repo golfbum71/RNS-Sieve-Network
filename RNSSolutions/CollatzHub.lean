@@ -700,9 +700,9 @@ namespace RNS.CollatzHub
 
 private theorem landing_shape (n : Nat) : ∀ x : Nat,
     2 ^ halvingCount (parityWord x n) * col^[n] x =
-      3 ^ oddCount (parityWord x n) * x + shapeConst (parityWord x n) := by
+      3 ^ oddCount (parityWord x n) * x + shapeOffset (parityWord x n) := by
   induction n with
-  | zero => intro x; simp [parityWord, halvingCount, oddCount, shapeConst]
+  | zero => intro x; simp [parityWord, halvingCount, oddCount, shapeOffset]
   | succ n ih =>
     intro x
     have ih' := ih (col x)
@@ -712,18 +712,18 @@ private theorem landing_shape (n : Nat) : ∀ x : Nat,
       obtain ⟨y, rfl⟩ : ∃ y, x = 2 * y := ⟨x / 2, by omega⟩
       have hy : 2 * y / 2 = y := by omega
       simp only [parityWord, h, show ((0 : Nat) == 1) = false from rfl, halvingCount,
-        oddCount, shapeConst]
+        oddCount, shapeOffset]
       rw [hc, hy] at ih' ⊢
       rw [pow_succ]
       calc 2 ^ halvingCount (parityWord y n) * 2 * col^[n] y
           = 2 * (2 ^ halvingCount (parityWord y n) * col^[n] y) := by ring
-        _ = 2 * (3 ^ oddCount (parityWord y n) * y + shapeConst (parityWord y n)) := by
+        _ = 2 * (3 ^ oddCount (parityWord y n) * y + shapeOffset (parityWord y n)) := by
             rw [ih']
-        _ = 3 ^ oddCount (parityWord y n) * (2 * y) + 2 * shapeConst (parityWord y n) := by
+        _ = 3 ^ oddCount (parityWord y n) * (2 * y) + 2 * shapeOffset (parityWord y n) := by
             ring
     · have hc : col x = 3 * x + 1 := by unfold col; simp [h]
       simp only [parityWord, h, show ((1 : Nat) == 1) = true from rfl, halvingCount,
-        oddCount, shapeConst]
+        oddCount, shapeOffset]
       rw [hc] at ih' ⊢
       rw [ih']
       ring
@@ -749,7 +749,7 @@ theorem cycle_shape_tests_holds : cycle_shape_tests := by
   intro x hw hx
   have h := landing_shape 6 x
   rw [hx, hw] at h
-  simp only [halvingCount, oddCount, shapeConst, Nat.reducePow, Nat.reduceMul,
+  simp only [halvingCount, oddCount, shapeOffset, Nat.reducePow, Nat.reduceMul,
     Nat.reduceAdd] at h
   omega
 
@@ -877,6 +877,96 @@ theorem base3_law_holds : base3_law := by
 
 end RNS.CollatzHub
 
+
+/-! ## Catching up: peak signature, short descents, merges, base 6 -/
+
+namespace RNS.CollatzHub
+
+theorem peak_signature_holds : peak_signature := by
+  unfold peak_signature
+  intro j m hm
+  refine ⟨⟨2 * m, by ring⟩, ?_⟩
+  intro h
+  have h' : 3 ^ j * 3 ∣ 3 ^ j * (2 * m) := by
+    rw [show 3 ^ j * 3 = 3 ^ (j + 1) by rw [pow_succ],
+      show 3 ^ j * (2 * m) = 2 * 3 ^ j * m by ring]
+    exact h
+  have h3 : 3 ∣ 2 * m := (mul_dvd_mul_iff_left (pow_ne_zero j (by norm_num : (3 : Nat) ≠ 0))).mp h'
+  omega
+
+theorem short_descents_holds : short_descents := by
+  unfold short_descents
+  intro a
+  refine ⟨?_, ?_, ?_⟩
+  · have h1 : col (16 * a + 3) = 48 * a + 10 := by unfold col; split_ifs <;> omega
+    have h2 : col (48 * a + 10) = 24 * a + 5 := by unfold col; split_ifs <;> omega
+    have h3 : col (24 * a + 5) = 72 * a + 16 := by unfold col; split_ifs <;> omega
+    have h4 : col (72 * a + 16) = 36 * a + 8 := by unfold col; split_ifs <;> omega
+    have h5 : col (36 * a + 8) = 18 * a + 4 := by unfold col; split_ifs <;> omega
+    have h6 : col (18 * a + 4) = 9 * a + 2 := by unfold col; split_ifs <;> omega
+    show col (col (col (col (col (col (16 * a + 3)))))) = 9 * a + 2
+    rw [h1, h2, h3, h4, h5, h6]
+  · have h1 : col (32 * a + 11) = 96 * a + 34 := by unfold col; split_ifs <;> omega
+    have h2 : col (96 * a + 34) = 48 * a + 17 := by unfold col; split_ifs <;> omega
+    have h3 : col (48 * a + 17) = 144 * a + 52 := by unfold col; split_ifs <;> omega
+    have h4 : col (144 * a + 52) = 72 * a + 26 := by unfold col; split_ifs <;> omega
+    have h5 : col (72 * a + 26) = 36 * a + 13 := by unfold col; split_ifs <;> omega
+    have h6 : col (36 * a + 13) = 108 * a + 40 := by unfold col; split_ifs <;> omega
+    have h7 : col (108 * a + 40) = 54 * a + 20 := by unfold col; split_ifs <;> omega
+    have h8 : col (54 * a + 20) = 27 * a + 10 := by unfold col; split_ifs <;> omega
+    rw [show (8 : Nat) = 2 + 6 from rfl, Function.iterate_add_apply, iter6, h1, h2, h3, h4,
+      h5, h6]
+    show col (col (108 * a + 40)) = 27 * a + 10
+    rw [h7, h8]
+  · have h1 : col (32 * a + 23) = 96 * a + 70 := by unfold col; split_ifs <;> omega
+    have h2 : col (96 * a + 70) = 48 * a + 35 := by unfold col; split_ifs <;> omega
+    have h3 : col (48 * a + 35) = 144 * a + 106 := by unfold col; split_ifs <;> omega
+    have h4 : col (144 * a + 106) = 72 * a + 53 := by unfold col; split_ifs <;> omega
+    have h5 : col (72 * a + 53) = 216 * a + 160 := by unfold col; split_ifs <;> omega
+    have h6 : col (216 * a + 160) = 108 * a + 80 := by unfold col; split_ifs <;> omega
+    have h7 : col (108 * a + 80) = 54 * a + 40 := by unfold col; split_ifs <;> omega
+    have h8 : col (54 * a + 40) = 27 * a + 20 := by unfold col; split_ifs <;> omega
+    rw [show (8 : Nat) = 2 + 6 from rfl, Function.iterate_add_apply, iter6, h1, h2, h3, h4,
+      h5, h6]
+    show col (col (108 * a + 80)) = 27 * a + 20
+    rw [h7, h8]
+
+theorem climbs_never_merge_holds : climbs_never_merge := by
+  unfold climbs_never_merge
+  intro a b h hab
+  unfold col at h ⊢
+  split_ifs at h ⊢ <;> omega
+
+theorem drop_onto_holds : drop_onto := by
+  unfold drop_onto
+  intro q v h hq hodd
+  have hc : col q = 3 * q + 1 := by unfold col; simp [hodd]
+  rw [Function.iterate_add_apply, Function.iterate_one, hc, hq, halve]
+
+theorem shadow_length_holds : shadow_length := by
+  unfold shadow_length
+  intro x a K y h hy
+  rw [h]
+  exact le_mul_of_one_le_right (Nat.zero_le _) (by omega)
+
+theorem base6_steps_holds : base6_steps := by
+  unfold base6_steps
+  intro x
+  constructor <;> intro h <;> omega
+
+theorem hub_base6_holds : hub_base6 := by
+  unfold hub_base6
+  intro n
+  refine ⟨fun h => ?_, fun h => ?_, fun h => ?_⟩ <;> unfold hubStep <;> split_ifs <;> omega
+
+theorem n_register_holds : n_register := by
+  unfold n_register
+  intro n hn
+  refine ⟨?_, ?_, ?_, fun h => ?_, fun h => ?_, fun h => ?_, fun h => ?_, fun h => ?_,
+    fun h => ?_⟩ <;> unfold col <;> split_ifs <;> omega
+
+end RNS.CollatzHub
+
 #print axioms RNS.CollatzHub.hub_step_tracks_collatz_holds
 #print axioms RNS.CollatzHub.run_formula_holds
 #print axioms RNS.CollatzHub.exit_pairing_holds
@@ -911,3 +1001,11 @@ end RNS.CollatzHub
 #print axioms RNS.CollatzHub.neg17_chain_holds
 #print axioms RNS.CollatzHub.digit_carry_holds
 #print axioms RNS.CollatzHub.base3_law_holds
+#print axioms RNS.CollatzHub.peak_signature_holds
+#print axioms RNS.CollatzHub.short_descents_holds
+#print axioms RNS.CollatzHub.climbs_never_merge_holds
+#print axioms RNS.CollatzHub.drop_onto_holds
+#print axioms RNS.CollatzHub.shadow_length_holds
+#print axioms RNS.CollatzHub.base6_steps_holds
+#print axioms RNS.CollatzHub.hub_base6_holds
+#print axioms RNS.CollatzHub.n_register_holds

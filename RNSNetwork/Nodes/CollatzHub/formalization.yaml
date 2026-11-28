@@ -474,6 +474,103 @@ conclusions:
         note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-28). Recorded as noncompliant only because no Comparator receipt exists yet."
     designated: lean-proof
 
+  - id: peak_signature
+    declaration: RNS.CollatzHub.peak_signature
+    summary: "The top of a climb ends in exactly as many base-3 twos as the climb had steps less one: binary ones at the start become base-3 twos at the top."
+    imports: []
+    imports_status: none
+    justifications:
+      - id: lean-proof
+        kind: lean-draft
+        solution: RNSSolutions/CollatzHub.lean
+        declaration: RNS.CollatzHub.peak_signature_holds
+        note: "Draft Lean proof, waiting for the GitHub build."
+    designated: lean-proof
+  - id: short_descents
+    declaration: RNS.CollatzHub.short_descents
+    summary: "16a + 3 reaches 9a + 2 after 6 steps, and 32a + 11 and 32a + 23 reach 27a + 10 and 27a + 20 after 8, each below its start."
+    imports: []
+    imports_status: none
+    justifications:
+      - id: lean-proof
+        kind: lean-draft
+        solution: RNSSolutions/CollatzHub.lean
+        declaration: RNS.CollatzHub.short_descents_holds
+        note: "Draft Lean proof, waiting for the GitHub build."
+    designated: lean-proof
+  - id: climbs_never_merge
+    declaration: RNS.CollatzHub.climbs_never_merge
+    summary: "When two different numbers step onto the same value, the larger is even and halves onto it, so every merge has a path coming down."
+    imports: []
+    imports_status: none
+    justifications:
+      - id: lean-proof
+        kind: lean-draft
+        solution: RNSSolutions/CollatzHub.lean
+        declaration: RNS.CollatzHub.climbs_never_merge_holds
+        note: "Draft Lean proof, waiting for the GitHub build."
+    designated: lean-proof
+  - id: drop_onto
+    declaration: RNS.CollatzHub.drop_onto
+    summary: "An odd q with 3q + 1 = 2^h times v reaches v after h + 1 steps; this is how a climb collects larger numbers."
+    imports: []
+    imports_status: none
+    justifications:
+      - id: lean-proof
+        kind: lean-draft
+        solution: RNSSolutions/CollatzHub.lean
+        declaration: RNS.CollatzHub.drop_onto_holds
+        note: "Draft Lean proof, waiting for the GitHub build."
+    designated: lean-proof
+  - id: shadow_length
+    declaration: RNS.CollatzHub.shadow_length
+    summary: "A positive number can agree with a negative number in at most about as many binary digits as it has."
+    imports: []
+    imports_status: none
+    justifications:
+      - id: lean-proof
+        kind: lean-draft
+        solution: RNSSolutions/CollatzHub.lean
+        declaration: RNS.CollatzHub.shadow_length_holds
+        note: "Draft Lean proof, waiting for the GitHub build."
+    designated: lean-proof
+  - id: base6_steps
+    declaration: RNS.CollatzHub.base6_steps
+    summary: "Every step in base 6: halving is 3x/6 and an odd step is (9x + 3)/6, multiply by a power of 3 then drop a base-6 digit."
+    imports: []
+    imports_status: none
+    justifications:
+      - id: lean-proof
+        kind: lean-draft
+        solution: RNSSolutions/CollatzHub.lean
+        declaration: RNS.CollatzHub.base6_steps_holds
+        note: "Draft Lean proof, waiting for the GitHub build."
+    designated: lean-proof
+  - id: hub_base6
+    declaration: RNS.CollatzHub.hub_base6
+    summary: "The three hub moves in base 6: 9n/6, (27n + 9)/36 and (9n + 9)/36."
+    imports: []
+    imports_status: none
+    justifications:
+      - id: lean-proof
+        kind: lean-draft
+        solution: RNSSolutions/CollatzHub.lean
+        declaration: RNS.CollatzHub.hub_base6_holds
+        note: "Draft Lean proof, waiting for the GitHub build."
+    designated: lean-proof
+  - id: n_register
+    declaration: RNS.CollatzHub.n_register
+    summary: "Odd boxes write a base-3 digit onto n and go to 6n - 2; even boxes halve n and its last binary digit picks the next box."
+    imports: []
+    imports_status: none
+    justifications:
+      - id: lean-proof
+        kind: lean-draft
+        solution: RNSSolutions/CollatzHub.lean
+        declaration: RNS.CollatzHub.n_register_holds
+        note: "Draft Lean proof, waiting for the GitHub build."
+    designated: lean-proof
+
 open_statements:
   - id: collatz_hub_form
     summary: "The Collatz conjecture in hub form: every index at least 1 reaches the fixed point 1 under the hub map."

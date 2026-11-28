@@ -369,18 +369,19 @@ def halvingCount : List Bool → Nat
   | true :: w => halvingCount w
   | false :: w => halvingCount w + 1
 
-/-- The constant `c` of a shape, built from the order of its steps alone. -/
-def shapeConst : List Bool → Nat
+/-- The offset of a shape: what the +1s of its odd steps add, built from the order of
+its steps alone (each odd step adds a power of 2, tripled by every later odd step). -/
+def shapeOffset : List Bool → Nat
   | [] => 0
-  | true :: w => 3 ^ oddCount w + shapeConst w
-  | false :: w => 2 * shapeConst w
+  | true :: w => 3 ^ oddCount w + shapeOffset w
+  | false :: w => 2 * shapeOffset w
 
 /-- **Where a shape lands.** After any `n` steps, with `U` odd steps and `K`
 halvings in its shape, `2^K` times the number reached is `3^U · x + c`, where `c`
 depends only on the order of the steps. -/
 def shape_landing : Prop :=
   ∀ n x : Nat, 2 ^ halvingCount (parityWord x n) * col^[n] x =
-    3 ^ oddCount (parityWord x n) * x + shapeConst (parityWord x n)
+    3 ^ oddCount (parityWord x n) * x + shapeOffset (parityWord x n)
 
 /-- **The cycle equation.** If `n` steps bring `x` back to itself, then
 `(2^K − 3^U) · x = c` for its shape: the start of a cycle is the fraction
@@ -389,15 +390,15 @@ whole number. -/
 def cycle_equation : Prop :=
   ∀ n x : Nat, col^[n] x = x →
     (2 ^ halvingCount (parityWord x n) - 3 ^ oddCount (parityWord x n)) * x =
-      shapeConst (parityWord x n)
+      shapeOffset (parityWord x n)
 
 /-- **Testing a shape.** The known loop 1 → 4 → 2 → 1, gone round twice, has shape
 up, halve, halve, up, halve, halve, with `c = 7` and `2^4 − 3^2 = 7`: start 1.
 The shape climb 2, drop 3 (up, halve, up, halve, halve, halve) has `c = 5`, and
 `5/7` is not whole, so no number has that shape as a cycle. -/
 def cycle_shape_tests : Prop :=
-  shapeConst [true, false, false, true, false, false] = 7 ∧
-  shapeConst [true, false, true, false, false, false] = 5 ∧
+  shapeOffset [true, false, false, true, false, false] = 7 ∧
+  shapeOffset [true, false, true, false, false, false] = 5 ∧
   ∀ x : Nat, parityWord x 6 = [true, false, true, false, false, false] → col^[6] x ≠ x
 
 end RNS.CollatzHub
@@ -450,6 +451,70 @@ offset alone, whatever the start: base 2 reads a number's future, base 3 records
 its past. (This is the quantity Tao's Syracuse random variables track.) -/
 def base3_law : Prop :=
   ∀ n x : Nat, (2 ^ halvingCount (parityWord x n) * col^[n] x) % 3 ^ oddCount (parityWord x n) =
-    shapeConst (parityWord x n) % 3 ^ oddCount (parityWord x n)
+    shapeOffset (parityWord x n) % 3 ^ oddCount (parityWord x n)
+
+end RNS.CollatzHub
+
+/-! ## Catching up: peak signature, short descents, merges, base 6 -/
+
+namespace RNS.CollatzHub
+
+/-- **The peak signature.** The top of a climb of `j + 1` steps from `2^(j+1) · m − 1`
+is `2 · 3^j · m − 1`, and one more than it, `2 · 3^j · m`, is divisible by `3^j` but
+not by `3^(j+1)` when `m` is not a multiple of 3: in base 3 the top ends in exactly
+`j` twos. Binary ones at the start become base-3 twos at the top. -/
+def peak_signature : Prop :=
+  ∀ j m : Nat, m % 3 ≠ 0 → 3 ^ j ∣ 2 * 3 ^ j * m ∧ ¬ 3 ^ (j + 1) ∣ 2 * 3 ^ j * m
+
+/-- **Short descents.** Three families that meet the tide in one climb and one drop,
+with the tide as a formula: `16a + 3` reaches `9a + 2` after 6 steps, `32a + 11`
+reaches `27a + 10` after 8, and `32a + 23` reaches `27a + 20` after 8; each is below
+its start. -/
+def short_descents : Prop :=
+  ∀ a : Nat, col^[6] (16 * a + 3) = 9 * a + 2 ∧ col^[8] (32 * a + 11) = 27 * a + 10 ∧
+    col^[8] (32 * a + 23) = 27 * a + 20
+
+/-- **Two climbing paths never merge.** If two different numbers step onto the same
+value, the larger one is even and halves onto it (it comes from above), and the
+smaller one is odd. So every merge has a path coming down. -/
+def climbs_never_merge : Prop :=
+  ∀ a b : Nat, col a = col b → a < b → b % 2 = 0 ∧ a % 2 = 1 ∧ b = 2 * col b
+
+/-- **Dropping onto a value.** An odd `q` with `3q + 1 = 2^h · v` reaches `v` after
+`h + 1` steps. (A climb collects such numbers: every climb value `v` with remainder
+2 on division by 3 is reached this way from `(2^(2e+1) v − 1)/3`, all larger than `v`.) -/
+def drop_onto : Prop :=
+  ∀ q v h : Nat, 3 * q + 1 = 2 ^ h * v → q % 2 = 1 → col^[h + 1] q = v
+
+/-- **How long a shadow can last.** A positive number agreeing with a negative number
+`−a` in its last `K` binary digits has `x + a = 2^K · y` with `y` at least 1, so
+`2^K ≤ x + a`: the shadow lasts at most about as many digits as the number has. -/
+def shadow_length : Prop :=
+  ∀ x a K y : Nat, x + a = 2 ^ K * y → 0 < y → 2 ^ K ≤ x + a
+
+/-- **Every step in base 6.** Halving is `3x / 6` and an odd step's `(3x + 1)/2` is
+`(9x + 3)/6`: multiply by 3, or by 9 and add 3, then drop a base-6 digit. -/
+def base6_steps : Prop :=
+  ∀ x : Nat, (x % 2 = 0 → x / 2 = 3 * x / 6) ∧ (x % 2 = 1 → (3 * x + 1) / 2 = (9 * x + 3) / 6)
+
+/-- **The hub moves in base 6.** `n` even: `9n/6` (×1.5); remainder 1 on division by
+4: `(27n + 9)/36` (×0.75); remainder 3: `(9n + 9)/36` (×0.25). -/
+def hub_base6 : Prop :=
+  ∀ n : Nat, (n % 2 = 0 → hubStep n = 9 * n / 6) ∧ (n % 4 = 1 → hubStep n = (27 * n + 9) / 36) ∧
+    (n % 4 = 3 → hubStep n = (9 * n + 9) / 36)
+
+/-- **The n register.** Odd boxes go to `6n − 2` and write a base-3 digit onto `n`
+(`6n − 1`, `6n + 1`, `6n + 3` give `3n`, `3n + 1`, `3n + 2`); even boxes halve `n`,
+and `n`'s last binary digit picks the next box. -/
+def n_register : Prop :=
+  ∀ n : Nat, 0 < n →
+    col (6 * n - 1) = 6 * (3 * n) - 2 ∧ col (6 * n + 1) = 6 * (3 * n + 1) - 2 ∧
+    col (6 * n + 3) = 6 * (3 * n + 2) - 2 ∧
+    (n % 2 = 0 → col (6 * n - 2) = 6 * (n / 2) - 1) ∧
+    (n % 2 = 1 → col (6 * n - 2) = 6 * ((n - 1) / 2) + 2) ∧
+    (n % 2 = 0 → col (6 * n + 2) = 6 * (n / 2) + 1) ∧
+    (n % 2 = 1 → col (6 * n + 2) = 6 * ((n + 1) / 2) - 2) ∧
+    (n % 2 = 0 → col (6 * n) = 6 * (n / 2)) ∧
+    (n % 2 = 1 → col (6 * n) = 6 * ((n - 1) / 2) + 3)
 
 end RNS.CollatzHub
