@@ -734,3 +734,15 @@ Labels as marked. Lean: `base3_law`.
 **A path tried and dropped (measured).** Do smaller numbers join a sliver path early (merging from below on a descent)? Below 3 million, the first such merge comes at a median 97% of the way to the tide; 2,158 of 26,189 have none before it. So merging does not shorten stage B in a useful way.
 
 **Size of the endless survivors (derived).** The exact survivor counts grow like (2 × 0.966)^n, so the set of 2-adic numbers that never drop has dimension about 1 + log2 0.966 ≈ 0.95 inside the 2-adic integers: large, but containing no whole number if the conjecture holds.
+
+## 36. Base 6: the n register, and how it splits (Nov 28)
+
+Labels as marked; script `scripts/collatz/base6_split.py`.
+
+**The n register (checked on 200,000 numbers; follows from x = 6n + r).** n is x written in base 6 without its last digit. Odd boxes always go to 6n − 2 and write a base-3 digit onto n: 6n − 1, 6n + 1, 6n + 3 give new n = 3n, 3n + 1, 3n + 2. Even boxes halve n and read its last binary digit, which picks the branch (6n − 2: n even to 6n − 1 with n/2, odd to 6n + 2 with (n − 1)/2; 6n + 2: even to 6n + 1 with n/2, odd to 6n − 2 with (n + 1)/2; 6n: even to 6n with n/2, odd to 6n + 3 with (n − 1)/2).
+
+**Every step in base 6 (proved, one line each).** x/2 = 3x/6 and (3x + 1)/2 = (9x + 3)/6: multiply by 3, or by 9 and add 3, then drop a base-6 digit, which is always 0. The hub moves likewise: n even, 9n/6 (×1.5); n ≡ 1 mod 4, (27n + 9)/36 (×0.75); n ≡ 3 mod 4, (9n + 9)/36 (×0.25). Each multiplies by a power of 3 and drops one or two base-6 digits, all exact.
+
+**The split (proved; checked).** A base-6 ending of n is the same thing as a base-2 ending and a base-3 ending together (6^m = 2^m · 3^m). The moves are chosen by n's remainder on division by 4, a base-2 fact, and multiplying by 3 can be undone on base-2 digits, so the base-2 part runs on its own: the same last binary digits give the same moves (checked for 8 moves on 20,000 pairs). The base-3 part never chooses a move; after enough tripling moves it is fixed by the moves themselves (the base-3 law; checked for all 656 six-move words seen). So the base-6 table is the base-2 fork table driving a base-3 record table, with no feedback from base 3 to base 2.
+
+**What that means.** No rule can come from base-6 endings that is not already in the base-2 table: looked at through endings, the two bases do not constrain each other. They are tied together only by being the same whole number, through its actual size. That is exactly why results like Senge–Straus need Diophantine tools (Roth, Baker) rather than congruences, and it says where a two-bases rule for the sliver would have to come from: size, not endings.

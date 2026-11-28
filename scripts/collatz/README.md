@@ -54,3 +54,4 @@ the same numbers.
 | `mountain_types.py` | Mountain types: each trip to the tide as climb-and-drop blocks, its binary ending, and the quantized steps to the tide (notes section 28) | 28 | about 3 min |
 | `shadows.py` | Shadows of the negative cycles: the hand-offs about -1, -5 and -17 and the sliver endings they explain (notes section 31) | 31 | about 10 s |
 | `non_pioneer_ending.py` | No ending forces a pioneer: builds and checks a non-pioneer for random endings (notes section 34) | 34 | about 1 min |
+| `base6_split.py` | Base 6 splits into base 2 (which chooses every move) and base 3 (which only records): checks the base-6 moves and the split (notes section 36) | 36 | about 30 s |
