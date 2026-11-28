@@ -55,3 +55,4 @@ the same numbers.
 | `shadows.py` | Shadows of the negative cycles: the hand-offs about -1, -5 and -17 and the sliver endings they explain (notes section 31) | 31 | about 10 s |
 | `non_pioneer_ending.py` | No ending forces a pioneer: builds and checks a non-pioneer for random endings (notes section 34) | 34 | about 1 min |
 | `base6_split.py` | Base 6 splits into base 2 (which chooses every move) and base 3 (which only records): checks the base-6 moves and the split (notes section 36) | 36 | about 30 s |
+| `round_independence.py` | Do consecutive rounds stay up together more or less than chance? (notes section 37) | 37 | about 5 min |

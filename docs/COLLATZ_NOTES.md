@@ -746,3 +746,17 @@ Labels as marked; script `scripts/collatz/base6_split.py`.
 **The split (proved; checked).** A base-6 ending of n is the same thing as a base-2 ending and a base-3 ending together (6^m = 2^m · 3^m). The moves are chosen by n's remainder on division by 4, a base-2 fact, and multiplying by 3 can be undone on base-2 digits, so the base-2 part runs on its own: the same last binary digits give the same moves (checked for 8 moves on 20,000 pairs). The base-3 part never chooses a move; after enough tripling moves it is fixed by the moves themselves (the base-3 law; checked for all 656 six-move words seen). So the base-6 table is the base-2 fork table driving a base-3 record table, with no feedback from base 3 to base 2.
 
 **What that means.** No rule can come from base-6 endings that is not already in the base-2 table: looked at through endings, the two bases do not constrain each other. They are tied together only by being the same whole number, through its actual size. That is exactly why results like Senge–Straus need Diophantine tools (Roth, Baker) rather than congruences, and it says where a two-bases rule for the sliver would have to come from: size, not endings.
+
+## 37. The size path: where two bases meet through size (Nov 28)
+
+Labels as marked; script `scripts/collatz/round_independence.py`.
+
+Section 36 showed the two bases meet only through the number's actual size. Following that:
+
+**Where size gives leverage, and where it does not (proved, simple).** After K one-digit steps with U odd, 2^K × (landing point) − 3^U × (start) = offset, a sum of U terms 3^i · 2^j. When the landing point is the start (a cycle), this is one equation in one unknown, and Baker's theory of how close 3^U can come to 2^K gives real bounds: this is the machinery behind the 92-block result. When the trip does not repeat, the start and the landing point are two independent whole numbers, and the equation forces no closeness between powers at all. So size bites on cycles, not on runaways.
+
+**The sign of the offset (proved).** For a positive number the offset only ever pushes it up; for a negative number it pulls it toward zero. That is why the negative loops can exist with 3^U above 2^K (−1: 3 against 2; −5: 9 against 8; −17: 2187 against 2048), and why a positive cycle needs the opposite, 2^K above 3^U, held up only by its offset (start = offset/(2^K − 3^U)). So no positive cycle can be a repeat of a negative loop's pattern: the shadows that build the sliver are growth patterns, and a positive cycle would have to be a shrinking pattern held up by its +1s.
+
+**Do rounds stay up together (measured)?** For each number that survives its own length (a stage-B entrant), check whether the number its round lands on also survives its own length, and compare with the share of survivors at that length. From 2^12 to 2^20 the ratio is 1.04, 1.03, 1.12, 0.86, 0.91, 0.95, 1.01, 1.03, 0.89: no sign of rounds helping or hindering each other. Consecutive rounds behave as if independent, the same thing Tao's mixing estimates express.
+
+**Where that leaves the size path.** For cycles it leads to the known Diophantine route. For runaways it gives no round-by-round leverage: a runaway would be a number winning a fair-looking game round after round, and ruling that out needs an argument about the whole trip at once, not about consecutive rounds. That is the periodicity-conjecture side of section 35.
