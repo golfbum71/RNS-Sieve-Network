@@ -518,3 +518,39 @@ def n_register : Prop :=
     (n % 2 = 1 → col (6 * n) = 6 * ((n - 1) / 2) + 3)
 
 end RNS.CollatzHub
+
+/-! ## The one-digit step and the fork rules -/
+
+namespace RNS.CollatzHub
+
+/-- The step that reads one binary digit: odd `x` to `(3x + 1)/2`, even `x` to `x/2`. -/
+def syr (x : Nat) : Nat := if x % 2 = 0 then x / 2 else (3 * x + 1) / 2
+
+/-- Odd steps among the first `n` one-digit steps from `x`. -/
+def tOdd (x : Nat) : Nat → Nat
+  | 0 => 0
+  | n + 1 => (if x % 2 = 1 then 1 else 0) + tOdd (syr x) n
+
+/-- **The carry law, one digit per step.** Any number agreeing with `r` in its last
+`n` binary digits, `r + 2^n · q`, makes the same first `n` steps and lands on the
+same place plus `3^u · q`, where `u` is the odd steps. -/
+def syr_carry : Prop :=
+  ∀ n r q : Nat, syr^[n] (r + 2 ^ n * q) = syr^[n] r + 3 ^ tOdd r n * q
+
+/-- **The ending decides the odd steps.** The odd steps among the first `i` steps are
+the same for every number with the same last `k` binary digits, for `i ≤ k`. So
+whether a number survives `k` steps (in the sense `3^(odd steps) ≥ 2^(steps)` all
+the way) is decided by its last `k` digits, and the smallest number that survives
+`k` steps is the smallest surviving ending at level `2^k`. -/
+def ending_decides : Prop :=
+  ∀ i r k q : Nat, i ≤ k → tOdd (r + 2 ^ k * q) i = tOdd r i
+
+/-- **The fork rules.** Rule 1: the two children of an ending at level `2^n` (the new
+digit 0 or 1 in place `n`) take opposite steps next, and the child that takes the odd
+step keeps surviving: if `3^u > 2^n` then `3^(u+1) > 2^(n+1)`. (Rule 2, that the
+halving child survives exactly when `3^u > 2^(n+1)`, is the definition of surviving.) -/
+def fork_rules : Prop :=
+  (∀ n r : Nat, syr^[n] (r + 2 ^ n) % 2 ≠ syr^[n] r % 2) ∧
+  (∀ n u : Nat, 2 ^ n < 3 ^ u → 2 ^ (n + 1) < 3 ^ (u + 1))
+
+end RNS.CollatzHub

@@ -967,6 +967,93 @@ theorem n_register_holds : n_register := by
 
 end RNS.CollatzHub
 
+
+/-! ## The one-digit step and the fork rules -/
+
+namespace RNS.CollatzHub
+
+private theorem syr_even (x : Nat) (h : x % 2 = 0) : syr x = x / 2 := by
+  unfold syr; simp [h]
+
+private theorem syr_odd (x : Nat) (h : x % 2 = 1) : syr x = (3 * x + 1) / 2 := by
+  unfold syr; simp [h]
+
+private theorem tcarry (n : Nat) : ∀ r q : Nat,
+    syr^[n] (r + 2 ^ n * q) = syr^[n] r + 3 ^ tOdd r n * q := by
+  induction n with
+  | zero => intro r q; simp [tOdd]
+  | succ n ih =>
+    intro r q
+    rw [Function.iterate_add_apply, Function.iterate_one, Function.iterate_add_apply,
+      Function.iterate_one]
+    rcases Nat.mod_two_eq_zero_or_one r with h | h
+    · have hx : (r + 2 ^ (n + 1) * q) % 2 = 0 := by
+        rw [show 2 ^ (n + 1) * q = 2 * (2 ^ n * q) by ring]; omega
+      have e : syr (r + 2 ^ (n + 1) * q) = syr r + 2 ^ n * q := by
+        rw [syr_even _ hx, syr_even _ h, show 2 ^ (n + 1) * q = 2 * (2 ^ n * q) by ring]
+        omega
+      rw [e, ih (syr r) q]
+      simp [tOdd, h]
+    · have hx : (r + 2 ^ (n + 1) * q) % 2 = 1 := by
+        rw [show 2 ^ (n + 1) * q = 2 * (2 ^ n * q) by ring]; omega
+      have e : syr (r + 2 ^ (n + 1) * q) = syr r + 2 ^ n * (3 * q) := by
+        rw [syr_odd _ hx, syr_odd _ h, show 2 ^ (n + 1) * q = 2 * (2 ^ n * q) by ring,
+          show 2 ^ n * (3 * q) = 3 * (2 ^ n * q) by ring]
+        omega
+      rw [e, ih (syr r) (3 * q)]
+      simp only [tOdd, h, if_true]
+      rw [pow_succ']
+      ring_nf
+
+theorem syr_carry_holds : syr_carry := by
+  unfold syr_carry
+  intro n r q
+  exact tcarry n r q
+
+private theorem decides (i : Nat) : ∀ r k q : Nat, i ≤ k → tOdd (r + 2 ^ k * q) i = tOdd r i := by
+  induction i with
+  | zero => intro r k q _; simp [tOdd]
+  | succ i ih =>
+    intro r k q hk
+    obtain ⟨k', rfl⟩ : ∃ k', k = k' + 1 := ⟨k - 1, by omega⟩
+    rcases Nat.mod_two_eq_zero_or_one r with h | h
+    · have hx : (r + 2 ^ (k' + 1) * q) % 2 = 0 := by
+        rw [show 2 ^ (k' + 1) * q = 2 * (2 ^ k' * q) by ring]; omega
+      have e : syr (r + 2 ^ (k' + 1) * q) = syr r + 2 ^ k' * q := by
+        rw [syr_even _ hx, syr_even _ h, show 2 ^ (k' + 1) * q = 2 * (2 ^ k' * q) by ring]
+        omega
+      simp only [tOdd, hx, h, e]
+      rw [ih (syr r) k' q (by omega)]
+    · have hx : (r + 2 ^ (k' + 1) * q) % 2 = 1 := by
+        rw [show 2 ^ (k' + 1) * q = 2 * (2 ^ k' * q) by ring]; omega
+      have e : syr (r + 2 ^ (k' + 1) * q) = syr r + 2 ^ k' * (3 * q) := by
+        rw [syr_odd _ hx, syr_odd _ h, show 2 ^ (k' + 1) * q = 2 * (2 ^ k' * q) by ring,
+          show 2 ^ k' * (3 * q) = 3 * (2 ^ k' * q) by ring]
+        omega
+      simp only [tOdd, hx, h, e]
+      rw [ih (syr r) k' (3 * q) (by omega)]
+
+theorem ending_decides_holds : ending_decides := by
+  unfold ending_decides
+  intro i r k q hk
+  exact decides i r k q hk
+
+theorem fork_rules_holds : fork_rules := by
+  unfold fork_rules
+  refine ⟨?_, ?_⟩
+  · intro n r
+    have h := tcarry n r 1
+    rw [mul_one] at h
+    rw [h]
+    have hodd : 3 ^ tOdd r n % 2 = 1 := by
+      rw [Nat.pow_mod]; norm_num
+    omega
+  · intro n u h
+    rw [pow_succ, pow_succ]
+    omega
+
+end RNS.CollatzHub
+
 #print axioms RNS.CollatzHub.hub_step_tracks_collatz_holds
 #print axioms RNS.CollatzHub.run_formula_holds
 #print axioms RNS.CollatzHub.exit_pairing_holds
@@ -1009,3 +1096,6 @@ end RNS.CollatzHub
 #print axioms RNS.CollatzHub.base6_steps_holds
 #print axioms RNS.CollatzHub.hub_base6_holds
 #print axioms RNS.CollatzHub.n_register_holds
+#print axioms RNS.CollatzHub.syr_carry_holds
+#print axioms RNS.CollatzHub.ending_decides_holds
+#print axioms RNS.CollatzHub.fork_rules_holds

@@ -799,6 +799,61 @@ def n_register : Prop :=
 
 **Proof:** `RNS.CollatzHub.n_register_holds` in [`RNSSolutions/CollatzHub.lean`](../../RNSSolutions/CollatzHub.lean)
 
+<a id="syr_carry"></a>
+### `syr_carry`
+
+With one digit read per step, any number agreeing with r in its last n binary digits makes the same n steps and lands on the same place plus 3^u times its unread digits.
+
+```lean
+/-- **The carry law, one digit per step.** Any number agreeing with `r` in its last
+`n` binary digits, `r + 2^n · q`, makes the same first `n` steps and lands on the
+same place plus `3^u · q`, where `u` is the odd steps. -/
+def syr_carry : Prop :=
+  ∀ n r q : Nat, syr^[n] (r + 2 ^ n * q) = syr^[n] r + 3 ^ tOdd r n * q
+```
+
+**Rests on:** no other node (Mathlib and the Vocabulary only)
+
+**Proof:** `RNS.CollatzHub.syr_carry_holds` in [`RNSSolutions/CollatzHub.lean`](../../RNSSolutions/CollatzHub.lean)
+
+<a id="ending_decides"></a>
+### `ending_decides`
+
+The odd steps among the first i steps are the same for every number with the same last k binary digits (i at most k), so surviving k steps is decided by the last k digits.
+
+```lean
+/-- **The ending decides the odd steps.** The odd steps among the first `i` steps are
+the same for every number with the same last `k` binary digits, for `i ≤ k`. So
+whether a number survives `k` steps (in the sense `3^(odd steps) ≥ 2^(steps)` all
+the way) is decided by its last `k` digits, and the smallest number that survives
+`k` steps is the smallest surviving ending at level `2^k`. -/
+def ending_decides : Prop :=
+  ∀ i r k q : Nat, i ≤ k → tOdd (r + 2 ^ k * q) i = tOdd r i
+```
+
+**Rests on:** no other node (Mathlib and the Vocabulary only)
+
+**Proof:** `RNS.CollatzHub.ending_decides_holds` in [`RNSSolutions/CollatzHub.lean`](../../RNSSolutions/CollatzHub.lean)
+
+<a id="fork_rules"></a>
+### `fork_rules`
+
+The two children of an ending take opposite steps next, and the odd-step child keeps surviving: 3^u above 2^n gives 3^(u+1) above 2^(n+1).
+
+```lean
+/-- **The fork rules.** Rule 1: the two children of an ending at level `2^n` (the new
+digit 0 or 1 in place `n`) take opposite steps next, and the child that takes the odd
+step keeps surviving: if `3^u > 2^n` then `3^(u+1) > 2^(n+1)`. (Rule 2, that the
+halving child survives exactly when `3^u > 2^(n+1)`, is the definition of surviving.) -/
+def fork_rules : Prop :=
+  (∀ n r : Nat, syr^[n] (r + 2 ^ n) % 2 ≠ syr^[n] r % 2) ∧
+  (∀ n u : Nat, 2 ^ n < 3 ^ u → 2 ^ (n + 1) < 3 ^ (u + 1))
+```
+
+**Rests on:** no other node (Mathlib and the Vocabulary only)
+
+**Proof:** `RNS.CollatzHub.fork_rules_holds` in [`RNSSolutions/CollatzHub.lean`](../../RNSSolutions/CollatzHub.lean)
+
 ## Open statements (stated, never claimed)
 
 Written out exactly in `Conclusions.lean` so the claims above can refer to them; nothing here is proved.

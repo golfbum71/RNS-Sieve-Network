@@ -570,6 +570,42 @@ conclusions:
         declaration: RNS.CollatzHub.n_register_holds
         note: "Draft Lean proof, waiting for the GitHub build."
     designated: lean-proof
+  - id: syr_carry
+    declaration: RNS.CollatzHub.syr_carry
+    summary: "With one digit read per step, any number agreeing with r in its last n binary digits makes the same n steps and lands on the same place plus 3^u times its unread digits."
+    imports: []
+    imports_status: none
+    justifications:
+      - id: lean-proof
+        kind: lean-draft
+        solution: RNSSolutions/CollatzHub.lean
+        declaration: RNS.CollatzHub.syr_carry_holds
+        note: "Draft Lean proof, waiting for the GitHub build."
+    designated: lean-proof
+  - id: ending_decides
+    declaration: RNS.CollatzHub.ending_decides
+    summary: "The odd steps among the first i steps are the same for every number with the same last k binary digits (i at most k), so surviving k steps is decided by the last k digits."
+    imports: []
+    imports_status: none
+    justifications:
+      - id: lean-proof
+        kind: lean-draft
+        solution: RNSSolutions/CollatzHub.lean
+        declaration: RNS.CollatzHub.ending_decides_holds
+        note: "Draft Lean proof, waiting for the GitHub build."
+    designated: lean-proof
+  - id: fork_rules
+    declaration: RNS.CollatzHub.fork_rules
+    summary: "The two children of an ending take opposite steps next, and the odd-step child keeps surviving: 3^u above 2^n gives 3^(u+1) above 2^(n+1)."
+    imports: []
+    imports_status: none
+    justifications:
+      - id: lean-proof
+        kind: lean-draft
+        solution: RNSSolutions/CollatzHub.lean
+        declaration: RNS.CollatzHub.fork_rules_holds
+        note: "Draft Lean proof, waiting for the GitHub build."
+    designated: lean-proof
 
 open_statements:
   - id: collatz_hub_form
