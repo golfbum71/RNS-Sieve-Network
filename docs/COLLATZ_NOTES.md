@@ -709,6 +709,7 @@ Label: **proved** (on paper, below); checked by `scripts/collatz/non_pioneer_end
 1. Each digit after the ending chooses the parity of the next step freely: putting digit b in place i changes the value after i steps by 3^(odd steps) × b, an odd multiple of b, so it flips the next step's parity (the carry law).
 2. Choose digits that make the next steps halvings until 3^(odd steps) is below 2^(steps)/8. Then the number is below its start x (the small constant in the step formula is less than 3^(odd steps), which is less than x/8 once the number has that many digits). Call the value reached w; w < x.
 3. Then choose digits that make the next steps odd until 3^(odd steps)/2^(steps) is more than four times its largest value before. Every odd value from here on is above every odd value before the drop.
+Finally put one more 1 digit above all the chosen ones: it changes none of the steps chosen (carry law) and makes x at least 2^(steps), which the size comparisons in steps 2 and 3 use.
 4. So x's highest odd value P comes after it dropped to w. The path of w is the rest of x's path, so w reaches P too, and w is smaller than x. So x is not the smallest number with highest odd value P: it is not a pioneer.
 
 Example: ending 11011 gives 3,676,475 (binary 1110000001100100111011), which drops to 2,326,520 before its highest point.
