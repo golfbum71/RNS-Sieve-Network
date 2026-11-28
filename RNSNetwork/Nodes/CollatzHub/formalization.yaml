@@ -481,10 +481,10 @@ conclusions:
     imports_status: none
     justifications:
       - id: lean-proof
-        kind: lean-draft
+        kind: lean-noncompliant
         solution: RNSSolutions/CollatzHub.lean
         declaration: RNS.CollatzHub.peak_signature_holds
-        note: "Draft Lean proof, waiting for the GitHub build."
+        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-28). Recorded as noncompliant only because no Comparator receipt exists yet."
     designated: lean-proof
   - id: short_descents
     declaration: RNS.CollatzHub.short_descents
@@ -493,10 +493,10 @@ conclusions:
     imports_status: none
     justifications:
       - id: lean-proof
-        kind: lean-draft
+        kind: lean-noncompliant
         solution: RNSSolutions/CollatzHub.lean
         declaration: RNS.CollatzHub.short_descents_holds
-        note: "Draft Lean proof, waiting for the GitHub build."
+        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-28). Recorded as noncompliant only because no Comparator receipt exists yet."
     designated: lean-proof
   - id: climbs_never_merge
     declaration: RNS.CollatzHub.climbs_never_merge
@@ -505,10 +505,10 @@ conclusions:
     imports_status: none
     justifications:
       - id: lean-proof
-        kind: lean-draft
+        kind: lean-noncompliant
         solution: RNSSolutions/CollatzHub.lean
         declaration: RNS.CollatzHub.climbs_never_merge_holds
-        note: "Draft Lean proof, waiting for the GitHub build."
+        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-28). Recorded as noncompliant only because no Comparator receipt exists yet."
     designated: lean-proof
   - id: drop_onto
     declaration: RNS.CollatzHub.drop_onto
@@ -517,10 +517,10 @@ conclusions:
     imports_status: none
     justifications:
       - id: lean-proof
-        kind: lean-draft
+        kind: lean-noncompliant
         solution: RNSSolutions/CollatzHub.lean
         declaration: RNS.CollatzHub.drop_onto_holds
-        note: "Draft Lean proof, waiting for the GitHub build."
+        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-28). Recorded as noncompliant only because no Comparator receipt exists yet."
     designated: lean-proof
   - id: shadow_length
     declaration: RNS.CollatzHub.shadow_length
@@ -529,10 +529,10 @@ conclusions:
     imports_status: none
     justifications:
       - id: lean-proof
-        kind: lean-draft
+        kind: lean-noncompliant
         solution: RNSSolutions/CollatzHub.lean
         declaration: RNS.CollatzHub.shadow_length_holds
-        note: "Draft Lean proof, waiting for the GitHub build."
+        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-28). Recorded as noncompliant only because no Comparator receipt exists yet."
     designated: lean-proof
   - id: base6_steps
     declaration: RNS.CollatzHub.base6_steps
@@ -541,10 +541,10 @@ conclusions:
     imports_status: none
     justifications:
       - id: lean-proof
-        kind: lean-draft
+        kind: lean-noncompliant
         solution: RNSSolutions/CollatzHub.lean
         declaration: RNS.CollatzHub.base6_steps_holds
-        note: "Draft Lean proof, waiting for the GitHub build."
+        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-28). Recorded as noncompliant only because no Comparator receipt exists yet."
     designated: lean-proof
   - id: hub_base6
     declaration: RNS.CollatzHub.hub_base6
@@ -553,10 +553,10 @@ conclusions:
     imports_status: none
     justifications:
       - id: lean-proof
-        kind: lean-draft
+        kind: lean-noncompliant
         solution: RNSSolutions/CollatzHub.lean
         declaration: RNS.CollatzHub.hub_base6_holds
-        note: "Draft Lean proof, waiting for the GitHub build."
+        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-28). Recorded as noncompliant only because no Comparator receipt exists yet."
     designated: lean-proof
   - id: n_register
     declaration: RNS.CollatzHub.n_register
@@ -565,10 +565,10 @@ conclusions:
     imports_status: none
     justifications:
       - id: lean-proof
-        kind: lean-draft
+        kind: lean-noncompliant
         solution: RNSSolutions/CollatzHub.lean
         declaration: RNS.CollatzHub.n_register_holds
-        note: "Draft Lean proof, waiting for the GitHub build."
+        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-28). Recorded as noncompliant only because no Comparator receipt exists yet."
     designated: lean-proof
   - id: syr_carry
     declaration: RNS.CollatzHub.syr_carry
@@ -577,10 +577,10 @@ conclusions:
     imports_status: none
     justifications:
       - id: lean-proof
-        kind: lean-draft
+        kind: lean-noncompliant
         solution: RNSSolutions/CollatzHub.lean
         declaration: RNS.CollatzHub.syr_carry_holds
-        note: "Draft Lean proof, waiting for the GitHub build."
+        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-28). Recorded as noncompliant only because no Comparator receipt exists yet."
     designated: lean-proof
   - id: ending_decides
     declaration: RNS.CollatzHub.ending_decides
@@ -589,10 +589,10 @@ conclusions:
     imports_status: none
     justifications:
       - id: lean-proof
-        kind: lean-draft
+        kind: lean-noncompliant
         solution: RNSSolutions/CollatzHub.lean
         declaration: RNS.CollatzHub.ending_decides_holds
-        note: "Draft Lean proof, waiting for the GitHub build."
+        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-28). Recorded as noncompliant only because no Comparator receipt exists yet."
     designated: lean-proof
   - id: fork_rules
     declaration: RNS.CollatzHub.fork_rules
@@ -601,10 +601,10 @@ conclusions:
     imports_status: none
     justifications:
       - id: lean-proof
-        kind: lean-draft
+        kind: lean-noncompliant
         solution: RNSSolutions/CollatzHub.lean
         declaration: RNS.CollatzHub.fork_rules_holds
-        note: "Draft Lean proof, waiting for the GitHub build."
+        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-28). Recorded as noncompliant only because no Comparator receipt exists yet."
     designated: lean-proof
 
 open_statements:

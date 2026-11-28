@@ -760,3 +760,11 @@ Section 36 showed the two bases meet only through the number's actual size. Foll
 **Do rounds stay up together (measured)?** For each number that survives its own length (a stage-B entrant), check whether the number its round lands on also survives its own length, and compare with the share of survivors at that length. From 2^12 to 2^20 the ratio is 1.04, 1.03, 1.12, 0.86, 0.91, 0.95, 1.01, 1.03, 0.89: no sign of rounds helping or hindering each other. Consecutive rounds behave as if independent, the same thing Tao's mixing estimates express.
 
 **Where that leaves the size path.** For cycles it leads to the known Diophantine route. For runaways it gives no round-by-round leverage: a runaway would be a number winning a fair-looking game round after round, and ruling that out needs an argument about the whole trip at once, not about consecutive rounds. That is the periodicity-conjecture side of section 35.
+
+## 38. Lean catch-up (Nov 28)
+
+Into Lean, all built clean with the standard axioms: `peak_signature` (section 26), `short_descents` (sections 26 and 27), `climbs_never_merge` and `drop_onto` (coalescing only on the way down; how a climb collects larger numbers), `shadow_length` (section 32), `base6_steps`, `hub_base6` and `n_register` (section 36), and, with the one-digit step `syr` and its odd-step count `tOdd`, `syr_carry`, `ending_decides` and `fork_rules` (section 33). The shape's constant is renamed `shapeOffset`, the name used in the notes since section 35.
+
+**What `ending_decides` gives the records (section after 37 in the chat, Nov 28).** Surviving k steps in the sense "3^(odd steps) stays at least 2^(steps)" is decided by a number's last k binary digits, so the smallest number that survives k steps in that sense is the smallest surviving ending at level 2^k. That is exact. The records of the actual first drop below the start agree with it whenever the first drop comes at the balance point, which is Terras's open conjecture (section 26), so the record statement for actual stopping times rests on it.
+
+**Not in Lean, and why.** "No ending forces a pioneer" (section 34) and "if every pioneer reaches the tide, so does every number with a peak" need a definition of a path's highest point, which only exists for paths known to stop climbing; both stay on paper for now.
