@@ -720,7 +720,7 @@ The other direction does not hold: some endings are never pioneers (anything lea
 
 Labels as marked. Lean: `base3_law`.
 
-**Rounds.** In stage B the trip runs in rounds: a number y with b binary digits reads them all in b one-digit steps (u odd), landing on (3^u · y + offset)/2^b, the top part of 3^u · y. It grows only if u is above about 0.63 b. (27: seven rounds, odd shares 0.80, 0.71, 0.75, 0.67, 0.80, 0.50, 0.40.) The offset is under 2/2^u of the main term (proved, section 33's bound), so size is set by 3^u/2^b alone.
+**Rounds.** In stage B the trip runs in rounds: a number y with b binary digits reads them all in b one-digit steps (u odd), landing on (3^u · y + offset)/2^b, the top part of 3^u · y. It grows only if u is above about 0.63 b. (27: seven rounds, odd shares 0.80, 0.71, 0.75, 0.67, 0.80, 0.50, 0.40.) The offset is under 2/2^u of the main term (proved: an odd step with a odd steps after it adds at most ½ × (3/2)^a to offset/2^b, so offset/2^b < (3/2)^u, while the main term is at least 3^u/2), so size is set by 3^u/2^b alone.
 
 **The base-3 law (proved, Lean `base3_law`).** 2^K times the landing point leaves the same remainder on division by 3^U as the offset. So the landing point's last U base-3 digits are set by the offset alone, and its last m base-3 digits by the last m odd steps alone (checked on 20,000 random cases). Base 2 steers what a number does next; base 3 records what it just did. Mod 3: after an odd step followed by h halvings the number leaves remainder 1 if h is even and 2 if h is odd; never 0.
 
