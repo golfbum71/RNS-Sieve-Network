@@ -53,3 +53,4 @@ the same numbers.
 | `one_drop.py` | One-drop mountains: for each climb length, the digits that make the first drop reach the tide, and their repeating period (notes section 27) | 27 | about 2 min |
 | `mountain_types.py` | Mountain types: each trip to the tide as climb-and-drop blocks, its binary ending, and the quantized steps to the tide (notes section 28) | 28 | about 3 min |
 | `shadows.py` | Shadows of the negative cycles: the hand-offs about -1, -5 and -17 and the sliver endings they explain (notes section 31) | 31 | about 10 s |
+| `climb_joins.py` | Joining a climb on the way up: where smaller paths join, and through which ladder number (notes section 34) | 34 | about 1 min |

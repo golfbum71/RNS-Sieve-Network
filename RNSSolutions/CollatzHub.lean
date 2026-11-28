@@ -865,6 +865,24 @@ theorem digit_carry_holds : digit_carry := by
 
 end RNS.CollatzHub
 
+
+/-! ## Joining a climb on the way up -/
+
+namespace RNS.CollatzHub
+
+theorem climb_ladder_dead_holds : climb_ladder_dead := by
+  unfold climb_ladder_dead
+  intro a k m hk hm
+  have h3 : 3 ∣ 2 ^ a * 3 ^ k * m :=
+    Dvd.dvd.mul_right (Dvd.dvd.mul_left (dvd_pow_self 3 (by omega)) (2 ^ a)) m
+  have hpos : 0 < 2 ^ a * 3 ^ k * m :=
+    Nat.mul_pos (Nat.mul_pos (pow_pos (by norm_num) _) (pow_pos (by norm_num) _)) hm
+  obtain ⟨B, hB⟩ := h3
+  rw [hB] at hpos ⊢
+  omega
+
+end RNS.CollatzHub
+
 #print axioms RNS.CollatzHub.hub_step_tracks_collatz_holds
 #print axioms RNS.CollatzHub.run_formula_holds
 #print axioms RNS.CollatzHub.exit_pairing_holds
@@ -898,3 +916,4 @@ end RNS.CollatzHub
 #print axioms RNS.CollatzHub.neg17_handoff_holds
 #print axioms RNS.CollatzHub.neg17_chain_holds
 #print axioms RNS.CollatzHub.digit_carry_holds
+#print axioms RNS.CollatzHub.climb_ladder_dead_holds

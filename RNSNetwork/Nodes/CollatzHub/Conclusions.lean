@@ -438,3 +438,19 @@ def digit_carry : Prop :=
     col^[n] r + 2 * 3 ^ oddCount (parityWord r n) * q
 
 end RNS.CollatzHub
+
+/-! ## Joining a climb on the way up -/
+
+namespace RNS.CollatzHub
+
+/-- **The nearest way into a climb is closed after its first step.** Every odd
+point of a climb after the start has the form `2^a · 3^k · m − 1` with `k ≥ 1`
+(climb formula). Such a point `v` can only be joined from outside through the
+even point `3v + 1`, by the ladder numbers `4v + 1`, `16v + 5`, `64v + 21`, …;
+the nearest of them, `4v + 1`, is then a multiple of 3, a placeholder that no
+other number steps onto. So a smaller number can only join a climb after its
+first step through `16v + 5` or a later ladder number. -/
+def climb_ladder_dead : Prop :=
+  ∀ a k m : Nat, 1 ≤ k → 0 < m → (4 * (2 ^ a * 3 ^ k * m - 1) + 1) % 3 = 0
+
+end RNS.CollatzHub

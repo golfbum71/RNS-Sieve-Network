@@ -698,3 +698,13 @@ Use the step that reads one binary digit at a time: odd x goes to (3x + 1)/2, ev
 **What changes from level to level.** Only rule 2's threshold, (n + 1) × 0.6309. Because log3 2 is irrational, the threshold never repeats a pattern exactly; the levels where 2^(n+1) comes closest to a power of 3 (8 against 9, 2048 against 2187) are where the halving children nearly all die, and those are the lengths of the −5 and −17 cycles. The counts per level, 1, 1, 2, 3, 4, 8, 13, 19, 38, 64, 128, 226, 367, 734, …, follow from the two rules alone (OEIS A076227).
 
 **What this means for a whole number.** A positive number's digits are a single path down this tree, one digit per level. It stays in the sliver only while its actual digit at each level is a surviving choice. Its digits eventually become all 0s on the left. So the question is whether a path whose digits are eventually all 0 can keep landing on surviving choices forever; rule 1 says which digit survives at each level, and it is the opposite of the last digit of the landing point L, which the earlier digits decide.
+
+## 34. Joining a climb on the way up (Nov 28)
+
+Label: parts (1) and (2) **proved** (Lean: `predecessors_complete`, `ladder_entry`, `climb_ladder_dead`); the counts measured with `scripts/collatz/climb_joins.py` (every odd number below 300,000).
+
+1. **Where a climb can be joined.** The odd points of a climb have one way in, the halving from their double, which is the climb itself. So another path can only join at an even point w = 3v + 1, and only from above: by halving down from 2w, which is reached from the ladder numbers 4v + 1, 16v + 5, 64v + 21, … (4^i · v + (4^i − 1)/3, dropping onto w with 2i halvings). All of them are larger than v; a smaller number joins only if its own path reaches one of them.
+2. **After the first step the nearest ladder number is dead.** Every odd point of a climb after the start is 2^a · 3^k · m − 1 with k ≥ 1, so 4v + 1 is a multiple of 3: a placeholder, entered only from its own doubles. A smaller number can only join a later climb point through 16v + 5 or beyond, at least 16 times higher.
+3. **What happens (measured).** Of the climbing numbers below 300,000 not already on a smaller path, 1,090 are joined by a smaller number during their climb: 1,068 at the first step (970 through 4v + 1, 98 through 16v + 5), 21 at the second step and 1 at the third (all through 16v + 5 or 64v + 21, never 4v + 1). Joining on the way up is a first-step event, and (2) is why.
+
+As a settling rule: a climbing x whose first step 3x + 1 is reached from a smaller number is settled; whether that happens is the question of whether 4x + 1 (or 16x + 5, …) lies on a smaller number's path, one ladder step up.
