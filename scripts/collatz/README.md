@@ -71,3 +71,6 @@ the same numbers.
 | `wrap_shifts.py` | Where the +1s move a ternary wrap: mismatches against the start's clock, where they sit, and their effect at the tide (notes section 48) | 48 | about 1 min |
 | `ternary_zones.py` | Halvings against the ternary zones on trips to the tide: gains, losses and step kinds by zone (notes section 48) | 48 | a few seconds |
 | `ternary_links.py` | Exact ternary cost of drops, runs and links, the table of possible link changes, and forced-sign links (notes section 48) | 48 | about 1 min |
+| `pinned_stretches.py` | Stretches of consecutive pinned run links along paths, and the biggest rises inside them (notes section 49) | 49 | about 10 s |
+| `run_periodicity.py` | What follows a run repeats when the run length changes by 2^(T-1) (notes section 49) | 49 | a few minutes |
+| `run_budget.py` | The run-length budget: continuations that can follow a run of a fixed cofactor, and exact shares of the next run length over a full period (notes section 49) | 49 | about 10 s |
