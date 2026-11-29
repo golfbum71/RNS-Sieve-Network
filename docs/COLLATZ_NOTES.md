@@ -913,3 +913,18 @@ Proofs: the run equation is the arithmetic of the climb and the drop; the other 
 The runs of 27 (x, run length d, cofactor m, halvings h): 27 (2, 7, 1), 31 (5, 1, 1), 121 (1, 61, 1), 91 (2, 23, 1), 103 (3, 13, 1), 175 (4, 11, 1), 445 (1, 223, 2), 167 (3, 21, 1), 283 (2, 71, 1), 319 (6, 5, 2), 911 (4, 57, 3), 577 (1, 289, 1), …
 
 **What a runaway would be, in these terms.** An endless chain of run equations with overall growth, in which every long run forces the next cofactor's ternary ending while the next run's length is read from that cofactor's binary ending. Both endings are exact; what is not yet known is a law tying them through the size of m.
+
+## 46. Back-to-back runs: each cofactor is pinned from both sides (Nov 29)
+
+Labels as marked; script `scripts/collatz/pinned_cofactors.py` (a few seconds). Notation of section 45: an odd number 2^d · m − 1 runs d odd steps, halves h times, and the next odd number has run length d′; the run before m had length d_prev and was followed by h_prev halvings.
+
+**Double pinning (proved; checked on all 142,991 inner run links of paths from odd starts below 20,000).** Read the run equation of section 45 both ways:
+- the last h + d′ binary digits of m are fixed by d and h: m ≡ (1 − 2^h) / 3^d modulo 2^(h + d′) (the run after m decides m's binary ending);
+- the last d_prev ternary digits of m are fixed by h_prev and d: m ≡ (2^(h_prev) − 1) / 2^(h_prev + d) modulo 3^(d_prev) (the run before m decides m's ternary ending).
+So m is pinned modulo its window 2^(h + d′) · 3^(d_prev), and whenever m is below its window it is completely determined by the five run numbers around it. 80,886 of the 142,991 links are of that kind.
+
+**Back-to-back long runs are never forbidden locally.** Two long runs in a row only fix m's two endings; by the Chinese remainder theorem some number always has both, so any sequence of run lengths and halvings is taken by some number (the existence half of Terras's Theorem 1.2, Lean `shape_realized`). An obstruction to long runs following each other has to involve the size of m, not its endings.
+
+**Free information along a path (measured).** Call log2(m) minus log2 of the window the excess bits of a link: positive when m carries information beyond the run numbers around it. 27's path is almost entirely pinned: 13 of its 15 inner links have m below the window, so its long climb is dictated by its run lengths alone. Larger slow numbers carry excess: 626,331 has 64 of its 76 inner links above the window, up to 23.7 excess bits, which shrink as it comes down; once it joins 27's path its links are pinned again.
+
+**In these terms.** A path is steered by its run numbers wherever its cofactors are pinned, and by the excess bits of m elsewhere. A runaway would have to keep producing long runs either from excess bits that never run out or from pinned stretches whose run lengths keep growing. Which of these, if either, can last is the open question restated; no law tying the excess bits to the run lengths is known yet.

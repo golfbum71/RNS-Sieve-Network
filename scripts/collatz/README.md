@@ -64,3 +64,4 @@ the same numbers.
 | `pioneer_climbs.py` | Pioneer climbs never share a value, and how often a pioneer's descent lands on another pioneer's climb (notes section 44) | 44 | about 30 s |
 | `shadow_breaks.py` | Shadows of the negative cycles: finite lifetime, the conversion law, and binary against ternary agreement along paths to the tide (notes section 45) | 45 | about 20 s |
 | `run_chain.py` | The run chain: the run equation and the rules for the odd cofactors m (mod 4, mod 3, last ternary digits), and the runs of 27 (notes section 45) | 45 | a few seconds |
+| `pinned_cofactors.py` | Double pinning of the run cofactors m (binary ending from the run after, ternary ending from the run before) and the excess bits along slow paths (notes section 46) | 46 | a few seconds |
