@@ -1579,4 +1579,4 @@ Terras (1976), the first major paper on the Collatz map, read with CollatzHub's 
 - Sources: [Terras (1976)](https://eudml.org/doc/205476); earlier Lean work on Theorem 1.2: [Collatz-Map-Basics](https://github.com/rwst/Collatz-Map-Basics)
 - Lean: `shape_realized`, `terras_values`, `coeff_stop_coset`, `coeff_stop_le_stop` (with `terras_coefficient_conjecture` (open, stated only), `IsCoeffStop`, `IsStop`, `TerrasTest`)
 - Rests on: `CollatzHub` (`ending_decides`, `fork_rules`, `syr_landing`)
-- Status: Draft. Lean proofs written, not yet built (2026-11-28).
+- Status: Clean. Proved; `#print axioms` shows only the standard three (GitHub Actions build, 2026-11-29). The conjecture is stated only.

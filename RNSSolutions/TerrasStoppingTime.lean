@@ -11,7 +11,8 @@ import Mathlib.Algebra.Order.GroupWithZero.Basic
 /-!
 # Proofs for TerrasStoppingTime
 
-Status: draft, not yet built (2026-11-28).
+Status: all four claims built clean on GitHub, 2026-11-29; `#print axioms`
+shows only the standard axioms.
 
 Every claim here rests on `CollatzHub` claims, taken as named hypotheses:
 
@@ -160,10 +161,10 @@ theorem terras_values_step (hend : ending_decides) (hfork : fork_rules) :
         have hp := hpar i (by omega)
         by_cases hib : i < b
         · have hodd : syr^[i] x % 2 = 1 := hp.mpr (by simp [hib])
-          rw [if_pos hodd]
+          rw [ite_eq_left hodd]
           omega
         · have hev : ¬ syr^[i] x % 2 = 1 := fun h => hib (by simpa using hp.mp h)
-          rw [if_neg hev]
+          rw [ite_eq_right hev]
           omega
     refine ⟨x, ?_⟩
     unfold IsCoeffStop
