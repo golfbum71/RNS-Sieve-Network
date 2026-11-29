@@ -58,3 +58,5 @@ the same numbers.
 | `round_independence.py` | Do consecutive rounds stay up together more or less than chance? (notes section 37) | 37 | about 5 min |
 | `terras_certificate.py` | A certificate for Terras's conjecture: every odd number the Lean condition certifies, and the three it does not (27, 47, 63) (notes section 39) | 39 | 1 s to 10^6, 80 s to 10^8 |
 | `paradox_climbs.py` | Paradoxical sequences: the 593 trips up to 4614, starts and ends by remainder, the two climbs (paths of 7 and 27), the bad-loop runs on 27's path, and the finite-block law (notes section 40) | 40 | under 1 s |
+| `tides_backward.py` | Working backward from the tide: odd starts of every tide up to a million by remainder on division by 3, the ternary classes of remainder-2 tides, and which odd-step counts add new classes (notes section 41) | 41 | about 10 s |
+| `sliver_tides.py` | Sliver numbers and their tides: the same-quotient law floor(n/2^k) = floor(tide/3^u) and its proof through the negative member of the class (notes section 42) | 42 | about 15 s |

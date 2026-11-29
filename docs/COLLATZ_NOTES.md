@@ -804,3 +804,32 @@ Labels: the finite-block law is **proved** (Lean `paradox_block`); everything el
 **What drives the climbs (measured, in hub indices).** The bad-loop runs on the path of 27 are 2·7 → 3·7, 2^4·1 → 3^4·1, 2·23 → 3·23, 2^2·13 → 3^2·13, 2^3·11 → 3^3·11, 2^2·21 → 3^2·21, 2·71 → 3·71, 2^5·5 → 3^5·5, 2^3·57 → 3^3·57, 2^2·3 → 3^2·3, each the run formula of section 2. The climb of 7 is the single run 2^2 → 3^2. 27, 47 and 63, the only odd numbers below 10^8 that the section 39 certificate misses, all lie in 27's family.
 
 **What is open.** The list is complete below 2.8 × 10^19, so "every paradoxical trip rides the climb of 7 or of 27" is exact there. Nothing shown here rules out a third climb far out. In this language, Terras's conjecture and the finiteness of paradoxical trips both ask why no other path has bad-loop runs long and well-placed enough to carry a start back above itself after its balance point.
+
+## 41. Working backward from the tide (Nov 29)
+
+Labels as marked; script `scripts/collatz/tides_backward.py` (about 10 s).
+
+**Backward from a tide is exact.** Fix a tide value and a first-drop step pattern (u odd steps, k steps). At most one start makes that trip to that tide: start = (2^k × tide − offset) / 3^u, a whole number exactly when the tide lies in the pattern's class modulo 3^u. A whole class of starts modulo 2^k lands on a whole class of tides modulo 3^u, the next member up landing 3^u higher (the carry law). Every odd start of a tide lies between the tide and twice it (the step before the tide is an even number at least the start), so every tide has finitely many odd starts, all of them listable. Every tide also has the even start twice itself.
+
+**Which tides have an odd start, by remainder on division by 3** (all tides up to 1,000,000):
+- remainder 0: none (proved: after an odd step a multiple of 3 never returns);
+- remainder 1: all, from 4 on (proved: (4L − 1)/3 takes one odd step and one halving and lands on L);
+- remainder 2: exactly the union of the classes filled by first-drop patterns, one class modulo 3^u per pattern, each from its smallest member on. The first are 2 mod 9 (starts 3 mod 16), 5 mod 81, two classes mod 729, eight mod 2187. 135,334 of 333,332 such tides up to 1,000,000 (40.6%) have an odd start; the rest have only the even one. Every remainder-2 pattern ends with an even number of halvings after its last odd step (2, 4, 6 or 8 seen): the base-3 law of section 35 read at the tide.
+
+**Which odd-step counts add tides (measured, every pattern up to u = 17).** New remainder-2 classes, not inside an earlier one, come only at u = 2, 4, 6, 7, 9, 11, 12, 14, 16: exactly the u where floor(u · log2 3) jumps by 2, so one more odd step forces two more steps before the drop. At u = 3, 5, 8, 10, 13, 15, 17, where it jumps by 1, every pattern's class lies inside one already found. Not proved.
+
+**Where it meets the literature.** Growing the backward tree from 1 is the classical inverse-tree approach (Crandall; Applegate and Lagarias; Krasikov and Lagarias, at least x^0.84 of the numbers below x reach 1, still the published record). Starting backward from tides instead of from 1 restates the conjecture as: every number above 2 is the start of a first-drop trip, so the backward images of the tide classes cover everything.
+
+## 42. Sliver numbers and their tides: the same quotient on both sides (Nov 29)
+
+Label: **proved** (on paper, below); checked by `scripts/collatz/sliver_tides.py` for every odd start below 3,000,000. Not in Lean.
+
+**The law.** Let an odd start n reach its tide L in k one-digit steps with u odd steps. Then floor(n / 2^k) = floor(L / 3^u).
+
+**Proof.** Write n = r + 2^k · t with 0 ≤ r < 2^k. Every whole number in the class of r modulo 2^k, negative ones included, takes the same k steps (the carry law holds for all integers), and the member r + 2^k · s lands on L + 3^u · (s − t). Take the negative member r − 2^k: on the negatives the step stays negative (odd x ≤ −1 goes to (3x + 1)/2 ≤ −1, even x to x/2 < 0), so it lands below 0: L − 3^u · (t + 1) < 0. The member r ≥ 1 lands at or above 0 (a positive number never reaches a negative one): L − 3^u · t ≥ 0. So L = ℓ + 3^u · t with 0 ≤ ℓ < 3^u, and t is the same quotient on both sides.
+
+**What it says about the sliver.** A number is still up after its k steps have read all its own binary digits (n < 2^k, the sliver of section 33 at its own level) exactly when its tide is below 3^u. Every odd start is a member r + 2^k · t of its pattern's binary class, and its tide is the member ℓ + 3^u · t of the matching ternary class, with the same t. The sliver numbers are exactly the t = 0 members: the start is its own binary ending and the tide is its own ternary ending. Below 3,000,000: 79,092 odd starts with t = 0 and 1,420,907 with t ≥ 1, none mixed.
+
+**Why the negative numbers decide it.** The bound ℓ < 3^u, the only part not given by the carry law, comes from the negative member of the class landing below zero: the same negative side that builds the sliver's shadows (section 31) also caps the sliver's tides.
+
+**Backward.** From a tide L and a pattern, the start is r + 2^k · floor(L / 3^u), so the sliver starts are exactly the ones reached backward from a tide below 3^u. Going backward from the smallest member of each ternary tide class gives each sliver number once.
