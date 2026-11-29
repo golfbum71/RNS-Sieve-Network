@@ -1161,6 +1161,35 @@ theorem terras_certificate_holds : terras_certificate := by
 
 end RNS.CollatzHub
 
+
+/-! ## Terras's conjecture can only fail on very long trips -/
+
+namespace RNS.CollatzHub
+
+theorem terras_needs_long_trip_holds : terras_needs_long_trip := by
+  unfold terras_needs_long_trip
+  intro C μ gap n x hyp hlt hx
+  apply terras_certificate_holds n x hyp hlt
+  have hG : 0 < 2 ^ n - 3 ^ tOdd x n := by omega
+  rcases Nat.eq_zero_or_pos (tOdd x n) with hu | hu
+  · rw [hu]
+    simp only [zero_mul]
+    have hx1 : 0 < x := by
+      rw [hu, zero_pow (Nat.succ_ne_zero μ), mul_zero] at hx
+      omega
+    exact Nat.mul_pos (Nat.mul_pos (by norm_num) hx1) hG
+  · have hg := gap (tOdd x n) n hu hlt
+    have h1 : tOdd x n * 3 ^ tOdd x n ≤
+        tOdd x n * (C * tOdd x n ^ μ * (2 ^ n - 3 ^ tOdd x n)) :=
+      Nat.mul_le_mul (le_refl _) hg
+    have h2 : tOdd x n * (C * tOdd x n ^ μ * (2 ^ n - 3 ^ tOdd x n)) =
+        C * tOdd x n ^ (μ + 1) * (2 ^ n - 3 ^ tOdd x n) := by ring
+    have h3 : C * tOdd x n ^ (μ + 1) * (2 ^ n - 3 ^ tOdd x n) <
+        3 * x * (2 ^ n - 3 ^ tOdd x n) := mul_lt_mul_of_pos_right hx hG
+    omega
+
+end RNS.CollatzHub
+
 #print axioms RNS.CollatzHub.hub_step_tracks_collatz_holds
 #print axioms RNS.CollatzHub.run_formula_holds
 #print axioms RNS.CollatzHub.exit_pairing_holds
@@ -1209,3 +1238,4 @@ end RNS.CollatzHub
 #print axioms RNS.CollatzHub.syr_landing_holds
 #print axioms RNS.CollatzHub.offset_third_holds
 #print axioms RNS.CollatzHub.terras_certificate_holds
+#print axioms RNS.CollatzHub.terras_needs_long_trip_holds

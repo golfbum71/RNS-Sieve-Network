@@ -642,6 +642,18 @@ conclusions:
         declaration: RNS.CollatzHub.terras_certificate_holds
         note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-28). Recorded as noncompliant only because no Comparator receipt exists yet."
     designated: lean-proof
+  - id: terras_needs_long_trip
+    declaration: RNS.CollatzHub.terras_needs_long_trip
+    summary: "Conditional on a power gap between 2 and 3 (Baker, Rhin; taken as a hypothesis), Terras's conjecture holds at x whenever C times u^(mu+1) is less than 3x, so a failure needs a trip whose length is a fixed power of x."
+    imports: []
+    imports_status: none
+    justifications:
+      - id: lean-proof
+        kind: lean-draft
+        solution: RNSSolutions/CollatzHub.lean
+        declaration: RNS.CollatzHub.terras_needs_long_trip_holds
+        note: "Draft Lean proof, waiting for the GitHub build. Conditional: the power gap is a named hypothesis (PowerGap), an outside result not proved here."
+    designated: lean-proof
 
 open_statements:
   - id: collatz_hub_form

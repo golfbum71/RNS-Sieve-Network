@@ -589,3 +589,28 @@ def terras_certificate : Prop :=
     tOdd x n * 3 ^ tOdd x n < 3 * x * (2 ^ n - 3 ^ tOdd x n) → syr^[n] x < x
 
 end RNS.CollatzHub
+
+/-! ## Terras's conjecture can only fail on very long trips -/
+
+namespace RNS.CollatzHub
+
+/-- **A power gap between 2 and 3** (an outside result, taken as a hypothesis): with
+constants `C` and `μ`, whenever `3^u < 2^n` (with `u ≥ 1`), the gap `2^n − 3^u` is at
+least `3^u / (C · u^μ)`. Baker's theory of linear forms in logarithms proves this for
+some `C` and `μ`; Rhin (1987) gives an exponent of about 7.616 for `2` and `3`. It is
+not proved here. -/
+def PowerGap (C μ : Nat) : Prop :=
+  ∀ u n : Nat, 1 ≤ u → 3 ^ u < 2 ^ n → 3 ^ u ≤ C * u ^ μ * (2 ^ n - 3 ^ u)
+
+/-- **Terras's conjecture can only fail on very long trips** (conditional on a power
+gap). If `PowerGap C μ` holds, then at the balance point the number is below its
+start whenever `C · u^(μ+1) < 3x`, with `u` the odd steps so far. So a failure of
+Terras's conjecture at `x` needs at least `(3x / C)^(1/(μ+1))` odd steps before the
+balance point: a trip whose length is a fixed power of `x` itself, not of its number
+of digits. -/
+def terras_needs_long_trip : Prop :=
+  ∀ C μ : Nat, PowerGap C μ →
+    ∀ n x : Nat, (∀ i, i < n → 2 ^ i ≤ 3 ^ tOdd x i) → 3 ^ tOdd x n < 2 ^ n →
+      C * tOdd x n ^ (μ + 1) < 3 * x → syr^[n] x < x
+
+end RNS.CollatzHub
