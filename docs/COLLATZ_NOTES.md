@@ -961,3 +961,34 @@ Every forbidden transition in the table of `push_transitions.py` is one of these
 The arithmetic remakes order on about the scale of the number's own length, not beyond it in this range.
 
 **In these terms.** The number is steered from both ends: the last binary digit picks the step, the leading digits decide every whole-digit gain or loss. The ternary clock is blind to the choices; the binary clock ticks only when an odd step is chosen. A runaway needs the binary pushes on odd steps to outnumber the halvings forever, which in whole digits is the 3^u against 2^k balance, now with the exact place of every digit gained or lost.
+
+## 48. The ternary race in whole digits: drops, runs and links (Nov 29)
+
+Labels as marked. Scripts: `scripts/collatz/wrap_shifts.py`, `scripts/collatz/ternary_zones.py`, `scripts/collatz/ternary_links.py`. One-digit step; "zone Z" means the number's leading ternary digit is 2, "zone L" that it is 1.
+
+**Where the +1s move a ternary wrap (measured).** Of the 4.5% of steps where the start's ternary clock alone mispredicts a wrap (section 47), almost all come after the tide, on the way down to 1. Before the tide, over every trip from odd starts below 200,000, only 50 steps differ, all on small numbers (mostly 128 to 511): the push of the +1s compared with the number is about (odd steps so far ÷ 3) ÷ the number. Each is a one-step shift (a wrap one step early, and the expected wrap at the next step missing). The ternary digit count at the tide differs from the clock's prediction only for 251, 283, 303 and 319, one extra digit each, toward growth; 243 and 59,049 (powers of 3) are rounding artifacts of the check. The +1s only push up, so they can make a wrap come early and never late: at most one step of timing and one digit, always on the side of growth.
+
+**The ternary bookkeeping per step (proved).** Ternary digits are gained only by odd steps in zone Z and lost only by halvings in zone L; odd steps in L and halvings in Z change nothing. Zone Z never comes on two steps in a row (section 47).
+
+**How halvings fall (measured, every step of every trip to the tide from odd starts below 1,000,000, 2,984,856 steps).** Halvings are 41.7% of steps (these trips are the climbing stretches). Zone Z is 36.6% of steps. A step is a halving with chance 40.3% in L and 44.0% in Z, so halvings do not seek out the losing zone; most halvings (61%) fall in L only because L is most of the steps. Gains (odd steps in Z) 611,609 against losses (halvings in L) 763,094. On numbers with 20 or more binary digits: halvings 44.6% of steps, Z 31.7%, gains 344,014 against losses 621,083.
+
+**A drop (proved; checked for every even number below 400,000).** h halvings from y cost exactly ⌈h · log3 2 − p⌉ ternary digits, p being y's place inside its power of 3 (no +1s on the way down, so this is exact). Two possible costs per drop length: h = 1 costs 0 or 1 (1 when the leading ternary digit is 1); h = 2 or 3 costs 1 or 2; h = 4 costs 2 or 3; h = 5 or 6 costs 3 or 4. The binary cost is always exactly h.
+
+**A run (proved; checked for every odd m up to 6,000, runs up to 29).** d odd steps from 2^d · m − 1 gain exactly d − ⌊q + d · log3 2⌋ ternary digits, q being m's place inside its power of 3 (m not a power of 3). Two possible gains per run length.
+
+**A link, run then drop (proved; checked on all 261,048 links of trips to the tide from odd starts below 300,000).** The ternary digit count changes by one of the two whole numbers on either side of d − (d + h) · log3 2; m's place on the ternary clock picks which.
+
+| | h=1 | h=2 | h=3 | h=4 | h=5 | h=6 |
+|---|---|---|---|---|---|---|
+| d=1 | −1 or 0 | −1 or 0 | −2 or −1 | −3 or −2 | −3 or −2 | −4 or −3 |
+| d=2 | 0 or +1 | −1 or 0 | −2 or −1 | −2 or −1 | −3 or −2 | −4 or −3 |
+| d=3 | 0 or +1 | −1 or 0 | −1 or 0 | −2 or −1 | −3 or −2 | −3 or −2 |
+| d=4 | 0 or +1 | 0 or +1 | −1 or 0 | −2 or −1 | −2 or −1 | −3 or −2 |
+| d=5 | +1 or +2 | 0 or +1 | −1 or 0 | −1 or 0 | −2 or −1 | −2 or −1 |
+| d=6 | +1 or +2 | 0 or +1 | 0 or +1 | −1 or 0 | −1 or 0 | −2 or −1 |
+| d=7 | +1 or +2 | +1 or +2 | 0 or +1 | 0 or +1 | −1 or 0 | −2 or −1 |
+| d=8 | +2 or +3 | +1 or +2 | +1 or +2 | 0 or +1 | −1 or 0 | −1 or 0 |
+
+**When the sign is forced (proved).** A link always loses a ternary digit when 2^(d+h) is above 3^(d+1) (for example run 2, drop 3: 32 against 27), and always gains one when 3^(d−1) is above 2^(d+h) (run 5, drop 1: 81 against 64). Otherwise the clock decides between 0 and one digit. On the 261,048 links: 56,016 forced losses, 9,383 forced gains, 195,649 decided by the clock.
+
+**In these terms.** A path is a sequence of links; the run and drop lengths come from the bottom binary digits, and the choice within each link's pair of outcomes from the top ternary digit. A runaway needs links in which 3 to the run length beats 2 to the run plus the drop, often enough, forever: the 3-against-2 comparison one link at a time, in whole digits, with the clock choosing only between two neighbours.

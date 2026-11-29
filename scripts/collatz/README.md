@@ -68,3 +68,6 @@ the same numbers.
 | `crease_laws.py` | Whole-digit rules for each step in base 2 and base 3, digits added by a run, the clock law, and the two transition laws (notes section 47) | 47 | about 2 min |
 | `push_transitions.py` | Which (kind, binary change, ternary change) step can follow which, along every path (notes section 47) | 47 | about 1 min |
 | `order_budget.py` | The order budget: longest run of odd steps made after a number has read its own digits, for each digit length (notes section 47) | 47 | about 25 s |
+| `wrap_shifts.py` | Where the +1s move a ternary wrap: mismatches against the start's clock, where they sit, and their effect at the tide (notes section 48) | 48 | about 1 min |
+| `ternary_zones.py` | Halvings against the ternary zones on trips to the tide: gains, losses and step kinds by zone (notes section 48) | 48 | a few seconds |
+| `ternary_links.py` | Exact ternary cost of drops, runs and links, the table of possible link changes, and forced-sign links (notes section 48) | 48 | about 1 min |
