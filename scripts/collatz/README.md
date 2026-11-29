@@ -62,3 +62,5 @@ the same numbers.
 | `sliver_tides.py` | Sliver numbers and their tides: the same-quotient law floor(n/2^k) = floor(tide/3^u) and its proof through the negative member of the class (notes section 42) | 42 | about 15 s |
 | `pretend_runaway.py` | Bridge out: 27's path treated as a pretend runaway; its tree takes 43% of the numbers up to a million and never meets 1's tree (notes section 43) | 43 | about 5 s |
 | `pioneer_climbs.py` | Pioneer climbs never share a value, and how often a pioneer's descent lands on another pioneer's climb (notes section 44) | 44 | about 30 s |
+| `shadow_breaks.py` | Shadows of the negative cycles: finite lifetime, the conversion law, and binary against ternary agreement along paths to the tide (notes section 45) | 45 | about 20 s |
+| `run_chain.py` | The run chain: the run equation and the rules for the odd cofactors m (mod 4, mod 3, last ternary digits), and the runs of 27 (notes section 45) | 45 | a few seconds |

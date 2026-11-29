@@ -891,3 +891,25 @@ Mountain tops and declines organize the numbers with a peak, which are settled o
 3. Runaways, wide open: a rule about one forward path using something true of positive numbers and false of negative ones (digits ending in zeros so every shadow breaks off; the +1s only pushing up). Known directions: Lagarias's periodicity conjecture, Furstenberg's ×2 ×3 rigidity, Senge–Straus and Stewart ("two miracles cannot happen at once"). None has been turned into a proof by anyone.
 
 **How cornered.** In the same corner as the field, with sharper walls: every path tried reduces either to control of 2^k against 3^u (cycles, paradoxes) or to a forward argument about one path (runaways). The suggested next aim is the runaway door through the shadows: show that a positive number's shadow of −1, −5 or −17 must break off, and that after each break it cannot land where a long enough new shadow starts.
+
+## 45. Breaking the shadows, and the run chain (Nov 29)
+
+Labels as marked. Scripts: `scripts/collatz/shadow_breaks.py` (about 20 s) and `scripts/collatz/run_chain.py` (a few seconds). Uses the one-digit step (odd x to (3x + 1)/2, even x to x/2), in which the cycles are −1; −5, −7, −10; and the eleven-step cycle of −17. The shadow idea itself is the standard 2-adic picture (Terras; Lagarias's 2-adic extension): numbers agreeing in their last binary digits take the same steps, so positive numbers close to a negative cycle copy it for a while. Section 31 named it.
+
+**1. Every shadow of a positive number is finite (proved; checked for every number below 200,000 against every member of the three cycles).** A number follows a cycle member's steps for exactly as many steps as the binary digits in which they agree, the 2-adic valuation of their difference, and then takes the opposite step. A positive number is never equal to a negative one, so the agreement is at most the number of binary digits of (number + size of the member). So one shadow lifts a number at most to the power 1.585 of where it started (−1), 1.057 (−5) or 1.009 (−17). No single shadow carries a number away; a runaway would need endlessly many.
+
+**2. The conversion law (proved; checked below 100,000).** If the number minus the cycle member is 2^d times an odd m, then after the d steps of the shadow, the number minus the cycle's new member is 3^(odd steps) times the same m. Binary agreement is spent and turned into ternary agreement; at the break the number is close to the cycle in base 3 and differs from it in its last binary digit. This is the peak signature of section 26, for all three cycles.
+
+**3. No local wall between a ternary and a binary agreement (measured; bridge out).** The hope was that right after a break, being close to a cycle in base 3, the number could not also be close to a cycle in many binary digits, so long shadows could not follow each other. Along every path to the tide from odd starts below 1,000,000, both agreements are sometimes large at the same step: 13,031 (on the path of 703 and others) agrees with negative-cycle members in 8 binary and 8 ternary digits at once; cases thin out quickly (the largest seen is 13 and 13) but there is no wall. A "two miracles" law would have to come from size, as section 36 found, not from low digits.
+
+**4. The run chain (proved; checked on every run link along every path from odd starts below 20,000, 153,005 links).** Split a path into runs of the shadow of −1. An odd x with x + 1 = 2^d · m (m odd) climbs d odd steps to 3^d · m − 1, then halves h times to the next odd number x′, with x′ + 1 = 2^(d′) · m′. Then:
+- **The run equation:** 2^(h + d′) · m′ = 3^d · m + 2^h − 1.
+- **The drop is read from m:** there are at least two halvings exactly when m leaves remainder 1 (d even) or 3 (d odd) on division by 4.
+- **The next m on division by 3:** m′ is a multiple of 3 when h is even; when h is odd, m′ leaves remainder 1 if d′ is odd and 2 if d′ is even. (The base-3 law of section 35, in run form.)
+- **A run fixes the next m's last ternary digits:** the last d base-3 digits of m′ are fixed by h and d′ alone, whatever m was: m′ ≡ (2^h − 1) / 2^(h + d′) modulo 3^d. A long run hands the next run a rigid ternary ending of the same length.
+
+Proofs: the run equation is the arithmetic of the climb and the drop; the other three read it modulo 4, 3 and 3^d.
+
+The runs of 27 (x, run length d, cofactor m, halvings h): 27 (2, 7, 1), 31 (5, 1, 1), 121 (1, 61, 1), 91 (2, 23, 1), 103 (3, 13, 1), 175 (4, 11, 1), 445 (1, 223, 2), 167 (3, 21, 1), 283 (2, 71, 1), 319 (6, 5, 2), 911 (4, 57, 3), 577 (1, 289, 1), …
+
+**What a runaway would be, in these terms.** An endless chain of run equations with overall growth, in which every long run forces the next cofactor's ternary ending while the next run's length is read from that cofactor's binary ending. Both endings are exact; what is not yet known is a law tying them through the size of m.
