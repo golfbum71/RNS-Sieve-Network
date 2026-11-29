@@ -74,6 +74,8 @@ import RNSSolutions.ResidueReduction
 import RNSSolutions.FieldSizeTimes
 import RNSSolutions.TightFromBlockedRun
 import RNSSolutions.GoldbachStacks
+import RNSSolutions.CollatzHub
+import RNSSolutions.TerrasStoppingTime
 
 /-!
 # Assembling the network
@@ -758,3 +760,27 @@ theorem RNS.GoldbachStacks.wheels_no_gap_holds : RNS.GoldbachStacks.wheels_no_ga
   RNS.GoldbachStacks.wheels_no_gap_step RNS.CRT.crt_map_bijective_holds
 
 #print axioms RNS.GoldbachStacks.wheels_no_gap_holds
+
+/-- `CollatzHub` → `TerrasStoppingTime`: every shape has an ending. -/
+theorem RNS.TerrasStoppingTime.shape_realized_holds : RNS.TerrasStoppingTime.shape_realized :=
+  RNS.TerrasStoppingTime.shape_realized_step RNS.CollatzHub.ending_decides_holds
+    RNS.CollatzHub.fork_rules_holds
+
+/-- `CollatzHub` → `TerrasStoppingTime`: the values of the coefficient stopping time. -/
+theorem RNS.TerrasStoppingTime.terras_values_holds : RNS.TerrasStoppingTime.terras_values :=
+  RNS.TerrasStoppingTime.terras_values_step RNS.CollatzHub.ending_decides_holds
+    RNS.CollatzHub.fork_rules_holds
+
+/-- `CollatzHub` → `TerrasStoppingTime`: fixed on the residue class modulo `2^k`. -/
+theorem RNS.TerrasStoppingTime.coeff_stop_coset_holds : RNS.TerrasStoppingTime.coeff_stop_coset :=
+  RNS.TerrasStoppingTime.coeff_stop_coset_step RNS.CollatzHub.ending_decides_holds
+
+/-- `CollatzHub` → `TerrasStoppingTime`: the coefficient stopping time comes first. -/
+theorem RNS.TerrasStoppingTime.coeff_stop_le_stop_holds :
+    RNS.TerrasStoppingTime.coeff_stop_le_stop :=
+  RNS.TerrasStoppingTime.coeff_stop_le_stop_step RNS.CollatzHub.syr_landing_holds
+
+#print axioms RNS.TerrasStoppingTime.shape_realized_holds
+#print axioms RNS.TerrasStoppingTime.terras_values_holds
+#print axioms RNS.TerrasStoppingTime.coeff_stop_coset_holds
+#print axioms RNS.TerrasStoppingTime.coeff_stop_le_stop_holds

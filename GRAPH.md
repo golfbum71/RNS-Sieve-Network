@@ -8,7 +8,7 @@ For each claim the network records what it says, what other claims it rests
 on, and how it is justified. You can read off what any result depends on
 without opening a single proof.
 
-**Where things stand:** 106 of 125 nodes are built, holding 391 claims: 384 proved in Lean and 7 cited from a published paper. They are joined by 202 arrows, each a Lean-checked step. Of the other 19 nodes, drawn dashed or purple, 1 is proved in the original source files but not yet restated here; 6 are planned citations of published results; 9 are new work, stated or scoped but not yet proved; 3 are outside sources, proved in Lean in other projects and cited here.
+**Where things stand:** 107 of 126 nodes are built, holding 395 claims: 384 proved in Lean, 4 with a proof drafted but not yet built and 7 cited from a published paper. They are joined by 208 arrows, each a Lean-checked step. Of the other 19 nodes, drawn dashed or purple, 1 is proved in the original source files but not yet restated here; 6 are planned citations of published results; 9 are new work, stated or scoped but not yet proved; 3 are outside sources, proved in Lean in other projects and cited here.
 
 ## How to read the graph
 
@@ -44,7 +44,7 @@ The families and how they lean on each other (thick arrow: a Lean-checked step c
 
 ```mermaid
 graph LR
-  g1["<b>Foundations: wheels, cycles and columns</b><br/>17 built, 0 planned or outside"]
+  g1["<b>Foundations: wheels, cycles and columns</b><br/>18 built, 0 planned or outside"]
   g2["<b>Patterns, admissibility and the Hardy-Littlewood constants</b><br/>16 built, 0 planned or outside"]
   g3["<b>How survivors spread across the cycle</b><br/>12 built, 1 planned or outside"]
   g4["<b>Gaps between survivors and between primes</b><br/>15 built, 5 planned or outside"]
@@ -85,7 +85,7 @@ graph LR
 
 ### Foundations: wheels, cycles and columns
 
-Nodes: [`Wheel6`](docs/nodes/Wheel6.md), [`CRT`](docs/nodes/CRT.md), [`SquareRootShield`](docs/nodes/SquareRootShield.md), [`SurvivorCount`](docs/nodes/SurvivorCount.md), [`Pruning`](docs/nodes/Pruning.md), [`WheelOrder`](docs/nodes/WheelOrder.md), [`ShieldCertificates`](docs/nodes/ShieldCertificates.md), [`Infinitude`](docs/nodes/Infinitude.md), [`ColumnStructure`](docs/nodes/ColumnStructure.md), [`DirichletColumns`](docs/nodes/DirichletColumns.md), [`ColumnAction`](docs/nodes/ColumnAction.md), [`BonseCeiling`](docs/nodes/BonseCeiling.md), [`Schatunowsky`](docs/nodes/Schatunowsky.md), [`FortunateCeiling`](docs/nodes/FortunateCeiling.md), [`RandomRotation`](docs/nodes/RandomRotation.md), [`PigeonholeWheel`](docs/nodes/PigeonholeWheel.md), [`CollatzHub`](docs/nodes/CollatzHub.md).
+Nodes: [`Wheel6`](docs/nodes/Wheel6.md), [`CRT`](docs/nodes/CRT.md), [`SquareRootShield`](docs/nodes/SquareRootShield.md), [`SurvivorCount`](docs/nodes/SurvivorCount.md), [`Pruning`](docs/nodes/Pruning.md), [`WheelOrder`](docs/nodes/WheelOrder.md), [`ShieldCertificates`](docs/nodes/ShieldCertificates.md), [`Infinitude`](docs/nodes/Infinitude.md), [`ColumnStructure`](docs/nodes/ColumnStructure.md), [`DirichletColumns`](docs/nodes/DirichletColumns.md), [`ColumnAction`](docs/nodes/ColumnAction.md), [`BonseCeiling`](docs/nodes/BonseCeiling.md), [`Schatunowsky`](docs/nodes/Schatunowsky.md), [`FortunateCeiling`](docs/nodes/FortunateCeiling.md), [`RandomRotation`](docs/nodes/RandomRotation.md), [`PigeonholeWheel`](docs/nodes/PigeonholeWheel.md), [`CollatzHub`](docs/nodes/CollatzHub.md), [`TerrasStoppingTime`](docs/nodes/TerrasStoppingTime.md).
 
 ```mermaid
 graph LR
@@ -231,47 +231,53 @@ graph LR
     c107["terras_certificate"]
     c108["terras_needs_long_trip"]
   end
-  subgraph s18["6. SingularSeries (in Patterns, admissibility and the Hardy-Littlewood constants)"]
-    c109["local_density_factorization"]
+  subgraph s18["<b>130. TerrasStoppingTime — Terras's coefficient stopping time</b>"]
+    c109["shape_realized"]
+    c110["terras_values"]
+    c111["coeff_stop_coset"]
+    c112["coeff_stop_le_stop"]
   end
-  subgraph s19["18. SophieGermainWheel (in Sophie Germain primes)"]
-    c110["sophie_germain_mod_six"]
-    c111["sophie_germain_last_digit"]
+  subgraph s19["6. SingularSeries (in Patterns, admissibility and the Hardy-Littlewood constants)"]
+    c113["local_density_factorization"]
   end
-  subgraph s20["19. GapTracks (in Gaps between survivors and between primes)"]
-    c112["twin_prime_mod_six"]
-    c113["cousin_prime_mod_six"]
-    c114["prime_gap_forbidden_four_from_six_minus_one"]
-    c115["prime_gap_forbidden_two_from_six_plus_one"]
-    c116["prime_gap_same_track_of_six_dvd"]
+  subgraph s20["18. SophieGermainWheel (in Sophie Germain primes)"]
+    c114["sophie_germain_mod_six"]
+    c115["sophie_germain_last_digit"]
   end
-  subgraph s21["26. ShareBounds (in Survivor shares and analytic inputs)"]
-    c117["survivor_share_le_inv_log"]
-    c118["twin_share_le_two_inv_log_sq"]
+  subgraph s21["19. GapTracks (in Gaps between survivors and between primes)"]
+    c116["twin_prime_mod_six"]
+    c117["cousin_prime_mod_six"]
+    c118["prime_gap_forbidden_four_from_six_minus_one"]
+    c119["prime_gap_forbidden_two_from_six_plus_one"]
+    c120["prime_gap_same_track_of_six_dvd"]
   end
-  subgraph s22["27. TwinShare (in Patterns, admissibility and the Hardy-Littlewood constants)"]
-    c119["twin_share_eq_prod"]
+  subgraph s22["26. ShareBounds (in Survivor shares and analytic inputs)"]
+    c121["survivor_share_le_inv_log"]
+    c122["twin_share_le_two_inv_log_sq"]
   end
-  subgraph s23["30. BlockingRuns (in Gaps between survivors and between primes)"]
-    c120["blocked_run_is_shift"]
+  subgraph s23["27. TwinShare (in Patterns, admissibility and the Hardy-Littlewood constants)"]
+    c123["twin_share_eq_prod"]
   end
-  subgraph s24["64. ShareAsymptotics (in Survivor shares and analytic inputs)"]
-    c121["survivor_share_asymptotic"]
-    c122["twin_share_asymptotic"]
-    c123["twin_share_asymptotic_classical"]
+  subgraph s24["30. BlockingRuns (in Gaps between survivors and between primes)"]
+    c124["blocked_run_is_shift"]
   end
-  subgraph s25["69. BrunAnalytic (in Sieve methods)"]
-    c124["twin_product_bound"]
+  subgraph s25["64. ShareAsymptotics (in Survivor shares and analytic inputs)"]
+    c125["survivor_share_asymptotic"]
+    c126["twin_share_asymptotic"]
+    c127["twin_share_asymptotic_classical"]
   end
-  subgraph s26["82. RailBrunTitchmarsh (in Sieve methods)"]
+  subgraph s26["69. BrunAnalytic (in Sieve methods)"]
+    c128["twin_product_bound"]
+  end
+  subgraph s27["82. RailBrunTitchmarsh (in Sieve methods)"]
     p1["<i>proved in Lean</i>"]
   end
-  subgraph s27["128. GoldbachStacks (in Gaps between survivors and between primes)"]
-    c125["wheels_no_gap"]
+  subgraph s28["128. GoldbachStacks (in Gaps between survivors and between primes)"]
+    c129["wheels_no_gap"]
   end
   c2 ==> c4
   c2 ==> c6
-  c6 ==> c109
+  c6 ==> c113
   c6 ==> c7
   c3 ==> c11
   c3 ==> c13
@@ -282,31 +288,37 @@ graph LR
   c3 ==> c21
   c1 ==> c29
   c1 ==> c30
-  c1 ==> c110
-  c9 ==> c111
-  c1 ==> c112
-  c1 ==> c113
   c1 ==> c114
-  c1 ==> c115
+  c9 ==> c115
   c1 ==> c116
-  c6 ==> c117
-  c4 ==> c118
-  c6 ==> c118
-  c4 ==> c119
-  c6 ==> c119
-  c2 ==> c120
+  c1 ==> c117
+  c1 ==> c118
+  c1 ==> c119
+  c1 ==> c120
   c6 ==> c121
+  c4 ==> c122
   c6 ==> c122
+  c4 ==> c123
   c6 ==> c123
-  c4 ==> c124
+  c2 ==> c124
+  c6 ==> c125
+  c6 ==> c126
+  c6 ==> c127
+  c4 ==> c128
   c36 ==> c39
   c20 ==> c41
   c20 ==> c48
   c20 ==> c49
-  s1 -.-> s26
+  s1 -.-> s27
   c2 ==> c54
   c6 ==> c55
-  c2 ==> c125
+  c2 ==> c129
+  c103 ==> c109
+  c104 ==> c109
+  c103 ==> c110
+  c104 ==> c110
+  c103 ==> c111
+  c105 ==> c112
   classDef verified fill:#dafbe1,stroke:#1a7f37,color:#1f2328;
   classDef conditional_built fill:#dafbe1,stroke:#9a6700,color:#1f2328,stroke-width:2px;
   classDef cited_built fill:#ddf4ff,stroke:#0969da,color:#1f2328;
@@ -318,7 +330,8 @@ graph LR
   classDef external fill:#fbefff,stroke:#8250df,color:#1f2328;
   classDef openconj fill:#fff8c5,stroke:#9a6700,color:#1f2328;
   classDef stub fill:#f6f8fa,stroke:#d0d7de,color:#57606a;
-  class c1,c2,c3,c4,c5,c6,c7,c8,c9,c10,c11,c12,c13,c14,c15,c16,c17,c18,c19,c20,c21,c22,c23,c24,c25,c26,c27,c28,c29,c30,c31,c32,c33,c34,c35,c36,c37,c38,c39,c40,c41,c42,c43,c44,c45,c46,c47,c48,c49,c50,c51,c52,c53,c54,c55,c56,c57,c58,c59,c60,c61,c62,c63,c64,c65,c66,c67,c68,c69,c70,c71,c72,c73,c74,c75,c76,c77,c78,c79,c80,c81,c82,c83,c84,c85,c86,c87,c88,c89,c90,c91,c92,c93,c94,c95,c96,c97,c98,c99,c100,c101,c102,c103,c104,c105,c106,c107,c108,c109,c110,c111,c112,c113,c114,c115,c116,c117,c118,c119,c120,c121,c122,c123,c124,c125 verified;
+  class c1,c2,c3,c4,c5,c6,c7,c8,c9,c10,c11,c12,c13,c14,c15,c16,c17,c18,c19,c20,c21,c22,c23,c24,c25,c26,c27,c28,c29,c30,c31,c32,c33,c34,c35,c36,c37,c38,c39,c40,c41,c42,c43,c44,c45,c46,c47,c48,c49,c50,c51,c52,c53,c54,c55,c56,c57,c58,c59,c60,c61,c62,c63,c64,c65,c66,c67,c68,c69,c70,c71,c72,c73,c74,c75,c76,c77,c78,c79,c80,c81,c82,c83,c84,c85,c86,c87,c88,c89,c90,c91,c92,c93,c94,c95,c96,c97,c98,c99,c100,c101,c102,c103,c104,c105,c106,c107,c108,c113,c114,c115,c116,c117,c118,c119,c120,c121,c122,c123,c124,c125,c126,c127,c128,c129 verified;
+  class c109,c110,c111,c112 draft;
   class p1 stub;
   click c1 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/Wheel6.md#prime_gt_three_is_candidate" _blank
   click c2 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/CRT.md#crt_map_bijective" _blank
@@ -326,7 +339,7 @@ graph LR
   click c4 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/SurvivorCount.md#twin_survivor_count" _blank
   click c5 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/SurvivorCount.md#local_survivor_count" _blank
   click c6 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/SurvivorCount.md#general_survivor_count" _blank
-  click c109 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/SingularSeries.md#local_density_factorization" _blank
+  click c113 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/SingularSeries.md#local_density_factorization" _blank
   click c7 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/Pruning.md#valid_starting_residues_card_formula" _blank
   click c8 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/WheelOrder.md#wheel_marginal_new_formula" _blank
   click c9 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/WheelOrder.md#prime_gt_five_digit_ok" _blank
@@ -355,23 +368,23 @@ graph LR
   click c32 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/DirichletColumns.md#col_plus_primes_infinite" _blank
   click c33 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/DirichletColumns.md#col_minus_primes_unbounded" _blank
   click c34 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/DirichletColumns.md#col_plus_primes_unbounded" _blank
-  click c110 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/SophieGermainWheel.md#sophie_germain_mod_six" _blank
-  click c111 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/SophieGermainWheel.md#sophie_germain_last_digit" _blank
-  click c112 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/GapTracks.md#twin_prime_mod_six" _blank
-  click c113 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/GapTracks.md#cousin_prime_mod_six" _blank
-  click c114 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/GapTracks.md#prime_gap_forbidden_four_from_six_minus_one" _blank
-  click c115 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/GapTracks.md#prime_gap_forbidden_two_from_six_plus_one" _blank
-  click c116 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/GapTracks.md#prime_gap_same_track_of_six_dvd" _blank
+  click c114 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/SophieGermainWheel.md#sophie_germain_mod_six" _blank
+  click c115 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/SophieGermainWheel.md#sophie_germain_last_digit" _blank
+  click c116 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/GapTracks.md#twin_prime_mod_six" _blank
+  click c117 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/GapTracks.md#cousin_prime_mod_six" _blank
+  click c118 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/GapTracks.md#prime_gap_forbidden_four_from_six_minus_one" _blank
+  click c119 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/GapTracks.md#prime_gap_forbidden_two_from_six_plus_one" _blank
+  click c120 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/GapTracks.md#prime_gap_same_track_of_six_dvd" _blank
   click c35 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/ColumnAction.md#column_action" _blank
-  click c117 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/ShareBounds.md#survivor_share_le_inv_log" _blank
-  click c118 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/ShareBounds.md#twin_share_le_two_inv_log_sq" _blank
-  click c119 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/TwinShare.md#twin_share_eq_prod" _blank
-  click c120 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/BlockingRuns.md#blocked_run_is_shift" _blank
-  click c121 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/ShareAsymptotics.md#survivor_share_asymptotic" _blank
-  click c122 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/ShareAsymptotics.md#twin_share_asymptotic" _blank
-  click c123 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/ShareAsymptotics.md#twin_share_asymptotic_classical" _blank
+  click c121 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/ShareBounds.md#survivor_share_le_inv_log" _blank
+  click c122 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/ShareBounds.md#twin_share_le_two_inv_log_sq" _blank
+  click c123 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/TwinShare.md#twin_share_eq_prod" _blank
+  click c124 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/BlockingRuns.md#blocked_run_is_shift" _blank
+  click c125 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/ShareAsymptotics.md#survivor_share_asymptotic" _blank
+  click c126 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/ShareAsymptotics.md#twin_share_asymptotic" _blank
+  click c127 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/ShareAsymptotics.md#twin_share_asymptotic_classical" _blank
   click c36 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/BonseCeiling.md#ceiling_inside_cycle" _blank
-  click c124 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/BrunAnalytic.md#twin_product_bound" _blank
+  click c128 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/BrunAnalytic.md#twin_product_bound" _blank
   click c37 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/Schatunowsky.md#ceiling_forces_wheels" _blank
   click c38 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/Schatunowsky.md#thirty_survivors_all_prime" _blank
   click c39 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/Schatunowsky.md#schatunowsky_bound" _blank
@@ -396,7 +409,7 @@ graph LR
   click c57 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/PigeonholeWheel.md#open_copies" _blank
   click c58 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/PigeonholeWheel.md#two_survivors_persist" _blank
   click c59 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/PigeonholeWheel.md#pigeonhole_primes_unbounded" _blank
-  click c125 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/GoldbachStacks.md#wheels_no_gap" _blank
+  click c129 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/GoldbachStacks.md#wheels_no_gap" _blank
   click c60 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/CollatzHub.md#hub_step_tracks_collatz" _blank
   click c61 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/CollatzHub.md#run_formula" _blank
   click c62 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/CollatzHub.md#exit_pairing" _blank
@@ -446,6 +459,10 @@ graph LR
   click c106 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/CollatzHub.md#offset_third" _blank
   click c107 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/CollatzHub.md#terras_certificate" _blank
   click c108 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/CollatzHub.md#terras_needs_long_trip" _blank
+  click c109 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/TerrasStoppingTime.md#shape_realized" _blank
+  click c110 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/TerrasStoppingTime.md#terras_values" _blank
+  click c111 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/TerrasStoppingTime.md#coeff_stop_coset" _blank
+  click c112 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/TerrasStoppingTime.md#coeff_stop_le_stop" _blank
 ```
 
 ### Patterns, admissibility and the Hardy-Littlewood constants
@@ -2519,12 +2536,19 @@ The results nothing else builds on, each with everything beneath it.
 - [`CollatzHub.hub_base6`](docs/nodes/CollatzHub.md#hub_base6) — proved in Lean
 - [`CollatzHub.n_register`](docs/nodes/CollatzHub.md#n_register) — proved in Lean
 - [`CollatzHub.syr_carry`](docs/nodes/CollatzHub.md#syr_carry) — proved in Lean
-- [`CollatzHub.ending_decides`](docs/nodes/CollatzHub.md#ending_decides) — proved in Lean
-- [`CollatzHub.fork_rules`](docs/nodes/CollatzHub.md#fork_rules) — proved in Lean
-- [`CollatzHub.syr_landing`](docs/nodes/CollatzHub.md#syr_landing) — proved in Lean
 - [`CollatzHub.offset_third`](docs/nodes/CollatzHub.md#offset_third) — proved in Lean
 - [`CollatzHub.terras_certificate`](docs/nodes/CollatzHub.md#terras_certificate) — proved in Lean
 - [`CollatzHub.terras_needs_long_trip`](docs/nodes/CollatzHub.md#terras_needs_long_trip) — proved in Lean
+- [`TerrasStoppingTime.shape_realized`](docs/nodes/TerrasStoppingTime.md#shape_realized) — proof drafted, not yet built
+  - [`CollatzHub.ending_decides`](docs/nodes/CollatzHub.md#ending_decides) — proved in Lean
+  - [`CollatzHub.fork_rules`](docs/nodes/CollatzHub.md#fork_rules) — proved in Lean
+- [`TerrasStoppingTime.terras_values`](docs/nodes/TerrasStoppingTime.md#terras_values) — proof drafted, not yet built
+  - [`CollatzHub.ending_decides`](docs/nodes/CollatzHub.md#ending_decides) — proved in Lean
+  - [`CollatzHub.fork_rules`](docs/nodes/CollatzHub.md#fork_rules) — proved in Lean
+- [`TerrasStoppingTime.coeff_stop_coset`](docs/nodes/TerrasStoppingTime.md#coeff_stop_coset) — proof drafted, not yet built
+  - [`CollatzHub.ending_decides`](docs/nodes/CollatzHub.md#ending_decides) — proved in Lean
+- [`TerrasStoppingTime.coeff_stop_le_stop`](docs/nodes/TerrasStoppingTime.md#coeff_stop_le_stop) — proof drafted, not yet built
+  - [`CollatzHub.syr_landing`](docs/nodes/CollatzHub.md#syr_landing) — proved in Lean
 
 ## What the network takes on trust
 
@@ -2967,6 +2991,9 @@ Nodes that apply the RNS to published work: proven results, cited theorems, or s
   - [Lagarias, The 3x+1 problem: an overview (2021)](https://arxiv.org/abs/2111.02635) — survey of the standard tools this node's structure matches (accelerated maps, residue classes, inverse trees); the fair-block identity is the exact form of the average-ratio-one fact used there
   - [Lagarias and Weiss, The 3x+1 problem: two stochastic models (Ann. Appl. Probab. 1992)](https://doi.org/10.1214/aoap/1177005779) — models the backward tree modulo powers of 3; the ladder cycle and pairing_is_ladder are exact facts about that tree
   - [The Collatz map from the 6n-2 hub, session notes (docs/COLLATZ_NOTES.md)](https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/COLLATZ_NOTES.md) — project notes recording everything the session found, each item marked proved (a claim of this node), measured (with the script in scripts/collatz/ that reproduces it) or heuristic, and where each idea meets the literature
+- [`TerrasStoppingTime`](docs/nodes/TerrasStoppingTime.md)
+  - [Terras, A stopping time problem on the positive integers, Acta Arithmetica 30 (1976), 241-252](https://eudml.org/doc/205476) — the source of every claim in this node (Theorem 1.2, Proposition 1.6, Proposition 1.8, Theorem 2.1, Corollary 2.5, Conjecture 2.9); the proofs here are new Lean proofs built on CollatzHub's one-digit step
+  - [Collatz-Map-Basics (rwst), Lean formalization including Terras's Theorem 1.2](https://github.com/rwst/Collatz-Map-Basics) — outside Lean project that already proves Terras's periodicity theorem (terras_periodicity) in its own vocabulary; not a dependency, credited as earlier work
 
 ## Node index
 
@@ -3097,3 +3124,4 @@ Nodes that apply the RNS to published work: proven results, cited theorems, or s
 | 127 | [`TightFromBlockedRun`](docs/nodes/TightFromBlockedRun.md) | a run of blocked numbers makes a tight lonely runner | proved in Lean |
 | 128 | [`GoldbachStacks`](docs/nodes/GoldbachStacks.md) | Goldbach's conjecture as a building problem with prime stacks | proved in Lean |
 | 129 | [`CollatzHub`](docs/nodes/CollatzHub.md) | the Collatz map seen from the 6n-2 hub | proved in Lean |
+| 130 | [`TerrasStoppingTime`](docs/nodes/TerrasStoppingTime.md) | Terras's coefficient stopping time | proof drafted, not yet built |

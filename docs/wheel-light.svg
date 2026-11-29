@@ -97,6 +97,7 @@
 <path d="M40.4,-246.7 C48.1,-294.1 188.7,230.7 219.1,267.8" fill="none" stroke="#8c959f" stroke-width="1.3" opacity="0.55"/>
 <path d="M40.4,-246.7 C55.9,-341.5 49.4,-342.5 63.2,-437.5" fill="none" stroke="#8c959f" stroke-width="1.3" opacity="0.55"/>
 <path d="M40.4,-246.7 C48.1,-294.1 55.0,-292.9 63.9,-340.1" fill="none" stroke="#8c959f" stroke-width="1.3" opacity="0.55"/>
+<path d="M158.4,-193.4 C188.8,-230.6 194.1,-226.1 225.4,-262.5" fill="none" stroke="#8c959f" stroke-width="1.3" opacity="0.55"/>
 <path d="M-185.8,-167.3 C-221.5,-199.4 -214.9,-206.5 -249.5,-239.8" fill="none" stroke="#8c959f" stroke-width="1.3" opacity="0.45" stroke-dasharray="4 4"/>
 <path d="M-58.1,-243.2 C-69.2,-289.8 -69.2,-289.8 -80.4,-336.5" fill="none" stroke="#8c959f" stroke-width="1.3" opacity="0.55"/>
 <path d="M-440.8,31.9 C-488.7,35.3 -490.0,5.7 -538.0,6.2" fill="none" stroke="#8c959f" stroke-width="1.3" opacity="0.45" stroke-dasharray="4 4"/>
@@ -288,6 +289,7 @@
 <g transform="translate(-80.4,-336.5)"><circle r="8" fill="#dafbe1" stroke="#1a7f37" stroke-width="2"/><text transform="rotate(436.6)" font-size="13" fill="#1f2328" dominant-baseline="central" text-anchor="end"><tspan x="-15" dy="-0.55em">TightFrom</tspan><tspan x="-15" dy="1.1em">BlockedRun</tspan></text></g>
 <g transform="translate(219.1,267.8)"><circle r="8" fill="#dafbe1" stroke="#1a7f37" stroke-width="2"/><text transform="rotate(50.7)" font-size="13" fill="#1f2328" dominant-baseline="central" text-anchor="start"><tspan x="15" dy="-0.55em">Goldbach</tspan><tspan x="15" dy="1.1em">Stacks</tspan></text></g>
 <g transform="translate(158.4,-193.4)"><circle r="8" fill="#dafbe1" stroke="#1a7f37" stroke-width="2"/><text transform="rotate(-50.7)" font-size="13" fill="#1f2328" dominant-baseline="central" text-anchor="start"><tspan x="15" dy="0">CollatzHub</tspan></text></g>
+<g transform="translate(225.4,-262.5)"><circle r="8" fill="#ffffff" stroke="#1a7f37" stroke-width="2" stroke-dasharray="2 2"/><text transform="rotate(-49.4)" font-size="13" fill="#1f2328" dominant-baseline="central" text-anchor="start"><tspan x="15" dy="-0.55em">Terras</tspan><tspan x="15" dy="1.1em">StoppingTime</tspan></text></g>
 <circle r="125" fill="#f3f0e8" stroke="#a39e8f" stroke-width="1.5"/>
 <text y="-26" font-size="22" font-weight="650" fill="#1f2328" text-anchor="middle">The RNS wheel</text>
 <text y="4" font-size="13" font-weight="400" fill="#57606a" text-anchor="middle">primorial modulus · CRT</text>

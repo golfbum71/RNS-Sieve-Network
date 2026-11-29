@@ -949,6 +949,10 @@ def collatz_hub_form : Prop :=
   ∀ n : Nat, 1 ≤ n → ∃ k : Nat, hubIter k n = 1
 ```
 
+## Used by
+
+- [`TerrasStoppingTime`](TerrasStoppingTime.md)
+
 ## Files
 
 - Claims: [`Conclusions.lean`](../../RNSNetwork/Nodes/CollatzHub/Conclusions.lean)
