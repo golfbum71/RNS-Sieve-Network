@@ -129,6 +129,6 @@
 | 127 | [`TightFromBlockedRun`](TightFromBlockedRun.md) | a run of blocked numbers makes a tight lonely runner | proved in Lean |
 | 128 | [`GoldbachStacks`](GoldbachStacks.md) | Goldbach's conjecture as a building problem with prime stacks | proved in Lean |
 | 129 | [`CollatzHub`](CollatzHub.md) | the Collatz map seen from the 6n-2 hub | proved in Lean |
-| 130 | [`TerrasStoppingTime`](TerrasStoppingTime.md) | Terras's coefficient stopping time | proved in Lean |
+| 130 | [`TerrasStoppingTime`](TerrasStoppingTime.md) | Terras's coefficient stopping time | proof drafted, not yet built |
 
 See [`GRAPH.md`](../../GRAPH.md) for the diagrams.

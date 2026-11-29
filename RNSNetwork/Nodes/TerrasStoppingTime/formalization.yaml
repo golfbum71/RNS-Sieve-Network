@@ -21,7 +21,10 @@ node:
     2^(k-1), so the counts 3, 6, 9, 11, 14, ... never occur (Theorem 2.1 and
     Corollary 2.5); the coefficient stopping time is fixed on each residue
     class modulo 2^k (Proposition 1.6); and it never comes after the stopping
-    time (Proposition 1.8). Terras's conjecture that the two stopping times
+    time (Proposition 1.8). Also the finite-block law for paradoxical
+    sequences (Rozier and Terracol): along a residue class modulo 2^j, a
+    pattern whose growth factor is below 1 returns to its start only on an
+    initial block of the class, set by the gap 2^j - 3^u. Terras's conjecture that the two stopping times
     agree from 2 on is stated and never claimed.
 
 conclusions:
@@ -89,6 +92,22 @@ conclusions:
         note: >-
           Lean proof of the step from the imported claim, taken as a named hypothesis; checked by `lake build RNSSolutions` (standard axioms only, 2026-11-29). Recorded as noncompliant only because no Comparator receipt exists yet.
     designated: lean-proof
+  - id: paradox_block
+    declaration: RNS.TerrasStoppingTime.paradox_block
+    summary: "Along a residue class modulo 2^j, a pattern whose growth factor is below 1 comes back up to its start exactly on an initial block of the class: member t qualifies when r + (2^j - 3^u) t is at most where r lands, so there are finitely many."
+    imports:
+      - CollatzHub.v1.syr_carry
+    imports_status: identified  # every input is drawn as an edge
+    justifications:
+      - id: lean-proof
+        kind: lean-draft
+        solution: RNSSolutions/TerrasStoppingTime.lean
+        declaration: RNS.TerrasStoppingTime.paradox_block_step
+        assembled: RNSSolutions/Assemble.lean (RNS.TerrasStoppingTime.paradox_block_holds)
+        note: >-
+          Draft Lean proof of the step from the imported claim, taken as a named
+          hypothesis (2026-11-29); not yet built.
+    designated: lean-proof
 
 open_statements:
   - id: terras_coefficient_conjecture
@@ -111,3 +130,10 @@ sources:
       outside Lean project that already proves Terras's periodicity theorem
       (terras_periodicity) in its own vocabulary; not a dependency, credited
       as earlier work
+  - title: "Rozier and Terracol, Paradoxical behavior in Collatz sequences (arXiv 2502.00948), Discrete Mathematics 349 (2026)"
+    url: https://arxiv.org/abs/2502.00948
+    relationship: >-
+      defines paradoxical sequences and lists the 593 that start at or below
+      4614; the finite-block law here is a direct consequence of the carry law,
+      and the two-climbs reading of their list (COLLATZ_NOTES section 40) is
+      original to this project

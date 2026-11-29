@@ -29,7 +29,11 @@ Stated here, following Terras:
 * `coeff_stop_coset` (his Proposition 1.6): the coefficient stopping time is
   fixed on the whole residue class modulo `2^k`;
 * `coeff_stop_le_stop` (his Proposition 1.8): the coefficient stopping time
-  never comes after the stopping time.
+  never comes after the stopping time;
+* `paradox_block` (the finite-block law for paradoxical sequences, in the sense
+  of Rozier and Terracol): along a residue class modulo `2^j`, a pattern whose
+  growth factor is below 1 comes back up to its start exactly on an initial
+  block of the class, whose length is set by the gap `2^j - 3^(odd steps)`.
 
 His Conjecture 2.9, that the two stopping times agree for every start from 2
 on, is stated and never claimed (`terras_coefficient_conjecture`).
@@ -88,5 +92,16 @@ below its start at the coefficient stopping time. Together with
 no coefficient stopping time there is no stopping time either. Open. -/
 def terras_coefficient_conjecture : Prop :=
   ∀ x k : Nat, 2 ≤ x → IsCoeffStop x k → syr^[k] x < x
+
+/-- **The finite-block law for paradoxical sequences.** Fix an ending `r` and a
+length `j` whose growth factor `3^(odd steps) / 2^j` is below 1. Every number
+`r + 2^j · t` takes the same `j` steps (the carry law), and it comes back up to or
+above its start after those steps exactly when `r + (2^j - 3^(odd steps)) · t` is
+at most the number `r` reaches. So the members where the pattern is paradoxical
+form an initial block of the class, and there are only finitely many of them:
+each next member starts `2^j` higher but lands only `3^(odd steps)` higher. -/
+def paradox_block : Prop :=
+  ∀ j r t : Nat, 3 ^ tOdd r j < 2 ^ j →
+    (r + 2 ^ j * t ≤ syr^[j] (r + 2 ^ j * t) ↔ r + (2 ^ j - 3 ^ tOdd r j) * t ≤ syr^[j] r)
 
 end RNS.TerrasStoppingTime

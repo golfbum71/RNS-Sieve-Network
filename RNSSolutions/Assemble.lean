@@ -780,6 +780,11 @@ theorem RNS.TerrasStoppingTime.coeff_stop_le_stop_holds :
     RNS.TerrasStoppingTime.coeff_stop_le_stop :=
   RNS.TerrasStoppingTime.coeff_stop_le_stop_step RNS.CollatzHub.syr_landing_holds
 
+/-- `CollatzHub` → `TerrasStoppingTime`: the finite-block law for paradoxical sequences. -/
+theorem RNS.TerrasStoppingTime.paradox_block_holds : RNS.TerrasStoppingTime.paradox_block :=
+  RNS.TerrasStoppingTime.paradox_block_step RNS.CollatzHub.syr_carry_holds
+
+#print axioms RNS.TerrasStoppingTime.paradox_block_holds
 #print axioms RNS.TerrasStoppingTime.shape_realized_holds
 #print axioms RNS.TerrasStoppingTime.terras_values_holds
 #print axioms RNS.TerrasStoppingTime.coeff_stop_coset_holds

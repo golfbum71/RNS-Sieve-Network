@@ -28,6 +28,8 @@ Every claim here rests on `CollatzHub` claims, taken as named hypotheses:
   first and then only halvings; `shape_realized` gives a number with that
   shape.
 * `coeff_stop_coset_step` uses `ending_decides`.
+* `paradox_block_step` uses `syr_carry`: the `t`-th member lands `3^u · t`
+  above where `r` lands, so the comparison is linear in `t`.
 * `coeff_stop_le_stop_step` uses `syr_landing`. While the growth factor is
   above 1, the number after `k` steps is at least the factor times the start,
   so it cannot be below the start.
@@ -203,8 +205,16 @@ theorem coeff_stop_le_stop_step (hland : syr_landing) : coeff_stop_le_stop := by
   have h2 : 2 ^ k * x < 3 ^ tOdd x k * x := mul_lt_mul_of_pos_right hgrow hx
   omega
 
+theorem paradox_block_step (hcarry : syr_carry) : paradox_block := by
+  unfold paradox_block
+  intro j r t hgap
+  rw [hcarry j r t, Nat.sub_mul]
+  have hle : 3 ^ tOdd r j * t ≤ 2 ^ j * t := Nat.mul_le_mul_right t hgap.le
+  constructor <;> intro h <;> omega
+
 end RNS.TerrasStoppingTime
 
+#print axioms RNS.TerrasStoppingTime.paradox_block_step
 #print axioms RNS.TerrasStoppingTime.shape_realized_step
 #print axioms RNS.TerrasStoppingTime.terras_values_step
 #print axioms RNS.TerrasStoppingTime.coeff_stop_coset_step
