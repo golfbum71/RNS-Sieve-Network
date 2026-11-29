@@ -928,3 +928,36 @@ So m is pinned modulo its window 2^(h + d′) · 3^(d_prev), and whenever m is b
 **Free information along a path (measured).** Call log2(m) minus log2 of the window the excess bits of a link: positive when m carries information beyond the run numbers around it. 27's path is almost entirely pinned: 13 of its 15 inner links have m below the window, so its long climb is dictated by its run lengths alone. Larger slow numbers carry excess: 626,331 has 64 of its 76 inner links above the window, up to 23.7 excess bits, which shrink as it comes down; once it joins 27's path its links are pinned again.
 
 **In these terms.** A path is steered by its run numbers wherever its cofactors are pinned, and by the excess bits of m elsewhere. A runaway would have to keep producing long runs either from excess bits that never run out or from pinned stretches whose run lengths keep growing. Which of these, if either, can last is the open question restated; no law tying the excess bits to the run lengths is known yet.
+
+## 47. Creases: whole-digit rules in base 2 and base 3, the two clocks, and the order budget (Nov 29)
+
+Labels as marked. Scripts: `scripts/collatz/crease_laws.py`, `scripts/collatz/push_transitions.py`, `scripts/collatz/order_budget.py`. One-digit step throughout (odd x to (3x + 1)/2, even x to x/2). Digits are counted whole: no step adds a fraction of a digit.
+
+**Whole-digit rules (proved; checked for every number below 2,000,000).**
+- *Base 2.* A halving always removes exactly one binary digit. An odd step adds one binary digit or none: one exactly when x is at least (2^(L+1) − 1)/3 (L its binary length), that is, when x lies in the upper two thirds of the range 2^(L−1) to 2^L (leading binary digits at least 1010…, the binary form of 2/3); none when it lies in the lower third.
+- *Base 3.* An odd step adds one ternary digit or none: tripling always adds exactly one, and the halving inside the step takes it back exactly when the leading ternary digit is 1; so one is added exactly when the leading ternary digit is 2. A halving removes one ternary digit or none: one exactly when the leading ternary digit is 1.
+- So each base has one clean crease and one push-or-not, on opposite operations: in base 2 the halving is clean and the odd step decides; in base 3 the tripling is clean and every halving decides. Every push-or-not is decided by where the number sits inside its current power, that is, by its leading digits, while which step comes is decided by its last binary digit.
+- Per step (binary change, ternary change): an odd step gives (+1, +1), (+1, 0), (0, +1) or (0, 0); a halving gives (−1, −1) or (−1, 0). All six occur.
+
+**Over a trip, exactly.** Binary digits at the end = at the start + (odd steps taken from the upper two thirds) − (halvings). Ternary digits at the end = at the start + (odd steps with leading ternary digit 2) − (halvings with leading ternary digit 1).
+
+**Over a run (proved; checked for every odd m up to 4,000 and runs up to 39).** A run of d odd steps from 2^d · m − 1 (m odd, above 1) adds exactly floor(d · log2 3 + f) − d binary digits, where f is the fractional part of log2 m, that is, where m sits between two powers of 2. The run begins with exactly d trailing binary 1s and ends (at 3^d · m − 1) with at least d trailing ternary 2s (section 26's peak signature).
+
+**The two clocks.** Call a number's place inside its current power of 2 its binary clock, and inside its current power of 3 its ternary clock.
+- The binary clock moves only on odd steps; a halving leaves it exactly where it was. Across runs: the fractional part of log2 m′ is that of log2 m + d · log2 3 + log2(1 + (2^h − 1)/(3^d · m)), exactly (the last term is the push of the +1s, always upward; checked on every link from odd starts below 200,000).
+- The ternary clock moves the same amount on every step, odd or halving: tripling-and-halving and halving alone shift it by the same amount, because 3/2 and 1/2 differ by a factor of 3. So the places where ternary digits are gained or kept are set by the start and the number of steps, not by which steps are taken, up to the upward push of the +1s (exactly: by the clock of x + s, s the offset's share of section 39). Without that push, the clock of the start alone predicts the wrap at 95.5% of the 8,043,685 steps of all paths from odd starts below 200,000; the rest are the +1s pushing a wrap earlier.
+
+**Exact transition laws (proved; checked on every step of every path from odd starts below 200,000).**
+1. *No two ternary wraps in a row.* A step that gains a ternary digit (odd step) or keeps one (halving) leaves the number with leading ternary digit 1, so the next step gains none (odd) or loses one (halving).
+2. *No two binary non-pushes in a row among odd steps,* even with halvings between them: a non-push leaves the binary clock in its upper part, and halvings do not move it, so the next odd step pushes.
+Every forbidden transition in the table of `push_transitions.py` is one of these two.
+
+**The order budget (measured).** Every step reads one binary digit, and the step at time t depends only on the last t digits (carries move only upward). So a number with B digits fixes its first B steps, in any pattern (a run of up to B, from 2^B − 1), and over all endings every pattern occurs exactly once: the system neither creates nor destroys supplied order. After step B the steps read digits made by the multiplications by 3. The longest run of odd steps starting after step B, over every odd number with B digits:
+
+| B | 5 | 9 | 11 | 13 | 17 | 19 | 21 |
+|---|---|---|---|---|---|---|---|
+| longest run made later | 6 (27) | 8 (447) | 11 (1,915) | 13 (4,255) | 15 (121,083) | 19 (459,759) | 19 (1,089,799) |
+
+The arithmetic remakes order on about the scale of the number's own length, not beyond it in this range.
+
+**In these terms.** The number is steered from both ends: the last binary digit picks the step, the leading digits decide every whole-digit gain or loss. The ternary clock is blind to the choices; the binary clock ticks only when an odd step is chosen. A runaway needs the binary pushes on odd steps to outnumber the halvings forever, which in whole digits is the 3^u against 2^k balance, now with the exact place of every digit gained or lost.

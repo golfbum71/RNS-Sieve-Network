@@ -65,3 +65,6 @@ the same numbers.
 | `shadow_breaks.py` | Shadows of the negative cycles: finite lifetime, the conversion law, and binary against ternary agreement along paths to the tide (notes section 45) | 45 | about 20 s |
 | `run_chain.py` | The run chain: the run equation and the rules for the odd cofactors m (mod 4, mod 3, last ternary digits), and the runs of 27 (notes section 45) | 45 | a few seconds |
 | `pinned_cofactors.py` | Double pinning of the run cofactors m (binary ending from the run after, ternary ending from the run before) and the excess bits along slow paths (notes section 46) | 46 | a few seconds |
+| `crease_laws.py` | Whole-digit rules for each step in base 2 and base 3, digits added by a run, the clock law, and the two transition laws (notes section 47) | 47 | about 2 min |
+| `push_transitions.py` | Which (kind, binary change, ternary change) step can follow which, along every path (notes section 47) | 47 | about 1 min |
+| `order_budget.py` | The order budget: longest run of odd steps made after a number has read its own digits, for each digit length (notes section 47) | 47 | about 25 s |
