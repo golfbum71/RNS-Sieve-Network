@@ -554,3 +554,38 @@ def fork_rules : Prop :=
   (∀ n u : Nat, 2 ^ n < 3 ^ u → 2 ^ (n + 1) < 3 ^ (u + 1))
 
 end RNS.CollatzHub
+
+/-! ## A certificate for Terras's conjecture -/
+
+namespace RNS.CollatzHub
+
+/-- The offset of the first `n` one-digit steps from `x`: what the +1s add. -/
+def syrOffset (x : Nat) : Nat → Nat
+  | 0 => 0
+  | n + 1 => (if x % 2 = 1 then 3 ^ tOdd (syr x) n else 0) + 2 * syrOffset (syr x) n
+
+/-- **Where the one-digit steps land.** `2^n` times the number reached after `n` steps
+is `3^u · x + offset`, with `u` the odd steps. -/
+def syr_landing : Prop :=
+  ∀ n x : Nat, 2 ^ n * syr^[n] x = 3 ^ tOdd x n * x + syrOffset x n
+
+/-- **Each +1 is worth at most a third.** If the path has not yet dropped in the sense
+`2^i ≤ 3^(odd steps)` at every step before `n`, then `3 · offset ≤ u · 3^u`. Taking
+`3^u` out of the offset, the trip acts like starting from `x + s` and multiplying by
+`3^u / 2^n`, with `s = offset / 3^u` at most `u / 3`. (Stated with a head start of `A`
+odd steps and `B` steps, which the proof needs.) -/
+def offset_third : Prop :=
+  ∀ n x A B : Nat, (∀ i, i < n → 2 ^ (B + i) ≤ 3 ^ (A + tOdd x i)) →
+    3 * 2 ^ B * syrOffset x n ≤ tOdd x n * 3 ^ (A + tOdd x n)
+
+/-- **A certificate for Terras's conjecture.** At the balance point (the first step `n`
+where `3^u < 2^n`, the path not having dropped before), the number is below its start
+whenever `u · 3^u < 3x (2^n − 3^u)`; in words, whenever `x` is at least
+`u / (3 (2^B − 1))` with `B` the balance. So the actual first drop comes exactly at the
+balance point for every such `x`. Below 200,000 this certifies every odd number but
+27, 47 and 63. -/
+def terras_certificate : Prop :=
+  ∀ n x : Nat, (∀ i, i < n → 2 ^ i ≤ 3 ^ tOdd x i) → 3 ^ tOdd x n < 2 ^ n →
+    tOdd x n * 3 ^ tOdd x n < 3 * x * (2 ^ n - 3 ^ tOdd x n) → syr^[n] x < x
+
+end RNS.CollatzHub

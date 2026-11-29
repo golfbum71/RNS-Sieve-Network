@@ -1053,6 +1053,114 @@ theorem fork_rules_holds : fork_rules := by
 
 end RNS.CollatzHub
 
+
+/-! ## A certificate for Terras's conjecture -/
+
+namespace RNS.CollatzHub
+
+private theorem tOdd_succ (x n : Nat) :
+    tOdd x (n + 1) = (if x % 2 = 1 then 1 else 0) + tOdd (syr x) n := rfl
+
+private theorem syrOffset_succ (x n : Nat) : syrOffset x (n + 1) =
+    (if x % 2 = 1 then 3 ^ tOdd (syr x) n else 0) + 2 * syrOffset (syr x) n := rfl
+
+private theorem syr_land (n : Nat) : ∀ x : Nat,
+    2 ^ n * syr^[n] x = 3 ^ tOdd x n * x + syrOffset x n := by
+  induction n with
+  | zero => intro x; simp [tOdd, syrOffset]
+  | succ n ih =>
+    intro x
+    have ih' := ih (syr x)
+    rw [Function.iterate_add_apply, Function.iterate_one]
+    rcases Nat.mod_two_eq_zero_or_one x with h | h
+    · have hne : ¬ x % 2 = 1 := by omega
+      rw [tOdd_succ, syrOffset_succ, if_neg hne, if_neg hne, Nat.zero_add, Nat.zero_add,
+        pow_succ]
+      have hs : syr x = x / 2 := syr_even x h
+      have h2 : x = 2 * (x / 2) := by omega
+      rw [hs] at ih' ⊢
+      calc 2 ^ n * 2 * syr^[n] (x / 2) = 2 * (2 ^ n * syr^[n] (x / 2)) := by ring
+        _ = 2 * (3 ^ tOdd (x / 2) n * (x / 2) + syrOffset (x / 2) n) := by rw [ih']
+        _ = 3 ^ tOdd (x / 2) n * (2 * (x / 2)) + 2 * syrOffset (x / 2) n := by ring
+        _ = 3 ^ tOdd (x / 2) n * x + 2 * syrOffset (x / 2) n := by rw [← h2]
+    · rw [tOdd_succ, syrOffset_succ, if_pos h, if_pos h, pow_succ]
+      have hs : 2 * syr x = 3 * x + 1 := by rw [syr_odd x h]; omega
+      calc 2 ^ n * 2 * syr^[n] (syr x) = 2 * (2 ^ n * syr^[n] (syr x)) := by ring
+        _ = 2 * (3 ^ tOdd (syr x) n * syr x + syrOffset (syr x) n) := by rw [ih']
+        _ = 3 ^ tOdd (syr x) n * (2 * syr x) + 2 * syrOffset (syr x) n := by ring
+        _ = 3 ^ (1 + tOdd (syr x) n) * x + (3 ^ tOdd (syr x) n + 2 * syrOffset (syr x) n) := by
+            rw [hs]; ring
+
+theorem syr_landing_holds : syr_landing := by
+  unfold syr_landing
+  intro n x
+  exact syr_land n x
+
+private theorem third (n : Nat) : ∀ x A B : Nat, (∀ i, i < n → 2 ^ (B + i) ≤ 3 ^ (A + tOdd x i)) →
+    3 * 2 ^ B * syrOffset x n ≤ tOdd x n * 3 ^ (A + tOdd x n) := by
+  induction n with
+  | zero => intro x A B _; simp [syrOffset]
+  | succ n ih =>
+    intro x A B hyp
+    rcases Nat.mod_two_eq_zero_or_one x with h | h
+    · have hne : ¬ x % 2 = 1 := by omega
+      have hyp' : ∀ i, i < n → 2 ^ (B + 1 + i) ≤ 3 ^ (A + tOdd (syr x) i) := by
+        intro i hi
+        have hx := hyp (i + 1) (by omega)
+        rw [tOdd_succ, if_neg hne, Nat.zero_add, show B + (i + 1) = B + 1 + i by omega] at hx
+        exact hx
+      have IH := ih (syr x) A (B + 1) hyp'
+      rw [tOdd_succ, syrOffset_succ, if_neg hne, if_neg hne, Nat.zero_add, Nat.zero_add]
+      calc 3 * 2 ^ B * (2 * syrOffset (syr x) n) = 3 * 2 ^ (B + 1) * syrOffset (syr x) n := by
+            rw [pow_succ]; ring
+        _ ≤ tOdd (syr x) n * 3 ^ (A + tOdd (syr x) n) := IH
+    · have h0 : 2 ^ B ≤ 3 ^ A := by
+        have hx := hyp 0 (by omega)
+        simpa [tOdd] using hx
+      have hyp' : ∀ i, i < n → 2 ^ (B + 1 + i) ≤ 3 ^ (A + 1 + tOdd (syr x) i) := by
+        intro i hi
+        have hx := hyp (i + 1) (by omega)
+        rw [tOdd_succ, if_pos h, show B + (i + 1) = B + 1 + i by omega,
+          show A + (1 + tOdd (syr x) i) = A + 1 + tOdd (syr x) i by omega] at hx
+        exact hx
+      have IH := ih (syr x) (A + 1) (B + 1) hyp'
+      have t1 : 3 * 2 ^ B * 3 ^ tOdd (syr x) n ≤ 3 * 3 ^ A * 3 ^ tOdd (syr x) n :=
+        Nat.mul_le_mul (Nat.mul_le_mul (le_refl 3) h0) (le_refl _)
+      rw [tOdd_succ, syrOffset_succ, if_pos h, if_pos h]
+      calc 3 * 2 ^ B * (3 ^ tOdd (syr x) n + 2 * syrOffset (syr x) n)
+          = 3 * 2 ^ B * 3 ^ tOdd (syr x) n + 3 * 2 ^ (B + 1) * syrOffset (syr x) n := by
+            rw [pow_succ]; ring
+        _ ≤ 3 * 3 ^ A * 3 ^ tOdd (syr x) n +
+              tOdd (syr x) n * 3 ^ (A + 1 + tOdd (syr x) n) := Nat.add_le_add t1 IH
+        _ = (1 + tOdd (syr x) n) * 3 ^ (A + (1 + tOdd (syr x) n)) := by ring
+
+theorem offset_third_holds : offset_third := by
+  unfold offset_third
+  intro n x A B hyp
+  exact third n x A B hyp
+
+theorem terras_certificate_holds : terras_certificate := by
+  unfold terras_certificate
+  intro n x hyp hlt hbig
+  have hland := syr_land n x
+  have hb := third n x 0 0 (by
+    intro i hi
+    simpa using hyp i hi)
+  simp only [Nat.zero_add, pow_zero, mul_one] at hb
+  have hsub : x * (2 ^ n - 3 ^ tOdd x n) = x * 2 ^ n - x * 3 ^ tOdd x n := Nat.mul_sub _ _ _
+  have hle : x * 3 ^ tOdd x n ≤ x * 2 ^ n := Nat.mul_le_mul (le_refl x) hlt.le
+  rw [show 3 * x * (2 ^ n - 3 ^ tOdd x n) = 3 * (x * (2 ^ n - 3 ^ tOdd x n)) by ring, hsub] at hbig
+  have key : 2 ^ n * syr^[n] x < 2 ^ n * x := by
+    rw [hland, show 2 ^ n * x = x * 2 ^ n by ring, show 3 ^ tOdd x n * x = x * 3 ^ tOdd x n by ring]
+    generalize x * 2 ^ n = XP at hbig hle ⊢
+    generalize x * 3 ^ tOdd x n = XQ at hbig hle ⊢
+    generalize tOdd x n * 3 ^ tOdd x n = M at hbig hb
+    generalize syrOffset x n = O at hb ⊢
+    omega
+  exact lt_of_mul_lt_mul_left key (Nat.zero_le _)
+
+end RNS.CollatzHub
+
 #print axioms RNS.CollatzHub.hub_step_tracks_collatz_holds
 #print axioms RNS.CollatzHub.run_formula_holds
 #print axioms RNS.CollatzHub.exit_pairing_holds
@@ -1098,3 +1206,6 @@ end RNS.CollatzHub
 #print axioms RNS.CollatzHub.syr_carry_holds
 #print axioms RNS.CollatzHub.ending_decides_holds
 #print axioms RNS.CollatzHub.fork_rules_holds
+#print axioms RNS.CollatzHub.syr_landing_holds
+#print axioms RNS.CollatzHub.offset_third_holds
+#print axioms RNS.CollatzHub.terras_certificate_holds

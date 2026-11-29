@@ -606,6 +606,42 @@ conclusions:
         declaration: RNS.CollatzHub.fork_rules_holds
         note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-28). Recorded as noncompliant only because no Comparator receipt exists yet."
     designated: lean-proof
+  - id: syr_landing
+    declaration: RNS.CollatzHub.syr_landing
+    summary: "2^n times the number reached after n one-digit steps is 3^u times the start plus the offset."
+    imports: []
+    imports_status: none
+    justifications:
+      - id: lean-proof
+        kind: lean-draft
+        solution: RNSSolutions/CollatzHub.lean
+        declaration: RNS.CollatzHub.syr_landing_holds
+        note: "Draft Lean proof, waiting for the GitHub build."
+    designated: lean-proof
+  - id: offset_third
+    declaration: RNS.CollatzHub.offset_third
+    summary: "Before the balance point each +1 is worth at most a third: 3 times the offset is at most u times 3^u, so the trip acts like starting from x + s with s at most u/3."
+    imports: []
+    imports_status: none
+    justifications:
+      - id: lean-proof
+        kind: lean-draft
+        solution: RNSSolutions/CollatzHub.lean
+        declaration: RNS.CollatzHub.offset_third_holds
+        note: "Draft Lean proof, waiting for the GitHub build."
+    designated: lean-proof
+  - id: terras_certificate
+    declaration: RNS.CollatzHub.terras_certificate
+    summary: "At the balance point the number is below its start whenever u times 3^u is less than 3x(2^n - 3^u): Terras's conjecture holds for every such x."
+    imports: []
+    imports_status: none
+    justifications:
+      - id: lean-proof
+        kind: lean-draft
+        solution: RNSSolutions/CollatzHub.lean
+        declaration: RNS.CollatzHub.terras_certificate_holds
+        note: "Draft Lean proof, waiting for the GitHub build."
+    designated: lean-proof
 
 open_statements:
   - id: collatz_hub_form
