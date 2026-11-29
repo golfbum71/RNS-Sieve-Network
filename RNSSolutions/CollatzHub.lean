@@ -1172,11 +1172,11 @@ theorem terras_needs_long_trip_holds : terras_needs_long_trip := by
   apply terras_certificate_holds n x hyp hlt
   have hG : 0 < 2 ^ n - 3 ^ tOdd x n := by omega
   rcases Nat.eq_zero_or_pos (tOdd x n) with hu | hu
-  · rw [hu]
-    simp only [zero_mul]
-    have hx1 : 0 < x := by
+  · have hx1 : 0 < x := by
       rw [hu, zero_pow (Nat.succ_ne_zero μ), mul_zero] at hx
       omega
+    have h0 : tOdd x n * 3 ^ tOdd x n = 0 := by rw [hu]; simp
+    rw [h0]
     exact Nat.mul_pos (Nat.mul_pos (by norm_num) hx1) hG
   · have hg := gap (tOdd x n) n hu hlt
     have h1 : tOdd x n * 3 ^ tOdd x n ≤
