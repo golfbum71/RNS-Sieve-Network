@@ -100,13 +100,12 @@ conclusions:
     imports_status: identified  # every input is drawn as an edge
     justifications:
       - id: lean-proof
-        kind: lean-draft
+        kind: lean-noncompliant
         solution: RNSSolutions/TerrasStoppingTime.lean
         declaration: RNS.TerrasStoppingTime.paradox_block_step
         assembled: RNSSolutions/Assemble.lean (RNS.TerrasStoppingTime.paradox_block_holds)
         note: >-
-          Draft Lean proof of the step from the imported claim, taken as a named
-          hypothesis (2026-11-29); not yet built.
+          Lean proof of the step from the imported claim, taken as a named hypothesis; checked by `lake build RNSSolutions` (standard axioms only, 2026-11-29). Recorded as noncompliant only because no Comparator receipt exists yet.
     designated: lean-proof
 
 open_statements:
