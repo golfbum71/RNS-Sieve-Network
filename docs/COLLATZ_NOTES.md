@@ -90,13 +90,17 @@ Collatz map, two or three Collatz steps per loop.
   smaller one takes the times-0.75 drop, both land on the same index one loop
   after their runs end. Along a doubling chain the pairs alternate, so every
   even index merges with its half or its double. Example: indices 16 (from 31)
-  and 32 (from 63) both land on 61 (Collatz value 364).
+  and 32 (from 63) both land on 61 (Collatz value 364). Only the merge with the
+  half settles anything: merging with the double ties an index to a larger
+  number, which says nothing (see the soundness test in section 4).
 - **The pair is built into the ladder — Proved** (`pairing_is_ladder`). If a
   ladder rung leaving remainder 1 on division by 3 opens a branch entry x, the
   next rung up is divisible by 3 and opens the run entry 2x. The pair (x, 2x)
   is forced by the ladder's cycle through the remainders on division by 3.
 
 ## 4. The linking sieve (forward from each residue class)
+
+**The soundness test for every rule.** A rule may settle a number only by tying the number's own forward path to a smaller number: the path drops below the start, or it runs into the path of a smaller number. Being reached from a larger number settles nothing; in particular "every number is the half of its double, so it came from a halving" proves nothing, because it is a fact about the double, and an odd number's own next step is 3n + 1, upward. Every rule in this sieve (dropping below the start, entry from two thirds of itself, merging with the half at a run exit, coalescence with a smaller start) passes this test; the code checks "smaller than the start" each time.
 
 `collatz_link_sieve.py` follows whole residue classes of the index forward
 until every member provably drops below its start, or the known bits run out
