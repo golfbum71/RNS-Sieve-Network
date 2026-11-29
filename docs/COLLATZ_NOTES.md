@@ -835,3 +835,17 @@ Label: **proved** (on paper, below); checked by `scripts/collatz/sliver_tides.py
 **Why the negative numbers decide it.** The bound ℓ < 3^u, the only part not given by the carry law, comes from the negative member of the class landing below zero: the same negative side that builds the sliver's shadows (section 31) also caps the sliver's tides.
 
 **Backward.** From a tide L and a pattern, the start is r + 2^k · floor(L / 3^u), so the sliver starts are exactly the ones reached backward from a tide below 3^u. Going backward from the smallest member of each ternary tide class gives each sliver number once.
+
+## 43. Bridge out: a runaway's tree cannot be forced to meet 1's tree by branching (Nov 29)
+
+Label: **proved** (the two facts below); the example is checked by `scripts/collatz/pretend_runaway.py`. Recorded as a path tried and dropped, so it is not tried again.
+
+**The idea.** A runaway would return to the hub 6n−2 after every odd step, and every return brings new backward links (ladder, run entry, branch entry). So a runaway would drag behind it a whole tree of runaways, growing without end, and perhaps it would have to run into the tree that grows back from 1. The two trees can never share a number (every number has exactly one path forward), so a forced meeting would rule runaways out.
+
+**Why it fails: branching never forces a meeting.**
+1. *Backward search cannot find a link.* Every number in a tree's backward growth reaches the tree's root by its one forward path, so it cannot also reach 1 by another route. Going up the hubs only ever adds more of the same tree, however large it gets. Two trees can only be joined at the forward end of a path.
+2. *Size does not help.* The inverse-tree bounds (Krasikov and Lagarias, at least x^0.84 numbers below x reach a given target) hold for every target not divisible by 3, so a runaway's tree would be at least that large too, and two trees of that size fit side by side among the x numbers below x. On the negative numbers the same hub rules hold (−1 goes to −2 = 6·(−1) + 4) and there are three separate trees, behind the cycles −1, −5 and −17, each branching at every hub forever and never meeting. Any argument that uses only the hub rules would also merge those, which is false.
+
+**The example (measured).** Pretend 27's path, from 27 up to 9,232 and down to 46 (96 values, 42 of them hub values), is a runaway, never using the step 46 → 23. Up to 1,000,000: 434,192 numbers (43.4%, including 72,376 hub values) have paths joining that stretch, 565,808 reach 1 without touching it, and none is in both. The pretend runaway's tree takes almost half the number line and still never touches the rest; the only connection is the step left out, 46 → 23, at the forward end. (27 itself, a multiple of 3, has no odd way in: the tree into 27 alone is just 27, 54, 108, …; the branching all comes from the hubs on its path.)
+
+**What a rule would need.** Something about where a single forward path must go, and something true of positive numbers but false of negative ones: the sign of the +1s (section 39) or the binary digits running out on the left (section 31). This agrees with section 42: a leftover like 27 can only be settled by its own trip.
