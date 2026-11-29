@@ -649,10 +649,10 @@ conclusions:
     imports_status: none
     justifications:
       - id: lean-proof
-        kind: lean-draft
+        kind: lean-noncompliant
         solution: RNSSolutions/CollatzHub.lean
         declaration: RNS.CollatzHub.terras_needs_long_trip_holds
-        note: "Draft Lean proof, waiting for the GitHub build. Conditional: the power gap is a named hypothesis (PowerGap), an outside result not proved here."
+        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-28), conditional on the named hypothesis PowerGap C mu (an outside result from Baker's theory, Rhin 1987, not proved here). Recorded as noncompliant only because no Comparator receipt exists yet."
     designated: lean-proof
 
 open_statements:
