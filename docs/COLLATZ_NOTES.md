@@ -853,3 +853,41 @@ Label: **proved** (the two facts below); the example is checked by `scripts/coll
 **The example (measured).** Pretend 27's path, from 27 up to 9,232 and down to 46 (96 values, 42 of them hub values), is a runaway, never using the step 46 → 23. Up to 1,000,000: 434,192 numbers (43.4%, including 72,376 hub values) have paths joining that stretch, 565,808 reach 1 without touching it, and none is in both. The pretend runaway's tree takes almost half the number line and still never touches the rest; the only connection is the step left out, 46 → 23, at the forward end. (27 itself, a multiple of 3, has no odd way in: the tree into 27 alone is just 27, 54, 108, …; the branching all comes from the hubs on its path.)
 
 **What a rule would need.** Something about where a single forward path must go, and something true of positive numbers but false of negative ones: the sign of the +1s (section 39) or the binary digits running out on the left (section 31). This agrees with section 42: a leftover like 27 can only be settled by its own trip.
+
+## 44. Pioneer climbs, and a map of the problem (Nov 29)
+
+### Pioneer climbs never share a value (proved)
+
+Take two pioneers and each one's climb, from the pioneer up to its highest odd value. Suppose one pioneer's path touched the other's climb before reaching its own highest point. From there it follows the other's path, whose highest point is the other's peak, so it would top out there too: both in one mountain, and only the smaller can be its pioneer. So paths of pioneers meet only after one of them has passed its own peak, at a value that lies on one climb and on the other's descent, never on both climbs. Checked by `scripts/collatz/pioneer_climbs.py`: no shared climb value among the 21,736 pioneers below 200,000.
+
+**How trips to the tide intermingle (measured, pioneers below 200,000).** On the way down, a pioneer often lands on another pioneer's climb, rides it to that peak, comes down, and so on until it drops below its start. 13,240 reach their tide without crossing another climb; 7,222 cross one, 1,026 two, 206 three, 35 four, 6 five, 1 six; 1,406 cross the climb of a larger pioneer (counts are a floor, since only climbs of pioneers below 200,000 were known). Example: 35,655 climbs to 13,721,237, lands on the climb of 110,143 (larger) to 836,405, then on 52,275's climb to 78,413, and comes down to its tide 29,405, which is also 52,275's tide and the top of 19,603's climb.
+
+**Exact consequences.** (1) After a pioneer's peak every later odd value is below it, so the peaks of the climbs a trip rides strictly decrease. (2) Unlocking is not in order of size: a pioneer riding a larger pioneer's climb reaches its tide only after that larger pioneer has passed its own. (3) Unlocking is in order of peak height: every number whose path has a highest point is settled by the mountains below it, from many tides at once. A runaway has no highest point, belongs to no mountain, and can never touch any pioneer's climb.
+
+**27's mountain against the 43% of section 43.** 27's own mountain (highest odd value 3,077) has 1,578 members, all below 9,232. The 434,192 numbers up to 1,000,000 touching 27's stretch are mostly other mountains landing on it: 394,059 onto its climb, 40,133 onto its descent.
+
+### A map of the problem
+
+**What the conjecture needs.** No cycle besides 1 → 4 → 2 → 1, and no runaway. Together: every number above 2 drops below itself (finite stopping time); everything in these notes is a restatement of that.
+
+**The important numbers.**
+- Pioneers and leftovers: the only numbers that need an argument of their own; every other number is settled through a smaller one (the soundness test, section 4). Leftovers are the first members of their own trips (section 42).
+- The near-misses between powers of 2 and 3 (3^u just below 2^k): the gap 2^k − 3^u appears in every exact formula here, the cycle equation, the finite-block law (section 40), the tide difference (section 41) and the Terras certificate (section 39).
+- The negative cycles −1, −5, −17: the only slow ways to keep climbing (section 31).
+- The climbs of 7 and 27: they carry every known paradoxical trip (section 40).
+Mountain tops and declines organize the numbers with a peak, which are settled once the pioneers are.
+
+**Doors closed (bridge out).**
+1. Backward branching (section 43).
+2. Counting and density: both trees at least x^0.84, room for both; Tao's "almost all" is not "all" (sections 10, 43).
+3. Finite endings: no rule reading only the last digits closes the sliver (sections 31, 34).
+4. Scores built from finitely many digits (section 15).
+5. Base-6 endings: bases 2 and 3 meet only through size (section 36).
+6. "Reached by halving" (the soundness test, section 4).
+
+**Doors open.**
+1. Cycles, a known Diophantine road: a cycle needs start = offset ÷ (2^K − 3^U), so what has to be proved is a strong enough lower bound on the gap 2^K − 3^U against the offset. Baker's theory gives part of it (`PowerGap`, `terras_needs_long_trip`): cycles must be very long, not yet impossible.
+2. Terras and paradoxes, tied to door 1: no third climb beyond 7's and 27's may carry a start back above itself. A failure needs a trip at least a fixed power of the number long (section 39); missing is a reason trips to the tide stay short, or a gap bound strong enough for long ones.
+3. Runaways, wide open: a rule about one forward path using something true of positive numbers and false of negative ones (digits ending in zeros so every shadow breaks off; the +1s only pushing up). Known directions: Lagarias's periodicity conjecture, Furstenberg's ×2 ×3 rigidity, Senge–Straus and Stewart ("two miracles cannot happen at once"). None has been turned into a proof by anyone.
+
+**How cornered.** In the same corner as the field, with sharper walls: every path tried reduces either to control of 2^k against 3^u (cycles, paradoxes) or to a forward argument about one path (runaways). The suggested next aim is the runaway door through the shadows: show that a positive number's shadow of −1, −5 or −17 must break off, and that after each break it cannot land where a long enough new shadow starts.
