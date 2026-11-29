@@ -56,3 +56,4 @@ the same numbers.
 | `non_pioneer_ending.py` | No ending forces a pioneer: builds and checks a non-pioneer for random endings (notes section 34) | 34 | about 1 min |
 | `base6_split.py` | Base 6 splits into base 2 (which chooses every move) and base 3 (which only records): checks the base-6 moves and the split (notes section 36) | 36 | about 30 s |
 | `round_independence.py` | Do consecutive rounds stay up together more or less than chance? (notes section 37) | 37 | about 5 min |
+| `terras_certificate.py` | A certificate for Terras's conjecture: every odd number the Lean condition certifies, and the three it does not (27, 47, 63) (notes section 39) | 39 | 1 s to 10^6, 80 s to 10^8 |

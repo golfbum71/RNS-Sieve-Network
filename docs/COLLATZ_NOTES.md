@@ -768,3 +768,21 @@ Into Lean, all built clean with the standard axioms: `peak_signature` (section 2
 **What `ending_decides` gives the records.** The stopping-time records (3, 7, 27, 703, 10,087, 35,655, … up to 13,421,671 below 2^24) are where the smallest surviving ending changes as the level grows. Surviving k steps in the sense "3^(odd steps) stays at least 2^(steps)" is decided by a number's last k binary digits, so the smallest number that survives k steps in that sense is the smallest surviving ending at level 2^k. That is exact. The records of the actual first drop below the start agree with it whenever the first drop comes at the balance point, which is Terras's open conjecture (section 26), so the record statement for actual stopping times rests on it.
 
 **Not in Lean, and why.** "No ending forces a pioneer" (section 34) and "if every pioneer reaches the tide, so does every number with a peak" need a definition of a path's highest point, which only exists for paths known to stop climbing; both stay on paper for now.
+
+## 39. A certificate for Terras's conjecture (Nov 28)
+
+Label: **proved** (Lean: `syr_landing`, `offset_third`, `terras_certificate`); checked by `scripts/collatz/terras_certificate.py` for every odd number below 100,000,000.
+
+**The conjecture (Terras 1976).** With the one-digit step (odd x to (3x + 1)/2, even x to x/2), the stopping time of x is the first step at which the number is below x, and the coefficient stopping time is the first step n at which 3^u < 2^n (u odd steps so far), the balance point. The first can never come before the second, because the number is at least x · 3^u/2^n. The conjecture is that they are always equal for x ≥ 2. It would rule out cycles other than 1, 2; it says nothing by itself about runaways.
+
+**Taking 3^u out of the offset (proved).** After n steps, 2^n × (number reached) = 3^u · x + offset (`syr_landing`), and the offset is a sum over the odd steps of 3^(odd steps after it) × 2^(steps before it). Each term carries most of the 3^u, so the trip acts like starting from x + s and multiplying by 3^u/2^n, with s = offset/3^u.
+
+**Each +1 is worth at most a third (proved, `offset_third`).** Before the balance point the path has not dropped, so just before each odd step 2^(steps so far) is at most 3^(odd steps so far). That makes each odd step's share of s at most 1/3, so s ≤ u/3, that is, 3 · offset ≤ u · 3^u. This replaces the cruder bound offset/2^n < (3/2)^u.
+
+**The certificate (proved, `terras_certificate`).** At the balance point the number is below x whenever u · 3^u < 3x (2^n − 3^u). In words: whenever x is at least u / (3 (2^B − 1)), where B = n − u log2 3 is the balance left over (between 0 and 1). For every such x the actual first drop comes exactly at the balance point, so Terras's conjecture holds for it, with no need to follow its path past what the condition reads.
+
+**How far it reaches (checked).** Every odd number from 3 to 100,000,000 except **27, 47 and 63** satisfies the condition; for those three (27's family again) the conjecture still holds, but only by following the path (27 reaches 23 at step 59, where s is only 2.445 against the bound 12.3).
+
+**What a failure would need.** For Terras's conjecture to fail at x, the trip to the balance point would need more than about 3x (2^B − 1) odd steps: either a trip whose length is comparable to x itself (not to its number of digits), or a balance B extraordinarily close to 0, which needs a power of 2 extraordinarily close to a power of 3 and is limited by Baker's theory of linear forms in logarithms. Combining the certificate with a Baker-type lower bound on B would turn this into: Terras's conjecture can fail only for numbers whose coefficient stopping time is at least a fixed power of the number itself. That last step is not done here.
+
+(I have not seen the bound s ≤ u/3 or this certificate stated in this form; the underlying idea of comparing the offset with the gap 2^n − 3^u is standard.)
