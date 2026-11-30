@@ -1008,3 +1008,24 @@ Labels as marked. Scripts: `scripts/collatz/pinned_stretches.py`, `scripts/colla
 4. Exact shares over one full period (m = 1, all 2^22 run lengths of a period at S = 24): the next run after the drop has length 1 for 3/4 of run lengths and length L for exactly 1/2^(L+1) of them for L = 2, 3, …, 13.
 
 **The recursion, level by level.** A number with B binary digits steers its first B steps, for example a run of length up to B. That run's length steers, by item 3, at most about log2 B + 2 following steps; a run produced there steers about log2 of its own length; and so on. Designed order shrinks by a logarithm at each level. So a runaway cannot be built from order handed down the recursion: it would need the arithmetic to manufacture fresh long runs again and again, and the order budget of section 47 measured that the arithmetic makes runs only on the scale of the number's own length. Whether manufactured runs can keep up for ever is what is left.
+
+## 50. Small positive cycles: Stérin–Woods Open Problem 3.2 settled (Nov 29–30)
+
+Label: **proved** (on paper below; Ellison's 1971 inequality used as an outside result); checked independently by a separate reviewer who rederived every step and ran its own computations (scripts in `scripts/collatz/small_cycles/`). Not yet in Lean. Not yet communicated to anyone.
+
+**The problem.** Stérin and Woods, "The Collatz process embeds a base conversion algorithm" (arXiv 2007.06979, v4 2022), use the one-digit step T (x/2 for even x, (3x + 1)/2 for odd x). Definition 29: x generates a small positive Collatz cycle if x = T^m(x) with 0 < m ≤ ⌈log2 x⌉ (any element of the cycle, not only its minimum). Open Problem 3.2: there are no small positive Collatz cycles besides (2, 1, 2, 1, …). They note it seems challenging and tie it to their open lower-rectangle prediction problem.
+
+**Theorem.** Read literally (with ⌈log2 x⌉), no positive x generates a small positive cycle; even 2 does not (⌈log2 2⌉ = 1 and T(2) = 1). Read with the bit length of x in place of ⌈log2 x⌉ (which matches their "besides (2, 1)" and their remark "except for x = 2"), the only one is x = 2 with m = 2.
+
+**Proof.**
+1. m ≤ ⌈log2 x⌉ gives x > 2^(m−1) (bit-length reading: x ≥ 2^(m−1)).
+2. Let u be the number of odd steps among the m steps (u = 0 is impossible). Then 2^m · T^m(x) = 3^u · x + offset, the offset being the sum over the odd steps of 3^(odd steps after it) × 2^(steps before it). A cycle gives x = offset / (2^m − 3^u), so 2^m > 3^u.
+3. The offset is at most 2^(m−u) · (3^u − 2^u), for every pattern of steps: the i-th odd step has at most m − u + i − 1 steps before it, with equality exactly when all odd steps come last (Rozier and Terracol's Theorem 2.4 is the same bound).
+4. So 2^(m−1) · (2^m − 3^u) < 2^(m−u) · (3^u − 2^u) (the sharp form; non-strict for the bit-length reading), and in particular 2^m − 3^u < 2^(1−u) · 3^u.
+5. If m is past the least m with 2^m > 3^u, then 2^m − 3^u > 3^u, which contradicts step 4 for every u ≥ 1. So m is the least such m, at most 1.585 u + 1. (At u = 1 the weakened form of step 4 does not exclude m = 2 by itself; the sharp form, 2^m − 3 < 1, does, and the finite check covers it too.)
+6. Ellison (1971): |2^x − 3^y| > 2^x · e^(−x/10) for every x ≥ 12 except x = 13, 14, 16, 19, 27, and all y; unconditional and effective (Baker's method, a direct check for x ≤ 300, continued fractions beyond). With step 4 this gives e^(−m/10) < 2^(1−u), so m > 10 (u − 1) ln 2, about 6.93 (u − 1), which contradicts m ≤ 1.585 u + 1 for every u ≥ 2.
+7. What is left (m below 12, or m one of Ellison's exceptions; of these only 13, 16 and 27 occur as the least m, at u = 8, 10, 17) has u ≤ 17 and is checked exactly: over u = 1 to 5,000 the sharp inequality passes only at (u, m) = (5, 8) (strict) and also (1, 2) (non-strict); their windows are x = 129, which is not a cycle, and x = 2, a cycle only under the bit-length reading.
+
+**Independent checks (by the reviewer).** The definition and the open problem confirmed word for word in the paper; Ellison's statement confirmed in his own paper (numdam) and in Waldschmidt's survey (arXiv 0908.4031); the step formula checked on 20,000 random cases; the offset bound checked over every pattern of up to 16 steps; every pattern of up to 27 steps solved for x and checked (the only positive integer periodic points are 1 and 2); brute force over every x from 1 to 1,000,000,000 and every allowed m: no small cycle under the ceiling reading, only x = 2, m = 2 under the bit-length reading.
+
+**Status and framing.** No resolution of Open Problem 3.2 was found in the literature (not a full citation search). The result is a short consequence of classical tools: the cycle equation, an offset bound, Ellison's inequality and a small finite check. It is a clean answer to a stated open problem, not new deep mathematics, and should be presented that way. It concerns cycles, not runaways.

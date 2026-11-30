@@ -74,3 +74,7 @@ the same numbers.
 | `pinned_stretches.py` | Stretches of consecutive pinned run links along paths, and the biggest rises inside them (notes section 49) | 49 | about 10 s |
 | `run_periodicity.py` | What follows a run repeats when the run length changes by 2^(T-1) (notes section 49) | 49 | a few minutes |
 | `run_budget.py` | The run-length budget: continuations that can follow a run of a fixed cofactor, and exact shares of the next run length over a full period (notes section 49) | 49 | about 10 s |
+| `small_cycles/finite_check.py` | Small positive cycles (Stérin–Woods Open Problem 3.2): the exact finite check for u up to 5,000 and every surviving window (notes section 50; written by the independent reviewer) | 50 | about 2 min |
+| `small_cycles/brute_force.c` | Small positive cycles: every x up to N against every allowed number of steps, both readings of the bound (notes section 50) | 50 | compile with gcc -O2; about 1 min for N = 10^9 |
+| `small_cycles/parity_vectors.c` | Small positive cycles: every step pattern up to 27 steps solved for x and checked (notes section 50) | 50 | a few minutes |
+| `small_cycles/offset_check.py` | The offset bound 2^(m-u)(3^u - 2^u) over every step pattern up to 16 steps (notes section 50) | 50 | about 30 s |
