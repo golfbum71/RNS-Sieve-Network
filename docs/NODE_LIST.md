@@ -1580,3 +1580,10 @@ Terras (1976), the first major paper on the Collatz map, read with CollatzHub's 
 - Lean: `shape_realized`, `terras_values`, `coeff_stop_coset`, `coeff_stop_le_stop`, `paradox_block` (with `terras_coefficient_conjecture` (open, stated only), `IsCoeffStop`, `IsStop`, `TerrasTest`)
 - Rests on: `CollatzHub` (`ending_decides`, `fork_rules`, `syr_landing`, `syr_carry`)
 - Status: Clean. Proved; `#print axioms` shows only the standard three (GitHub Actions build, 2026-11-29). The conjecture is stated only.
+
+### 131. `SmallCycles` — no small positive Collatz cycles
+Stérin and Woods's Open Problem 3.2: no number returns to itself after m one-digit Collatz steps with 0 < m at most the ceiling of log2 of the number. Proved, with the ceiling read literally, from the cycle equation (`syr_landing`), the offset bound (the +1s count most when the odd steps come last), a finite check (only 8 steps with 5 odd survives, whose one candidate 129 is not a cycle), and Ellison's 1971 lower bound on |2^x − 3^y|, taken as the named hypothesis `EllisonWeak` (weakened to whole numbers: 10^x · (2^x − 3^y) > 18^x). Notes section 50 has the paper proof and the independent reviewer's checks.
+- Sources: [Stérin and Woods](https://arxiv.org/abs/2007.06979); [Ellison (1971)](http://www.numdam.org/item/STNB_1970-1971____A10_0/); [Waldschmidt](https://arxiv.org/abs/0908.4031)
+- Lean: `no_small_cycles` (conditional on `EllisonWeak`)
+- Rests on: `CollatzHub` (`syr_landing`)
+- Status: Draft. Lean proof written, not yet built (2026-11-30).

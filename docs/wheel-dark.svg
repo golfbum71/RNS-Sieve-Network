@@ -75,7 +75,7 @@
 <path d="M245.5,-47.0 C481.3,-92.2 -59.8,486.3 -89.1,724.5" fill="none" stroke="#6e7681" stroke-width="1.3" opacity="0.55"/>
 <path d="M245.5,-47.0 C575.5,-110.2 -201.9,550.1 -317.6,865.6" fill="none" stroke="#6e7681" stroke-width="1.3" opacity="0.55"/>
 <path d="M245.5,-47.0 C292.7,-56.1 -256.3,-152.0 -297.6,-176.5" fill="none" stroke="#6e7681" stroke-width="1.3" opacity="0.55"/>
-<path d="M143.5,-204.7 C171.0,-244.1 171.0,-244.1 198.5,-283.4" fill="none" stroke="#6e7681" stroke-width="1.3" opacity="0.55"/>
+<path d="M143.5,-204.7 C171.0,-244.1 168.7,-245.7 195.9,-285.2" fill="none" stroke="#6e7681" stroke-width="1.3" opacity="0.55"/>
 <path d="M-532.0,80.1 C-579.5,87.2 -584.7,38.8 -632.6,42.0" fill="none" stroke="#6e7681" stroke-width="1.3" opacity="0.55"/>
 <path d="M-343.7,39.5 C-391.4,45.0 -393.0,28.4 -440.8,31.9" fill="none" stroke="#6e7681" stroke-width="1.3" opacity="0.45" stroke-dasharray="4 4"/>
 <path d="M-343.7,39.5 C-391.4,45.0 -393.9,-10.3 -441.8,-11.5" fill="none" stroke="#6e7681" stroke-width="1.3" opacity="0.45" stroke-dasharray="4 4"/>
@@ -97,7 +97,8 @@
 <path d="M40.4,-246.7 C48.1,-294.1 188.7,230.7 219.1,267.8" fill="none" stroke="#6e7681" stroke-width="1.3" opacity="0.55"/>
 <path d="M40.4,-246.7 C55.9,-341.5 49.4,-342.5 63.2,-437.5" fill="none" stroke="#6e7681" stroke-width="1.3" opacity="0.55"/>
 <path d="M40.4,-246.7 C48.1,-294.1 55.0,-292.9 63.9,-340.1" fill="none" stroke="#6e7681" stroke-width="1.3" opacity="0.55"/>
-<path d="M158.4,-193.4 C188.8,-230.6 194.1,-226.1 225.4,-262.5" fill="none" stroke="#6e7681" stroke-width="1.3" opacity="0.55"/>
+<path d="M158.4,-193.4 C188.8,-230.6 192.0,-227.9 222.9,-264.6" fill="none" stroke="#6e7681" stroke-width="1.3" opacity="0.55"/>
+<path d="M158.4,-193.4 C188.8,-230.6 213.4,-208.0 247.8,-241.5" fill="none" stroke="#6e7681" stroke-width="1.3" opacity="0.55"/>
 <path d="M-185.8,-167.3 C-221.5,-199.4 -214.9,-206.5 -249.5,-239.8" fill="none" stroke="#6e7681" stroke-width="1.3" opacity="0.45" stroke-dasharray="4 4"/>
 <path d="M-58.1,-243.2 C-69.2,-289.8 -69.2,-289.8 -80.4,-336.5" fill="none" stroke="#6e7681" stroke-width="1.3" opacity="0.55"/>
 <path d="M-440.8,31.9 C-488.7,35.3 -490.0,5.7 -538.0,6.2" fill="none" stroke="#6e7681" stroke-width="1.3" opacity="0.45" stroke-dasharray="4 4"/>
@@ -217,7 +218,7 @@
 <g transform="translate(-70.8,239.8)"><circle r="8" fill="#123d24" stroke="#3fb950" stroke-width="2"/><text transform="rotate(286.4)" font-size="13" fill="#e6edf3" dominant-baseline="central" text-anchor="end"><tspan x="-15" dy="-0.55em">Sophie</tspan><tspan x="-15" dy="1.1em">GermainPowers</tspan></text></g>
 <g transform="translate(-83.5,335.8)"><circle r="8" fill="#123d24" stroke="#3fb950" stroke-width="2"/><text transform="rotate(284.0)" font-size="13" fill="#e6edf3" dominant-baseline="central" text-anchor="end"><tspan x="-15" dy="-0.55em">SophieGermain</tspan><tspan x="-15" dy="1.1em">Theorem</tspan></text></g>
 <g transform="translate(-97.9,331.8)"><circle r="8" fill="#123d24" stroke="#3fb950" stroke-width="2"/><text transform="rotate(286.4)" font-size="13" fill="#e6edf3" dominant-baseline="central" text-anchor="end"><tspan x="-15" dy="-0.55em">Germain</tspan><tspan x="-15" dy="1.1em">Auxiliary</tspan></text></g>
-<g transform="translate(198.5,-283.4)"><circle r="8" fill="#123d24" stroke="#3fb950" stroke-width="2"/><text transform="rotate(-55.0)" font-size="13" fill="#e6edf3" dominant-baseline="central" text-anchor="start"><tspan x="15" dy="0">Schatunowsky</tspan></text></g>
+<g transform="translate(195.9,-285.2)"><circle r="8" fill="#123d24" stroke="#3fb950" stroke-width="2"/><text transform="rotate(-55.5)" font-size="13" fill="#e6edf3" dominant-baseline="central" text-anchor="start"><tspan x="15" dy="0">Schatunowsky</tspan></text></g>
 <g transform="translate(234.4,86.9)"><circle r="8" fill="#123d24" stroke="#3fb950" stroke-width="2"/><text transform="rotate(20.3)" font-size="13" fill="#e6edf3" dominant-baseline="central" text-anchor="start"><tspan x="15" dy="-0.55em">Hurwitz</tspan><tspan x="15" dy="1.1em">ZetaZero</tspan></text></g>
 <g transform="translate(141.7,-418.7)"><circle r="8" fill="#123d24" stroke="#3fb950" stroke-width="2"/><text transform="rotate(-71.3)" font-size="13" fill="#e6edf3" dominant-baseline="central" text-anchor="start"><tspan x="15" dy="-0.55em">Fortunate</tspan><tspan x="15" dy="1.1em">Ceiling</tspan></text></g>
 <g transform="translate(16.6,249.4)"><circle r="8" fill="#123d24" stroke="#3fb950" stroke-width="2"/><text transform="rotate(86.2)" font-size="13" fill="#e6edf3" dominant-baseline="central" text-anchor="start"><tspan x="15" dy="-0.55em">Almost</tspan><tspan x="15" dy="1.1em">PrimeWindow</tspan></text></g>
@@ -289,7 +290,8 @@
 <g transform="translate(-80.4,-336.5)"><circle r="8" fill="#123d24" stroke="#3fb950" stroke-width="2"/><text transform="rotate(436.6)" font-size="13" fill="#e6edf3" dominant-baseline="central" text-anchor="end"><tspan x="-15" dy="-0.55em">TightFrom</tspan><tspan x="-15" dy="1.1em">BlockedRun</tspan></text></g>
 <g transform="translate(219.1,267.8)"><circle r="8" fill="#123d24" stroke="#3fb950" stroke-width="2"/><text transform="rotate(50.7)" font-size="13" fill="#e6edf3" dominant-baseline="central" text-anchor="start"><tspan x="15" dy="-0.55em">Goldbach</tspan><tspan x="15" dy="1.1em">Stacks</tspan></text></g>
 <g transform="translate(158.4,-193.4)"><circle r="8" fill="#123d24" stroke="#3fb950" stroke-width="2"/><text transform="rotate(-50.7)" font-size="13" fill="#e6edf3" dominant-baseline="central" text-anchor="start"><tspan x="15" dy="0">CollatzHub</tspan></text></g>
-<g transform="translate(225.4,-262.5)"><circle r="8" fill="#123d24" stroke="#3fb950" stroke-width="2"/><text transform="rotate(-49.4)" font-size="13" fill="#e6edf3" dominant-baseline="central" text-anchor="start"><tspan x="15" dy="-0.55em">Terras</tspan><tspan x="15" dy="1.1em">StoppingTime</tspan></text></g>
+<g transform="translate(247.8,-241.5)"><circle r="8" fill="#123d24" stroke="#3fb950" stroke-width="2"/><text transform="rotate(-44.3)" font-size="13" fill="#e6edf3" dominant-baseline="central" text-anchor="start"><tspan x="15" dy="-0.55em">Terras</tspan><tspan x="15" dy="1.1em">StoppingTime</tspan></text></g>
+<g transform="translate(222.9,-264.6)"><circle r="8" fill="#0d1117" stroke="#3fb950" stroke-width="2" stroke-dasharray="2 2"/><text transform="rotate(-49.9)" font-size="13" fill="#e6edf3" dominant-baseline="central" text-anchor="start"><tspan x="15" dy="0">SmallCycles</tspan></text></g>
 <circle r="125" fill="#2a2720" stroke="#8b8577" stroke-width="1.5"/>
 <text y="-26" font-size="22" font-weight="650" fill="#e6edf3" text-anchor="middle">The RNS wheel</text>
 <text y="4" font-size="13" font-weight="400" fill="#9198a1" text-anchor="middle">primorial modulus · CRT</text>

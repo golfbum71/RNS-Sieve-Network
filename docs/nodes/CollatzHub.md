@@ -952,6 +952,7 @@ def collatz_hub_form : Prop :=
 ## Used by
 
 - [`TerrasStoppingTime`](TerrasStoppingTime.md)
+- [`SmallCycles`](SmallCycles.md)
 
 ## Files
 

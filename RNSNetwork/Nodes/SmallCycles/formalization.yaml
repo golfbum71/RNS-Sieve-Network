@@ -1,0 +1,60 @@
+# Node metadata, following the shape of IEANTN's formalization.yaml.
+# Added 2026-11-30 from notes section 50. See docs/NODE_LIST.md.
+
+node:
+  id: SmallCycles.v1
+  family: SmallCycles
+  group: foundations
+  version: v1
+  order: 131
+  kind: paper
+  status: active
+  title: no small positive Collatz cycles
+  description: >-
+    Stérin and Woods's Open Problem 3.2 (arXiv 2007.06979): no number returns to
+    itself after m one-digit Collatz steps with 0 < m at most the ceiling of
+    log2 of the number. Proved here, with the ceiling read literally, from the
+    cycle equation (CollatzHub's syr_landing), the bound on the offset (the +1s
+    count most when the odd steps come last), a finite check, and Ellison's
+    1971 lower bound on the gap between powers of 2 and 3, taken as a named
+    hypothesis in a weakened whole-number form. Notes section 50 has the proof
+    on paper and the independent reviewer's checks.
+
+conclusions:
+  - id: no_small_cycles
+    declaration: RNS.SmallCycles.no_small_cycles
+    summary: "Conditional on Ellison's bound (weakened form), no x returns to itself after m one-digit steps with 0 < m at most the ceiling of log2 x (Sterin-Woods Open Problem 3.2)."
+    imports:
+      - CollatzHub.v1.syr_landing
+    imports_status: identified  # every input is drawn as an edge
+    justifications:
+      - id: lean-proof
+        kind: lean-draft
+        solution: RNSSolutions/SmallCycles.lean
+        declaration: RNS.SmallCycles.no_small_cycles_step
+        assembled: RNSSolutions/Assemble.lean (RNS.SmallCycles.no_small_cycles_holds)
+        note: >-
+          Draft Lean proof of the step from the imported claim, taken as a named
+          hypothesis, conditional on the named outside hypothesis EllisonWeak
+          (Ellison 1971, not proved here); not yet built.
+    designated: lean-proof
+
+related:
+- node: TerrasStoppingTime
+  note: "the paradox and finite-block laws use the same gap between powers of 2 and 3"
+- node: CollatzHub
+  note: "its PowerGap hypothesis is the same kind of outside bound on 2 against 3"
+
+sources:
+  - title: "Sterin and Woods, The Collatz process embeds a base conversion algorithm (arXiv 2007.06979)"
+    url: https://arxiv.org/abs/2007.06979
+    relationship: states the problem (Definition 29, Open Problem 3.2); the proof here is new
+  - title: "Ellison, On a theorem of S. Sivasankaranarayana Pillai, Seminaire de theorie des nombres de Bordeaux (1970-1971)"
+    url: http://www.numdam.org/item/STNB_1970-1971____A10_0/
+    relationship: the lower bound on |2^x - 3^y|, taken as the named hypothesis EllisonWeak (weakened to whole numbers)
+  - title: "Waldschmidt, Perfect powers: Pillai's works and their developments (arXiv 0908.4031)"
+    url: https://arxiv.org/abs/0908.4031
+    relationship: states Ellison's bound with its exceptional values
+  - title: "Rozier and Terracol, Paradoxical behavior in Collatz sequences (arXiv 2502.00948)"
+    url: https://arxiv.org/abs/2502.00948
+    relationship: the same upper bound on the offset (their Theorem 2.4), proved here directly

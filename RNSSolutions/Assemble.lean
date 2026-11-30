@@ -76,6 +76,7 @@ import RNSSolutions.TightFromBlockedRun
 import RNSSolutions.GoldbachStacks
 import RNSSolutions.CollatzHub
 import RNSSolutions.TerrasStoppingTime
+import RNSSolutions.SmallCycles
 
 /-!
 # Assembling the network
@@ -789,3 +790,9 @@ theorem RNS.TerrasStoppingTime.paradox_block_holds : RNS.TerrasStoppingTime.para
 #print axioms RNS.TerrasStoppingTime.terras_values_holds
 #print axioms RNS.TerrasStoppingTime.coeff_stop_coset_holds
 #print axioms RNS.TerrasStoppingTime.coeff_stop_le_stop_holds
+
+/-- `CollatzHub` → `SmallCycles`: no small positive Collatz cycles (conditional on `EllisonWeak`). -/
+theorem RNS.SmallCycles.no_small_cycles_holds : RNS.SmallCycles.no_small_cycles :=
+  RNS.SmallCycles.no_small_cycles_step RNS.CollatzHub.syr_landing_holds
+
+#print axioms RNS.SmallCycles.no_small_cycles_holds

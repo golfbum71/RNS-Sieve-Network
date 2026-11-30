@@ -101,3 +101,4 @@ import RNSSolutions.TightFromBlockedRun
 import RNSSolutions.GoldbachStacks
 import RNSSolutions.CollatzHub
 import RNSSolutions.TerrasStoppingTime
+import RNSSolutions.SmallCycles
