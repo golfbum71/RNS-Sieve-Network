@@ -124,8 +124,9 @@ private theorem ten_nine_two (u m : Nat) (hu : 2 ≤ u) (hm : m ≤ 2 * u) :
   exact Nat.le_of_mul_le_mul_right key (by positivity)
 
 /-- The finite part: for `m, u < 28`, only `m = 8, u = 5` passes the inequality. -/
-private theorem finite_part : ∀ m < 28, ∀ u < 28, 3 ^ u < 2 ^ m → 2 ^ m < 2 * 3 ^ u →
-    2 ^ u * (2 ^ m - 3 ^ u) + 2 * 2 ^ u < 2 * 3 ^ u → m = 8 ∧ u = 5 := by
+private theorem finite_part : ∀ m ∈ List.range 28, ∀ u ∈ List.range 28,
+    (3 ^ u < 2 ^ m ∧ 2 ^ m < 2 * 3 ^ u ∧ 2 ^ u * (2 ^ m - 3 ^ u) + 2 * 2 ^ u < 2 * 3 ^ u) →
+      m = 8 ∧ u = 5 := by
   decide +kernel
 
 private theorem not_cycle_129 : syr^[8] 129 ≠ 129 := by decide +kernel
@@ -237,7 +238,8 @@ theorem no_small_cycles_step (hland : syr_landing) : no_small_cycles := by
       have : 2 ^ m ≤ 2 ^ 27 := Nat.pow_le_pow_right (by norm_num) (by omega)
       have : (2 : Nat) ^ 27 < 3 ^ 28 := by norm_num
       omega
-    obtain ⟨rfl, rfl⟩ := finite_part m hm27 u hu27 hQP hP2 (by rw [hgdef]; exact hK)
+    obtain ⟨rfl, rfl⟩ := finite_part m (List.mem_range.mpr hm27) u (List.mem_range.mpr hu27)
+      ⟨hQP, hP2, by rw [hgdef]; exact hK⟩
     -- window: 2^7 < x and 13 x = O with 32 O + 8192 ≤ 62208, so x = 129
     have hg13 : g = 13 := by norm_num at hgdef; omega
     have hb' : 32 * O + 8192 ≤ 62208 := by norm_num at hb; omega
