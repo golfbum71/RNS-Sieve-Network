@@ -29,14 +29,12 @@ conclusions:
     imports_status: identified  # every input is drawn as an edge
     justifications:
       - id: lean-proof
-        kind: lean-draft
+        kind: lean-noncompliant
         solution: RNSSolutions/SmallCycles.lean
         declaration: RNS.SmallCycles.no_small_cycles_step
         assembled: RNSSolutions/Assemble.lean (RNS.SmallCycles.no_small_cycles_holds)
         note: >-
-          Draft Lean proof of the step from the imported claim, taken as a named
-          hypothesis, conditional on the named outside hypothesis EllisonWeak
-          (Ellison 1971, not proved here); not yet built.
+          Lean proof of the step from the imported claim, taken as a named hypothesis; checked by `lake build RNSSolutions` (standard axioms only, 2026-11-30), conditional on the named outside hypothesis EllisonWeak (Ellison 1971, not proved here). Recorded as noncompliant only because no Comparator receipt exists yet.
     designated: lean-proof
 
 related:

@@ -291,7 +291,7 @@
 <g transform="translate(219.1,267.8)"><circle r="8" fill="#dafbe1" stroke="#1a7f37" stroke-width="2"/><text transform="rotate(50.7)" font-size="13" fill="#1f2328" dominant-baseline="central" text-anchor="start"><tspan x="15" dy="-0.55em">Goldbach</tspan><tspan x="15" dy="1.1em">Stacks</tspan></text></g>
 <g transform="translate(158.4,-193.4)"><circle r="8" fill="#dafbe1" stroke="#1a7f37" stroke-width="2"/><text transform="rotate(-50.7)" font-size="13" fill="#1f2328" dominant-baseline="central" text-anchor="start"><tspan x="15" dy="0">CollatzHub</tspan></text></g>
 <g transform="translate(247.8,-241.5)"><circle r="8" fill="#dafbe1" stroke="#1a7f37" stroke-width="2"/><text transform="rotate(-44.3)" font-size="13" fill="#1f2328" dominant-baseline="central" text-anchor="start"><tspan x="15" dy="-0.55em">Terras</tspan><tspan x="15" dy="1.1em">StoppingTime</tspan></text></g>
-<g transform="translate(222.9,-264.6)"><circle r="8" fill="#ffffff" stroke="#1a7f37" stroke-width="2" stroke-dasharray="2 2"/><text transform="rotate(-49.9)" font-size="13" fill="#1f2328" dominant-baseline="central" text-anchor="start"><tspan x="15" dy="0">SmallCycles</tspan></text></g>
+<g transform="translate(222.9,-264.6)"><circle r="8" fill="#dafbe1" stroke="#1a7f37" stroke-width="2"/><text transform="rotate(-49.9)" font-size="13" fill="#1f2328" dominant-baseline="central" text-anchor="start"><tspan x="15" dy="0">SmallCycles</tspan></text></g>
 <circle r="125" fill="#f3f0e8" stroke="#a39e8f" stroke-width="1.5"/>
 <text y="-26" font-size="22" font-weight="650" fill="#1f2328" text-anchor="middle">The RNS wheel</text>
 <text y="4" font-size="13" font-weight="400" fill="#57606a" text-anchor="middle">primorial modulus · CRT</text>

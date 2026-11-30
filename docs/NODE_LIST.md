@@ -1586,4 +1586,4 @@ Stérin and Woods's Open Problem 3.2: no number returns to itself after m one-di
 - Sources: [Stérin and Woods](https://arxiv.org/abs/2007.06979); [Ellison (1971)](http://www.numdam.org/item/STNB_1970-1971____A10_0/); [Waldschmidt](https://arxiv.org/abs/0908.4031)
 - Lean: `no_small_cycles` (conditional on `EllisonWeak`)
 - Rests on: `CollatzHub` (`syr_landing`)
-- Status: Draft. Lean proof written, not yet built (2026-11-30).
+- Status: Clean, conditional on `EllisonWeak` (an outside result, Ellison 1971). Proved; `#print axioms` shows only the standard three (GitHub Actions build, 2026-11-30).

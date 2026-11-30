@@ -1011,7 +1011,7 @@ Labels as marked. Scripts: `scripts/collatz/pinned_stretches.py`, `scripts/colla
 
 ## 50. Small positive cycles: Stérin–Woods Open Problem 3.2 settled (Nov 29–30)
 
-Label: **proved** (on paper below; Ellison's 1971 inequality used as an outside result); checked independently by a separate reviewer who rederived every step and ran its own computations (scripts in `scripts/collatz/small_cycles/`). Not yet in Lean. Not yet communicated to anyone.
+Label: **proved** (on paper below; Ellison's 1971 inequality used as an outside result); checked independently by a separate reviewer who rederived every step and ran its own computations (scripts in `scripts/collatz/small_cycles/`). In Lean as the node `SmallCycles` (`no_small_cycles`, built clean with the standard axioms, conditional on the named hypothesis `EllisonWeak`, Ellison's bound weakened to 10^x · (2^x − 3^y) > 18^x). Not yet communicated to anyone.
 
 **The problem.** Stérin and Woods, "The Collatz process embeds a base conversion algorithm" (arXiv 2007.06979, v4 2022), use the one-digit step T (x/2 for even x, (3x + 1)/2 for odd x). Definition 29: x generates a small positive Collatz cycle if x = T^m(x) with 0 < m ≤ ⌈log2 x⌉ (any element of the cycle, not only its minimum). Open Problem 3.2: there are no small positive Collatz cycles besides (2, 1, 2, 1, …). They note it seems challenging and tie it to their open lower-rectangle prediction problem.
 

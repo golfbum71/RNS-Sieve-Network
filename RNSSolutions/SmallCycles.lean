@@ -12,7 +12,8 @@ import Mathlib.Algebra.Order.GroupWithZero.Defs
 /-!
 # Proofs for SmallCycles
 
-Status: draft, not yet built (2026-11-30).
+Status: built clean on GitHub, 2026-11-30; `#print axioms` shows only the standard
+axioms. Conditional on the named outside hypothesis `EllisonWeak`.
 
 `no_small_cycles_step` takes `CollatzHub`'s `syr_landing` as a named hypothesis.
 1. A cycle of `m` steps with `u` odd steps gives `(2^m − 3^u) · x = offset`.
