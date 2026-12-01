@@ -1,0 +1,90 @@
+# Node metadata, following the shape of IEANTN's formalization.yaml.
+# Added 2026-11-30 from notes sections 42, 44 and 49. See docs/NODE_LIST.md.
+
+node:
+  id: CollatzLaws.v1
+  family: CollatzLaws
+  group: foundations
+  version: v1
+  order: 132
+  kind: paper
+  status: active
+  title: exact laws from the Collatz notes
+  description: >-
+    Exact results from COLLATZ_NOTES sections 42, 44 and 49, with CollatzHub's
+    one-digit step. The same-quotient law: after any number of steps, the number
+    reached divided by 3 to the number of odd steps, rounded down, equals the
+    start divided by 2 to the number of steps, rounded down. Pioneer climbs never
+    share a value: two pioneers whose climbs to their peaks meet are the same
+    number. Powers of 3 repeat modulo powers of 2 (3^(2^(j+1)) leaves remainder 1
+    on division by 2^(j+3)), so what follows a run is periodic in the run length.
+
+conclusions:
+  - id: same_quotient
+    declaration: RNS.CollatzLaws.same_quotient
+    summary: "After k one-digit steps with u odd, the number reached divided by 3^u (rounded down) equals the start divided by 2^k (rounded down)."
+    imports:
+      - CollatzHub.v1.syr_carry
+      - CollatzHub.v1.ending_decides
+    imports_status: identified  # every input is drawn as an edge
+    justifications:
+      - id: lean-proof
+        kind: lean-draft
+        solution: RNSSolutions/CollatzLaws.lean
+        declaration: RNS.CollatzLaws.same_quotient_step
+        assembled: RNSSolutions/Assemble.lean (RNS.CollatzLaws.same_quotient_holds)
+        note: >-
+          Draft Lean proof of the step from the imported claims, taken as named
+          hypotheses (2026-11-30); not yet built.
+    designated: lean-proof
+  - id: pioneer_peaks
+    declaration: RNS.CollatzLaws.pioneer_peaks
+    summary: "Two pioneers (each the smallest number whose path tops out at its peak) whose climbs to their peaks share a value are the same number."
+    imports: []
+    imports_status: none
+    justifications:
+      - id: lean-proof
+        kind: lean-draft
+        solution: RNSSolutions/CollatzLaws.lean
+        declaration: RNS.CollatzLaws.pioneer_peaks_holds
+        note: "Draft Lean proof (2026-11-30); not yet built."
+    designated: lean-proof
+  - id: three_pow_period
+    declaration: RNS.CollatzLaws.three_pow_period
+    summary: "3^(2^(j+1)) leaves remainder 1 on division by 2^(j+3): powers of 3 repeat modulo powers of 2."
+    imports: []
+    imports_status: none
+    justifications:
+      - id: lean-proof
+        kind: lean-draft
+        solution: RNSSolutions/CollatzLaws.lean
+        declaration: RNS.CollatzLaws.three_pow_period_holds
+        note: "Draft Lean proof (2026-11-30); not yet built."
+    designated: lean-proof
+  - id: run_periodic
+    declaration: RNS.CollatzLaws.run_periodic
+    summary: "After the top 3^d m - 1 of a run, the first j + 3 steps take the same odd/even pattern for run lengths d and d + 2^(j+1)."
+    imports:
+      - CollatzHub.v1.syr_carry
+    imports_status: identified  # every input is drawn as an edge
+    justifications:
+      - id: lean-proof
+        kind: lean-draft
+        solution: RNSSolutions/CollatzLaws.lean
+        declaration: RNS.CollatzLaws.run_periodic_step
+        assembled: RNSSolutions/Assemble.lean (RNS.CollatzLaws.run_periodic_holds)
+        note: >-
+          Draft Lean proof of the step from the imported claim, taken as a named
+          hypothesis (2026-11-30); not yet built.
+    designated: lean-proof
+
+related:
+- node: CollatzHub
+  note: "its one-digit step, carry law and ending law are the inputs"
+- node: TerrasStoppingTime
+  note: "the coefficient stopping time and the finite-block law use the same carry law"
+
+sources:
+  - title: "Collatz notes, sections 42, 44 and 49 (docs/COLLATZ_NOTES.md)"
+    url: "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/COLLATZ_NOTES.md"
+    relationship: original to this project; the periodicity of 3 modulo powers of 2 is classical

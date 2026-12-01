@@ -77,6 +77,7 @@ import RNSSolutions.GoldbachStacks
 import RNSSolutions.CollatzHub
 import RNSSolutions.TerrasStoppingTime
 import RNSSolutions.SmallCycles
+import RNSSolutions.CollatzLaws
 
 /-!
 # Assembling the network
@@ -796,3 +797,15 @@ theorem RNS.SmallCycles.no_small_cycles_holds : RNS.SmallCycles.no_small_cycles 
   RNS.SmallCycles.no_small_cycles_step RNS.CollatzHub.syr_landing_holds
 
 #print axioms RNS.SmallCycles.no_small_cycles_holds
+
+/-- `CollatzHub` → `CollatzLaws`: the same-quotient law. -/
+theorem RNS.CollatzLaws.same_quotient_holds : RNS.CollatzLaws.same_quotient :=
+  RNS.CollatzLaws.same_quotient_step RNS.CollatzHub.syr_carry_holds
+    RNS.CollatzHub.ending_decides_holds
+
+/-- `CollatzHub` → `CollatzLaws`: what follows a run is periodic in the run length. -/
+theorem RNS.CollatzLaws.run_periodic_holds : RNS.CollatzLaws.run_periodic :=
+  RNS.CollatzLaws.run_periodic_step RNS.CollatzHub.syr_carry_holds
+
+#print axioms RNS.CollatzLaws.same_quotient_holds
+#print axioms RNS.CollatzLaws.run_periodic_holds

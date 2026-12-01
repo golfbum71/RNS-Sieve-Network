@@ -953,6 +953,7 @@ def collatz_hub_form : Prop :=
 
 - [`TerrasStoppingTime`](TerrasStoppingTime.md)
 - [`SmallCycles`](SmallCycles.md)
+- [`CollatzLaws`](CollatzLaws.md)
 
 ## Files
 

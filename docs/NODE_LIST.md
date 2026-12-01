@@ -1587,3 +1587,10 @@ Stérin and Woods's Open Problem 3.2: no number returns to itself after m one-di
 - Lean: `no_small_cycles` (conditional on `EllisonWeak`)
 - Rests on: `CollatzHub` (`syr_landing`)
 - Status: Clean, conditional on `EllisonWeak` (an outside result, Ellison 1971). Proved; `#print axioms` shows only the standard three (GitHub Actions build, 2026-11-30).
+
+### 132. `CollatzLaws` — exact laws from the Collatz notes
+Exact results from COLLATZ_NOTES sections 42, 44 and 49, with CollatzHub's one-digit step. The same-quotient law: after any number of steps, the number reached divided by 3 to the number of odd steps, rounded down, equals the start divided by 2 to the number of steps, rounded down (so the start is below 2^k exactly when the number reached is below 3^(odd steps)). Pioneer climbs never share a value: two pioneers whose climbs to their peaks meet are the same number. Powers of 3 repeat modulo powers of 2, so the steps after the top of a run are periodic in the run length.
+- Sources: [Collatz notes](COLLATZ_NOTES.md), sections 42, 44, 49
+- Lean: `same_quotient`, `pioneer_peaks`, `three_pow_period`, `run_periodic` (with `IsPeak`, `IsPioneer`)
+- Rests on: `CollatzHub` (`syr_carry`, `ending_decides`)
+- Status: Draft. Lean proofs written, not yet built (2026-11-30).
