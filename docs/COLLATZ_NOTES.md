@@ -826,7 +826,7 @@ Labels as marked; script `scripts/collatz/tides_backward.py` (about 10 s).
 
 ## 42. Sliver numbers and their tides: the same quotient on both sides (Nov 29)
 
-Label: **proved** (on paper, below); checked by `scripts/collatz/sliver_tides.py` for every odd start below 3,000,000. In Lean since Dec 1 for every start and every number of steps: `same_quotient` in node `CollatzLaws` (section 52).
+Label: **proved** (on paper, below); checked by `scripts/collatz/sliver_tides.py` for every odd start below 3,000,000. In Lean since Nov 30 for every start and every number of steps: `same_quotient` in node `CollatzLaws` (section 52).
 
 **The law.** Let an odd start n reach its tide L in k one-digit steps with u odd steps. Then floor(n / 2^k) = floor(L / 3^u).
 
@@ -1049,7 +1049,7 @@ Label: the identity is **proved** (below) and checked by `scripts/collatz/fair_b
 
 **The fair-game path, complete.** Section 10 (the identity at depth 1, the heuristic), this section (the identity at every depth, proved, and why it cannot decide a single path). No further step along this path is open: anything decisive has to concern one path, which is where sections 42, 46 and 49 left the runaway question.
 
-## 52. The exact laws in Lean, and the Collatz map (Dec 1)
+## 52. The exact laws in Lean, and the Collatz map (Nov 30)
 
 Into Lean as node `CollatzLaws`, built clean on GitHub with the standard axioms only, resting on `CollatzHub`'s one-digit step `syr`, its odd-step count `tOdd`, the carry law `syr_carry` and the ending law `ending_decides`:
 

@@ -33,7 +33,7 @@ conclusions:
         solution: RNSSolutions/CollatzLaws.lean
         declaration: RNS.CollatzLaws.same_quotient_step
         assembled: RNSSolutions/Assemble.lean (RNS.CollatzLaws.same_quotient_holds)
-        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-01). Recorded as noncompliant only because no Comparator receipt exists yet."
+        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-30). Recorded as noncompliant only because no Comparator receipt exists yet."
     designated: lean-proof
   - id: pioneer_peaks
     declaration: RNS.CollatzLaws.pioneer_peaks
@@ -45,7 +45,7 @@ conclusions:
         kind: lean-noncompliant
         solution: RNSSolutions/CollatzLaws.lean
         declaration: RNS.CollatzLaws.pioneer_peaks_holds
-        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-01). Recorded as noncompliant only because no Comparator receipt exists yet."
+        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-30). Recorded as noncompliant only because no Comparator receipt exists yet."
     designated: lean-proof
   - id: three_pow_period
     declaration: RNS.CollatzLaws.three_pow_period
@@ -57,7 +57,7 @@ conclusions:
         kind: lean-noncompliant
         solution: RNSSolutions/CollatzLaws.lean
         declaration: RNS.CollatzLaws.three_pow_period_holds
-        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-01). Recorded as noncompliant only because no Comparator receipt exists yet."
+        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-30). Recorded as noncompliant only because no Comparator receipt exists yet."
     designated: lean-proof
   - id: run_periodic
     declaration: RNS.CollatzLaws.run_periodic
@@ -71,7 +71,7 @@ conclusions:
         solution: RNSSolutions/CollatzLaws.lean
         declaration: RNS.CollatzLaws.run_periodic_step
         assembled: RNSSolutions/Assemble.lean (RNS.CollatzLaws.run_periodic_holds)
-        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-01). Recorded as noncompliant only because no Comparator receipt exists yet."
+        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-30). Recorded as noncompliant only because no Comparator receipt exists yet."
     designated: lean-proof
 
 related:
