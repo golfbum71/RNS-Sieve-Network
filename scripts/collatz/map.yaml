@@ -1,0 +1,130 @@
+# The Collatz map: how the notes, the Lean nodes and the scripts fit together.
+# Read by scripts/collatz_map.py, which writes docs/collatz/index.html.
+# Section titles come from docs/COLLATZ_NOTES.md, scripts from scripts/collatz/README.md,
+# node status from each node's formalization.yaml. Every notes section must sit in
+# exactly one theme; the generator stops with an error otherwise.
+
+goal: >-
+  Every positive number reaches 1. Two things must be ruled out: a cycle other
+  than 1 → 4 → 2 → 1, and a runaway (a path that never comes down).
+
+columns:
+  - key: cycles
+    title: No other cycle
+    note: >-
+      A cycle needs its start to equal an offset divided by the gap between a
+      power of 2 and a power of 3. The road is Diophantine and well trodden.
+  - key: peaks
+    title: Every number with a highest point
+    note: >-
+      A path with a highest point belongs to a mountain and is settled once the
+      mountain's pioneer is. This column organizes those numbers.
+  - key: runaways
+    title: No runaway
+    note: >-
+      Wide open: a rule about one forward path that is true of positive numbers
+      and false of the negative ones. Every route here ends at the digits that
+      multiplying by 3 manufactures.
+
+base:
+  - hub
+  - literature
+
+themes:
+  - key: hub
+    title: The hub picture
+    summary: >-
+      The map on the residues 6n, 6n±1, 6n±2, 6n+3, the hub 6n − 2 and its
+      three loops, runs and their exits, the linking sieve and chunks grown
+      backward from 1.
+    sections: [1, 2, 3, 4, 5, 38, 52]
+    nodes: [CollatzHub]
+
+  - key: literature
+    title: Literature and the open part
+    summary: >-
+      Where these notes meet the known results, and exactly what is left open.
+    sections: [12, 13]
+
+  - key: cycles
+    column: cycles
+    title: The cycle equation and small cycles
+    summary: >-
+      The cycle equation, the shadows of the negative cycles −1, −5, −17, and an
+      explicit proof that no small positive cycle exists (the statement also
+      follows from Belaga 2003).
+    sections: [30, 31, 50]
+    nodes: [SmallCycles]
+
+  - key: paradox
+    column: cycles
+    title: Terras and paradoxical trips
+    summary: >-
+      A certificate for Terras's conjecture and the finite-block law: only the
+      climbs of 7 and 27 carry a start back above itself.
+    sections: [39, 40]
+    nodes: [TerrasStoppingTime]
+
+  - key: mountains
+    column: peaks
+    title: Mountains, peaks and pioneers
+    summary: >-
+      Every number with a highest point sits in a mountain; the pioneer is its
+      smallest member. Pioneer climbs never share a value (Lean).
+    sections: [6, 16, 17, 18, 22, 23, 24, 25, 26, 27, 28, 29, 44]
+    nodes: [CollatzLaws]
+    claims: [pioneer_peaks]
+
+  - key: tide
+    column: peaks
+    title: The tide and the leftovers
+    summary: >-
+      The first value below the start. Start and tide share one quotient:
+      the value after k steps divided by 3 to the odd steps equals the start
+      divided by 2 to the k (Lean).
+    sections: [14, 41, 42]
+    nodes: [CollatzLaws]
+    claims: [same_quotient]
+
+  - key: counting
+    column: peaks
+    title: Counting, branching and random models
+    summary: >-
+      Tree sizes, the base-3 branching constant, the dip law, the counting
+      formula and the search for a Lyapunov score. Mostly measured or heuristic.
+    sections: [7, 8, 9, 11, 15, 21]
+
+  - key: fair
+    column: peaks
+    title: Fair games
+    summary: >-
+      Aligned blocks of the hub map change by a fixed amount at every depth.
+      Exact, but it fixes block totals, not single paths.
+    sections: [10, 51]
+
+  - key: escape
+    column: runaways
+    title: Assuming a runaway
+    summary: >-
+      What a runaway would have to look like, how the escape routes are covered,
+      and why its tree cannot be forced to meet 1's tree by branching.
+    sections: [19, 20, 43]
+
+  - key: digits
+    column: runaways
+    title: Digits, endings and shadows
+    summary: >-
+      The digit carry law, the fork at each power of 2, why no ending forces a
+      pioneer, the base-3 and base-6 sides, and where every shadow breaks off.
+    sections: [32, 33, 34, 35, 36, 37, 45]
+
+  - key: runs
+    column: runaways
+    title: Runs, creases and the run-length budget
+    summary: >-
+      Back-to-back runs pin each cofactor from both sides; whole-digit creases
+      in base 2 and base 3; after a run's top the steps repeat in the run length
+      with period 2^(S−2) (Lean).
+    sections: [46, 47, 48, 49]
+    nodes: [CollatzLaws]
+    claims: [three_pow_period, run_periodic]

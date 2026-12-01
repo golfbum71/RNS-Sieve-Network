@@ -12,7 +12,7 @@ import Mathlib.Logic.Function.Iterate
 /-!
 # Proofs for CollatzLaws
 
-Status: draft, not yet built (2026-11-30).
+Status: complete, built on GitHub with the standard axioms only (2026-12-01).
 
 * `same_quotient_step` (from `syr_carry` and `ending_decides`): the key fact is that a
   start below `2^k` lands below `3^(odd steps)` after `k` steps (`below_window`), by

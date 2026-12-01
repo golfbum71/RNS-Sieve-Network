@@ -131,6 +131,6 @@
 | 129 | [`CollatzHub`](CollatzHub.md) | the Collatz map seen from the 6n-2 hub | proved in Lean |
 | 130 | [`TerrasStoppingTime`](TerrasStoppingTime.md) | Terras's coefficient stopping time | proved in Lean |
 | 131 | [`SmallCycles`](SmallCycles.md) | no small positive Collatz cycles | proved in Lean |
-| 132 | [`CollatzLaws`](CollatzLaws.md) | exact laws from the Collatz notes | proof drafted, not yet built |
+| 132 | [`CollatzLaws`](CollatzLaws.md) | exact laws from the Collatz notes | proved in Lean |
 
 See [`GRAPH.md`](../../GRAPH.md) for the diagrams.

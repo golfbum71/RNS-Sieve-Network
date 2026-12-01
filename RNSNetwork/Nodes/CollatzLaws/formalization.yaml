@@ -29,13 +29,11 @@ conclusions:
     imports_status: identified  # every input is drawn as an edge
     justifications:
       - id: lean-proof
-        kind: lean-draft
+        kind: lean-noncompliant
         solution: RNSSolutions/CollatzLaws.lean
         declaration: RNS.CollatzLaws.same_quotient_step
         assembled: RNSSolutions/Assemble.lean (RNS.CollatzLaws.same_quotient_holds)
-        note: >-
-          Draft Lean proof of the step from the imported claims, taken as named
-          hypotheses (2026-11-30); not yet built.
+        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-01). Recorded as noncompliant only because no Comparator receipt exists yet."
     designated: lean-proof
   - id: pioneer_peaks
     declaration: RNS.CollatzLaws.pioneer_peaks
@@ -44,10 +42,10 @@ conclusions:
     imports_status: none
     justifications:
       - id: lean-proof
-        kind: lean-draft
+        kind: lean-noncompliant
         solution: RNSSolutions/CollatzLaws.lean
         declaration: RNS.CollatzLaws.pioneer_peaks_holds
-        note: "Draft Lean proof (2026-11-30); not yet built."
+        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-01). Recorded as noncompliant only because no Comparator receipt exists yet."
     designated: lean-proof
   - id: three_pow_period
     declaration: RNS.CollatzLaws.three_pow_period
@@ -56,10 +54,10 @@ conclusions:
     imports_status: none
     justifications:
       - id: lean-proof
-        kind: lean-draft
+        kind: lean-noncompliant
         solution: RNSSolutions/CollatzLaws.lean
         declaration: RNS.CollatzLaws.three_pow_period_holds
-        note: "Draft Lean proof (2026-11-30); not yet built."
+        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-01). Recorded as noncompliant only because no Comparator receipt exists yet."
     designated: lean-proof
   - id: run_periodic
     declaration: RNS.CollatzLaws.run_periodic
@@ -69,13 +67,11 @@ conclusions:
     imports_status: identified  # every input is drawn as an edge
     justifications:
       - id: lean-proof
-        kind: lean-draft
+        kind: lean-noncompliant
         solution: RNSSolutions/CollatzLaws.lean
         declaration: RNS.CollatzLaws.run_periodic_step
         assembled: RNSSolutions/Assemble.lean (RNS.CollatzLaws.run_periodic_holds)
-        note: >-
-          Draft Lean proof of the step from the imported claim, taken as a named
-          hypothesis (2026-11-30); not yet built.
+        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-01). Recorded as noncompliant only because no Comparator receipt exists yet."
     designated: lean-proof
 
 related:

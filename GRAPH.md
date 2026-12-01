@@ -8,7 +8,7 @@ For each claim the network records what it says, what other claims it rests
 on, and how it is justified. You can read off what any result depends on
 without opening a single proof.
 
-**Where things stand:** 109 of 128 nodes are built, holding 401 claims: 390 proved in Lean, 4 with a proof drafted but not yet built and 7 cited from a published paper. They are joined by 213 arrows, each a Lean-checked step. Of the other 19 nodes, drawn dashed or purple, 1 is proved in the original source files but not yet restated here; 6 are planned citations of published results; 9 are new work, stated or scoped but not yet proved; 3 are outside sources, proved in Lean in other projects and cited here.
+**Where things stand:** 109 of 128 nodes are built, holding 401 claims: 394 proved in Lean and 7 cited from a published paper. They are joined by 213 arrows, each a Lean-checked step. Of the other 19 nodes, drawn dashed or purple, 1 is proved in the original source files but not yet restated here; 6 are planned citations of published results; 9 are new work, stated or scoped but not yet proved; 3 are outside sources, proved in Lean in other projects and cited here.
 
 ## How to read the graph
 
@@ -345,8 +345,7 @@ graph LR
   classDef external fill:#fbefff,stroke:#8250df,color:#1f2328;
   classDef openconj fill:#fff8c5,stroke:#9a6700,color:#1f2328;
   classDef stub fill:#f6f8fa,stroke:#d0d7de,color:#57606a;
-  class c1,c2,c3,c4,c5,c6,c7,c8,c9,c10,c11,c12,c13,c14,c15,c16,c17,c18,c19,c20,c21,c22,c23,c24,c25,c26,c27,c28,c29,c30,c31,c32,c33,c34,c35,c36,c37,c38,c39,c40,c41,c42,c43,c44,c45,c46,c47,c48,c49,c50,c51,c52,c53,c54,c55,c56,c57,c58,c59,c60,c61,c62,c63,c64,c65,c66,c67,c68,c69,c70,c71,c72,c73,c74,c75,c76,c77,c78,c79,c80,c81,c82,c83,c84,c85,c86,c87,c88,c89,c90,c91,c92,c93,c94,c95,c96,c97,c98,c99,c100,c101,c102,c103,c104,c105,c106,c107,c108,c109,c110,c111,c112,c113,c114,c119,c120,c121,c122,c123,c124,c125,c126,c127,c128,c129,c130,c131,c132,c133,c134,c135 verified;
-  class c115,c116,c117,c118 draft;
+  class c1,c2,c3,c4,c5,c6,c7,c8,c9,c10,c11,c12,c13,c14,c15,c16,c17,c18,c19,c20,c21,c22,c23,c24,c25,c26,c27,c28,c29,c30,c31,c32,c33,c34,c35,c36,c37,c38,c39,c40,c41,c42,c43,c44,c45,c46,c47,c48,c49,c50,c51,c52,c53,c54,c55,c56,c57,c58,c59,c60,c61,c62,c63,c64,c65,c66,c67,c68,c69,c70,c71,c72,c73,c74,c75,c76,c77,c78,c79,c80,c81,c82,c83,c84,c85,c86,c87,c88,c89,c90,c91,c92,c93,c94,c95,c96,c97,c98,c99,c100,c101,c102,c103,c104,c105,c106,c107,c108,c109,c110,c111,c112,c113,c114,c115,c116,c117,c118,c119,c120,c121,c122,c123,c124,c125,c126,c127,c128,c129,c130,c131,c132,c133,c134,c135 verified;
   class p1 stub;
   click c1 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/Wheel6.md#prime_gt_three_is_candidate" _blank
   click c2 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/CRT.md#crt_map_bijective" _blank
@@ -2573,12 +2572,12 @@ The results nothing else builds on, each with everything beneath it.
   - [`CollatzHub.syr_carry`](docs/nodes/CollatzHub.md#syr_carry) — proved in Lean
 - [`SmallCycles.no_small_cycles`](docs/nodes/SmallCycles.md#no_small_cycles) — proved in Lean
   - [`CollatzHub.syr_landing`](docs/nodes/CollatzHub.md#syr_landing) — proved in Lean
-- [`CollatzLaws.same_quotient`](docs/nodes/CollatzLaws.md#same_quotient) — proof drafted, not yet built
+- [`CollatzLaws.same_quotient`](docs/nodes/CollatzLaws.md#same_quotient) — proved in Lean
   - [`CollatzHub.syr_carry`](docs/nodes/CollatzHub.md#syr_carry) — proved in Lean
   - [`CollatzHub.ending_decides`](docs/nodes/CollatzHub.md#ending_decides) — proved in Lean
-- [`CollatzLaws.pioneer_peaks`](docs/nodes/CollatzLaws.md#pioneer_peaks) — proof drafted, not yet built
-- [`CollatzLaws.three_pow_period`](docs/nodes/CollatzLaws.md#three_pow_period) — proof drafted, not yet built
-- [`CollatzLaws.run_periodic`](docs/nodes/CollatzLaws.md#run_periodic) — proof drafted, not yet built
+- [`CollatzLaws.pioneer_peaks`](docs/nodes/CollatzLaws.md#pioneer_peaks) — proved in Lean
+- [`CollatzLaws.three_pow_period`](docs/nodes/CollatzLaws.md#three_pow_period) — proved in Lean
+- [`CollatzLaws.run_periodic`](docs/nodes/CollatzLaws.md#run_periodic) — proved in Lean
   - [`CollatzHub.syr_carry`](docs/nodes/CollatzHub.md#syr_carry) — proved in Lean
 
 ## What the network takes on trust
@@ -3166,4 +3165,4 @@ Nodes that apply the RNS to published work: proven results, cited theorems, or s
 | 129 | [`CollatzHub`](docs/nodes/CollatzHub.md) | the Collatz map seen from the 6n-2 hub | proved in Lean |
 | 130 | [`TerrasStoppingTime`](docs/nodes/TerrasStoppingTime.md) | Terras's coefficient stopping time | proved in Lean |
 | 131 | [`SmallCycles`](docs/nodes/SmallCycles.md) | no small positive Collatz cycles | proved in Lean |
-| 132 | [`CollatzLaws`](docs/nodes/CollatzLaws.md) | exact laws from the Collatz notes | proof drafted, not yet built |
+| 132 | [`CollatzLaws`](docs/nodes/CollatzLaws.md) | exact laws from the Collatz notes | proved in Lean |

@@ -1593,4 +1593,4 @@ Exact results from COLLATZ_NOTES sections 42, 44 and 49, with CollatzHub's one-d
 - Sources: [Collatz notes](COLLATZ_NOTES.md), sections 42, 44, 49
 - Lean: `same_quotient`, `pioneer_peaks`, `three_pow_period`, `run_periodic` (with `IsPeak`, `IsPioneer`)
 - Rests on: `CollatzHub` (`syr_carry`, `ending_decides`)
-- Status: Draft. Lean proofs written, not yet built (2026-11-30).
+- Status: Done. Built on GitHub, standard axioms only (2026-12-01).

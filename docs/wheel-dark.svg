@@ -293,7 +293,7 @@
 <g transform="translate(158.4,-193.4)"><circle r="8" fill="#123d24" stroke="#3fb950" stroke-width="2"/><text transform="rotate(-50.7)" font-size="13" fill="#e6edf3" dominant-baseline="central" text-anchor="start"><tspan x="15" dy="0">CollatzHub</tspan></text></g>
 <g transform="translate(247.8,-241.5)"><circle r="8" fill="#123d24" stroke="#3fb950" stroke-width="2"/><text transform="rotate(-44.3)" font-size="13" fill="#e6edf3" dominant-baseline="central" text-anchor="start"><tspan x="15" dy="-0.55em">Terras</tspan><tspan x="15" dy="1.1em">StoppingTime</tspan></text></g>
 <g transform="translate(222.9,-264.6)"><circle r="8" fill="#123d24" stroke="#3fb950" stroke-width="2"/><text transform="rotate(-49.9)" font-size="13" fill="#e6edf3" dominant-baseline="central" text-anchor="start"><tspan x="15" dy="0">SmallCycles</tspan></text></g>
-<g transform="translate(195.9,-285.2)"><circle r="8" fill="#0d1117" stroke="#3fb950" stroke-width="2" stroke-dasharray="2 2"/><text transform="rotate(-55.5)" font-size="13" fill="#e6edf3" dominant-baseline="central" text-anchor="start"><tspan x="15" dy="0">CollatzLaws</tspan></text></g>
+<g transform="translate(195.9,-285.2)"><circle r="8" fill="#123d24" stroke="#3fb950" stroke-width="2"/><text transform="rotate(-55.5)" font-size="13" fill="#e6edf3" dominant-baseline="central" text-anchor="start"><tspan x="15" dy="0">CollatzLaws</tspan></text></g>
 <circle r="125" fill="#2a2720" stroke="#8b8577" stroke-width="1.5"/>
 <text y="-26" font-size="22" font-weight="650" fill="#e6edf3" text-anchor="middle">The RNS wheel</text>
 <text y="4" font-size="13" font-weight="400" fill="#9198a1" text-anchor="middle">primorial modulus · CRT</text>

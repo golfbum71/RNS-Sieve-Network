@@ -22,6 +22,13 @@ KIND = {
     "external": "Outside source: proved in Lean elsewhere",
 }
 
+# Nodes on the Collatz map (scripts/collatz/map.yaml) get a link to it.
+try:
+    import collatz_map
+    COLLATZ_MAP = collatz_map.map_nodes()
+except Exception:  # the map is optional; never block the node pages
+    COLLATZ_MAP = set()
+
 PAGE_CSS = """
 * { box-sizing: border-box; }
 html, body { margin: 0; background: var(--bg); color: var(--ink);
@@ -204,7 +211,7 @@ def write_page(n, data, nodes):
 <header>
   <a class="brand" href="../index.html">RNS Sieve Network</a>
   <a href="../index.html#{esc(name)}">← Back to the wheel</a>
-  <span class="spacer"></span>
+{'  <a href="../collatz/index.html">The Collatz map</a>' + chr(10) if name in COLLATZ_MAP else ""}  <span class="spacer"></span>
   <button id="theme" type="button"></button>
   <a href="https://github.com/golfbum71/RNS-Sieve-Network">Repository</a>
 </header>

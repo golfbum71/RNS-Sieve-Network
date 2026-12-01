@@ -4,6 +4,8 @@ Python 3, standard library only. Run each from this folder, for example
 `python3 exit_table.py`. They reproduce the measured results recorded in
 [`docs/COLLATZ_NOTES.md`](../../docs/COLLATZ_NOTES.md); the proved results are
 in the Lean node [`CollatzHub`](../../docs/nodes/CollatzHub.md).
+The [Collatz map](https://golfbum71.github.io/RNS-Sieve-Network/collatz/) places every
+script next to its notes section and Lean node; the grouping is in `map.yaml` here.
 
 Every script works on the **hub map** on the index n of the hub value 6n − 2:
 n → 3n/2 when n is even (the bad loop), (3n + 1)/4 when n leaves remainder 1

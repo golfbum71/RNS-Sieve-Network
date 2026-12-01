@@ -862,6 +862,8 @@ def main():
     write_index(nodes)
     import wheel  # scripts/wheel.py: the interactive wheel at docs/index.html
     wheel.write_wheel(nodes, edges)
+    import collatz_map  # scripts/collatz_map.py: the Collatz map at docs/collatz/index.html
+    collatz_map.main()
     print(f"wrote GRAPH.md, {len(nodes)} node pages and docs/index.html")
 
 
