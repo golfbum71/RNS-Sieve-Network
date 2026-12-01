@@ -4,15 +4,16 @@
 
 **Status:** proved in Lean · **Diagram:** [Foundations: wheels, cycles and columns](../../GRAPH.md#foundations-wheels-cycles-and-columns)
 
-Stérin and Woods's Open Problem 3.2 (arXiv 2007.06979): no number returns to itself after m one-digit Collatz steps with 0 < m at most the ceiling of log2 of the number. Proved here, with the ceiling read literally, from the cycle equation (CollatzHub's syr_landing), the bound on the offset (the +1s count most when the odd steps come last), a finite check, and Ellison's 1971 lower bound on the gap between powers of 2 and 3, taken as a named hypothesis in a weakened whole-number form. Notes section 50 has the proof on paper and the independent reviewer's checks.
+Stérin and Woods's Open Problem 3.2 (arXiv 2007.06979): no number returns to itself after m one-digit Collatz steps with 0 < m at most the ceiling of log2 of the number. Proved here, with the ceiling read literally, from the cycle equation (CollatzHub's syr_landing), the bound on the offset (the +1s count most when the odd steps come last), a finite check, and Ellison's 1971 lower bound on the gap between powers of 2 and 3, taken as a named hypothesis in a weakened whole-number form. The statement also follows from Belaga's 2003 bound on the largest element of a cycle; this is an explicit, elementary proof of it. Notes section 50 has the proof on paper and the independent reviewer's checks.
 
 ## Published sources
 
 Published work this node rests on or relates to; each entry says how.
 
-- [Sterin and Woods, The Collatz process embeds a base conversion algorithm (arXiv 2007.06979)](https://arxiv.org/abs/2007.06979) — states the problem (Definition 29, Open Problem 3.2); the proof here is new
+- [Sterin and Woods, The Collatz process embeds a base conversion algorithm (arXiv 2007.06979)](https://arxiv.org/abs/2007.06979) — states the problem (Definition 29, Open Problem 3.2); the explicit proof here is original, the statement follows from Belaga (2003)
 - [Ellison, On a theorem of S. Sivasankaranarayana Pillai, Seminaire de theorie des nombres de Bordeaux (1970-1971)](http://www.numdam.org/item/STNB_1970-1971____A10_0/) — the lower bound on |2^x - 3^y|, taken as the named hypothesis EllisonWeak (weakened to whole numbers)
 - [Waldschmidt, Perfect powers: Pillai's works and their developments (arXiv 0908.4031)](https://arxiv.org/abs/0908.4031) — states Ellison's bound with its exceptional values
+- [Belaga, Effective polynomial upper bounds to perigees and numbers of (3x+d)-cycles of a given oddlength, Acta Arithmetica 106 (2003), 197-206](https://arxiv.org/abs/math/0608208) — (link is Lagarias's annotated bibliography, which summarizes the paper) bounds the largest element of any cycle with k odd steps by d k^32 (3/2)^k, from which the statement here follows with a finite check; credited as earlier work
 - [Rozier and Terracol, Paradoxical behavior in Collatz sequences (arXiv 2502.00948)](https://arxiv.org/abs/2502.00948) — the same upper bound on the offset (their Theorem 2.4), proved here directly
 
 ## Related nodes

@@ -23,6 +23,9 @@ hypothesis: Ellison's 1971 lower bound on `|2^x − 3^y|`, in the weakened whole
 form `EllisonWeak` (Ellison's bound `2^x · e^(−x/10)` exceeds `2^x · (9/10)^x`, since
 `e^(−1/10) > 9/10`).
 
+The statement also follows from Belaga's 2003 bound on the largest element of a
+cycle (Acta Arith. 106); this node gives an explicit, elementary proof of it.
+
 Proofs: `RNSSolutions/SmallCycles.lean`. Metadata: `formalization.yaml`.
 -/
 
