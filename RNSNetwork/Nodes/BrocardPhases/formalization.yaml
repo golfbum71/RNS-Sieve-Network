@@ -160,10 +160,10 @@ conclusions:
   imports_status: identified
   justifications:
   - id: lean-proof
-    kind: lean-draft
+    kind: lean-noncompliant
     solution: RNSSolutions/BrocardPhases.lean
     declaration: RNS.BrocardPhases.large_gap_windows_step
-    note: "Draft Lean proof, 2026-12-02; not yet built. Both inputs stay named hypotheses."
+    note: "Complete Lean proof of the step checked by `lake build RNSSolutions` (standard axioms only, 2026-12-02). Conditional: both inputs (the cited bound and the outside proof of the Riemann hypothesis) stay named hypotheses. Recorded as noncompliant only because no Comparator receipt exists yet."
   designated: lean-proof
 sources:
 - title: "Brocard's conjecture (Wikipedia)"

@@ -4,7 +4,7 @@
 
 **Status:** cited from a published paper; not proved in Lean · **Diagram:** [Survivor shares and analytic inputs](../../GRAPH.md#survivor-shares-and-analytic-inputs)
 
-Von Koch (1901): if the Riemann hypothesis holds, the number of primes up to x is within a constant times the square root of x times the logarithm of x of the logarithmic integral (cited; the Riemann hypothesis is the hypothesis, never claimed). The proved claim compares sizes: past e⁴, that error term is larger than four times the square root of x, which is the guaranteed Brocard window length (BrocardWindowLength) in the same units. It only compares two sizes. It does not show that the Riemann hypothesis fails to imply Brocard's conjecture; it shows that the von Koch error term alone is too coarse to settle it.
+Von Koch (1901): if the Riemann hypothesis holds, the number of primes up to x is within a constant times the square root of x times the logarithm of x of the logarithmic integral (cited; the Riemann hypothesis is the hypothesis, proved in Lean by Alpöge in 2026, see AlpogeRH). The proved claim compares sizes: past e⁴, that error term is larger than four times the square root of x, which is the guaranteed Brocard window length (BrocardWindowLength) in the same units. It only compares two sizes. It does not show that the Riemann hypothesis fails to imply Brocard's conjecture; it shows that the von Koch error term alone is too coarse to settle it.
 
 ## Published sources
 
@@ -16,6 +16,8 @@ Published work this node rests on or relates to; each entry says how.
 
 Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
 
+- [`AlpogeRH`](AlpogeRH.md) — the Riemann hypothesis, proved in Lean by Alpöge (2026), outside source
+- [`PrimeGapCMS`](PrimeGapCMS.md) — the sharper explicit prime-gap bound from the same hypothesis
 - [`PrimeNumberTheorem`](PrimeNumberTheorem.md) — the prime count's main term; von Koch gives its error under the Riemann hypothesis
 - [`BrocardWindowLength`](BrocardWindowLength.md) — the window length compared here
 - [`GapConjectures`](GapConjectures.md) — Brocard's and Legendre's conjectures, which this size comparison does not settle
@@ -37,8 +39,6 @@ def von_koch_bound : Prop :=
 ```
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
-
-**Open conjectures in its hypotheses (assumed, never claimed):** `riemann_hypothesis`
 
 **Justification:** cited — H. von Koch, Sur la distribution des nombres premiers, Acta Math. 24 (1901), 159-182, the error term of the prime count under the Riemann hypothesis. Not proved in Lean.
 

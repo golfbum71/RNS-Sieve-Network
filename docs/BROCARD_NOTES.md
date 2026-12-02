@@ -270,6 +270,25 @@ remainders of the base prime's square on their products cancel in blocks
 whose sizes can be counted exactly. That is the open part, and the residue
 condition does not supply it on its own.
 
+### The Riemann hypothesis and the large-gap windows (2026-12-02)
+
+The Riemann hypothesis was proved in Lean by Levent Alpöge (released
+2026-11-20, certified by the Lean FRO and the Mathlib Initiative on
+2026-11-21; node `AlpogeRH`). With it, the bound of Carneiro, Milinovich and
+Soundararajan (node `PrimeGapCMS`, cited) puts a prime within 22/25 of the
+square root times the log of any starting point from 4 on. Cutting a window
+into four such stretches gives `BrocardPhases.large_gap_windows`: a window
+longer than four times (22/25 × next prime × log of its square), plus 4,
+holds four primes.
+
+That covers only windows with unusually large gaps: 6 of the 1,228 windows
+below 10,000 (the first is base 1,327, next prime 1,361), 99 of 9,591 below
+100,000, and 1,041 of 78,497 below a million (about 1.3 percent). Brocard's
+conjecture is therefore exactly Step C for the remaining windows, the ones
+with ordinary or small gaps, twin-prime windows above all. Even the Riemann
+hypothesis gives about the square root times a log, and the window is about
+the square root: the missing log is the whole problem.
+
 ## Sources
 
 - Legendre's sieve: <https://en.wikipedia.org/wiki/Legendre_sieve>

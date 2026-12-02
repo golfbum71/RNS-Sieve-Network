@@ -4,7 +4,7 @@
 
 **Status:** proved in Lean · **Diagram:** [Gaps between survivors and between primes](../../GRAPH.md#gaps-between-survivors-and-between-primes)
 
-The window is the numbers strictly between a base prime's square and the next prime's square, and a slot is the base prime's square plus an offset. Proved here: a wheel hits a slot exactly when it divides its distance below the base prime, squared, plus the offset; a wheel that hits a slot makes minus the offset a square on the wheel (the Legendre symbol is 1), so a wheel leaving 3 on division by 4 never hits a slot whose offset is a square; the slot is on the 6n±1 tracks exactly when the offset leaves 0 or 4 on division by 6; and two wheels sharing a slot as its two smallest prime factors have the smaller squared times the larger below the window's top. The Step C identity writes the number of primes in the window as an exact main term minus an exact phase error, a signed sum over every set of primes up to the base prime of the remainders of the window's two ends on the set's product (Legendre's formula with each rounded-down quotient written as the number minus its remainder), and Brocard's conjecture at one base prime is then the single inequality phase error at most main term minus 4. The phase error is a sum over two to the number of primes up to the base prime terms; nothing here bounds it. The arrangement is original to this project (Geoffrey Fischer, 2026-12-02); the facts are classical.
+The window is the numbers strictly between a base prime's square and the next prime's square, and a slot is the base prime's square plus an offset. Proved here: a wheel hits a slot exactly when it divides its distance below the base prime, squared, plus the offset; a wheel that hits a slot makes minus the offset a square on the wheel (the Legendre symbol is 1), so a wheel leaving 3 on division by 4 never hits a slot whose offset is a square; the slot is on the 6n±1 tracks exactly when the offset leaves 0 or 4 on division by 6; and two wheels sharing a slot as its two smallest prime factors have the smaller squared times the larger below the window's top. The Step C identity writes the number of primes in the window as an exact main term minus an exact phase error, a signed sum over every set of primes up to the base prime of the remainders of the window's two ends on the set's product (Legendre's formula with each rounded-down quotient written as the number minus its remainder), and Brocard's conjecture at one base prime is then the single inequality phase error at most main term minus 4. The phase error is a sum over two to the number of primes up to the base prime terms; nothing here bounds it. With the Riemann hypothesis (AlpogeRH) and the Carneiro-Milinovich- Soundararajan bound (PrimeGapCMS), every window with an unusually large gap holds four primes, so only the windows with ordinary or small gaps remain. The arrangement is original to this project (Geoffrey Fischer, 2026-12-02); the facts are classical.
 
 **What it adds:** BrocardWindow places each mark and BrocardPrediction counts with the rounding dropped; this node keeps the rounding, so the count of primes in the window is an identity and Step C becomes one stated inequality, and it records the exact constraints the square start puts on which wheels can hit which slots.
 
@@ -186,6 +186,25 @@ def brocard_at_iff : Prop :=
 **Rests on:** [`Sawtooth.legendre_count`](Sawtooth.md#legendre_count)
 
 **Proof:** `RNS.BrocardPhases.brocard_at_iff_step` in [`RNSSolutions/BrocardPhases.lean`](../../RNSSolutions/BrocardPhases.lean)
+
+<a id="large_gap_windows"></a>
+### `large_gap_windows`
+
+A window longer than four times (22/25 times the next prime times the log of its square), plus 4, holds at least four primes; given the cited Carneiro-Milinovich-Soundararajan bound and the Riemann hypothesis.
+
+```lean
+/-- **Large-gap windows.** For a prime `p` and any `P` above it: if the
+window from `p` squared to `P` squared is longer than four times
+(22/25 · `P` · log of `P` squared), plus 4, it holds at least four primes. -/
+def large_gap_windows : Prop :=
+  ∀ p P : ℕ, p.Prime → p < P →
+    4 * ((22 / 25 : ℝ) * P * Real.log ((P : ℝ) ^ 2)) + 4 < ((P ^ 2 - p ^ 2 : ℕ) : ℝ) →
+    4 ≤ window_primes p P
+```
+
+**Rests on:** [`PrimeGapCMS.cms_prime_gap`](PrimeGapCMS.md#cms_prime_gap), [`AlpogeRH.riemann_hypothesis`](AlpogeRH.md#riemann_hypothesis)
+
+**Proof:** `RNS.BrocardPhases.large_gap_windows_step` in [`RNSSolutions/BrocardPhases.lean`](../../RNSSolutions/BrocardPhases.lean)
 
 ## Files
 
