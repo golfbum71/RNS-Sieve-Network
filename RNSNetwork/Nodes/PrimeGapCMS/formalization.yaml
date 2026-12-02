@@ -1,0 +1,46 @@
+# Node metadata, following the shape of IEANTN's formalization.yaml.
+# Added 2026-12-02 (cited). See docs/NODE_LIST.md.
+
+node:
+  id: PrimeGapCMS.v1
+  family: PrimeGapCMS
+  version: v1
+  order: 135
+  kind: paper
+  status: active
+  title: "a prime within 22/25 of the square root times the log (cited)"
+  description: >-
+    Carneiro, Milinovich and Soundararajan (2019): if the Riemann hypothesis
+    holds, then for every x from 4 on there is a prime between x and x plus
+    22/25 times the square root of x times the logarithm of x. Their proof is
+    Fourier analysis on the zeros of the zeta function, not wheel counting.
+    Cited, not reproduced in Lean; with the Riemann hypothesis now proved
+    (AlpogeRH) the bound holds outright, but the step from the hypothesis to
+    the bound is not formalized here.
+conclusions:
+- id: cms_prime_gap
+  declaration: RNS.PrimeGapCMS.cms_prime_gap
+  summary: "If the Riemann hypothesis holds, every x from 4 on has a prime from x to x + (22/25) √x log x (cited)."
+  imports: []
+  imports_status: none
+  justifications:
+  - id: paper
+    kind: literature
+    source: "E. Carneiro, M. B. Milinovich, K. Soundararajan, Fourier optimization and prime gaps, Comment. Math. Helv. 94 (2019), 533-568"
+    locator: "Theorem 5"
+    note: "Published theorem, cited. Not reproduced in Lean."
+  designated: paper
+sources:
+- title: "Carneiro, Milinovich, Soundararajan, Fourier optimization and prime gaps (2019)"
+  url: "https://doi.org/10.4171/CMH/467"
+  relationship: "the theorem this node cites"
+- title: "arXiv version (1708.04122)"
+  url: "https://arxiv.org/abs/1708.04122"
+  relationship: "open-access version of the same paper"
+related:
+- node: AlpogeRH
+  note: "the Riemann hypothesis this bound assumes"
+- node: VonKochBound
+  note: "the coarser error term from the same hypothesis"
+- node: BrocardPhases
+  note: "uses this bound for the windows with a large gap"

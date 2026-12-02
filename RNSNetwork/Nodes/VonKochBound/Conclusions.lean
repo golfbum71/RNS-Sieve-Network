@@ -30,7 +30,8 @@ namespace RNS.VonKochBound
 /-- The logarithmic integral from 2 (offset form). -/
 noncomputable def log_integral (x : ℝ) : ℝ := ∫ t in (2 : ℝ)..x, 1 / Real.log t
 
-/-- The Riemann hypothesis (open), as stated in Mathlib. -/
+/-- The Riemann hypothesis, as stated in Mathlib (proved in Lean by Alpöge,
+2026; see node `AlpogeRH`). -/
 def riemann_hypothesis : Prop := RiemannHypothesis
 
 /-- **Von Koch's bound** (cited). If the Riemann hypothesis holds, the prime

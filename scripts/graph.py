@@ -208,7 +208,7 @@ GROUPS = [
     ("shares", "Survivor shares and analytic inputs", [
         "ShareBounds", "ShareAsymptotics", "MertensThird", "MertensSecond", "PrimeNumberTheorem",
         "CeilingOvershoot", "SmoothNumbers", "SmallWheelSurvivors", "EulerFactorZeros",
-        "OrbitalTrace", "VonKochBound"]),
+        "OrbitalTrace", "VonKochBound", "AlpogeRH", "PrimeGapCMS"]),
     ("onewheel", "One wheel at a time: squares, characters and the number 24", [
         "UnitSquares24", "QuadraticCharSum", "HasseCurve", "StepanovWeil", "BirchTateRational"]),
     ("sieves", "Sieve methods: Brun, Hooley, Selberg", [

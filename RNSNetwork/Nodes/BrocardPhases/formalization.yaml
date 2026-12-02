@@ -27,7 +27,10 @@ node:
     Brocard's conjecture at one base prime is then the single inequality
     phase error at most main term minus 4. The phase error is a sum over two
     to the number of primes up to the base prime terms; nothing here bounds
-    it. The arrangement is original to this project (Geoffrey Fischer,
+    it. With the Riemann hypothesis (AlpogeRH) and the Carneiro-Milinovich-
+    Soundararajan bound (PrimeGapCMS), every window with an unusually large
+    gap holds four primes, so only the windows with ordinary or small gaps
+    remain. The arrangement is original to this project (Geoffrey Fischer,
     2026-12-02); the facts are classical.
   improves: >-
     BrocardWindow places each mark and BrocardPrediction counts with the
@@ -147,6 +150,20 @@ conclusions:
     solution: RNSSolutions/BrocardPhases.lean
     declaration: RNS.BrocardPhases.brocard_at_iff_step
     note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-02). Recorded as noncompliant only because no Comparator receipt exists yet."
+  designated: lean-proof
+- id: large_gap_windows
+  declaration: RNS.BrocardPhases.large_gap_windows
+  summary: "A window longer than four times (22/25 times the next prime times the log of its square), plus 4, holds at least four primes; given the cited Carneiro-Milinovich-Soundararajan bound and the Riemann hypothesis."
+  imports:
+  - PrimeGapCMS.v1.cms_prime_gap
+  - AlpogeRH.v1.riemann_hypothesis
+  imports_status: identified
+  justifications:
+  - id: lean-proof
+    kind: lean-draft
+    solution: RNSSolutions/BrocardPhases.lean
+    declaration: RNS.BrocardPhases.large_gap_windows_step
+    note: "Draft Lean proof, 2026-12-02; not yet built. Both inputs stay named hypotheses."
   designated: lean-proof
 sources:
 - title: "Brocard's conjecture (Wikipedia)"

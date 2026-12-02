@@ -44,6 +44,10 @@ Five exact facts and one exact identity.
   division by the product of the set, over that product.
 * **Brocard at one base prime.** The window holds at least four primes exactly
   when the phase error is at most the main term minus 4.
+* **Large-gap windows.** A window longer than four times 22/25 of the next
+  prime times the logarithm of its square, plus 4, holds at least four primes,
+  given the Carneiro–Milinovich–Soundararajan bound and the Riemann
+  hypothesis (both named hypotheses).
 
 Nothing here bounds the phase error.
 
@@ -131,5 +135,13 @@ error is at most the main term minus 4. -/
 def brocard_at_iff : Prop :=
   ∀ p P : ℕ, p.Prime → p < P → (∀ r : ℕ, r.Prime → r < P → r ≤ p) →
     (4 ≤ window_primes p P ↔ phase_error p P ≤ main_term p P - 4)
+
+/-- **Large-gap windows.** For a prime `p` and any `P` above it: if the
+window from `p` squared to `P` squared is longer than four times
+(22/25 · `P` · log of `P` squared), plus 4, it holds at least four primes. -/
+def large_gap_windows : Prop :=
+  ∀ p P : ℕ, p.Prime → p < P →
+    4 * ((22 / 25 : ℝ) * P * Real.log ((P : ℝ) ^ 2)) + 4 < ((P ^ 2 - p ^ 2 : ℕ) : ℝ) →
+    4 ≤ window_primes p P
 
 end RNS.BrocardPhases

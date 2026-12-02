@@ -1,0 +1,49 @@
+# Node metadata, following the shape of IEANTN's formalization.yaml.
+# Added 2026-12-02 (outside source). See docs/NODE_LIST.md.
+
+node:
+  id: AlpogeRH.v1
+  family: AlpogeRH
+  version: v1
+  order: 134
+  kind: external
+  status: active
+  title: "the Riemann hypothesis (Alpöge, 2026, Lean)"
+  description: >-
+    Every nontrivial zero of the Riemann zeta function has real part one half,
+    in Mathlib's wording (RiemannHypothesis). Levent Alpöge released a Lean
+    proof on 2026-11-20, about 17 million lines depending only on Mathlib,
+    found working with Anthropic's Claude; on 2026-11-21 the Lean FRO and the
+    Mathlib Initiative certified in a joint statement that both the statement
+    and the proof are correct. A human-readable account is still being worked
+    out. The proof is not rebuilt in this repository, so nodes that use the
+    Riemann hypothesis take this claim as a named hypothesis; the arrow from
+    here records which nodes those are.
+conclusions:
+- id: riemann_hypothesis
+  declaration: RNS.AlpogeRH.riemann_hypothesis
+  summary: "Every nontrivial zero of the Riemann zeta function has real part one half (Mathlib's RiemannHypothesis; outside Lean proof by Alpöge, 2026)."
+  imports: []
+  imports_status: none
+  justifications:
+  - id: outside-lean
+    kind: external
+    source: "L. Alpöge, Lean proof of the Riemann hypothesis, released 2026-11-20 (about 17 million lines, depends only on Mathlib); certified by the Lean FRO and the Mathlib Initiative, joint statement of 2026-11-21"
+    locator: "Mathlib's RiemannHypothesis"
+    note: "Statement matched to Mathlib's RiemannHypothesis according to the joint statement (recorded 2026-12-02 from press reports). Not rebuilt here; #print axioms has not been run on it from this repository. Before marking any dependent claim unconditional, obtain the library, build it against this repository's Mathlib, and check the axioms."
+  designated: outside-lean
+sources:
+- title: "Scientific American, The AI Riemann hypothesis proof is true, independent mathematicians confirm (2026)"
+  url: "https://www.scientificamerican.com/article/the-ai-riemann-hypothesis-proof-is-almost-certainly-true-independent-mathematicians-attest/"
+  relationship: "reports the release, the independent builds and the Lean FRO and Mathlib Initiative certification"
+- title: "Nature, mathematicians shocked and excited by AI breakthroughs (2026)"
+  url: "https://www.nature.com/articles/d41586-026-03835-0"
+  relationship: "reports the release and the independent verification"
+- title: "Riemann hypothesis (Wikipedia)"
+  url: "https://en.wikipedia.org/wiki/Riemann_hypothesis"
+  relationship: "the statement"
+related:
+- node: VonKochBound
+  note: "von Koch's error term, which the Riemann hypothesis gives"
+- node: PrimeGapCMS
+  note: "the explicit prime-gap bound proved from the Riemann hypothesis"

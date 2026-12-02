@@ -831,3 +831,12 @@ theorem RNS.BrocardPhases.brocard_at_iff_holds : RNS.BrocardPhases.brocard_at_if
 #print axioms RNS.BrocardPhases.slot_mod_24_holds
 #print axioms RNS.BrocardPhases.step_c_identity_holds
 #print axioms RNS.BrocardPhases.brocard_at_iff_holds
+
+/-- `PrimeGapCMS` and `AlpogeRH` → `BrocardPhases`: windows with a large gap hold four primes.
+Both inputs stay named hypotheses: the bound is cited and the Riemann hypothesis's
+proof (Alpöge, 2026) is not rebuilt here. -/
+theorem RNS.BrocardPhases.large_gap_windows_of (hcms : RNS.PrimeGapCMS.cms_prime_gap)
+    (hrh : RNS.AlpogeRH.riemann_hypothesis) : RNS.BrocardPhases.large_gap_windows :=
+  RNS.BrocardPhases.large_gap_windows_step hcms hrh
+
+#print axioms RNS.BrocardPhases.large_gap_windows_of

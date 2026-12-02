@@ -6,6 +6,7 @@ Authors: Geoffrey Fischer
 import RNSNetwork.Nodes.BrocardPhases.Conclusions
 import RNSNetwork.Nodes.UnitSquares24.Conclusions
 import RNSNetwork.Nodes.Sawtooth.Conclusions
+import RNSNetwork.Nodes.PrimeGapCMS.Conclusions
 import Mathlib.Tactic
 
 /-!
@@ -216,6 +217,76 @@ theorem brocard_at_iff_step (h : RNS.Sawtooth.legendre_count) : brocard_at_iff :
   · intro hE
     have : (4 : ℚ) ≤ (window_primes p P : ℚ) := by linarith
     exact_mod_cast this
+
+/-- Large-gap windows: four starting points a little more than the cited
+bound apart, each with a prime within the bound, all inside the window. -/
+theorem large_gap_windows_step (hcms : RNS.PrimeGapCMS.cms_prime_gap)
+    (hrh : RNS.AlpogeRH.riemann_hypothesis) : large_gap_windows := by
+  intro p P hp hpP hlen
+  have hc := hcms hrh
+  have hp2 := hp.two_le
+  have hP1 : (1 : ℝ) ≤ (P : ℝ) ^ 2 := by
+    have : (1 : ℝ) ≤ P := by exact_mod_cast (show 1 ≤ P by omega)
+    nlinarith
+  set h : ℝ := (22 / 25 : ℝ) * P * Real.log ((P : ℝ) ^ 2) with hh
+  have h0 : 0 ≤ h :=
+    mul_nonneg (mul_nonneg (by norm_num) (Nat.cast_nonneg P)) (Real.log_nonneg hP1)
+  have hsq : p ^ 2 ≤ P ^ 2 := Nat.pow_le_pow_left hpP.le 2
+  have hlen' : 4 * h + 4 < (P : ℝ) ^ 2 - (p : ℝ) ^ 2 := by
+    rw [Nat.cast_sub hsq] at hlen
+    push_cast at hlen
+    exact hlen
+  have hp4 : (4 : ℝ) ≤ (p : ℝ) ^ 2 := by
+    have : (2 : ℝ) ≤ p := by exact_mod_cast hp2
+    nlinarith
+  -- every start from 4 up to `P` squared has a prime within `h`
+  have step : ∀ x : ℝ, 4 ≤ x → x ≤ (P : ℝ) ^ 2 →
+      ∃ q : ℕ, q.Prime ∧ x ≤ q ∧ (q : ℝ) ≤ x + h := by
+    intro x hx4 hxP
+    obtain ⟨q, hq, h1, h2⟩ := hc x hx4
+    refine ⟨q, hq, h1, h2.trans ?_⟩
+    have hs : Real.sqrt x ≤ P := by
+      rw [show (P : ℝ) = Real.sqrt ((P : ℝ) ^ 2) from
+        (Real.sqrt_sq (Nat.cast_nonneg P)).symm]
+      exact Real.sqrt_le_sqrt hxP
+    have hl : Real.log x ≤ Real.log ((P : ℝ) ^ 2) := Real.log_le_log (by linarith) hxP
+    have hl0 : 0 ≤ Real.log x := Real.log_nonneg (by linarith)
+    have hm : Real.sqrt x * Real.log x ≤ (P : ℝ) * Real.log ((P : ℝ) ^ 2) :=
+      mul_le_mul hs hl hl0 (Nat.cast_nonneg P)
+    have hb : 22 / 25 * Real.sqrt x * Real.log x ≤ h := by
+      rw [hh, mul_assoc, mul_assoc]
+      exact mul_le_mul_of_nonneg_left hm (by norm_num)
+    linarith
+  obtain ⟨q0, hq0, a0, b0⟩ := step ((p : ℝ) ^ 2 + 1) (by linarith) (by linarith)
+  obtain ⟨q1, hq1, a1, b1⟩ := step ((p : ℝ) ^ 2 + h + 2) (by linarith) (by linarith)
+  obtain ⟨q2, hq2, a2, b2⟩ := step ((p : ℝ) ^ 2 + 2 * h + 3) (by linarith) (by linarith)
+  obtain ⟨q3, hq3, a3, b3⟩ := step ((p : ℝ) ^ 2 + 3 * h + 4) (by linarith) (by linarith)
+  have l0 : p ^ 2 < q0 := by
+    have : ((p ^ 2 : ℕ) : ℝ) < q0 := by push_cast; linarith
+    exact_mod_cast this
+  have l01 : q0 < q1 := by exact_mod_cast (show (q0 : ℝ) < q1 by linarith)
+  have l12 : q1 < q2 := by exact_mod_cast (show (q1 : ℝ) < q2 by linarith)
+  have l23 : q2 < q3 := by exact_mod_cast (show (q2 : ℝ) < q3 by linarith)
+  have l3 : q3 < P ^ 2 := by
+    have : (q3 : ℝ) < ((P ^ 2 : ℕ) : ℝ) := by push_cast; linarith
+    exact_mod_cast this
+  have hsub : ({q0, q1, q2, q3} : Finset ℕ) ⊆ (Finset.Ioo (p ^ 2) (P ^ 2)).filter Nat.Prime := by
+    intro n hn
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hn
+    rw [Finset.mem_filter, Finset.mem_Ioo]
+    rcases hn with rfl | rfl | rfl | rfl
+    · exact ⟨⟨l0, by omega⟩, hq0⟩
+    · exact ⟨⟨by omega, by omega⟩, hq1⟩
+    · exact ⟨⟨by omega, by omega⟩, hq2⟩
+    · exact ⟨⟨by omega, l3⟩, hq3⟩
+  have hcard : ({q0, q1, q2, q3} : Finset ℕ).card = 4 := by
+    have h23 : ({q2, q3} : Finset ℕ).card = 2 := Finset.card_pair_eq_two_iff.mpr (by omega)
+    rw [Finset.card_insert_of_notMem, Finset.card_insert_of_notMem, h23]
+    · simp only [Finset.mem_insert, Finset.mem_singleton]; omega
+    · simp only [Finset.mem_insert, Finset.mem_singleton]; omega
+  unfold window_primes
+  calc 4 = ({q0, q1, q2, q3} : Finset ℕ).card := hcard.symm
+    _ ≤ _ := Finset.card_le_card hsub
 
 end RNS.BrocardPhases
 

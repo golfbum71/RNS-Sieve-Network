@@ -1,0 +1,30 @@
+/-
+Copyright (c) 2026 Geoffrey Fischer. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Geoffrey Fischer
+-/
+import RNSNetwork.Nodes.AlpogeRH.Conclusions
+
+/-!
+# PrimeGapCMS — a prime within 22/25 of √x log x (cited)
+
+Carneiro, Milinovich and Soundararajan (2019): if the Riemann hypothesis
+holds, then for every `x` from 4 on there is a prime from `x` up to `x` plus
+22/25 times the square root of `x` times the logarithm of `x`. Cited, not
+reproduced in Lean. With the Riemann hypothesis proved (`AlpogeRH`), the
+bound holds outright, but the step from the Riemann hypothesis to the bound
+is not formalized here.
+
+Metadata: `formalization.yaml`.
+-/
+
+namespace RNS.PrimeGapCMS
+
+/-- **A prime in every window of length 22/25 √x log x** (cited). If the
+Riemann hypothesis holds, every `x` from 4 on has a prime `q` with
+`x ≤ q ≤ x + 22/25 · √x · log x`. -/
+def cms_prime_gap : Prop :=
+  RNS.AlpogeRH.riemann_hypothesis → ∀ x : ℝ, 4 ≤ x →
+    ∃ q : ℕ, q.Prime ∧ x ≤ q ∧ (q : ℝ) ≤ x + 22 / 25 * Real.sqrt x * Real.log x
+
+end RNS.PrimeGapCMS
