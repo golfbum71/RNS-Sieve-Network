@@ -60,6 +60,7 @@ def prime_sq_mod_24 : Prop :=
 - [`UnitSquares24`](UnitSquares24.md)
 - [`BrocardWindowLength`](BrocardWindowLength.md)
 - [`BirchTateRational`](BirchTateRational.md)
+- [`BrocardPhases`](BrocardPhases.md)
 
 ## Files
 

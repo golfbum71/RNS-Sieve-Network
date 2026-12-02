@@ -11,7 +11,8 @@ import Mathlib.Tactic
 /-!
 # Proofs for BrocardPhases
 
-Draft (2026-12-02).
+Built clean by `lake build RNSSolutions` on 2026-12-02; `#print axioms` shows only
+`propext`, `Classical.choice`, `Quot.sound`.
 
 The hit rule, the residue condition and the square-offset rule are read on
 the wheel of `q` (`ZMod q`). The slot classes take `UnitSquares24`'s
@@ -30,7 +31,7 @@ namespace RNS.BrocardPhases
 theorem hit_rule_holds : hit_rule := by
   intro q d k
   rw [← ZMod.natCast_eq_zero_iff, ← ZMod.natCast_eq_zero_iff]
-  simp [ZMod.natCast_self]
+  simp
 
 theorem residue_condition_holds : residue_condition := by
   intro q p k _hq hdvd

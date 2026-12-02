@@ -201,7 +201,7 @@ GROUPS = [
         "GapConjectures", "GapTracks", "DudekJohnston", "GapCertificate", "BlockingRuns", "KanoldBound",
         "PillaiBrauer", "JacobsthalQuadratic", "LongGaps", "RoughInPrimeGaps", "GapMoments",
         "AlmostPrimeWindow", "BrocardWindow", "BrocardPrediction", "GapPairs", "RomanoffTheorem", "ErdosSmallGaps", "Schnirelmann",
-        "BrocardWindowLength"]),
+        "BrocardWindowLength", "BrocardPhases"]),
     ("germain", "Sophie Germain primes", [
         "SophieGermainWheel", "SophieGermainPowers", "SophieGermainTheorem", "GermainAuxiliary",
         "GermainReciprocals"]),

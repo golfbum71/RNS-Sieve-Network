@@ -106,6 +106,7 @@ def column_legendre_count : Prop :=
 - [`SpreadBounds`](SpreadBounds.md)
 - [`LehmerExcess`](LehmerExcess.md)
 - [`GermainCriterion`](GermainCriterion.md)
+- [`BrocardPhases`](BrocardPhases.md)
 - [`LargestGap`](LargestGap.md)
 
 ## Files

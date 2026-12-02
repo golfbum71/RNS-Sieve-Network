@@ -202,6 +202,74 @@ holds; then name the known method it resembles, as a translation the author
 can refuse; and keep "this is known to fail" separate from "no way to make it
 work has been found".
 
+## The square start and the exact error term (2026-12-02)
+
+Node `BrocardPhases` (133). A slot is the base prime's square plus an offset.
+
+**What the square start fixes, exactly.**
+
+- *Hit rule.* A wheel hits a slot exactly when it divides its distance below
+  the base prime, squared, plus the offset. (The difference-of-squares mark
+  formula of `BrocardWindow`, read as a divisibility.)
+- *Residue condition.* A wheel that hits a slot makes minus the offset a
+  square on that wheel. When the offset is itself a square (4, 16, 36, …), a
+  wheel leaving 3 on division by 4 (7, 11, 19, 23, …) can never hit that slot
+  unless it divides the base prime and the root of the offset. This is a
+  true filter on which wheels can reach which slot. It does not change how
+  many slots each wheel hits: over the window that number is fixed by the
+  wheel's spacing; the residue condition only says which ones.
+- *Slot classes.* Every prime square from 5 on leaves 1 on division by 24, so
+  the slot leaves the offset plus one. The slot is on the 6n±1 tracks
+  exactly when the offset leaves 0 or 4 on division by 6. (Offsets 1, 2 and 3
+  are never slots: the first two give even numbers, 2 gives a multiple of 3.)
+- *Collision floor.* If two wheels share a slot and the smaller is the
+  slot's smallest prime factor, the smaller one squared times the larger is below the window's top.
+  So two wheels both above the two-thirds power of the next prime's square
+  never share a slot unless a smaller wheel also divides it.
+
+**The exact error term.** Count with all primes up to the base prime, 2 and 3
+included. Legendre's formula at the two ends of the window, with every
+rounded-down quotient written as the number minus its remainder over the
+divisor, gives an identity:
+
+> primes in the window = main term − phase error.
+
+The *main term* is the window length less one, times the product over the
+primes up to the base prime of one minus the reciprocal. The *phase error* is
+a signed sum with one term for every set of primes up to the base prime: the
+remainder of the window's top end (the next prime's square minus one) on the
+set's product, less the remainder of the base prime's square on the same
+product, over that product, with sign plus for an even set and minus for an
+odd one. The square start enters only through the remainders of the base
+prime's square.
+
+Step C at one base prime is then exactly: **phase error ≤ main term − 4.**
+
+Why this is not "one statement" in any useful sense yet:
+
+- The phase error has one term for every set of primes up to the base prime:
+  2 to the power 303 terms at base prime 2,000 (there are 303 primes below 2,000). Sets whose product is
+  above the window's top contribute their full share of the main term back
+  (both remainders are the numbers themselves), so most of the main term is
+  cancelled inside the error term.
+- The phase error is never small. Checked for every base prime up to 1,997
+  (not a Lean claim): the phase error runs about 11 percent of the main term
+  (average 10.7 percent for base primes above 1,000; highest 20.7 percent at
+  base 137, window to 139 squared; lowest just below zero at base 59). That
+  11 percent is Mertens' constant at work: the product of one minus each
+  reciprocal is about 1.12 times the true density of primes (twice e to the
+  minus Euler's constant times the log). So the needed inequality has room,
+  about 89 percent of the main term, but it is a bound on a sum whose
+  typical size is a fixed fraction of the main term, not an error that
+  shrinks.
+- Bounding the phase error by bounding each remainder separately gives back
+  the position-free bound that failed near base prime 2,000.
+
+What would move this: a way to group the sets of primes so that the
+remainders of the base prime's square on their products cancel in blocks
+whose sizes can be counted exactly. That is the open part, and the residue
+condition does not supply it on its own.
+
 ## Sources
 
 - Legendre's sieve: <https://en.wikipedia.org/wiki/Legendre_sieve>

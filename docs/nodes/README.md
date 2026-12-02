@@ -132,5 +132,6 @@
 | 130 | [`TerrasStoppingTime`](TerrasStoppingTime.md) | Terras's coefficient stopping time | proved in Lean |
 | 131 | [`SmallCycles`](SmallCycles.md) | no small positive Collatz cycles | proved in Lean |
 | 132 | [`CollatzLaws`](CollatzLaws.md) | exact laws from the Collatz notes | proved in Lean |
+| 133 | [`BrocardPhases`](BrocardPhases.md) | what the square start fixes in a Brocard window, and the exact error term | proved in Lean |
 
 See [`GRAPH.md`](../../GRAPH.md) for the diagrams.
