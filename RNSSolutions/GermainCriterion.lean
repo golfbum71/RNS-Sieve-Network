@@ -930,7 +930,7 @@ private theorem pair_cover {k : Nat} [NeZero k] {x y : ZMod k} (hx : IsUnit x) (
   · exact Or.inl (eq_one_of_odd_characters_holds k x hx hx1)
   by_cases hy1 : ∀ χ : DirichletCharacter ℂ k, χ.Odd → χ y = 1
   · exact Or.inr (Or.inl (eq_one_of_odd_characters_holds k y hy hy1))
-  push_neg at hx1 hy1
+  push Not at hx1 hy1
   obtain ⟨χ₁, ho₁, h₁⟩ := hx1
   obtain ⟨χ₂, ho₂, h₂⟩ := hy1
   have h₁y : χ₁ y = 1 := (h χ₁ ho₁).resolve_left h₁

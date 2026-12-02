@@ -118,7 +118,7 @@ theorem one_div_selbergTerms_eq_conv_moebius_nu (l : ℕ) (hl : Squarefree l)
   have hd_dvd : d ∣ l := dvd_of_mem_divisors hd
   rw [←div_mult_of_dvd_squarefree ν s.nu_mult l d (dvd_of_mem_divisors hd) hl, inv_div]
   · ring
-  revert hnu_nonzero; contrapose!
+  revert hnu_nonzero; contrapose
   exact multiplicative_zero_of_zero_dvd ν s.nu_mult hl hd_dvd
 
 theorem nu_eq_conv_one_div_selbergTerms (d : ℕ) (hdP : d ∣ P) :

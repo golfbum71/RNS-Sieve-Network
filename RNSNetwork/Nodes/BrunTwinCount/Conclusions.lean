@@ -5,7 +5,7 @@ Authors: Geoffrey Fischer
 -/
 import RNSNetwork.Vocabulary
 import Mathlib.Data.Nat.Prime.Basic
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 
 /-!
 # BrunTwinCount — counting the twin multiples of a set of wheels exactly

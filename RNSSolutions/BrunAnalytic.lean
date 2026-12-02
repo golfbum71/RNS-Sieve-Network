@@ -440,7 +440,7 @@ theorem twin_prime_count_bound_step (hsb : twin_sifted_bound) (hcl : twin_count_
   have hu0 : 0 ≤ Real.log N ^ ((1 : ℝ) / 8) := Real.rpow_nonneg hlog0 _
   have huU : 204 + 8 * (K : ℝ) ≤ Real.log N ^ ((1 : ℝ) / 8) := by
     by_contra h
-    push_neg at h
+    push Not at h
     have : (Real.log N ^ ((1 : ℝ) / 8)) ^ 8 < (204 + 8 * (K : ℝ)) ^ 8 :=
       pow_lt_pow_left₀ h hu0 (by norm_num)
     linarith

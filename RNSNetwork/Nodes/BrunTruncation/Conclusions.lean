@@ -6,7 +6,7 @@ Authors: Geoffrey Fischer
 import RNSNetwork.Vocabulary
 import Mathlib.Data.Finset.Powerset
 import Mathlib.Data.Nat.Factorial.Basic
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 
 /-!
 # BrunTruncation — stopping inclusion–exclusion early for a product of shares
