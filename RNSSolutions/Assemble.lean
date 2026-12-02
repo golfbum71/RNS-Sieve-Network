@@ -78,6 +78,7 @@ import RNSSolutions.CollatzHub
 import RNSSolutions.TerrasStoppingTime
 import RNSSolutions.SmallCycles
 import RNSSolutions.CollatzLaws
+import RNSSolutions.BrocardPhases
 
 /-!
 # Assembling the network
@@ -809,3 +810,24 @@ theorem RNS.CollatzLaws.run_periodic_holds : RNS.CollatzLaws.run_periodic :=
 
 #print axioms RNS.CollatzLaws.same_quotient_holds
 #print axioms RNS.CollatzLaws.run_periodic_holds
+
+/-- `UnitSquares24` → `BrocardPhases`: the slot classes on the 6n±1 tracks. -/
+theorem RNS.BrocardPhases.slot_classes_holds : RNS.BrocardPhases.slot_classes :=
+  RNS.BrocardPhases.slot_classes_step RNS.UnitSquares24.prime_sq_mod_24_holds
+
+/-- `UnitSquares24` → `BrocardPhases`: slots on the cycle of 24. -/
+theorem RNS.BrocardPhases.slot_mod_24_holds : RNS.BrocardPhases.slot_mod_24 :=
+  RNS.BrocardPhases.slot_mod_24_step RNS.UnitSquares24.prime_sq_mod_24_holds
+
+/-- `Sawtooth` → `BrocardPhases`: the Step C identity (primes = main term − phase error). -/
+theorem RNS.BrocardPhases.step_c_identity_holds : RNS.BrocardPhases.step_c_identity :=
+  RNS.BrocardPhases.step_c_identity_step RNS.Sawtooth.legendre_count_holds
+
+/-- `Sawtooth` → `BrocardPhases`: Brocard at one base prime as one inequality. -/
+theorem RNS.BrocardPhases.brocard_at_iff_holds : RNS.BrocardPhases.brocard_at_iff :=
+  RNS.BrocardPhases.brocard_at_iff_step RNS.Sawtooth.legendre_count_holds
+
+#print axioms RNS.BrocardPhases.slot_classes_holds
+#print axioms RNS.BrocardPhases.slot_mod_24_holds
+#print axioms RNS.BrocardPhases.step_c_identity_holds
+#print axioms RNS.BrocardPhases.brocard_at_iff_holds

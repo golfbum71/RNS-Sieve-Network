@@ -108,3 +108,4 @@ import RNSNetwork.Nodes.CollatzHub.Conclusions
 import RNSNetwork.Nodes.TerrasStoppingTime.Conclusions
 import RNSNetwork.Nodes.SmallCycles.Conclusions
 import RNSNetwork.Nodes.CollatzLaws.Conclusions
+import RNSNetwork.Nodes.BrocardPhases.Conclusions

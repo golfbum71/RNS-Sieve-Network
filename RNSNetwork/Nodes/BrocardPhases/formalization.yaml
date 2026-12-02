@@ -1,0 +1,179 @@
+# Node metadata, following the shape of IEANTN's formalization.yaml.
+# Added 2026-12-02. See docs/NODE_LIST.md.
+
+node:
+  id: BrocardPhases.v1
+  family: BrocardPhases
+  version: v1
+  order: 133
+  kind: paper
+  status: active
+  title: "what the square start fixes in a Brocard window, and the exact error term"
+  description: >-
+    The window is the numbers strictly between a base prime's square and the
+    next prime's square, and a slot is the base prime's square plus an offset.
+    Proved here: a wheel hits a slot exactly when it divides its distance
+    below the base prime, squared, plus the offset; a wheel that hits a slot
+    makes minus the offset a square on the wheel (the Legendre symbol is 1),
+    so a wheel leaving 3 on division by 4 never hits a slot whose offset is a
+    square; the slot is on the 6n±1 tracks exactly when the offset leaves 0 or
+    4 on division by 6; and two wheels sharing a slot as its two smallest
+    prime factors have the smaller squared times the larger below the
+    window's top. The Step C identity writes the number of primes in the
+    window as an exact main term minus an exact phase error, a signed sum over
+    every set of primes up to the base prime of the remainders of the
+    window's two ends on the set's product (Legendre's formula with each
+    rounded-down quotient written as the number minus its remainder), and
+    Brocard's conjecture at one base prime is then the single inequality
+    phase error at most main term minus 4. The phase error is a sum over two
+    to the number of primes up to the base prime terms; nothing here bounds
+    it. The arrangement is original to this project (Geoffrey Fischer,
+    2026-12-02); the facts are classical.
+  improves: >-
+    BrocardWindow places each mark and BrocardPrediction counts with the
+    rounding dropped; this node keeps the rounding, so the count of primes in
+    the window is an identity and Step C becomes one stated inequality, and it
+    records the exact constraints the square start puts on which wheels can
+    hit which slots.
+conclusions:
+- id: hit_rule
+  declaration: RNS.BrocardPhases.hit_rule
+  summary: "A wheel divides the base prime's square plus an offset exactly when it divides its distance below the base prime, squared, plus the offset."
+  imports: []
+  imports_status: none
+  justifications:
+  - id: lean-proof
+    kind: lean-draft
+    solution: RNSSolutions/BrocardPhases.lean
+    declaration: RNS.BrocardPhases.hit_rule_holds
+    note: "Draft Lean proof, 2026-12-02; not yet built."
+  designated: lean-proof
+- id: residue_condition
+  declaration: RNS.BrocardPhases.residue_condition
+  summary: "A prime wheel that divides the base prime's square plus an offset makes minus the offset a square on that wheel."
+  imports: []
+  imports_status: none
+  justifications:
+  - id: lean-proof
+    kind: lean-draft
+    solution: RNSSolutions/BrocardPhases.lean
+    declaration: RNS.BrocardPhases.residue_condition_holds
+    note: "Draft Lean proof, 2026-12-02; not yet built."
+  designated: lean-proof
+- id: residue_legendre
+  declaration: RNS.BrocardPhases.residue_legendre
+  summary: "When the wheel does not divide the offset, the same condition says the Legendre symbol of minus the offset at the wheel is 1."
+  imports: []
+  imports_status: none
+  justifications:
+  - id: lean-proof
+    kind: lean-draft
+    solution: RNSSolutions/BrocardPhases.lean
+    declaration: RNS.BrocardPhases.residue_legendre_holds
+    note: "Draft Lean proof, 2026-12-02; not yet built."
+  designated: lean-proof
+- id: two_square_slots
+  declaration: RNS.BrocardPhases.two_square_slots
+  summary: "A wheel that leaves 3 on division by 4 never hits a slot whose offset is a square, unless it divides both the base prime and the square root of the offset."
+  imports: []
+  imports_status: none
+  justifications:
+  - id: lean-proof
+    kind: lean-draft
+    solution: RNSSolutions/BrocardPhases.lean
+    declaration: RNS.BrocardPhases.two_square_slots_holds
+    note: "Draft Lean proof, 2026-12-02; not yet built."
+  designated: lean-proof
+- id: slot_classes
+  declaration: RNS.BrocardPhases.slot_classes
+  summary: "For a base prime from 5 on, the slot is on the 6n±1 tracks exactly when the offset leaves 0 or 4 on division by 6."
+  imports: 
+  - UnitSquares24.v1.prime_sq_mod_24
+  imports_status: identified
+  justifications:
+  - id: lean-proof
+    kind: lean-draft
+    solution: RNSSolutions/BrocardPhases.lean
+    declaration: RNS.BrocardPhases.slot_classes_step
+    note: "Draft Lean proof, 2026-12-02; not yet built."
+  designated: lean-proof
+- id: slot_mod_24
+  declaration: RNS.BrocardPhases.slot_mod_24
+  summary: "For a base prime from 5 on, the slot leaves the same remainder on division by 24 as the offset plus one."
+  imports: 
+  - UnitSquares24.v1.prime_sq_mod_24
+  imports_status: identified
+  justifications:
+  - id: lean-proof
+    kind: lean-draft
+    solution: RNSSolutions/BrocardPhases.lean
+    declaration: RNS.BrocardPhases.slot_mod_24_step
+    note: "Draft Lean proof, 2026-12-02; not yet built."
+  designated: lean-proof
+- id: collision_floor
+  declaration: RNS.BrocardPhases.collision_floor
+  summary: "When two wheels share a slot above the base prime's square and every prime factor of the rest is at least the smaller wheel, the smaller wheel squared times the larger is below the window's top."
+  imports: []
+  imports_status: none
+  justifications:
+  - id: lean-proof
+    kind: lean-draft
+    solution: RNSSolutions/BrocardPhases.lean
+    declaration: RNS.BrocardPhases.collision_floor_holds
+    note: "Draft Lean proof, 2026-12-02; not yet built."
+  designated: lean-proof
+- id: step_c_identity
+  declaration: RNS.BrocardPhases.step_c_identity
+  summary: "The primes in the window number exactly the main term (window length less one, times the product of one minus each reciprocal of the primes up to the base prime) minus the phase error (the signed sum, over every set of those primes, of the two ends' remainders on the set's product, over that product)."
+  imports: 
+  - Sawtooth.v1.legendre_count
+  imports_status: identified
+  justifications:
+  - id: lean-proof
+    kind: lean-draft
+    solution: RNSSolutions/BrocardPhases.lean
+    declaration: RNS.BrocardPhases.step_c_identity_step
+    note: "Draft Lean proof, 2026-12-02; not yet built."
+  designated: lean-proof
+- id: brocard_at_iff
+  declaration: RNS.BrocardPhases.brocard_at_iff
+  summary: "The window at one base prime holds at least four primes exactly when the phase error is at most the main term minus 4."
+  imports: 
+  - Sawtooth.v1.legendre_count
+  imports_status: identified
+  justifications:
+  - id: lean-proof
+    kind: lean-draft
+    solution: RNSSolutions/BrocardPhases.lean
+    declaration: RNS.BrocardPhases.brocard_at_iff_step
+    note: "Draft Lean proof, 2026-12-02; not yet built."
+  designated: lean-proof
+sources:
+- title: "Brocard's conjecture (Wikipedia)"
+  url: "https://en.wikipedia.org/wiki/Brocard%27s_conjecture"
+  relationship: "the open conjecture whose single-window form this node states as one inequality; nothing here proves it"
+- title: "Legendre sieve (Wikipedia)"
+  url: "https://en.wikipedia.org/wiki/Legendre_sieve"
+  relationship: "Legendre's formula, which the Step C identity rewrites with each rounded quotient split into the number minus its remainder"
+- title: "Legendre symbol (Wikipedia)"
+  url: "https://en.wikipedia.org/wiki/Legendre_symbol"
+  relationship: "the residue condition and the rule for wheels leaving 3 on division by 4"
+- title: "Fermat's theorem on sums of two squares (Wikipedia)"
+  url: "https://en.wikipedia.org/wiki/Fermat%27s_theorem_on_sums_of_two_squares"
+  relationship: "a prime leaving 3 on division by 4 divides a sum of two squares only by dividing both"
+- title: "Mertens' theorems (Wikipedia)"
+  url: "https://en.wikipedia.org/wiki/Mertens%27_theorems"
+  relationship: "why the main term runs about 12 percent above the true count, so the phase error is never small (numbers in docs/BROCARD_NOTES.md, not a Lean claim)"
+related:
+- node: BrocardWindow
+  note: "the mark positions and collision rules this node sharpens"
+- node: BrocardPrediction
+  note: "the cycling-only count; this node keeps the rounding that one drops"
+- node: BrocardWindowLength
+  note: "the window length the main term multiplies"
+- node: GapConjectures
+  note: "Brocard's conjecture itself"
+- node: QuadraticCharSum
+  note: "character sums of the kind the residue condition leads to"
+- node: ParityBarrier
+  note: "why bounding the phase error with wheel counting alone is expected to stall"
