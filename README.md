@@ -65,7 +65,9 @@ a proof.
 **Open conjectures are hypotheses, never claims.** Where a result depends on
 an open problem (the Hardy–Littlewood conjecture, Dickson's conjecture,
 Oppermann's conjecture, …), the problem is stated precisely as a `Prop` and
-taken as a named hypothesis. The graph draws it as such.
+taken as a named hypothesis. The graph draws it as such. Once one is
+proved here, it becomes a claim like any other result, stated exactly as
+proved: which part, and under which hypotheses.
 
 **Outside Lean results are cited, never imported.** Where a result is
 already proved in Lean in another project (Mertens' third theorem and the
