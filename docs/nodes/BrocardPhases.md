@@ -4,7 +4,7 @@
 
 **Status:** proved in Lean · **Diagram:** [Gaps between survivors and between primes](../../GRAPH.md#gaps-between-survivors-and-between-primes)
 
-The window is the numbers strictly between a base prime's square and the next prime's square, and a slot is the base prime's square plus an offset. Proved here: a wheel hits a slot exactly when it divides its distance below the base prime, squared, plus the offset; a wheel that hits a slot makes minus the offset a square on the wheel (the Legendre symbol is 1), so a wheel leaving 3 on division by 4 never hits a slot whose offset is a square; the slot is on the 6n±1 tracks exactly when the offset leaves 0 or 4 on division by 6; and two wheels sharing a slot as its two smallest prime factors have the smaller squared times the larger below the window's top. The Step C identity writes the number of primes in the window as an exact main term minus an exact phase error, a signed sum over every set of primes up to the base prime of the remainders of the window's two ends on the set's product (Legendre's formula with each rounded-down quotient written as the number minus its remainder), and Brocard's conjecture at one base prime is then the single inequality phase error at most main term minus 4. The phase error is a sum over two to the number of primes up to the base prime terms; nothing here bounds it. With the Riemann hypothesis (AlpogeRH) and the Carneiro-Milinovich- Soundararajan bound (PrimeGapCMS), every window with an unusually large gap holds four primes, so only the windows with ordinary or small gaps remain. The arrangement is original to this project (Geoffrey Fischer, 2026-12-02); the facts are classical.
+The window is the numbers strictly between a base prime's square and the next prime's square, and a slot is the base prime's square plus an offset. Proved here: a wheel hits a slot exactly when it divides its distance below the base prime, squared, plus the offset; a wheel that hits a slot makes minus the offset a square on the wheel (the Legendre symbol is 1), so a wheel leaving 3 on division by 4 never hits a slot whose offset is a square; the slot is on the 6n±1 tracks exactly when the offset leaves 0 or 4 on division by 6; and two wheels sharing a slot as its two smallest prime factors have the smaller squared times the larger below the window's top. The Step C identity writes the number of primes in the window as an exact main term minus an exact phase error, a signed sum over every set of primes up to the base prime of the remainders of the window's two ends on the set's product (Legendre's formula with each rounded-down quotient written as the number minus its remainder), and Brocard's conjecture at one base prime is then the single inequality phase error at most main term minus 4. The phase error is a sum over two to the number of primes up to the base prime terms; nothing here bounds it. With the Riemann hypothesis (AlpogeRH) and the Carneiro-Milinovich- Soundararajan bound (PrimeGapCMS), every window with an unusually large gap holds four primes, so only the windows with ordinary or small gaps remain. The same identity is also stated one 6n±1 track at a time, with wheels from 5 up: each track's slot count is exact (2 and 3 cause no rounding, since both squares leave 1 on division by 24), and each track's error has one term per set of wheels from 5 to the base prime. The arrangement is original to this project (Geoffrey Fischer, 2026-12-02); the facts are classical.
 
 **What it adds:** BrocardWindow places each mark and BrocardPrediction counts with the rounding dropped; this node keeps the rounding, so the count of primes in the window is an identity and Step C becomes one stated inequality, and it records the exact constraints the square start puts on which wheels can hit which slots.
 
@@ -205,6 +205,93 @@ def large_gap_windows : Prop :=
 **Rests on:** [`PrimeGapCMS.cms_prime_gap`](PrimeGapCMS.md#cms_prime_gap), [`AlpogeRH.riemann_hypothesis`](AlpogeRH.md#riemann_hypothesis)
 
 **Proof:** `RNS.BrocardPhases.large_gap_windows_step` in [`RNSSolutions/BrocardPhases.lean`](../../RNSSolutions/BrocardPhases.lean)
+
+<a id="column_slot_count"></a>
+### `column_slot_count`
+
+The window has (next square minus base square)/6 slots on the 6n-1 track and one fewer on the 6n+1 track.
+
+```lean
+/-- **Track slots.** For primes `p` from 5 on and `P` above it, the window has
+(`P` squared − `p` squared)/6 slots on the 6n−1 track and one fewer on the
+6n+1 track. -/
+def column_slot_count : Prop :=
+  ∀ p P : ℕ, p.Prime → P.Prime → 5 ≤ p → p < P →
+    column_slots p P 5 = (P ^ 2 - p ^ 2) / 6 ∧ column_slots p P 1 = (P ^ 2 - p ^ 2) / 6 - 1
+```
+
+**Rests on:** [`UnitSquares24.prime_sq_mod_24`](UnitSquares24.md#prime_sq_mod_24)
+
+**Proof:** `RNS.BrocardPhases.column_slot_count_step` in [`RNSSolutions/BrocardPhases.lean`](../../RNSSolutions/BrocardPhases.lean)
+
+<a id="empty_set_hits"></a>
+### `empty_set_hits`
+
+Every track slot in the window is covered by 1, so the empty set's term in the track error is zero.
+
+```lean
+/-- **The empty set's term.** The track slots covered by 1 are all of them. -/
+def empty_set_hits : Prop :=
+  ∀ p P r : ℕ, p < P → column_hits p P r 1 = column_slots p P r
+```
+
+**Rests on:** no other node (Mathlib and the Vocabulary only)
+
+**Proof:** `RNS.BrocardPhases.empty_set_hits_holds` in [`RNSSolutions/BrocardPhases.lean`](../../RNSSolutions/BrocardPhases.lean)
+
+<a id="window_two_columns"></a>
+### `window_two_columns`
+
+The window's primes are its 6n+1 primes plus its 6n-1 primes.
+
+```lean
+/-- **Two tracks.** For a prime `p`, the primes in the window are its 6n+1
+primes plus its 6n−1 primes. -/
+def window_two_columns : Prop :=
+  ∀ p P : ℕ, p.Prime → window_primes p P = column_primes p P 1 + column_primes p P 5
+```
+
+**Rests on:** no other node (Mathlib and the Vocabulary only)
+
+**Proof:** `RNS.BrocardPhases.window_two_columns_holds` in [`RNSSolutions/BrocardPhases.lean`](../../RNSSolutions/BrocardPhases.lean)
+
+<a id="column_step_c"></a>
+### `column_step_c`
+
+The primes on one track number exactly the track's slots times the product of one minus each reciprocal of the wheels from 5 to the base prime, minus the track error (the signed sum, over every set of those wheels, of the slots over the set's product less the slots the product covers).
+
+```lean
+/-- **Track Step C identity.** For a prime `p` from 5 on and `P` above it with
+no prime strictly between, and `r` = 1 or 5, the primes of track `r` in the
+window number exactly the track's main term minus its error. -/
+def column_step_c : Prop :=
+  ∀ p P r : ℕ, p.Prime → 5 ≤ p → p < P → (∀ q : ℕ, q.Prime → q < P → q ≤ p) →
+    (r = 1 ∨ r = 5) →
+    (column_primes p P r : ℚ) = column_main p P r - column_error p P r
+```
+
+**Rests on:** [`Sawtooth.column_legendre_count`](Sawtooth.md#column_legendre_count)
+
+**Proof:** `RNS.BrocardPhases.column_step_c_step` in [`RNSSolutions/BrocardPhases.lean`](../../RNSSolutions/BrocardPhases.lean)
+
+<a id="brocard_at_iff_columns"></a>
+### `brocard_at_iff_columns`
+
+The window holds at least four primes exactly when the two track errors together are at most the two track main terms together minus 4.
+
+```lean
+/-- **Brocard at one base prime, by tracks.** Under the same conditions, the
+window holds at least four primes exactly when the two track errors together
+are at most the two main terms together minus 4. -/
+def brocard_at_iff_columns : Prop :=
+  ∀ p P : ℕ, p.Prime → 5 ≤ p → p < P → (∀ q : ℕ, q.Prime → q < P → q ≤ p) →
+    (4 ≤ window_primes p P ↔
+      column_error p P 1 + column_error p P 5 ≤ column_main p P 1 + column_main p P 5 - 4)
+```
+
+**Rests on:** [`Sawtooth.column_legendre_count`](Sawtooth.md#column_legendre_count)
+
+**Proof:** `RNS.BrocardPhases.brocard_at_iff_columns_step` in [`RNSSolutions/BrocardPhases.lean`](../../RNSSolutions/BrocardPhases.lean)
 
 ## Files
 

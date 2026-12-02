@@ -30,7 +30,10 @@ node:
     it. With the Riemann hypothesis (AlpogeRH) and the Carneiro-Milinovich-
     Soundararajan bound (PrimeGapCMS), every window with an unusually large
     gap holds four primes, so only the windows with ordinary or small gaps
-    remain. The arrangement is original to this project (Geoffrey Fischer,
+    remain. The same identity is also stated one 6n±1 track at a time, with
+    wheels from 5 up: each track's slot count is exact (2 and 3 cause no
+    rounding, since both squares leave 1 on division by 24), and each track's
+    error has one term per set of wheels from 5 to the base prime. The arrangement is original to this project (Geoffrey Fischer,
     2026-12-02); the facts are classical.
   improves: >-
     BrocardWindow places each mark and BrocardPrediction counts with the
@@ -164,6 +167,69 @@ conclusions:
     solution: RNSSolutions/BrocardPhases.lean
     declaration: RNS.BrocardPhases.large_gap_windows_step
     note: "Complete Lean proof of the step checked by `lake build RNSSolutions` (standard axioms only, 2026-12-02). Conditional: both inputs (the cited bound and the outside proof of the Riemann hypothesis) stay named hypotheses. Recorded as noncompliant only because no Comparator receipt exists yet."
+  designated: lean-proof
+- id: column_slot_count
+  declaration: RNS.BrocardPhases.column_slot_count
+  summary: "The window has (next square minus base square)/6 slots on the 6n-1 track and one fewer on the 6n+1 track."
+  imports: 
+  - UnitSquares24.v1.prime_sq_mod_24
+  imports_status: identified
+  justifications:
+  - id: lean-proof
+    kind: lean-noncompliant
+    solution: RNSSolutions/BrocardPhases.lean
+    declaration: RNS.BrocardPhases.column_slot_count_step
+    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-02). Recorded as noncompliant only because no Comparator receipt exists yet."
+  designated: lean-proof
+- id: empty_set_hits
+  declaration: RNS.BrocardPhases.empty_set_hits
+  summary: "Every track slot in the window is covered by 1, so the empty set's term in the track error is zero."
+  imports: []
+  imports_status: none
+  justifications:
+  - id: lean-proof
+    kind: lean-noncompliant
+    solution: RNSSolutions/BrocardPhases.lean
+    declaration: RNS.BrocardPhases.empty_set_hits_holds
+    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-02). Recorded as noncompliant only because no Comparator receipt exists yet."
+  designated: lean-proof
+- id: window_two_columns
+  declaration: RNS.BrocardPhases.window_two_columns
+  summary: "The window's primes are its 6n+1 primes plus its 6n-1 primes."
+  imports: []
+  imports_status: none
+  justifications:
+  - id: lean-proof
+    kind: lean-noncompliant
+    solution: RNSSolutions/BrocardPhases.lean
+    declaration: RNS.BrocardPhases.window_two_columns_holds
+    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-02). Recorded as noncompliant only because no Comparator receipt exists yet."
+  designated: lean-proof
+- id: column_step_c
+  declaration: RNS.BrocardPhases.column_step_c
+  summary: "The primes on one track number exactly the track's slots times the product of one minus each reciprocal of the wheels from 5 to the base prime, minus the track error (the signed sum, over every set of those wheels, of the slots over the set's product less the slots the product covers)."
+  imports: 
+  - Sawtooth.v1.column_legendre_count
+  imports_status: identified
+  justifications:
+  - id: lean-proof
+    kind: lean-noncompliant
+    solution: RNSSolutions/BrocardPhases.lean
+    declaration: RNS.BrocardPhases.column_step_c_step
+    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-02). Recorded as noncompliant only because no Comparator receipt exists yet."
+  designated: lean-proof
+- id: brocard_at_iff_columns
+  declaration: RNS.BrocardPhases.brocard_at_iff_columns
+  summary: "The window holds at least four primes exactly when the two track errors together are at most the two track main terms together minus 4."
+  imports: 
+  - Sawtooth.v1.column_legendre_count
+  imports_status: identified
+  justifications:
+  - id: lean-proof
+    kind: lean-noncompliant
+    solution: RNSSolutions/BrocardPhases.lean
+    declaration: RNS.BrocardPhases.brocard_at_iff_columns_step
+    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-02). Recorded as noncompliant only because no Comparator receipt exists yet."
   designated: lean-proof
 sources:
 - title: "Brocard's conjecture (Wikipedia)"

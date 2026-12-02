@@ -289,6 +289,31 @@ with ordinary or small gaps, twin-prime windows above all. Even the Riemann
 hypothesis gives about the square root times a log, and the window is about
 the square root: the missing log is the whole problem.
 
+### Step C on the 6n±1 tracks (2026-12-02)
+
+The same identity, counted one track at a time with wheels from 5 up
+(`BrocardPhases.column_step_c`, resting on `Sawtooth.column_legendre_count`).
+
+- **Slots, exactly.** Both squares leave 1 on division by 24, so 2 and 3 cause
+  no rounding. The window has (next square − base square)/6 slots on the
+  6n−1 track and one fewer on the 6n+1 track; the next square itself closes
+  the 6n+1 run.
+- **Per track:** primes on the track = slots × (product over the wheels from
+  5 to the base prime of one minus the reciprocal) − track error.
+- **Track error:** one term per set of wheels from 5 up: the slots divided by
+  the set's product, less the number of the track's slots that product
+  covers, with sign plus for an even set and minus for an odd one. The empty
+  set's term is zero.
+- **Brocard at one base prime:** the two track errors together at most the
+  two main terms together minus 4.
+
+The track error has a quarter as many terms as the all-numbers version
+(2 and 3 are gone). Each term asks one concrete question: how many of the
+track's slots does this product of wheels cover, compared with an even
+share. Example (not a Lean claim): base 3,001, next 3,011 has 1,854 primes
+on the 6n+1 track against a main term of about 2,102, and 1,856 on the
+6n−1 track against about 2,103.
+
 ## Sources
 
 - Legendre's sieve: <https://en.wikipedia.org/wiki/Legendre_sieve>
