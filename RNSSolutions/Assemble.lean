@@ -840,3 +840,19 @@ theorem RNS.BrocardPhases.large_gap_windows_of (hcms : RNS.PrimeGapCMS.cms_prime
   RNS.BrocardPhases.large_gap_windows_step hcms hrh
 
 #print axioms RNS.BrocardPhases.large_gap_windows_of
+
+/-- `UnitSquares24` → `BrocardPhases`: the slots on each track of the window. -/
+theorem RNS.BrocardPhases.column_slot_count_holds : RNS.BrocardPhases.column_slot_count :=
+  RNS.BrocardPhases.column_slot_count_step RNS.UnitSquares24.prime_sq_mod_24_holds
+
+/-- `Sawtooth` → `BrocardPhases`: the Step C identity one track at a time. -/
+theorem RNS.BrocardPhases.column_step_c_holds : RNS.BrocardPhases.column_step_c :=
+  RNS.BrocardPhases.column_step_c_step RNS.Sawtooth.column_legendre_count_holds
+
+/-- `Sawtooth` → `BrocardPhases`: Brocard at one base prime, by tracks. -/
+theorem RNS.BrocardPhases.brocard_at_iff_columns_holds : RNS.BrocardPhases.brocard_at_iff_columns :=
+  RNS.BrocardPhases.brocard_at_iff_columns_step RNS.Sawtooth.column_legendre_count_holds
+
+#print axioms RNS.BrocardPhases.column_slot_count_holds
+#print axioms RNS.BrocardPhases.column_step_c_holds
+#print axioms RNS.BrocardPhases.brocard_at_iff_columns_holds

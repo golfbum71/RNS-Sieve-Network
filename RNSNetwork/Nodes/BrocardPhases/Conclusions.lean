@@ -49,7 +49,23 @@ Five exact facts and one exact identity.
   given the Carneiro–Milinovich–Soundararajan bound and the Riemann
   hypothesis (both named hypotheses).
 
-Nothing here bounds the phase error.
+**On the 6n±1 tracks.** The same identity, counted one track at a time with
+wheels from 5 up:
+
+* **Track slots.** The window has (next square − base square)/6 slots on the
+  6n−1 track and one fewer on the 6n+1 track (the next square ends that
+  track's run).
+* **Two tracks.** The window's primes are its 6n+1 primes plus its 6n−1 primes.
+* **Track Step C identity.** The primes on one track number exactly that
+  track's slots times the product over the wheels from 5 to the base prime of
+  one minus the reciprocal, minus the track error: a signed sum, over every
+  set of those wheels, of the track's slots over the set's product less the
+  number of track slots the product covers. The empty set's term is zero.
+* **Brocard at one base prime, by tracks.** The window holds at least four
+  primes exactly when the two track errors together are at most the two main
+  terms together minus 4.
+
+Nothing here bounds the phase error or the track errors.
 
 Proof: `RNSSolutions/BrocardPhases.lean`. Metadata: `formalization.yaml`.
 Notes: `docs/BROCARD_NOTES.md`.
@@ -143,5 +159,70 @@ def large_gap_windows : Prop :=
   ∀ p P : ℕ, p.Prime → p < P →
     4 * ((22 / 25 : ℝ) * P * Real.log ((P : ℝ) ^ 2)) + 4 < ((P ^ 2 - p ^ 2 : ℕ) : ℝ) →
     4 ≤ window_primes p P
+
+/-! ### The same count on the 6n±1 tracks -/
+
+/-- The wheels: the primes from 5 up to `p`. -/
+def wheels (p : ℕ) : Finset ℕ := ((small_primes p).erase 2).erase 3
+
+/-- The slots of track `r` in the window (`r` = 5 for 6n−1, 1 for 6n+1): the
+numbers strictly between `p` squared and `P` squared leaving `r` on division
+by 6. -/
+def column_slots (p P r : ℕ) : ℕ :=
+  ((Finset.Ioo (p ^ 2) (P ^ 2)).filter (fun k => k % 6 = r)).card
+
+/-- The track-`r` slots in the window that `n` covers, counted by multiplier:
+the `m` with `n * m` above `p` squared, at most `P` squared minus 1, and on
+track `r`. -/
+def column_hits (p P r n : ℕ) : ℕ :=
+  ((Finset.Ioc (p ^ 2 / n) ((P ^ 2 - 1) / n)).filter (fun m => (n * m) % 6 = r)).card
+
+/-- The primes of track `r` in the window. -/
+def column_primes (p P r : ℕ) : ℕ :=
+  ((Finset.Ioo (p ^ 2) (P ^ 2)).filter (fun k => k.Prime ∧ k % 6 = r)).card
+
+/-- The track's main term: its slots times the product, over the wheels from
+5 to `p`, of one minus the reciprocal. -/
+def column_main (p P r : ℕ) : ℚ :=
+  (column_slots p P r : ℚ) * ∏ q ∈ wheels p, (1 - 1 / (q : ℚ))
+
+/-- The track error: over every set `S` of the wheels from 5 to `p`, with sign
+`(-1)` to the size of `S`, the track's slots over the product of `S`, less the
+track slots that product covers. -/
+def column_error (p P r : ℕ) : ℚ :=
+  ∑ S ∈ (wheels p).powerset, (-1 : ℚ) ^ S.card *
+    ((column_slots p P r : ℚ) / ((S.prod id : ℕ) : ℚ) - (column_hits p P r (S.prod id) : ℚ))
+
+/-- **Track slots.** For primes `p` from 5 on and `P` above it, the window has
+(`P` squared − `p` squared)/6 slots on the 6n−1 track and one fewer on the
+6n+1 track. -/
+def column_slot_count : Prop :=
+  ∀ p P : ℕ, p.Prime → P.Prime → 5 ≤ p → p < P →
+    column_slots p P 5 = (P ^ 2 - p ^ 2) / 6 ∧ column_slots p P 1 = (P ^ 2 - p ^ 2) / 6 - 1
+
+/-- **The empty set's term.** The track slots covered by 1 are all of them. -/
+def empty_set_hits : Prop :=
+  ∀ p P r : ℕ, p < P → column_hits p P r 1 = column_slots p P r
+
+/-- **Two tracks.** For a prime `p`, the primes in the window are its 6n+1
+primes plus its 6n−1 primes. -/
+def window_two_columns : Prop :=
+  ∀ p P : ℕ, p.Prime → window_primes p P = column_primes p P 1 + column_primes p P 5
+
+/-- **Track Step C identity.** For a prime `p` from 5 on and `P` above it with
+no prime strictly between, and `r` = 1 or 5, the primes of track `r` in the
+window number exactly the track's main term minus its error. -/
+def column_step_c : Prop :=
+  ∀ p P r : ℕ, p.Prime → 5 ≤ p → p < P → (∀ q : ℕ, q.Prime → q < P → q ≤ p) →
+    (r = 1 ∨ r = 5) →
+    (column_primes p P r : ℚ) = column_main p P r - column_error p P r
+
+/-- **Brocard at one base prime, by tracks.** Under the same conditions, the
+window holds at least four primes exactly when the two track errors together
+are at most the two main terms together minus 4. -/
+def brocard_at_iff_columns : Prop :=
+  ∀ p P : ℕ, p.Prime → 5 ≤ p → p < P → (∀ q : ℕ, q.Prime → q < P → q ≤ p) →
+    (4 ≤ window_primes p P ↔
+      column_error p P 1 + column_error p P 5 ≤ column_main p P 1 + column_main p P 5 - 4)
 
 end RNS.BrocardPhases
