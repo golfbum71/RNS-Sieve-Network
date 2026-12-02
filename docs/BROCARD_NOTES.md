@@ -312,7 +312,7 @@ The track error has a quarter as many terms as the all-numbers version
 track's slots does this product of wheels cover, compared with an even
 share. Example (not a Lean claim): base 3,001, next 3,011 has 1,854 primes
 on the 6n+1 track against a main term of about 2,102, and 1,856 on the
-6n−1 track against about 2,103.
+6n−1 track against about 2,102.
 
 ## Sources
 
