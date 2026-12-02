@@ -2,10 +2,16 @@ name = "RNSNetwork"
 version = "0.1.0"
 keywords = ["math"]
 defaultTargets = ["RNSNetwork"]
+# Mathlib is built for the Lean module system; our files are not. This turns
+# off the "consider adding `module`" warning on every Mathlib import.
+allowNonModules = true
 
 [leanOptions]
 pp.unicode.fun = true
 relaxedAutoImplicit = false
+# All linters off (unused variables, unused tactics, deprecations, style).
+# Remove this line to see linter warnings again.
+linter.all = false
 
 [[require]]
 name = "mathlib"
