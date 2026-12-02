@@ -52,7 +52,7 @@ theorem residue_legendre_holds : residue_legendre := by
 
 theorem two_square_slots_holds : two_square_slots := by
   intro q p j hq h4 hdvd
-  haveI := Fact.mk hq
+  have : Fact q.Prime := ⟨hq⟩
   have h0 : ((p ^ 2 + j ^ 2 : ℕ) : ZMod q) = 0 := (ZMod.natCast_eq_zero_iff _ _).mpr hdvd
   push_cast at h0
   have hj : (j : ZMod q) = 0 := by
@@ -119,10 +119,14 @@ private lemma window_eq (p P : ℕ) (hp : p.Prime) (hpP : p < P)
     · rintro ⟨⟨h1, h2⟩, h3⟩
       exact ⟨⟨⟨h1, le_trans h2 hle⟩, h3⟩, h2⟩
   · unfold window_primes
+    have hmem : ∀ q : ℕ, q ∈ small_primes p ↔ q ≤ p ∧ q.Prime := by
+      intro q
+      unfold small_primes
+      rw [Finset.mem_filter, Finset.mem_range]
+      constructor <;> rintro ⟨a, b⟩ <;> exact ⟨by omega, b⟩
     congr 1
     ext n
-    simp only [survivors_upto, small_primes, Finset.mem_filter, Finset.mem_Icc,
-      Finset.mem_Ioo, Finset.mem_range, not_le]
+    simp only [survivors_upto, Finset.mem_filter, Finset.mem_Icc, Finset.mem_Ioo, not_le]
     constructor
     · rintro ⟨⟨⟨h1, h2⟩, h3⟩, h4⟩
       refine ⟨⟨h4, by omega⟩, ?_⟩
@@ -134,11 +138,11 @@ private lemma window_eq (p P : ℕ) (hp : p.Prime) (hpP : p < P)
         by_contra hc
         have := Nat.pow_le_pow_left (not_lt.mp hc) 2
         omega
-      have hle' := hgap _ hmp hlt'
-      exact h3 _ ⟨by omega, hmp⟩ (Nat.minFac_dvd n)
+      exact h3 _ ((hmem _).mpr ⟨hgap _ hmp hlt', hmp⟩) (Nat.minFac_dvd n)
     · rintro ⟨⟨h1, h2⟩, h3⟩
       refine ⟨⟨⟨by omega, by omega⟩, ?_⟩, h1⟩
-      rintro q ⟨hq1, hq2⟩ hqn
+      intro q hq hqn
+      obtain ⟨hq1, hq2⟩ := (hmem q).mp hq
       rcases h3.eq_one_or_self_of_dvd q hqn with rfl | rfl
       · exact Nat.not_prime_one hq2
       · omega
@@ -190,7 +194,9 @@ theorem step_c_identity_step (h : RNS.Sawtooth.legendre_count) : step_c_identity
   have hQ : (window_primes p P : ℚ) = ∑ S ∈ (small_primes p).powerset,
       (-1 : ℚ) ^ S.card * ((((P ^ 2 - 1) / S.prod id : ℕ) : ℚ) - ((p ^ 2 / S.prod id : ℕ) : ℚ)) := by
     have := congrArg (fun z : ℤ => (z : ℚ)) hZ
-    simpa using this
+    simp only [Int.cast_sum, Int.cast_mul, Int.cast_pow, Int.cast_neg, Int.cast_one,
+      Int.cast_sub, Int.cast_natCast] at this
+    exact this
   rw [hQ]
   unfold main_term phase_error
   rw [prod_one_sub, Finset.mul_sum, ← Finset.sum_sub_distrib]
