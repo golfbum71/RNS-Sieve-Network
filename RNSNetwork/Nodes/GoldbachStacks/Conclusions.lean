@@ -162,3 +162,62 @@ holds exactly when every even number above 2 is a sum of two primes. -/
 def window_no_gap_iff_goldbach : Prop := window_no_gap ↔ goldbach
 
 end RNS.GoldbachStacks
+
+/-! ## Layers: the stacks so far, slid over by each new stack (added 2026-12-04)
+
+Geo's layer picture. The stacks arrive in order of height. When the stack of
+height `h` arrives, it is put together with every stack no taller than itself
+(itself included); the targets it builds this way form its layer. A layer is
+the list of all earlier stack heights slid over by `h`, so each new stack
+brings a shifted copy of the whole stack pattern so far. A layer runs from one
+above the new height to twice it, and every target has a stack whose layer can
+reach it. For two stacks in a row, the later layer is exactly the earlier one
+slid over by the difference in height, plus one new mark at twice the new
+height. The layers covering every target is Goldbach's conjecture; that cover
+(`layers_cover`) is stated exactly and never claimed. -/
+
+namespace RNS.GoldbachStacks
+
+/-- The layer of the stack of height `h`: the target `T` is in it when `T` is
+`h` plus the height of a stack no taller than `h`. -/
+def layer (h T : ℕ) : Prop := ∃ b, is_stack b ∧ b ≤ h ∧ h + b = T
+
+/-- **The span of a layer.** Every target in the layer of height `h` lies from
+one above `h` up to twice `h`. -/
+def layer_span : Prop := ∀ h T : ℕ, layer h T → h + 1 ≤ T ∧ T ≤ 2 * h
+
+/-- **Every target has a stack in its window.** For every target `T` from 2 on
+there is a stack whose layer spans `T`: its height is at most one less than
+`T` and at least half of `T`. -/
+def window_has_stack : Prop :=
+  ∀ T : ℕ, 2 ≤ T → ∃ h, is_stack h ∧ h + 1 ≤ T ∧ T ≤ 2 * h
+
+/-- **The shift law.** A layer slid over by the difference in height lies
+inside every later layer: if `T` is in the layer of `h` and `h'` is at least
+`h`, then `T` plus the difference is in the layer of `h'`. -/
+def layer_shift : Prop :=
+  ∀ h h' T : ℕ, h ≤ h' → layer h T → layer h' (T + (h' - h))
+
+/-- **The next layer.** For two stacks in a row (no stack between them), every
+target in the later layer is either the new mark, twice the later height, or a
+target of the earlier layer slid over by the difference in height. With the
+shift law, the later layer is exactly the earlier one slid over plus the new
+mark. -/
+def layer_next : Prop :=
+  ∀ h h' : ℕ, is_stack h → is_stack h' → h < h' →
+    (∀ m, h < m → m < h' → ¬ is_stack m) →
+    ∀ T, layer h' T → T = 2 * h' ∨ (h' - h ≤ T ∧ layer h (T - (h' - h)))
+
+/-- **The layers cover every target (open, never claimed; it is Goldbach's
+conjecture).** Every target from 2 on is in the layer of some stack. -/
+def layers_cover : Prop := ∀ T : ℕ, 2 ≤ T → ∃ h, is_stack h ∧ layer h T
+
+/-- **The cover is the stack picture.** The layers cover every target exactly
+when the stacks never leave a gap. -/
+def layers_cover_iff_no_gap : Prop := layers_cover ↔ no_gap
+
+/-- **The cover is Goldbach's conjecture.** The layers cover every target
+exactly when every even number above 2 is a sum of two primes. -/
+def layers_cover_iff_goldbach : Prop := layers_cover ↔ goldbach
+
+end RNS.GoldbachStacks

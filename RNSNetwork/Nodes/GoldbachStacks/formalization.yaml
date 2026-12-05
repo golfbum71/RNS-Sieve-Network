@@ -30,6 +30,16 @@ node:
     That range is far shorter than the combined cycle of those wheels, which is
     why the combined-cycle result does not reach it; the window statement is
     proved equivalent to the stack picture and to Goldbach's conjecture.
+    Added 2026-12-04, the layer picture: when a stack arrives it is put
+    together with every stack no taller than itself, and those targets form its
+    layer, which is the whole stack pattern so far slid over by the new height.
+    Proved: a layer runs from one above its height to twice it; every target
+    lies in the span of some stack's layer (Bertrand's postulate); a layer slid
+    over by the difference in height lies inside every later layer; and for two
+    stacks in a row the later layer is exactly the earlier one slid over plus
+    one new mark at twice the new height. The layers covering every target
+    (layers_cover, never claimed) is proved equivalent to no gap and to
+    Goldbach's conjecture.
 
 conclusions:
   - id: goldbach_iff_odd_goldbach
@@ -143,9 +153,84 @@ conclusions:
         note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-23). Recorded as noncompliant only because no Comparator receipt exists yet."
     designated: lean-proof
 
+  - id: layer_span
+    declaration: RNS.GoldbachStacks.layer_span
+    summary: "The layer of the stack of height h (h plus every stack no taller than it) runs from one above h up to twice h."
+    imports: []
+    imports_status: none
+    justifications:
+      - id: lean-proof
+        kind: lean-draft
+        solution: RNSSolutions/GoldbachStacks.lean
+        declaration: RNS.GoldbachStacks.layer_span_holds
+        note: "Draft proof (2026-12-04), awaiting the GitHub build."
+    designated: lean-proof
+  - id: window_has_stack
+    declaration: RNS.GoldbachStacks.window_has_stack
+    summary: "Every target from 2 on lies in the span of some stack's layer (a stack from half the target up to one less than it), by Bertrand's postulate."
+    imports: []
+    imports_status: none
+    justifications:
+      - id: lean-proof
+        kind: lean-draft
+        solution: RNSSolutions/GoldbachStacks.lean
+        declaration: RNS.GoldbachStacks.window_has_stack_holds
+        note: "Draft proof (2026-12-04), awaiting the GitHub build."
+    designated: lean-proof
+  - id: layer_shift
+    declaration: RNS.GoldbachStacks.layer_shift
+    summary: "A layer slid over by the difference in height lies inside every later layer."
+    imports: []
+    imports_status: none
+    justifications:
+      - id: lean-proof
+        kind: lean-draft
+        solution: RNSSolutions/GoldbachStacks.lean
+        declaration: RNS.GoldbachStacks.layer_shift_holds
+        note: "Draft proof (2026-12-04), awaiting the GitHub build."
+    designated: lean-proof
+  - id: layer_next
+    declaration: RNS.GoldbachStacks.layer_next
+    summary: "For two stacks in a row, every target of the later layer is the new mark (twice the later height) or a target of the earlier layer slid over by the difference in height."
+    imports: []
+    imports_status: none
+    justifications:
+      - id: lean-proof
+        kind: lean-draft
+        solution: RNSSolutions/GoldbachStacks.lean
+        declaration: RNS.GoldbachStacks.layer_next_holds
+        note: "Draft proof (2026-12-04), awaiting the GitHub build."
+    designated: lean-proof
+  - id: layers_cover_iff_no_gap
+    declaration: RNS.GoldbachStacks.layers_cover_iff_no_gap
+    summary: "The layers cover every target from 2 on exactly when the stacks never leave a gap."
+    imports: []
+    imports_status: none
+    justifications:
+      - id: lean-proof
+        kind: lean-draft
+        solution: RNSSolutions/GoldbachStacks.lean
+        declaration: RNS.GoldbachStacks.layers_cover_iff_no_gap_holds
+        note: "Draft proof (2026-12-04), awaiting the GitHub build."
+    designated: lean-proof
+  - id: layers_cover_iff_goldbach
+    declaration: RNS.GoldbachStacks.layers_cover_iff_goldbach
+    summary: "The layers cover every target from 2 on exactly when every even number above 2 is a sum of two primes; the cover itself is open and not claimed."
+    imports: []
+    imports_status: none
+    justifications:
+      - id: lean-proof
+        kind: lean-draft
+        solution: RNSSolutions/GoldbachStacks.lean
+        declaration: RNS.GoldbachStacks.layers_cover_iff_goldbach_holds
+        note: "Draft proof (2026-12-04), awaiting the GitHub build."
+    designated: lean-proof
+
 open_statements:
   - id: window_no_gap
     summary: "The window statement, which is Goldbach's conjecture: every target from 2 on is two heights, from 1 up to one less than the target, whose stacks survive every wheel up to the square root of twice the target plus 1."
+  - id: layers_cover
+    summary: "The layer cover, which is Goldbach's conjecture: every target from 2 on is in the layer of some stack (that stack's height plus a stack no taller)."
 
 sources:
   - title: "Hardy and Littlewood, Some problems of Partitio Numerorum III (Acta Math. 44, 1923)"
@@ -158,6 +243,16 @@ sources:
   - title: Goldbach's conjecture (Wikipedia)
     url: https://en.wikipedia.org/wiki/Goldbach%27s_conjecture
     relationship: states the conjecture whose equivalent forms this node proves; the stack and frontier forms are original
+  - title: "Bertrand's postulate (Mathlib, Nat.exists_prime_lt_and_le_two_mul)"
+    url: https://en.wikipedia.org/wiki/Bertrand%27s_postulate
+    relationship: >-
+      used for window_has_stack, through Mathlib's proof; the layer picture
+      itself is original
+  - title: "OEIS A082467, least k with n - k and n + k both prime"
+    url: https://oeis.org/A082467
+    relationship: >-
+      the first layer that covers a target is the centered Goldbach partition
+      this sequence records; not used in a proof
 
 related:
   - node: Schnirelmann

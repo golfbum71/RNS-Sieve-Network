@@ -9,6 +9,7 @@ import Mathlib.Data.Nat.Find             -- `Nat.findGreatest`
 import Mathlib.Tactic.NormNum.Prime      -- `norm_num` proving small numbers prime
 import Mathlib.Algebra.Field.ZMod        -- remainders modulo a prime form a field
 import Mathlib.Data.Finset.Card          -- `Finset.exists_mem_notMem_of_card_lt_card`
+import Mathlib.NumberTheory.Bertrand     -- `Nat.exists_prime_lt_and_le_two_mul`
 import RNSNetwork.Nodes.GoldbachStacks.Conclusions
 import RNSNetwork.Nodes.CRT.Conclusions   -- `crt_map_bijective`, taken as a hypothesis
 
@@ -284,3 +285,77 @@ end RNS.GoldbachStacks
 
 #print axioms RNS.GoldbachStacks.window_no_gap_iff_no_gap_holds
 #print axioms RNS.GoldbachStacks.window_no_gap_iff_goldbach_holds
+
+/-! ## Layers (added 2026-12-04, draft)
+
+None of these rests on another node. `window_has_stack` uses Bertrand's
+postulate from Mathlib (`Nat.exists_prime_lt_and_le_two_mul`). Only the
+equivalences with the cover are proved; `layers_cover` itself is open. -/
+
+namespace RNS.GoldbachStacks
+
+theorem layer_span_holds : layer_span := by
+  unfold layer_span layer is_stack
+  rintro h T ⟨b, ⟨hb1, -⟩, hbh, rfl⟩
+  omega
+
+theorem window_has_stack_holds : window_has_stack := by
+  unfold window_has_stack is_stack
+  intro T hT
+  obtain ⟨p, hp, hlt, hle⟩ := Nat.exists_prime_lt_and_le_two_mul T (by omega)
+  have hodd : p % 2 = 1 := by
+    rcases hp.eq_two_or_odd with h | h
+    · omega
+    · exact h
+  have hp' : 2 * (p / 2) + 1 = p := by omega
+  refine ⟨p / 2, ⟨by omega, ?_⟩, by omega, by omega⟩
+  rw [hp']
+  exact hp
+
+theorem layer_shift_holds : layer_shift := by
+  unfold layer_shift layer
+  rintro h h' T hhh ⟨b, hb, hbh, rfl⟩
+  exact ⟨b, hb, by omega, by omega⟩
+
+theorem layer_next_holds : layer_next := by
+  unfold layer_next layer
+  rintro h h' - - hlt hgap T ⟨b, hb, hbh, rfl⟩
+  rcases Nat.lt_or_ge b h' with hb' | hb'
+  · right
+    have hbh2 : b ≤ h := by
+      by_contra hc
+      exact hgap b (by omega) hb' hb
+    exact ⟨by omega, b, hb, hbh2, by omega⟩
+  · left
+    omega
+
+theorem layers_cover_iff_no_gap_holds : layers_cover_iff_no_gap := by
+  unfold layers_cover_iff_no_gap layers_cover no_gap built layer
+  constructor
+  · intro hc T hT
+    obtain ⟨h, hh, b, hb, -, hsum⟩ := hc T hT
+    exact ⟨h, b, hh, hb, hsum⟩
+  · intro hn T hT
+    obtain ⟨a, b, ha, hb, hab⟩ := hn T hT
+    rcases le_total b a with hba | hab'
+    · exact ⟨a, ha, b, hb, hba, hab⟩
+    · exact ⟨b, hb, a, ha, hab', by omega⟩
+
+theorem layers_cover_iff_goldbach_holds : layers_cover_iff_goldbach := by
+  have h1 := layers_cover_iff_no_gap_holds
+  have h2 := no_gap_iff_odd_goldbach_holds
+  have h3 := goldbach_iff_odd_goldbach_holds
+  unfold layers_cover_iff_no_gap at h1
+  unfold no_gap_iff_odd_goldbach at h2
+  unfold goldbach_iff_odd_goldbach at h3
+  unfold layers_cover_iff_goldbach
+  exact h1.trans (h2.trans h3.symm)
+
+end RNS.GoldbachStacks
+
+#print axioms RNS.GoldbachStacks.layer_span_holds
+#print axioms RNS.GoldbachStacks.window_has_stack_holds
+#print axioms RNS.GoldbachStacks.layer_shift_holds
+#print axioms RNS.GoldbachStacks.layer_next_holds
+#print axioms RNS.GoldbachStacks.layers_cover_iff_no_gap_holds
+#print axioms RNS.GoldbachStacks.layers_cover_iff_goldbach_holds
