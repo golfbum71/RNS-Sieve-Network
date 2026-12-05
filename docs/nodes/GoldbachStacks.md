@@ -4,7 +4,7 @@
 
 **Status:** proved in Lean · **Diagram:** [Gaps between survivors and between primes](../../GRAPH.md#gaps-between-survivors-and-between-primes)
 
-Original to this project. Each odd prime is a stack two wide with one point sticking up (3 is height 1, 5 height 2, 7 height 3, 11 height 5). Two stacks put together make twice their total height plus 2, so building every pair of stacks reaches the target heights. Proved here: the stacks never leave a gap exactly when Goldbach's conjecture holds, and so does the frontier form (as the stacks arrive in order, every target up to a new stack's height is already built from the stacks before it). These are equivalences only; Goldbach's conjecture itself stays open. Also proved: at the wheel of size 3 every stack above height 1 leaves remainder 0 or 2, never 1, and at any single wheel the surviving stacks, taken in pairs, reach every remainder, so no one wheel can force a gap. Resting on CRT, the same holds for the combined cycle of all the wheels below any bound at once: the good pairs chosen wheel by wheel join into one pair for the whole cycle. The open part is stated exactly as the window statement (window_no_gap, never claimed): every target is two heights, from 1 up to one less than the target, whose stacks survive every wheel up to the square root of twice the target plus 1. That range is far shorter than the combined cycle of those wheels, which is why the combined-cycle result does not reach it; the window statement is proved equivalent to the stack picture and to Goldbach's conjecture.
+Original to this project. Each odd prime is a stack two wide with one point sticking up (3 is height 1, 5 height 2, 7 height 3, 11 height 5). Two stacks put together make twice their total height plus 2, so building every pair of stacks reaches the target heights. Proved here: the stacks never leave a gap exactly when Goldbach's conjecture holds, and so does the frontier form (as the stacks arrive in order, every target up to a new stack's height is already built from the stacks before it). These are equivalences only; Goldbach's conjecture itself stays open. Also proved: at the wheel of size 3 every stack above height 1 leaves remainder 0 or 2, never 1, and at any single wheel the surviving stacks, taken in pairs, reach every remainder, so no one wheel can force a gap. Resting on CRT, the same holds for the combined cycle of all the wheels below any bound at once: the good pairs chosen wheel by wheel join into one pair for the whole cycle. The open part is stated exactly as the window statement (window_no_gap, never claimed): every target is two heights, from 1 up to one less than the target, whose stacks survive every wheel up to the square root of twice the target plus 1. That range is far shorter than the combined cycle of those wheels, which is why the combined-cycle result does not reach it; the window statement is proved equivalent to the stack picture and to Goldbach's conjecture. Added 2026-12-04, the layer picture: when a stack arrives it is put together with every stack no taller than itself, and those targets form its layer, which is the whole stack pattern so far slid over by the new height. Proved: a layer runs from one above its height to twice it; every target lies in the span of some stack's layer (Bertrand's postulate); a layer slid over by the difference in height lies inside every later layer; and for two stacks in a row the later layer is exactly the earlier one slid over plus one new mark at twice the new height. The layers covering every target (layers_cover, never claimed) is proved equivalent to no gap and to Goldbach's conjecture.
 
 ## Published sources
 
@@ -12,6 +12,8 @@ Published work this node rests on or relates to; each entry says how.
 
 - [Hardy and Littlewood, Some problems of Partitio Numerorum III (Acta Math. 44, 1923)](https://doi.org/10.1007/BF02403921) — their Goldbach constant (singular series) is positive for every even number, the counting form of the fact that no finite set of wheels blocks a sum of two primes; the single-wheel and combined-cycle claims here state that fact without counting, in the stack picture
 - [Goldbach's conjecture (Wikipedia)](https://en.wikipedia.org/wiki/Goldbach%27s_conjecture) — states the conjecture whose equivalent forms this node proves; the stack and frontier forms are original
+- [Bertrand's postulate (Mathlib, Nat.exists_prime_lt_and_le_two_mul)](https://en.wikipedia.org/wiki/Bertrand%27s_postulate) — used for window_has_stack, through Mathlib's proof; the layer picture itself is original
+- [OEIS A082467, least k with n - k and n + k both prime](https://oeis.org/A082467) — the first layer that covers a target is the centered Goldbach partition this sequence records; not used in a proof
 
 ## Related nodes
 
@@ -173,6 +175,106 @@ def window_no_gap_iff_goldbach : Prop := window_no_gap ↔ goldbach
 
 **Proof:** `RNS.GoldbachStacks.window_no_gap_iff_goldbach_holds` in [`RNSSolutions/GoldbachStacks.lean`](../../RNSSolutions/GoldbachStacks.lean)
 
+<a id="layer_span"></a>
+### `layer_span`
+
+The layer of the stack of height h (h plus every stack no taller than it) runs from one above h up to twice h.
+
+```lean
+/-- **The span of a layer.** Every target in the layer of height `h` lies from
+one above `h` up to twice `h`. -/
+def layer_span : Prop := ∀ h T : ℕ, layer h T → h + 1 ≤ T ∧ T ≤ 2 * h
+```
+
+**Rests on:** no other node (Mathlib and the Vocabulary only)
+
+**Proof:** `RNS.GoldbachStacks.layer_span_holds` in [`RNSSolutions/GoldbachStacks.lean`](../../RNSSolutions/GoldbachStacks.lean)
+
+<a id="window_has_stack"></a>
+### `window_has_stack`
+
+Every target from 2 on lies in the span of some stack's layer (a stack from half the target up to one less than it), by Bertrand's postulate.
+
+```lean
+/-- **Every target has a stack in its window.** For every target `T` from 2 on
+there is a stack whose layer spans `T`: its height is at most one less than
+`T` and at least half of `T`. -/
+def window_has_stack : Prop :=
+  ∀ T : ℕ, 2 ≤ T → ∃ h, is_stack h ∧ h + 1 ≤ T ∧ T ≤ 2 * h
+```
+
+**Rests on:** no other node (Mathlib and the Vocabulary only)
+
+**Proof:** `RNS.GoldbachStacks.window_has_stack_holds` in [`RNSSolutions/GoldbachStacks.lean`](../../RNSSolutions/GoldbachStacks.lean)
+
+<a id="layer_shift"></a>
+### `layer_shift`
+
+A layer slid over by the difference in height lies inside every later layer.
+
+```lean
+/-- **The shift law.** A layer slid over by the difference in height lies
+inside every later layer: if `T` is in the layer of `h` and `h'` is at least
+`h`, then `T` plus the difference is in the layer of `h'`. -/
+def layer_shift : Prop :=
+  ∀ h h' T : ℕ, h ≤ h' → layer h T → layer h' (T + (h' - h))
+```
+
+**Rests on:** no other node (Mathlib and the Vocabulary only)
+
+**Proof:** `RNS.GoldbachStacks.layer_shift_holds` in [`RNSSolutions/GoldbachStacks.lean`](../../RNSSolutions/GoldbachStacks.lean)
+
+<a id="layer_next"></a>
+### `layer_next`
+
+For two stacks in a row, every target of the later layer is the new mark (twice the later height) or a target of the earlier layer slid over by the difference in height.
+
+```lean
+/-- **The next layer.** For two stacks in a row (no stack between them), every
+target in the later layer is either the new mark, twice the later height, or a
+target of the earlier layer slid over by the difference in height. With the
+shift law, the later layer is exactly the earlier one slid over plus the new
+mark. -/
+def layer_next : Prop :=
+  ∀ h h' : ℕ, is_stack h → is_stack h' → h < h' →
+    (∀ m, h < m → m < h' → ¬ is_stack m) →
+    ∀ T, layer h' T → T = 2 * h' ∨ (h' - h ≤ T ∧ layer h (T - (h' - h)))
+```
+
+**Rests on:** no other node (Mathlib and the Vocabulary only)
+
+**Proof:** `RNS.GoldbachStacks.layer_next_holds` in [`RNSSolutions/GoldbachStacks.lean`](../../RNSSolutions/GoldbachStacks.lean)
+
+<a id="layers_cover_iff_no_gap"></a>
+### `layers_cover_iff_no_gap`
+
+The layers cover every target from 2 on exactly when the stacks never leave a gap.
+
+```lean
+/-- **The cover is the stack picture.** The layers cover every target exactly
+when the stacks never leave a gap. -/
+def layers_cover_iff_no_gap : Prop := layers_cover ↔ no_gap
+```
+
+**Rests on:** no other node (Mathlib and the Vocabulary only)
+
+**Proof:** `RNS.GoldbachStacks.layers_cover_iff_no_gap_holds` in [`RNSSolutions/GoldbachStacks.lean`](../../RNSSolutions/GoldbachStacks.lean)
+
+<a id="layers_cover_iff_goldbach"></a>
+### `layers_cover_iff_goldbach`
+
+The layers cover every target from 2 on exactly when every even number above 2 is a sum of two primes; the cover itself is open and not claimed.
+
+```lean
+/-- **The cover is Goldbach's conjecture.** The layers cover every target
+exactly when every even number above 2 is a sum of two primes. -/
+def layers_cover_iff_goldbach : Prop := layers_cover ↔ goldbach
+```
+
+**Rests on:** no other node (Mathlib and the Vocabulary only)
+
+**Proof:** `RNS.GoldbachStacks.layers_cover_iff_goldbach_holds` in [`RNSSolutions/GoldbachStacks.lean`](../../RNSSolutions/GoldbachStacks.lean)
+
 ## Open statements (stated, never claimed)
 
 Written out exactly in `Conclusions.lean` so the claims above can refer to them; nothing here is proved.
@@ -192,6 +294,17 @@ def window_no_gap : Prop :=
   ∀ T : ℕ, 2 ≤ T → ∃ a b : ℕ, 1 ≤ a ∧ 1 ≤ b ∧ a + b = T ∧
     ∀ p : ℕ, p.Prime → p * p ≤ 2 * T + 1 →
       (p ∣ 2 * a + 1 → p = 2 * a + 1) ∧ (p ∣ 2 * b + 1 → p = 2 * b + 1)
+```
+
+<a id="layers_cover"></a>
+### `layers_cover` (open)
+
+The layer cover, which is Goldbach's conjecture: every target from 2 on is in the layer of some stack (that stack's height plus a stack no taller).
+
+```lean
+/-- **The layers cover every target (open, never claimed; it is Goldbach's
+conjecture).** Every target from 2 on is in the layer of some stack. -/
+def layers_cover : Prop := ∀ T : ℕ, 2 ≤ T → ∃ h, is_stack h ∧ layer h T
 ```
 
 ## Files

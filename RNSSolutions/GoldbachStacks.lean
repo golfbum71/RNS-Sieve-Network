@@ -16,7 +16,7 @@ import RNSNetwork.Nodes.CRT.Conclusions   -- `crt_map_bijective`, taken as a hyp
 /-!
 # Proofs for GoldbachStacks
 
-Status: built clean on GitHub, standard axioms only (2026-11-23).
+Status: built clean on GitHub, standard axioms only (2026-11-23; layers 2026-12-04).
 
 Proves the four equivalences of `RNS.GoldbachStacks`. None rests on another
 node. The frontier form uses the infinitude of primes (a stack at least as
@@ -286,7 +286,7 @@ end RNS.GoldbachStacks
 #print axioms RNS.GoldbachStacks.window_no_gap_iff_no_gap_holds
 #print axioms RNS.GoldbachStacks.window_no_gap_iff_goldbach_holds
 
-/-! ## Layers (added 2026-12-04, draft)
+/-! ## Layers (added 2026-12-04, built clean, standard axioms)
 
 None of these rests on another node. `window_has_stack` uses Bertrand's
 postulate from Mathlib (`Nat.exists_prime_lt_and_le_two_mul`). Only the

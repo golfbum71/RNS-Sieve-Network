@@ -160,10 +160,10 @@ conclusions:
     imports_status: none
     justifications:
       - id: lean-proof
-        kind: lean-draft
+        kind: lean-noncompliant
         solution: RNSSolutions/GoldbachStacks.lean
         declaration: RNS.GoldbachStacks.layer_span_holds
-        note: "Draft proof (2026-12-04), awaiting the GitHub build."
+        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-04). Recorded as noncompliant only because no Comparator receipt exists yet."
     designated: lean-proof
   - id: window_has_stack
     declaration: RNS.GoldbachStacks.window_has_stack
@@ -172,10 +172,10 @@ conclusions:
     imports_status: none
     justifications:
       - id: lean-proof
-        kind: lean-draft
+        kind: lean-noncompliant
         solution: RNSSolutions/GoldbachStacks.lean
         declaration: RNS.GoldbachStacks.window_has_stack_holds
-        note: "Draft proof (2026-12-04), awaiting the GitHub build."
+        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-04). Recorded as noncompliant only because no Comparator receipt exists yet."
     designated: lean-proof
   - id: layer_shift
     declaration: RNS.GoldbachStacks.layer_shift
@@ -184,10 +184,10 @@ conclusions:
     imports_status: none
     justifications:
       - id: lean-proof
-        kind: lean-draft
+        kind: lean-noncompliant
         solution: RNSSolutions/GoldbachStacks.lean
         declaration: RNS.GoldbachStacks.layer_shift_holds
-        note: "Draft proof (2026-12-04), awaiting the GitHub build."
+        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-04). Recorded as noncompliant only because no Comparator receipt exists yet."
     designated: lean-proof
   - id: layer_next
     declaration: RNS.GoldbachStacks.layer_next
@@ -196,10 +196,10 @@ conclusions:
     imports_status: none
     justifications:
       - id: lean-proof
-        kind: lean-draft
+        kind: lean-noncompliant
         solution: RNSSolutions/GoldbachStacks.lean
         declaration: RNS.GoldbachStacks.layer_next_holds
-        note: "Draft proof (2026-12-04), awaiting the GitHub build."
+        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-04). Recorded as noncompliant only because no Comparator receipt exists yet."
     designated: lean-proof
   - id: layers_cover_iff_no_gap
     declaration: RNS.GoldbachStacks.layers_cover_iff_no_gap
@@ -208,10 +208,10 @@ conclusions:
     imports_status: none
     justifications:
       - id: lean-proof
-        kind: lean-draft
+        kind: lean-noncompliant
         solution: RNSSolutions/GoldbachStacks.lean
         declaration: RNS.GoldbachStacks.layers_cover_iff_no_gap_holds
-        note: "Draft proof (2026-12-04), awaiting the GitHub build."
+        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-04). Recorded as noncompliant only because no Comparator receipt exists yet."
     designated: lean-proof
   - id: layers_cover_iff_goldbach
     declaration: RNS.GoldbachStacks.layers_cover_iff_goldbach
@@ -220,10 +220,10 @@ conclusions:
     imports_status: none
     justifications:
       - id: lean-proof
-        kind: lean-draft
+        kind: lean-noncompliant
         solution: RNSSolutions/GoldbachStacks.lean
         declaration: RNS.GoldbachStacks.layers_cover_iff_goldbach_holds
-        note: "Draft proof (2026-12-04), awaiting the GitHub build."
+        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-04). Recorded as noncompliant only because no Comparator receipt exists yet."
     designated: lean-proof
 
 open_statements:
