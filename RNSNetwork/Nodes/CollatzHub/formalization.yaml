@@ -36,7 +36,7 @@ node:
     proved. Also proved: the smaller peaks inside a mountain (members ending a
     run) are exactly its members leaving remainder 3 on division by 6, and a
     peak leaving remainder 5 or 13 on division by 16 is always beaten within
-    three loops (the free steps of a climb's staircase). The Collatz conjecture itself is stated in hub form and never
+    three loops (the free steps of a climb's staircase). Also proved: after a climb's first step, the nearest ladder number into each climb point (4v + 1) is a multiple of 3, so smaller numbers can only join a climb through 16v + 5 or a later ladder number (notes section 53). The Collatz conjecture itself is stated in hub form and never
     claimed.
   improves: >-
     Restates the Collatz map exactly in the network's 6n±1 columns and proves
@@ -662,10 +662,10 @@ conclusions:
     imports_status: none
     justifications:
       - id: lean-proof
-        kind: lean-draft
+        kind: lean-noncompliant
         solution: RNSSolutions/CollatzHub.lean
         declaration: RNS.CollatzHub.climb_ladder_dead_holds
-        note: "Draft proof (2026-12-06), awaiting the GitHub build."
+        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-06). Recorded as noncompliant only because no Comparator receipt exists yet."
     designated: lean-proof
 
 open_statements:

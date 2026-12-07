@@ -1240,7 +1240,7 @@ end RNS.CollatzHub
 #print axioms RNS.CollatzHub.terras_certificate_holds
 #print axioms RNS.CollatzHub.terras_needs_long_trip_holds
 
-/-! ## Joining a climb on the way up (from 2026-11-28, merged 2026-12-06, draft) -/
+/-! ## Joining a climb on the way up (from 2026-11-28, merged 2026-12-06, built clean, standard axioms) -/
 
 namespace RNS.CollatzHub
 
