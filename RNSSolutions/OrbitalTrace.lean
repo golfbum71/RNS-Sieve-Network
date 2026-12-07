@@ -64,13 +64,12 @@ private theorem poisson_scaled (ψ : 𝓢(ℝ, ℂ)) {L : ℝ} (hL : 0 < L) :
     | rfl
     | simp [g, e, smul_eq_mul]
   have hP := SchwartzMap.tsum_eq_tsum_fourier g 0
-  have h1 : ∀ n : ℤ, 𝓕 g (n : ℝ) * fourier n ((0 : ℝ) : UnitAddCircle) =
+  have h1 : ∀ n : ℤ, 𝓕 g (n : ℝ) * AddCircle.fourier n ((0 : ℝ) : UnitAddCircle) =
       ((L⁻¹ : ℝ) : ℂ) * 𝓕 (ψ : ℝ → ℂ) ((n : ℝ) / L) := by
     intro n
-    have h0 : fourier n ((0 : ℝ) : UnitAddCircle) = 1 := by
-      first
-      | exact AddCircle.fourier_eval_zero n
-      | simp
+    have h0 : AddCircle.fourier n ((0 : ℝ) : UnitAddCircle) = 1 := by
+      rw [AddCircle.coe_zero]
+      exact AddCircle.fourier_eval_zero n
     rw [h0, mul_one, SchwartzMap.fourier_coe, fourier_scale ψ hL (g : ℝ → ℂ) hg]
   simp only [zero_add] at hP
   simp_rw [h1, hg] at hP
