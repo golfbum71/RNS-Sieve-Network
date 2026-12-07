@@ -4,7 +4,7 @@
 
 **Status:** proved in Lean · **Diagram:** [Foundations: wheels, cycles and columns](../../GRAPH.md#foundations-wheels-cycles-and-columns)
 
-Original to this project (Geo's hub picture of the Collatz 3x+1 map on the 6n±1 columns). Every odd Collatz step lands on a number 6n-2, the hub; from the hub the map takes one of three loops back to the hub, chosen by the index n (the bad loop through the 6n-1 column when n is even, the loop through 6n+2 and 6n+1 when n leaves remainder 1 on division by 4, the loop through 6n+2 straight back when it leaves remainder 3), so the Collatz map becomes a map on the index. Proved here, for every index: the three loops are the Collatz map; a run of bad loops from 2^k·m ends at 3^k·m; exit pairing (the runs from 2^(k+1)·m and 2^k·m meet one loop after they end whenever 3^k·m leaves remainder 1 on division by 4); the three backward links (ladder, run entry, branch entry) are the only ways into a value, the ladder is times 4 in hub values and cycles through the remainders on division by 3, and the exit pair is built into the ladder; only the bad loop raises the index, so every peak ends a run, and every climb to a peak divisible by 3 passes through two thirds of it; and in every block of four consecutive indices the next indices add up to exactly one less (the exact fair-game average). Added the same day, the counting formula for mountains: the tree of a value below a ceiling (every index reaching it without reaching the ceiling) is the value itself plus the trees of its ladder rung, run entry and branch entry, for any value not on a cycle, and is empty at or above the ceiling; unrolled along the ladder (whose rungs are 4, 16, 64, ... times the hub value) this gives the ladder sum, also proved. Also proved: the smaller peaks inside a mountain (members ending a run) are exactly its members leaving remainder 3 on division by 6, and a peak leaving remainder 5 or 13 on division by 16 is always beaten within three loops (the free steps of a climb's staircase). The Collatz conjecture itself is stated in hub form and never claimed.
+Original to this project (Geo's hub picture of the Collatz 3x+1 map on the 6n±1 columns). Every odd Collatz step lands on a number 6n-2, the hub; from the hub the map takes one of three loops back to the hub, chosen by the index n (the bad loop through the 6n-1 column when n is even, the loop through 6n+2 and 6n+1 when n leaves remainder 1 on division by 4, the loop through 6n+2 straight back when it leaves remainder 3), so the Collatz map becomes a map on the index. Proved here, for every index: the three loops are the Collatz map; a run of bad loops from 2^k·m ends at 3^k·m; exit pairing (the runs from 2^(k+1)·m and 2^k·m meet one loop after they end whenever 3^k·m leaves remainder 1 on division by 4); the three backward links (ladder, run entry, branch entry) are the only ways into a value, the ladder is times 4 in hub values and cycles through the remainders on division by 3, and the exit pair is built into the ladder; only the bad loop raises the index, so every peak ends a run, and every climb to a peak divisible by 3 passes through two thirds of it; and in every block of four consecutive indices the next indices add up to exactly one less (the exact fair-game average). Added the same day, the counting formula for mountains: the tree of a value below a ceiling (every index reaching it without reaching the ceiling) is the value itself plus the trees of its ladder rung, run entry and branch entry, for any value not on a cycle, and is empty at or above the ceiling; unrolled along the ladder (whose rungs are 4, 16, 64, ... times the hub value) this gives the ladder sum, also proved. Also proved: the smaller peaks inside a mountain (members ending a run) are exactly its members leaving remainder 3 on division by 6, and a peak leaving remainder 5 or 13 on division by 16 is always beaten within three loops (the free steps of a climb's staircase). Also proved: after a climb's first step, the nearest ladder number into each climb point (4v + 1) is a multiple of 3, so smaller numbers can only join a climb through 16v + 5 or a later ladder number (notes section 53). The Collatz conjecture itself is stated in hub form and never claimed.
 
 **What it adds:** Restates the Collatz map exactly in the network's 6n±1 columns and proves the structure (runs, exits, ladders, funnels) that the numerical studies of this project rest on; no new case of the conjecture is settled.
 
@@ -932,6 +932,27 @@ def terras_needs_long_trip : Prop :=
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.CollatzHub.terras_needs_long_trip_holds` in [`RNSSolutions/CollatzHub.lean`](../../RNSSolutions/CollatzHub.lean)
+
+<a id="climb_ladder_dead"></a>
+### `climb_ladder_dead`
+
+After a climb's first step, the nearest ladder number into each climb point is a multiple of 3, so smaller numbers can only join through the next ladder number or a later one.
+
+```lean
+/-- **The nearest way into a climb is closed after its first step.** Every odd
+point of a climb after the start has the form `2^a · 3^k · m − 1` with `k ≥ 1`
+(climb formula). Such a point `v` can only be joined from outside through the
+even point `3v + 1`, by the ladder numbers `4v + 1`, `16v + 5`, `64v + 21`, …;
+the nearest of them, `4v + 1`, is then a multiple of 3, a placeholder that no
+other number steps onto. So a smaller number can only join a climb after its
+first step through `16v + 5` or a later ladder number. -/
+def climb_ladder_dead : Prop :=
+  ∀ a k m : Nat, 1 ≤ k → 0 < m → (4 * (2 ^ a * 3 ^ k * m - 1) + 1) % 3 = 0
+```
+
+**Rests on:** no other node (Mathlib and the Vocabulary only)
+
+**Proof:** `RNS.CollatzHub.climb_ladder_dead_holds` in [`RNSSolutions/CollatzHub.lean`](../../RNSSolutions/CollatzHub.lean)
 
 ## Open statements (stated, never claimed)
 
