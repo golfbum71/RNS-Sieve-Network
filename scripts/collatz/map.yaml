@@ -71,7 +71,7 @@ themes:
     summary: >-
       Every number with a highest point sits in a mountain; the pioneer is its
       smallest member. Pioneer climbs never share a value (Lean).
-    sections: [6, 16, 17, 18, 22, 23, 24, 25, 26, 27, 28, 29, 44]
+    sections: [6, 16, 17, 18, 22, 23, 24, 25, 26, 27, 28, 29, 44, 53]
     nodes: [CollatzLaws]
     claims: [pioneer_peaks]
 
