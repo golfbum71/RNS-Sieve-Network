@@ -81,3 +81,4 @@ the same numbers.
 | `small_cycles/parity_vectors.c` | Small positive cycles: every step pattern up to 27 steps solved for x and checked (notes section 50) | 50 | a few minutes |
 | `small_cycles/offset_check.py` | The offset bound 2^(m-u)(3^u - 2^u) over every step pattern up to 16 steps (notes section 50) | 50 | about 30 s |
 | `fair_block_depth.py` | The fair block at every depth: the constant D_k on aligned blocks of 4^k hub indices, and the average slope exactly 1 (notes section 51) | 51 | about 3 min |
+| `climb_joins.py` | Joining a climb on the way up: where smaller paths join, and through which ladder number (notes section 53) | 53 | about 1 min |
