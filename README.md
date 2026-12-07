@@ -50,7 +50,9 @@ docs/NODE_LIST.md                 the plain-language list of all planned nodes
 docs/NODE_STANDARDS.md            what every node must show: arrows, a plain note, sources
 docs/BROCARD_NOTES.md             Brocard's conjecture in wheel terms, and the known method behind each idea
 docs/COLLATZ_NOTES.md             the Collatz map from the 6n-2 hub: what is proved, measured and heuristic
+docs/GOLDBACH_NOTES.md            Goldbach's conjecture as layers of primes: what is proved, exact and measured
 scripts/collatz/                  the Python scripts that reproduce the Collatz measurements
+scripts/goldbach/                 the Python scripts that reproduce the Goldbach layer measurements
 scripts/collatz_map.py            writes docs/collatz/index.html, the Collatz map (grouping in scripts/collatz/map.yaml)
 ```
 

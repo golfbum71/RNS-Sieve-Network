@@ -14,6 +14,7 @@ Published work this node rests on or relates to; each entry says how.
 - [Goldbach's conjecture (Wikipedia)](https://en.wikipedia.org/wiki/Goldbach%27s_conjecture) — states the conjecture whose equivalent forms this node proves; the stack and frontier forms are original
 - [Bertrand's postulate (Mathlib, Nat.exists_prime_lt_and_le_two_mul)](https://en.wikipedia.org/wiki/Bertrand%27s_postulate) — used for window_has_stack, through Mathlib's proof; the layer picture itself is original
 - [OEIS A082467, least k with n - k and n + k both prime](https://oeis.org/A082467) — the first layer that covers a target is the centered Goldbach partition this sequence records; not used in a proof
+- [Goldbach layers, session notes (docs/GOLDBACH_NOTES.md)](https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/GOLDBACH_NOTES.md) — project notes for the layer picture, each item marked proved (a claim of this node), exact (follows from the 6n plus-or-minus 1 scaffold, not yet in Lean) or measured (with the script in scripts/goldbach/ that reproduces it); the shift test and the dodge test are original to this project
 
 ## Related nodes
 

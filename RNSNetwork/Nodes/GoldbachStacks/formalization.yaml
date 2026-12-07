@@ -254,6 +254,15 @@ sources:
       the first layer that covers a target is the centered Goldbach partition
       this sequence records; not used in a proof
 
+  - title: "Goldbach layers, session notes (docs/GOLDBACH_NOTES.md)"
+    url: "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/GOLDBACH_NOTES.md"
+    relationship: >-
+      project notes for the layer picture, each item marked proved (a claim of
+      this node), exact (follows from the 6n plus-or-minus 1 scaffold, not yet
+      in Lean) or measured (with the script in scripts/goldbach/ that
+      reproduces it); the shift test and the dodge test are original to this
+      project
+
 related:
   - node: Schnirelmann
     note: proves every number is a sum of boundedly many primes; this node restates the two-prime case as stacks
