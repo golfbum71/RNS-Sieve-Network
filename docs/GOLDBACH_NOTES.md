@@ -12,7 +12,8 @@ computer (with the scripts that reproduce them, in
 - **Proved**: a Lean claim of `GoldbachStacks`, built on GitHub with the
   standard axioms only.
 - **Exact**: follows directly from the definitions or the 6n±1 scaffold; not
-  yet a Lean claim.
+  yet a Lean claim. (The three exact facts first recorded here, the rail rule,
+  the reach as a gap sum and the two combs, were proved in Lean on 2026-12-06.)
 - **Measured**: a computer count over the stated range; true there, not
   proved beyond it.
 
@@ -98,7 +99,7 @@ by layer 211:
 It took 5 shifts. The reach is 211 − 184 = 27 stacks, and it is exactly the
 prime gaps added up over those shifts: 7 (184 up to 191) + 2 + 4 + 2 + 12 = 27
 (**exact**: reach = the prime gaps summed over the shifts, for every stack
-count).
+count; **proved** as `reach_is_gap_sum`).
 
 ![Stack count 184, step by step](goldbach/reach-184.png)
 
@@ -113,7 +114,7 @@ of the up list.
 The 6n±1 scaffold restricts which distances can match. When the stack count is
 not a multiple of 3, only distances that are multiples of 3 can pair; when it
 is a multiple of 3, only distances that are not (**exact**; also **measured**
-for every stack count up to 1 million, apart from pairs that use the prime 3).
+for every stack count up to 1 million, apart from pairs that use the prime 3; **proved** as `distance_rule`, with the rail rule as `rail_rule`).
 
 ### How long gaps survive
 
@@ -175,7 +176,7 @@ For a fixed even number, each wheel blocks two evenly spaced sets of partners:
 the multiples of the wheel counted from 0, and those whose mirror is a multiple
 counted back from the even number. When the wheel divides the even number the
 two sets coincide and block half as much; otherwise they are offset and block
-twice as much (**exact**). This is why the hardest stack counts are those with
+twice as much (**proved** as `combs_coincide_iff` and `combs_apart`). This is why the hardest stack counts are those with
 no small factors, such as primes.
 
 ![The combs and what passes them, for 2018](goldbach/combs-2018.png)
@@ -259,9 +260,9 @@ that is not composite is in the list.
 | Kind | Statement | Where |
 |---|---|---|
 | Proved | Layer span, window, shift law, next layer, and coverage equivalent to Goldbach | Lean, `GoldbachStacks` |
-| Exact | Rail rule: remainder 1 on division by 3 needs two 6n+1 primes, remainder 2 needs two 6n−1 primes, remainder 0 needs one of each | Not yet in Lean |
-| Exact | Reach = the prime gaps added up over the shifts | Not yet in Lean |
-| Exact | A wheel's two combs coincide exactly when it divides the even number | Not yet in Lean |
+| Proved | Rail rule: remainder 1 on division by 3 needs two 6n+1 primes, remainder 2 needs two 6n−1 primes, remainder 0 needs one of each; and the matching distance rule | Lean, `rail_rule`, `distance_rule` (resting on `Wheel6`) |
+| Proved | Reach = the prime gaps added up over the shifts | Lean, `reach_is_gap_sum` |
+| Proved | A wheel's two combs coincide exactly when it divides the even number, and share no split point otherwise | Lean, `combs_coincide_iff`, `combs_apart` |
 | Measured | No gap left open up to 20 million stack counts; longest wait 164 shifts | `goldbach_layers_shifts.py` |
 | Measured | Each shift closes about 14% of the gaps still open | `goldbach_layers_shifts.py`, to 20 million |
 | Measured | Random legal shifts over the prime pattern leave nothing open past 104 | `goldbach_shift_test.py`, five runs to 100,000 |

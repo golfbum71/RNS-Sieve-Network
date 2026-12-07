@@ -240,11 +240,11 @@ conclusions:
     imports_status: identified
     justifications:
       - id: lean-proof
-        kind: lean-draft
+        kind: lean-noncompliant
         solution: RNSSolutions/GoldbachStacks.lean
         declaration: RNS.GoldbachStacks.rail_rule_step
         assembled: RNSSolutions/Assemble.lean (RNS.GoldbachStacks.rail_rule_holds)
-        note: "Draft proof (2026-12-06), awaiting the GitHub build."
+        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-06). Recorded as noncompliant only because no Comparator receipt exists yet."
     designated: lean-proof
   - id: distance_rule
     declaration: RNS.GoldbachStacks.distance_rule
@@ -254,11 +254,11 @@ conclusions:
     imports_status: identified
     justifications:
       - id: lean-proof
-        kind: lean-draft
+        kind: lean-noncompliant
         solution: RNSSolutions/GoldbachStacks.lean
         declaration: RNS.GoldbachStacks.distance_rule_step
         assembled: RNSSolutions/Assemble.lean (RNS.GoldbachStacks.distance_rule_holds)
-        note: "Draft proof (2026-12-06), awaiting the GitHub build."
+        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-06). Recorded as noncompliant only because no Comparator receipt exists yet."
     designated: lean-proof
   - id: reach_is_gap_sum
     declaration: RNS.GoldbachStacks.reach_is_gap_sum
@@ -267,10 +267,10 @@ conclusions:
     imports_status: none
     justifications:
       - id: lean-proof
-        kind: lean-draft
+        kind: lean-noncompliant
         solution: RNSSolutions/GoldbachStacks.lean
         declaration: RNS.GoldbachStacks.reach_is_gap_sum_holds
-        note: "Draft proof (2026-12-06), awaiting the GitHub build."
+        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-06). Recorded as noncompliant only because no Comparator receipt exists yet."
     designated: lean-proof
   - id: combs_coincide_iff
     declaration: RNS.GoldbachStacks.combs_coincide_iff
@@ -279,10 +279,10 @@ conclusions:
     imports_status: none
     justifications:
       - id: lean-proof
-        kind: lean-draft
+        kind: lean-noncompliant
         solution: RNSSolutions/GoldbachStacks.lean
         declaration: RNS.GoldbachStacks.combs_coincide_iff_holds
-        note: "Draft proof (2026-12-06), awaiting the GitHub build."
+        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-06). Recorded as noncompliant only because no Comparator receipt exists yet."
     designated: lean-proof
   - id: combs_apart
     declaration: RNS.GoldbachStacks.combs_apart
@@ -291,10 +291,10 @@ conclusions:
     imports_status: none
     justifications:
       - id: lean-proof
-        kind: lean-draft
+        kind: lean-noncompliant
         solution: RNSSolutions/GoldbachStacks.lean
         declaration: RNS.GoldbachStacks.combs_apart_holds
-        note: "Draft proof (2026-12-06), awaiting the GitHub build."
+        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-06). Recorded as noncompliant only because no Comparator receipt exists yet."
     designated: lean-proof
 
 open_statements:

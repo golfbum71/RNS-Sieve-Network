@@ -17,7 +17,7 @@ import RNSNetwork.Nodes.Wheel6.Conclusions -- `prime_gt_three_is_candidate`, tak
 /-!
 # Proofs for GoldbachStacks
 
-Status: built clean on GitHub, standard axioms only (2026-11-23; layers 2026-12-04).
+Status: built clean on GitHub, standard axioms only (2026-11-23; layers 2026-12-04; rails, reach and combs 2026-12-06).
 
 Proves the four equivalences of `RNS.GoldbachStacks`. None rests on another
 node. The frontier form uses the infinitude of primes (a stack at least as
@@ -361,7 +361,7 @@ end RNS.GoldbachStacks
 #print axioms RNS.GoldbachStacks.layers_cover_iff_no_gap_holds
 #print axioms RNS.GoldbachStacks.layers_cover_iff_goldbach_holds
 
-/-! ## Rails, reach and combs (added 2026-12-06, draft)
+/-! ## Rails, reach and combs (added 2026-12-06, built clean, standard axioms)
 
 `rail_rule` and `distance_rule` rest on `Wheel6.prime_gt_three_is_candidate`
 (every prime above 3 is on the 6n±1 rails), taken as a named hypothesis and

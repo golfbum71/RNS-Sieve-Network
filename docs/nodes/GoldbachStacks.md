@@ -4,7 +4,7 @@
 
 **Status:** proved in Lean · **Diagram:** [Gaps between survivors and between primes](../../GRAPH.md#gaps-between-survivors-and-between-primes)
 
-Original to this project. Each odd prime is a stack two wide with one point sticking up (3 is height 1, 5 height 2, 7 height 3, 11 height 5). Two stacks put together make twice their total height plus 2, so building every pair of stacks reaches the target heights. Proved here: the stacks never leave a gap exactly when Goldbach's conjecture holds, and so does the frontier form (as the stacks arrive in order, every target up to a new stack's height is already built from the stacks before it). These are equivalences only; Goldbach's conjecture itself stays open. Also proved: at the wheel of size 3 every stack above height 1 leaves remainder 0 or 2, never 1, and at any single wheel the surviving stacks, taken in pairs, reach every remainder, so no one wheel can force a gap. Resting on CRT, the same holds for the combined cycle of all the wheels below any bound at once: the good pairs chosen wheel by wheel join into one pair for the whole cycle. The open part is stated exactly as the window statement (window_no_gap, never claimed): every target is two heights, from 1 up to one less than the target, whose stacks survive every wheel up to the square root of twice the target plus 1. That range is far shorter than the combined cycle of those wheels, which is why the combined-cycle result does not reach it; the window statement is proved equivalent to the stack picture and to Goldbach's conjecture. Added 2026-12-04, the layer picture: when a stack arrives it is put together with every stack no taller than itself, and those targets form its layer, which is the whole stack pattern so far slid over by the new height. Proved: a layer runs from one above its height to twice it; every target lies in the span of some stack's layer (Bertrand's postulate); a layer slid over by the difference in height lies inside every later layer; and for two stacks in a row the later layer is exactly the earlier one slid over plus one new mark at twice the new height. The layers covering every target (layers_cover, never claimed) is proved equivalent to no gap and to Goldbach's conjecture.
+Original to this project. Each odd prime is a stack two wide with one point sticking up (3 is height 1, 5 height 2, 7 height 3, 11 height 5). Two stacks put together make twice their total height plus 2, so building every pair of stacks reaches the target heights. Proved here: the stacks never leave a gap exactly when Goldbach's conjecture holds, and so does the frontier form (as the stacks arrive in order, every target up to a new stack's height is already built from the stacks before it). These are equivalences only; Goldbach's conjecture itself stays open. Also proved: at the wheel of size 3 every stack above height 1 leaves remainder 0 or 2, never 1, and at any single wheel the surviving stacks, taken in pairs, reach every remainder, so no one wheel can force a gap. Resting on CRT, the same holds for the combined cycle of all the wheels below any bound at once: the good pairs chosen wheel by wheel join into one pair for the whole cycle. The open part is stated exactly as the window statement (window_no_gap, never claimed): every target is two heights, from 1 up to one less than the target, whose stacks survive every wheel up to the square root of twice the target plus 1. That range is far shorter than the combined cycle of those wheels, which is why the combined-cycle result does not reach it; the window statement is proved equivalent to the stack picture and to Goldbach's conjecture. Added 2026-12-04, the layer picture: when a stack arrives it is put together with every stack no taller than itself, and those targets form its layer, which is the whole stack pattern so far slid over by the new height. Proved: a layer runs from one above its height to twice it; every target lies in the span of some stack's layer (Bertrand's postulate); a layer slid over by the difference in height lies inside every later layer; and for two stacks in a row the later layer is exactly the earlier one slid over plus one new mark at twice the new height. The layers covering every target (layers_cover, never claimed) is proved equivalent to no gap and to Goldbach's conjecture. Added 2026-12-06, three exact facts from the layer notes: the rail rule (which 6n plus-or-minus 1 rails can pair to reach a stack count, by its remainder on division by 3) with the matching distance rule, resting on Wheel6; the reach of a fill is the prime gaps added up over the shifts; and a wheel's two combs for an even number coincide exactly when the wheel divides it, and share no split point otherwise.
 
 ## Published sources
 
@@ -275,6 +275,100 @@ def layers_cover_iff_goldbach : Prop := layers_cover ↔ goldbach
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.GoldbachStacks.layers_cover_iff_goldbach_holds` in [`RNSSolutions/GoldbachStacks.lean`](../../RNSSolutions/GoldbachStacks.lean)
+
+<a id="rail_rule"></a>
+### `rail_rule`
+
+Two primes from 5 on that add to twice a stack count are both on the 6n+1 rail when the stack count leaves remainder 1 on division by 3, both on the 6n-1 rail for remainder 2, and one on each rail for remainder 0.
+
+```lean
+/-- **The rail rule.** Two primes from 5 on that add to twice a stack count:
+when the stack count leaves remainder 1 on division by 3 both are on the 6n+1
+rail; remainder 2, both on the 6n−1 rail (remainder 5 on division by 6);
+remainder 0, one on each rail. -/
+def rail_rule : Prop :=
+  ∀ p q N : ℕ, p.Prime → q.Prime → 5 ≤ p → 5 ≤ q → p + q = 2 * N →
+    (N % 3 = 1 → p % 6 = 1 ∧ q % 6 = 1) ∧
+    (N % 3 = 2 → p % 6 = 5 ∧ q % 6 = 5) ∧
+    (N % 3 = 0 → (p % 6 = 1 ∧ q % 6 = 5) ∨ (p % 6 = 5 ∧ q % 6 = 1))
+```
+
+**Rests on:** [`Wheel6.prime_gt_three_is_candidate`](Wheel6.md#prime_gt_three_is_candidate)
+
+**Proof:** `RNS.GoldbachStacks.rail_rule_step` in [`RNSSolutions/GoldbachStacks.lean`](../../RNSSolutions/GoldbachStacks.lean); joined to its inputs in [`RNSSolutions/Assemble.lean`](../../RNSSolutions/Assemble.lean)
+
+<a id="distance_rule"></a>
+### `distance_rule`
+
+When a stack count minus a distance and plus that distance are both primes from 5 on, the distance is a multiple of 3 exactly when the stack count is not.
+
+```lean
+/-- **The distance rule.** If a stack count minus a distance and the stack
+count plus that distance are both primes from 5 on, the distance is a multiple
+of 3 when the stack count is not, and is not a multiple of 3 when the stack
+count is. -/
+def distance_rule : Prop :=
+  ∀ N k : ℕ, k ≤ N → 5 ≤ N - k → (N - k).Prime → (N + k).Prime →
+    (N % 3 ≠ 0 → k % 3 = 0) ∧ (N % 3 = 0 → k % 3 ≠ 0)
+```
+
+**Rests on:** [`Wheel6.prime_gt_three_is_candidate`](Wheel6.md#prime_gt_three_is_candidate)
+
+**Proof:** `RNS.GoldbachStacks.distance_rule_step` in [`RNSSolutions/GoldbachStacks.lean`](../../RNSSolutions/GoldbachStacks.lean); joined to its inputs in [`RNSSolutions/Assemble.lean`](../../RNSSolutions/Assemble.lean)
+
+<a id="reach_is_gap_sum"></a>
+### `reach_is_gap_sum`
+
+Rising from a number through a list, the start plus the gaps along the way is the last number reached; so the reach of a fill is the prime gaps added up over the shifts.
+
+```lean
+/-- **The reach rule.** Starting from a number and rising through a list, the
+start plus the gaps along the way is the last number reached. Applied to a
+stack count and the primes that arrive until a layer lands on it (the shifts),
+the reach (the filling prime minus the stack count) is the prime gaps added up
+over the shifts. -/
+def reach_is_gap_sum : Prop :=
+  ∀ (a : ℕ) (l : List ℕ), risingFrom a l → a + gapsFrom a l = lastFrom a l
+```
+
+**Rests on:** no other node (Mathlib and the Vocabulary only)
+
+**Proof:** `RNS.GoldbachStacks.reach_is_gap_sum_holds` in [`RNSSolutions/GoldbachStacks.lean`](../../RNSSolutions/GoldbachStacks.lean)
+
+<a id="combs_coincide_iff"></a>
+### `combs_coincide_iff`
+
+A wheel's comb counted from 0 and its comb counted back from an even number pick out the same split points exactly when the wheel divides the even number.
+
+```lean
+/-- **The two combs coincide exactly when the wheel divides.** For a wheel `w`
+and an even number `T` (any number works), "a multiple of the wheel counted from
+0" and "a multiple counted back from `T`" pick out the same split points from 0
+to `T` exactly when the wheel divides `T`. -/
+def combs_coincide_iff : Prop :=
+  ∀ w T : ℕ, (∀ x, x ≤ T → (w ∣ x ↔ w ∣ T - x)) ↔ w ∣ T
+```
+
+**Rests on:** no other node (Mathlib and the Vocabulary only)
+
+**Proof:** `RNS.GoldbachStacks.combs_coincide_iff_holds` in [`RNSSolutions/GoldbachStacks.lean`](../../RNSSolutions/GoldbachStacks.lean)
+
+<a id="combs_apart"></a>
+### `combs_apart`
+
+When the wheel does not divide the even number, its two combs share no split point.
+
+```lean
+/-- **Otherwise the two combs share no tooth.** When the wheel does not divide
+`T`, no split point is a multiple counted from 0 and also a multiple counted back
+from `T`. -/
+def combs_apart : Prop :=
+  ∀ w T x : ℕ, ¬ w ∣ T → x ≤ T → w ∣ x → ¬ w ∣ T - x
+```
+
+**Rests on:** no other node (Mathlib and the Vocabulary only)
+
+**Proof:** `RNS.GoldbachStacks.combs_apart_holds` in [`RNSSolutions/GoldbachStacks.lean`](../../RNSSolutions/GoldbachStacks.lean)
 
 ## Open statements (stated, never claimed)
 
