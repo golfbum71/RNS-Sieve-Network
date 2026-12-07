@@ -221,3 +221,74 @@ exactly when every even number above 2 is a sum of two primes. -/
 def layers_cover_iff_goldbach : Prop := layers_cover ↔ goldbach
 
 end RNS.GoldbachStacks
+
+/-! ## Rails, reach and combs (added 2026-12-06)
+
+Three facts from the layer notes (docs/GOLDBACH_NOTES.md) that follow exactly
+from the 6n±1 scaffold. The rail rule: which 6n±1 rails can pair to reach a
+stack count is decided by the stack count's remainder on division by 3; with it
+comes the distance rule, which says when the two primes' distance from the
+middle is a multiple of 3. The reach rule: the distance from a stack count up
+to the layer that fills it is the prime gaps added up over the shifts in
+between. The comb rule: for an even number, a wheel's comb counted from 0 and
+its comb counted back from the even number are the same comb exactly when the
+wheel divides the even number, and share no tooth otherwise. -/
+
+namespace RNS.GoldbachStacks
+
+/-- **The rail rule.** Two primes from 5 on that add to twice a stack count:
+when the stack count leaves remainder 1 on division by 3 both are on the 6n+1
+rail; remainder 2, both on the 6n−1 rail (remainder 5 on division by 6);
+remainder 0, one on each rail. -/
+def rail_rule : Prop :=
+  ∀ p q N : ℕ, p.Prime → q.Prime → 5 ≤ p → 5 ≤ q → p + q = 2 * N →
+    (N % 3 = 1 → p % 6 = 1 ∧ q % 6 = 1) ∧
+    (N % 3 = 2 → p % 6 = 5 ∧ q % 6 = 5) ∧
+    (N % 3 = 0 → (p % 6 = 1 ∧ q % 6 = 5) ∨ (p % 6 = 5 ∧ q % 6 = 1))
+
+/-- **The distance rule.** If a stack count minus a distance and the stack
+count plus that distance are both primes from 5 on, the distance is a multiple
+of 3 when the stack count is not, and is not a multiple of 3 when the stack
+count is. -/
+def distance_rule : Prop :=
+  ∀ N k : ℕ, k ≤ N → 5 ≤ N - k → (N - k).Prime → (N + k).Prime →
+    (N % 3 ≠ 0 → k % 3 = 0) ∧ (N % 3 = 0 → k % 3 ≠ 0)
+
+/-- The gaps along a list of numbers that starts from `a`: the first gap is from
+`a` to the first entry, then from each entry to the next. -/
+def gapsFrom : ℕ → List ℕ → ℕ
+  | _, [] => 0
+  | a, b :: t => (b - a) + gapsFrom b t
+
+/-- The last number reached: `a` itself when the list is empty. -/
+def lastFrom : ℕ → List ℕ → ℕ
+  | a, [] => a
+  | _, b :: t => lastFrom b t
+
+/-- The list rises from `a`: each entry is at least the one before it. -/
+def risingFrom : ℕ → List ℕ → Prop
+  | _, [] => True
+  | a, b :: t => a ≤ b ∧ risingFrom b t
+
+/-- **The reach rule.** Starting from a number and rising through a list, the
+start plus the gaps along the way is the last number reached. Applied to a
+stack count and the primes that arrive until a layer lands on it (the shifts),
+the reach (the filling prime minus the stack count) is the prime gaps added up
+over the shifts. -/
+def reach_is_gap_sum : Prop :=
+  ∀ (a : ℕ) (l : List ℕ), risingFrom a l → a + gapsFrom a l = lastFrom a l
+
+/-- **The two combs coincide exactly when the wheel divides.** For a wheel `w`
+and an even number `T` (any number works), "a multiple of the wheel counted from
+0" and "a multiple counted back from `T`" pick out the same split points from 0
+to `T` exactly when the wheel divides `T`. -/
+def combs_coincide_iff : Prop :=
+  ∀ w T : ℕ, (∀ x, x ≤ T → (w ∣ x ↔ w ∣ T - x)) ↔ w ∣ T
+
+/-- **Otherwise the two combs share no tooth.** When the wheel does not divide
+`T`, no split point is a multiple counted from 0 and also a multiple counted back
+from `T`. -/
+def combs_apart : Prop :=
+  ∀ w T x : ℕ, ¬ w ∣ T → x ≤ T → w ∣ x → ¬ w ∣ T - x
+
+end RNS.GoldbachStacks

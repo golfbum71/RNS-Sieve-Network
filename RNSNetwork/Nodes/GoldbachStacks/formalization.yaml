@@ -40,6 +40,12 @@ node:
     one new mark at twice the new height. The layers covering every target
     (layers_cover, never claimed) is proved equivalent to no gap and to
     Goldbach's conjecture.
+    Added 2026-12-06, three exact facts from the layer notes: the rail rule
+    (which 6n plus-or-minus 1 rails can pair to reach a stack count, by its
+    remainder on division by 3) with the matching distance rule, resting on
+    Wheel6; the reach of a fill is the prime gaps added up over the shifts;
+    and a wheel's two combs for an even number coincide exactly when the
+    wheel divides it, and share no split point otherwise.
 
 conclusions:
   - id: goldbach_iff_odd_goldbach
@@ -224,6 +230,71 @@ conclusions:
         solution: RNSSolutions/GoldbachStacks.lean
         declaration: RNS.GoldbachStacks.layers_cover_iff_goldbach_holds
         note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-04). Recorded as noncompliant only because no Comparator receipt exists yet."
+    designated: lean-proof
+
+  - id: rail_rule
+    declaration: RNS.GoldbachStacks.rail_rule
+    summary: "Two primes from 5 on that add to twice a stack count are both on the 6n+1 rail when the stack count leaves remainder 1 on division by 3, both on the 6n-1 rail for remainder 2, and one on each rail for remainder 0."
+    imports:
+      - Wheel6.v1.prime_gt_three_is_candidate
+    imports_status: identified
+    justifications:
+      - id: lean-proof
+        kind: lean-draft
+        solution: RNSSolutions/GoldbachStacks.lean
+        declaration: RNS.GoldbachStacks.rail_rule_step
+        assembled: RNSSolutions/Assemble.lean (RNS.GoldbachStacks.rail_rule_holds)
+        note: "Draft proof (2026-12-06), awaiting the GitHub build."
+    designated: lean-proof
+  - id: distance_rule
+    declaration: RNS.GoldbachStacks.distance_rule
+    summary: "When a stack count minus a distance and plus that distance are both primes from 5 on, the distance is a multiple of 3 exactly when the stack count is not."
+    imports:
+      - Wheel6.v1.prime_gt_three_is_candidate
+    imports_status: identified
+    justifications:
+      - id: lean-proof
+        kind: lean-draft
+        solution: RNSSolutions/GoldbachStacks.lean
+        declaration: RNS.GoldbachStacks.distance_rule_step
+        assembled: RNSSolutions/Assemble.lean (RNS.GoldbachStacks.distance_rule_holds)
+        note: "Draft proof (2026-12-06), awaiting the GitHub build."
+    designated: lean-proof
+  - id: reach_is_gap_sum
+    declaration: RNS.GoldbachStacks.reach_is_gap_sum
+    summary: "Rising from a number through a list, the start plus the gaps along the way is the last number reached; so the reach of a fill is the prime gaps added up over the shifts."
+    imports: []
+    imports_status: none
+    justifications:
+      - id: lean-proof
+        kind: lean-draft
+        solution: RNSSolutions/GoldbachStacks.lean
+        declaration: RNS.GoldbachStacks.reach_is_gap_sum_holds
+        note: "Draft proof (2026-12-06), awaiting the GitHub build."
+    designated: lean-proof
+  - id: combs_coincide_iff
+    declaration: RNS.GoldbachStacks.combs_coincide_iff
+    summary: "A wheel's comb counted from 0 and its comb counted back from an even number pick out the same split points exactly when the wheel divides the even number."
+    imports: []
+    imports_status: none
+    justifications:
+      - id: lean-proof
+        kind: lean-draft
+        solution: RNSSolutions/GoldbachStacks.lean
+        declaration: RNS.GoldbachStacks.combs_coincide_iff_holds
+        note: "Draft proof (2026-12-06), awaiting the GitHub build."
+    designated: lean-proof
+  - id: combs_apart
+    declaration: RNS.GoldbachStacks.combs_apart
+    summary: "When the wheel does not divide the even number, its two combs share no split point."
+    imports: []
+    imports_status: none
+    justifications:
+      - id: lean-proof
+        kind: lean-draft
+        solution: RNSSolutions/GoldbachStacks.lean
+        declaration: RNS.GoldbachStacks.combs_apart_holds
+        note: "Draft proof (2026-12-06), awaiting the GitHub build."
     designated: lean-proof
 
 open_statements:

@@ -12,6 +12,7 @@ import Mathlib.Data.Finset.Card          -- `Finset.exists_mem_notMem_of_card_lt
 import Mathlib.NumberTheory.Bertrand     -- `Nat.exists_prime_lt_and_le_two_mul`
 import RNSNetwork.Nodes.GoldbachStacks.Conclusions
 import RNSNetwork.Nodes.CRT.Conclusions   -- `crt_map_bijective`, taken as a hypothesis
+import RNSNetwork.Nodes.Wheel6.Conclusions -- `prime_gt_three_is_candidate`, taken as a hypothesis
 
 /-!
 # Proofs for GoldbachStacks
@@ -359,3 +360,76 @@ end RNS.GoldbachStacks
 #print axioms RNS.GoldbachStacks.layer_next_holds
 #print axioms RNS.GoldbachStacks.layers_cover_iff_no_gap_holds
 #print axioms RNS.GoldbachStacks.layers_cover_iff_goldbach_holds
+
+/-! ## Rails, reach and combs (added 2026-12-06, draft)
+
+`rail_rule` and `distance_rule` rest on `Wheel6.prime_gt_three_is_candidate`
+(every prime above 3 is on the 6n±1 rails), taken as a named hypothesis and
+plugged in by `RNSSolutions/Assemble.lean`. The reach and comb rules rest on
+nothing. -/
+
+namespace RNS.GoldbachStacks
+
+/-- A prime from 5 on leaves remainder 1 or 5 on division by 6, from `Wheel6`. -/
+theorem mod_six_of_wheel6 (h_w6 : RNS.Wheel6.prime_gt_three_is_candidate)
+    {p : ℕ} (hp : p.Prime) (h5 : 5 ≤ p) : p % 6 = 1 ∨ p % 6 = 5 := by
+  have hc := h_w6 p hp (by omega)
+  unfold is_candidate at hc
+  simp only [Bool.or_eq_true, beq_iff_eq] at hc
+  exact hc
+
+theorem rail_rule_step (h_w6 : RNS.Wheel6.prime_gt_three_is_candidate) :
+    rail_rule := by
+  unfold rail_rule
+  intro p q N hp hq h5p h5q hsum
+  have a := mod_six_of_wheel6 h_w6 hp h5p
+  have b := mod_six_of_wheel6 h_w6 hq h5q
+  refine ⟨fun h => ?_, fun h => ?_, fun h => ?_⟩ <;> omega
+
+theorem distance_rule_step (h_w6 : RNS.Wheel6.prime_gt_three_is_candidate) :
+    distance_rule := by
+  unfold distance_rule
+  intro N k hkN h5 hlo hhi
+  have a := mod_six_of_wheel6 h_w6 hlo h5
+  have b := mod_six_of_wheel6 h_w6 hhi (by omega)
+  refine ⟨fun h => ?_, fun h => ?_⟩ <;> omega
+
+theorem reach_is_gap_sum_holds : reach_is_gap_sum := by
+  unfold reach_is_gap_sum
+  intro a l
+  induction l generalizing a with
+  | nil =>
+    intro _
+    simp [gapsFrom, lastFrom]
+  | cons b t ih =>
+    intro h
+    simp only [risingFrom] at h
+    have hb := ih b h.2
+    simp only [gapsFrom, lastFrom]
+    omega
+
+theorem combs_coincide_iff_holds : combs_coincide_iff := by
+  unfold combs_coincide_iff
+  intro w T
+  constructor
+  · intro h
+    have h0 := (h 0 (Nat.zero_le T)).mp (Nat.dvd_zero w)
+    simpa using h0
+  · intro hT x hx
+    exact (Nat.dvd_sub_iff_right hx hT).symm
+
+theorem combs_apart_holds : combs_apart := by
+  unfold combs_apart
+  intro w T x hT hx hwx hwy
+  apply hT
+  have hsum : w ∣ x + (T - x) := (Nat.dvd_add_right hwx).mpr hwy
+  have e : x + (T - x) = T := by omega
+  rwa [e] at hsum
+
+end RNS.GoldbachStacks
+
+#print axioms RNS.GoldbachStacks.rail_rule_step
+#print axioms RNS.GoldbachStacks.distance_rule_step
+#print axioms RNS.GoldbachStacks.reach_is_gap_sum_holds
+#print axioms RNS.GoldbachStacks.combs_coincide_iff_holds
+#print axioms RNS.GoldbachStacks.combs_apart_holds

@@ -856,3 +856,14 @@ theorem RNS.BrocardPhases.brocard_at_iff_columns_holds : RNS.BrocardPhases.broca
 #print axioms RNS.BrocardPhases.column_slot_count_holds
 #print axioms RNS.BrocardPhases.column_step_c_holds
 #print axioms RNS.BrocardPhases.brocard_at_iff_columns_holds
+
+/-- `Wheel6` → `GoldbachStacks`: the rail rule. -/
+theorem RNS.GoldbachStacks.rail_rule_holds : RNS.GoldbachStacks.rail_rule :=
+  RNS.GoldbachStacks.rail_rule_step RNS.Wheel6.prime_gt_three_is_candidate_holds
+
+/-- `Wheel6` → `GoldbachStacks`: the distance rule. -/
+theorem RNS.GoldbachStacks.distance_rule_holds : RNS.GoldbachStacks.distance_rule :=
+  RNS.GoldbachStacks.distance_rule_step RNS.Wheel6.prime_gt_three_is_candidate_holds
+
+#print axioms RNS.GoldbachStacks.rail_rule_holds
+#print axioms RNS.GoldbachStacks.distance_rule_holds
