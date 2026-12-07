@@ -5,7 +5,7 @@ Authors: Geoffrey Fischer
 -/
 import RNSNetwork.Nodes.OrbitalTrace.Conclusions
 import Mathlib.Analysis.Fourier.PoissonSummation          -- `SchwartzMap.tsum_eq_tsum_fourier`
-import Mathlib.Analysis.Fourier.AddCircle                 -- `fourier_coe_apply`
+import Mathlib.Analysis.Fourier.AddCircle                 -- `AddCircle.fourier_eval_zero`
 import Mathlib.MeasureTheory.Measure.Haar.NormedSpace      -- `Measure.integral_comp_mul_left`
 import Mathlib.Topology.Algebra.Module.FiniteDimension    -- `LinearEquiv.toContinuousLinearEquiv`
 import Mathlib.Analysis.SpecialFunctions.Pow.Real         -- `Real.rpow_def_of_pos`, `Real.rpow_intCast`
@@ -68,8 +68,9 @@ private theorem poisson_scaled (ψ : 𝓢(ℝ, ℂ)) {L : ℝ} (hL : 0 < L) :
       ((L⁻¹ : ℝ) : ℂ) * 𝓕 (ψ : ℝ → ℂ) ((n : ℝ) / L) := by
     intro n
     have h0 : fourier n ((0 : ℝ) : UnitAddCircle) = 1 := by
-      rw [fourier_coe_apply]
-      simp
+      first
+      | exact AddCircle.fourier_eval_zero n
+      | simp
     rw [h0, mul_one, SchwartzMap.fourier_coe, fourier_scale ψ hL (g : ℝ → ℂ) hg]
   simp only [zero_add] at hP
   simp_rw [h1, hg] at hP
