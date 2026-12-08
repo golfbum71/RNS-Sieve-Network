@@ -37,7 +37,7 @@ open RNS
 
 /-- The share of survivors in one full cycle of the wheels `W`. -/
 def share (W : Finset Nat) : ℚ :=
-  ((survivors_upto W (W.prod id)).card : ℚ) / (W.prod id : ℚ)
+  ((survivors_upto W (W.prod id)).card : ℚ) / ((W.prod id : ℕ) : ℚ)
 
 /-- **The gap between the survivor count and its share stays within `D`.** At
 every whole number `n` the survivors up to `n` exceed their share by at most
