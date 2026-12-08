@@ -30,7 +30,7 @@ theorem densely_divisible_of_le (y : Nat) (hy : 0 < y) (s : Finset Nat) :
     unfold densely_divisible
     intro R hR1 hRn
     rw [Finset.prod_empty] at hRn
-    exact ⟨1, one_dvd _, hRn, by omega⟩
+    exact ⟨1, one_dvd _, hR1, by omega⟩
   | insert a t hat ih =>
     intro hs
     have ha : a ≤ y := hs a (Finset.mem_insert_self a t)
