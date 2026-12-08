@@ -8,7 +8,7 @@ For each claim the network records what it says, what other claims it rests
 on, and how it is justified. You can read off what any result depends on
 without opening a single proof.
 
-**Where things stand:** 112 of 131 nodes are built, holding 430 claims: 422 proved in Lean and 8 cited from a published paper. They are joined by 226 arrows, each a Lean-checked step. Of the other 19 nodes, drawn dashed or purple, 1 is proved in the original source files but not yet restated here; 6 are planned citations of published results; 9 are new work, stated or scoped but not yet proved; 3 are outside sources, proved in Lean in other projects and cited here.
+**Where things stand:** 113 of 132 nodes are built, holding 434 claims: 426 proved in Lean and 8 cited from a published paper. They are joined by 226 arrows, each a Lean-checked step. Of the other 19 nodes, drawn dashed or purple, 1 is proved in the original source files but not yet restated here; 6 are planned citations of published results; 9 are new work, stated or scoped but not yet proved; 3 are outside sources, proved in Lean in other projects and cited here.
 
 ## How to read the graph
 
@@ -46,7 +46,7 @@ The families and how they lean on each other (thick arrow: a Lean-checked step c
 graph LR
   g1["<b>Foundations: wheels, cycles and columns</b><br/>20 built, 0 planned or outside"]
   g2["<b>Patterns, admissibility and the Hardy-Littlewood constants</b><br/>16 built, 0 planned or outside"]
-  g3["<b>How survivors spread across the cycle</b><br/>12 built, 1 planned or outside"]
+  g3["<b>How survivors spread across the cycle</b><br/>13 built, 1 planned or outside"]
   g4["<b>Gaps between survivors and between primes</b><br/>16 built, 5 planned or outside"]
   g5["<b>Sophie Germain primes</b><br/>5 built, 0 planned or outside"]
   g6["<b>Survivor shares and analytic inputs</b><br/>13 built, 0 planned or outside"]
@@ -734,7 +734,7 @@ graph LR
 
 ### How survivors spread across the cycle
 
-Nodes: [`UniformSubdivision`](docs/nodes/UniformSubdivision.md), [`LehmerSplit`](docs/nodes/LehmerSplit.md), [`SurvivorSymmetry`](docs/nodes/SurvivorSymmetry.md), [`SpreadBounds`](docs/nodes/SpreadBounds.md), [`LargestGap`](docs/nodes/LargestGap.md), [`LehmerExcess`](docs/nodes/LehmerExcess.md), [`GermainCriterion`](docs/nodes/GermainCriterion.md), [`Sawtooth`](docs/nodes/Sawtooth.md), [`MenonIdentity`](docs/nodes/MenonIdentity.md), [`RamanujanSums`](docs/nodes/RamanujanSums.md), [`HurwitzZetaZero`](docs/nodes/HurwitzZetaZero.md), [`TuranCycle`](docs/nodes/TuranCycle.md), [`MaierMatrix`](docs/nodes/MaierMatrix.md).
+Nodes: [`UniformSubdivision`](docs/nodes/UniformSubdivision.md), [`LehmerSplit`](docs/nodes/LehmerSplit.md), [`SurvivorSymmetry`](docs/nodes/SurvivorSymmetry.md), [`SpreadBounds`](docs/nodes/SpreadBounds.md), [`LargestGap`](docs/nodes/LargestGap.md), [`LehmerExcess`](docs/nodes/LehmerExcess.md), [`GermainCriterion`](docs/nodes/GermainCriterion.md), [`Sawtooth`](docs/nodes/Sawtooth.md), [`MenonIdentity`](docs/nodes/MenonIdentity.md), [`RamanujanSums`](docs/nodes/RamanujanSums.md), [`HurwitzZetaZero`](docs/nodes/HurwitzZetaZero.md), [`TuranCycle`](docs/nodes/TuranCycle.md), [`TraversalOrder`](docs/nodes/TraversalOrder.md), [`MaierMatrix`](docs/nodes/MaierMatrix.md).
 
 ```mermaid
 graph LR
@@ -808,16 +808,22 @@ graph LR
     c44["turan_inequality"]
     c45["turan_wheels"]
   end
-  subgraph s13["<b>98. MaierMatrix — short windows with too many and too few primes</b>"]
-    c46["maier_column_identity"]
-    c47["maier_row_count"]
-    c48["maier_irregularity"]
+  subgraph s13["<b>92. TraversalOrder — the order a single rotating wheel visits the survivors</b>"]
+    c46["traversal_stride"]
+    c47["traversal_monotone"]
+    c48["traversal_covers"]
+    c49["traversal_winding"]
   end
-  subgraph s14["133. BrocardPhases (in Gaps between survivors and between primes)"]
-    c49["step_c_identity"]
-    c50["brocard_at_iff"]
-    c51["column_step_c"]
-    c52["brocard_at_iff_columns"]
+  subgraph s14["<b>98. MaierMatrix — short windows with too many and too few primes</b>"]
+    c50["maier_column_identity"]
+    c51["maier_row_count"]
+    c52["maier_irregularity"]
+  end
+  subgraph s15["133. BrocardPhases (in Gaps between survivors and between primes)"]
+    c53["step_c_identity"]
+    c54["brocard_at_iff"]
+    c55["column_step_c"]
+    c56["brocard_at_iff_columns"]
   end
   c1 ==> c8
   c2 ==> c8
@@ -841,10 +847,10 @@ graph LR
   c19 ==> c38
   c14 ==> c39
   c19 ==> c39
-  c12 ==> c49
-  c12 ==> c50
-  c15 ==> c51
-  c15 ==> c52
+  c12 ==> c53
+  c12 ==> c54
+  c15 ==> c55
+  c15 ==> c56
   classDef verified fill:#dafbe1,stroke:#1a7f37,color:#1f2328;
   classDef conditional_built fill:#dafbe1,stroke:#9a6700,color:#1f2328,stroke-width:2px;
   classDef cited_built fill:#ddf4ff,stroke:#0969da,color:#1f2328;
@@ -856,8 +862,8 @@ graph LR
   classDef external fill:#fbefff,stroke:#8250df,color:#1f2328;
   classDef openconj fill:#fff8c5,stroke:#9a6700,color:#1f2328;
   classDef stub fill:#f6f8fa,stroke:#d0d7de,color:#57606a;
-  class c1,c2,c3,c4,c5,c6,c7,c8,c9,c10,c11,c12,c13,c14,c15,c16,c17,c18,c19,c20,c21,c22,c23,c24,c25,c26,c27,c28,c29,c30,c31,c32,c33,c34,c35,c36,c37,c38,c39,c40,c41,c42,c43,c44,c45,c46,c47,c49,c50,c51,c52 verified;
-  class c48 cited_built;
+  class c1,c2,c3,c4,c5,c6,c7,c8,c9,c10,c11,c12,c13,c14,c15,c16,c17,c18,c19,c20,c21,c22,c23,c24,c25,c26,c27,c28,c29,c30,c31,c32,c33,c34,c35,c36,c37,c38,c39,c40,c41,c42,c43,c44,c45,c46,c47,c48,c49,c50,c51,c53,c54,c55,c56 verified;
+  class c52 cited_built;
   class p1 new;
   click c1 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/UniformSubdivision.md#frozen_wheels_repeat" _blank
   click c2 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/UniformSubdivision.md#one_wheel_removed" _blank
@@ -905,13 +911,17 @@ graph LR
   click c43 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/TuranCycle.md#hits_sq_sum" _blank
   click c44 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/TuranCycle.md#turan_inequality" _blank
   click c45 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/TuranCycle.md#turan_wheels" _blank
-  click c46 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/MaierMatrix.md#maier_column_identity" _blank
-  click c47 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/MaierMatrix.md#maier_row_count" _blank
-  click c48 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/MaierMatrix.md#maier_irregularity" _blank
-  click c49 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/BrocardPhases.md#step_c_identity" _blank
-  click c50 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/BrocardPhases.md#brocard_at_iff" _blank
-  click c51 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/BrocardPhases.md#column_step_c" _blank
-  click c52 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/BrocardPhases.md#brocard_at_iff_columns" _blank
+  click c46 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/TraversalOrder.md#traversal_stride" _blank
+  click c47 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/TraversalOrder.md#traversal_monotone" _blank
+  click c48 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/TraversalOrder.md#traversal_covers" _blank
+  click c49 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/TraversalOrder.md#traversal_winding" _blank
+  click c50 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/MaierMatrix.md#maier_column_identity" _blank
+  click c51 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/MaierMatrix.md#maier_row_count" _blank
+  click c52 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/MaierMatrix.md#maier_irregularity" _blank
+  click c53 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/BrocardPhases.md#step_c_identity" _blank
+  click c54 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/BrocardPhases.md#brocard_at_iff" _blank
+  click c55 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/BrocardPhases.md#column_step_c" _blank
+  click c56 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/BrocardPhases.md#brocard_at_iff_columns" _blank
 ```
 
 ### Gaps between survivors and between primes
@@ -2542,6 +2552,10 @@ The results nothing else builds on, each with everything beneath it.
 - [`RandomRotation.random_rotation_survival`](docs/nodes/RandomRotation.md#random_rotation_survival) — proved in Lean
   - [`SurvivorCount.general_survivor_count`](docs/nodes/SurvivorCount.md#general_survivor_count) — proved in Lean
     - [`CRT.crt_map_bijective`](docs/nodes/CRT.md#crt_map_bijective) — proved in Lean
+- [`TraversalOrder.traversal_stride`](docs/nodes/TraversalOrder.md#traversal_stride) — proved in Lean
+- [`TraversalOrder.traversal_monotone`](docs/nodes/TraversalOrder.md#traversal_monotone) — proved in Lean
+- [`TraversalOrder.traversal_covers`](docs/nodes/TraversalOrder.md#traversal_covers) — proved in Lean
+- [`TraversalOrder.traversal_winding`](docs/nodes/TraversalOrder.md#traversal_winding) — proved in Lean
 - [`SmallWheelSurvivors.small_wheel_survivors`](docs/nodes/SmallWheelSurvivors.md#small_wheel_survivors) — proved in Lean
   - [`SmallWheelSurvivors.legendre_error`](docs/nodes/SmallWheelSurvivors.md#legendre_error) — proved in Lean
     - [`BrunPureSieve.legendre_exact`](docs/nodes/BrunPureSieve.md#legendre_exact) — proved in Lean
@@ -3058,6 +3072,8 @@ Nodes that apply the RNS to published work: proven results, cited theorems, or s
   - [T. Tao, 254A Supplement 4: Probabilistic models and heuristics for the primes](https://terrytao.wordpress.com/2015/01/04/254a-supplement-4-probabilistic-models-and-heuristics-for-the-primes-optional/) — Model 10, the modified Cramér model with the small primes sieved
 - [`ErdosSmallGaps`](docs/nodes/ErdosSmallGaps.md)
   - [K. Ford, Sieve Methods Lecture Notes, Spring 2023](https://mail.ford126.web.illinois.edu/sieve2023.pdf) — Theorem 7.1 and the remark that Theorem 4.5 gives B = 4
+- [`TraversalOrder`](docs/nodes/TraversalOrder.md)
+  - [Three-gap theorem (Wikipedia)](https://en.wikipedia.org/wiki/Three-gap_theorem) — the run lengths of the visiting order follow the three-gap (three-distance) theorem; cited as motivation, not formalized in this node
 - [`SmallWheelSurvivors`](docs/nodes/SmallWheelSurvivors.md)
   - [D. R. Heath-Brown, Lectures on sieves (Bonn 2002), arXiv:math/0209360](https://arxiv.org/abs/math/0209360) — Corollary 1.2 and Example 1
   - [K. Ford, Sieve Methods Lecture Notes, Spring 2023](https://mail.ford126.web.illinois.edu/sieve2023.pdf) — Section 1.3, Legendre's sieve for primes
@@ -3322,6 +3338,7 @@ Nodes that apply the RNS to published work: proven results, cited theorems, or s
 | 90 | [`SmoothNumbers`](docs/nodes/SmoothNumbers.md) | numbers built only from the wheels | proved in Lean |
 | 91 | [`RandomRotation`](docs/nodes/RandomRotation.md) | rotating every wheel at random | proved in Lean |
 | 92 | [`ErdosSmallGaps`](docs/nodes/ErdosSmallGaps.md) | some prime gaps are well below average | planned: new, not yet proved |
+| 92 | [`TraversalOrder`](docs/nodes/TraversalOrder.md) | the order a single rotating wheel visits the survivors | proved in Lean |
 | 93 | [`SmallWheelSurvivors`](docs/nodes/SmallWheelSurvivors.md) | survivors match the share when the wheels stay below log x | proved in Lean |
 | 94 | [`SieveDataLimits`](docs/nodes/SieveDataLimits.md) | what the multiple counts alone can decide | proved in Lean |
 | 95 | [`LargerSieve`](docs/nodes/LargerSieve.md) | Gallagher's larger sieve: when each wheel leaves few positions | proved in Lean |

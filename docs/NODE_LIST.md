@@ -1618,3 +1618,10 @@ Carneiro, Milinovich and Soundararajan (2019): if the Riemann hypothesis holds, 
 - Lean: `cms_prime_gap` (cited)
 - Rests on: nothing in Lean (related: `AlpogeRH`, `VonKochBound`, `BrocardPhases`)
 - Status: Cited.
+
+### 136. `TraversalOrder` — the order one rotating wheel visits the survivors
+With every wheel frozen but one, the surviving positions are evenly spaced, one step apart, the step being the product of the frozen wheels (the set `UniformSubdivision` counts). Numbering survivors by size, rung j at base plus j times step: the rotating wheel's reading advances by a fixed step-mod-the-wheel each rung up, and the rungs themselves rise by a fixed step in size, so one fixed backward rotation walks the survivors from largest to smallest. When the step shares no factor with the wheel (it is a product of other wheels, so it never does), one full turn lands on every reading exactly once — a single closed cycle, the star polygon on the wheel, whose winding number is the inverse of the stride. The visiting-order sawtooth, distinct from the `Sawtooth` node (Legendre's survivor-count-minus-share). Original to this network; the three-gap structure of the run lengths is noted as motivation only.
+- Sources: [Three-gap theorem](https://en.wikipedia.org/wiki/Three-gap_theorem) (motivation for the run lengths, not formalized)
+- Lean: `traversal_stride`, `traversal_monotone`, `traversal_covers`, `traversal_winding` (`RNSSolutions/TraversalOrder.lean`)
+- Rests on: nothing (related: `UniformSubdivision`, `Sawtooth`, `WheelOrder`)
+- Status: Done. Built on GitHub, standard axioms only (2026-12-08).

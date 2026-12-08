@@ -194,7 +194,7 @@ GROUPS = [
         "LinearForms", "InadmissibleOccurrences", "TwinShare", "GallagherAverage", "PrimeGapsBridge",
         "BirdseySchay", "GapConstant", "PolyaCutoff", "BadWheels", "PolynomialPatterns", "GallagherLocal"]),
     ("spread", "How survivors spread across the cycle", [
-        "UniformSubdivision", "LehmerSplit", "SurvivorSymmetry", "SpreadBounds", "Sawtooth",
+        "UniformSubdivision", "TraversalOrder", "LehmerSplit", "SurvivorSymmetry", "SpreadBounds", "Sawtooth",
         "LehmerExcess", "GermainCriterion", "HurwitzZetaZero", "LargestGap", "MenonIdentity",
         "RamanujanSums", "TuranCycle", "MaierMatrix"]),
     ("gaps", "Gaps between survivors and between primes", [
