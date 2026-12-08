@@ -68,8 +68,8 @@ conclusions:
     kind: lean-draft
     solution: RNSSolutions/ResidueReduction.lean
     declaration: RNS.ResidueReduction.small_field_checks_holds
-    note: Draft Lean proof by a kernel pass (decide +kernel, split into blocks of first remainders), awaiting
-      the GitHub build.
+    note: Draft Lean proof by a kernel pass over the increasing lists of remainders (decide +kernel, split
+      into blocks by the smallest remainder), awaiting the GitHub build.
   designated: lean-proof
 sources:
 - title: M. Rosenfeld, The lonely runner conjecture holds for eight runners, Math. Comp. (2026), doi 10.1090/mcom/4243,
