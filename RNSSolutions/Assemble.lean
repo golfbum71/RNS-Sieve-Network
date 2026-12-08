@@ -79,6 +79,7 @@ import RNSSolutions.TerrasStoppingTime
 import RNSSolutions.SmallCycles
 import RNSSolutions.CollatzLaws
 import RNSSolutions.BrocardPhases
+import RNSSolutions.LargestGap
 
 /-!
 # Assembling the network
@@ -882,3 +883,11 @@ theorem RNS.GoldbachStacks.distance_rule_holds : RNS.GoldbachStacks.distance_rul
 
 #print axioms RNS.GoldbachStacks.rail_rule_holds
 #print axioms RNS.GoldbachStacks.distance_rule_holds
+
+/-- `UniformSubdivision` → `LargestGap`: adding one wheel at most doubles the
+largest gap, minus one over the new prime. -/
+theorem RNS.LargestGap.largest_gap_add_wheel_holds : RNS.LargestGap.largest_gap_add_wheel :=
+  RNS.LargestGap.largest_gap_add_wheel_step RNS.UniformSubdivision.frozen_wheels_repeat_holds
+    RNS.UniformSubdivision.one_wheel_removed_holds
+
+#print axioms RNS.LargestGap.largest_gap_add_wheel_holds

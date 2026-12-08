@@ -106,3 +106,4 @@ import RNSSolutions.CollatzLaws
 import RNSSolutions.BrocardPhases
 import RNSSolutions.TraversalOrder
 import RNSSolutions.DenseDivisibility
+import RNSSolutions.LargestGap
