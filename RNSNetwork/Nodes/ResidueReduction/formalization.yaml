@@ -65,11 +65,13 @@ conclusions:
   imports_status: none
   justifications:
   - id: lean-proof
-    kind: lean-draft
+    kind: lean-noncompliant
     solution: RNSSolutions/ResidueReduction.lean
     declaration: RNS.ResidueReduction.small_field_checks_holds
-    note: Draft Lean proof by a kernel pass over the increasing lists of remainders (decide +kernel, split
-      into blocks by the smallest remainder), awaiting the GitHub build.
+    note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-08), by
+      a kernel pass over the increasing lists of remainders (decide +kernel, split into blocks by the smallest
+      remainder; about 70 seconds of build time). Recorded as noncompliant only because no Comparator receipt
+      exists yet.
   designated: lean-proof
 sources:
 - title: M. Rosenfeld, The lonely runner conjecture holds for eight runners, Math. Comp. (2026), doi 10.1090/mcom/4243,

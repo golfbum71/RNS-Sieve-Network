@@ -4,7 +4,7 @@
 
 **Status:** proved in Lean; rests on open conjectures as hypotheses · **Diagram:** [The Lonely Runner: pile-ups, shifts and residue sieves](../../GRAPH.md#the-lonely-runner-pile-ups-shifts-and-residue-sieves)
 
-Pick a wheel and a modulus equal to the number of runners times that wheel. At times that are fractions of that modulus, a speed and that speed plus the modulus look the same, so only the speeds' remainders matter (far_mod). The residue check: every list of remainders, as many as the moving runners, none a multiple of the wheel, and with every list-but-one sharing no factor with the modulus, has a lonely time with that denominator. If the check passes, every set of speeds with no common factor that is never lonely has a speed divisible by the wheel (residue_check_forces_divisor). Lists failing the sharing condition are handled by TeamShift, given the conjecture for one runner fewer, which is a named hypothesis inside the claim. Rosenfeld 2025, Lemma 6, the main lemma of the record proofs. Checked numerically (not in Lean): for four runners the check passes for the wheels 2, 3, 7, 11 and 13 and fails for 5; for five runners it passes for 5. As proved, differs from the plan: the fully checked four- and five-runner cases (small_field_checks) and Rosenfeld's Corollary 3 size bound are not done and stay planned; times are fractions, as in PileUpLock.
+Pick a wheel and a modulus equal to the number of runners times that wheel. At times that are fractions of that modulus, a speed and that speed plus the modulus look the same, so only the speeds' remainders matter (far_mod). The residue check: every list of remainders, as many as the moving runners, none a multiple of the wheel, and with every list-but-one sharing no factor with the modulus, has a lonely time with that denominator. If the check passes, every set of speeds with no common factor that is never lonely has a speed divisible by the wheel (residue_check_forces_divisor). Lists failing the sharing condition are handled by TeamShift, given the conjecture for one runner fewer, which is a named hypothesis inside the claim. Rosenfeld 2025, Lemma 6, the main lemma of the record proofs. For four runners the check passes for the wheels 2, 3, 7, 11 and 13, and for five runners it passes for 5, each by a kernel-checked pass over every list of remainders (small_field_checks); for four runners it fails for 5 (checked numerically, not in Lean). As proved, differs from the plan: Rosenfeld's Corollary 3 size bound is not done and stays planned; times are fractions, as in PileUpLock.
 
 ## Published sources
 
@@ -60,6 +60,25 @@ def residue_check_forces_divisor : Prop :=
 **Open conjectures in its hypotheses (assumed, never claimed):** `lonely_runner_upto`
 
 **Proof:** `RNS.ResidueReduction.residue_check_forces_divisor_step` in [`RNSSolutions/ResidueReduction.lean`](../../RNSSolutions/ResidueReduction.lean)
+
+<a id="small_field_checks"></a>
+### `small_field_checks`
+
+The residue check passes for four runners with the wheels 2, 3, 7, 11 and 13, and for five runners with the wheel 5.
+
+```lean
+/-- **The checks for four and five runners.** The residue check passes for four
+runners (three moving) with the wheels 2, 3, 7, 11 and 13, and for five
+runners (four moving) with the wheel 5. Each is a finite check over all
+lists of remainders. -/
+def small_field_checks : Prop :=
+  residue_check 3 2 ∧ residue_check 3 3 ∧ residue_check 3 7 ∧ residue_check 3 11 ∧
+    residue_check 3 13 ∧ residue_check 4 5
+```
+
+**Rests on:** no other node (Mathlib and the Vocabulary only)
+
+**Proof:** `RNS.ResidueReduction.small_field_checks_holds` in [`RNSSolutions/ResidueReduction.lean`](../../RNSSolutions/ResidueReduction.lean)
 
 ## Files
 
