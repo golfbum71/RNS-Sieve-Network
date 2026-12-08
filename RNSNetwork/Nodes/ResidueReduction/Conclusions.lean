@@ -61,3 +61,15 @@ def residue_check_forces_divisor : Prop :=
       ∃ v ∈ S, (p : ℤ) ∣ v
 
 end RNS.ResidueReduction
+
+namespace RNS.ResidueReduction
+
+/-- **The checks for four and five runners.** The residue check passes for four
+runners (three moving) with the wheels 2, 3, 7, 11 and 13, and for five
+runners (four moving) with the wheel 5. Each is a finite check over all
+lists of remainders. -/
+def small_field_checks : Prop :=
+  residue_check 3 2 ∧ residue_check 3 3 ∧ residue_check 3 7 ∧ residue_check 3 11 ∧
+    residue_check 3 13 ∧ residue_check 4 5
+
+end RNS.ResidueReduction
