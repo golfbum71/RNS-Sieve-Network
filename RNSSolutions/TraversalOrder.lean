@@ -36,7 +36,9 @@ theorem traversal_monotone_holds : traversal_monotone := by
 cancel the nonzero spacing), and an injective self-map of a finite type is a
 bijection. -/
 theorem traversal_covers_holds : traversal_covers := by
-  intro p _ base step hstep
+  intro p inst base step hstep
+  haveI := inst
+  haveI : NeZero p := ⟨inst.out.pos.ne'⟩
   have hinj : Function.Injective (fun j : ZMod p => base + step * j) :=
     fun a b h => mul_left_cancel₀ hstep (add_left_cancel h)
   exact Finite.injective_iff_bijective.mp hinj
@@ -44,7 +46,8 @@ theorem traversal_covers_holds : traversal_covers := by
 /-- **Winding number**, proved: in the field of residues a nonzero spacing has
 an inverse. -/
 theorem traversal_winding_holds : traversal_winding := by
-  intro p _ step hstep
+  intro p inst step hstep
+  haveI := inst
   exact ⟨step⁻¹, mul_inv_cancel₀ hstep⟩
 
 end RNS.TraversalOrder
