@@ -146,11 +146,10 @@ theorem largest_gap_add_wheel_step
     unfold cnt
     push_cast
     field_simp
-    ring
   -- the next survivor above any point
   have hex : ∀ q : ℕ, ∃ b, q + 1 ≤ b ∧ ∀ w ∈ W, ¬ w ∣ b := by
     intro q
-    refine ⟨W.prod id * (q + 1) + 1, Nat.succ_le_succ (Nat.le_mul_of_pos_left _ hPpos), ?_⟩
+    refine ⟨W.prod id * (q + 1) + 1, Nat.le_succ_of_le (Nat.le_mul_of_pos_left _ hPpos), ?_⟩
     intro w hw hdvd
     have hwP : w ∣ W.prod id * (q + 1) :=
       dvd_mul_of_dvd_left (Finset.dvd_prod_of_mem id hw) (q + 1)
@@ -165,26 +164,28 @@ theorem largest_gap_add_wheel_step
   have hdiv := Nat.div_add_mod n p
   have hmod := Nat.mod_lt n hp.pos
   have hpp : 0 < p := hp.pos
+  generalize hqd : n / p = q at hdiv ⊢
+  generalize hjd : n % p = j at hdiv hmod
   constructor
   · -- upper side
-    obtain ⟨b, ⟨hb1, hb2⟩, hbmin⟩ : ∃ b, (n / p + 1 ≤ b ∧ ∀ w ∈ W, ¬ w ∣ b) ∧
-        ∀ k, n / p < k → k < b → ¬ ∀ w ∈ W, ¬ w ∣ k :=
-      ⟨Nat.find (hex (n / p)), Nat.find_spec (hex (n / p)),
-        fun k h1 h2 hk => absurd (Nat.find_min' (hex (n / p)) ⟨by omega, hk⟩) (by omega)⟩
+    obtain ⟨b, ⟨hb1, hb2⟩, hbmin⟩ : ∃ b, (q + 1 ≤ b ∧ ∀ w ∈ W, ¬ w ∣ b) ∧
+        ∀ k, q < k → k < b → ¬ ∀ w ∈ W, ¬ w ∣ k :=
+      ⟨Nat.find (hex q), Nat.find_spec (hex q),
+        fun k h1 h2 hk => absurd (Nat.find_min' (hex q) ⟨by omega, hk⟩) (by omega)⟩
     obtain ⟨b0, rfl⟩ : ∃ b0, b = b0 + 1 := ⟨b - 1, by omega⟩
-    have hq_eq : cnt W (n / p) = cnt W b0 :=
+    have hq_eq : cnt W q = cnt W b0 :=
       cnt_eq_of_gap W (by omega) (fun k h1 h2 => hbmin k h1 (by omega))
     have hjump : cnt W (b0 + 1) = cnt W b0 + 1 := cnt_succ_of_surv W b0 hb2
-    have e1 : p * (n / p + 1) = p * (n / p) + p := by ring
-    have hmul : p * (n / p + 1) ≤ p * (b0 + 1) := Nat.mul_le_mul_left p hb1
-    obtain ⟨r, hr⟩ : ∃ r, p * (b0 + 1) = n + r := ⟨p * (b0 + 1) - n, by omega⟩
+    have hmul : p * (q + 1) ≤ p * (b0 + 1) := Nat.mul_le_mul_left p hb1
+    have hnle : n ≤ p * (b0 + 1) := by nlinarith
+    obtain ⟨r, hr⟩ : ∃ r, p * (b0 + 1) = n + r := Nat.exists_eq_add_of_le hnle
     have hrq : (p : ℚ) * ((b0 : ℚ) + 1) = n + r := by exact_mod_cast hr
     have h1 := (hD n).1
     have h3 := (hD b0).2
     have h4 := (hD (p * (b0 + 1))).1
     push_cast at h4
-    have h6 : cnt (insert p W) n ≤ cnt (insert p W) (p * (b0 + 1)) := cnt_mono _ (by omega)
-    rw [hM n, hM (p * (b0 + 1)), Nat.mul_div_cancel_left _ hp.pos, hjump] at h6
+    have h6 : cnt (insert p W) n ≤ cnt (insert p W) (p * (b0 + 1)) := cnt_mono _ hnle
+    rw [hM n, hM (p * (b0 + 1)), Nat.mul_div_cancel_left _ hp.pos, hjump, hqd] at h6
     rw [hq_eq]
     have idA : cnt W n - cnt W b0 - (n : ℚ) * (share W * ((p : ℚ) - 1) / p)
         = (cnt W n - (n : ℚ) * share W) - (cnt W b0 - ((b0 : ℚ) + 1) * share W)
@@ -233,7 +234,7 @@ theorem largest_gap_add_wheel_step
       push_cast at a1 a0
       linarith
     have hpinv : 1 / (p : ℚ) ≤ 1 / 2 := one_div_le_one_div_of_le (by norm_num) hp2
-    by_cases hq0 : n / p = 0
+    by_cases hq0 : q = 0
     · rw [hq0, cnt_zero]
       have g1 := (hD n).2
       have idq : cnt W n - 0 - ((n : ℚ) + 1) * (share W * ((p : ℚ) - 1) / p)
@@ -244,29 +245,29 @@ theorem largest_gap_add_wheel_step
         div_nonneg (mul_nonneg (by positivity) hs0) hppos.le
       rw [idq]
       linarith
-    · have hq1 : 1 ≤ n / p := by omega
-      obtain ⟨a, ⟨ha1, ha2⟩, ha_le, hamax⟩ : ∃ a, (1 ≤ a ∧ ∀ w ∈ W, ¬ w ∣ a) ∧ a ≤ n / p ∧
-          ∀ k, a < k → k ≤ n / p → ¬ (1 ≤ k ∧ ∀ w ∈ W, ¬ w ∣ k) :=
-        ⟨Nat.findGreatest (fun k => 1 ≤ k ∧ ∀ w ∈ W, ¬ w ∣ k) (n / p),
+    · have hq1 : 1 ≤ q := by omega
+      obtain ⟨a, ⟨ha1, ha2⟩, ha_le, hamax⟩ : ∃ a, (1 ≤ a ∧ ∀ w ∈ W, ¬ w ∣ a) ∧ a ≤ q ∧
+          ∀ k, a < k → k ≤ q → ¬ (1 ≤ k ∧ ∀ w ∈ W, ¬ w ∣ k) :=
+        ⟨Nat.findGreatest (fun k => 1 ≤ k ∧ ∀ w ∈ W, ¬ w ∣ k) q,
           Nat.findGreatest_spec (P := fun k => 1 ≤ k ∧ ∀ w ∈ W, ¬ w ∣ k) hq1
             ⟨le_refl 1, one_surv⟩,
           Nat.findGreatest_le _,
           fun k hk1 hk2 => Nat.findGreatest_is_greatest
             (P := fun k => 1 ≤ k ∧ ∀ w ∈ W, ¬ w ∣ k) hk1 hk2⟩
       obtain ⟨a0, rfl⟩ : ∃ a0, a = a0 + 1 := ⟨a - 1, by omega⟩
-      have hq_eq : cnt W (n / p) = cnt W (a0 + 1) :=
+      have hq_eq : cnt W q = cnt W (a0 + 1) :=
         (cnt_eq_of_gap W ha_le (fun k h1 h2 hk => hamax k h1 h2 ⟨by omega, hk⟩)).symm
       have hjump : cnt W (a0 + 1) = cnt W a0 + 1 := cnt_succ_of_surv W a0 ha2
       have hm_div : (p * a0 + (p - 1)) / p = a0 := by
         rw [Nat.add_comm (p * a0) (p - 1), Nat.add_mul_div_left _ _ hp.pos,
           Nat.div_eq_of_lt (by omega), Nat.zero_add]
-      have hmul : p * (a0 + 1) ≤ p * (n / p) := Nat.mul_le_mul_left p ha_le
-      have hmdl := Nat.mul_div_le n p
-      have e1 : p * (a0 + 1) = p * a0 + p := by ring
+      have hmul : p * (a0 + 1) ≤ p * q := Nat.mul_le_mul_left p ha_le
       have hp1 := hp.one_le
-      have hm_le_n : p * a0 + (p - 1) ≤ n := by omega
-      obtain ⟨r, hr⟩ : ∃ r, p * (a0 + 1) + r = n + 1 := ⟨n + 1 - p * (a0 + 1), by omega⟩
-      have hrq : (p : ℚ) * ((a0 : ℚ) + 1) + r = n + 1 := by exact_mod_cast hr
+      have hlt : p * a0 + (p - 1) < p * a0 + p := Nat.add_lt_add_left (Nat.sub_lt hpp one_pos) _
+      have hm_le_n : p * a0 + (p - 1) ≤ n := by nlinarith
+      have hle1 : p * (a0 + 1) ≤ n + 1 := by nlinarith
+      obtain ⟨r, hr⟩ : ∃ r, n + 1 = p * (a0 + 1) + r := Nat.exists_eq_add_of_le hle1
+      have hrq : (p : ℚ) * ((a0 : ℚ) + 1) + r = n + 1 := by exact_mod_cast hr.symm
       have g1 := (hD n).2
       have g3 := (hD (a0 + 1)).1
       push_cast at g3
@@ -276,7 +277,7 @@ theorem largest_gap_add_wheel_step
         ring
       rw [hmcast] at g4
       have g6 : cnt (insert p W) (p * a0 + (p - 1)) ≤ cnt (insert p W) n := cnt_mono _ hm_le_n
-      rw [hM (p * a0 + (p - 1)), hM n, hm_div, hq_eq] at g6
+      rw [hM (p * a0 + (p - 1)), hM n, hm_div, hqd, hq_eq] at g6
       rw [hq_eq]
       have idA : cnt W n - cnt W (a0 + 1) - ((n : ℚ) + 1) * (share W * ((p : ℚ) - 1) / p)
           = (cnt W n - ((n : ℚ) + 1) * share W) - (cnt W (a0 + 1) - ((a0 : ℚ) + 1) * share W)
