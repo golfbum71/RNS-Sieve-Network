@@ -3,16 +3,17 @@ Copyright (c) 2026 Geoffrey Fischer. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Geoffrey Fischer
 -/
+import Mathlib
 import RNSNetwork.Nodes.TraversalOrder.Conclusions
 
 /-!
 # Proofs for TraversalOrder
 
 Imports claims only, never other nodes' proofs. All four claims are proved
-directly: the stride and the monotone rungs are plain remainder and
-order arithmetic; covering and the winding number use that the rotating
-wheel is a prime, so its residues form a field, and the spacing is a nonzero
-(a unit) there.
+directly: the stride and the monotone rungs are plain remainder and order
+arithmetic; covering and the winding number use that the rotating wheel is a
+prime, so its residues form a field in which the spacing is a nonzero (hence
+a unit).
 -/
 
 namespace RNS.TraversalOrder
@@ -32,9 +33,9 @@ theorem traversal_monotone_holds : traversal_monotone := by
   rw [h]
   omega
 
-/-- **Covers**, proved: the reading map is injective (cancel the base, then
-cancel the nonzero spacing), and an injective self-map of a finite type is a
-bijection. -/
+/-- **Covers**, proved: in the field of residues the reading map is injective
+(cancel the base, then cancel the nonzero spacing), and an injective self-map
+of a finite type is a bijection. -/
 theorem traversal_covers_holds : traversal_covers := by
   intro p hp base step hstep
   haveI := Fact.mk hp
@@ -42,14 +43,11 @@ theorem traversal_covers_holds : traversal_covers := by
   have hinj : Function.Injective (fun j : ZMod p => base + step * j) := by
     intro a b h
     change base + step * a = base + step * b at h
-    have h2 : step * a = step * b := add_left_cancel h
-    have h3 : (Equiv.mulLeft₀ step hstep) a = (Equiv.mulLeft₀ step hstep) b := by
-      simpa [Equiv.mulLeft₀_apply] using h2
-    exact (Equiv.mulLeft₀ step hstep).injective h3
+    exact mul_left_cancel₀ hstep (add_left_cancel h)
   exact Finite.injective_iff_bijective.mp hinj
 
 /-- **Winding number**, proved: in the field of residues a nonzero spacing has
-an inverse. -/
+a multiplicative inverse. -/
 theorem traversal_winding_holds : traversal_winding := by
   intro p hp step hstep
   haveI := Fact.mk hp
