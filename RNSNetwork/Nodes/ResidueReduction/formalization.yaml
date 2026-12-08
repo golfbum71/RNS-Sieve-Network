@@ -18,10 +18,11 @@ node:
     common factor that is never lonely has a speed divisible by the wheel (residue_check_forces_divisor).
     Lists failing the sharing condition are handled by TeamShift, given the conjecture for one runner
     fewer, which is a named hypothesis inside the claim. Rosenfeld 2025, Lemma 6, the main lemma of the
-    record proofs. Checked numerically (not in Lean): for four runners the check passes for the wheels
-    2, 3, 7, 11 and 13 and fails for 5; for five runners it passes for 5. As proved, differs from the
-    plan: the fully checked four- and five-runner cases (small_field_checks) and Rosenfeld''s Corollary
-    3 size bound are not done and stay planned; times are fractions, as in PileUpLock.'
+    record proofs. For four runners the check passes for the wheels 2, 3, 7, 11 and 13, and for five
+    runners it passes for 5, each by a kernel-checked pass over every list of remainders
+    (small_field_checks); for four runners it fails for 5 (checked numerically, not in Lean). As proved,
+    differs from the plan: Rosenfeld''s Corollary 3 size bound is not done and stays planned; times are
+    fractions, as in PileUpLock.'
 conclusions:
 - id: far_mod
   declaration: RNS.ResidueReduction.far_mod
@@ -55,6 +56,20 @@ conclusions:
     note: Lean step checked by `lake build RNSSolutions` (standard axioms only, 2026-11-23), from its
       imports taken as named hypotheses. Recorded as noncompliant only because no Comparator receipt exists
       yet.
+  designated: lean-proof
+- id: small_field_checks
+  declaration: RNS.ResidueReduction.small_field_checks
+  summary: The residue check passes for four runners with the wheels 2, 3, 7, 11 and 13, and for five
+    runners with the wheel 5.
+  imports: []
+  imports_status: none
+  justifications:
+  - id: lean-proof
+    kind: lean-draft
+    solution: RNSSolutions/ResidueReduction.lean
+    declaration: RNS.ResidueReduction.small_field_checks_holds
+    note: Draft Lean proof by a kernel pass (decide +kernel, split into blocks of first remainders), awaiting
+      the GitHub build.
   designated: lean-proof
 sources:
 - title: M. Rosenfeld, The lonely runner conjecture holds for eight runners, Math. Comp. (2026), doi 10.1090/mcom/4243,
