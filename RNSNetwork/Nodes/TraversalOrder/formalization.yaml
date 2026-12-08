@@ -1,0 +1,90 @@
+# Node metadata, following the shape of IEANTN's formalization.yaml.
+# See docs/NODE_LIST.md for the plain-language list of all nodes.
+
+node:
+  id: TraversalOrder.v1
+  family: TraversalOrder
+  version: v1
+  order: 92
+  kind: paper
+  status: active
+  title: the order a single rotating wheel visits the survivors
+  description: >-
+    With every wheel frozen but one, the surviving positions are evenly spaced, a fixed step apart,
+    where the step is the product of the frozen wheels (UniformSubdivision counts this set). Numbering
+    survivors by size, rung j at base plus j times step, the rotating wheel's reading advances by a
+    fixed step-mod-the-wheel per rung, while the rungs climb by a fixed step in size, so one fixed
+    backward rotation walks the survivors from largest to smallest. When the step shares no factor
+    with the wheel (it is a product of other wheels, so it never does), one full turn lands on every
+    reading exactly once, a single closed cycle, the star polygon on the wheel, whose winding number
+    is the inverse of the stride. The visiting-order sawtooth, distinct from this network's Sawtooth
+    node (Legendre's survivor-count-minus-share). Original to this network; the three-gap structure
+    of the run lengths is noted as motivation but not formalized here.
+conclusions:
+- id: traversal_stride
+  declaration: RNS.TraversalOrder.traversal_stride
+  summary: >-
+    Reading the rotating wheel at the survivor rungs base plus j times step, one rung up advances the
+    reading by the fixed amount step-mod-the-wheel.
+  imports: []
+  imports_status: none
+  justifications:
+  - id: lean-proof
+    kind: lean-draft
+    solution: RNSSolutions/TraversalOrder.lean
+    declaration: RNS.TraversalOrder.traversal_stride_holds
+    note: "Draft, to be built on GitHub CI; intended standard axioms only."
+  designated: lean-proof
+- id: traversal_monotone
+  declaration: RNS.TraversalOrder.traversal_monotone
+  summary: >-
+    With positive spacing the rungs rise by a fixed step in size as the index rises, so rung order is
+    size order and walking the index down decreases the value.
+  imports: []
+  imports_status: none
+  justifications:
+  - id: lean-proof
+    kind: lean-draft
+    solution: RNSSolutions/TraversalOrder.lean
+    declaration: RNS.TraversalOrder.traversal_monotone_holds
+    note: "Draft, to be built on GitHub CI; intended standard axioms only."
+  designated: lean-proof
+- id: traversal_covers
+  declaration: RNS.TraversalOrder.traversal_covers
+  summary: >-
+    When the spacing shares no factor with the rotating wheel, one full turn lands on every reading
+    exactly once: the reading map on the wheel's cycle is a bijection.
+  imports: []
+  imports_status: none
+  justifications:
+  - id: lean-proof
+    kind: lean-draft
+    solution: RNSSolutions/TraversalOrder.lean
+    declaration: RNS.TraversalOrder.traversal_covers_holds
+    note: "Draft, to be built on GitHub CI; intended standard axioms only."
+  designated: lean-proof
+- id: traversal_winding
+  declaration: RNS.TraversalOrder.traversal_winding
+  summary: >-
+    The stride has a multiplicative inverse on the wheel, the number of rungs one notch jumps, the
+    winding number of the star polygon.
+  imports: []
+  imports_status: none
+  justifications:
+  - id: lean-proof
+    kind: lean-draft
+    solution: RNSSolutions/TraversalOrder.lean
+    declaration: RNS.TraversalOrder.traversal_winding_holds
+    note: "Draft, to be built on GitHub CI; intended standard axioms only."
+  designated: lean-proof
+related:
+- node: UniformSubdivision
+  note: "counts the survivor set this node orders (the rungs, one step apart); this node adds the order the single wheel visits them in"
+- node: Sawtooth
+  note: "name clash only: Sawtooth is Legendre's survivor-count-minus-share; this is the single-wheel visiting-order sawtooth"
+- node: WheelOrder
+  note: "WheelOrder is the order wheels are brought in one at a time; this is the order one rotating wheel visits positions"
+sources:
+- title: "Three-gap theorem (Wikipedia)"
+  url: "https://en.wikipedia.org/wiki/Three-gap_theorem"
+  relationship: "the run lengths of the visiting order follow the three-gap (three-distance) theorem; cited as motivation, not formalized in this node"
