@@ -103,12 +103,26 @@ planned:
   rests_on: []
   claims:
   - cycling_prediction_size
-  tier: "Tier 3: needs explicit Mertens and Möbius-sum estimates as outside claims."
+  tier: "Tier 3: needs explicit Mertens and Möbius-sum estimates as outside claims; multi-session."
   plan: >-
-    Take the Rosser-Schoenfeld bound on the sum of prime reciprocals and
-    Ramaré's bound on the Möbius sum as named outside claims. The assembly of
-    the constants (session record of 2026-11-14) has not been independently
-    reviewed and must be re-derived before it is stated in Lean.
+    Re-derived 2026-12-08 (numerical, docs/BROCARD_NOTES.md section "The size
+    of the prediction", script scripts/brocard/prediction_size.py). Natural
+    claim: the twin prediction is at least the base prime over its log; the
+    lowest ratio for base primes 5 to 200,000 is 1.64 (base 113), rising
+    toward about 1.85. Ramaré's bound for Möbius sums over numbers coprime to
+    a modulus (4/5 times the modulus over its totient, over the log of x over
+    the modulus) is too weak at modulus 6: 2.4 over a log, larger than the
+    whole prime-reciprocal sum (about 1.4 over a log). Working route: write
+    the track Möbius sum exactly as the sum, over the numbers k made only of
+    2s and 3s, of the ordinary Möbius sum up to L over k, divided by k; take
+    Rosser-Schoenfeld Theorem 5 and Ramaré's bound on the ordinary Möbius
+    sum (0.03 over the log from 11,815 on, quoted from memory, to be checked)
+    as named outside claims. This gives the claim only from a base prime of
+    about one million on (cutoff to be fixed); below that the explicit bounds
+    lose to the small terms and a finite check is beyond the Lean kernel, so
+    the claim must be stated from an explicit base prime on. Constants and
+    ranges of both outside estimates must be checked against the papers
+    before they are stated in Lean.
 sources:
 - title: "Legendre sieve (Wikipedia)"
   url: https://en.wikipedia.org/wiki/Legendre_sieve

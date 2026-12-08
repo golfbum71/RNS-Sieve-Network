@@ -341,3 +341,47 @@ on the 6n+1 track against a main term of about 2,102, and 1,856 on the
 The window picture, the wheel and slot kinds, the labels and Step B are
 original to this project (Geoffrey Fischer, 2026-11-11); the three methods
 named above are not.
+
+## The size of the prediction (2026-12-08)
+
+Planned claim `cycling_prediction_size` in
+[`BrocardPrediction`](nodes/BrocardPrediction.md). Re-derived; nothing here
+is in Lean. Script: `scripts/brocard/prediction_size.py`.
+
+**What the size is** (numerical, not a proof). For every twin window with
+base prime from 5 to 200,000, the twin prediction is at least 1.64 times the
+base prime over its log (lowest at base 113); the ratio rises slowly toward
+about 1.85 (four thirds of the log of 4). So the natural claim is: the twin
+prediction is at least the base prime over its log. This is about the
+prediction only, not the true number of primes in the window.
+
+**What has to be bounded.** The prediction is a third of the window length
+times (the prime reciprocals above the base prime up to the window length,
+plus the Möbius sum on the 6n±1 tracks up to the window length), minus one.
+The reciprocals give about 1.4 over the log of the base prime; the track
+Möbius sum must be shown smaller than that. Measured: its size times the log
+stays below 0.64 for every length from 100 to 800,000.
+
+**The route in the old plan fails.** Ramaré's bound for Möbius sums over
+numbers coprime to a modulus (4/5 times the modulus over its totient, over
+the log of the length divided by the modulus; as recorded in Helfgott,
+arXiv 1501.05438, (1.25)) gives 2.4 over a log at modulus 6: larger than the
+whole reciprocal sum, so no size at all.
+
+**A route that works, from a base prime of about one million on.** The track
+Möbius sum equals, exactly, the sum over the numbers k made only of 2s and 3s
+of the ordinary Möbius sum up to the length over k, divided by k (the tracks
+remove the wheels 2 and 3, and their removal factor is the sum over those k).
+Bounding each ordinary sum by Ramaré's 0.03 over the log from 11,815 on, and
+by 1 below that, together with Rosser and Schoenfeld's Theorem 5 for the
+reciprocals, gives at base prime 10^6 a lower bound of 0.98 times the base
+prime over its log, 1.55 at 10^8, and 1.6 to 1.7 beyond. Below about one
+million the explicit bounds lose to the small terms, and a finite check up to
+there is beyond the Lean kernel, so the claim has to be stated from an
+explicit base prime on, with both estimates entering as named outside claims.
+
+**Before it goes into Lean:** check against the papers the exact constants
+and ranges of Rosser and Schoenfeld's Theorem 5 and of Ramaré's bound on the
+ordinary Möbius sum (the 0.03 and 11,815 above are quoted from memory), then
+fix the cutoff. The identity over the numbers made of 2s and 3s and the
+explicit logs make this a multi-session item.
