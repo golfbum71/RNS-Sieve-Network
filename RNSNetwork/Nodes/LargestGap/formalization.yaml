@@ -19,8 +19,7 @@ node:
     the old gap there minus the old gap at the point divided by the new prime; comparing with the
     first survivor above, or the last one below, that point divided by the new prime gives two bounds,
     and one of them always reaches the claimed one. As proved, differs from the plan: the bound is
-    proved in this discrete form directly, with no supremum over real fractions and without Codecà and
-    Nair's use of the bound being at least one half beyond the smallest case; the exact mean-square
+    proved in this discrete form directly, with no supremum over real fractions; the exact mean-square
     formula (mean_square_gap, their Theorem 3(i)) needs integration of sawtooth products and stays
     planned.
   improves: "Turns UniformSubdivision's one-wheel-removed count into a bound on how far the survivor count can stray from its share as wheels are added."
