@@ -20,10 +20,10 @@ conclusions:
   imports_status: none
   justifications:
   - id: lean-proof
-    kind: lean-draft
+    kind: lean-noncompliant
     solution: RNSSolutions/DenseDivisibility.lean
     declaration: RNS.DenseDivisibility.smooth_densely_divisible_holds
-    note: "Draft Lean proof, awaiting the GitHub build."
+    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-08). Recorded as noncompliant only because no Comparator receipt exists yet."
   designated: lean-proof
 - id: densely_divisible_factor
   declaration: RNS.DenseDivisibility.densely_divisible_factor
@@ -33,10 +33,10 @@ conclusions:
   imports_status: identified
   justifications:
   - id: lean-proof
-    kind: lean-draft
+    kind: lean-noncompliant
     solution: RNSSolutions/DenseDivisibility.lean
     declaration: RNS.DenseDivisibility.densely_divisible_factor_step
-    note: "Draft Lean step taking smooth_densely_divisible as a named hypothesis, awaiting the GitHub build."
+    note: "Complete Lean step checked by `lake build RNSSolutions` (standard axioms only, 2026-12-08); the step takes its import as a named hypothesis. Recorded as noncompliant only because no Comparator receipt exists yet."
   designated: lean-proof
 sources:
 - title: "D. H. J. Polymath, New equidistribution estimates of Zhang type, Algebra & Number Theory 8 (2014), arXiv 1402.0811"

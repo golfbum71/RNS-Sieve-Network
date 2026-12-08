@@ -8,7 +8,7 @@ For each claim the network records what it says, what other claims it rests
 on, and how it is justified. You can read off what any result depends on
 without opening a single proof.
 
-**Where things stand:** 113 of 132 nodes are built, holding 434 claims: 426 proved in Lean and 8 cited from a published paper. They are joined by 226 arrows, each a Lean-checked step. Of the other 19 nodes, drawn dashed or purple, 1 is proved in the original source files but not yet restated here; 6 are planned citations of published results; 9 are new work, stated or scoped but not yet proved; 3 are outside sources, proved in Lean in other projects and cited here.
+**Where things stand:** 114 of 132 nodes are built, holding 436 claims: 428 proved in Lean and 8 cited from a published paper. They are joined by 227 arrows, each a Lean-checked step. Of the other 18 nodes, drawn dashed or purple, 6 are planned citations of published results; 9 are new work, stated or scoped but not yet proved; 3 are outside sources, proved in Lean in other projects and cited here.
 
 ## How to read the graph
 
@@ -52,7 +52,7 @@ graph LR
   g6["<b>Survivor shares and analytic inputs</b><br/>13 built, 0 planned or outside"]
   g7["<b>One wheel at a time: squares, characters and the number 24</b><br/>5 built, 0 planned or outside"]
   g8["<b>Sieve methods: Brun, Hooley, Selberg</b><br/>18 built, 6 planned or outside"]
-  g9["<b>Primes in the columns of large cycles: level of distribution and Elliott-Halberstam</b><br/>0 built, 4 planned or outside"]
+  g9["<b>Primes in the columns of large cycles: level of distribution and Elliott-Halberstam</b><br/>1 built, 3 planned or outside"]
   g10["<b>The Lonely Runner: pile-ups, shifts and residue sieves</b><br/>7 built, 3 planned or outside"]
   g1 ==> g2
   g1 ==> g4
@@ -2006,14 +2006,16 @@ graph LR
     p1["<i>planned: cited from a paper</i>"]
   end
   subgraph s2["<b>115. DenseDivisibility — a cycle built from small wheels splits into two factors of any size</b>"]
-    p2["<i>planned: proved in source file</i>"]
+    c1["smooth_densely_divisible"]
+    c2["densely_divisible_factor"]
   end
   subgraph s3["<b>116. LevelOfDistribution — level of distribution: Bombieri-Vinogradov and the Elliott-Halberstam conjecture</b>"]
-    p3["<i>planned: cited from a paper</i>"]
+    p2["<i>planned: cited from a paper</i>"]
   end
   subgraph s4["<b>117. SmoothLevel — past the square root for cycles built from small wheels</b>"]
-    p4["<i>planned: cited from a paper</i>"]
+    p3["<i>planned: cited from a paper</i>"]
   end
+  c1 ==> c2
   s3 -.-> s4
   s2 -.-> s4
   classDef verified fill:#dafbe1,stroke:#1a7f37,color:#1f2328;
@@ -2027,12 +2029,13 @@ graph LR
   classDef external fill:#fbefff,stroke:#8250df,color:#1f2328;
   classDef openconj fill:#fff8c5,stroke:#9a6700,color:#1f2328;
   classDef stub fill:#f6f8fa,stroke:#d0d7de,color:#57606a;
-  class p2 planned;
-  class p1,p3,p4 cited;
+  class c1,c2 verified;
+  class p1,p2,p3 cited;
   click p1 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/ProgressionPNT.md" _blank
-  click p2 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/DenseDivisibility.md" _blank
-  click p3 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/LevelOfDistribution.md" _blank
-  click p4 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/SmoothLevel.md" _blank
+  click c1 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/DenseDivisibility.md#smooth_densely_divisible" _blank
+  click c2 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/DenseDivisibility.md#densely_divisible_factor" _blank
+  click p2 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/LevelOfDistribution.md" _blank
+  click p3 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/SmoothLevel.md" _blank
 ```
 
 ### The Lonely Runner: pile-ups, shifts and residue sieves
@@ -2623,6 +2626,8 @@ The results nothing else builds on, each with everything beneath it.
 - [`BirchTateRational.w2_times_zeta`](docs/nodes/BirchTateRational.md#w2_times_zeta) — proved in Lean
   - [`UnitSquares24.units_square_one_iff`](docs/nodes/UnitSquares24.md#units_square_one_iff) — proved in Lean
   - [`BirchTateRational.zeta_neg_one`](docs/nodes/BirchTateRational.md#zeta_neg_one) — proved in Lean
+- [`DenseDivisibility.densely_divisible_factor`](docs/nodes/DenseDivisibility.md#densely_divisible_factor) — proved in Lean
+  - [`DenseDivisibility.smooth_densely_divisible`](docs/nodes/DenseDivisibility.md#smooth_densely_divisible) — proved in Lean
 - [`PileUpLock.pack_together_iff`](docs/nodes/PileUpLock.md#pack_together_iff) — proved in Lean
 - [`PileUpLock.locked_never_separated`](docs/nodes/PileUpLock.md#locked_never_separated) — proved in Lean
 - [`PileUpLock.shared_point_pile_up`](docs/nodes/PileUpLock.md#shared_point_pile_up) — proved in Lean
@@ -3361,7 +3366,7 @@ Nodes that apply the RNS to published work: proven results, cited theorems, or s
 | 112 | [`VonKochBound`](docs/nodes/VonKochBound.md) | the Riemann hypothesis as an error term, against the Brocard window | cited from a published paper; not proved in Lean |
 | 113 | [`BirchTateRational`](docs/nodes/BirchTateRational.md) | 24 times ζ(−1) is −2 | proved in Lean |
 | 114 | [`ProgressionPNT`](docs/nodes/ProgressionPNT.md) | every width shares its primes equally among its survivor columns | planned: cited from a paper |
-| 115 | [`DenseDivisibility`](docs/nodes/DenseDivisibility.md) | a cycle built from small wheels splits into two factors of any size | planned: proved in source file |
+| 115 | [`DenseDivisibility`](docs/nodes/DenseDivisibility.md) | a cycle built from small wheels splits into two factors of any size | proved in Lean |
 | 116 | [`LevelOfDistribution`](docs/nodes/LevelOfDistribution.md) | level of distribution: Bombieri-Vinogradov and the Elliott-Halberstam conjecture | planned: cited from a paper |
 | 117 | [`SmoothLevel`](docs/nodes/SmoothLevel.md) | past the square root for cycles built from small wheels | planned: cited from a paper |
 | 118 | [`PileUpLock`](docs/nodes/PileUpLock.md) | the pile-up: when one runner can be freed while the rest are together | proved in Lean |

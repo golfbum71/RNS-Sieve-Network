@@ -1463,11 +1463,11 @@ For any fixed width, each survivor column's share of the primes tends to one ove
 - Status: Planned (cited)
 
 ### 115. `DenseDivisibility` — a cycle built from small wheels splits into two factors of any size
-A product of distinct wheels below a bound has a factor in every range from a target divided by the bound up to the target. Polymath's dense divisibility; the property that lets smooth widths pass the square-root level in Zhang's method. Elementary: multiply in the wheels one at a time.
+A product of distinct wheels, each at most a bound, has a factor in every range from a target divided by the bound up to the target, so it splits into a factor near any wanted size times a cofactor. Polymath's dense divisibility; the property that lets smooth widths pass the square-root level in Zhang's method. Elementary: bring the wheels in one at a time, in any order; each grows the product by at most the bound.
 - Sources: [Polymath, arXiv 1402.0811](https://arxiv.org/abs/1402.0811); [Zhang, Ann. of Math. 179 (2014)](https://doi.org/10.4007/annals.2014.179.3.7)
-- Lean (planned): `smooth_densely_divisible`, `densely_divisible_factor`
+- Lean: `smooth_densely_divisible`, `densely_divisible_factor` (step from `smooth_densely_divisible`) (with `densely_divisible`) (`RNSSolutions/DenseDivisibility.lean`)
 - Rests on: nothing (related: `SmoothNumbers`, `CRT`)
-- Status: Planned (Tier 1, suggested first)
+- Status: Done. Built on GitHub, standard axioms only (2026-12-08).
 
 ### 116. `LevelOfDistribution` — Bombieri-Vinogradov and the Elliott-Halberstam conjecture
 Defines the worst column miss of one width and the level of distribution in RNS vocabulary; proves that a higher level gives every lower one. Cited: Bombieri-Vinogradov (level one half), Friedlander-Granville (the full width fails), the fixed-column record with weighted widths (Bombieri-Friedlander-Iwaniec 4/7, Maynard 3/5, Lichtman 66/107, Pascadi 5/8), Maynard's gaps of at most 12 on Elliott-Halberstam, Polymath8b's 6 on the generalized form, and Bombieri's asymptotic sieve (the full conjecture does not get past parity). Elliott-Halberstam itself is an open hypothesis, never claimed.
