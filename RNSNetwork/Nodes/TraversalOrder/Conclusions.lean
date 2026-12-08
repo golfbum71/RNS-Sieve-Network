@@ -52,14 +52,14 @@ def traversal_monotone : Prop :=
 full turn lands on every reading exactly once: the reading map on the wheel's
 cycle is a bijection. -/
 def traversal_covers : Prop :=
-  ∀ (p : Nat) [Fact p.Prime] (base step : ZMod p), step ≠ 0 →
+  ∀ (p : Nat), p.Prime → ∀ (base step : ZMod p), step ≠ 0 →
     Function.Bijective (fun j : ZMod p => base + step * j)
 
 /-- **Winding number.** The stride has a multiplicative inverse on the wheel:
 the number of rungs one notch of the wheel jumps — the winding number `y` of
 the star polygon `{p / y}`. -/
 def traversal_winding : Prop :=
-  ∀ (p : Nat) [Fact p.Prime] (step : ZMod p), step ≠ 0 →
+  ∀ (p : Nat), p.Prime → ∀ (step : ZMod p), step ≠ 0 →
     ∃ y : ZMod p, step * y = 1
 
 end RNS.TraversalOrder
