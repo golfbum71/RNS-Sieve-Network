@@ -34,10 +34,10 @@ conclusions:
   imports_status: identified
   justifications:
   - id: lean-proof
-    kind: lean-draft
+    kind: lean-noncompliant
     solution: RNSSolutions/LargestGap.lean
     declaration: RNS.LargestGap.largest_gap_add_wheel_step
-    note: "Draft Lean step taking its imports as named hypotheses, awaiting the GitHub build."
+    note: "Complete Lean step checked by `lake build RNSSolutions` (standard axioms only, 2026-12-08); the step takes its imports as named hypotheses, joined in Assemble.lean. Recorded as noncompliant only because no Comparator receipt exists yet."
   designated: lean-proof
 planned:
   rests_on:

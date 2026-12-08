@@ -365,13 +365,12 @@ Hardy–Littlewood term's 387,236 (ratio 1.132).
 - Status: Built clean 2026-11-09 (standard axioms only); conditional on the heuristic for the last two claims
 
 ### 33. `LargestGap` — the largest gap from the proportional share
-Adding one wheel at most doubles the largest gap between the survivor count and its proportional share, minus one over the new prime; and the average squared gap over the survivor positions has an exact formula.
-- Sources: [P. Codecà and M. Nair, Extremal values of Delta(x,N), Canad. Math. Bull. 41 (1998), 335-347](https://doi.org/10.4153/CMB-1998-046-3) — Theorem 1(i); Theorem 3(i) for the mean square (read from the paper)
-- Lean (planned): `largest_gap_add_wheel`, `mean_square_gap`
-- Rests on: `Sawtooth`, `UniformSubdivision`
-- Scope: largest_gap_add_wheel: Tier 2, multi-session. mean_square_gap: Tier 3 (moved up 2026-11-04): its proof integrates the squared gap over the cycle (Theorem 4(v), via Franel's formula) and needs real integration.
-- Plan: largest_gap_add_wheel (Codecà-Nair Theorem 1(i)): their gap counts the endpoint, matching survivors_upto, and their identity (I) is UniformSubdivision.one_wheel_removed written as a gap. Session 1: define the largest gap as a maximum over survivor positions and prove it equals their supremum over real fractions (their preliminary discussion: the gap is piecewise linear, its maximum is reached at survivor positions, and its infimum is one minus the maximum by mirror symmetry). Session 2: the inequalities (7) and (8) of their proof, by the neighbouring-survivor argument. Session 3: the case split on r that gives Theorem 1(i).
-- Status: Planned
+Adding one wheel at most doubles the largest gap between the survivor count and its proportional share, minus one over the new prime (Codecà and Nair 1998, Theorem 1(i)). The gap bound is stated at the whole numbers: at most the bound at the top of each jump, at least minus the bound just before the next whole number, which is the same as a bound at every real point. Proof: by Meissel's identity the new gap is the old gap at the point minus the old gap at the point divided by the new prime; comparing with the first survivor above (or the last one below) the point divided by the new prime gives two bounds, and one of them always reaches twice the bound minus one over the new prime. Checked numerically beforehand on 156 cases (wheels from 2 to 13, cycles up to 100,000). As proved, differs from the plan: the bound is proved in this discrete form directly, with no supremum over real fractions. Still planned: the exact mean-square formula.
+- Sources: [P. Codecà and M. Nair, Extremal values of Delta(x,N), Canad. Math. Bull. 41 (1998), 335-347](https://doi.org/10.4153/CMB-1998-046-3) — Theorem 1(i); Theorem 3(i) for the mean square
+- Lean: `largest_gap_add_wheel` (step, assembled) (with `share`, `gap_bound`) (`RNSSolutions/LargestGap.lean`); still planned: `mean_square_gap`
+- Rests on: `UniformSubdivision` (`frozen_wheels_repeat`, `one_wheel_removed`); planned also `Sawtooth`
+- Scope: mean_square_gap: Tier 3: its proof integrates the squared gap over the cycle (Theorem 4(v), via Franel's formula) and needs real integration.
+- Status: Partly built. `largest_gap_add_wheel` built on GitHub, standard axioms only (2026-12-08). `mean_square_gap` planned.
 
 ### 34. `LehmerExcess` — Lehmer's closed form for the 6n-1 type
 When every wheel leaves remainder one less than the number of intervals (for six intervals, every wheel on the 6n-1 side), the survivor count's excess over its proportional share at the end of each interval has an exact closed form, of size two to the number of wheels times the distance of the fraction from one half. The 6n-1 side of Lehmer's picture, and the natural partner to UniformSubdivision's 6n-1-side claim. Checked numerically beforehand on 1,479 cases.
