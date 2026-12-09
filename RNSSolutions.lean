@@ -107,3 +107,4 @@ import RNSSolutions.BrocardPhases
 import RNSSolutions.TraversalOrder
 import RNSSolutions.DenseDivisibility
 import RNSSolutions.LargestGap
+import RNSSolutions.FermatMersenneWheels

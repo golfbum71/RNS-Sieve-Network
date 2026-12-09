@@ -1,0 +1,160 @@
+# Node metadata, following the shape of IEANTN's formalization.yaml.
+# See docs/NODE_LIST.md for the plain-language list of all nodes.
+
+node:
+  id: FermatMersenneWheels.v1
+  family: FermatMersenneWheels
+  version: v1
+  order: 139
+  kind: paper
+  status: active
+  group: onewheel
+  title: "Fermat and Mersenne numbers on the wheels"
+  description: >-
+    Where the Fermat numbers 2^(2^j) + 1 and the Mersenne numbers 2^p - 1 sit in the
+    6n±1 framework, and which wheels can block them. From j = 1 on every Fermat number
+    is at 6n - 1 and its index n steps to 6n² - 4n + 1 at the next one; for odd exponents
+    every Mersenne number is at 6n + 1 and raising the exponent by 2 steps n to 4n + 1.
+    Each wheel gets one chance: it blocks at most one Fermat number (Goldbach) and at
+    most one Mersenne number with a prime exponent. A wheel blocking the j-th Fermat
+    number (j at least 2) is k·2^(j+2) + 1 (Euler, sharpened by Lucas); a wheel blocking
+    2^p - 1 leaves 1 on division by 2p (Fermat); and when p leaves 3 on division by 4
+    and 2p + 1 is prime, wheel 2p + 1 always blocks 2^p - 1 (stated by Euler 1750,
+    proved by Lagrange 1775). The wheel facts are classical; the columns, the index
+    steps and reading the facts as wheel positions in the 6n±1 framework are this
+    network's. Nothing here decides whether there are finitely or infinitely many
+    Fermat or Mersenne primes.
+
+conclusions:
+  - id: fermat_column
+    declaration: RNS.FermatMersenneWheels.fermat_column
+    summary: "From j = 1 on, every Fermat number leaves 5 on division by 6 (the 6n - 1 column)."
+    imports: []
+    imports_status: none
+    justifications:
+      - id: lean-proof
+        kind: lean-draft
+        solution: RNSSolutions/FermatMersenneWheels.lean
+        declaration: RNS.FermatMersenneWheels.fermat_column_holds
+        note: "Lean proof written 2026-12-09; awaiting the GitHub build."
+    designated: lean-proof
+  - id: fermat_index_step
+    declaration: RNS.FermatMersenneWheels.fermat_index_step
+    summary: "If a Fermat number is 6n - 1, the next one is 6(6n² - 4n + 1) - 1."
+    imports: []
+    imports_status: none
+    justifications:
+      - id: lean-proof
+        kind: lean-draft
+        solution: RNSSolutions/FermatMersenneWheels.lean
+        declaration: RNS.FermatMersenneWheels.fermat_index_step_holds
+        note: "Lean proof written 2026-12-09; awaiting the GitHub build."
+    designated: lean-proof
+  - id: mersenne_column
+    declaration: RNS.FermatMersenneWheels.mersenne_column
+    summary: "For every odd exponent, 2^(2k+1) - 1 leaves 1 on division by 6 (the 6n + 1 column)."
+    imports: []
+    imports_status: none
+    justifications:
+      - id: lean-proof
+        kind: lean-draft
+        solution: RNSSolutions/FermatMersenneWheels.lean
+        declaration: RNS.FermatMersenneWheels.mersenne_column_holds
+        note: "Lean proof written 2026-12-09; awaiting the GitHub build."
+    designated: lean-proof
+  - id: mersenne_index_step
+    declaration: RNS.FermatMersenneWheels.mersenne_index_step
+    summary: "If 2^(2k+1) - 1 is 6n + 1, then 2^(2k+3) - 1 is 6(4n + 1) + 1."
+    imports: []
+    imports_status: none
+    justifications:
+      - id: lean-proof
+        kind: lean-draft
+        solution: RNSSolutions/FermatMersenneWheels.lean
+        declaration: RNS.FermatMersenneWheels.mersenne_index_step_holds
+        note: "Lean proof written 2026-12-09; awaiting the GitHub build."
+    designated: lean-proof
+  - id: fermat_one_wheel
+    declaration: RNS.FermatMersenneWheels.fermat_one_wheel
+    summary: "A wheel blocks at most one Fermat number (Goldbach: distinct Fermat numbers share no factor)."
+    imports: []
+    imports_status: none
+    justifications:
+      - id: lean-proof
+        kind: lean-draft
+        solution: RNSSolutions/FermatMersenneWheels.lean
+        declaration: RNS.FermatMersenneWheels.fermat_one_wheel_holds
+        note: "Lean proof written 2026-12-09; awaiting the GitHub build. Uses Mathlib's Nat.coprime_fermatNumber_fermatNumber."
+    designated: lean-proof
+  - id: mersenne_one_wheel
+    declaration: RNS.FermatMersenneWheels.mersenne_one_wheel
+    summary: "A wheel blocks at most one Mersenne number with a prime exponent."
+    imports: []
+    imports_status: none
+    justifications:
+      - id: lean-proof
+        kind: lean-draft
+        solution: RNSSolutions/FermatMersenneWheels.lean
+        declaration: RNS.FermatMersenneWheels.mersenne_one_wheel_holds
+        note: "Lean proof written 2026-12-09; awaiting the GitHub build. Uses Mathlib's Nat.pow_sub_one_gcd_pow_sub_one."
+    designated: lean-proof
+  - id: fermat_wheel_form
+    declaration: RNS.FermatMersenneWheels.fermat_wheel_form
+    summary: "A wheel blocking the j-th Fermat number, j at least 2, is k·2^(j+2) + 1 (Euler, sharpened by Lucas)."
+    imports: []
+    imports_status: none
+    justifications:
+      - id: lean-proof
+        kind: lean-draft
+        solution: RNSSolutions/FermatMersenneWheels.lean
+        declaration: RNS.FermatMersenneWheels.fermat_wheel_form_holds
+        note: "Lean draft 2026-12-09; the statement is Mathlib's Nat.fermat_primeFactors_one_lt, restated in the network."
+    designated: lean-proof
+  - id: mersenne_wheel_form
+    declaration: RNS.FermatMersenneWheels.mersenne_wheel_form
+    summary: "For an odd prime p, a wheel blocking 2^p - 1 leaves 1 on division by 2p (Fermat)."
+    imports: []
+    imports_status: none
+    justifications:
+      - id: lean-proof
+        kind: lean-draft
+        solution: RNSSolutions/FermatMersenneWheels.lean
+        declaration: RNS.FermatMersenneWheels.mersenne_wheel_form_holds
+        note: "Lean proof written 2026-12-09; awaiting the GitHub build."
+    designated: lean-proof
+  - id: euler_lagrange_block
+    declaration: RNS.FermatMersenneWheels.euler_lagrange_block
+    summary: "If p leaves 3 on division by 4 and 2p + 1 is prime, wheel 2p + 1 blocks 2^p - 1 (Euler 1750, Lagrange 1775)."
+    imports: []
+    imports_status: none
+    justifications:
+      - id: lean-proof
+        kind: lean-draft
+        solution: RNSSolutions/FermatMersenneWheels.lean
+        declaration: RNS.FermatMersenneWheels.euler_lagrange_block_holds
+        note: "Lean proof written 2026-12-09; awaiting the GitHub build."
+    designated: lean-proof
+
+sources:
+  - title: "Fermat number (Wikipedia)"
+    url: "https://en.wikipedia.org/wiki/Fermat_number"
+    relationship: "Goldbach's coprimality (1730) and the divisor form k·2^(j+2) + 1 (Euler 1747, Lucas 1878)"
+  - title: "Mathlib, Mathlib/NumberTheory/Fermat.lean"
+    url: "https://github.com/leanprover-community/mathlib4/blob/master/Mathlib/NumberTheory/Fermat.lean"
+    relationship: "Lean proofs of Goldbach's coprimality and the Fermat divisor form, used here"
+  - title: "Factor of Mersenne Number Mp is of form 2kp + 1 (ProofWiki)"
+    url: "https://proofwiki.org/wiki/Factor_of_Mersenne_Number_Mp_is_of_form_2kp_%2B_1"
+    relationship: "the Mersenne divisor form (Fermat), proved here"
+  - title: "Euler and Lagrange on Mersenne Divisors (Chris Caldwell, PrimePages)"
+    url: "https://t5k.org/notes/proofs/MerDiv2.html"
+    relationship: "the 2p + 1 theorem, stated by Euler 1750 and proved by Lagrange 1775; proved here by the same route"
+  - title: "Mersenne prime (Wikipedia)"
+    url: "https://en.wikipedia.org/wiki/Mersenne_prime"
+    relationship: "background; examples 23 | 2^11 - 1 and 47 | 2^23 - 1"
+related:
+  - node: ColumnStructure
+    note: "the 6n - 1 and 6n + 1 columns these numbers sit in"
+  - node: SophieGermainWheel
+    note: "the Euler–Lagrange block is a statement about Sophie Germain pairs p, 2p + 1"
+  - node: Infinitude
+    note: "Goldbach's coprimality of Fermat numbers is a second proof that primes are infinite"
