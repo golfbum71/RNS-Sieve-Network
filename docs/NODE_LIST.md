@@ -1630,4 +1630,9 @@ Freeze any set of wheels and take a position on their combined cycle where a twi
 - Sources: [Chinese remainder theorem](https://en.wikipedia.org/wiki/Chinese_remainder_theorem); the twin factor p − 2 is classical (Brun 1919; Hardy and Littlewood 1923). The single-position lift is stated here.
 - Lean: `twin_lift_two_blocked`, `twin_lift_count` (`RNSSolutions/TwinLift.lean`)
 - Rests on: nothing (related: `SurvivorCount`, `TraversalOrder`, `Admissibility`, `HardyLittlewood`)
+### 138. `TwinIndexForms` — the twin index and the forms 6xy ± x ± y
+Writing numbers on a cycle as a turn count and a balanced remainder, a product carries in its turn count: (x a + a₁)(x b + b₁) = x(x a b + a b₁ + b a₁) + a₁b₁. With the cycle of 6 and remainders ±1, the index m of the pair 6m − 1, 6m + 1 is a twin index exactly when m is of none of the forms 6xy + x + y, 6xy − x − y, 6xy + x − y (x, y ≥ 1), and the twin prime conjecture is equivalent to infinitely many indices avoiding all three. The characterization is Jon Perry's (OEIS A002822, 2002), rediscovered by F. Balestrieri (2011, Theorem 1.1). The balanced-remainder rule is a standard identity, found independently by Geoffrey Fischer; reading it as the index doing the carrying is this network's. The equivalence restates the conjecture; it does not prove it.
+- Sources: [OEIS A002822](https://oeis.org/A002822) (Jon Perry); [Balestrieri, arXiv:1106.6050](https://arxiv.org/abs/1106.6050); [OEIS A067611](https://oeis.org/A067611)
+- Lean: `balanced_product`, `twin_index_iff`, `twin_conjecture_iff` (`RNSSolutions/TwinIndexForms.lean`); open statements `twin_prime_conjecture`, `infinitely_many_free_indices`
+- Rests on: nothing (related: `ColumnStructure`, `TwinLift`, `HardyLittlewood`)
 - Status: Lean draft, awaiting the GitHub build.
