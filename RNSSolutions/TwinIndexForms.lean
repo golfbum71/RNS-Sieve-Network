@@ -39,8 +39,10 @@ private theorem split_composite (n : Nat) (hn2 : 2 ≤ n) (hnp : ¬ n.Prime) :
     hpp.two_le, ?_⟩
   have heq : n = Nat.minFac n * (n / Nat.minFac n) :=
     (Nat.mul_div_cancel' (Nat.minFac_dvd n)).symm
+  generalize Nat.minFac n = p at heq hlt ⊢
+  generalize n / p = e at heq ⊢
   by_contra hcon
-  have hcases : n / Nat.minFac n = 0 ∨ n / Nat.minFac n = 1 := by omega
+  have hcases : e = 0 ∨ e = 1 := by omega
   rcases hcases with h | h
   · rw [h, Nat.mul_zero] at heq; omega
   · rw [h, Nat.mul_one] at heq; omega
