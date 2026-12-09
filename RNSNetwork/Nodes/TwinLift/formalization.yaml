@@ -1,0 +1,71 @@
+# Node metadata, following the shape of IEANTN's formalization.yaml.
+# See docs/NODE_LIST.md for the plain-language list of all nodes.
+
+node:
+  id: TwinLift.v1
+  family: TwinLift
+  version: v1
+  order: 137
+  kind: paper
+  status: active
+  group: patterns
+  title: "every viable twin position survives the next wheel"
+  description: >-
+    Freeze any set of wheels and take a position on their combined cycle where a
+    twin pair is not blocked. Adding the next wheel q (a prime of at least 5 not
+    dividing the cycle length) splits that position into q copies, one for each
+    turn of the frozen cycle; exactly two copies are blocked on the new wheel and
+    exactly q - 2 stay viable. Since q - 2 is at least 3, no viable twin position
+    ever dies out, at any level: patterns nest inside patterns forever. This is
+    the local half only; it does not show that a viable position lands on a
+    number whose larger wheels are also clear, so it does not by itself give
+    infinitely many twin primes. The fact behind it is the Chinese Remainder
+    Theorem with the twin factor q - 2 of Brun and Hardy-Littlewood; stating it
+    as the lift of one frozen position to the next wheel is this network's.
+  improves: >-
+    SurvivorCount counts the twin survivors of a whole cycle as a product of
+    (p - 2) factors; this node follows a single frozen position up one wheel and
+    shows exactly which two of its copies the new wheel removes.
+
+conclusions:
+  - id: twin_lift_two_blocked
+    declaration: RNS.TwinLift.twin_lift_two_blocked
+    summary: "Of the q copies of a frozen position, the new wheel q blocks the twin pair at exactly two, and they are different copies."
+    imports: []
+    imports_status: none
+    justifications:
+      - id: lean-proof
+        kind: lean-draft
+        solution: RNSSolutions/TwinLift.lean
+        declaration: RNS.TwinLift.twin_lift_two_blocked_holds
+        note: "Lean proof written 2026-12-09; awaiting the GitHub build."
+    designated: lean-proof
+  - id: twin_lift_count
+    declaration: RNS.TwinLift.twin_lift_count
+    summary: "Exactly q - 2 of the q copies stay viable for the twin pair on the new wheel."
+    imports: []
+    imports_status: none
+    justifications:
+      - id: lean-proof
+        kind: lean-draft
+        solution: RNSSolutions/TwinLift.lean
+        declaration: RNS.TwinLift.twin_lift_count_holds
+        note: "Lean proof written 2026-12-09; awaiting the GitHub build."
+    designated: lean-proof
+
+sources:
+  - title: "Chinese remainder theorem (Wikipedia)"
+    url: "https://en.wikipedia.org/wiki/Chinese_remainder_theorem"
+    relationship: "the q copies of a frozen position meet every reading of the new wheel exactly once"
+  - title: "Twin prime constant (Wikipedia, Twin prime: First Hardy-Littlewood conjecture)"
+    url: "https://en.wikipedia.org/wiki/Twin_prime#First_Hardy%E2%80%93Littlewood_conjecture"
+    relationship: "the local factor (p - 2) for twin pairs on each wheel, classical (Brun 1919; Hardy and Littlewood 1923); the single-position lift is stated here"
+related:
+  - node: SurvivorCount
+    note: "the same (p - 2) twin factor, counted over a whole cycle instead of one lifted position"
+  - node: TraversalOrder
+    note: "the same copies r + k M, seen as the rotating wheel's star; here the two blocked readings are named"
+  - node: Admissibility
+    note: "a viable twin position exists at every level because the twin pattern is admissible"
+  - node: HardyLittlewood
+    note: "the open statement that viable twin positions land on twin primes infinitely often; this node is only the local half"
