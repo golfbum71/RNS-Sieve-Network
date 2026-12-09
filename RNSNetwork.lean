@@ -116,3 +116,4 @@ import RNSNetwork.Nodes.DenseDivisibility.Conclusions
 import RNSNetwork.Nodes.LargestGap.Conclusions
 import RNSNetwork.Nodes.TwinLift.Conclusions
 import RNSNetwork.Nodes.TwinIndexForms.Conclusions
+import RNSNetwork.Nodes.FermatMersenneWheels.Conclusions
