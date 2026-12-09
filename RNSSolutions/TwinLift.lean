@@ -78,7 +78,7 @@ theorem twin_lift_two_blocked_holds : twin_lift_two_blocked := by
       simp only [ha, hb, mul_assoc, hinv, mul_one] at this
       exact this
     apply h2
-    linear_combination -this
+    linear_combination this
   refine ⟨a.val, b.val, ZMod.val_lt a, ZMod.val_lt b, hab, ?_⟩
   intro k hk
   rw [key1 k hk, key2 k hk]
@@ -94,9 +94,11 @@ theorem twin_lift_count_holds : twin_lift_count := by
     constructor
     · rintro ⟨hk, h⟩
       exact (hiff k hk).mp h
-    · rintro (rfl | rfl)
-      · exact ⟨h0, (hiff k₀ h0).mpr (Or.inl rfl)⟩
-      · exact ⟨h1, (hiff k₁ h1).mpr (Or.inr rfl)⟩
+    · rintro (h | h)
+      · rw [h]
+        exact ⟨h0, (hiff k₀ h0).mpr (Or.inl rfl)⟩
+      · rw [h]
+        exact ⟨h1, (hiff k₁ h1).mpr (Or.inr rfl)⟩
   have hcard := Finset.card_filter_add_card_filter_not (s := Finset.range q)
     (fun k => q ∣ r + k * M ∨ q ∣ r + k * M + 2)
   rw [hbad, Finset.card_pair hne, Finset.card_range] at hcard
