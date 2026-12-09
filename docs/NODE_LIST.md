@@ -1624,3 +1624,10 @@ With every wheel frozen but one, the surviving positions are evenly spaced, one 
 - Lean: `traversal_stride`, `traversal_monotone`, `traversal_covers`, `traversal_winding` (`RNSSolutions/TraversalOrder.lean`)
 - Rests on: nothing (related: `UniformSubdivision`, `Sawtooth`, `WheelOrder`)
 - Status: Done. Built on GitHub, standard axioms only (2026-12-08).
+
+### 140. `LottPonagandla` — polynomial progressions in the generalized twin primes (cited)
+Lott and Ponagandla (2025), Corollary 1.2: there is one gap b ≤ 246 such that, for every finite list of integer polynomials vanishing at 0, some x, y make every x + P(y) and every x + P(y) + b prime; the gap is chosen before the polynomials. Their proof freezes the small wheels (the W-trick): it starts on a position of the small wheels' cycle that blocks neither n nor n + b and steps by multiples of that cycle, so the frozen wheels stay put; the larger wheels are handled by averaging (Maynard's sieve weights and transference), not wheel by wheel. Cited, not proved in Lean.
+- Sources: [Lott and Ponagandla, arXiv:2505.17375](https://arxiv.org/abs/2505.17375), Corollary 1.2; [Lott, Magyar, Petridis, Pintz, arXiv:2504.14424](https://arxiv.org/abs/2504.14424) (transference)
+- Lean: `lott_ponagandla_statement` (cited)
+- Rests on: nothing in Lean (related: `TwinLift`, `PolynomialPatterns`, `LevelOfDistribution`)
+- Status: Cited.

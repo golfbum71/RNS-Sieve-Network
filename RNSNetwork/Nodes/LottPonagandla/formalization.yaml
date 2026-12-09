@@ -1,0 +1,57 @@
+# Node metadata, following the shape of IEANTN's formalization.yaml.
+# Added 2026-12-09 (cited). See docs/NODE_LIST.md.
+
+node:
+  id: LottPonagandla.v1
+  family: LottPonagandla
+  version: v1
+  order: 140
+  kind: paper
+  status: active
+  group: patterns
+  title: "polynomial progressions in the generalized twin primes (cited)"
+  description: >-
+    Lott and Ponagandla (2025): there is one gap b of at most 246 such that, for every
+    finite list of integer polynomials vanishing at 0, some x, y make every x + P(y)
+    and every x + P(y) + b prime; the gap is chosen before the polynomials. Their proof
+    freezes the small wheels (the W-trick): it starts on a position of the small wheels'
+    cycle that blocks neither n nor n + b and steps by multiples of that cycle, so the
+    frozen wheels stay put; the larger wheels are handled by averaging (Maynard's sieve
+    weights and transference), not wheel by wheel. Cited, not proved in Lean. It extends
+    Pintz's arithmetic-progression result and Tao and Ziegler's polynomial progressions
+    in the primes.
+
+conclusions:
+  - id: lott_ponagandla_statement
+    declaration: RNS.LottPonagandla.lott_ponagandla_statement
+    summary: "Some gap b from 1 to 246 works for every finite list of integer polynomials vanishing at 0: all x + P(y) and x + P(y) + b are prime for some x, y (cited)."
+    imports: []
+    imports_status: none
+    justifications:
+      - id: paper
+        kind: literature
+        source: "A. Lott and N. R. Ponagandla, Polynomial progressions in the generalized twin primes, arXiv:2505.17375 (2025, revised 2026)"
+        locator: "Corollary 1.2"
+        note: "Published preprint, cited. Not reproduced in Lean: there is no proof file and no sorry."
+    designated: paper
+
+sources:
+  - title: "Polynomial progressions in the generalized twin primes"
+    authors: ["Andrew Lott", "Nagendar Reddy Ponagandla"]
+    type: "paper"
+    id: "arXiv:2505.17375"
+    url: "https://arxiv.org/abs/2505.17375"
+    relationship: "Corollary 1.2, cited (not proved in Lean)"
+  - title: "Polynomial configurations in dense subsets of the prime lattice"
+    authors: ["Andrew Lott", "Ákos Magyar", "Giorgis Petridis", "János Pintz"]
+    type: "paper"
+    id: "arXiv:2504.14424"
+    url: "https://arxiv.org/abs/2504.14424"
+    relationship: "the transference theorem the paper uses"
+related:
+  - node: TwinLift
+    note: "the frozen-wheel step their W-trick uses; the paper replaces wheel-by-wheel tracking of the larger wheels with averaging"
+  - node: PolynomialPatterns
+    note: "polynomial patterns and Bateman-Horn in the network; this node is a proved polynomial-progression result"
+  - node: LevelOfDistribution
+    note: "Maynard and Polymath's bounded gaps, the source of the bound 246"
