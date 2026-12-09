@@ -1,0 +1,97 @@
+# Node metadata, following the shape of IEANTN's formalization.yaml.
+# See docs/NODE_LIST.md for the plain-language list of all nodes.
+
+node:
+  id: TwinIndexForms.v1
+  family: TwinIndexForms
+  version: v1
+  order: 138
+  kind: paper
+  status: active
+  group: foundations
+  title: "the twin index and the forms 6xy ± x ± y"
+  description: >-
+    Writing numbers on a cycle as a turn count and a balanced remainder, a product
+    carries in its turn count: (x a + a1)(x b + b1) = x (x a b + a b1 + b a1) + a1 b1.
+    With the cycle of 6 and remainders plus or minus 1 this says exactly where a
+    product of two 6n±1 numbers lands, so the index m of the pair 6m - 1, 6m + 1 is
+    a twin index exactly when m is of none of the forms 6xy + x + y, 6xy - x - y,
+    6xy + x - y (x, y at least 1), and the twin prime conjecture is equivalent to
+    infinitely many indices avoiding all three. The characterization is Jon Perry's
+    (OEIS A002822, 2002), rediscovered by F. Balestrieri (2011), whose Theorem 1.1
+    is the equivalence proved here. The balanced-remainder multiplication rule is a
+    standard identity, found independently by Geoffrey Fischer in building the 6n±1
+    framework; reading it as the index doing the carrying is this network's. The
+    equivalence restates the conjecture; it does not prove it.
+  improves: >-
+    ColumnStructure shows each column product lands in a column; this node names the
+    index it lands at and turns that into an exact test for twin indices.
+
+conclusions:
+  - id: balanced_product
+    declaration: RNS.TwinIndexForms.balanced_product
+    summary: "For any cycle length, the product's turn count is x a b + a b1 + b a1 and its remainder a1 b1."
+    imports: []
+    imports_status: none
+    justifications:
+      - id: lean-proof
+        kind: lean-draft
+        solution: RNSSolutions/TwinIndexForms.lean
+        declaration: RNS.TwinIndexForms.balanced_product_holds
+        note: "Lean proof written 2026-12-09; awaiting the GitHub build."
+    designated: lean-proof
+  - id: twin_index_iff
+    declaration: RNS.TwinIndexForms.twin_index_iff
+    summary: "For m from 1 on, 6m - 1 and 6m + 1 are both prime exactly when m is of none of the forms 6xy + x + y, 6xy - x - y, 6xy + x - y."
+    imports: []
+    imports_status: none
+    justifications:
+      - id: lean-proof
+        kind: lean-draft
+        solution: RNSSolutions/TwinIndexForms.lean
+        declaration: RNS.TwinIndexForms.twin_index_iff_holds
+        note: "Lean proof written 2026-12-09; awaiting the GitHub build."
+    designated: lean-proof
+  - id: twin_conjecture_iff
+    declaration: RNS.TwinIndexForms.twin_conjecture_iff
+    summary: "The twin prime conjecture holds exactly when infinitely many indices avoid all three forms (Balestrieri, Theorem 1.1)."
+    imports: []
+    imports_status: none
+    justifications:
+      - id: lean-proof
+        kind: lean-draft
+        solution: RNSSolutions/TwinIndexForms.lean
+        declaration: RNS.TwinIndexForms.twin_conjecture_iff_holds
+        note: "Lean proof written 2026-12-09; awaiting the GitHub build."
+    designated: lean-proof
+
+open_statements:
+  - id: twin_prime_conjecture
+    summary: "Twin primes exist beyond every bound."
+  - id: infinitely_many_free_indices
+    summary: "Indices avoiding all three forms exist beyond every bound."
+
+sources:
+  - title: "OEIS A002822, Numbers m such that 6m-1, 6m+1 are twin primes (comment by Jon Perry, 2002)"
+    authors: ["Jon Perry"]
+    url: "https://oeis.org/A002822"
+    relationship: "the characterization of twin indices by the forms 6ab ± a ± b, proved here as twin_index_iff"
+  - title: "An equivalent problem to the Twin Prime Conjecture"
+    authors: ["Francesco Balestrieri"]
+    type: "paper"
+    id: "arXiv:1106.6050"
+    url: "https://arxiv.org/abs/1106.6050"
+    relationship: "Theorem 1.1, proved here as twin_conjecture_iff"
+  - title: "OEIS A067611, Numbers of the form 6xy ± x ± y"
+    url: "https://oeis.org/A067611"
+    relationship: "the complementary set: indices where 6n - 1 or 6n + 1 is composite"
+  - title: "Modular arithmetic (Wikipedia)"
+    url: "https://en.wikipedia.org/wiki/Modular_arithmetic"
+    relationship: "the balanced-remainder product is the standard rule that remainders multiply, with the quotient carried"
+related:
+  - node: ColumnStructure
+    note: "the same four column products; its proof uses the same index witnesses, which this node states and inverts"
+  - node: TwinLift
+    note: "for each fixed x the form 6xy + x + y runs through one wheel's blockers in index space, one turn of that wheel per step of y"
+  - node: HardyLittlewood
+    note: "the twin prime conjecture restated here in index form"
