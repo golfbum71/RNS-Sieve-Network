@@ -1624,3 +1624,10 @@ With every wheel frozen but one, the surviving positions are evenly spaced, one 
 - Lean: `traversal_stride`, `traversal_monotone`, `traversal_covers`, `traversal_winding` (`RNSSolutions/TraversalOrder.lean`)
 - Rests on: nothing (related: `UniformSubdivision`, `Sawtooth`, `WheelOrder`)
 - Status: Done. Built on GitHub, standard axioms only (2026-12-08).
+
+### 137. `TwinLift` — every viable twin position survives the next wheel
+Freeze any set of wheels and take a position on their combined cycle where a twin pair is not blocked. Adding the next wheel q (a prime from 5 up, not dividing the cycle length) splits that position into q copies, one per turn of the frozen cycle; exactly two copies are blocked on the new wheel (one for each number of the pair) and exactly q − 2 stay viable. Since q − 2 is at least 3, no viable twin position ever dies out: patterns nest inside patterns forever. Local half only: it does not show a viable position lands on a number whose larger wheels are clear, so it does not by itself give infinitely many twin primes.
+- Sources: [Chinese remainder theorem](https://en.wikipedia.org/wiki/Chinese_remainder_theorem); the twin factor p − 2 is classical (Brun 1919; Hardy and Littlewood 1923). The single-position lift is stated here.
+- Lean: `twin_lift_two_blocked`, `twin_lift_count` (`RNSSolutions/TwinLift.lean`)
+- Rests on: nothing (related: `SurvivorCount`, `TraversalOrder`, `Admissibility`, `HardyLittlewood`)
+- Status: Lean draft, awaiting the GitHub build.
