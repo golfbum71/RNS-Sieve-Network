@@ -136,5 +136,9 @@
 | 133 | [`BrocardPhases`](BrocardPhases.md) | what the square start fixes in a Brocard window, and the exact error term | proved in Lean |
 | 134 | [`AlpogeRH`](AlpogeRH.md) | the Riemann hypothesis (Alpöge, 2026, Lean) | proved in Lean |
 | 135 | [`PrimeGapCMS`](PrimeGapCMS.md) | a prime within 22/25 of the square root times the log (cited) | cited from a published paper; not proved in Lean |
+| 137 | [`TwinLift`](TwinLift.md) | every viable twin position survives the next wheel | proved in Lean |
+| 138 | [`TwinIndexForms`](TwinIndexForms.md) | the twin index and the forms 6xy ± x ± y | proved in Lean |
+| 139 | [`FermatMersenneWheels`](FermatMersenneWheels.md) | Fermat and Mersenne numbers on the wheels | proved in Lean |
+| 140 | [`LottPonagandla`](LottPonagandla.md) | polynomial progressions in the generalized twin primes (cited) | cited from a published paper; not proved in Lean |
 
 See [`GRAPH.md`](../../GRAPH.md) for the diagrams.
