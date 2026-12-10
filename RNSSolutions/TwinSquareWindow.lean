@@ -31,14 +31,14 @@ theorem open_below_next_square_step
   rintro p q n ⟨hq, hpq, hgap⟩ hn2 hpn hnq hopen
   rw [h_shield n n hn2 le_rfl]
   rintro ⟨w, hw, hwn, _, hwle⟩
-  rcases le_or_lt w p with h | h
-  · exact hopen w hw h hwn
+  rcases Nat.lt_or_ge p w with h | h
   · have hwq : q ≤ w := by
       by_contra hc
       exact hgap w h (by omega) hw
     have h1 : w * w ≤ n := Nat.le_sqrt.mp hwle
     have h2 : q * q ≤ w * w := Nat.mul_le_mul hwq hwq
     omega
+  · exact hopen w hw h hwn
 
 theorem twin_window_iff_step
     (h_shield : RNS.SquareRootShield.square_root_shield) : twin_window_iff := by
@@ -72,7 +72,8 @@ theorem twin_window_iff_step
       have hqle : q ≤ t + 2 := by
         have : q ≤ q * q := Nat.le_mul_self q
         omega
-      have := Nat.le_findGreatest hqle ⟨hqspec.2, by omega⟩
+      have hPq : P q := ⟨hqspec.2, by omega⟩
+      have := Nat.le_findGreatest hqle hPq
       omega
     have hp2 : 2 ≤ p := hp.two_le
     have hpp2 : 2 * p ≤ p * p := Nat.mul_le_mul_right p hp2
