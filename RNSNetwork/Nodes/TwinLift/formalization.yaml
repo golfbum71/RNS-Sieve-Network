@@ -35,10 +35,10 @@ conclusions:
     imports_status: none
     justifications:
       - id: lean-proof
-        kind: lean-draft
+        kind: lean-noncompliant
         solution: RNSSolutions/TwinLift.lean
         declaration: RNS.TwinLift.twin_lift_two_blocked_holds
-        note: "Lean proof written 2026-12-09; awaiting the GitHub build."
+        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-09). Recorded as noncompliant only because no Comparator receipt exists yet."
     designated: lean-proof
   - id: twin_lift_count
     declaration: RNS.TwinLift.twin_lift_count
@@ -47,10 +47,10 @@ conclusions:
     imports_status: none
     justifications:
       - id: lean-proof
-        kind: lean-draft
+        kind: lean-noncompliant
         solution: RNSSolutions/TwinLift.lean
         declaration: RNS.TwinLift.twin_lift_count_holds
-        note: "Lean proof written 2026-12-09; awaiting the GitHub build."
+        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-09). Recorded as noncompliant only because no Comparator receipt exists yet."
     designated: lean-proof
 
 sources:

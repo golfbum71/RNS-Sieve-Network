@@ -35,10 +35,10 @@ conclusions:
     imports_status: none
     justifications:
       - id: lean-proof
-        kind: lean-draft
+        kind: lean-noncompliant
         solution: RNSSolutions/TwinIndexForms.lean
         declaration: RNS.TwinIndexForms.balanced_product_holds
-        note: "Lean proof written 2026-12-09; awaiting the GitHub build."
+        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-09). Recorded as noncompliant only because no Comparator receipt exists yet."
     designated: lean-proof
   - id: twin_index_iff
     declaration: RNS.TwinIndexForms.twin_index_iff
@@ -47,10 +47,10 @@ conclusions:
     imports_status: none
     justifications:
       - id: lean-proof
-        kind: lean-draft
+        kind: lean-noncompliant
         solution: RNSSolutions/TwinIndexForms.lean
         declaration: RNS.TwinIndexForms.twin_index_iff_holds
-        note: "Lean proof written 2026-12-09; awaiting the GitHub build."
+        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-09). Recorded as noncompliant only because no Comparator receipt exists yet."
     designated: lean-proof
   - id: twin_conjecture_iff
     declaration: RNS.TwinIndexForms.twin_conjecture_iff
@@ -59,10 +59,10 @@ conclusions:
     imports_status: none
     justifications:
       - id: lean-proof
-        kind: lean-draft
+        kind: lean-noncompliant
         solution: RNSSolutions/TwinIndexForms.lean
         declaration: RNS.TwinIndexForms.twin_conjecture_iff_holds
-        note: "Lean proof written 2026-12-09; awaiting the GitHub build."
+        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-09). Recorded as noncompliant only because no Comparator receipt exists yet."
     designated: lean-proof
 
 open_statements:
