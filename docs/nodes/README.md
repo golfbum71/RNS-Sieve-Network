@@ -140,5 +140,6 @@
 | 138 | [`TwinIndexForms`](TwinIndexForms.md) | the twin index and the forms 6xy ± x ± y | proved in Lean |
 | 139 | [`FermatMersenneWheels`](FermatMersenneWheels.md) | Fermat and Mersenne numbers on the wheels | proved in Lean |
 | 140 | [`LottPonagandla`](LottPonagandla.md) | polynomial progressions in the generalized twin primes (cited) | cited from a published paper; not proved in Lean |
+| 141 | [`TwinSquareWindow`](TwinSquareWindow.md) | twin primes as open pairs below the next prime's square | proved in Lean |
 
 See [`GRAPH.md`](../../GRAPH.md) for the diagrams.

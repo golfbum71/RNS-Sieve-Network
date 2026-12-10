@@ -1653,4 +1653,4 @@ Freeze the wheels up to a prime p and let q be the next prime. Between p and q²
 - Sources: [Sieve of Eratosthenes](https://en.wikipedia.org/wiki/Sieve_of_Eratosthenes); [Bertrand's postulate](https://en.wikipedia.org/wiki/Bertrand%27s_postulate) (used in the proof)
 - Lean: `open_below_next_square`, `twin_window_iff` (steps, assembled); open statement `twin_prime_conjecture`
 - Rests on: `SquareRootShield` (`square_root_shield`) (related: `BirdseySchay`, `TwinLift`, `TwinIndexForms`, `HardyLittlewood`)
-- Status: Lean draft, awaiting the GitHub build.
+- Status: Done. Built on GitHub, standard axioms only (2026-12-10).

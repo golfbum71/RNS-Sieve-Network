@@ -35,11 +35,11 @@ conclusions:
     imports_status: identified
     justifications:
       - id: lean-proof
-        kind: lean-draft
+        kind: lean-noncompliant
         solution: RNSSolutions/TwinSquareWindow.lean
         declaration: RNS.TwinSquareWindow.open_below_next_square_step
         assembled: RNSSolutions/Assemble.lean (RNS.TwinSquareWindow.open_below_next_square_holds)
-        note: "Lean proof of the step written 2026-12-09; awaiting the GitHub build."
+        note: "Lean proof of the step from the imported claim, taken as a named hypothesis; assembled and checked by `lake build RNSSolutions` (standard axioms only, 2026-12-10). Recorded as noncompliant only because no Comparator receipt exists yet."
     designated: lean-proof
   - id: twin_window_iff
     declaration: RNS.TwinSquareWindow.twin_window_iff
@@ -49,11 +49,11 @@ conclusions:
     imports_status: identified
     justifications:
       - id: lean-proof
-        kind: lean-draft
+        kind: lean-noncompliant
         solution: RNSSolutions/TwinSquareWindow.lean
         declaration: RNS.TwinSquareWindow.twin_window_iff_step
         assembled: RNSSolutions/Assemble.lean (RNS.TwinSquareWindow.twin_window_iff_holds)
-        note: "Lean proof of the step written 2026-12-09; awaiting the GitHub build. Uses Bertrand's postulate from Mathlib."
+        note: "Lean proof of the step from the imported claim, taken as a named hypothesis; assembled and checked by `lake build RNSSolutions` (standard axioms only, 2026-12-10). Recorded as noncompliant only because no Comparator receipt exists yet. Uses Bertrand's postulate from Mathlib."
     designated: lean-proof
 
 open_statements:

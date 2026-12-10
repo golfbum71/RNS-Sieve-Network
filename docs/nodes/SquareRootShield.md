@@ -37,6 +37,7 @@ def square_root_shield : Prop :=
 ## Used by
 
 - [`ShieldCertificates`](ShieldCertificates.md)
+- [`TwinSquareWindow`](TwinSquareWindow.md)
 
 ## Files
 

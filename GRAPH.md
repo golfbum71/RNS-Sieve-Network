@@ -8,7 +8,7 @@ For each claim the network records what it says, what other claims it rests
 on, and how it is justified. You can read off what any result depends on
 without opening a single proof.
 
-**Where things stand:** 119 of 136 nodes are built, holding 453 claims: 444 proved in Lean and 9 cited from a published paper. They are joined by 229 arrows, each a Lean-checked step. Of the other 17 nodes, drawn dashed or purple, 6 are planned citations of published results; 8 are new work, stated or scoped but not yet proved; 3 are outside sources, proved in Lean in other projects and cited here.
+**Where things stand:** 120 of 137 nodes are built, holding 455 claims: 446 proved in Lean and 9 cited from a published paper. They are joined by 231 arrows, each a Lean-checked step. Of the other 17 nodes, drawn dashed or purple, 6 are planned citations of published results; 8 are new work, stated or scoped but not yet proved; 3 are outside sources, proved in Lean in other projects and cited here.
 
 ## How to read the graph
 
@@ -45,7 +45,7 @@ The families and how they lean on each other (thick arrow: a Lean-checked step c
 ```mermaid
 graph LR
   g1["<b>Foundations: wheels, cycles and columns</b><br/>21 built, 0 planned or outside"]
-  g2["<b>Patterns, admissibility and the Hardy-Littlewood constants</b><br/>18 built, 0 planned or outside"]
+  g2["<b>Patterns, admissibility and the Hardy-Littlewood constants</b><br/>19 built, 0 planned or outside"]
   g3["<b>How survivors spread across the cycle</b><br/>14 built, 0 planned or outside"]
   g4["<b>Gaps between survivors and between primes</b><br/>16 built, 5 planned or outside"]
   g5["<b>Sophie Germain primes</b><br/>5 built, 0 planned or outside"]
@@ -298,6 +298,10 @@ graph LR
     c141["rail_rule"]
     c142["distance_rule"]
   end
+  subgraph s33["141. TwinSquareWindow (in Patterns, admissibility and the Hardy-Littlewood constants)"]
+    c143["open_below_next_square"]
+    c144["twin_window_iff"]
+  end
   c2 ==> c4
   c2 ==> c6
   c6 ==> c124
@@ -351,6 +355,8 @@ graph LR
   c102 ==> c116
   c103 ==> c116
   c102 ==> c119
+  c3 ==> c143
+  c3 ==> c144
   classDef verified fill:#dafbe1,stroke:#1a7f37,color:#1f2328;
   classDef conditional_built fill:#dafbe1,stroke:#9a6700,color:#1f2328,stroke-width:2px;
   classDef cited_built fill:#ddf4ff,stroke:#0969da,color:#1f2328;
@@ -362,7 +368,7 @@ graph LR
   classDef external fill:#fbefff,stroke:#8250df,color:#1f2328;
   classDef openconj fill:#fff8c5,stroke:#9a6700,color:#1f2328;
   classDef stub fill:#f6f8fa,stroke:#d0d7de,color:#57606a;
-  class c1,c2,c3,c4,c5,c6,c7,c8,c9,c10,c11,c12,c13,c14,c15,c16,c17,c18,c19,c20,c21,c22,c23,c24,c25,c26,c27,c28,c29,c30,c31,c32,c33,c34,c35,c36,c37,c38,c39,c40,c41,c42,c43,c44,c45,c46,c47,c48,c49,c50,c51,c52,c53,c54,c55,c56,c57,c58,c59,c60,c61,c62,c63,c64,c65,c66,c67,c68,c69,c70,c71,c72,c73,c74,c75,c76,c77,c78,c79,c80,c81,c82,c83,c84,c85,c86,c87,c88,c89,c90,c91,c92,c93,c94,c95,c96,c97,c98,c99,c100,c101,c102,c103,c104,c105,c106,c107,c108,c109,c110,c111,c112,c113,c114,c115,c116,c117,c118,c119,c120,c121,c122,c123,c124,c125,c126,c127,c128,c129,c130,c131,c132,c133,c134,c135,c136,c137,c138,c139,c140,c141,c142 verified;
+  class c1,c2,c3,c4,c5,c6,c7,c8,c9,c10,c11,c12,c13,c14,c15,c16,c17,c18,c19,c20,c21,c22,c23,c24,c25,c26,c27,c28,c29,c30,c31,c32,c33,c34,c35,c36,c37,c38,c39,c40,c41,c42,c43,c44,c45,c46,c47,c48,c49,c50,c51,c52,c53,c54,c55,c56,c57,c58,c59,c60,c61,c62,c63,c64,c65,c66,c67,c68,c69,c70,c71,c72,c73,c74,c75,c76,c77,c78,c79,c80,c81,c82,c83,c84,c85,c86,c87,c88,c89,c90,c91,c92,c93,c94,c95,c96,c97,c98,c99,c100,c101,c102,c103,c104,c105,c106,c107,c108,c109,c110,c111,c112,c113,c114,c115,c116,c117,c118,c119,c120,c121,c122,c123,c124,c125,c126,c127,c128,c129,c130,c131,c132,c133,c134,c135,c136,c137,c138,c139,c140,c141,c142,c143,c144 verified;
   class p1 stub;
   click c1 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/Wheel6.md#prime_gt_three_is_candidate" _blank
   click c2 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/CRT.md#crt_map_bijective" _blank
@@ -507,11 +513,13 @@ graph LR
   click c120 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/TwinIndexForms.md#balanced_product" _blank
   click c121 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/TwinIndexForms.md#twin_index_iff" _blank
   click c122 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/TwinIndexForms.md#twin_conjecture_iff" _blank
+  click c143 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/TwinSquareWindow.md#open_below_next_square" _blank
+  click c144 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/TwinSquareWindow.md#twin_window_iff" _blank
 ```
 
 ### Patterns, admissibility and the Hardy-Littlewood constants
 
-Nodes: [`Admissibility`](docs/nodes/Admissibility.md), [`SingularSeries`](docs/nodes/SingularSeries.md), [`TwinConstant`](docs/nodes/TwinConstant.md), [`HardyLittlewood`](docs/nodes/HardyLittlewood.md), [`HensleyRichards`](docs/nodes/HensleyRichards.md), [`LinearForms`](docs/nodes/LinearForms.md), [`TwinShare`](docs/nodes/TwinShare.md), [`InadmissibleOccurrences`](docs/nodes/InadmissibleOccurrences.md), [`BirdseySchay`](docs/nodes/BirdseySchay.md), [`GallagherAverage`](docs/nodes/GallagherAverage.md), [`PrimeGapsBridge`](docs/nodes/PrimeGapsBridge.md), [`GapConstant`](docs/nodes/GapConstant.md), [`PolyaCutoff`](docs/nodes/PolyaCutoff.md), [`BadWheels`](docs/nodes/BadWheels.md), [`PolynomialPatterns`](docs/nodes/PolynomialPatterns.md), [`GallagherLocal`](docs/nodes/GallagherLocal.md), [`TwinLift`](docs/nodes/TwinLift.md), [`LottPonagandla`](docs/nodes/LottPonagandla.md).
+Nodes: [`Admissibility`](docs/nodes/Admissibility.md), [`SingularSeries`](docs/nodes/SingularSeries.md), [`TwinConstant`](docs/nodes/TwinConstant.md), [`HardyLittlewood`](docs/nodes/HardyLittlewood.md), [`HensleyRichards`](docs/nodes/HensleyRichards.md), [`LinearForms`](docs/nodes/LinearForms.md), [`TwinShare`](docs/nodes/TwinShare.md), [`InadmissibleOccurrences`](docs/nodes/InadmissibleOccurrences.md), [`BirdseySchay`](docs/nodes/BirdseySchay.md), [`GallagherAverage`](docs/nodes/GallagherAverage.md), [`PrimeGapsBridge`](docs/nodes/PrimeGapsBridge.md), [`GapConstant`](docs/nodes/GapConstant.md), [`PolyaCutoff`](docs/nodes/PolyaCutoff.md), [`BadWheels`](docs/nodes/BadWheels.md), [`PolynomialPatterns`](docs/nodes/PolynomialPatterns.md), [`GallagherLocal`](docs/nodes/GallagherLocal.md), [`TwinLift`](docs/nodes/TwinLift.md), [`LottPonagandla`](docs/nodes/LottPonagandla.md), [`TwinSquareWindow`](docs/nodes/TwinSquareWindow.md).
 
 ```mermaid
 graph LR
@@ -590,36 +598,43 @@ graph LR
   subgraph s18["<b>140. LottPonagandla — polynomial progressions in the generalized twin primes (cited)</b>"]
     c39["lott_ponagandla_statement"]
   end
-  subgraph s19["5. SurvivorCount (in Foundations)"]
-    c40["general_survivor_count"]
-    c41["twin_survivor_count"]
+  subgraph s19["<b>141. TwinSquareWindow — twin primes as open pairs below the next prime's square</b>"]
+    c40["open_below_next_square"]
+    c41["twin_window_iff"]
   end
-  subgraph s20["10. ShieldCertificates (in Foundations)"]
-    c42["ap_prime_run_forces_divisibility"]
-    c43["backward_ap_prime_run_forces_divisibility"]
+  subgraph s20["3. SquareRootShield (in Foundations)"]
+    c42["square_root_shield"]
   end
-  subgraph s21["41. PrimeNumberTheorem (in Survivor shares and analytic inputs)"]
-    c44["prime_number_theorem"]
+  subgraph s21["5. SurvivorCount (in Foundations)"]
+    c43["general_survivor_count"]
+    c44["twin_survivor_count"]
   end
-  subgraph s22["64. ShareAsymptotics (in Survivor shares and analytic inputs)"]
-    c45["twin_share_asymptotic"]
-    c46["twin_share_asymptotic_classical"]
-    c47["pattern_share_asymptotic"]
-    c48["survivor_share_asymptotic"]
+  subgraph s22["10. ShieldCertificates (in Foundations)"]
+    c45["ap_prime_run_forces_divisibility"]
+    c46["backward_ap_prime_run_forces_divisibility"]
   end
-  subgraph s23["75. PatternUpperBound (in Sieve methods)"]
-    c49["pattern_sieve_bound"]
-    c50["pattern_selberg_sum_lower"]
-    c51["pattern_count_le"]
+  subgraph s23["41. PrimeNumberTheorem (in Survivor shares and analytic inputs)"]
+    c47["prime_number_theorem"]
   end
-  subgraph s24["87. SelbergTwinRails (in Sieve methods)"]
+  subgraph s24["64. ShareAsymptotics (in Survivor shares and analytic inputs)"]
+    c48["twin_share_asymptotic"]
+    c49["twin_share_asymptotic_classical"]
+    c50["pattern_share_asymptotic"]
+    c51["survivor_share_asymptotic"]
+  end
+  subgraph s25["75. PatternUpperBound (in Sieve methods)"]
+    c52["pattern_sieve_bound"]
+    c53["pattern_selberg_sum_lower"]
+    c54["pattern_count_le"]
+  end
+  subgraph s26["87. SelbergTwinRails (in Sieve methods)"]
     p1["<i>proved in Lean</i>"]
   end
-  subgraph s25["76. GapPairs (in Gaps between survivors and between primes)"]
-    c52["gap_pair_bound_ford"]
+  subgraph s27["76. GapPairs (in Gaps between survivors and between primes)"]
+    c55["gap_pair_bound_ford"]
   end
-  subgraph s26["78. GermainReciprocals (in Sophie Germain primes)"]
-    c53["germain_count_le"]
+  subgraph s28["78. GermainReciprocals (in Sophie Germain primes)"]
+    c56["germain_count_le"]
   end
   o1{{"<i>open conjecture</i><br/>hardy_littlewood_conjecture"}}
   o2{{"<i>open conjecture</i><br/>HL_conjecture_A"}}
@@ -628,30 +643,30 @@ graph LR
   o5{{"<i>open conjecture</i><br/>birdsey_schay_heuristic"}}
   o6{{"<i>open conjecture</i><br/>sq_add_one_constant_converges"}}
   o7{{"<i>open conjecture</i><br/>bateman_horn_sq_add_one"}}
-  c40 ==> c8
+  c43 ==> c8
   c6 ==> c9
-  c4 ==> c42
-  c4 ==> c43
+  c4 ==> c45
+  c4 ==> c46
   c7 ==> c10
   c2 ==> c10
   o1 -.-> c10
   o2 -.-> c11
   o3 -.-> c11
   o4 -.-> c13
-  c41 ==> c14
-  c40 ==> c14
-  c14 ==> c45
-  c15 ==> c45
-  c14 ==> c46
-  c15 ==> c46
-  c8 ==> c47
-  c6 ==> c47
+  c44 ==> c14
+  c43 ==> c14
+  c14 ==> c48
+  c15 ==> c48
+  c14 ==> c49
+  c15 ==> c49
+  c8 ==> c50
+  c6 ==> c50
   c14 ==> c18
-  c48 ==> c18
-  c46 ==> c18
-  c44 ==> c19
+  c51 ==> c18
+  c49 ==> c18
+  c47 ==> c19
   c18 ==> c20
-  c44 ==> c20
+  c47 ==> c20
   c9 ==> c20
   c7 ==> c20
   c2 ==> c20
@@ -666,18 +681,20 @@ graph LR
   c9 ==> c25
   c6 ==> c26
   c6 ==> c27
-  c47 ==> c28
-  c29 ==> c49
-  c29 ==> c50
-  c30 ==> c50
-  c29 ==> c51
-  s3 -.-> s24
+  c50 ==> c28
   c29 ==> c52
-  c30 ==> c52
   c29 ==> c53
   c30 ==> c53
+  c29 ==> c54
+  s3 -.-> s26
+  c29 ==> c55
+  c30 ==> c55
+  c29 ==> c56
+  c30 ==> c56
   o6 -.-> c35
   o7 -.-> c35
+  c42 ==> c40
+  c42 ==> c41
   classDef verified fill:#dafbe1,stroke:#1a7f37,color:#1f2328;
   classDef conditional_built fill:#dafbe1,stroke:#9a6700,color:#1f2328,stroke-width:2px;
   classDef cited_built fill:#ddf4ff,stroke:#0969da,color:#1f2328;
@@ -689,24 +706,25 @@ graph LR
   classDef external fill:#fbefff,stroke:#8250df,color:#1f2328;
   classDef openconj fill:#fff8c5,stroke:#9a6700,color:#1f2328;
   classDef stub fill:#f6f8fa,stroke:#d0d7de,color:#57606a;
-  class c1,c2,c3,c4,c5,c6,c7,c8,c9,c12,c14,c15,c16,c17,c18,c19,c23,c24,c25,c26,c27,c28,c29,c30,c31,c32,c33,c34,c36,c37,c38,c40,c41,c42,c43,c44,c45,c46,c47,c48,c49,c50,c51,c52,c53 verified;
+  class c1,c2,c3,c4,c5,c6,c7,c8,c9,c12,c14,c15,c16,c17,c18,c19,c23,c24,c25,c26,c27,c28,c29,c30,c31,c32,c33,c34,c36,c37,c38,c40,c41,c42,c43,c44,c45,c46,c47,c48,c49,c50,c51,c52,c53,c54,c55,c56 verified;
   class c10,c11,c13,c20,c21,c35 conditional_built;
   class c22,c39 cited_built;
   class p1 stub;
   class o1,o2,o3,o4,o5,o6,o7 openconj;
+  click c42 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/SquareRootShield.md#square_root_shield" _blank
   click c1 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/Admissibility.md#admissible_of_large_primes" _blank
   click c2 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/Admissibility.md#zero_two_admissible" _blank
   click c3 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/Admissibility.md#zero_two_four_not_admissible" _blank
   click c4 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/Admissibility.md#ap_offsets_admissible_iff" _blank
-  click c40 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/SurvivorCount.md#general_survivor_count" _blank
-  click c41 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/SurvivorCount.md#twin_survivor_count" _blank
+  click c43 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/SurvivorCount.md#general_survivor_count" _blank
+  click c44 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/SurvivorCount.md#twin_survivor_count" _blank
   click c5 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/SingularSeries.md#delta_bound" _blank
   click c6 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/SingularSeries.md#factor_multipliable" _blank
   click c7 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/SingularSeries.md#hardy_littlewood_constant_pos" _blank
   click c8 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/SingularSeries.md#local_density_factorization" _blank
   click c9 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/TwinConstant.md#twin_prime_constant_eq_classical" _blank
-  click c42 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/ShieldCertificates.md#ap_prime_run_forces_divisibility" _blank
-  click c43 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/ShieldCertificates.md#backward_ap_prime_run_forces_divisibility" _blank
+  click c45 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/ShieldCertificates.md#ap_prime_run_forces_divisibility" _blank
+  click c46 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/ShieldCertificates.md#backward_ap_prime_run_forces_divisibility" _blank
   click c10 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/HardyLittlewood.md#twin_prime_conjecture_implies_infinite_twin_primes" _blank
   click c11 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/HensleyRichards.md#hl_a_and_b_incompatible" _blank
   click c12 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/LinearForms.md#sophiegermainsystem_admissible" _blank
@@ -715,11 +733,11 @@ graph LR
   click c15 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/TwinShare.md#twin_share_split" _blank
   click c16 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/InadmissibleOccurrences.md#inadmissible_occurrence_contains_prime" _blank
   click c17 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/InadmissibleOccurrences.md#gap_block_24242_unique" _blank
-  click c44 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/PrimeNumberTheorem.md#prime_number_theorem" _blank
-  click c45 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/ShareAsymptotics.md#twin_share_asymptotic" _blank
-  click c46 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/ShareAsymptotics.md#twin_share_asymptotic_classical" _blank
-  click c47 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/ShareAsymptotics.md#pattern_share_asymptotic" _blank
-  click c48 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/ShareAsymptotics.md#survivor_share_asymptotic" _blank
+  click c47 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/PrimeNumberTheorem.md#prime_number_theorem" _blank
+  click c48 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/ShareAsymptotics.md#twin_share_asymptotic" _blank
+  click c49 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/ShareAsymptotics.md#twin_share_asymptotic_classical" _blank
+  click c50 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/ShareAsymptotics.md#pattern_share_asymptotic" _blank
+  click c51 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/ShareAsymptotics.md#survivor_share_asymptotic" _blank
   click c18 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/BirdseySchay.md#corrected_share_limit" _blank
   click c19 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/BirdseySchay.md#next_prime_ratio" _blank
   click c20 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/BirdseySchay.md#twin_count_at_squares" _blank
@@ -735,12 +753,12 @@ graph LR
   click c30 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/BadWheels.md#blocked_eq_card_iff" _blank
   click c31 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/BadWheels.md#twin_columns_bad_wheels" _blank
   click c32 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/BadWheels.md#divisors_pairwise_coprime" _blank
-  click c49 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/PatternUpperBound.md#pattern_sieve_bound" _blank
-  click c50 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/PatternUpperBound.md#pattern_selberg_sum_lower" _blank
-  click c51 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/PatternUpperBound.md#pattern_count_le" _blank
+  click c52 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/PatternUpperBound.md#pattern_sieve_bound" _blank
+  click c53 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/PatternUpperBound.md#pattern_selberg_sum_lower" _blank
+  click c54 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/PatternUpperBound.md#pattern_count_le" _blank
   click p1 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/SelbergTwinRails.md" _blank
-  click c52 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/GapPairs.md#gap_pair_bound_ford" _blank
-  click c53 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/GermainReciprocals.md#germain_count_le" _blank
+  click c55 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/GapPairs.md#gap_pair_bound_ford" _blank
+  click c56 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/GermainReciprocals.md#germain_count_le" _blank
   click c33 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/PolynomialPatterns.md#poly_admissible_iff" _blank
   click c34 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/PolynomialPatterns.md#sq_add_one_admissible" _blank
   click c35 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/PolynomialPatterns.md#landau_of_bateman_horn" _blank
@@ -748,6 +766,8 @@ graph LR
   click c37 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/TwinLift.md#twin_lift_two_blocked" _blank
   click c38 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/TwinLift.md#twin_lift_count" _blank
   click c39 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/LottPonagandla.md#lott_ponagandla_statement" _blank
+  click c40 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/TwinSquareWindow.md#open_below_next_square" _blank
+  click c41 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/TwinSquareWindow.md#twin_window_iff" _blank
 ```
 
 ### How survivors spread across the cycle
@@ -2837,6 +2857,10 @@ The results nothing else builds on, each with everything beneath it.
 - [`FermatMersenneWheels.mersenne_wheel_form`](docs/nodes/FermatMersenneWheels.md#mersenne_wheel_form) — proved in Lean
 - [`FermatMersenneWheels.euler_lagrange_block`](docs/nodes/FermatMersenneWheels.md#euler_lagrange_block) — proved in Lean
 - [`LottPonagandla.lott_ponagandla_statement`](docs/nodes/LottPonagandla.md#lott_ponagandla_statement) — cited
+- [`TwinSquareWindow.open_below_next_square`](docs/nodes/TwinSquareWindow.md#open_below_next_square) — proved in Lean
+  - [`SquareRootShield.square_root_shield`](docs/nodes/SquareRootShield.md#square_root_shield) — proved in Lean
+- [`TwinSquareWindow.twin_window_iff`](docs/nodes/TwinSquareWindow.md#twin_window_iff) — proved in Lean
+  - [`SquareRootShield.square_root_shield`](docs/nodes/SquareRootShield.md#square_root_shield) — proved in Lean
 
 ## What the network takes on trust
 
@@ -3327,6 +3351,9 @@ Nodes that apply the RNS to published work: proven results, cited theorems, or s
 - [`LottPonagandla`](docs/nodes/LottPonagandla.md)
   - Andrew Lott, Nagendar Reddy Ponagandla, [Polynomial progressions in the generalized twin primes](https://arxiv.org/abs/2505.17375) — Corollary 1.2, cited (not proved in Lean)
   - Andrew Lott, Ákos Magyar, Giorgis Petridis, János Pintz, [Polynomial configurations in dense subsets of the prime lattice](https://arxiv.org/abs/2504.14424) — the transference theorem the paper uses
+- [`TwinSquareWindow`](docs/nodes/TwinSquareWindow.md)
+  - [Sieve of Eratosthenes (Wikipedia)](https://en.wikipedia.org/wiki/Sieve_of_Eratosthenes) — numbers below the next prime's square left by the primes up to p are prime; the equivalence with the twin prime conjecture is an elementary consequence, stated here (no published source found)
+  - [Bertrand's postulate (Wikipedia)](https://en.wikipedia.org/wiki/Bertrand%27s_postulate) — used to show the chosen p grows past every bound (Mathlib's Nat.exists_prime_lt_and_le_two_mul)
 
 ## Node index
 
@@ -3468,3 +3495,4 @@ Nodes that apply the RNS to published work: proven results, cited theorems, or s
 | 138 | [`TwinIndexForms`](docs/nodes/TwinIndexForms.md) | the twin index and the forms 6xy ± x ± y | proved in Lean |
 | 139 | [`FermatMersenneWheels`](docs/nodes/FermatMersenneWheels.md) | Fermat and Mersenne numbers on the wheels | proved in Lean |
 | 140 | [`LottPonagandla`](docs/nodes/LottPonagandla.md) | polynomial progressions in the generalized twin primes (cited) | cited from a published paper; not proved in Lean |
+| 141 | [`TwinSquareWindow`](docs/nodes/TwinSquareWindow.md) | twin primes as open pairs below the next prime's square | proved in Lean |
