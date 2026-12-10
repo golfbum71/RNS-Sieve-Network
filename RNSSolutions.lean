@@ -110,3 +110,4 @@ import RNSSolutions.LargestGap
 import RNSSolutions.TwinLift
 import RNSSolutions.TwinIndexForms
 import RNSSolutions.FermatMersenneWheels
+import RNSSolutions.TwinSquareWindow

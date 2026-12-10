@@ -1,0 +1,78 @@
+# Node metadata, following the shape of IEANTN's formalization.yaml.
+# See docs/NODE_LIST.md for the plain-language list of all nodes.
+
+node:
+  id: TwinSquareWindow.v1
+  family: TwinSquareWindow
+  version: v1
+  order: 141
+  kind: paper
+  status: active
+  group: patterns
+  title: "twin primes as open pairs below the next prime's square"
+  description: >-
+    Freeze the wheels up to a prime p and let q be the next prime. Between p and q²
+    the frozen wheels are every wheel a number carries, so a number there that no
+    frozen wheel blocks is prime. Hence the twin prime conjecture says exactly that,
+    for infinitely many p, some pair n, n + 2 lies between p and q² with both numbers
+    open on every wheel up to p; each twin pair picks its own p, the largest prime
+    whose square is at most the pair's top. An elementary consequence of the
+    square-root test for primality (the sieve of Eratosthenes); no published source
+    for the equivalence in this form was found. The wheel wording was introduced by
+    Claude in a discussion with Geoffrey Fischer on 2026-12-09. It restates the
+    conjecture; it does not prove it.
+  improves: >-
+    SquareRootShield certifies one number at a time; this node turns it into the
+    window where the frozen wheels alone decide primality, and states the twin prime
+    conjecture as a statement about that window.
+
+conclusions:
+  - id: open_below_next_square
+    declaration: RNS.TwinSquareWindow.open_below_next_square
+    summary: "A number above p and below the next prime's square, open on every wheel up to p, is prime."
+    imports:
+      - SquareRootShield.v1.square_root_shield
+    imports_status: identified
+    justifications:
+      - id: lean-proof
+        kind: lean-draft
+        solution: RNSSolutions/TwinSquareWindow.lean
+        declaration: RNS.TwinSquareWindow.open_below_next_square_step
+        assembled: RNSSolutions/Assemble.lean (RNS.TwinSquareWindow.open_below_next_square_holds)
+        note: "Lean proof of the step written 2026-12-09; awaiting the GitHub build."
+    designated: lean-proof
+  - id: twin_window_iff
+    declaration: RNS.TwinSquareWindow.twin_window_iff
+    summary: "The twin prime conjecture holds exactly when, beyond every bound, some prime p has an open twin pair between p and the next prime's square."
+    imports:
+      - SquareRootShield.v1.square_root_shield
+    imports_status: identified
+    justifications:
+      - id: lean-proof
+        kind: lean-draft
+        solution: RNSSolutions/TwinSquareWindow.lean
+        declaration: RNS.TwinSquareWindow.twin_window_iff_step
+        assembled: RNSSolutions/Assemble.lean (RNS.TwinSquareWindow.twin_window_iff_holds)
+        note: "Lean proof of the step written 2026-12-09; awaiting the GitHub build. Uses Bertrand's postulate from Mathlib."
+    designated: lean-proof
+
+open_statements:
+  - id: twin_prime_conjecture
+    summary: "Twin primes exist beyond every bound."
+
+sources:
+  - title: "Sieve of Eratosthenes (Wikipedia)"
+    url: "https://en.wikipedia.org/wiki/Sieve_of_Eratosthenes"
+    relationship: "numbers below the next prime's square left by the primes up to p are prime; the equivalence with the twin prime conjecture is an elementary consequence, stated here (no published source found)"
+  - title: "Bertrand's postulate (Wikipedia)"
+    url: "https://en.wikipedia.org/wiki/Bertrand%27s_postulate"
+    relationship: "used to show the chosen p grows past every bound (Mathlib's Nat.exists_prime_lt_and_le_two_mul)"
+related:
+  - node: BirdseySchay
+    note: "counts twin pairs below the prime squares (a heuristic); this node is the qualitative equivalence with no counting"
+  - node: TwinLift
+    note: "viable twin positions survive every wheel; this node says which ones are twin primes: those landing below the next prime's square"
+  - node: TwinIndexForms
+    note: "a second exact restatement of the twin prime conjecture, in index form"
+  - node: HardyLittlewood
+    note: "the twin prime conjecture and its quantitative form"

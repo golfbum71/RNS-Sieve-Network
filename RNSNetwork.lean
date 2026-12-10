@@ -118,3 +118,4 @@ import RNSNetwork.Nodes.TwinLift.Conclusions
 import RNSNetwork.Nodes.TwinIndexForms.Conclusions
 import RNSNetwork.Nodes.FermatMersenneWheels.Conclusions
 import RNSNetwork.Nodes.LottPonagandla.Conclusions
+import RNSNetwork.Nodes.TwinSquareWindow.Conclusions

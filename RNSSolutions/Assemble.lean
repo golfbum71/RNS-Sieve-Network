@@ -80,6 +80,7 @@ import RNSSolutions.SmallCycles
 import RNSSolutions.CollatzLaws
 import RNSSolutions.BrocardPhases
 import RNSSolutions.LargestGap
+import RNSSolutions.TwinSquareWindow
 
 /-!
 # Assembling the network
@@ -891,3 +892,14 @@ theorem RNS.LargestGap.largest_gap_add_wheel_holds : RNS.LargestGap.largest_gap_
     RNS.UniformSubdivision.one_wheel_removed_holds
 
 #print axioms RNS.LargestGap.largest_gap_add_wheel_holds
+
+/-- `SquareRootShield` → `TwinSquareWindow`. -/
+theorem RNS.TwinSquareWindow.open_below_next_square_holds : RNS.TwinSquareWindow.open_below_next_square :=
+  RNS.TwinSquareWindow.open_below_next_square_step RNS.SquareRootShield.square_root_shield_holds
+
+/-- `SquareRootShield` → `TwinSquareWindow`. -/
+theorem RNS.TwinSquareWindow.twin_window_iff_holds : RNS.TwinSquareWindow.twin_window_iff :=
+  RNS.TwinSquareWindow.twin_window_iff_step RNS.SquareRootShield.square_root_shield_holds
+
+#print axioms RNS.TwinSquareWindow.open_below_next_square_holds
+#print axioms RNS.TwinSquareWindow.twin_window_iff_holds

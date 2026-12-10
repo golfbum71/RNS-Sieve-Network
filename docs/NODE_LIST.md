@@ -1647,3 +1647,10 @@ Lott and Ponagandla (2025), Corollary 1.2: there is one gap b ≤ 246 such that,
 - Lean: `lott_ponagandla_statement` (cited)
 - Rests on: nothing in Lean (related: `TwinLift`, `PolynomialPatterns`, `LevelOfDistribution`)
 - Status: Cited.
+
+### 141. `TwinSquareWindow` — twin primes as open pairs below the next prime's square
+Freeze the wheels up to a prime p and let q be the next prime. Between p and q² the frozen wheels are every wheel a number carries, so a number there that no frozen wheel blocks is prime. Hence the twin prime conjecture says exactly that, for infinitely many p, some pair n, n + 2 lies between p and q² with both numbers open on every wheel up to p; each twin pair picks its own p, the largest prime whose square is at most the pair's top. An elementary consequence of the square-root test (the sieve of Eratosthenes); no published source for the equivalence in this form was found. The wheel wording was introduced by Claude in a discussion with Geoffrey Fischer on 2026-12-09. It restates the conjecture; it does not prove it.
+- Sources: [Sieve of Eratosthenes](https://en.wikipedia.org/wiki/Sieve_of_Eratosthenes); [Bertrand's postulate](https://en.wikipedia.org/wiki/Bertrand%27s_postulate) (used in the proof)
+- Lean: `open_below_next_square`, `twin_window_iff` (steps, assembled); open statement `twin_prime_conjecture`
+- Rests on: `SquareRootShield` (`square_root_shield`) (related: `BirdseySchay`, `TwinLift`, `TwinIndexForms`, `HardyLittlewood`)
+- Status: Lean draft, awaiting the GitHub build.
