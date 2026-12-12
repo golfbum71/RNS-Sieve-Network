@@ -33,11 +33,13 @@ node:
     taken from Mathlib. Schnirelmann's inequality and basis theorem are proved
     here because Mathlib has the density and the case of total density at
     least one but not the inequality.
+  key_step: "prime_pair_sums_density: by Cauchy–Schwarz, (the sum of Goldbach counts)² ≤ (the number of n with a Goldbach pair) × (the sum of squared counts); the first moment makes the left side about N²/(log N)², and the second moment makes the sum of squares at most C N³/(log N)⁴, so a positive share of numbers have a Goldbach pair."
 
 conclusions:
   - id: goldbach_first_moment
     declaration: RNS.Schnirelmann.goldbach_first_moment
     summary: "The Goldbach pair counts of the numbers from 0 to twice N total at least the square of the number of primes up to N."
+    plain: "Adding up the number of Goldbach pairs of every number from 0 to 2N gives at least (the number of primes up to N)²: each ordered pair of primes up to N is one Goldbach pair of its sum."
     imports: []
     imports_status: none
     justifications:
@@ -50,6 +52,7 @@ conclusions:
   - id: pair_factor_second_moment
     declaration: RNS.Schnirelmann.pair_factor_second_moment
     summary: "There is a constant such that the squares of the Selberg factor of the numbers from 1 to N total at most the constant times N, for every N."
+    plain: "There is a constant C such that, for every N, the squares of the Selberg factor of the numbers 1 to N add up to at most C × N."
     imports: []
     imports_status: none
     justifications:
@@ -62,6 +65,7 @@ conclusions:
   - id: goldbach_second_moment
     declaration: RNS.Schnirelmann.goldbach_second_moment
     summary: "From some point on, the squares of the Goldbach pair counts of the numbers up to N, added up and multiplied by the fourth power of log N, are at most a constant times the cube of N."
+    plain: "There is a constant C and a starting point such that, from there on, (the sum of the squared Goldbach counts of the numbers up to N) × (log N)⁴ is at most C × N³."
     imports:
       - SelbergTwinRails.v1.selberg_goldbach_bound
       - Schnirelmann.v1.pair_factor_second_moment
@@ -76,6 +80,7 @@ conclusions:
   - id: prime_pair_sums_density
     declaration: RNS.Schnirelmann.prime_pair_sums_density
     summary: "The set of numbers that are 0, 1 or a sum of two primes has positive Schnirelmann density."
+    plain: "The set of numbers that are 0, 1 or a sum of two primes has positive Schnirelmann density."
     imports:
       - Schnirelmann.v1.goldbach_first_moment
       - Schnirelmann.v1.goldbach_second_moment
@@ -90,6 +95,7 @@ conclusions:
   - id: schnirelmann_inequality
     declaration: RNS.Schnirelmann.schnirelmann_inequality
     summary: "For two sets of numbers containing 0, the Schnirelmann density of the sumset is at least the sum of the two densities minus their product."
+    plain: "For two sets of whole numbers that both contain 0, the Schnirelmann density of their sumset is at least the sum of the two densities minus their product."
     imports: []
     imports_status: none
     justifications:
@@ -102,6 +108,7 @@ conclusions:
   - id: schnirelmann_basis
     declaration: RNS.Schnirelmann.schnirelmann_basis
     summary: "A set of numbers containing 0 with positive Schnirelmann density reaches every number with some fixed number of summands."
+    plain: "A set of whole numbers that contains 0 and has positive Schnirelmann density reaches every whole number as a sum of some fixed number of its members."
     imports:
       - Schnirelmann.v1.schnirelmann_inequality
     imports_status: identified
@@ -115,6 +122,7 @@ conclusions:
   - id: schnirelmann_bounded_sum
     declaration: RNS.Schnirelmann.schnirelmann_bounded_sum
     summary: "There is a number c such that every number from 2 on is the sum of at most c primes."
+    plain: "There is a fixed number c such that every number from 2 on is a sum of at most c primes."
     imports:
       - Schnirelmann.v1.prime_pair_sums_density
       - Schnirelmann.v1.schnirelmann_basis
@@ -146,3 +154,15 @@ related:
   note: the same second-moment argument
 - node: GapConjectures
   note: Goldbach's conjecture would give three summands; this node gives a fixed number without it
+
+# How the node was found and built (seeded from the commit log, 2026-12-12;
+# add changes of approach and dead ends by hand).
+history:
+  - date: "2026-11-08"
+    note: "Plan 11 nodes from Ford Ch. 5-9 and other sieve lecture notes"
+  - date: "2026-11-14"
+    note: "Schnirelmann: both moments of the Goldbach pairs, positive density of sums of two primes, Schnirelmann's inequality, basis theorem and bounded sums of primes (draft)"
+  - date: "2026-11-14"
+    note: "Schnirelmann: classical instances for the inequality, fix from the first build"
+  - date: "2026-11-14"
+    note: "Schnirelmann: every number from 2 on is a sum of boundedly many primes, built clean (standard axioms)"

@@ -54,11 +54,18 @@ def blocked_run (r lo hi : ℤ) : Prop :=
 def accelerated (n : ℕ) (r m : ℤ) : Finset ℤ :=
   insert (m * r) ((Finset.Icc (1 : ℤ) ((n : ℤ) - 1)).erase r)
 
-/-- **The consecutive speeds are never strictly lonely** (Dirichlet). -/
+/-- In plain words: For n ≥ 2 runners, the speeds 1, 2, …, n − 1 are never strictly lonely: at every
+fractional time one of them is within one n-th of a lap of the start (Dirichlet's box argument).
+
+**The consecutive speeds are never strictly lonely** (Dirichlet). -/
 def consecutive_covered : Prop :=
   ∀ n : ℕ, 2 ≤ n → never_strictly_lonely n (Finset.Icc (1 : ℤ) ((n : ℤ) - 1))
 
-/-- **One-step replacement** (Goddyn and Wong, Lemma 3.2). If a speed set is
+/-- In plain words: Replacing one speed r by m × r keeps a set never strictly lonely, provided r / p
+is still in the set for every prime p dividing r, and every remainder coprime to r is matched by
+an unchanged speed in the right range.
+
+**One-step replacement** (Goddyn and Wong, Lemma 3.2). If a speed set is
 never strictly lonely, then so is the set with `r` replaced by `m * r`,
 provided each `r / p` (for a prime wheel `p` of `r`) is in the new set, and each
 remainder `q` sharing no factor with `r` is the remainder of some speed of the
@@ -71,12 +78,19 @@ def one_step_replacement : Prop :=
       m * (n - r) ≤ b ∧ b ≤ n + r ∧ r ∣ b - q) →
     never_strictly_lonely n (insert (m * r) (X.erase r))
 
-/-- **A blocked run is shorter than the speed blocking it**: any `r` consecutive
+/-- In plain words: A run of consecutive numbers all sharing a factor with r has fewer than r
+members.
+
+**A blocked run is shorter than the speed blocking it**: any `r` consecutive
 numbers include one leaving remainder 1 for `r`. -/
 def blocked_run_short : Prop :=
   ∀ r lo hi : ℤ, 1 ≤ r → blocked_run r lo hi → hi - lo + 1 ≤ r - 1
 
-/-- **A blocked run gives a tight set** (Goddyn and Wong, Theorem 2.1,
+/-- In plain words: If every number from n − r up to m(n − r) − 1 shares a factor with r, then
+speeding up r to m × r in the consecutive speeds gives a tight set: n − 1 speeds, lonely at time
+1/n, but never strictly lonely.
+
+**A blocked run gives a tight set** (Goddyn and Wong, Theorem 2.1,
 sufficiency). If the numbers from `n - r` to `m * (n - r) - 1` are all blocked by
 the wheels of `r`, then the consecutive speeds with `r` sped up to `m * r` are
 `n - 1` distinct speeds, lonely at the time `1 / n`, and never strictly lonely. -/
@@ -92,7 +106,10 @@ def single_acceleration_tight : Prop :=
 def multi_accelerated (n : ℕ) (mult : ℤ → ℤ) : Finset ℤ :=
   (Finset.Icc (1 : ℤ) ((n : ℤ) - 1)).image (fun j => mult j * j)
 
-/-- **A sped-up runner is more than half the field.** If the numbers from
+/-- In plain words: A speed r that can be sped up is more than half the field: 2r ≥ n + 1, and m(n −
+r) ≤ n − 1.
+
+**A sped-up runner is more than half the field.** If the numbers from
 `n - r` to `m * (n - r) - 1` are blocked by the wheels of `r` (with `m` at least
 2 and `r` at most `n`), then `2 * r` is at least `n + 1` and `m * (n - r)` is at
 most `n - 1`. -/
@@ -101,12 +118,17 @@ def accelerated_large : Prop :=
     blocked_run r ((n : ℤ) - r) (m * ((n : ℤ) - r) - 1) →
     (n : ℤ) + 1 ≤ 2 * r ∧ m * ((n : ℤ) - r) ≤ (n : ℤ) - 1
 
-/-- **A sped-up runner has even speed**: its blocked run contains a power of 2. -/
+/-- In plain words: A speed r that can be sped up is even: its blocked run contains a power of 2.
+
+**A sped-up runner has even speed**: its blocked run contains a power of 2. -/
 def accelerated_even : Prop :=
   ∀ (n : ℕ) (r m : ℤ), 1 ≤ r → r ≤ (n : ℤ) - 1 → 2 ≤ m →
     blocked_run r ((n : ℤ) - r) (m * ((n : ℤ) - r) - 1) → 2 ∣ r
 
-/-- **Several runners sped up from blocked runs give a tight set** (Goddyn and
+/-- In plain words: If every sped-up speed r has its own blocked run (from n − r to its multiplier
+times n − r, minus one), then speeding up all of them at once still gives a tight set.
+
+**Several runners sped up from blocked runs give a tight set** (Goddyn and
 Wong, Theorem 3.1). If every speed `r` that is sped up (`mult r` at least 2) has
 the numbers from `n - r` to `mult r * (n - r) - 1` blocked by its wheels, then
 the speeds `mult j * j` are `n - 1` distinct speeds, lonely at the time `1 / n`,

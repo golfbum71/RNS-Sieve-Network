@@ -32,7 +32,11 @@ Metadata: `formalization.yaml`.
 
 namespace RNS.GermainCriterion
 
-/-- **The two-wheel even split, sufficient direction.** For two different
+/-- In plain words: For two different prime wheels p and q, the survivors split evenly into k equal
+parts if p leaves remainder 1 on division by k, or q does, or p² leaves remainder 1 and p + q is
+a multiple of k.
+
+**The two-wheel even split, sufficient direction.** For two different
 prime wheels `p` and `q` and a number of equal parts `k`: if `p` or `q` leaves
 remainder 1 on division by `k`, or `p` times `p` leaves remainder 1 and `p`
 plus `q` is a multiple of `k`, then for every `a` the survivors up to `a`
@@ -43,7 +47,9 @@ def two_wheel_split_of_remainders : Prop :=
     k * (survivors_upto {p, q} (a * ({p, q} : Finset Nat).prod id / k)).card
       = a * (survivors_upto {p, q} (({p, q} : Finset Nat).prod id)).card
 
-/-- **An odd primitive character's L-function does not vanish at 0.** For a
+/-- In plain words: For an odd primitive Dirichlet character, its L-function is not zero at 0.
+
+**An odd primitive character's L-function does not vanish at 0.** For a
 modulus `N` and an odd primitive Dirichlet character `χ` modulo `N`,
 `L(χ, 0) ≠ 0`. From Mathlib: the functional equation, the nonvanishing of
 `L(χ⁻¹, 1)`, and the root number and gamma factors being nonzero. -/
@@ -51,14 +57,21 @@ def odd_primitive_LFunction_zero_ne_zero : Prop :=
   ∀ (N : Nat) [NeZero N] (χ : DirichletCharacter ℂ N), χ.IsPrimitive → χ.Odd →
     DirichletCharacter.LFunction χ 0 ≠ 0
 
-/-- **The weighted residue sum of an odd primitive character is not zero.**
+/-- In plain words: For an odd primitive Dirichlet character χ modulo N, the sum of χ(j) × j over
+the residues j is not zero.
+
+**The weighted residue sum of an odd primitive character is not zero.**
 Adding up each residue of the cycle `N`, weighted by an odd primitive character
 `χ`, never gives 0. This is the quantity Germain's criterion is built from. -/
 def odd_primitive_weighted_sum_ne_zero : Prop :=
   ∀ (N : Nat) [NeZero N] (χ : DirichletCharacter ℂ N), χ.IsPrimitive → χ.Odd →
     ∑ j : ZMod N, χ j * (j.val : ℂ) ≠ 0
 
-/-- **The character transform of the remainder sum.** Take prime wheels `W`,
+/-- In plain words: Weighting Sawtooth's signed remainder sum by the inverse of a Dirichlet
+character and adding over all residues gives the product over the wheels of (χ(wheel) − 1),
+times the sum of χ⁻¹(j) × j.
+
+**The character transform of the remainder sum.** Take prime wheels `W`,
 none dividing the number of parts `k`, and any Dirichlet character `χ` for
 `k`. Weight `Sawtooth`'s signed remainder sum (with `a` the residue `j`) by the
 conjugate character `χ⁻¹ j` and add over all residues `j`. The result is the
@@ -72,14 +85,20 @@ def character_transform : Prop :=
         (-1 : Int) ^ S.card * ((j.val * (W \ S).prod id % k : Nat) : Int) : Int)) : ℂ)
       = (∏ p ∈ W, (χ (p : ZMod k) - 1)) * ∑ i : ZMod k, χ⁻¹ i * (i.val : ℂ)
 
-/-- **The weighted residue sum is a value of the L-function.** For a modulus
+/-- In plain words: For a nontrivial Dirichlet character ψ of modulus N other than 1, the sum of
+ψ(j) × j over the residues equals −N times the L-function of ψ at 0.
+
+**The weighted residue sum is a value of the L-function.** For a modulus
 `N` other than 1 and a nontrivial Dirichlet character `ψ` modulo `N`, the sum
 of each residue weighted by `ψ` equals `-N` times `L(ψ, 0)`. -/
 def weighted_sum_eq_LFunction_zero : Prop :=
   ∀ (N : Nat) [NeZero N] (ψ : DirichletCharacter ℂ N), N ≠ 1 → ψ ≠ 1 →
     ∑ j : ZMod N, ψ j * (j.val : ℂ) = -(N : ℂ) * DirichletCharacter.LFunction ψ 0
 
-/-- **When the weighted residue sum of an odd character vanishes** (Germain's
+/-- In plain words: For an odd Dirichlet character ψ, the sum of ψ(j) × j is nonzero exactly when
+the primitive character behind ψ is not 1 at any prime dividing the modulus.
+
+**When the weighted residue sum of an odd character vanishes** (Germain's
 (3.2)). For any odd Dirichlet character `ψ` modulo `k`, primitive or not, the
 sum of each residue weighted by `ψ` is nonzero exactly when the primitive
 character behind `ψ` differs from 1 at every prime dividing `k`. -/
@@ -88,7 +107,11 @@ def odd_weighted_sum_ne_zero_iff : Prop :=
     (∑ j : ZMod k, ψ j * (j.val : ℂ) ≠ 0 ↔
       ∀ p ∈ k.primeFactors, ψ.primitiveCharacter (p : ZMod ψ.conductor) ≠ 1)
 
-/-- **Germain's Proposition 3.1, in remainder form.** For a nonempty set of
+/-- In plain words: For prime wheels not dividing k, the signed remainder sum is 0 at every residue
+coprime to k exactly when every odd character modulo k is 1 at some wheel, or its inverse's
+primitive character is 1 at some prime of k.
+
+**Germain's Proposition 3.1, in remainder form.** For a nonempty set of
 prime wheels `W`, none dividing the number of parts `k`: `Sawtooth`'s signed
 remainder sum vanishes at every residue coprime to `k` (equivalently, by
 `Sawtooth`, the survivors split evenly there) exactly when every odd Dirichlet
@@ -103,7 +126,10 @@ def coprime_split_iff_characters : Prop :=
         (∃ p ∈ W, χ (p : ZMod k) = 1) ∨
         (∃ p ∈ k.primeFactors, χ⁻¹.primitiveCharacter (p : ZMod χ⁻¹.conductor) = 1))
 
-/-- **Germain's Corollary 3.2, in remainder form: every residue, wheels only.**
+/-- In plain words: For prime wheels not dividing k, the signed remainder sum is 0 at every starting
+residue exactly when every odd character modulo k equals 1 at some wheel.
+
+**Germain's Corollary 3.2, in remainder form: every residue, wheels only.**
 For a nonempty set of prime wheels `W`, none dividing the number of parts `k`:
 `Sawtooth`'s signed remainder sum vanishes at every starting residue (so, by
 `Sawtooth`, the survivors split evenly whatever the residue) exactly when every
@@ -127,18 +153,27 @@ form**: `Sawtooth`'s signed remainder sum vanishes at every starting residue
 def remainders_cancel (W : Finset Nat) (k : Nat) : Prop :=
   ∀ a : Nat, ∑ S ∈ W.powerset, (-1 : Int) ^ S.card * ((a * (W \ S).prod id % k : Nat) : Int) = 0
 
-/-- **Adding a wheel keeps an even split** (Germain's Proposition 2.1 (c)). If
+/-- In plain words: If the survivors of some wheels split evenly into k parts, they still do after
+adding one more wheel.
+
+**Adding a wheel keeps an even split** (Germain's Proposition 2.1 (c)). If
 the survivors of `W` split evenly into `k` parts, so do the survivors of `W`
 with one more wheel `q`. No primality is needed. -/
 def split_add_wheel : Prop :=
   ∀ (W : Finset Nat) (k q : Nat), q ∉ W → remainders_cancel W k → remainders_cancel (insert q W) k
 
-/-- **Fewer parts** (Germain's Proposition 2.1 (d)). An even split into `k`
+/-- In plain words: An even split into k parts gives an even split into h parts for every h dividing
+k.
+
+**Fewer parts** (Germain's Proposition 2.1 (d)). An even split into `k`
 parts gives an even split into `h` parts for every `h` dividing `k`. -/
 def split_fewer_parts : Prop :=
   ∀ (W : Finset Nat) (k h : Nat), 0 < k → h ∣ k → remainders_cancel W k → remainders_cancel W h
 
-/-- **Removing a wheel that divides the number of parts keeps an even split**
+/-- In plain words: For prime wheels, a wheel that divides the number of parts can be removed
+without breaking an even split, as long as some wheel remains.
+
+**Removing a wheel that divides the number of parts keeps an even split**
 (Germain's Proposition 2.1 (e)). For prime wheels `W`, a prime `p` not among
 them dividing the number of parts `k`, and `W` not empty: if the survivors of
 `W` with `p` added split evenly into `k` parts, so do the survivors of `W`. -/
@@ -146,7 +181,11 @@ def split_remove_dividing_wheel : Prop :=
   ∀ (W : Finset Nat) (k p : Nat), (∀ q ∈ W, q.Prime) → p.Prime → p ∉ W → W.Nonempty → 0 < k →
     p ∣ k → remainders_cancel (insert p W) k → remainders_cancel W k
 
-/-- **The exception to Germain's Theorem 1.1.** The single wheel 2 does not
+/-- In plain words: The single wheel 2 does not split evenly into 2 parts, even though there is no
+odd character modulo 2; so Germain's Theorem 1.1 as printed needs the condition that some wheel
+does not divide k.
+
+**The exception to Germain's Theorem 1.1.** The single wheel 2 does not
 split evenly into 2 parts, yet there is no odd character modulo 2, so
 Germain's criterion ("every odd character equals 1 at some wheel") holds
 vacuously. His Theorem 1.1 as printed fails here (and for the empty cycle);
@@ -157,7 +196,10 @@ def two_parts_exception : Prop :=
 
 /-! ## Germain's Theorem 1.1 -/
 
-/-- **Only the wheels not dividing the number of parts matter.** For prime
+/-- In plain words: For prime wheels with at least one not dividing k, the survivors split evenly
+into k parts exactly when the survivors of just the wheels not dividing k do.
+
+**Only the wheels not dividing the number of parts matter.** For prime
 wheels `W`, at least one of them not dividing `k`: the survivors of `W` split
 evenly into `k` parts exactly when the survivors of the wheels of `W` that do
 not divide `k` do. (Remove the dividing wheels one at a time with
@@ -166,7 +208,10 @@ def split_iff_nondividing_wheels : Prop :=
   ∀ (W : Finset Nat) (k : Nat), 0 < k → (∀ p ∈ W, p.Prime) → (∃ p ∈ W, ¬ p ∣ k) →
     (remainders_cancel W k ↔ remainders_cancel (W.filter (fun p => ¬ p ∣ k)) k)
 
-/-- **Germain's Theorem 1.1, for distinct prime wheels.** For prime wheels `W`,
+/-- In plain words: For distinct prime wheels with at least one not dividing k, the survivors split
+evenly into k parts exactly when every odd Dirichlet character modulo k equals 1 at some wheel.
+
+**Germain's Theorem 1.1, for distinct prime wheels.** For prime wheels `W`,
 at least one of them not dividing the number of parts `k`: for every `a`, the
 survivors up to `a` `k`-ths of the cycle are exactly `a` shares of the cycle's
 survivors (the survivors split evenly into `k` parts) exactly when every odd
@@ -180,7 +225,10 @@ def germain_theorem : Prop :=
 
 /-! ## Two wheels: Erdős's conjecture and Germain's Corollary 1.4 -/
 
-/-- **Character separation through odd characters.** For a residue `u` that is
+/-- In plain words: A unit residue modulo k at which every odd Dirichlet character equals 1 is the
+residue 1.
+
+**Character separation through odd characters.** For a residue `u` that is
 a unit modulo `k`: if every odd Dirichlet character modulo `k` equals 1 at `u`,
 then `u` is 1. (Every even character is a fixed odd one times an odd one; and
 modulo 1 or 2, where no odd character exists, the only unit is 1.) -/
@@ -188,7 +236,11 @@ def eq_one_of_odd_characters : Prop :=
   ∀ (k : Nat) [NeZero k] (u : ZMod k), IsUnit u →
     (∀ χ : DirichletCharacter ℂ k, χ.Odd → χ u = 1) → u = 1
 
-/-- **Erdős's conjecture on Lehmer's even split** (proved by Hall and Shiu,
+/-- In plain words: If the survivors of two prime wheels p and q split evenly into k parts, then p
+leaves remainder 1 on division by k, or q does, or p² leaves remainder 1 and p + q is a multiple
+of k (Erdős's conjecture, proved by Hall and Shiu).
+
+**Erdős's conjecture on Lehmer's even split** (proved by Hall and Shiu,
 2002; here by Germain's route, his Corollary 1.4 proof (ii)). For two different
 prime wheels `p` and `q` and a number of equal parts `k`: if the survivors
 split evenly into `k` parts, then `p` or `q` leaves remainder 1 on division by
@@ -200,7 +252,11 @@ def two_wheel_remainders_of_split : Prop :=
       = a * (survivors_upto {p, q} (({p, q} : Finset Nat).prod id)).card) →
     (p % k = 1 % k ∨ q % k = 1 % k ∨ ((p * p) % k = 1 % k ∧ (p + q) % k = 0))
 
-/-- **Germain's Corollary 1.4: the two-wheel even split, exactly.** For two
+/-- In plain words: The survivors of two prime wheels p and q split evenly into k parts exactly when
+p leaves remainder 1 on division by k, or q does, or p² leaves remainder 1 and p + q is a
+multiple of k.
+
+**Germain's Corollary 1.4: the two-wheel even split, exactly.** For two
 different prime wheels `p` and `q` and a number of equal parts `k`: the
 survivors split evenly into `k` parts exactly when `p` or `q` leaves remainder
 1 on division by `k`, or `p` times `p` leaves remainder 1 and `p` plus `q` is a

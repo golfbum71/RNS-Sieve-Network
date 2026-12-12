@@ -56,19 +56,29 @@ def fold_sum (A : Set ℕ) : ℕ → Set ℕ
   | 0 => {0}
   | h + 1 => fold_sum A h + A
 
-/-- **First moment of the Goldbach pairs.** The Goldbach pair counts of the
+/-- In plain words: Adding up the number of Goldbach pairs of every number from 0 to 2N gives at
+least (the number of primes up to N)²: each ordered pair of primes up to N is one Goldbach pair
+of its sum.
+
+**First moment of the Goldbach pairs.** The Goldbach pair counts of the
 numbers from 0 to `2 * N` total at least the square of the number of primes up
 to `N`. -/
 def goldbach_first_moment : Prop :=
   ∀ N : ℕ, Nat.primeCounting N ^ 2 ≤ ∑ n ∈ Finset.range (2 * N + 1), goldbach_count n
 
-/-- **The Selberg factor on average.** There is a constant `C` such that the
+/-- In plain words: There is a constant C such that, for every N, the squares of the Selberg factor
+of the numbers 1 to N add up to at most C × N.
+
+**The Selberg factor on average.** There is a constant `C` such that the
 squares of the Selberg factor of the numbers from 1 to `N` total at most
 `C * N`, for every `N`. -/
 def pair_factor_second_moment : Prop :=
   ∃ C : ℝ, 0 < C ∧ ∀ N : ℕ, ∑ n ∈ Finset.Ioc 0 N, pair_factor n ^ 2 ≤ C * N
 
-/-- **Second moment of the Goldbach pairs.** There are a constant `C` and a
+/-- In plain words: There is a constant C and a starting point such that, from there on, (the sum of
+the squared Goldbach counts of the numbers up to N) × (log N)⁴ is at most C × N³.
+
+**Second moment of the Goldbach pairs.** There are a constant `C` and a
 starting point `N₀` such that, from `N₀` on, the squares of the Goldbach pair
 counts of the numbers from 0 to `N`, added up and multiplied by log⁴ `N`, are
 at most `C * N³`. -/
@@ -78,13 +88,19 @@ def goldbach_second_moment : Prop :=
       ≤ C * (N : ℝ) ^ 3
 
 open Classical in
-/-- **A positive share of numbers are sums of two primes.** The set of numbers
+/-- In plain words: The set of numbers that are 0, 1 or a sum of two primes has positive
+Schnirelmann density.
+
+**A positive share of numbers are sums of two primes.** The set of numbers
 that are 0, 1 or a sum of two primes has positive Schnirelmann density. -/
 def prime_pair_sums_density : Prop :=
   0 < schnirelmannDensity prime_pair_sums
 
 open Classical in
-/-- **Schnirelmann's inequality.** For two sets containing 0, the density of
+/-- In plain words: For two sets of whole numbers that both contain 0, the Schnirelmann density of
+their sumset is at least the sum of the two densities minus their product.
+
+**Schnirelmann's inequality.** For two sets containing 0, the density of
 the sumset is at least the sum of the two densities minus their product. -/
 def schnirelmann_inequality : Prop :=
   ∀ A B : Set ℕ, 0 ∈ A → 0 ∈ B →
@@ -93,12 +109,18 @@ def schnirelmann_inequality : Prop :=
       ≤ schnirelmannDensity (A + B)
 
 open Classical in
-/-- **Schnirelmann's basis theorem.** A set containing 0 with positive density
+/-- In plain words: A set of whole numbers that contains 0 and has positive Schnirelmann density
+reaches every whole number as a sum of some fixed number of its members.
+
+**Schnirelmann's basis theorem.** A set containing 0 with positive density
 reaches every number with some fixed number `h` of summands. -/
 def schnirelmann_basis : Prop :=
   ∀ A : Set ℕ, 0 ∈ A → 0 < schnirelmannDensity A → ∃ h : ℕ, fold_sum A h = Set.univ
 
-/-- **Schnirelmann's theorem.** There is a number `c` such that every number
+/-- In plain words: There is a fixed number c such that every number from 2 on is a sum of at most c
+primes.
+
+**Schnirelmann's theorem.** There is a number `c` such that every number
 from 2 on is the sum of a list of at most `c` primes. -/
 def schnirelmann_bounded_sum : Prop :=
   ∃ c : ℕ, ∀ n : ℕ, 2 ≤ n →

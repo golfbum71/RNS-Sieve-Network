@@ -17,6 +17,7 @@ node:
     through odd Dirichlet characters, his Theorem 1.1 for distinct prime wheels, and the nonvanishing
     of L-functions, with the Hurwitz zeta value at 0 from HurwitzZetaZero. Everything rests on Mathlib
     alone.
+  key_step: "The character transform: weighting the signed remainder sum by an odd character χ gives (product over wheels of χ(wheel) − 1) times a sum that equals a multiple of L(χ, 0), which is not zero; so the remainders cancel exactly when every odd character is 1 at some wheel."
   improves: LehmerSplit gives an even split when one wheel leaves remainder 1, for any number of
     wheels. For two wheels this node adds the second sufficient case (the second wheel the negative of
     the first, with the first wheel's square leaving remainder 1), which LehmerSplit does not cover.
@@ -26,6 +27,7 @@ conclusions:
   summary: For two prime wheels, the survivors split evenly into k equal parts when one wheel leaves
     remainder 1 on division by k, or the first wheel's square leaves remainder 1 and the two wheels
     add up to a multiple of k.
+  plain: "For two different prime wheels p and q, the survivors split evenly into k equal parts if p leaves remainder 1 on division by k, or q does, or p² leaves remainder 1 and p + q is a multiple of k."
   imports:
   - Sawtooth.v1.even_split_iff_remainders_cancel
   imports_status: identified
@@ -43,6 +45,7 @@ conclusions:
   declaration: RNS.GermainCriterion.odd_primitive_LFunction_zero_ne_zero
   summary: For an odd primitive Dirichlet character, the L-function does not vanish at 0 (from
     Mathlib's functional equation and the nonvanishing at 1).
+  plain: "For an odd primitive Dirichlet character, its L-function is not zero at 0."
   imports: []
   imports_status: none
   justifications:
@@ -57,6 +60,7 @@ conclusions:
   declaration: RNS.GermainCriterion.odd_primitive_weighted_sum_ne_zero
   summary: For an odd primitive Dirichlet character, the sum of each residue of the cycle weighted by
     the character is not zero.
+  plain: "For an odd primitive Dirichlet character χ modulo N, the sum of χ(j) × j over the residues j is not zero."
   imports:
   - HurwitzZetaZero.v1.hurwitz_zeta_at_zero
   imports_status: identified
@@ -75,6 +79,7 @@ conclusions:
   summary: Weighting Sawtooth's signed remainder sum by a conjugate Dirichlet character and adding over
     all residues gives the product over the wheels of (character at the wheel minus 1), times the
     character-weighted residue sum (Germain's (3.1), in remainder form).
+  plain: "Weighting Sawtooth's signed remainder sum by the inverse of a Dirichlet character and adding over all residues gives the product over the wheels of (χ(wheel) − 1), times the sum of χ⁻¹(j) × j."
   imports: []
   imports_status: none
   justifications:
@@ -90,6 +95,7 @@ conclusions:
   declaration: RNS.GermainCriterion.weighted_sum_eq_LFunction_zero
   summary: For a nontrivial Dirichlet character of modulus N other than 1, the character-weighted
     residue sum equals minus N times the L-function at 0.
+  plain: "For a nontrivial Dirichlet character ψ of modulus N other than 1, the sum of ψ(j) × j over the residues equals −N times the L-function of ψ at 0."
   imports:
   - HurwitzZetaZero.v1.hurwitz_zeta_at_zero
   imports_status: identified
@@ -107,6 +113,7 @@ conclusions:
   summary: For any odd Dirichlet character, primitive or not, the character-weighted residue sum is
     nonzero exactly when the primitive character behind it differs from 1 at every prime of the
     modulus (Germain's (3.2)).
+  plain: "For an odd Dirichlet character ψ, the sum of ψ(j) × j is nonzero exactly when the primitive character behind ψ is not 1 at any prime dividing the modulus."
   imports:
   - HurwitzZetaZero.v1.hurwitz_zeta_at_zero
   imports_status: identified
@@ -125,6 +132,7 @@ conclusions:
   summary: For prime wheels not dividing k, Sawtooth's signed remainder sum vanishes at every residue
     coprime to k exactly when every odd character mod k equals 1 at a wheel, or has its inverse's
     primitive character equal to 1 at a prime of k (Germain's Proposition 3.1).
+  plain: "For prime wheels not dividing k, the signed remainder sum is 0 at every residue coprime to k exactly when every odd character modulo k is 1 at some wheel, or its inverse's primitive character is 1 at some prime of k."
   imports:
   - HurwitzZetaZero.v1.hurwitz_zeta_at_zero
   imports_status: identified
@@ -142,6 +150,7 @@ conclusions:
   declaration: RNS.GermainCriterion.all_residues_split_iff_wheels
   summary: For prime wheels not dividing k, Sawtooth's signed remainder sum vanishes at every starting
     residue exactly when every odd character mod k equals 1 at some wheel (Germain's Corollary 3.2).
+  plain: "For prime wheels not dividing k, the signed remainder sum is 0 at every starting residue exactly when every odd character modulo k equals 1 at some wheel."
   imports:
   - HurwitzZetaZero.v1.hurwitz_zeta_at_zero
   imports_status: identified
@@ -159,6 +168,7 @@ conclusions:
 - id: split_add_wheel
   declaration: RNS.GermainCriterion.split_add_wheel
   summary: If the survivors of the wheels split evenly into k parts, so do the survivors with one more wheel added (Germain's Proposition 2.1 (c)), in remainder form.
+  plain: "If the survivors of some wheels split evenly into k parts, they still do after adding one more wheel."
   imports: []
   imports_status: identified
   justifications:
@@ -171,6 +181,7 @@ conclusions:
 - id: split_fewer_parts
   declaration: RNS.GermainCriterion.split_fewer_parts
   summary: An even split into k parts gives an even split into h parts for every h dividing k (Germain's Proposition 2.1 (d)), in remainder form.
+  plain: "An even split into k parts gives an even split into h parts for every h dividing k."
   imports: []
   imports_status: identified
   justifications:
@@ -183,6 +194,7 @@ conclusions:
 - id: split_remove_dividing_wheel
   declaration: RNS.GermainCriterion.split_remove_dividing_wheel
   summary: For prime wheels, removing a wheel that divides the number of parts keeps an even split, provided a wheel remains (Germain's Proposition 2.1 (e)), in remainder form.
+  plain: "For prime wheels, a wheel that divides the number of parts can be removed without breaking an even split, as long as some wheel remains."
   imports: []
   imports_status: identified
   justifications:
@@ -195,6 +207,7 @@ conclusions:
 - id: two_parts_exception
   declaration: RNS.GermainCriterion.two_parts_exception
   summary: The single wheel 2 does not split evenly into 2 parts although no odd character modulo 2 exists, so Germain's Theorem 1.1 as printed fails for 2 parts with every wheel dividing 2.
+  plain: "The single wheel 2 does not split evenly into 2 parts, even though there is no odd character modulo 2; so Germain's Theorem 1.1 as printed needs the condition that some wheel does not divide k."
   imports: []
   imports_status: identified
   justifications:
@@ -207,6 +220,7 @@ conclusions:
 - id: split_iff_nondividing_wheels
   declaration: RNS.GermainCriterion.split_iff_nondividing_wheels
   summary: For prime wheels with at least one not dividing k, the survivors split evenly into k parts exactly when the survivors of the wheels not dividing k do (Proposition 2.1 (c) and (e) applied one wheel at a time), in remainder form.
+  plain: "For prime wheels with at least one not dividing k, the survivors split evenly into k parts exactly when the survivors of just the wheels not dividing k do."
   imports: []
   imports_status: identified
   justifications:
@@ -219,6 +233,7 @@ conclusions:
 - id: germain_theorem
   declaration: RNS.GermainCriterion.germain_theorem
   summary: Germain's Theorem 1.1 for distinct prime wheels with at least one not dividing k. The survivors split evenly into k parts exactly when every odd Dirichlet character mod k equals 1 at some wheel.
+  plain: "For distinct prime wheels with at least one not dividing k, the survivors split evenly into k parts exactly when every odd Dirichlet character modulo k equals 1 at some wheel."
   imports:
   - Sawtooth.v1.even_split_iff_remainders_cancel
   - HurwitzZetaZero.v1.hurwitz_zeta_at_zero
@@ -234,6 +249,7 @@ conclusions:
 - id: eq_one_of_odd_characters
   declaration: RNS.GermainCriterion.eq_one_of_odd_characters
   summary: A unit residue mod k at which every odd Dirichlet character equals 1 is the residue 1 (character separation through odd characters; mod 1 and 2 the only unit is 1).
+  plain: "A unit residue modulo k at which every odd Dirichlet character equals 1 is the residue 1."
   imports: []
   imports_status: identified
   justifications:
@@ -246,6 +262,7 @@ conclusions:
 - id: two_wheel_remainders_of_split
   declaration: RNS.GermainCriterion.two_wheel_remainders_of_split
   summary: Erdős's conjecture on Lehmer's even split (Hall and Shiu 2002). If the survivors of two prime wheels split evenly into k parts, one wheel leaves remainder 1 on division by k, or the first wheel's square leaves remainder 1 and the two wheels add up to a multiple of k.
+  plain: "If the survivors of two prime wheels p and q split evenly into k parts, then p leaves remainder 1 on division by k, or q does, or p² leaves remainder 1 and p + q is a multiple of k (Erdős's conjecture, proved by Hall and Shiu)."
   imports:
   - Sawtooth.v1.even_split_iff_remainders_cancel
   - HurwitzZetaZero.v1.hurwitz_zeta_at_zero
@@ -261,6 +278,7 @@ conclusions:
 - id: two_wheel_split_iff
   declaration: RNS.GermainCriterion.two_wheel_split_iff
   summary: Germain's Corollary 1.4. The survivors of two prime wheels split evenly into k parts exactly when one wheel leaves remainder 1 on division by k, or the first wheel's square leaves remainder 1 and the two wheels add up to a multiple of k.
+  plain: "The survivors of two prime wheels p and q split evenly into k parts exactly when p leaves remainder 1 on division by k, or q does, or p² leaves remainder 1 and p + q is a multiple of k."
   imports:
   - Sawtooth.v1.even_split_iff_remainders_cancel
   - HurwitzZetaZero.v1.hurwitz_zeta_at_zero
@@ -287,3 +305,23 @@ related:
   note: "the case where one wheel leaves remainder 1, for any number of wheels; this node's first case is its two-wheel instance, reproved here from Sawtooth"
 - node: SurvivorSymmetry
   note: "the mirror symmetry of the survivors; the second sufficient case is a mirror-type cancellation in the remainders"
+
+# How the node was found and built (seeded from the commit log, 2026-12-12;
+# add changes of approach and dead ends by hand).
+history:
+  - date: "2026-11-05"
+    note: "Draft GermainCriterion: two-wheel even split, sufficient direction"
+  - date: "2026-11-05"
+    note: "GermainCriterion: unfold Nat.ModEq before matching remainders"
+  - date: "2026-11-05"
+    note: "Record GermainCriterion's two-wheel sufficient direction as built clean (2026-11-05)"
+  - date: "2026-11-05"
+    note: "GermainCriterion: Germain's Theorem 1.1 for distinct prime wheels (draft)"
+  - date: "2026-11-05"
+    note: "GermainCriterion: Theorem 1.1 built clean; docs and graph"
+  - date: "2026-11-06"
+    note: "GermainCriterion: Erdős's conjecture and Germain's Corollary 1.4 (draft)"
+  - date: "2026-11-06"
+    note: "GermainCriterion: Erdős's conjecture and Corollary 1.4 built clean; docs and graph"
+  - date: "2026-11-06"
+    note: "HurwitzZetaZero and GermainCriterion: fully proved from Mathlib; docs and graph"

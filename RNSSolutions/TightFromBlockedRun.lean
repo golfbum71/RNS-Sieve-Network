@@ -31,21 +31,26 @@ namespace RNS.TightFromBlockedRun
 
 open RNS.PileUpLock
 
+/-- **Routine.** Being near depends only on the remainder. -/
 theorem near_congr (n M : ℕ) (y y' : ℤ) (h : y % (M : ℤ) = y' % (M : ℤ)) :
     near n M y ↔ near n M y' := by
   unfold near
   rw [h]
 
+/-- **Routine.** A position whose n-fold multiple lies between −M and M is near the start. -/
 theorem near_of_small (n M : ℕ) (z : ℤ) (hn : 2 ≤ n) (hM : 0 < M)
     (h1 : (n : ℤ) * z ≤ M) (h2 : -(M : ℤ) ≤ (n : ℤ) * z) : near n M z := by
   have hn' : (2 : ℤ) ≤ n := by exact_mod_cast hn
   have hM' : (0 : ℤ) < M := by exact_mod_cast hM
   unfold near
+  -- Two cases on the sign of z.
   rcases le_or_gt 0 z with hz | hz
+  -- z ≥ 0: z is its own remainder.
   · left
     have hzM : z < M := by nlinarith
     rw [Int.emod_eq_of_lt hz hzM]
     exact h1
+  -- z < 0: the remainder is z + M.
   · right
     have hzM : -(M : ℤ) < z := by nlinarith
     have hmod : z % (M : ℤ) = z + M := by
@@ -54,13 +59,18 @@ theorem near_of_small (n M : ℕ) (z : ℤ) (hn : 2 ≤ n) (hM : 0 < M)
     rw [hmod]
     linarith
 
+/-- The claim `consecutive_covered` (Dirichlet's box argument). -/
 theorem consecutive_covered_holds : consecutive_covered := by
+  -- Take the time k/M.
   intro n hn M hM k
   have hn' : (2 : ℤ) ≤ n := by exact_mod_cast hn
   have hM' : (0 : ℤ) < M := by exact_mod_cast hM
+  -- x(j) is the position of the speed-j runner, as a remainder in 0 … M − 1.
   set x : ℕ → ℤ := fun j => ((j : ℤ) * k) % (M : ℤ) with hx
   have hx0 : ∀ j, 0 ≤ x j := fun j => Int.emod_nonneg _ (ne_of_gt hM')
   have hx1 : ∀ j, x j < M := fun j => Int.emod_lt_of_pos _ hM'
+  -- Put each of the n + 1 runners 0 … n into one of n boxes: box ⌊n x(j) / M⌋, and the last runner
+  -- into the top box.
   set f : ℕ → ℤ := fun j => if j < n then ((n : ℤ) * x j) / (M : ℤ) else (n : ℤ) - 1 with hf
   have hmaps : Set.MapsTo f (Finset.range (n + 1) : Set ℕ) (Finset.Ico (0 : ℤ) n : Set ℤ) := by
     intro j _
@@ -72,9 +82,11 @@ theorem consecutive_covered_holds : consecutive_covered := by
       nlinarith [hx1 j]
     · simp only [hf, hj, ↓reduceIte]
       constructor <;> linarith
+  -- n + 1 runners, n boxes,
   have hcard : (Finset.Ico (0 : ℤ) n).card < (Finset.range (n + 1)).card := by
     rw [Int.card_Ico, Finset.card_range]
     simp
+  -- so two share a box.
   obtain ⟨i, hi, j, hj, hij, hfij⟩ := Finset.exists_ne_map_eq_of_card_lt_of_maps_to hcard hmaps
   rw [Finset.mem_range] at hi hj
   -- the box bounds
@@ -83,10 +95,13 @@ theorem consecutive_covered_holds : consecutive_covered := by
     simp only [hf, hl, ↓reduceIte]
     exact ⟨Int.ediv_mul_le _ (ne_of_gt hM'), Int.lt_ediv_add_one_mul_self _ hM'⟩
   -- two points in one box give a consecutive speed near the start
+  -- (If two runners a < b share a box, then b − a is a consecutive speed near the start.)
   have key : ∀ a b : ℕ, a < b → b ≤ n → f a = f b →
       ∃ v ∈ Finset.Icc (1 : ℤ) ((n : ℤ) - 1), near n M (v * k) := by
     intro a b hab hb hfab
+    -- Two cases: b is a real runner, or the extra one.
     by_cases hbn : b < n
+    -- b < n: the positions of a and b are within one box width,
     · obtain ⟨ha1, ha2⟩ := box a (by omega)
       obtain ⟨hb1, hb2⟩ := box b hbn
       rw [hfab] at ha1 ha2
@@ -97,6 +112,7 @@ theorem consecutive_covered_holds : consecutive_covered := by
           linarith
         · have : (b : ℤ) < n := by exact_mod_cast hbn
           linarith
+      -- and (b − a) k has the same remainder as x(b) − x(a), which is small.
       · have hcong : (((b : ℤ) - a) * k) % (M : ℤ) = (x b - x a) % (M : ℤ) := by
           rw [sub_mul, Int.sub_emod]
         rw [near_congr n M _ _ hcong]
@@ -105,8 +121,10 @@ theorem consecutive_covered_holds : consecutive_covered := by
         apply near_of_small n M _ hn hM
         · linarith
         · linarith
+    -- b = n: then a shares the top box,
     · have hbn' : b = n := by omega
       have hfb : f b = (n : ℤ) - 1 := by simp [hf, hbn']
+      -- a is not 0 (runner 0 is in box 0, not the top),
       have ha0 : a ≠ 0 := by
         rintro rfl
         have h0 : f 0 = 0 := by simp [hf, hx, show 0 < n by omega]
@@ -114,6 +132,7 @@ theorem consecutive_covered_holds : consecutive_covered := by
         linarith
       obtain ⟨ha1, _⟩ := box a (by omega)
       rw [hfab, hfb] at ha1
+      -- and a itself is within one n-th of a full lap.
       refine ⟨(a : ℤ), ?_, ?_⟩
       · rw [Finset.mem_Icc]
         constructor
@@ -126,35 +145,48 @@ theorem consecutive_covered_holds : consecutive_covered := by
         have : (x a) = ((a : ℤ) * k) % (M : ℤ) := rfl
         rw [← this]
         linarith
+  -- Apply this to the two runners in one box, in order.
   rcases Nat.lt_or_gt_of_ne hij with h | h
   · exact key i j h (by omega) hfij
   · exact key j i h (by omega) hfij.symm
 
+/-- The claim `blocked_run_short`. -/
 theorem blocked_run_short_holds : blocked_run_short := by
   intro r lo hi hr hrun
+  -- Suppose the run has at least r members.
   by_contra hlong
   have hlong' := not_le.mp hlong
   have hr' : (0 : ℤ) < r := by omega
+  -- Then it contains b, the number in it leaving remainder 1 on division by r,
   set b : ℤ := lo + (1 - lo) % r with hb
   have h0 : 0 ≤ (1 - lo) % r := Int.emod_nonneg _ (ne_of_gt hr')
   have h1 : (1 - lo) % r < r := Int.emod_lt_of_pos _ hr'
   apply hrun b (by linarith) (by linarith)
+  -- which shares no factor with r. Contradiction.
   rw [← Int.isCoprime_iff_gcd_eq_one]
   have hdecomp := Int.emod_add_ediv_mul (1 - lo) r
   refine ⟨(1 - lo) / r, 1, ?_⟩
   rw [hb]
   linarith
 
+/-- The claim `one_step_replacement`. Roadmap: if some speed other than r is near, done; if m × r is
+near, done. Otherwise write r × k = aM + e with e small; m × e is not small. If a prime p of r
+divides a, the speed r / p is near. If a is coprime to r, an unchanged speed b with a × b ≡ ±1
+(mod r) is near. -/
 theorem one_step_replacement_holds : one_step_replacement := by
+  -- Take the time k/M.
   intro n X r m hn hr1 hrn hm hX hpr hq M hM k
   have hn' : (2 : ℤ) ≤ n := by exact_mod_cast hn
   have hM' : (0 : ℤ) < M := by exact_mod_cast hM
   have hr0 : (0 : ℤ) < r := by omega
+  -- Some speed x of the old set is near.
   obtain ⟨x, hx, hnear⟩ := hX M hM k
+  -- If it is not r, it is still in the new set.
   by_cases hxr : x = r
   swap
   · exact ⟨x, Finset.mem_insert_of_mem (Finset.mem_erase.mpr ⟨hxr, hx⟩), hnear⟩
   rw [hxr] at hnear
+  -- If m × r is near, done.
   by_cases hmr : near n M (m * r * k)
   · exact ⟨m * r, Finset.mem_insert_self _ _, hmr⟩
   -- the old runner: a whole number of laps plus a signed remainder
@@ -224,9 +256,12 @@ theorem one_step_replacement_holds : one_step_replacement := by
       have hab : a * b = 1 + r * (a * c - v) := by linear_combination a * hc + huv
       have hb0 : 0 ≤ b := by nlinarith
       refine ⟨b, hbmem, ?_⟩
+      -- (b times r k = b (aM + e).)
       have hthis : r * (b * k) = b * (a * M + e) := by rw [← hy]; ring
+      -- So r divides M + b e,
       obtain ⟨z, hz⟩ : r ∣ (M : ℤ) + b * e :=
         ⟨b * k - (a * c - v) * M, by linear_combination -hthis - (M : ℤ) * hab⟩
+      -- and b k is z plus a whole number of laps.
       have hbk : b * k = z + M * (a * c - v) := by
         apply mul_left_cancel₀ (ne_of_gt hr0)
         linear_combination hthis + (M : ℤ) * hab + hz
@@ -235,6 +270,7 @@ theorem one_step_replacement_holds : one_step_replacement := by
       rw [near_congr n M _ _ hcong]
       have hrz' : r * ((n : ℤ) * z) = (n : ℤ) * M + (n : ℤ) * b * e := by
         rw [show r * ((n : ℤ) * z) = (n : ℤ) * (r * z) by ring, ← hz]; ring
+      -- The bounds on b (from the hypothesis) and on e give −M ≤ n z ≤ M.
       have h1 : b * ((n : ℤ) * e) ≤ (m * ((n : ℤ) - r)) * ((n : ℤ) * e) :=
         mul_le_mul_of_nonpos_right hb2 (by nlinarith)
       have h2 : ((n : ℤ) - r) * ((n : ℤ) * (m * e)) ≤ ((n : ℤ) - r) * (-(M : ℤ)) :=
@@ -246,6 +282,7 @@ theorem one_step_replacement_holds : one_step_replacement := by
         linarith
       · apply le_of_mul_le_mul_left _ hr0
         linarith
+    -- e = 0 would make m × e small. Contradiction.
     · exfalso
       rw [hzero, mul_zero, mul_zero] at hbig
       rcases hbig with h | h <;> linarith
@@ -260,9 +297,12 @@ theorem one_step_replacement_holds : one_step_replacement := by
       have hab : a * b = -1 + r * (a * c + v) := by linear_combination a * hc - huv
       have hb0 : 0 ≤ b := by nlinarith
       refine ⟨b, hbmem, ?_⟩
+      -- (b times r k = b (aM + e).)
       have hthis : r * (b * k) = b * (a * M + e) := by rw [← hy]; ring
+      -- So r divides b e − M,
       obtain ⟨z, hz⟩ : r ∣ b * e - (M : ℤ) :=
         ⟨b * k - (a * c + v) * M, by linear_combination -hthis - (M : ℤ) * hab⟩
+      -- and b k is z plus a whole number of laps.
       have hbk : b * k = z + M * (a * c + v) := by
         apply mul_left_cancel₀ (ne_of_gt hr0)
         linear_combination hthis + (M : ℤ) * hab + hz
@@ -271,6 +311,7 @@ theorem one_step_replacement_holds : one_step_replacement := by
       rw [near_congr n M _ _ hcong]
       have hrz' : r * ((n : ℤ) * z) = (n : ℤ) * b * e - (n : ℤ) * M := by
         rw [show r * ((n : ℤ) * z) = (n : ℤ) * (r * z) by ring, ← hz]; ring
+      -- The bounds on b and on e give −M ≤ n z ≤ M.
       have h1 : b * ((n : ℤ) * e) ≤ ((n : ℤ) + r) * M :=
         mul_le_mul hb1 he1 (by nlinarith) (by linarith)
       have h2 : (m * ((n : ℤ) - r)) * ((n : ℤ) * e) ≤ b * ((n : ℤ) * e) :=
@@ -283,6 +324,9 @@ theorem one_step_replacement_holds : one_step_replacement := by
       · apply le_of_mul_le_mul_left _ hr0
         linarith
 
+/-- The claim `single_acceleration_tight`, from `FieldSizeTimes`. Roadmap: the set has n − 1 speeds;
+at time 1/n no speed is a multiple of n, so it is lonely; and one replacement
+(`one_step_replacement`) applied to the consecutive speeds shows it is never strictly lonely. -/
 theorem single_acceleration_tight_step (hF : RNS.FieldSizeTimes.field_size_far_iff) :
     single_acceleration_tight := by
   intro n r m hn hr1 hrn hm hrun
@@ -301,6 +345,7 @@ theorem single_acceleration_tight_step (hF : RNS.FieldSizeTimes.field_size_far_i
   have h2n : 2 * (n : ℤ) ≤ m * n := by nlinarith
   have hmr : (n : ℤ) - 1 < m * r := by linarith
   -- the size of the set
+  -- The set has n − 1 speeds (m × r is above n − 1, so it is new).
   have hrmem : r ∈ Finset.Icc (1 : ℤ) ((n : ℤ) - 1) := Finset.mem_Icc.mpr ⟨hr1, hrn⟩
   have hmrnot : m * r ∉ (Finset.Icc (1 : ℤ) ((n : ℤ) - 1)).erase r := by
     intro h
@@ -314,12 +359,14 @@ theorem single_acceleration_tight_step (hF : RNS.FieldSizeTimes.field_size_far_i
     omega
   refine ⟨hcard, ?_, ?_⟩
   · -- lonely at the time 1 / n
+    -- No speed is a multiple of n:
     refine ⟨by omega, fun v hv => ?_⟩
     rw [hcard, Nat.sub_add_cancel (by omega)]
     rw [hF n (v * 1) (by omega), mul_one]
     intro hdiv
     unfold accelerated at hv
     rcases Finset.mem_insert.mp hv with h | h
+    -- m × r would make n divide m(n − r), which is positive and below n;
     · rw [h] at hdiv
       have h2 : (n : ℤ) ∣ m * ((n : ℤ) - r) := by
         have : m * ((n : ℤ) - r) = (n : ℤ) * m - m * r := by ring
@@ -327,6 +374,7 @@ theorem single_acceleration_tight_step (hF : RNS.FieldSizeTimes.field_size_far_i
         exact dvd_sub (dvd_mul_right _ _) hdiv
       have := Int.le_of_dvd hpos h2
       linarith
+    -- the other speeds are between 1 and n − 1.
     · have hvI := Finset.mem_Icc.mp (Finset.mem_of_mem_erase h)
       have := Int.le_of_dvd (by linarith) hdiv
       linarith
@@ -347,22 +395,26 @@ theorem single_acceleration_tight_step (hF : RNS.FieldSizeTimes.field_size_far_i
       exact Finset.mem_erase.mpr ⟨by omega, Finset.mem_Icc.mpr ⟨hw1, by omega⟩⟩
     · -- each coprime remainder has an unchanged speed from n - r to n - 1
       intro q hq
+      -- Take a remainder q coprime to r, and move it into n − r … n − 1 by adding a multiple of r.
       have hr0 : (0 : ℤ) < r := by omega
       set b : ℤ := ((n : ℤ) - r) + (q - ((n : ℤ) - r)) % r with hb
       have h0 : 0 ≤ (q - ((n : ℤ) - r)) % r := Int.emod_nonneg _ (ne_of_gt hr0)
       have h1 : (q - ((n : ℤ) - r)) % r < r := Int.emod_lt_of_pos _ hr0
       have hdecomp := Int.emod_add_ediv_mul (q - ((n : ℤ) - r)) r
       have hbq : b - q = r * (-((q - ((n : ℤ) - r)) / r)) := by rw [hb]; linarith
+      -- That speed b is still coprime to r,
       have hcop : IsCoprime b r := by
         obtain ⟨s, t, hst⟩ := hq
         refine ⟨s, t + s * ((q - ((n : ℤ) - r)) / r), ?_⟩
         have : b = q + r * (-((q - ((n : ℤ) - r)) / r)) := by linarith
         rw [this]
         linear_combination hst
+      -- so it is outside the blocked run: b ≥ m(n − r),
       have hbig : m * ((n : ℤ) - r) ≤ b := by
         by_contra hlt
         have hlt' := not_le.mp hlt
         exact hrun b (by linarith) (by linarith) (Int.isCoprime_iff_gcd_eq_one.mp hcop.symm)
+      -- and it is not r itself (r is at least 2, so not coprime to itself).
       have hbr : b ≠ r := by
         intro h
         rw [h] at hcop
@@ -375,12 +427,14 @@ theorem single_acceleration_tight_step (hF : RNS.FieldSizeTimes.field_size_far_i
 Built clean by `lake build RNSSolutions` on 2026-11-23 (standard axioms only). Runners are sped
 up one at a time in increasing order (`stage_value`); each step is `one_step_replacement`. -/
 
+/-- **Routine.** A larger set of speeds is never strictly lonely if a smaller one is. -/
 theorem never_strictly_lonely_mono (n : ℕ) {X Y : Finset ℤ} (h : X ⊆ Y)
     (hX : never_strictly_lonely n X) : never_strictly_lonely n Y := by
   intro M hM k
   obtain ⟨v, hv, hnear⟩ := hX M hM k
   exact ⟨v, h hv, hnear⟩
 
+/-- **Routine.** S ≤ 2^S. -/
 theorem nat_le_two_pow (S : ℕ) : S ≤ 2 ^ S := by
   induction S with
   | zero => simp
@@ -389,21 +443,28 @@ theorem nat_le_two_pow (S : ℕ) : S ≤ 2 ^ S := by
     have := Nat.one_le_two_pow (n := S)
     omega
 
+/-- The claim `accelerated_large`, from `blocked_run_short`. -/
 theorem accelerated_large_step (hshort : blocked_run_short) : accelerated_large := by
   intro n r m hr1 hrn hm hrun
+  -- The run from n − r to m(n − r) − 1 has fewer than r members.
   have h := hshort r _ _ hr1 hrun
   have h1 : (n : ℤ) - r ≤ (m - 1) * ((n : ℤ) - r) :=
     le_mul_of_one_le_left (by linarith) (by linarith)
   constructor <;> linarith
 
+/-- The claim `accelerated_large`, proved outright. -/
 theorem accelerated_large_holds : accelerated_large :=
   accelerated_large_step blocked_run_short_holds
 
+/-- The claim `accelerated_even`. -/
 theorem accelerated_even_holds : accelerated_even := by
   intro n r m hr1 hrn hm hrun
+  -- Suppose r is odd.
   by_contra hodd
+  -- Let s = n − r.
   set s : ℤ := (n : ℤ) - r with hs
   have hs1 : 1 ≤ s := by omega
+  -- Some power of 2 is at least s.
   have hex : ∃ k : ℕ, s ≤ 2 ^ k := by
     refine ⟨s.toNat, ?_⟩
     have h := nat_le_two_pow s.toNat
@@ -412,8 +473,10 @@ theorem accelerated_even_holds : accelerated_even := by
     push_cast at h2
     linarith
   classical
+  -- Take the smallest such power, 2^k.
   obtain ⟨k, hk, hmin⟩ : ∃ k : ℕ, s ≤ 2 ^ k ∧ ∀ j : ℕ, j < k → ¬ s ≤ 2 ^ j :=
     ⟨Nat.find hex, Nat.find_spec hex, fun j h => Nat.find_min hex h⟩
+  -- It is below 2s,
   have hk2 : (2 : ℤ) ^ k ≤ 2 * s - 1 := by
     cases k with
     | zero =>
@@ -423,7 +486,9 @@ theorem accelerated_even_holds : accelerated_even := by
       have h := not_le.mp (hmin k' (Nat.lt_succ_self k'))
       rw [pow_succ]
       linarith
+  -- so it lies in the blocked run from s to m s − 1.
   have hrange : 2 * s - 1 ≤ m * s - 1 := by nlinarith
+  -- But a power of 2 shares no factor with an odd r. Contradiction.
   apply hrun (2 ^ k) hk (by linarith)
   rw [← Int.isCoprime_iff_gcd_eq_one]
   apply IsCoprime.pow_right
@@ -434,6 +499,11 @@ theorem accelerated_even_holds : accelerated_even := by
 /-- The speed of runner `j` once the runners up to `t` have been sped up. -/
 def stage_value (mult : ℤ → ℤ) (t : ℕ) (j : ℤ) : ℤ := if j ≤ (t : ℤ) then mult j * j else j
 
+/-- The claim `several_acceleration_tight`, from `FieldSizeTimes`. Roadmap: every sped-up speed is
+above n and even (from `accelerated_large` and `accelerated_even`); the new speeds are all
+different, so there are n − 1 of them; at time 1/n none is a multiple of n, so the set is
+lonely; and speeding the runners up one at a time (`stage_value`), each step a
+`one_step_replacement`, shows it is never strictly lonely. -/
 theorem several_acceleration_tight_step (hF : RNS.FieldSizeTimes.field_size_far_iff) :
     several_acceleration_tight := by
   intro n mult hn hmult hrun
@@ -443,6 +513,7 @@ theorem several_acceleration_tight_step (hF : RNS.FieldSizeTimes.field_size_far_
     fun r h1 h2 hm => accelerated_large_holds n r (mult r) h1 (by linarith) hm (hrun r h1 h2 hm)
   have heven : ∀ r, 1 ≤ r → r ≤ (n : ℤ) - 1 → 2 ≤ mult r → 2 ∣ r :=
     fun r h1 h2 hm => accelerated_even_holds n r (mult r) h1 h2 hm (hrun r h1 h2 hm)
+  -- Each multiplier is 1 or at least 2.
   have hcases : ∀ j, mult j = 1 ∨ 2 ≤ mult j := fun j => by have := hmult j; omega
   -- what a sped-up speed looks like
   have hbig : ∀ j, 1 ≤ j → j ≤ (n : ℤ) - 1 → 2 ≤ mult j →
@@ -454,19 +525,24 @@ theorem several_acceleration_tight_step (hF : RNS.FieldSizeTimes.field_size_far_
       mul_le_mul_of_nonneg_right hm (by linarith)
     refine ⟨by linarith, mul_pos (by omega) (by omega), hl2⟩
   -- the number of distinct speeds
+  -- The new speeds are all different:
   have hinj : Set.InjOn (fun j => mult j * j) (Finset.Icc (1 : ℤ) ((n : ℤ) - 1) : Set ℤ) := by
     intro a ha b hb hab
     rw [Finset.coe_Icc, Set.mem_Icc] at ha hb
     simp only at hab
+    -- compare two runners a, b by whether each is sped up.
     rcases hcases a with ha1 | ha1 <;> rcases hcases b with hb1 | hb1
+    -- Neither sped up: a = b.
     · rw [ha1, hb1, one_mul, one_mul] at hab
       exact hab
+    -- Only one sped up: the sped-up speed is above n, the other below. Contradiction.
     · rw [ha1, one_mul] at hab
       have := (hbig b hb.1 hb.2 hb1).1
       linarith
     · rw [hb1, one_mul] at hab
       have := (hbig a ha.1 ha.2 ha1).1
       linarith
+    -- Both sped up: the multipliers must agree (the difference times n is small),
     · obtain ⟨_, ha2, ha3⟩ := hbig a ha.1 ha.2 ha1
       obtain ⟨_, hb2, hb3⟩ := hbig b hb.1 hb.2 hb1
       have hkey : (mult a - mult b) * (n : ℤ) =
@@ -480,12 +556,15 @@ theorem several_acceleration_tight_step (hF : RNS.FieldSizeTimes.field_size_far_
         · have h' : 1 * (n : ℤ) ≤ (mult a - mult b) * (n : ℤ) :=
             mul_le_mul_of_nonneg_right (by linarith) (by linarith)
           linarith
+      -- and then a = b.
       rw [hm] at hab
       exact mul_left_cancel₀ (by have := hmult b; omega) hab
+  -- n − 1 runners,
   have hcardI : (Finset.Icc (1 : ℤ) ((n : ℤ) - 1)).card = n - 1 := by
     rw [Int.card_Icc]
     have h := Int.toNat_of_nonneg (show (0 : ℤ) ≤ (n : ℤ) - 1 + 1 - 1 by omega)
     omega
+  -- so n − 1 distinct speeds.
   have hcard : (multi_accelerated n mult).card = n - 1 := by
     unfold multi_accelerated
     rw [Finset.card_image_of_injOn hinj, hcardI]
@@ -496,10 +575,12 @@ theorem several_acceleration_tight_step (hF : RNS.FieldSizeTimes.field_size_far_
     unfold multi_accelerated at hv
     obtain ⟨j, hj, rfl⟩ := Finset.mem_image.mp hv
     rw [Finset.mem_Icc] at hj
+    -- A speed not sped up is between 1 and n − 1;
     rcases hcases j with hj1 | hj1
     · rw [hj1, one_mul] at hdiv
       have := Int.le_of_dvd (by linarith) hdiv
       linarith
+    -- a sped-up speed j would make n divide mult(j)(n − j), which is positive and below n.
     · obtain ⟨_, hj2, hj3⟩ := hbig j hj.1 hj.2 hj1
       have h2 : (n : ℤ) ∣ mult j * ((n : ℤ) - j) := by
         have : mult j * ((n : ℤ) - j) = (n : ℤ) * mult j - mult j * j := by ring
@@ -508,10 +589,12 @@ theorem several_acceleration_tight_step (hF : RNS.FieldSizeTimes.field_size_far_
       have := Int.le_of_dvd hj2 h2
       linarith
   · -- never strictly lonely: speed the runners up one at a time
+    -- Stage t: the runners up to t have been sped up.
     have hstage : ∀ t : ℕ, t ≤ n - 1 →
         never_strictly_lonely n ((Finset.Icc (1 : ℤ) ((n : ℤ) - 1)).image (stage_value mult t)) := by
       intro t
       induction t with
+      -- Stage 0 is the consecutive speeds.
       | zero =>
         intro _
         apply never_strictly_lonely_mono n _ (consecutive_covered_holds n hn)
@@ -522,6 +605,7 @@ theorem several_acceleration_tight_step (hF : RNS.FieldSizeTimes.field_size_far_
         split_ifs with h
         · push_cast at h; omega
         · rfl
+      -- From stage t to stage t + 1: runner r = t + 1 is considered.
       | succ t ih =>
         intro ht
         have ih' := ih (by omega)
@@ -529,6 +613,7 @@ theorem several_acceleration_tight_step (hF : RNS.FieldSizeTimes.field_size_far_
         have hr1 : 1 ≤ r := by omega
         have hrn : r ≤ (n : ℤ) - 1 := by omega
         have hrI : r ∈ Finset.Icc (1 : ℤ) ((n : ℤ) - 1) := Finset.mem_Icc.mpr ⟨hr1, hrn⟩
+        -- Every other runner keeps its stage-t speed,
         have hgj : ∀ j, j ≠ r → stage_value mult (t + 1) j = stage_value mult t j := by
           intro j hj
           unfold stage_value
@@ -538,11 +623,13 @@ theorem several_acceleration_tight_step (hF : RNS.FieldSizeTimes.field_size_far_
           · exfalso; omega
           · exfalso; omega
           · rfl
+        -- runner r had speed r before,
         have hgr : stage_value mult t r = r := by
           unfold stage_value
           split_ifs with h
           · exfalso; omega
           · rfl
+        -- and has speed mult(r) × r now.
         have hgr' : stage_value mult (t + 1) r = mult r * r := by
           unfold stage_value
           split_ifs with h
@@ -599,6 +686,7 @@ theorem several_acceleration_tight_step (hF : RNS.FieldSizeTimes.field_size_far_
             · rw [hwm, one_mul]
             · rfl
           · -- each coprime remainder has an unchanged speed from n - r to n - 1
+            -- Take a remainder q coprime to r, moved into n − r … n − 1.
             intro q hq
             have hr0 : (0 : ℤ) < r := by omega
             set b : ℤ := ((n : ℤ) - r) + (q - ((n : ℤ) - r)) % r with hb
@@ -606,6 +694,7 @@ theorem several_acceleration_tight_step (hF : RNS.FieldSizeTimes.field_size_far_
             have h1' : (q - ((n : ℤ) - r)) % r < r := Int.emod_lt_of_pos _ hr0
             have hdecomp := Int.emod_add_ediv_mul (q - ((n : ℤ) - r)) r
             have hbq : b - q = r * (-((q - ((n : ℤ) - r)) / r)) := by rw [hb]; linarith
+            -- That speed b is coprime to r,
             have hcop : IsCoprime b r := by
               obtain ⟨s, t', hst⟩ := hq
               refine ⟨s, t' + s * ((q - ((n : ℤ) - r)) / r), ?_⟩
@@ -613,10 +702,12 @@ theorem several_acceleration_tight_step (hF : RNS.FieldSizeTimes.field_size_far_
               rw [this]
               linear_combination hst
             have hrunr := hrun r hr1 hrn h2
+            -- outside r's blocked run,
             have hbbig : mult r * ((n : ℤ) - r) ≤ b := by
               by_contra hlt
               have hlt' := not_le.mp hlt
               exact hrunr b (by linarith) (by linarith) (Int.isCoprime_iff_gcd_eq_one.mp hcop.symm)
+            -- not r (r is even),
             have hbr : b ≠ r := by
               intro h
               rw [h] at hcop
@@ -624,6 +715,7 @@ theorem several_acceleration_tight_step (hF : RNS.FieldSizeTimes.field_size_far_
               rcases Int.isUnit_iff.mp (isCoprime_self.mp hcop) with h1 | h1 <;> omega
             have hb1 : 1 ≤ b := by linarith
             have hbn : b ≤ (n : ℤ) - 1 := by linarith
+            -- and not sped up at stage t (two even speeds are not coprime).
             have hgb : stage_value mult t b = b := by
               unfold stage_value
               split_ifs with hbt

@@ -28,11 +28,13 @@ node:
     blocked run is shorter than its speed), so no unchanged runner the replacement needs has been sped
     up, and the sped-up speeds never collide. Goddyn and Wong use Bertrand''s postulate for a sharper
     run bound; it is not needed here. Not proved: the necessity direction, and real times.'
+  key_step: "one_step_replacement: if the old runner r is near at the time k/M but m × r is not, write r × k as a whole number of laps a plus a small signed remainder e; either a prime of r divides a, and r / p is near, or a is invertible for r and the inverse picks an unchanged speed b that is near."
 conclusions:
 - id: consecutive_covered
   declaration: RNS.TightFromBlockedRun.consecutive_covered
   summary: 'The consecutive speeds are never strictly lonely: at every fractional time one of them is
     at most one part of a lap from the start (Dirichlet).'
+  plain: "For n ≥ 2 runners, the speeds 1, 2, …, n − 1 are never strictly lonely: at every fractional time one of them is within one n-th of a lap of the start (Dirichlet's box argument)."
   imports: []
   imports_status: none
   justifications:
@@ -48,6 +50,7 @@ conclusions:
   summary: Replacing one speed r by m times it keeps a set never strictly lonely, if the wheels of r and
     the inverse remainders for r are covered by unchanged speeds in the right range (Goddyn and Wong,
     Lemma 3.2).
+  plain: "Replacing one speed r by m × r keeps a set never strictly lonely, provided r / p is still in the set for every prime p dividing r, and every remainder coprime to r is matched by an unchanged speed in the right range."
   imports: []
   imports_status: none
   justifications:
@@ -61,6 +64,7 @@ conclusions:
 - id: blocked_run_short
   declaration: RNS.TightFromBlockedRun.blocked_run_short
   summary: A run of numbers all sharing a factor with r is shorter than r.
+  plain: "A run of consecutive numbers all sharing a factor with r has fewer than r members."
   imports: []
   imports_status: none
   justifications:
@@ -76,6 +80,7 @@ conclusions:
   summary: 'If the numbers from (number of runners minus r) to m times that, minus one, are all blocked
     by the wheels of r, the consecutive speeds with r sped up to m times r are tight: lonely at one over
     the number of runners and never strictly lonely.'
+  plain: "If every number from n − r up to m(n − r) − 1 shares a factor with r, then speeding up r to m × r in the consecutive speeds gives a tight set: n − 1 speeds, lonely at time 1/n, but never strictly lonely."
   imports:
   - TightFromBlockedRun.v1.consecutive_covered
   - TightFromBlockedRun.v1.one_step_replacement
@@ -95,6 +100,7 @@ conclusions:
   declaration: RNS.TightFromBlockedRun.accelerated_large
   summary: 'A sped-up runner is more than half the field: twice its speed is at least the number of runners
     plus one, and m times (number of runners minus r) is at most the number of runners minus one.'
+  plain: "A speed r that can be sped up is more than half the field: 2r ≥ n + 1, and m(n − r) ≤ n − 1."
   imports:
   - TightFromBlockedRun.v1.blocked_run_short
   imports_status: identified
@@ -110,6 +116,7 @@ conclusions:
 - id: accelerated_even
   declaration: RNS.TightFromBlockedRun.accelerated_even
   summary: 'A sped-up runner has even speed: its blocked run contains a power of 2.'
+  plain: "A speed r that can be sped up is even: its blocked run contains a power of 2."
   imports: []
   imports_status: none
   justifications:
@@ -125,6 +132,7 @@ conclusions:
   summary: If every sped-up speed r has the numbers from (number of runners minus r) to (its multiplier
     times that) minus one blocked by its wheels, the speeds are distinct, lonely at one over the number
     of runners and never strictly lonely (Goddyn and Wong, Theorem 3.1).
+  plain: "If every sped-up speed r has its own blocked run (from n − r to its multiplier times n − r, minus one), then speeding up all of them at once still gives a tight set."
   imports:
   - TightFromBlockedRun.v1.consecutive_covered
   - TightFromBlockedRun.v1.one_step_replacement
@@ -156,3 +164,17 @@ related:
   note: the blocked run here is a run of positions blocked by the wheels of r
 - node: FieldSizeTimes
   note: the lonely time one over the number of runners
+
+# How the node was found and built (seeded from the commit log, 2026-12-12;
+# add changes of approach and dead ends by hand).
+history:
+  - date: "2026-11-23"
+    note: "TightFromBlockedRun: statements and proofs (draft)"
+  - date: "2026-11-23"
+    note: "TightFromBlockedRun: renamed order lemma and explicit signs, fixes from the first build"
+  - date: "2026-11-23"
+    note: "TightFromBlockedRun: built clean (standard axioms); JacobsthalTightness points to it; node list and graph"
+  - date: "2026-11-23"
+    note: "TightFromBlockedRun: several sped-up runners (Goddyn-Wong Theorem 3.1), statements and proofs (draft)"
+  - date: "2026-11-23"
+    note: "TightFromBlockedRun: several sped-up runners built clean (standard axioms); metadata, node list and graph"

@@ -45,6 +45,7 @@ private theorem pair_remainder_sum (p q k a : Nat) (hpq : p ≠ q) :
         (-1 : Int) ^ S.card * ((a * (({p, q} : Finset Nat) \ S).prod id % k : Nat) : Int)
       = ((a * (p * q) % k : Nat) : Int) - ((a * q % k : Nat) : Int)
           - ((a * p % k : Nat) : Int) + ((a % k : Nat) : Int) := by
+  -- Expand the sum over the four subsets of {p, q}.
   have hnot : p ∉ ({q} : Finset Nat) := by
     simp only [Finset.mem_singleton]; exact hpq
   have hps : ({q} : Finset Nat).powerset = {∅, {q}} := by
@@ -71,6 +72,7 @@ private theorem pair_mod_cases {X W k : Nat} (hX : X < k) (hW : W < k)
   · exfalso
     nlinarith
 
+/-- The claim `two_wheel_split_of_remainders`, from Sawtooth's remainder form of an even split. -/
 theorem two_wheel_split_of_remainders_step
     (h_cancel : RNS.Sawtooth.even_split_iff_remainders_cancel) :
     two_wheel_split_of_remainders := by
@@ -81,22 +83,27 @@ theorem two_wheel_split_of_remainders_step
     rcases hr with rfl | rfl
     · exact hp
     · exact hq
+  -- By Sawtooth, it is enough that the four-term signed sum is 0 at every a.
   rw [h_cancel {p, q} k a hW, pair_remainder_sum p q k a hpq]
   rcases hcase with h1 | h1 | ⟨hsq, hneg⟩
   · -- `p` leaves remainder 1
     have hA : a * p % k = a % k := by
+      -- a p leaves the same remainder as a,
       have := Nat.ModEq.mul_left a h1
       simpa [Nat.ModEq] using this
     have hB : a * (p * q) % k = a * q % k := by
+      -- and a p q the same as a q.
       have := Nat.ModEq.mul_left (a * q) h1
       have e : a * (p * q) = a * q * p := by ring
       rw [e]; simpa [Nat.ModEq] using this
     rw [hA, hB]; ring
   · -- `q` leaves remainder 1
     have hA : a * q % k = a % k := by
+      -- a q leaves the same remainder as a,
       have := Nat.ModEq.mul_left a h1
       simpa [Nat.ModEq] using this
     have hB : a * (p * q) % k = a * p % k := by
+      -- and a p q the same as a p.
       have := Nat.ModEq.mul_left (a * p) h1
       have e : a * (p * q) = a * p * q := by ring
       rw [e]; simpa [Nat.ModEq] using this
@@ -121,6 +128,7 @@ theorem two_wheel_split_of_remainders_step
       have e3 : (p * p + p * q) % k = (1 + p * q) % k := by
         rw [Nat.add_mod, hsq, ← Nat.add_mod]
       rw [Nat.add_comm]; rw [← e3]; exact e2
+    -- so X + W and Y + Z are multiples of k,
     have hXW : (X + W) % k = 0 := by
       rw [hXdef, hWdef, ← Nat.add_mod]
       have e : a * (p * q) + a = a * (p * q + 1) := by ring
@@ -142,6 +150,7 @@ theorem two_wheel_split_of_remainders_step
           have e : a * (p * p) = a * p * p := by ring
           rw [← e]; simpa [Nat.ModEq] using this
         rw [hWdef, ← h3, h2]
+    -- Each pair adds up to 0 or to k; check the four combinations.
     rcases pair_mod_cases hX hWk hXW with h1 | h1 <;>
       rcases pair_mod_cases hY hZ hYZ with h2 | h2
     · have : X = 0 := by omega
@@ -176,42 +185,57 @@ private theorem odd_facts {N : Nat} [NeZero N] {χ : DirichletCharacter ℂ N}
   rw [DirichletCharacter.IsPrimitive, h, DirichletCharacter.conductor_one] at hc
   exact hN1 hc.symm
 
+/-- The claim `odd_primitive_LFunction_zero_ne_zero`, from Mathlib's functional equation. Roadmap:
+the functional equation relates the completed L-function of χ at 0 to that of χ⁻¹ at 1; L(χ⁻¹,
+1) ≠ 0 (Mathlib), the gamma factors are not 0, and the root number is not 0. -/
 theorem odd_primitive_LFunction_zero_ne_zero_holds : odd_primitive_LFunction_zero_ne_zero := by
   intro N _ χ hprim hodd
+  -- χ is not on modulus 1 and is not trivial; so χ⁻¹ is not trivial.
   obtain ⟨hN1, hχ1⟩ := odd_facts hprim hodd
   have hinv : χ⁻¹ ≠ 1 := inv_ne_one.mpr hχ1
   have hN0 : (N : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr (NeZero.ne N)
+  -- The gamma factor at 0 (odd case) is not 0,
   have hg0 : DirichletCharacter.gammaFactor χ 0 ≠ 0 := by
     rw [hodd.gammaFactor_def]
     exact Complex.Gammaℝ_ne_zero_of_re_pos (by simp)
+  -- nor is the one for χ⁻¹ at 1,
   have hg1 : DirichletCharacter.gammaFactor χ⁻¹ 1 ≠ 0 := by
     unfold DirichletCharacter.gammaFactor
     split_ifs
     · exact Complex.Gammaℝ_ne_zero_of_re_pos (by simp)
     · exact Complex.Gammaℝ_ne_zero_of_re_pos (by norm_num)
+  -- so the completed L-function of χ⁻¹ at 1 is not 0.
   have hC1 : DirichletCharacter.completedLFunction χ⁻¹ 1 ≠ 0 := by
     have h := DirichletCharacter.LFunction_eq_completed_div_gammaFactor χ⁻¹ 1 (Or.inl one_ne_zero)
     have hL := DirichletCharacter.LFunction_apply_one_ne_zero hinv
     intro hc
     rw [hc, zero_div] at h
     exact hL h
+  -- The functional equation at s = 1,
   have hFE := hprim.completedLFunction_one_sub 1
   rw [sub_self] at hFE
+  -- gives the completed L-function of χ at 0 as a product of nonzero factors,
   have hC0 : DirichletCharacter.completedLFunction χ 0 ≠ 0 := by
     rw [hFE]
     refine mul_ne_zero (mul_ne_zero ?_ (DirichletCharacter.rootNumber_ne_zero hprim)) hC1
     intro h
     exact hN0 ((Complex.cpow_eq_zero_iff _ _).mp h).1
+  -- and dividing by the gamma factor gives L(χ, 0) ≠ 0.
   rw [DirichletCharacter.LFunction_eq_completed_div_gammaFactor χ 0 (Or.inr hN1)]
   exact div_ne_zero hC0 hg0
 
+/-- The claim `odd_primitive_weighted_sum_ne_zero`, from the value of the Hurwitz zeta function at 0
+(`HurwitzZetaZero`). -/
 theorem odd_primitive_weighted_sum_ne_zero_step
     (h_hz : RNS.HurwitzZetaZero.hurwitz_zeta_at_zero) :
     odd_primitive_weighted_sum_ne_zero := by
+  -- Suppose the weighted sum were 0.
   intro N _ χ hprim hodd hsum
   obtain ⟨hN1, hχ1⟩ := odd_facts hprim hodd
+  -- We show L(χ, 0) = 0, contradicting the claim above.
   apply odd_primitive_LFunction_zero_ne_zero_holds N χ hprim hodd
   have hNpos : (0 : ℝ) < N := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne N)
+  -- Each Hurwitz zeta value at 0 is 1/2 − j/N (`HurwitzZetaZero`),
   have key : ∀ j : ZMod N, χ j * HurwitzZeta.hurwitzZeta (ZMod.toAddCircle j) 0
       = χ j * (1 / 2 - (j.val : ℂ) / N) := by
     intro j
@@ -227,7 +251,9 @@ theorem odd_primitive_weighted_sum_ne_zero_step
       rw [ZMod.toAddCircle_apply, h_hz _ hx0 hx1]
       push_cast
       ring
+  -- the plain character sum is 0 (χ is not trivial),
   have hs0 : ∑ j : ZMod N, χ j = 0 := MulChar.sum_eq_zero_of_ne_one hχ1
+  -- so L(χ, 0) = Σ χ(j) (1/2 − j/N) = 0.
   rw [DirichletCharacter.LFunction, ZMod.LFunction, neg_zero, Complex.cpow_zero, one_mul,
     Finset.sum_congr rfl (fun j _ => key j)]
   calc ∑ j : ZMod N, χ j * (1 / 2 - (j.val : ℂ) / N)
@@ -280,14 +306,17 @@ private theorem wheel_product_expand {k : Nat} (χ : DirichletCharacter ℂ k) (
   rw [Finset.prod_const, Nat.cast_prod, map_prod]
   rfl
 
+/-- The claim `character_transform`. -/
 theorem character_transform_holds : character_transform := by
   intro k _ W χ hW hWk
+  -- The product of the wheels left out of any choice shares no factor with k.
   have hcop : ∀ S ∈ W.powerset, Nat.Coprime ((W \ S).prod id) k := by
     intro S _
     apply Nat.coprime_prod_left_iff.mpr
     intro p hp
     have hpW := (Finset.mem_sdiff.mp hp).1
     exact (Nat.Prime.coprime_iff_not_dvd (hW p hpW)).mpr (hWk p hpW)
+  -- Expand each term over the choices of wheels,
   have hL : ∀ j : ZMod k, χ⁻¹ j * (((∑ S ∈ W.powerset,
         (-1 : Int) ^ S.card * ((j.val * (W \ S).prod id % k : Nat) : Int) : Int)) : ℂ)
       = ∑ S ∈ W.powerset, (-1 : ℂ) ^ S.card * (χ⁻¹ j * ((j.val * (W \ S).prod id % k : Nat) : ℂ)) := by
@@ -296,9 +325,11 @@ theorem character_transform_holds : character_transform := by
       Int.cast_natCast]
     rw [Finset.mul_sum]
     exact Finset.sum_congr rfl (fun S _ => by ring)
+  -- expand the product over the wheels the same way, and swap the sums;
   rw [wheel_product_expand χ W, Finset.sum_mul, Finset.sum_congr rfl (fun j _ => hL j),
     Finset.sum_comm]
   refine Finset.sum_congr rfl (fun S hS => ?_)
+  -- then each choice gives χ(product) times the weighted residue sum.
   rw [← Finset.mul_sum, transform_one_term χ _ (hcop S hS)]
   ring
 
@@ -321,12 +352,14 @@ private theorem odd_level_and_nontrivial {N : Nat} [NeZero N] {ψ : DirichletCha
   rw [h, MulChar.one_apply (isUnit_one.neg)] at h2
   norm_num at h2
 
+/-- The claim `weighted_sum_eq_LFunction_zero`, from `HurwitzZetaZero`. -/
 theorem weighted_sum_eq_LFunction_zero_step
     (h_hz : RNS.HurwitzZetaZero.hurwitz_zeta_at_zero) :
     weighted_sum_eq_LFunction_zero := by
   intro N _ ψ hN1 hψ
   have hNpos : (0 : ℝ) < N := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne N)
   have hN0 : (N : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr (NeZero.ne N)
+  -- Each Hurwitz zeta value at 0 is 1/2 − j/N,
   have key : ∀ j : ZMod N, ψ j * HurwitzZeta.hurwitzZeta (ZMod.toAddCircle j) 0
       = ψ j * (1 / 2 - (j.val : ℂ) / N) := by
     intro j
@@ -342,19 +375,24 @@ theorem weighted_sum_eq_LFunction_zero_step
       rw [ZMod.toAddCircle_apply, h_hz _ hx0 hx1]
       push_cast
       ring
+  -- the plain character sum is 0,
   have hs0 : ∑ j : ZMod N, ψ j = 0 := MulChar.sum_eq_zero_of_ne_one hψ
+  -- so the 1/2 part drops out,
   have hsplit : ∑ j : ZMod N, ψ j * (1 / 2 - (j.val : ℂ) / N)
       = (∑ j : ZMod N, ψ j) * (1 / 2) - (∑ j : ZMod N, ψ j * (j.val : ℂ)) / N := by
     rw [Finset.sum_mul, Finset.sum_div, ← Finset.sum_sub_distrib]
     exact Finset.sum_congr rfl (fun j _ => by ring)
+  -- and L(ψ, 0) = −(1/N) Σ ψ(j) j.
   rw [DirichletCharacter.LFunction, ZMod.LFunction, neg_zero, Complex.cpow_zero, one_mul,
     Finset.sum_congr rfl (fun j _ => key j), hsplit, hs0, zero_mul, zero_sub]
   field_simp
 
+/-- The claim `odd_weighted_sum_ne_zero_iff`, from `HurwitzZetaZero`. -/
 theorem odd_weighted_sum_ne_zero_iff_step
     (h_hz : RNS.HurwitzZetaZero.hurwitz_zeta_at_zero) :
     odd_weighted_sum_ne_zero_iff := by
   intro k _ ψ hodd
+  -- ψ is not on modulus 1 and is not trivial.
   obtain ⟨hk1, hψ1⟩ := odd_level_and_nontrivial hodd
   have hk0 : (k : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr (NeZero.ne k)
   haveI : NeZero ψ.conductor := ⟨ψ.conductor_ne_zero⟩
@@ -372,11 +410,15 @@ theorem odd_weighted_sum_ne_zero_iff_step
     (s := 0) (Or.inr zero_ne_one)
   rw [ψ.changeLevel_primitiveCharacter] at hL
   simp only [neg_zero, Complex.cpow_zero, mul_one] at hL
+  -- The weighted sum is −k × L(primitive, 0) × product over primes of k of (1 − primitive(p)).
   rw [weighted_sum_eq_LFunction_zero_step h_hz k ψ hk1 hψ1, hL]
+  -- Two directions.
   constructor
+  -- If the primitive character is 1 at a prime of k, the product has a zero factor.
   · intro h p hp hσp
     apply h
     rw [Finset.prod_eq_zero hp (by rw [hσp, sub_self]), mul_zero, mul_zero]
+  -- Otherwise every factor is nonzero, and L(primitive, 0) ≠ 0.
   · intro h
     refine mul_ne_zero (neg_ne_zero.mpr hk0) (mul_ne_zero hLσ ?_)
     exact Finset.prod_ne_zero_iff.mpr (fun p hp => sub_ne_zero.mpr (Ne.symm (h p hp)))
@@ -444,14 +486,22 @@ private theorem char_sum_kernel {k : Nat} [NeZero k] {a : ZMod k} (ha : IsUnit a
     rw [if_neg hne]
     exact Finset.sum_eq_zero (fun χ _ => by rw [MulChar.map_nonunit _ hj, zero_mul])
 
+/-- The claim `coprime_split_iff_characters` (Germain's Proposition 3.1), from `HurwitzZetaZero`.
+Roadmap: by the character transform, the weighted transform of the signed sum is (product of
+χ(wheel) − 1) × (weighted residue sum). If the sum vanishes at every unit, each transform is 0,
+so one factor is 0. Conversely, if every transform vanishes (odd characters by the condition,
+even ones because their weighted residue sum is 0), orthogonality of characters recovers each
+value of the signed sum as 0. -/
 theorem coprime_split_iff_characters_step
     (h_hz : RNS.HurwitzZetaZero.hurwitz_zeta_at_zero) :
     coprime_split_iff_characters := by
   intro k _ W hWne hW hWk
+  -- The transform of the signed sum, for each character.
   have hT : ∀ χ : DirichletCharacter ℂ k,
       ∑ j : ZMod k, χ⁻¹ j * ((remSum k W j : Int) : ℂ)
         = (∏ p ∈ W, (χ (p : ZMod k) - 1)) * ∑ i : ZMod k, χ⁻¹ i * (i.val : ℂ) :=
     fun χ => character_transform_holds k W χ hW hWk
+  -- When the weighted residue sum of an odd character is nonzero.
   have hiff := odd_weighted_sum_ne_zero_iff_step h_hz k
   change (∀ j : ZMod k, IsUnit j → remSum k W j = 0) ↔ _
   constructor
@@ -563,13 +613,16 @@ private theorem changeLevel_odd {n m : Nat} (hm : n ∣ m) {χ : DirichletCharac
   rw [h]
   exact hodd
 
+/-- The claim `all_residues_split_iff_wheels` (Germain's Corollary 3.2), from `HurwitzZetaZero`. -/
 theorem all_residues_split_iff_wheels_step
     (h_hz : RNS.HurwitzZetaZero.hurwitz_zeta_at_zero) :
     all_residues_split_iff_wheels := by
   intro k _ W hWne hW hWk
+  -- Proposition 3.1 above.
   have h31 := coprime_split_iff_characters_step h_hz
   change (∀ a : Nat, remSumN k W a = 0) ↔ _
   have hk0 : k ≠ 0 := NeZero.ne k
+  -- Every wheel is coprime to k.
   have hpZ : ∀ p ∈ W, IsCoprime (p : ℤ) (k : ℤ) := fun p hp =>
     Nat.isCoprime_iff_coprime.mpr ((Nat.Prime.coprime_iff_not_dvd (hW p hp)).mpr (hWk p hp))
   constructor
@@ -707,26 +760,36 @@ private theorem sum_shift_mod_mul (p k1 a m : Nat) (hp : 0 < p) (hk1 : 0 < k1)
   rw [show 2 * (p * (a * m % k1) + k1 * ∑ h ∈ Finset.range p, h)
       = 2 * p * (a * m % k1) + k1 * ((∑ h ∈ Finset.range p, h) * 2) by ring, h2]
 
+/-- The claim `split_add_wheel`. -/
 theorem split_add_wheel_holds : split_add_wheel := by
   intro W k q hq hsplit a
+  -- Adding the wheel q: the new sum at a is the old sum at a q minus the old sum at a, both 0.
   change remSumN k (insert q W) a = 0
   rw [remSumN_insert k W q a hq, show remSumN k W (a * q) = 0 from hsplit (a * q),
     show remSumN k W a = 0 from hsplit a, sub_zero]
 
+/-- The claim `split_fewer_parts`. -/
 theorem split_fewer_parts_holds : split_fewer_parts := by
   intro W k h hk hdvd hsplit a
+  -- Write k = h c.
   obtain ⟨c, hc⟩ := hdvd
   change remSumN h W a = 0
+  -- The sum for k parts at c a is c times the sum for h parts at a,
   have hs := remSumN_scale c h a W
   rw [Nat.mul_comm c h, ← hc, show remSumN k W (c * a) = 0 from hsplit (c * a)] at hs
+  -- and c is not 0,
   have hc0 : (c : Int) ≠ 0 := by
     have : c ≠ 0 := by
       rintro rfl
       rw [Nat.mul_zero] at hc
       omega
     exact_mod_cast this
+  -- so the sum for h parts is 0.
   exact (mul_eq_zero.mp hs.symm).resolve_left hc0
 
+/-- The claim `split_remove_dividing_wheel`. Roadmap: write k = p k₁. The split with p shows the sum
+for p k₁ parts is p times the sum for k₁ parts. Averaging the residues a, a + k₁, …, a + (p −
+1)k₁ computes twice that total another way, which forces the sum for k₁ parts to be 0. -/
 theorem split_remove_dividing_wheel_holds : split_remove_dividing_wheel := by
   intro W k p hW hp hpW hWne hk hpk hsplit a
   obtain ⟨k1, rfl⟩ := hpk
@@ -738,15 +801,18 @@ theorem split_remove_dividing_wheel_holds : split_remove_dividing_wheel := by
     have h : remSumN (p * k1) (insert p W) b = 0 := hsplit b
     rw [remSumN_insert _ _ _ _ hpW, Nat.mul_comm b p, remSumN_scale] at h
     linarith
+  -- The sum for k₁ parts repeats every k₁.
   have hper : ∀ b i, remSumN k1 W (b + i * k1) = remSumN k1 W b := by
     intro b i
     rw [← remSumN_mod k1 (b + i * k1) W, Nat.add_mul_mod_self_right, remSumN_mod]
+  -- Adding the sums for p k₁ parts at a, a + k₁, …: p² times the sum for k₁ parts.
   have hsumA : ∑ i ∈ Finset.range p, remSumN (p * k1) W (a + i * k1)
       = (p : Int) * p * remSumN k1 W a := by
     have h : ∀ i ∈ Finset.range p, remSumN (p * k1) W (a + i * k1) = (p : Int) * remSumN k1 W a :=
       fun i _ => by rw [hH, hper]
     rw [Finset.sum_congr rfl h, Finset.sum_const, Finset.card_range, nsmul_eq_mul]
     ring
+  -- For each choice of wheels, averaging gives a fixed total (the wheels share no factor with p).
   have hS : ∀ S ∈ W.powerset,
       2 * ∑ i ∈ Finset.range p, (-1 : Int) ^ S.card *
           (((a + i * k1) * (W \ S).prod id % (p * k1) : Nat) : Int)
@@ -765,6 +831,7 @@ theorem split_remove_dividing_wheel_holds : split_remove_dividing_wheel := by
       exact_mod_cast hC
     rw [← Finset.mul_sum]
     linear_combination (-1 : Int) ^ S.card * hC'
+  -- So twice the total is p(p − 1) times the sum for k₁ parts, plus 2p² times it.
   have hsumB : 2 * ∑ i ∈ Finset.range p, remSumN (p * k1) W (a + i * k1)
       = 2 * (p : Int) * remSumN k1 W a := by
     calc 2 * ∑ i ∈ Finset.range p, remSumN (p * k1) W (a + i * k1)
@@ -780,6 +847,7 @@ theorem split_remove_dividing_wheel_holds : split_remove_dividing_wheel := by
           rw [Finset.sum_add_distrib, ← Finset.sum_mul,
             Finset.sum_powerset_neg_one_pow_card_of_nonempty hWne, zero_mul, add_zero,
             Finset.mul_sum]
+  -- Comparing, 2p(p − 1) times the sum for k₁ parts is 0, and 2p(p − 1) > 0.
   have hG : remSumN k1 W a = 0 := by
     have e : (2 * (p : Int) * ((p : Int) - 1)) * remSumN k1 W a = 0 := by
       linear_combination (-2 : Int) * hsumA + hsumB
@@ -789,11 +857,15 @@ theorem split_remove_dividing_wheel_holds : split_remove_dividing_wheel := by
   change remSumN (p * k1) W a = 0
   rw [hH, hG, mul_zero]
 
+/-- The claim `two_parts_exception`. -/
 theorem two_parts_exception_holds : two_parts_exception := by
+  -- Two parts.
   refine ⟨fun h => ?_, fun χ hodd => ?_⟩
+  -- The wheel 2 does not split 2 ways: the sum at 1 is not 0.
   · have h1 : remSumN 2 (insert 2 ∅) 1 = 0 := h 1
     rw [remSumN_insert 2 ∅ 2 1 (Finset.notMem_empty 2)] at h1
     simp [remSumN] at h1
+  -- There is no odd character modulo 2: −1 = 1 there.
   · unfold DirichletCharacter.Odd at hodd
     have hm : (-1 : ZMod 2) = 1 := by decide
     rw [hm, MulChar.map_one] at hodd
@@ -801,7 +873,9 @@ theorem two_parts_exception_holds : two_parts_exception := by
 
 /-! ## Germain's Theorem 1.1 -/
 
+/-- The claim `split_iff_nondividing_wheels`. -/
 theorem split_iff_nondividing_wheels_holds : split_iff_nondividing_wheels := by
+  -- Some wheel p0 does not divide k.
   intro W k hk hW hex
   obtain ⟨p0, hp0W, hp0k⟩ := hex
   have hW'ne : (W.filter (fun p => ¬ p ∣ k)).Nonempty :=
@@ -840,6 +914,7 @@ theorem split_iff_nondividing_wheels_holds : split_iff_nondividing_wheels := by
           (hW'ne.mono Finset.subset_union_left) hk (hDk p (Finset.mem_insert_self p D)) h
       · intro h
         exact split_add_wheel_holds _ k p hpU h
+  -- W is the nondividing wheels together with the dividing ones.
   have hU : W.filter (fun p => ¬ p ∣ k) ∪ W.filter (fun p => p ∣ k) = W := by
     rw [Finset.union_comm]
     exact Finset.filter_union_filter_not_eq _ W
@@ -849,12 +924,14 @@ theorem split_iff_nondividing_wheels_holds : split_iff_nondividing_wheels := by
   rw [hU] at h
   exact h
 
+/-- The claim `germain_theorem` (Germain's Theorem 1.1), from `Sawtooth` and `HurwitzZetaZero`. -/
 theorem germain_theorem_step
     (h_saw : RNS.Sawtooth.even_split_iff_remainders_cancel)
     (h_hz : RNS.HurwitzZetaZero.hurwitz_zeta_at_zero) :
     germain_theorem := by
   intro k _ W hW hex
   have hk : 0 < k := Nat.pos_of_ne_zero (NeZero.ne k)
+  -- The nondividing wheels: nonempty, prime, not dividing k.
   have hW'ne : (W.filter (fun p => ¬ p ∣ k)).Nonempty := by
     obtain ⟨p0, hp0W, hp0k⟩ := hex
     exact ⟨p0, Finset.mem_filter.mpr ⟨hp0W, hp0k⟩⟩
@@ -897,7 +974,9 @@ private theorem mul_three_odd {k : Nat} {χ₁ χ₂ χ₃ : DirichletCharacter 
   rw [MulChar.mul_apply, MulChar.mul_apply, h₁, h₂, h₃]
   norm_num
 
+/-- The claim `eq_one_of_odd_characters`. -/
 theorem eq_one_of_odd_characters_holds : eq_one_of_odd_characters := by
+  -- Take a unit u with every odd character equal to 1 at u.
   intro k _ u hu h
   by_cases hm : (-1 : ZMod k) = 1
   · -- modulo 1 or 2 the only unit is 1
@@ -916,9 +995,11 @@ theorem eq_one_of_odd_characters_holds : eq_one_of_odd_characters := by
     by_contra hne
     obtain ⟨ψ, hψ⟩ := DirichletCharacter.exists_apply_ne_one_of_hasEnoughRootsOfUnity ℂ hne
     rcases DirichletCharacter.even_or_odd ψ with he | ho
+    -- (If an even character ψ were not 1 at u, then χ₀ψ is odd and not 1 at u.)
     · have h1 := h (χ₀ * ψ) (mul_odd_of_odd_even hodd₀ he)
       rw [MulChar.mul_apply, h χ₀ hodd₀, one_mul] at h1
       exact hψ h1
+    -- An odd ψ is 1 at u by assumption.
     · exact hψ (h ψ ho)
 
 /-- **The two-wheel character condition.** If every odd character is 1 at `x`
@@ -964,6 +1045,7 @@ private theorem pair_cover {k : Nat} [NeZero k] {x y : ZMod k} (hx : IsUnit x) (
         exact absurd hh h₁
       · simp only [MulChar.mul_apply, h₁y, mul_one] at hh
         exact hh
+  -- So x² = 1 and −x y = 1, both by character separation.
   refine Or.inr (Or.inr ⟨?_, ?_⟩)
   · refine eq_one_of_odd_characters_holds k _ (hx.mul hx) (fun χ ho => ?_)
     rw [map_mul]
@@ -988,18 +1070,22 @@ private theorem single_wheel_not_split (q : Nat) (hq : 1 < q) : ¬ remainders_ca
   rw [remSumN_insert q ∅ q 1 (Finset.notMem_empty q)] at h1
   simp [remSumN, Nat.mod_eq_of_lt hq] at h1
 
+/-- The claim `two_wheel_remainders_of_split` (Erdős's conjecture), from `Sawtooth` and
+`HurwitzZetaZero`. -/
 theorem two_wheel_remainders_of_split_step
     (h_saw : RNS.Sawtooth.even_split_iff_remainders_cancel)
     (h_hz : RNS.HurwitzZetaZero.hurwitz_zeta_at_zero) :
     two_wheel_remainders_of_split := by
   intro p q k hp hq hpq hk hsplit
   haveI : NeZero k := ⟨hk.ne'⟩
+  -- Both wheels are prime.
   have hW : ∀ r ∈ ({p, q} : Finset Nat), r.Prime := by
     intro r hr
     simp only [Finset.mem_insert, Finset.mem_singleton] at hr
     rcases hr with rfl | rfl
     · exact hp
     · exact hq
+  -- Survivors to remainders (Sawtooth), in both orders.
   have hc : remainders_cancel {p, q} k := fun a => (h_saw {p, q} k a hW).mp (hsplit a)
   have hc' : remainders_cancel {q, p} k := by
     rw [Finset.pair_comm]
@@ -1012,8 +1098,10 @@ theorem two_wheel_remainders_of_split_step
     exact hp
   have hpq' : p ∉ ({q} : Finset Nat) := by simpa using hpq
   have hqp' : q ∉ ({p} : Finset Nat) := by simpa using hpq.symm
+  -- A prime not dividing k is a unit modulo k.
   have unit : ∀ r : Nat, r.Prime → ¬ r ∣ k → IsUnit (r : ZMod k) := fun r hr hrk =>
     (ZMod.isUnit_iff_coprime r k).mpr ((Nat.Prime.coprime_iff_not_dvd hr).mpr hrk)
+  -- Being 1 modulo k as a residue is leaving remainder 1.
   have cast1 : ∀ r : Nat, (r : ZMod k) = 1 → r % k = 1 % k := fun r h => by
     rw [← Nat.cast_one, ZMod.natCast_eq_natCast_iff'] at h
     exact h
@@ -1032,14 +1120,17 @@ theorem two_wheel_remainders_of_split_step
     obtain ⟨s, hs, h3⟩ := h2 χ ho
     rw [Finset.mem_singleton.mp hs] at h3
     exact h3
+  -- Four cases: which wheels divide k.
   by_cases hpk : p ∣ k <;> by_cases hqk : q ∣ k
   · -- both wheels divide `k`: remove `p`, then `q` alone cannot split into `q` parts
     exfalso
     have h1 : remainders_cancel {q} k :=
       split_remove_dividing_wheel_holds {q} k p hq1 hp hpq' (Finset.singleton_nonempty q) hk hpk hc
     exact single_wheel_not_split q hq.one_lt (split_fewer_parts_holds {q} k q hk hqk h1)
+  -- only p divides k: remove it, and q alone splits, so q leaves remainder 1;
   · exact Or.inr (Or.inl (single q hq hqk
       (split_remove_dividing_wheel_holds {q} k p hq1 hp hpq' (Finset.singleton_nonempty q) hk hpk hc)))
+  -- only q divides k: the same with p.
   · exact Or.inl (single p hp hpk
       (split_remove_dividing_wheel_holds {p} k q hp1 hq hqp' (Finset.singleton_nonempty p) hk hqk hc'))
   · -- neither divides `k`: Corollary 3.2 for both wheels, then the character condition
@@ -1066,6 +1157,7 @@ theorem two_wheel_remainders_of_split_step
       push_cast
       linear_combination (-(q : ZMod k)) * hxx + (-(p : ZMod k)) * hxy
 
+/-- The claim `two_wheel_split_iff` (Germain's Corollary 1.4): the two directions above. -/
 theorem two_wheel_split_iff_step
     (h_saw : RNS.Sawtooth.even_split_iff_remainders_cancel)
     (h_hz : RNS.HurwitzZetaZero.hurwitz_zeta_at_zero) :
