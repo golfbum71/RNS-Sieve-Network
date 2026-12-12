@@ -169,6 +169,100 @@ theorem blocked_run_short_holds : blocked_run_short := by
   rw [hb]
   linarith
 
+/-- **Step.** The case e < 0 of `one_step_replacement`: the unchanged speed b with a × b
+leaving remainder 1 on division by r is near the start. -/
+private theorem near_of_neg_remainder {n M : ℕ} {Y : Finset ℤ} {r m k a e u v : ℤ} (hn : 2 ≤ n)
+    (hM : 0 < M) (hr0 : (0 : ℤ) < r) (hrn' : (0 : ℤ) ≤ (n : ℤ) - r) (hm : 2 ≤ m)
+    (hq : ∀ q : ℤ, IsCoprime q r → ∃ b ∈ Y, m * (n - r) ≤ b ∧ b ≤ n + r ∧ r ∣ b - q)
+    (hy : r * k = a * M + e) (he1 : (n : ℤ) * e ≤ M) (he2 : -(M : ℤ) ≤ (n : ℤ) * e)
+    (huv : u * a + v * r = 1)
+    (hbig : (M : ℤ) < (n : ℤ) * (m * e) ∨ (n : ℤ) * (m * e) < -(M : ℤ))
+    (hneg : e < 0) : ∃ x ∈ Y, near n M (x * k) := by
+  have hmne : (n : ℤ) * (m * e) < -(M : ℤ) := by
+    have hme : m * e < 0 := mul_neg_of_pos_of_neg (by omega) hneg
+    have hnme : (n : ℤ) * (m * e) ≤ 0 :=
+      mul_nonpos_of_nonneg_of_nonpos (by positivity) hme.le
+    rcases hbig with h | h
+    · exfalso; linarith
+    · exact h
+  obtain ⟨b, hbmem, hb2, hb1, c, hc⟩ := hq u ⟨a, v, by linarith⟩
+  have hab : a * b = 1 + r * (a * c - v) := by linear_combination a * hc + huv
+  have hb0 : 0 ≤ b := by nlinarith
+  refine ⟨b, hbmem, ?_⟩
+  -- (b times r k = b (aM + e).)
+  have hthis : r * (b * k) = b * (a * M + e) := by rw [← hy]; ring
+  -- So r divides M + b e,
+  obtain ⟨z, hz⟩ : r ∣ (M : ℤ) + b * e :=
+    ⟨b * k - (a * c - v) * M, by linear_combination -hthis - (M : ℤ) * hab⟩
+  -- and b k is z plus a whole number of laps.
+  have hbk : b * k = z + M * (a * c - v) := by
+    apply mul_left_cancel₀ (ne_of_gt hr0)
+    linear_combination hthis + (M : ℤ) * hab + hz
+  have hcong : (b * k) % (M : ℤ) = z % (M : ℤ) := by
+    rw [hbk]; exact Int.add_mul_emod_self_left _ _ _
+  rw [near_congr n M _ _ hcong]
+  have hrz' : r * ((n : ℤ) * z) = (n : ℤ) * M + (n : ℤ) * b * e := by
+    rw [show r * ((n : ℤ) * z) = (n : ℤ) * (r * z) by ring, ← hz]; ring
+  -- The bounds on b (from the hypothesis) and on e give −M ≤ n z ≤ M.
+  have h1 : b * ((n : ℤ) * e) ≤ (m * ((n : ℤ) - r)) * ((n : ℤ) * e) :=
+    mul_le_mul_of_nonpos_right hb2 (by nlinarith)
+  have h2 : ((n : ℤ) - r) * ((n : ℤ) * (m * e)) ≤ ((n : ℤ) - r) * (-(M : ℤ)) :=
+    mul_le_mul_of_nonneg_left hmne.le hrn'
+  have h3 : b * (-((n : ℤ) * e)) ≤ ((n : ℤ) + r) * M :=
+    mul_le_mul hb1 (by linarith) (by nlinarith) (by linarith)
+  apply near_of_small n M _ hn hM
+  · apply le_of_mul_le_mul_left _ hr0
+    linarith
+  · apply le_of_mul_le_mul_left _ hr0
+    linarith
+-- e = 0 would make m × e small. Contradiction.
+
+/-- **Step.** The case e > 0 of `one_step_replacement`: the unchanged speed b with a × b
+leaving remainder −1 on division by r is near the start. -/
+private theorem near_of_pos_remainder {n M : ℕ} {Y : Finset ℤ} {r m k a e u v : ℤ} (hn : 2 ≤ n)
+    (hM : 0 < M) (hr0 : (0 : ℤ) < r) (hrn' : (0 : ℤ) ≤ (n : ℤ) - r) (hm : 2 ≤ m)
+    (hq : ∀ q : ℤ, IsCoprime q r → ∃ b ∈ Y, m * (n - r) ≤ b ∧ b ≤ n + r ∧ r ∣ b - q)
+    (hy : r * k = a * M + e) (he1 : (n : ℤ) * e ≤ M) (he2 : -(M : ℤ) ≤ (n : ℤ) * e)
+    (huv : u * a + v * r = 1)
+    (hbig : (M : ℤ) < (n : ℤ) * (m * e) ∨ (n : ℤ) * (m * e) < -(M : ℤ))
+    (hpos : 0 < e) : ∃ x ∈ Y, near n M (x * k) := by
+  have hmne : (M : ℤ) < (n : ℤ) * (m * e) := by
+    have hme : 0 < m * e := mul_pos (by omega) hpos
+    have hnme : 0 ≤ (n : ℤ) * (m * e) := mul_nonneg (by positivity) hme.le
+    rcases hbig with h | h
+    · exact h
+    · exfalso; linarith
+  obtain ⟨b, hbmem, hb2, hb1, c, hc⟩ := hq (-u) ⟨-a, v, by linarith⟩
+  have hab : a * b = -1 + r * (a * c + v) := by linear_combination a * hc - huv
+  have hb0 : 0 ≤ b := by nlinarith
+  refine ⟨b, hbmem, ?_⟩
+  -- (b times r k = b (aM + e).)
+  have hthis : r * (b * k) = b * (a * M + e) := by rw [← hy]; ring
+  -- So r divides b e − M,
+  obtain ⟨z, hz⟩ : r ∣ b * e - (M : ℤ) :=
+    ⟨b * k - (a * c + v) * M, by linear_combination -hthis - (M : ℤ) * hab⟩
+  -- and b k is z plus a whole number of laps.
+  have hbk : b * k = z + M * (a * c + v) := by
+    apply mul_left_cancel₀ (ne_of_gt hr0)
+    linear_combination hthis + (M : ℤ) * hab + hz
+  have hcong : (b * k) % (M : ℤ) = z % (M : ℤ) := by
+    rw [hbk]; exact Int.add_mul_emod_self_left _ _ _
+  rw [near_congr n M _ _ hcong]
+  have hrz' : r * ((n : ℤ) * z) = (n : ℤ) * b * e - (n : ℤ) * M := by
+    rw [show r * ((n : ℤ) * z) = (n : ℤ) * (r * z) by ring, ← hz]; ring
+  -- The bounds on b and on e give −M ≤ n z ≤ M.
+  have h1 : b * ((n : ℤ) * e) ≤ ((n : ℤ) + r) * M :=
+    mul_le_mul hb1 he1 (by nlinarith) (by linarith)
+  have h2 : (m * ((n : ℤ) - r)) * ((n : ℤ) * e) ≤ b * ((n : ℤ) * e) :=
+    mul_le_mul_of_nonneg_right hb2 (by nlinarith)
+  have h3 : ((n : ℤ) - r) * (M : ℤ) ≤ ((n : ℤ) - r) * ((n : ℤ) * (m * e)) :=
+    mul_le_mul_of_nonneg_left hmne.le hrn'
+  apply near_of_small n M _ hn hM
+  · apply le_of_mul_le_mul_left _ hr0
+    linarith
+  · apply le_of_mul_le_mul_left _ hr0
+    linarith
+
 /-- The claim `one_step_replacement`. Roadmap: if some speed other than r is near, done; if m × r is
 near, done. Otherwise write r × k = aM + e with e small; m × e is not small. If a prime p of r
 divides a, the speed r / p is near. If a is coprime to r, an unchanged speed b with a × b ≡ ±1
@@ -245,84 +339,12 @@ theorem one_step_replacement_holds : one_step_replacement := by
     have hrn' : (0 : ℤ) ≤ (n : ℤ) - r := by linarith
     rcases lt_trichotomy e 0 with hneg | hzero | hpos
     · -- e < 0: the speed b with a * b leaving remainder 1
-      have hmne : (n : ℤ) * (m * e) < -(M : ℤ) := by
-        have hme : m * e < 0 := mul_neg_of_pos_of_neg (by omega) hneg
-        have hnme : (n : ℤ) * (m * e) ≤ 0 :=
-          mul_nonpos_of_nonneg_of_nonpos (by positivity) hme.le
-        rcases hbig with h | h
-        · exfalso; linarith
-        · exact h
-      obtain ⟨b, hbmem, hb2, hb1, c, hc⟩ := hq u ⟨a, v, by linarith⟩
-      have hab : a * b = 1 + r * (a * c - v) := by linear_combination a * hc + huv
-      have hb0 : 0 ≤ b := by nlinarith
-      refine ⟨b, hbmem, ?_⟩
-      -- (b times r k = b (aM + e).)
-      have hthis : r * (b * k) = b * (a * M + e) := by rw [← hy]; ring
-      -- So r divides M + b e,
-      obtain ⟨z, hz⟩ : r ∣ (M : ℤ) + b * e :=
-        ⟨b * k - (a * c - v) * M, by linear_combination -hthis - (M : ℤ) * hab⟩
-      -- and b k is z plus a whole number of laps.
-      have hbk : b * k = z + M * (a * c - v) := by
-        apply mul_left_cancel₀ (ne_of_gt hr0)
-        linear_combination hthis + (M : ℤ) * hab + hz
-      have hcong : (b * k) % (M : ℤ) = z % (M : ℤ) := by
-        rw [hbk]; exact Int.add_mul_emod_self_left _ _ _
-      rw [near_congr n M _ _ hcong]
-      have hrz' : r * ((n : ℤ) * z) = (n : ℤ) * M + (n : ℤ) * b * e := by
-        rw [show r * ((n : ℤ) * z) = (n : ℤ) * (r * z) by ring, ← hz]; ring
-      -- The bounds on b (from the hypothesis) and on e give −M ≤ n z ≤ M.
-      have h1 : b * ((n : ℤ) * e) ≤ (m * ((n : ℤ) - r)) * ((n : ℤ) * e) :=
-        mul_le_mul_of_nonpos_right hb2 (by nlinarith)
-      have h2 : ((n : ℤ) - r) * ((n : ℤ) * (m * e)) ≤ ((n : ℤ) - r) * (-(M : ℤ)) :=
-        mul_le_mul_of_nonneg_left hmne.le hrn'
-      have h3 : b * (-((n : ℤ) * e)) ≤ ((n : ℤ) + r) * M :=
-        mul_le_mul hb1 (by linarith) (by nlinarith) (by linarith)
-      apply near_of_small n M _ hn hM
-      · apply le_of_mul_le_mul_left _ hr0
-        linarith
-      · apply le_of_mul_le_mul_left _ hr0
-        linarith
-    -- e = 0 would make m × e small. Contradiction.
+      exact near_of_neg_remainder hn hM hr0 hrn' hm hq hy he1 he2 huv hbig hneg
     · exfalso
       rw [hzero, mul_zero, mul_zero] at hbig
       rcases hbig with h | h <;> linarith
     · -- e > 0: the speed b with a * b leaving remainder -1
-      have hmne : (M : ℤ) < (n : ℤ) * (m * e) := by
-        have hme : 0 < m * e := mul_pos (by omega) hpos
-        have hnme : 0 ≤ (n : ℤ) * (m * e) := mul_nonneg (by positivity) hme.le
-        rcases hbig with h | h
-        · exact h
-        · exfalso; linarith
-      obtain ⟨b, hbmem, hb2, hb1, c, hc⟩ := hq (-u) ⟨-a, v, by linarith⟩
-      have hab : a * b = -1 + r * (a * c + v) := by linear_combination a * hc - huv
-      have hb0 : 0 ≤ b := by nlinarith
-      refine ⟨b, hbmem, ?_⟩
-      -- (b times r k = b (aM + e).)
-      have hthis : r * (b * k) = b * (a * M + e) := by rw [← hy]; ring
-      -- So r divides b e − M,
-      obtain ⟨z, hz⟩ : r ∣ b * e - (M : ℤ) :=
-        ⟨b * k - (a * c + v) * M, by linear_combination -hthis - (M : ℤ) * hab⟩
-      -- and b k is z plus a whole number of laps.
-      have hbk : b * k = z + M * (a * c + v) := by
-        apply mul_left_cancel₀ (ne_of_gt hr0)
-        linear_combination hthis + (M : ℤ) * hab + hz
-      have hcong : (b * k) % (M : ℤ) = z % (M : ℤ) := by
-        rw [hbk]; exact Int.add_mul_emod_self_left _ _ _
-      rw [near_congr n M _ _ hcong]
-      have hrz' : r * ((n : ℤ) * z) = (n : ℤ) * b * e - (n : ℤ) * M := by
-        rw [show r * ((n : ℤ) * z) = (n : ℤ) * (r * z) by ring, ← hz]; ring
-      -- The bounds on b and on e give −M ≤ n z ≤ M.
-      have h1 : b * ((n : ℤ) * e) ≤ ((n : ℤ) + r) * M :=
-        mul_le_mul hb1 he1 (by nlinarith) (by linarith)
-      have h2 : (m * ((n : ℤ) - r)) * ((n : ℤ) * e) ≤ b * ((n : ℤ) * e) :=
-        mul_le_mul_of_nonneg_right hb2 (by nlinarith)
-      have h3 : ((n : ℤ) - r) * (M : ℤ) ≤ ((n : ℤ) - r) * ((n : ℤ) * (m * e)) :=
-        mul_le_mul_of_nonneg_left hmne.le hrn'
-      apply near_of_small n M _ hn hM
-      · apply le_of_mul_le_mul_left _ hr0
-        linarith
-      · apply le_of_mul_le_mul_left _ hr0
-        linarith
+      exact near_of_pos_remainder hn hM hr0 hrn' hm hq hy he1 he2 huv hbig hpos
 
 /-- The claim `single_acceleration_tight`, from `FieldSizeTimes`. Roadmap: the set has n − 1 speeds;
 at time 1/n no speed is a multiple of n, so it is lonely; and one replacement
