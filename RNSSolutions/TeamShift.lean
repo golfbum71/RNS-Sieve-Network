@@ -63,6 +63,47 @@ theorem spaced_quarter (p0 s E : ℤ) (hs : 0 < s) (h0 : 0 ≤ p0) (h1 : p0 < s)
     have hc's : 0 ≤ (c' : ℤ) * s := mul_nonneg (by positivity) hs.le
     refine ⟨by linarith, by linarith, by linarith, by linarith⟩
 
+/-- **Step.** A team runner keeps its distance: if its speed v is |q| w and it was far at
+time k0/m0 with n0 + 1 runners, then at the time (k0 |q| + j m0)/(|q| m0) it is |q| times as far
+round a lap |q| times as long, which is far enough with one more runner. -/
+private theorem team_runner_far {q v w k0 j n0 : ℤ} {m0 : ℕ} (hQ : 0 < |q|) (hm0' : (0 : ℤ) < m0)
+    (hw : v = |q| * w) (hA : (m0 : ℤ) ≤ (n0 + 1) * (v * k0 % (m0 : ℤ)))
+    (hB : (m0 : ℤ) ≤ (n0 + 1) * ((m0 : ℤ) - v * k0 % (m0 : ℤ))) :
+    |q| * (m0 : ℤ) ≤ (n0 + 2) * (v * (k0 * |q| + j * m0) % (|q| * (m0 : ℤ))) ∧
+      |q| * (m0 : ℤ) ≤ (n0 + 2) * (|q| * (m0 : ℤ) - v * (k0 * |q| + j * m0) % (|q| * (m0 : ℤ))) := by
+  set M : ℤ := |q| * (m0 : ℤ) with hM
+  -- Its new position is |q| × (old position) plus a multiple of M,
+  have hsplit : v * (k0 * |q| + j * m0) = |q| * (v * k0) + M * (w * j) := by
+    rw [hM]
+    calc v * (k0 * |q| + j * m0) = |q| * (v * k0) + v * j * m0 := by ring
+      _ = |q| * (v * k0) + |q| * w * j * m0 := by rw [hw]
+      _ = |q| * (v * k0) + |q| * (m0 : ℤ) * (w * j) := by ring
+  -- so its remainder on M is |q| times its old remainder.
+  have hmod : (v * (k0 * |q| + j * m0)) % M = |q| * ((v * k0) % m0) := by
+    rw [hsplit, Int.add_mul_emod_self_left, hM, Int.mul_emod_mul_of_pos _ _ hQ]
+  rw [hmod, hM]
+  -- The old remainder is between 0 and m0.
+  have hr0 : 0 ≤ (v * k0) % (m0 : ℤ) := Int.emod_nonneg _ (ne_of_gt hm0')
+  have hr1 : (v * k0) % (m0 : ℤ) < m0 := Int.emod_lt_of_pos _ hm0'
+  have hr2 : (0 : ℤ) ≤ (m0 : ℤ) - (v * k0) % (m0 : ℤ) := by linarith
+  set r : ℤ := (v * k0) % (m0 : ℤ) with hr
+  -- With one more runner the "far" bound only needs to be slightly stronger, and scaling by |q|
+  -- keeps the old margins.
+  constructor
+  · have h1 := mul_le_mul_of_nonneg_left hA hQ.le
+    have h2 := mul_nonneg hQ.le hr0
+    have e : (n0 + 2) * (|q| * r) = |q| * ((n0 + 1) * r) + |q| * r := by
+      ring
+    rw [e]
+    linarith
+  · have h1 := mul_le_mul_of_nonneg_left hB hQ.le
+    have h2 := mul_nonneg hQ.le hr2
+    have e : (n0 + 2) * (|q| * (m0 : ℤ) - |q| * r) =
+        |q| * ((n0 + 1) * ((m0 : ℤ) - r)) + |q| * ((m0 : ℤ) - r) := by
+      ring
+    rw [e]
+    linarith
+
 /-- The claim `team_shift`. Roadmap: keep the team's lonely time and slow it down by a factor |q|,
 so every team member's position is scaled but stays far from the start (q divides each team speed);
 the extra runner's possible positions at the scaled times are spaced D m0 apart (D the common
@@ -188,38 +229,8 @@ theorem team_shift_holds : team_shift := by
     have hold := hfar v hvT
     unfold far at hold
     push_cast at hold
-    -- Its new position is |q| × (old position) plus a multiple of M,
-    have hsplit : v * (k0 * |q| + j * m0) = |q| * (v * k0) + M * (w * j) := by
-      rw [hM]
-      calc v * (k0 * |q| + j * m0) = |q| * (v * k0) + v * j * m0 := by ring
-        _ = |q| * (v * k0) + |q| * w * j * m0 := by rw [hw]
-        _ = |q| * (v * k0) + |q| * (m0 : ℤ) * (w * j) := by ring
-    -- so its remainder on M is |q| times its old remainder.
-    have hmod : (v * (k0 * |q| + j * m0)) % M = |q| * ((v * k0) % m0) := by
-      rw [hsplit, Int.add_mul_emod_self_left, hM, Int.mul_emod_mul_of_pos _ _ hQ]
-    rw [hmod, hM]
-    -- The old remainder is between 0 and m0.
-    have hr0 : 0 ≤ (v * k0) % (m0 : ℤ) := Int.emod_nonneg _ (ne_of_gt hm0')
-    have hr1 : (v * k0) % (m0 : ℤ) < m0 := Int.emod_lt_of_pos _ hm0'
-    obtain ⟨hA, hB⟩ := hold
-    have hr2 : (0 : ℤ) ≤ (m0 : ℤ) - (v * k0) % (m0 : ℤ) := by linarith
-    set r : ℤ := (v * k0) % (m0 : ℤ) with hr
-    -- With one more runner the "far" bound only needs to be slightly stronger, and scaling by |q|
-    -- keeps the old margins.
-    constructor
-    · have h1 := mul_le_mul_of_nonneg_left hA hQ.le
-      have h2 := mul_nonneg hQ.le hr0
-      have e : ((T.card : ℤ) + 2) * (|q| * r) = |q| * (((T.card : ℤ) + 1) * r) + |q| * r := by
-        ring
-      rw [e]
-      linarith
-    · have h1 := mul_le_mul_of_nonneg_left hB hQ.le
-      have h2 := mul_nonneg hQ.le hr2
-      have e : ((T.card : ℤ) + 2) * (|q| * (m0 : ℤ) - |q| * r) =
-          |q| * (((T.card : ℤ) + 1) * ((m0 : ℤ) - r)) + |q| * ((m0 : ℤ) - r) := by
-        ring
-      rw [e]
-      linarith
+    exact team_runner_far hQ hm0' hw hold.1 hold.2
+
 
 /-- The claim `team_shift_step`, from `team_shift`: the conjecture for fewer runners gives the team
 its lonely time. -/

@@ -201,6 +201,130 @@ private theorem upper_side (W : Finset ℕ) (p : ℕ) (D : ℚ) (hp : p.Prime)
       ring
     linarith
 
+/-- **Step (lower side, `q` at least 1).** Take the last old survivor `a0 + 1` at or below `q`
+and let `r` be how far `n + 1` sits above `p * (a0 + 1)`; Bounds A and B mirror the upper
+side. -/
+private theorem lower_side_pos (W : Finset ℕ) (p : ℕ) (D : ℚ) (hp : p.Prime)
+    (hW : ∀ q ∈ W, q.Prime)
+    (hD : ∀ n : ℕ, count_upto W n - (n : ℚ) * share W ≤ D ∧
+      -D ≤ count_upto W n - ((n : ℚ) + 1) * share W)
+    (hM : ∀ n : ℕ, count_upto (insert p W) n = count_upto W n - count_upto W (n / p))
+    (n q j : ℕ) (hqd : n / p = q) (hdiv : p * q + j = n) (hmod : j < p) (hq1 : 1 ≤ q) :
+    -(2 * D - 1 / (p : ℚ))
+      ≤ count_upto W n - count_upto W q - ((n : ℚ) + 1) * (share W * ((p : ℚ) - 1) / p) := by
+  classical
+  have hppos : (0 : ℚ) < p := by exact_mod_cast hp.pos
+  have hp2 : (2 : ℚ) ≤ p := by exact_mod_cast hp.two_le
+  have hpp : 0 < p := hp.pos
+  have hs0 := share_nonneg W
+  -- 1 survives every wheel
+  have one_surv : ∀ w ∈ W, ¬ w ∣ 0 + 1 := by
+    intro w hw h
+    exact (hW w hw).one_lt.ne' (Nat.dvd_one.mp h)
+  -- the bound `D` is at least one half (compare the gaps at 0 and at 1)
+  have hhalf : 1 ≤ 2 * D := by
+    have a1 := (hD 1).1
+    have a0 := (hD 0).2
+    have c1 : count_upto W (0 + 1) = count_upto W 0 + 1 := count_upto_succ_of_surv W 0 one_surv
+    rw [count_upto_zero] at c1 a0
+    simp only [zero_add] at c1
+    rw [c1] at a1
+    push_cast at a1 a0
+    linarith
+  have hpinv : 1 / (p : ℚ) ≤ 1 / 2 := one_div_le_one_div_of_le (by norm_num) hp2
+  -- the last old survivor `a` at or below `q`, with no survivor strictly between
+  obtain ⟨a, ⟨ha1, ha2⟩, ha_le, hamax⟩ : ∃ a, (1 ≤ a ∧ ∀ w ∈ W, ¬ w ∣ a) ∧ a ≤ q ∧
+      ∀ k, a < k → k ≤ q → ¬ (1 ≤ k ∧ ∀ w ∈ W, ¬ w ∣ k) :=
+    ⟨Nat.findGreatest (fun k => 1 ≤ k ∧ ∀ w ∈ W, ¬ w ∣ k) q,
+      Nat.findGreatest_spec (P := fun k => 1 ≤ k ∧ ∀ w ∈ W, ¬ w ∣ k) hq1
+        ⟨le_refl 1, one_surv⟩,
+      Nat.findGreatest_le _,
+      fun k hk1 hk2 => Nat.findGreatest_is_greatest
+        (P := fun k => 1 ≤ k ∧ ∀ w ∈ W, ¬ w ∣ k) hk1 hk2⟩
+  -- write `a` as `a0 + 1`
+  obtain ⟨a0, rfl⟩ : ∃ a0, a = a0 + 1 := ⟨a - 1, by omega⟩
+  -- the old count is flat from `a0 + 1` to `q`, and jumps by one at `a0 + 1`
+  have hq_eq : count_upto W q = count_upto W (a0 + 1) :=
+    (count_upto_eq_of_gap W ha_le (fun k h1 h2 hk => hamax k h1 h2 ⟨by omega, hk⟩)).symm
+  have hjump : count_upto W (a0 + 1) = count_upto W a0 + 1 := count_upto_succ_of_surv W a0 ha2
+  -- the point `p * a0 + (p - 1)` (just before `p * (a0 + 1)`) divides by `p` to `a0`
+  have hm_div : (p * a0 + (p - 1)) / p = a0 := by
+    rw [Nat.add_comm (p * a0) (p - 1), Nat.add_mul_div_left _ _ hp.pos,
+      Nat.div_eq_of_lt (by omega), Nat.zero_add]
+  have hmul : p * (a0 + 1) ≤ p * q := Nat.mul_le_mul_left p ha_le
+  have hp1 := hp.one_le
+  have hlt : p * a0 + (p - 1) < p * a0 + p := Nat.add_lt_add_left (Nat.sub_lt hpp one_pos) _
+  -- that point is at most `n`; `r` is how far `n + 1` sits above `p * (a0 + 1)`
+  have hm_le_n : p * a0 + (p - 1) ≤ n := by nlinarith
+  have hle1 : p * (a0 + 1) ≤ n + 1 := by nlinarith
+  obtain ⟨r, hr⟩ : ∃ r, n + 1 = p * (a0 + 1) + r := Nat.exists_eq_add_of_le hle1
+  have hrq : (p : ℚ) * ((a0 : ℚ) + 1) + r = n + 1 := by exact_mod_cast hr.symm
+  -- the old gap bounds used: at `n` (lower), at `a0 + 1` (upper), at the point (lower)
+  have g1 := (hD n).2
+  have g3 := (hD (a0 + 1)).1
+  push_cast at g3
+  have g4 := (hD (p * a0 + (p - 1))).2
+  have hmcast : ((p * a0 + (p - 1) : ℕ) : ℚ) + 1 = (p : ℚ) * ((a0 : ℚ) + 1) := by
+    push_cast [Nat.cast_sub hp1]
+    ring
+  rw [hmcast] at g4
+  -- the new count only grows from the point to `n` (Meissel's identity at both ends)
+  have g6 : count_upto (insert p W) (p * a0 + (p - 1)) ≤ count_upto (insert p W) n :=
+    count_upto_mono _ hm_le_n
+  rw [hM (p * a0 + (p - 1)), hM n, hm_div, hqd, hq_eq] at g6
+  rw [hq_eq]
+  -- **Routine.** The new gap, rewritten through the old gaps at `n` and `a0 + 1`.
+  have idA : count_upto W n - count_upto W (a0 + 1)
+        - ((n : ℚ) + 1) * (share W * ((p : ℚ) - 1) / p)
+      = (count_upto W n - ((n : ℚ) + 1) * share W)
+        - (count_upto W (a0 + 1) - ((a0 : ℚ) + 1) * share W)
+        + (r : ℚ) * share W / p := by
+    have en : (n : ℚ) + 1 = p * ((a0 : ℚ) + 1) + r := by linear_combination -hrq
+    rw [en]
+    field_simp
+    ring
+  -- **Routine.** The same at the point, through the old gaps there and at `a0`.
+  have idB : count_upto W (p * a0 + (p - 1)) - count_upto W a0
+        - ((n : ℚ) + 1) * (share W * ((p : ℚ) - 1) / p)
+      = (count_upto W (p * a0 + (p - 1)) - (p : ℚ) * ((a0 : ℚ) + 1) * share W)
+        - ((count_upto W a0 + 1) - ((a0 : ℚ) + 1) * share W) + 1
+        - (r : ℚ) * share W * ((p : ℚ) - 1) / p := by
+    have en : (n : ℚ) + 1 = p * ((a0 : ℚ) + 1) + r := by linear_combination -hrq
+    rw [en]
+    field_simp
+    ring
+  rw [hjump] at g3
+  -- Bound A
+  have hA : -2 * D + (r : ℚ) * share W / p
+      ≤ count_upto W n - count_upto W (a0 + 1)
+        - ((n : ℚ) + 1) * (share W * ((p : ℚ) - 1) / p) := by
+    rw [idA, hjump]; linarith
+  -- Bound B
+  have hB : -2 * D + 1 - (r : ℚ) * share W * ((p : ℚ) - 1) / p
+      ≤ count_upto W n - count_upto W (a0 + 1)
+        - ((n : ℚ) + 1) * (share W * ((p : ℚ) - 1) / p) := by
+    have : count_upto W (p * a0 + (p - 1)) - count_upto W a0
+          - ((n : ℚ) + 1) * (share W * ((p : ℚ) - 1) / p)
+        ≤ count_upto W n - count_upto W (a0 + 1)
+          - ((n : ℚ) + 1) * (share W * ((p : ℚ) - 1) / p) := by
+      linarith
+    rw [idB] at this
+    linarith
+  -- choose the bound by whether `r` times the share is at least 1
+  by_cases hT : 1 ≤ (r : ℚ) * share W
+  · -- Bound A wins
+    have h7 : 0 ≤ ((r : ℚ) * share W - 1) / p := div_nonneg (by linarith) hppos.le
+    have h8 : ((r : ℚ) * share W - 1) / p = (r : ℚ) * share W / p - 1 / p := sub_div _ _ _
+    linarith
+  · -- Bound B wins
+    have h7 : 0 ≤ (1 - (r : ℚ) * share W) * ((p : ℚ) - 1) / p :=
+      div_nonneg (mul_nonneg (by linarith) (by linarith)) hppos.le
+    have h8 : -2 * D + 1 - (r : ℚ) * share W * ((p : ℚ) - 1) / p
+        = -(2 * D - 1 / p) + (1 - (r : ℚ) * share W) * ((p : ℚ) - 1) / p := by
+      field_simp
+      ring
+    linarith
+
 /-- **Step (lower side).** With `q = n / p` and the old gap bound `D`, the new
 gap just before `n + 1` is at least `-(2 * D - 1 / p)`.
 
@@ -247,99 +371,8 @@ private theorem lower_side (W : Finset ℕ) (p : ℕ) (D : ℚ) (hp : p.Prime)
       div_nonneg (mul_nonneg (by positivity) hs0) hppos.le
     rw [idq]
     linarith
-  · have hq1 : 1 ≤ q := by omega
-    -- the last old survivor `a` at or below `q`, with no survivor strictly between
-    obtain ⟨a, ⟨ha1, ha2⟩, ha_le, hamax⟩ : ∃ a, (1 ≤ a ∧ ∀ w ∈ W, ¬ w ∣ a) ∧ a ≤ q ∧
-        ∀ k, a < k → k ≤ q → ¬ (1 ≤ k ∧ ∀ w ∈ W, ¬ w ∣ k) :=
-      ⟨Nat.findGreatest (fun k => 1 ≤ k ∧ ∀ w ∈ W, ¬ w ∣ k) q,
-        Nat.findGreatest_spec (P := fun k => 1 ≤ k ∧ ∀ w ∈ W, ¬ w ∣ k) hq1
-          ⟨le_refl 1, one_surv⟩,
-        Nat.findGreatest_le _,
-        fun k hk1 hk2 => Nat.findGreatest_is_greatest
-          (P := fun k => 1 ≤ k ∧ ∀ w ∈ W, ¬ w ∣ k) hk1 hk2⟩
-    -- write `a` as `a0 + 1`
-    obtain ⟨a0, rfl⟩ : ∃ a0, a = a0 + 1 := ⟨a - 1, by omega⟩
-    -- the old count is flat from `a0 + 1` to `q`, and jumps by one at `a0 + 1`
-    have hq_eq : count_upto W q = count_upto W (a0 + 1) :=
-      (count_upto_eq_of_gap W ha_le (fun k h1 h2 hk => hamax k h1 h2 ⟨by omega, hk⟩)).symm
-    have hjump : count_upto W (a0 + 1) = count_upto W a0 + 1 := count_upto_succ_of_surv W a0 ha2
-    -- the point `p * a0 + (p - 1)` (just before `p * (a0 + 1)`) divides by `p` to `a0`
-    have hm_div : (p * a0 + (p - 1)) / p = a0 := by
-      rw [Nat.add_comm (p * a0) (p - 1), Nat.add_mul_div_left _ _ hp.pos,
-        Nat.div_eq_of_lt (by omega), Nat.zero_add]
-    have hmul : p * (a0 + 1) ≤ p * q := Nat.mul_le_mul_left p ha_le
-    have hp1 := hp.one_le
-    have hlt : p * a0 + (p - 1) < p * a0 + p := Nat.add_lt_add_left (Nat.sub_lt hpp one_pos) _
-    -- that point is at most `n`; `r` is how far `n + 1` sits above `p * (a0 + 1)`
-    have hm_le_n : p * a0 + (p - 1) ≤ n := by nlinarith
-    have hle1 : p * (a0 + 1) ≤ n + 1 := by nlinarith
-    obtain ⟨r, hr⟩ : ∃ r, n + 1 = p * (a0 + 1) + r := Nat.exists_eq_add_of_le hle1
-    have hrq : (p : ℚ) * ((a0 : ℚ) + 1) + r = n + 1 := by exact_mod_cast hr.symm
-    -- the old gap bounds used: at `n` (lower), at `a0 + 1` (upper), at the point (lower)
-    have g1 := (hD n).2
-    have g3 := (hD (a0 + 1)).1
-    push_cast at g3
-    have g4 := (hD (p * a0 + (p - 1))).2
-    have hmcast : ((p * a0 + (p - 1) : ℕ) : ℚ) + 1 = (p : ℚ) * ((a0 : ℚ) + 1) := by
-      push_cast [Nat.cast_sub hp1]
-      ring
-    rw [hmcast] at g4
-    -- the new count only grows from the point to `n` (Meissel's identity at both ends)
-    have g6 : count_upto (insert p W) (p * a0 + (p - 1)) ≤ count_upto (insert p W) n :=
-      count_upto_mono _ hm_le_n
-    rw [hM (p * a0 + (p - 1)), hM n, hm_div, hqd, hq_eq] at g6
-    rw [hq_eq]
-    -- **Routine.** The new gap, rewritten through the old gaps at `n` and `a0 + 1`.
-    have idA : count_upto W n - count_upto W (a0 + 1)
-          - ((n : ℚ) + 1) * (share W * ((p : ℚ) - 1) / p)
-        = (count_upto W n - ((n : ℚ) + 1) * share W)
-          - (count_upto W (a0 + 1) - ((a0 : ℚ) + 1) * share W)
-          + (r : ℚ) * share W / p := by
-      have en : (n : ℚ) + 1 = p * ((a0 : ℚ) + 1) + r := by linear_combination -hrq
-      rw [en]
-      field_simp
-      ring
-    -- **Routine.** The same at the point, through the old gaps there and at `a0`.
-    have idB : count_upto W (p * a0 + (p - 1)) - count_upto W a0
-          - ((n : ℚ) + 1) * (share W * ((p : ℚ) - 1) / p)
-        = (count_upto W (p * a0 + (p - 1)) - (p : ℚ) * ((a0 : ℚ) + 1) * share W)
-          - ((count_upto W a0 + 1) - ((a0 : ℚ) + 1) * share W) + 1
-          - (r : ℚ) * share W * ((p : ℚ) - 1) / p := by
-      have en : (n : ℚ) + 1 = p * ((a0 : ℚ) + 1) + r := by linear_combination -hrq
-      rw [en]
-      field_simp
-      ring
-    rw [hjump] at g3
-    -- Bound A
-    have hA : -2 * D + (r : ℚ) * share W / p
-        ≤ count_upto W n - count_upto W (a0 + 1)
-          - ((n : ℚ) + 1) * (share W * ((p : ℚ) - 1) / p) := by
-      rw [idA, hjump]; linarith
-    -- Bound B
-    have hB : -2 * D + 1 - (r : ℚ) * share W * ((p : ℚ) - 1) / p
-        ≤ count_upto W n - count_upto W (a0 + 1)
-          - ((n : ℚ) + 1) * (share W * ((p : ℚ) - 1) / p) := by
-      have : count_upto W (p * a0 + (p - 1)) - count_upto W a0
-            - ((n : ℚ) + 1) * (share W * ((p : ℚ) - 1) / p)
-          ≤ count_upto W n - count_upto W (a0 + 1)
-            - ((n : ℚ) + 1) * (share W * ((p : ℚ) - 1) / p) := by
-        linarith
-      rw [idB] at this
-      linarith
-    -- choose the bound by whether `r` times the share is at least 1
-    by_cases hT : 1 ≤ (r : ℚ) * share W
-    · -- Bound A wins
-      have h7 : 0 ≤ ((r : ℚ) * share W - 1) / p := div_nonneg (by linarith) hppos.le
-      have h8 : ((r : ℚ) * share W - 1) / p = (r : ℚ) * share W / p - 1 / p := sub_div _ _ _
-      linarith
-    · -- Bound B wins
-      have h7 : 0 ≤ (1 - (r : ℚ) * share W) * ((p : ℚ) - 1) / p :=
-        div_nonneg (mul_nonneg (by linarith) (by linarith)) hppos.le
-      have h8 : -2 * D + 1 - (r : ℚ) * share W * ((p : ℚ) - 1) / p
-          = -(2 * D - 1 / p) + (1 - (r : ℚ) * share W) * ((p : ℚ) - 1) / p := by
-        field_simp
-        ring
-      linarith
+  · exact lower_side_pos W p D hp hW hD hM n q j hqd hdiv hmod (by omega)
+
 
 /-- The claim `largest_gap_add_wheel`: **adding one wheel at most doubles the
 largest gap, minus one over the new prime**, as a step from
