@@ -16,7 +16,7 @@ Built clean by `lake build RNSSolutions` on 2026-11-05; `#print axioms` shows on
 the standard three.
 
 Idea. Survivorship repeats with the cycle, so a gap occurring anywhere also
-occurs starting inside the first cycle (`gapM_iff_exists_lt`). The first cycle
+occurs starting inside the first cycle (`gap_occurs_iff_exists_lt`). The first cycle
 is then checked by a Boolean program that the Lean kernel evaluates
 (`decide +kernel`), which adds no axiom beyond the standard three;
 `native_decide` is not used. The 30030 starting positions are checked in 30
@@ -31,9 +31,9 @@ namespace RNS.GapCertificate
 
 /-! ## Gaps for an arbitrary cycle -/
 
-/-- `gapM M g`: the distance `g` occurs between consecutive survivors of the
+/-- `gap_occurs M g`: the distance `g` occurs between consecutive survivors of the
 cycle `M`. -/
-private def gapM (M g : Nat) : Prop :=
+private def gap_occurs (M g : Nat) : Prop :=
   ∃ x : Nat, Nat.gcd x M = 1 ∧ Nat.gcd (x + g) M = 1 ∧
     ∀ j : Nat, 0 < j → j < g → Nat.gcd (x + j) M ≠ 1
 
@@ -144,8 +144,8 @@ private theorem noGapBlocks_spec (M g B n : Nat) (h : noGapBlocks M g B n = true
     · exact noGapIn_spec M g (n * B) B h.1 x h1 hx
 
 /-- **Routine.** A checked witness gives the gap. -/
-private theorem gapM_of_witness (M g x : Nat) (h : gapAt M x g = true) : gapM M g := by
-  unfold gapM
+private theorem gap_occurs_of_witness (M g x : Nat) (h : gapAt M x g = true) : gap_occurs M g := by
+  unfold gap_occurs
   exact ⟨x, (gapAt_iff M x g).mp h⟩
 
 /-! ## Sliding into the first cycle -/
@@ -171,10 +171,10 @@ private theorem gcd_shift_mod (M x j : Nat) :
   rw [h, gcd_add_mul_self']
 
 /-- A gap occurs somewhere iff it starts at a survivor inside the first cycle. -/
-private theorem gapM_iff_exists_lt (M g : Nat) (hM : 0 < M) :
-    gapM M g ↔ ∃ x : Nat, x < M ∧ gapAt M x g = true := by
+private theorem gap_occurs_iff_exists_lt (M g : Nat) (hM : 0 < M) :
+    gap_occurs M g ↔ ∃ x : Nat, x < M ∧ gapAt M x g = true := by
   -- Two directions.
-  unfold gapM
+  unfold gap_occurs
   constructor
   -- A gap starting at x also starts at x mod M, in the first cycle:
   · rintro ⟨x, h0, hg, hb⟩
@@ -215,8 +215,8 @@ private theorem primorial_modulus_fourteen : primorial_modulus 14 = 30030 := by
   decide
 
 /-- **Routine.** A survivor gap for the wheels up to 13 is a gap for the cycle 30030. -/
-private theorem survivor_gap_fourteen (g : Nat) : survivor_gap 14 g ↔ gapM 30030 g := by
-  unfold survivor_gap gapM
+private theorem survivor_gap_fourteen (g : Nat) : survivor_gap 14 g ↔ gap_occurs 30030 g := by
+  unfold survivor_gap gap_occurs
   rw [primorial_modulus_fourteen]
 
 /-! ## Claims -/
@@ -248,7 +248,7 @@ theorem survivor_gaps_30030_miss_20_holds : survivor_gaps_30030_miss_20 := by
   -- Suppose the gap 20 occurred.
   intro hgap
   -- Then it starts at some survivor x in the first cycle.
-  rw [survivor_gap_fourteen, gapM_iff_exists_lt 30030 20 (by norm_num)] at hgap
+  rw [survivor_gap_fourteen, gap_occurs_iff_exists_lt 30030 20 (by norm_num)] at hgap
   obtain ⟨x, hx, h⟩ := hgap
   -- But the kernel checks all 30 blocks of 1001 positions and finds no such start.
   have hno : gapAt 30030 x 20 = false :=
@@ -264,25 +264,25 @@ theorem survivor_gaps_30030_present_holds : survivor_gaps_30030_present := by
   simp only [Finset.mem_insert, Finset.mem_singleton] at hg
   rcases hg with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
   -- Gap 2 starts at 17 (17, 19).
-  · exact gapM_of_witness 30030 2 17 (by decide +kernel)
+  · exact gap_occurs_of_witness 30030 2 17 (by decide +kernel)
   -- Gap 4 starts at 19 (19, 23).
-  · exact gapM_of_witness 30030 4 19 (by decide +kernel)
+  · exact gap_occurs_of_witness 30030 4 19 (by decide +kernel)
   -- Gap 6 starts at 23 (23, 29).
-  · exact gapM_of_witness 30030 6 23 (by decide +kernel)
+  · exact gap_occurs_of_witness 30030 6 23 (by decide +kernel)
   -- Gap 8 starts at 89 (89, 97).
-  · exact gapM_of_witness 30030 8 89 (by decide +kernel)
+  · exact gap_occurs_of_witness 30030 8 89 (by decide +kernel)
   -- Gap 10 starts at 139 (139, 149).
-  · exact gapM_of_witness 30030 10 139 (by decide +kernel)
+  · exact gap_occurs_of_witness 30030 10 139 (by decide +kernel)
   -- Gap 12 starts at 199 (199, 211).
-  · exact gapM_of_witness 30030 12 199 (by decide +kernel)
+  · exact gap_occurs_of_witness 30030 12 199 (by decide +kernel)
   -- Gap 14 starts at 113 (113, 127).
-  · exact gapM_of_witness 30030 14 113 (by decide +kernel)
+  · exact gap_occurs_of_witness 30030 14 113 (by decide +kernel)
   -- Gap 16 starts at 1 (1, 17).
-  · exact gapM_of_witness 30030 16 1 (by decide +kernel)
+  · exact gap_occurs_of_witness 30030 16 1 (by decide +kernel)
   -- Gap 18 starts at 2183.
-  · exact gapM_of_witness 30030 18 2183 (by decide +kernel)
+  · exact gap_occurs_of_witness 30030 18 2183 (by decide +kernel)
   -- Gap 22 starts at 9439.
-  · exact gapM_of_witness 30030 22 9439 (by decide +kernel)
+  · exact gap_occurs_of_witness 30030 22 9439 (by decide +kernel)
 
 /-- The claim `de_polignac_gap_guess_false`. -/
 theorem de_polignac_gap_guess_false_holds : de_polignac_gap_guess_false := by

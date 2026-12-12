@@ -30,7 +30,7 @@ namespace RNS.GapConstant
 /-- **Routine.**
 
 The correction at one wheel. -/
-private noncomputable def corr (g p : Nat) : ℝ :=
+private noncomputable def wheel_correction (g p : Nat) : ℝ :=
   if p ∣ g ∧ p ≠ 2 then ((p : ℝ) - 1) / ((p : ℝ) - 2) else 1
 
 /-- **Routine.** The pair {0, g} covers one position of a wheel that divides g, and two otherwise. -/
@@ -53,10 +53,10 @@ private theorem card_pair_zero {g : Nat} (hg : g ≠ 0) : ({0, g} : Finset Nat).
 
 /-- **Key.** At each wheel, the factor for the gap is the twin factor times the correction. -/
 private theorem factor_gap {g : Nat} (hg0 : g ≠ 0) (hg : Even g) (p : Nat) (hp : p.Prime) :
-    singular_series_factor {0, g} p = singular_series_factor {0, 2} p * corr g p := by
+    singular_series_factor {0, g} p = singular_series_factor {0, 2} p * wheel_correction g p := by
   -- 2 divides g (g is even).
   have h2 : (2 : Nat) ∣ g := even_iff_two_dvd.mp hg
-  unfold singular_series_factor corr
+  unfold singular_series_factor wheel_correction
   -- Both patterns have two members; use the covered counts above.
   rw [card_pair_zero hg0, card_pair_zero (by norm_num : (2 : Nat) ≠ 0), w_pair g p, w_pair 2 p]
   -- Two cases.
@@ -88,38 +88,38 @@ private theorem factor_gap {g : Nat} (hg0 : g ≠ 0) (hg : Even g) (p : Nat) (hp
 /-- **Routine.**
 
 The wheels where the correction is not 1. -/
-private noncomputable def corrSupport (g : Nat) : Finset Nat.Primes :=
+private noncomputable def correction_support (g : Nat) : Finset Nat.Primes :=
   (g.primeFactors.filter (fun p => p ≠ 2)).preimage (Subtype.val : Nat.Primes → Nat)
     Subtype.val_injective.injOn
 
 /-- **Routine.** Away from the odd prime factors of g the correction is 1. -/
-private theorem corr_out {g : Nat} (hg0 : g ≠ 0) :
-    ∀ p ∉ corrSupport g, corr g (p : Nat) = 1 := by
+private theorem wheel_correction_out {g : Nat} (hg0 : g ≠ 0) :
+    ∀ p ∉ correction_support g, wheel_correction g (p : Nat) = 1 := by
   -- Take a wheel outside the support.
   intro p hp
-  unfold corr
+  unfold wheel_correction
   -- If the correction were not 1, the wheel would divide g and not be 2,
   rw [if_neg]
   rintro ⟨hpg, hp2⟩
   -- putting it in the support. Contradiction.
   apply hp
-  unfold corrSupport
+  unfold correction_support
   exact Finset.mem_preimage.mpr
     (Finset.mem_filter.mpr ⟨Nat.mem_primeFactors.mpr ⟨p.2, hpg, hg0⟩, hp2⟩)
 
 /-- **Routine.** Over its support, the corrections multiply to the network's
 `odd_divisor_correction`. -/
-private theorem corr_prod {g : Nat} :
-    ∏ p ∈ corrSupport g, corr g (p : Nat) = odd_divisor_correction g := by
+private theorem wheel_correction_prod {g : Nat} :
+    ∏ p ∈ correction_support g, wheel_correction g (p : Nat) = odd_divisor_correction g := by
   -- Both are products over the odd prime factors of g, written two ways.
-  unfold corrSupport odd_divisor_correction
-  refine (Finset.prod_preimage (Subtype.val : Nat.Primes → Nat) _ Subtype.val_injective.injOn (corr g)
+  unfold correction_support odd_divisor_correction
+  refine (Finset.prod_preimage (Subtype.val : Nat.Primes → Nat) _ Subtype.val_injective.injOn (wheel_correction g)
     (fun x hx hnr => (hnr ⟨(⟨x, (Nat.mem_primeFactors.mp (Finset.mem_filter.mp hx).1).1⟩ :
       {p : Nat // p.Prime}), rfl⟩).elim)).trans ?_
   -- Term by term, the correction is (p − 1)/(p − 2) there.
   refine Finset.prod_congr rfl (fun x hx => ?_)
   obtain ⟨hx1, hx2⟩ := Finset.mem_filter.mp hx
-  unfold corr
+  unfold wheel_correction
   rw [if_pos ⟨(Nat.mem_primeFactors.mp hx1).2.1, hx2⟩]
 
 /-- The claim `gap_constant_eq_twin_mul`, from `SingularSeries.factor_multipliable` (the infinite
@@ -132,17 +132,17 @@ theorem gap_constant_eq_twin_mul_step (hmul : RNS.SingularSeries.factor_multipli
   have hf : Multipliable (fun p : Nat.Primes => singular_series_factor {0, 2} p) :=
     hmul {0, 2} (by decide)
   -- and the correction product converges (all but finitely many factors are 1).
-  have hr : Multipliable (fun p : Nat.Primes => corr g p) :=
-    multipliable_of_ne_finset_one (corr_out hg0)
+  have hr : Multipliable (fun p : Nat.Primes => wheel_correction g p) :=
+    multipliable_of_ne_finset_one (wheel_correction_out hg0)
   -- The gap constant is the product over all prime wheels.
   unfold hardy_littlewood_constant
   -- Replace each factor by twin factor × correction (key lemma).
   rw [show (fun p : Nat.Primes => singular_series_factor {0, g} p) =
-      fun p : Nat.Primes => singular_series_factor {0, 2} p * corr g p from
+      fun p : Nat.Primes => singular_series_factor {0, 2} p * wheel_correction g p from
     funext fun p => factor_gap hg0 hg p p.2]
   -- Split the product, and the correction product is a finite product equal to
   -- `odd_divisor_correction`.
-  rw [hf.tprod_mul hr, tprod_eq_prod (corr_out hg0), corr_prod]
+  rw [hf.tprod_mul hr, tprod_eq_prod (wheel_correction_out hg0), wheel_correction_prod]
 
 /-- The claim `gap_constant_classical`, from the claim above and
 `TwinConstant.twin_prime_constant_eq_classical`. -/

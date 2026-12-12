@@ -46,21 +46,21 @@ namespace RNS.SophieGermainTheorem
 open RNS.SophieGermainPowers
 
 /-- The cofactor of `y + z` in `y^p + z^p`, for odd `p`. -/
-private def cof (y z : Int) (p : Nat) : Int :=
+private def sum_cofactor (y z : Int) (p : Nat) : Int :=
   ∑ i ∈ Finset.range p, y ^ i * (-z) ^ (p - 1 - i)
 
-/-- For odd `p`, `y^p + z^p = (y + z) · cof`. -/
+/-- For odd `p`, `y^p + z^p = (y + z) · sum_cofactor`. -/
 private theorem factor {p : Nat} (hodd : Odd p) (y z : Int) :
-    (y + z) * cof y z p = y ^ p + z ^ p := by
+    (y + z) * sum_cofactor y z p = y ^ p + z ^ p := by
   -- The geometric-sum identity for y and −z, with (−z)^p = −z^p since p is odd.
   have h := (Commute.all y (-z)).geom_sum₂_mul p
   rw [hodd.neg_pow] at h
-  unfold cof
+  unfold sum_cofactor
   linear_combination h
 
 /-- Modulo `y + z`, the cofactor is `p · y^(p-1)`: there `-z` is `y`. -/
-private theorem cof_cong (y z : Int) (p : Nat) :
-    y + z ∣ cof y z p - (p : Int) * y ^ (p - 1) := by
+private theorem sum_cofactor_cong (y z : Int) (p : Nat) :
+    y + z ∣ sum_cofactor y z p - (p : Int) * y ^ (p - 1) := by
   -- Each term y^i × y^(p − 1 − i) is y^(p − 1), and there are p of them.
   have hsplit : ∑ i ∈ Finset.range p, y ^ i * y ^ (p - 1 - i) = (p : Int) * y ^ (p - 1) := by
     calc ∑ i ∈ Finset.range p, y ^ i * y ^ (p - 1 - i)
@@ -71,7 +71,7 @@ private theorem cof_cong (y z : Int) (p : Nat) :
           have := Finset.mem_range.mp hi
           omega
       _ = (p : Int) * y ^ (p - 1) := by simp
-  unfold cof
+  unfold sum_cofactor
   -- Subtract term by term:
   rw [← hsplit, ← Finset.sum_sub_distrib]
   apply Finset.dvd_sum
@@ -84,10 +84,10 @@ private theorem cof_cong (y z : Int) (p : Nat) :
   rw [← mul_sub]
   exact dvd_mul_of_dvd_right hd _
 
-/-- If `y, z` are coprime and `p` does not divide `(y + z) · cof`, the two
+/-- If `y, z` are coprime and `p` does not divide `(y + z) · sum_cofactor`, the two
 factors are coprime. -/
-private theorem cof_coprime {p : Nat} (hp : p.Prime) {y z : Int} (hyz : IsCoprime y z)
-    (hnd : ¬ (p : Int) ∣ (y + z) * cof y z p) : IsCoprime (y + z) (cof y z p) := by
+private theorem sum_cofactor_coprime {p : Nat} (hp : p.Prime) {y z : Int} (hyz : IsCoprime y z)
+    (hnd : ¬ (p : Int) ∣ (y + z) * sum_cofactor y z p) : IsCoprime (y + z) (sum_cofactor y z p) := by
   -- Show every prime r dividing both is impossible; first, they are not both 0.
   apply isCoprime_of_prime_dvd
   · rintro ⟨h1, -⟩
@@ -98,7 +98,7 @@ private theorem cof_coprime {p : Nat} (hp : p.Prime) {y z : Int} (hyz : IsCoprim
   · intro r hr h1 h2
     -- r divides cofactor − (y + z)(...), so it divides p × y^(p − 1).
     have h3 : r ∣ (p : Int) * y ^ (p - 1) := by
-      have := dvd_sub h2 (dvd_trans h1 (cof_cong y z p))
+      have := dvd_sub h2 (dvd_trans h1 (sum_cofactor_cong y z p))
       rwa [sub_sub_cancel] at this
     -- So r divides p or y.
     rcases hr.dvd_or_dvd h3 with h4 | h4
@@ -121,19 +121,19 @@ private theorem cof_coprime {p : Nat} (hp : p.Prime) {y z : Int} (hyz : IsCoprim
 `y + z` and the cofactor are `p`-th powers. -/
 private theorem pair_powers {p : Nat} (hp : p.Prime) (hodd : Odd p) {y z w : Int}
     (hyz : IsCoprime y z) (hsum : y ^ p + z ^ p = w ^ p) (hpw : ¬ (p : Int) ∣ w) :
-    (∃ a, y + z = a ^ p) ∧ ∃ e, cof y z p = e ^ p := by
+    (∃ a, y + z = a ^ p) ∧ ∃ e, sum_cofactor y z p = e ^ p := by
   -- p is prime as a whole number with signs.
   have hpZ : Prime (p : Int) := Nat.prime_iff_prime_int.mp hp
   -- y^p + z^p = (y + z) × cofactor = w^p.
   have hfac := factor hodd y z
   rw [hsum] at hfac
   -- p does not divide w^p, so not the product.
-  have hnd : ¬ (p : Int) ∣ (y + z) * cof y z p := by
+  have hnd : ¬ (p : Int) ∣ (y + z) * sum_cofactor y z p := by
     rw [hfac]
     intro hd
     exact hpw (hpZ.dvd_of_dvd_pow hd)
   -- Two coprime numbers whose product is an odd p-th power are each p-th powers (up to sign).
-  exact Int.eq_pow_of_mul_eq_pow_odd (cof_coprime hp hyz hnd) hodd hfac
+  exact Int.eq_pow_of_mul_eq_pow_odd (sum_cofactor_coprime hp hyz hnd) hodd hfac
 
 /-- The wheel size `2p + 1` is not a unit. -/
 private theorem wheel_not_unit {p : Nat} (hp : p.Prime) : ¬ IsUnit ((2 * p + 1 : Nat) : Int) := by
@@ -209,7 +209,7 @@ private theorem core {p : Nat} (hp : p.Prime) (hodd : Odd p) (hq : (2 * p + 1).P
   -- On the wheel: `α^p` sits where `p · y^(p-1)` does.
   -- The cofactor is α^p, and modulo y + z (so on the wheel) it equals p × y^(p − 1).
   have e1 : (α : ZMod (2 * p + 1)) ^ p = (p : ZMod (2 * p + 1)) * (y : ZMod (2 * p + 1)) ^ (p - 1) := by
-    have := (ZMod.intCast_zmod_eq_zero_iff_dvd _ (2 * p + 1)).mpr (dvd_trans hQyz (cof_cong y z p))
+    have := (ZMod.intCast_zmod_eq_zero_iff_dvd _ (2 * p + 1)).mpr (dvd_trans hQyz (sum_cofactor_cong y z p))
     rw [hα] at this
     push_cast at this
     exact sub_eq_zero.mp this
