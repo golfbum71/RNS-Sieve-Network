@@ -255,6 +255,116 @@ theorem small_power_bound (u K₂ : ℝ) (hK : 0 ≤ K₂) (hu : 196 + 4 * K₂ 
 
 /-! ### The count -/
 
+/-- **Step (part 1).** The truncation error: the sum over sets of 2m + 1 wheels is at most
+1/u¹², once the stopping point m is at least 23u + K and the total twin share is at most
+12 log u + (2 + 2B). -/
+private theorem truncation_error_le (hes : esymm_power_bound) {L m K : ℕ} {u B : ℝ}
+    (hu0 : 0 < u) (hlogu0 : 0 ≤ Real.log u) (hlogu : Real.log u ≤ u) (hB0 : 0 ≤ B)
+    (hK3 : 3 * (2 + 2 * B) ≤ (K : ℝ)) (hm : 23 * u + K ≤ (m : ℝ))
+    (hSB : ∑ p ∈ active_primes L, twin_g p ≤ 12 * Real.log u + (2 + 2 * B)) :
+    esymm_k (active_primes L) twin_g (2 * m + 1) ≤ 1 / u ^ 12 := by
+  have hWp : ∀ q ∈ active_primes L, q.Prime := fun q hq => (Finset.mem_filter.mp hq).2
+  have hS0 : 0 ≤ ∑ p ∈ active_primes L, twin_g p :=
+    Finset.sum_nonneg (fun p hp => (twin_g_bounds p (hWp p hp)).1)
+  have ht1R : ((2 * m + 1 : ℕ) : ℝ) = 2 * (m : ℝ) + 1 := by push_cast; ring
+  -- The sets-of-size-k sum is at most S^k / k!,
+  have h1 := hes (active_primes L) twin_g (2 * m + 1)
+    (fun p hp => (twin_g_bounds p (hWp p hp)).1)
+  -- which is at most e^(eS − k),
+  have h2 := pow_div_fact_le (∑ p ∈ active_primes L, twin_g p) hS0 (2 * m + 1)
+  -- and e ≤ 11/4.
+  have he : Real.exp 1 ≤ 11 / 4 := (Real.exp_one_lt_d9.trans (by norm_num)).le
+  have h3 : Real.exp 1 * ∑ p ∈ active_primes L, twin_g p
+      ≤ 11 / 4 * (12 * Real.log u + (2 + 2 * B)) := by
+    calc Real.exp 1 * ∑ p ∈ active_primes L, twin_g p
+        ≤ Real.exp 1 * (12 * Real.log u + (2 + 2 * B)) :=
+          mul_le_mul_of_nonneg_left hSB (Real.exp_pos 1).le
+      _ ≤ 11 / 4 * (12 * Real.log u + (2 + 2 * B)) :=
+          mul_le_mul_of_nonneg_right he (by linarith)
+  -- The exponent is at most −12 log u,
+  have h4 : Real.exp 1 * ∑ p ∈ active_primes L, twin_g p - ((2 * m + 1 : ℕ) : ℝ)
+      ≤ -(12 * Real.log u) := by
+    rw [ht1R]
+    linarith
+  have h5 : Real.exp (Real.exp 1 * ∑ p ∈ active_primes L, twin_g p - ((2 * m + 1 : ℕ) : ℝ))
+      ≤ Real.exp (-(12 * Real.log u)) := Real.exp_le_exp.mpr h4
+  -- so the error is at most 1/u¹².
+  rw [exp_neg_twelve_log u hu0] at h5
+  linarith
+
+/-- **Step (part 3).** The sieve's error term: the twin roots added over the sets of at most
+2m wheels below L come to at most (3L)^(2m), and the polynomial inequality makes that at most
+N/u¹² when N = e^(u⁸), log L ≤ u⁶ + 1 and 2m ≤ 46u + 2K + 2. -/
+private theorem twin_roots_sum_le {L m K N : ℕ} {u : ℝ} (hu0 : 0 < u) (hLpos : (0 : ℝ) < L)
+    (hlogL2 : Real.log L ≤ u ^ 6 + 1)
+    (htle : ((2 * m : ℕ) : ℝ) ≤ 46 * u + (2 * K + 2))
+    (hpoly : (46 * u + (2 * K + 2)) * (u ^ 6 + 3) + 12 * u ≤ u ^ 8)
+    (hlogu : Real.log u ≤ u) (hNexp : Real.exp (u ^ 8) = N) :
+    ∑ D ∈ (active_primes L).powerset.filter (fun D => D.card ≤ 2 * m),
+      ((twin_rho D : ℕ) : ℝ) ≤ (N : ℝ) * (1 / u ^ 12) := by
+  have hu12pos : (0 : ℝ) < u ^ 12 := pow_pos hu0 12
+  have hK0 : (0 : ℝ) ≤ K := Nat.cast_nonneg K
+  have hL1 : (1 : ℝ) ≤ L := by
+    have : 0 < L := by exact_mod_cast hLpos
+    exact_mod_cast this
+  -- there are at most L wheels
+  have hWcard : ((active_primes L).card : ℝ) ≤ (L : ℝ) := by
+    have : (active_primes L).card ≤ L :=
+      calc (active_primes L).card ≤ (Finset.range L).card :=
+            Finset.card_le_card (Finset.filter_subset _ _)
+        _ = L := Finset.card_range L
+    exact_mod_cast this
+  -- The twin roots of a set: 1 at the wheel 2, 2 at every other wheel.
+  have hrho : ∀ D : Finset ℕ, ((twin_rho D : ℕ) : ℝ) = ∏ p ∈ D, (if p = 2 then (1 : ℝ) else 2) := by
+    intro D
+    unfold twin_rho
+    rw [Nat.cast_prod]
+    apply Finset.prod_congr rfl
+    intro p _
+    split_ifs <;> simp
+  simp only [hrho]
+  have hy : ∀ p ∈ active_primes L, (0 : ℝ) ≤ (if p = 2 then (1 : ℝ) else 2) := by
+    intro p _
+    split_ifs <;> norm_num
+  -- The sum over sets of at most 2m wheels is at most (1 + the total)^(2m),
+  have h1 := bounded_sets_sum (fun p => if p = 2 then (1 : ℝ) else 2) (active_primes L) hy (2 * m)
+  -- the total is at most 2 × the number of wheels,
+  have h2 : ∑ p ∈ active_primes L, (if p = 2 then (1 : ℝ) else 2)
+      ≤ ∑ p ∈ active_primes L, (2 : ℝ) :=
+    Finset.sum_le_sum (fun p _ => by split_ifs <;> norm_num)
+  rw [Finset.sum_const, nsmul_eq_mul] at h2
+  -- so 1 + total ≤ 3L.
+  have h3 : 1 + ∑ p ∈ active_primes L, (if p = 2 then (1 : ℝ) else 2) ≤ 3 * (L : ℝ) := by
+    linarith
+  have h30 : 0 ≤ 1 + ∑ p ∈ active_primes L, (if p = 2 then (1 : ℝ) else 2) :=
+    by linarith [Finset.sum_nonneg hy]
+  have h4 : (1 + ∑ p ∈ active_primes L, (if p = 2 then (1 : ℝ) else 2)) ^ (2 * m)
+      ≤ (3 * (L : ℝ)) ^ (2 * m) := pow_le_pow_left₀ h30 h3 _
+  -- `(3 L)^t · u¹² ≤ N`
+  have h3L : (0 : ℝ) < 3 * (L : ℝ) := by linarith
+  have hlog3 : Real.log 3 ≤ 2 := by linarith [Real.log_le_sub_one_of_pos (show (0 : ℝ) < 3 by norm_num)]
+  have hlog3L : Real.log (3 * (L : ℝ)) ≤ u ^ 6 + 3 := by
+    rw [Real.log_mul (by norm_num) hLpos.ne']
+    linarith
+  have hlog3L0 : 0 ≤ Real.log (3 * (L : ℝ)) := Real.log_nonneg (by linarith)
+  -- so 2m × log(3L) ≤ (46u + 2K + 2)(u⁶ + 3),
+  have hprod : ((2 * m : ℕ) : ℝ) * Real.log (3 * (L : ℝ)) ≤ (46 * u + (2 * K + 2)) * (u ^ 6 + 3) :=
+    mul_le_mul htle hlog3L hlog3L0 (by linarith)
+  have h5 : (3 * (L : ℝ)) ^ (2 * m) * u ^ 12 ≤ (N : ℝ) := by
+    -- and the polynomial inequality turns that into (3L)^(2m) × u¹² ≤ e^(u⁸) = N.
+    have e1 : (3 * (L : ℝ)) ^ (2 * m) = Real.exp (((2 * m : ℕ) : ℝ) * Real.log (3 * (L : ℝ))) := by
+      rw [← Real.log_pow, Real.exp_log (pow_pos h3L _)]
+    have e2 : u ^ 12 = Real.exp (12 * Real.log u) := by
+      rw [show (12 : ℝ) * Real.log u = Real.log (u ^ 12) by rw [Real.log_pow]; norm_num,
+        Real.exp_log hu12pos]
+    rw [e1, e2, ← Real.exp_add, ← hNexp]
+    apply Real.exp_le_exp.mpr
+    linarith
+  have h6 : (3 * (L : ℝ)) ^ (2 * m) ≤ (N : ℝ) * (1 / u ^ 12) := by
+    rw [mul_one_div, le_div_iff₀ hu12pos]
+    exact h5
+  linarith
+
 -- This proof is long and every step carries large expressions with logs and exponentials; the
 -- default heartbeat limit runs out, so it is raised to 1,000,000.
 set_option maxHeartbeats 1000000 in
@@ -366,31 +476,8 @@ theorem twin_core (B : ℝ) (hB0 : 0 ≤ B)
   have htR : ((2 * m : ℕ) : ℝ) = 2 * (m : ℝ) := by push_cast; ring
   have ht1R : ((2 * m + 1 : ℕ) : ℝ) = 2 * (m : ℝ) + 1 := by push_cast; ring
   -- part 1: the truncation error
-  have hE1 : esymm_k (active_primes L) twin_g (2 * m + 1) ≤ 1 / u ^ 12 := by
-    -- The sets-of-size-k sum is at most S^k / k!,
-    have h1 := hes (active_primes L) twin_g (2 * m + 1)
-      (fun p hp => (twin_g_bounds p (hWp p hp)).1)
-    -- which is at most e^(eS − k),
-    have h2 := pow_div_fact_le (∑ p ∈ active_primes L, twin_g p) hS0 (2 * m + 1)
-    -- and e ≤ 11/4.
-    have he : Real.exp 1 ≤ 11 / 4 := (Real.exp_one_lt_d9.trans (by norm_num)).le
-    have h3 : Real.exp 1 * ∑ p ∈ active_primes L, twin_g p
-        ≤ 11 / 4 * (12 * Real.log u + (2 + 2 * B)) := by
-      calc Real.exp 1 * ∑ p ∈ active_primes L, twin_g p
-          ≤ Real.exp 1 * (12 * Real.log u + (2 + 2 * B)) :=
-            mul_le_mul_of_nonneg_left hSB (Real.exp_pos 1).le
-        _ ≤ 11 / 4 * (12 * Real.log u + (2 + 2 * B)) :=
-            mul_le_mul_of_nonneg_right he (by linarith)
-    -- The exponent is at most −12 log u,
-    have h4 : Real.exp 1 * ∑ p ∈ active_primes L, twin_g p - ((2 * m + 1 : ℕ) : ℝ)
-        ≤ -(12 * Real.log u) := by
-      rw [ht1R, hmR]
-      linarith
-    have h5 : Real.exp (Real.exp 1 * ∑ p ∈ active_primes L, twin_g p - ((2 * m + 1 : ℕ) : ℝ))
-        ≤ Real.exp (-(12 * Real.log u)) := Real.exp_le_exp.mpr h4
-    -- so the error is at most 1/u¹².
-    rw [exp_neg_twelve_log u hu0] at h5
-    linarith
+  have hE1 := truncation_error_le (L := L) (m := m) hes hu0 hlogu0 hlogu hB0 hK3
+    (by rw [hmR]; linarith) hSB
   -- part 2: the product
   have hP : ∏ p ∈ active_primes L, (1 - twin_g p) ≤ 2 * (1 / u ^ 12) := by
     -- twin_product_bound at L,
@@ -405,62 +492,11 @@ theorem twin_core (B : ℝ) (hB0 : 0 ≤ B)
     have h4 : (1 / u ^ 6) ^ 2 = 1 / u ^ 12 := by ring
     linarith
   -- part 3: the twin roots over the sets used
-  have hR : ∑ D ∈ (active_primes L).powerset.filter (fun D => D.card ≤ 2 * m),
-      ((twin_rho D : ℕ) : ℝ) ≤ (N : ℝ) * (1 / u ^ 12) := by
-    -- The twin roots of a set: 1 at the wheel 2, 2 at every other wheel.
-    have hrho : ∀ D : Finset ℕ, ((twin_rho D : ℕ) : ℝ) = ∏ p ∈ D, (if p = 2 then (1 : ℝ) else 2) := by
-      intro D
-      unfold twin_rho
-      rw [Nat.cast_prod]
-      apply Finset.prod_congr rfl
-      intro p _
-      split_ifs <;> simp
-    simp only [hrho]
-    have hy : ∀ p ∈ active_primes L, (0 : ℝ) ≤ (if p = 2 then (1 : ℝ) else 2) := by
-      intro p _
-      split_ifs <;> norm_num
-    -- The sum over sets of at most 2m wheels is at most (1 + the total)^(2m),
-    have h1 := bounded_sets_sum (fun p => if p = 2 then (1 : ℝ) else 2) (active_primes L) hy (2 * m)
-    -- the total is at most 2 × the number of wheels,
-    have h2 : ∑ p ∈ active_primes L, (if p = 2 then (1 : ℝ) else 2)
-        ≤ ∑ p ∈ active_primes L, (2 : ℝ) :=
-      Finset.sum_le_sum (fun p _ => by split_ifs <;> norm_num)
-    rw [Finset.sum_const, nsmul_eq_mul] at h2
-    -- so 1 + total ≤ 3L.
-    have h3 : 1 + ∑ p ∈ active_primes L, (if p = 2 then (1 : ℝ) else 2) ≤ 3 * (L : ℝ) := by
-      linarith
-    have h30 : 0 ≤ 1 + ∑ p ∈ active_primes L, (if p = 2 then (1 : ℝ) else 2) :=
-      by linarith [Finset.sum_nonneg hy]
-    have h4 : (1 + ∑ p ∈ active_primes L, (if p = 2 then (1 : ℝ) else 2)) ^ (2 * m)
-        ≤ (3 * (L : ℝ)) ^ (2 * m) := pow_le_pow_left₀ h30 h3 _
-    -- `(3 L)^t · u¹² ≤ N`
-    have h3L : (0 : ℝ) < 3 * (L : ℝ) := by linarith
-    have hlog3 : Real.log 3 ≤ 2 := by linarith [Real.log_le_sub_one_of_pos (show (0 : ℝ) < 3 by norm_num)]
-    have hlog3L : Real.log (3 * (L : ℝ)) ≤ u ^ 6 + 3 := by
-      rw [Real.log_mul (by norm_num) hLpos.ne']
-      linarith
-    have hlog3L0 : 0 ≤ Real.log (3 * (L : ℝ)) := Real.log_nonneg (by linarith)
-    -- 2m ≤ 46u + (2K + 2),
-    have htle : ((2 * m : ℕ) : ℝ) ≤ 46 * u + (2 * K + 2) := by
-      rw [htR, hmR]
-      linarith
-    -- so 2m × log(3L) ≤ (46u + 2K + 2)(u⁶ + 3),
-    have hprod : ((2 * m : ℕ) : ℝ) * Real.log (3 * (L : ℝ)) ≤ (46 * u + (2 * K + 2)) * (u ^ 6 + 3) :=
-      mul_le_mul htle hlog3L hlog3L0 (by linarith)
-    have h5 : (3 * (L : ℝ)) ^ (2 * m) * u ^ 12 ≤ (N : ℝ) := by
-      -- and the polynomial inequality turns that into (3L)^(2m) × u¹² ≤ e^(u⁸) = N.
-      have e1 : (3 * (L : ℝ)) ^ (2 * m) = Real.exp (((2 * m : ℕ) : ℝ) * Real.log (3 * (L : ℝ))) := by
-        rw [← Real.log_pow, Real.exp_log (pow_pos h3L _)]
-      have e2 : u ^ 12 = Real.exp (12 * Real.log u) := by
-        rw [show (12 : ℝ) * Real.log u = Real.log (u ^ 12) by rw [Real.log_pow]; norm_num,
-          Real.exp_log hu12pos]
-      rw [e1, e2, ← Real.exp_add, ← hNexp]
-      apply Real.exp_le_exp.mpr
-      linarith
-    have h6 : (3 * (L : ℝ)) ^ (2 * m) ≤ (N : ℝ) * (1 / u ^ 12) := by
-      rw [mul_one_div, le_div_iff₀ hu12pos]
-      exact h5
+  have htle : ((2 * m : ℕ) : ℝ) ≤ 46 * u + (2 * K + 2) := by
+    rw [htR, hmR]
     linarith
+  have hR := twin_roots_sum_le (L := L) (m := m) (K := K) (N := N) hu0 hLpos hlogL2 htle
+    hpoly hlogu hNexp
   -- part 4: the small positions
   have hLN : (L : ℝ) ≤ (N : ℝ) * (1 / u ^ 12) := by
     rw [mul_one_div, le_div_iff₀ hu12pos]
