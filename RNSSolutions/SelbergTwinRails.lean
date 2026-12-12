@@ -1636,6 +1636,87 @@ private theorem goldbach_half (N : ℕ) :
   have h4 := (Finset.card_le_card hsplit).trans (Finset.card_union_le _ _)
   omega
 
+/-- **Step.** Shifting by c = (Qp − 1) N, with Qp the product of the wheels not dividing N:
+a wheel divides c exactly when it divides N, so the shift wheels and bad wheels for c are those
+for N. -/
+private theorem shift_wheels_of_multiple {N z Qp c : ℕ}
+    (hQp : Qp = ∏ p ∈ shift_wheels N z, p) (hQp1 : 1 ≤ Qp) (hc : c = (Qp - 1) * N) :
+    shift_wheels c z = shift_wheels N z ∧ bad_wheels c z = bad_wheels N z := by
+  have hiff : ∀ p ∈ twin_wheels (z), p ∣ c ↔ p ∣ N := by
+    intro p hp
+    have hpP := twin_wheels_prime hp
+    constructor
+    · intro hpc
+      rw [hc] at hpc
+      rcases (Nat.Prime.dvd_mul hpP).mp hpc with h1 | h1
+      · by_contra hpN
+        have hmem : p ∈ shift_wheels N (z) := Finset.mem_filter.mpr ⟨hp, hpN⟩
+        have hpQ : p ∣ Qp := by
+          rw [hQp]
+          exact Finset.dvd_prod_of_mem (fun q => q) hmem
+        have h2 : p ∣ Qp - 1 + 1 := by
+          rw [show Qp - 1 + 1 = Qp by omega]
+          exact hpQ
+        have h3 : p ∣ 1 := (Nat.dvd_add_right h1).mp h2
+        exact hpP.one_lt.ne' (Nat.dvd_one.mp h3)
+      · exact h1
+    · intro hpN
+      rw [hc]
+      exact Dvd.dvd.mul_left hpN _
+  have hWc : shift_wheels c (z) = shift_wheels N (z) := by
+    unfold shift_wheels
+    exact Finset.filter_congr (fun p hp => not_congr (hiff p hp))
+  have hBc : bad_wheels c (z) = bad_wheels N (z) := by
+    unfold bad_wheels
+    exact Finset.filter_congr (fun p hp => hiff p hp)
+  exact ⟨hWc, hBc⟩
+
+/-- **Step.** A Goldbach pair m + (N − m) with m from the cut-off z up survives the sieve
+shifted by c: m has no wheel below z, and a wheel dividing m + c would divide N − m (since
+m + c + (N − m) is a multiple of Qp), which is a prime at least z. So the pairs number at most
+z plus the survivors. -/
+private theorem goldbach_pairs_le_survivors {N z Qp c : ℕ}
+    (hQp : Qp = ∏ p ∈ shift_wheels N z, p) (hQp1 : 1 ≤ Qp) (hc : c = (Qp - 1) * N) :
+    ((Finset.Ioc 0 (N / 2)).filter (fun m => m.Prime ∧ (N - m).Prime)).card ≤
+      z + ((Finset.Ioc 0 (N / 2)).filter
+        (fun m => Nat.Coprime (∏ p ∈ shift_wheels N z, p) (m * (m + c)))).card := by
+  have hW : ∀ p ∈ shift_wheels N z, p.Prime := fun p hp => shift_wheels_prime hp
+  have hsub : (Finset.Ioc 0 (N / 2)).filter (fun m => m.Prime ∧ (N - m).Prime) ⊆
+      Finset.range (z) ∪ (Finset.Ioc 0 (N / 2)).filter
+        (fun m => Nat.Coprime (∏ p ∈ shift_wheels N (z), p) (m * (m + c))) := by
+    intro n hn
+    obtain ⟨hnN, hp, hq⟩ := Finset.mem_filter.mp hn
+    have hnN' := Finset.mem_Ioc.mp hnN
+    rw [Finset.mem_union, Finset.mem_range, Finset.mem_filter]
+    by_cases hnz : n < z
+    · exact Or.inl hnz
+    · right
+      refine ⟨hnN, Nat.Coprime.mul_right ?_ ?_⟩
+      · refine ((hp.coprime_iff_not_dvd).mpr (fun hd => hnz ?_)).symm
+        exact (mem_twin_wheels.mp (shift_wheels_mem (mem_of_prime_dvd_prod hW hp hd)).1).2.1
+      · refine Nat.Coprime.prod_left (fun p hp' => ?_)
+        have hpP := shift_wheels_prime hp'
+        refine (hpP.coprime_iff_not_dvd).mpr (fun hpd => ?_)
+        have hpQ : p ∣ Qp := by
+          rw [hQp]
+          exact Finset.dvd_prod_of_mem (fun q => q) hp'
+        have hid : n + c + (N - n) = Qp * N := by
+          obtain ⟨k, hk⟩ : ∃ k, Qp = k + 1 := ⟨Qp - 1, by omega⟩
+          rw [hc, hk, Nat.add_sub_cancel]
+          have hnle : n ≤ N := by omega
+          calc n + k * N + (N - n) = k * N + (n + (N - n)) := by ring
+            _ = k * N + N := by rw [Nat.add_sub_of_le hnle]
+            _ = (k + 1) * N := by ring
+        have h1 : p ∣ n + c + (N - n) := by
+          rw [hid]
+          exact Dvd.dvd.mul_right hpQ N
+        have h2 : p ∣ N - n := (Nat.dvd_add_right hpd).mp h1
+        have h3 : p = N - n := (Nat.prime_dvd_prime_iff_eq hpP hq).mp h2
+        have h4 := (mem_twin_wheels.mp (shift_wheels_mem hp').1).2.1
+        omega
+  refine (Finset.card_le_card hsub).trans ((Finset.card_union_le _ _).trans ?_)
+  rw [Finset.card_range]
+
 /-- The claim `selberg_goldbach_bound`. Roadmap: a pair p + q = N with p at least the cut-off gives
 a position surviving the sieve shifted by N; the pairs with p below the cut-off are at most the
 cut-off; then count as for twins, with the factor p/(p − 2) for the wheels dividing N.
@@ -1665,73 +1746,10 @@ theorem selberg_goldbach_bound_step (h_sb : RNS.SelbergBound.selberg_bound)
     rw [hQp]
     exact Finset.prod_pos (fun p hp => (shift_wheels_prime hp).pos)
   obtain ⟨c, hc⟩ : ∃ c, c = (Qp - 1) * N := ⟨_, rfl⟩
-  have hiff : ∀ p ∈ twin_wheels (t ^ 2 + 1), p ∣ c ↔ p ∣ N := by
-    intro p hp
-    have hpP := twin_wheels_prime hp
-    constructor
-    · intro hpc
-      rw [hc] at hpc
-      rcases (Nat.Prime.dvd_mul hpP).mp hpc with h1 | h1
-      · by_contra hpN
-        have hmem : p ∈ shift_wheels N (t ^ 2 + 1) := Finset.mem_filter.mpr ⟨hp, hpN⟩
-        have hpQ : p ∣ Qp := by
-          rw [hQp]
-          exact Finset.dvd_prod_of_mem (fun q => q) hmem
-        have h2 : p ∣ Qp - 1 + 1 := by
-          rw [show Qp - 1 + 1 = Qp by omega]
-          exact hpQ
-        have h3 : p ∣ 1 := (Nat.dvd_add_right h1).mp h2
-        exact hpP.one_lt.ne' (Nat.dvd_one.mp h3)
-      · exact h1
-    · intro hpN
-      rw [hc]
-      exact Dvd.dvd.mul_left hpN _
-  have hWc : shift_wheels c (t ^ 2 + 1) = shift_wheels N (t ^ 2 + 1) := by
-    unfold shift_wheels
-    exact Finset.filter_congr (fun p hp => not_congr (hiff p hp))
-  have hBc : bad_wheels c (t ^ 2 + 1) = bad_wheels N (t ^ 2 + 1) := by
-    unfold bad_wheels
-    exact Finset.filter_congr (fun p hp => hiff p hp)
+  -- with that shift, a wheel divides c exactly when it divides N
+  obtain ⟨hWc, hBc⟩ := shift_wheels_of_multiple (z := t ^ 2 + 1) hQp hQp1 hc
   -- Goldbach pairs from the cut-off up survive the shifted sieve
-  have hW : ∀ p ∈ shift_wheels N (t ^ 2 + 1), p.Prime := fun p hp => shift_wheels_prime hp
-  have hsurv : ((Finset.Ioc 0 (N / 2)).filter (fun m => m.Prime ∧ (N - m).Prime)).card ≤
-      (t ^ 2 + 1) + ((Finset.Ioc 0 (N / 2)).filter
-        (fun m => Nat.Coprime (∏ p ∈ shift_wheels N (t ^ 2 + 1), p) (m * (m + c)))).card := by
-    have hsub : (Finset.Ioc 0 (N / 2)).filter (fun m => m.Prime ∧ (N - m).Prime) ⊆
-        Finset.range (t ^ 2 + 1) ∪ (Finset.Ioc 0 (N / 2)).filter
-          (fun m => Nat.Coprime (∏ p ∈ shift_wheels N (t ^ 2 + 1), p) (m * (m + c))) := by
-      intro n hn
-      obtain ⟨hnN, hp, hq⟩ := Finset.mem_filter.mp hn
-      have hnN' := Finset.mem_Ioc.mp hnN
-      rw [Finset.mem_union, Finset.mem_range, Finset.mem_filter]
-      by_cases hnz : n < t ^ 2 + 1
-      · exact Or.inl hnz
-      · right
-        refine ⟨hnN, Nat.Coprime.mul_right ?_ ?_⟩
-        · refine ((hp.coprime_iff_not_dvd).mpr (fun hd => hnz ?_)).symm
-          exact (mem_twin_wheels.mp (shift_wheels_mem (mem_of_prime_dvd_prod hW hp hd)).1).2.1
-        · refine Nat.Coprime.prod_left (fun p hp' => ?_)
-          have hpP := shift_wheels_prime hp'
-          refine (hpP.coprime_iff_not_dvd).mpr (fun hpd => ?_)
-          have hpQ : p ∣ Qp := by
-            rw [hQp]
-            exact Finset.dvd_prod_of_mem (fun q => q) hp'
-          have hid : n + c + (N - n) = Qp * N := by
-            obtain ⟨k, hk⟩ : ∃ k, Qp = k + 1 := ⟨Qp - 1, by omega⟩
-            rw [hc, hk, Nat.add_sub_cancel]
-            have hnle : n ≤ N := by omega
-            calc n + k * N + (N - n) = k * N + (n + (N - n)) := by ring
-              _ = k * N + N := by rw [Nat.add_sub_of_le hnle]
-              _ = (k + 1) * N := by ring
-          have h1 : p ∣ n + c + (N - n) := by
-            rw [hid]
-            exact Dvd.dvd.mul_right hpQ N
-          have h2 : p ∣ N - n := (Nat.dvd_add_right hpd).mp h1
-          have h3 : p = N - n := (Nat.prime_dvd_prime_iff_eq hpP hq).mp h2
-          have h4 := (mem_twin_wheels.mp (shift_wheels_mem hp').1).2.1
-          omega
-    refine (Finset.card_le_card hsub).trans ((Finset.card_union_le _ _).trans ?_)
-    rw [Finset.card_range]
+  have hsurv := goldbach_pairs_le_survivors (z := t ^ 2 + 1) hQp hQp1 hc
   set Q := (N : ℝ) / Real.log N ^ 2 with hQ
   have hQ0 : 0 ≤ Q := by positivity
   have hGpos : 0 < twin_selberg_sum (t ^ 2 + 1) ((t : ℝ) ^ 2) :=

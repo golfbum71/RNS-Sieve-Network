@@ -244,6 +244,60 @@ private theorem goldbach_count_le (n : ℕ) : goldbach_count n ≤ n := by
     _ = n - 0 - 1 := Nat.card_Ioo 0 n
     _ ≤ n := by omega
 
+/-- **Step.** For one n from 5184⁸ up to N: Selberg's Goldbach bound at n, moved up to N (a
+number over its squared logarithm grows) and squared, gives
+(Goldbach count of n)² × (log N)⁴ ≤ 40000² × N² × (pair factor of n)². -/
+private theorem goldbach_sq_le (hsel : RNS.SelbergTwinRails.selberg_goldbach_bound) {n N : ℕ}
+    (hn : (5184 : ℝ) ^ 8 ≤ n) (hnN' : (n : ℝ) ≤ N) :
+    (goldbach_count n : ℝ) ^ 2 * Real.log N ^ 4
+      ≤ 1600000000 * (N : ℝ) ^ 2 * pair_factor n ^ 2 := by
+  have hnpos : (0 : ℝ) < n := lt_of_lt_of_le (by positivity) hn
+  have hNpos : (0 : ℝ) < N := lt_of_lt_of_le hnpos hnN'
+  -- e² is below 9, so below n
+  have hexp2 : Real.exp 2 ≤ n := by
+    have he1 := Real.exp_one_lt_d9
+    have hpos := Real.exp_pos 1
+    have h2e : Real.exp 2 = Real.exp 1 * Real.exp 1 := by
+      rw [← Real.exp_add]
+      norm_num
+    have h3 : Real.exp 1 * Real.exp 1 ≤ 2.7182818286 * Real.exp 1 :=
+      mul_le_mul_of_nonneg_right he1.le hpos.le
+    have h4 : (9 : ℝ) ≤ (5184 : ℝ) ^ 8 := by norm_num
+    rw [h2e]
+    linarith
+  -- Selberg's bound at n,
+  have hs := hsel n hn
+  -- log n ≥ 2 (n ≥ e²),
+  have hlog2 : 2 ≤ Real.log n := (Real.le_log_iff_exp_le hnpos).mpr hexp2
+  -- and n/(log n)² grows, so n (log N)² ≤ N (log n)².
+  have hm := exp_sq_mono hlog2 (Real.log_le_log hnpos hnN')
+  rw [Real.exp_log hnpos, Real.exp_log hNpos] at hm
+  have hlogsq : 0 < Real.log n ^ 2 := pow_pos (by linarith) 2
+  -- Clear the denominator in Selberg's bound,
+  have hs' : (goldbach_count n : ℝ) * Real.log n ^ 2 ≤ 40000 * pair_factor n * n :=
+    (le_div_iff₀ hlogsq).mp hs
+  -- and bring in N.
+  have h3 : (goldbach_count n : ℝ) * Real.log N ^ 2 * n
+      ≤ 40000 * pair_factor n * N * n := by
+    calc (goldbach_count n : ℝ) * Real.log N ^ 2 * n
+        = (goldbach_count n : ℝ) * (n * Real.log N ^ 2) := by ring
+      _ ≤ (goldbach_count n : ℝ) * (N * Real.log n ^ 2) :=
+          mul_le_mul_of_nonneg_left hm (Nat.cast_nonneg _)
+      _ = N * ((goldbach_count n : ℝ) * Real.log n ^ 2) := by ring
+      _ ≤ N * (40000 * pair_factor n * n) := mul_le_mul_of_nonneg_left hs' hNpos.le
+      _ = 40000 * pair_factor n * N * n := by ring
+  -- Cancel n,
+  have h4 : (goldbach_count n : ℝ) * Real.log N ^ 2 ≤ 40000 * pair_factor n * N :=
+    le_of_mul_le_mul_right h3 hnpos
+  have h0 : 0 ≤ (goldbach_count n : ℝ) * Real.log N ^ 2 :=
+    mul_nonneg (Nat.cast_nonneg _) (sq_nonneg _)
+  -- and square.
+  have h5 := pow_le_pow_left₀ h0 h4 2
+  calc (goldbach_count n : ℝ) ^ 2 * Real.log N ^ 4
+      = ((goldbach_count n : ℝ) * Real.log N ^ 2) ^ 2 := by ring
+    _ ≤ (40000 * pair_factor n * N) ^ 2 := h5
+    _ = 1600000000 * (N : ℝ) ^ 2 * pair_factor n ^ 2 := by ring
+
 /-- The claim `goldbach_second_moment`, from Selberg's Goldbach bound in `SelbergTwinRails` and the
 factor on average. Roadmap: split the numbers at K = 5184⁸ (where Selberg's bound starts); below
 K each count is at most K, so their part is at most K³ × 16N²; from K on, Selberg's bound
@@ -322,40 +376,8 @@ theorem goldbach_second_moment_step (hsel : RNS.SelbergTwinRails.selberg_goldbac
     intro n hn
     obtain ⟨hKn, hnN⟩ := Finset.mem_Ico.mp hn
     have hKn' : (K : ℝ) ≤ n := by exact_mod_cast hKn
-    have hnN' : (n : ℝ) ≤ N := by exact_mod_cast (Nat.lt_succ_iff.mp hnN)
-    have hnpos : (0 : ℝ) < n := by linarith
-    -- Selberg's bound at n,
-    have hs := hsel n (by rw [← hKr]; exact hKn')
-    -- log n ≥ 2 (n ≥ K ≥ e²),
-    have hlog2 : 2 ≤ Real.log n := (Real.le_log_iff_exp_le hnpos).mpr (hexp2.trans hKn')
-    -- and n/(log n)² grows, so n (log N)² ≤ N (log n)².
-    have hm := exp_sq_mono hlog2 (Real.log_le_log hnpos hnN')
-    rw [Real.exp_log hnpos, Real.exp_log hNpos] at hm
-    have hlogsq : 0 < Real.log n ^ 2 := pow_pos (by linarith) 2
-    -- Clear the denominator in Selberg's bound,
-    have hs' : (goldbach_count n : ℝ) * Real.log n ^ 2 ≤ 40000 * pair_factor n * n :=
-      (le_div_iff₀ hlogsq).mp hs
-    -- and bring in N.
-    have h3 : (goldbach_count n : ℝ) * Real.log N ^ 2 * n
-        ≤ 40000 * pair_factor n * N * n := by
-      calc (goldbach_count n : ℝ) * Real.log N ^ 2 * n
-          = (goldbach_count n : ℝ) * (n * Real.log N ^ 2) := by ring
-        _ ≤ (goldbach_count n : ℝ) * (N * Real.log n ^ 2) :=
-            mul_le_mul_of_nonneg_left hm (Nat.cast_nonneg _)
-        _ = N * ((goldbach_count n : ℝ) * Real.log n ^ 2) := by ring
-        _ ≤ N * (40000 * pair_factor n * n) := mul_le_mul_of_nonneg_left hs' hNpos.le
-        _ = 40000 * pair_factor n * N * n := by ring
-    -- Cancel n,
-    have h4 : (goldbach_count n : ℝ) * Real.log N ^ 2 ≤ 40000 * pair_factor n * N :=
-      le_of_mul_le_mul_right h3 hnpos
-    have h0 : 0 ≤ (goldbach_count n : ℝ) * Real.log N ^ 2 :=
-      mul_nonneg (Nat.cast_nonneg _) (sq_nonneg _)
-    -- and square.
-    have h5 := pow_le_pow_left₀ h0 h4 2
-    calc (goldbach_count n : ℝ) ^ 2 * Real.log N ^ 4
-        = ((goldbach_count n : ℝ) * Real.log N ^ 2) ^ 2 := by ring
-      _ ≤ (40000 * pair_factor n * N) ^ 2 := h5
-      _ = 1600000000 * (N : ℝ) ^ 2 * pair_factor n ^ 2 := by ring
+    exact goldbach_sq_le hsel (by rw [← hKr]; exact hKn')
+      (by exact_mod_cast (Nat.lt_succ_iff.mp hnN))
   -- The numbers from K to N are among 1 … N.
   have hsubset : Finset.Ico K (N + 1) ⊆ Finset.Ioc 0 N := by
     intro n hn
@@ -423,6 +445,101 @@ private theorem share_arith {N P L S1 S2 t C : ℝ} (hN : 0 < N) (hP : N / 6 ≤
     linarith
   exact le_of_mul_le_mul_left e4 (pow_pos hN 3)
 
+open Classical in
+/-- **Step.** At one N from 8 on where the second-moment bound holds, at least N/(1296 C) of
+the numbers 1 to N are 0, 1 or a sum of two primes: Cauchy–Schwarz, the first moment and
+Chebyshev's lower bound for the prime count. -/
+private theorem share_at (h1 : goldbach_first_moment) {C : ℝ} {N : ℕ} (hN8 : 8 ≤ N)
+    (hmomN : (∑ n ∈ Finset.range (N + 1), (goldbach_count n : ℝ) ^ 2) * Real.log N ^ 4
+      ≤ C * (N : ℝ) ^ 3) :
+    (N : ℝ) / 1296
+      ≤ C * (((Finset.Ioc 0 N).filter (fun n => n ∈ prime_pair_sums)).card : ℝ) := by
+  have hNpos : (0 : ℝ) < N := by
+    have : (8 : ℝ) ≤ N := by exact_mod_cast hN8
+    linarith
+  -- a number with a Goldbach pair is in the set
+  have hmemT : ∀ n ∈ Finset.range (N + 1), goldbach_count n ≠ 0 →
+      n ∈ (Finset.Ioc 0 N).filter (fun n => n ∈ prime_pair_sums) := by
+    intro n hn hne
+    have hnN := Finset.mem_range.mp hn
+    unfold goldbach_count at hne
+    obtain ⟨k, hk⟩ := Finset.card_pos.mp (Nat.pos_of_ne_zero hne)
+    obtain ⟨hkI, hkp, hnk⟩ := Finset.mem_filter.mp hk
+    have hkI' := Finset.mem_Ioo.mp hkI
+    have hpps : n ∈ prime_pair_sums :=
+      Or.inr (Or.inr ⟨k, n - k, hkp, hnk, by omega⟩)
+    exact Finset.mem_filter.mpr ⟨Finset.mem_Ioc.mpr ⟨by omega, by omega⟩, hpps⟩
+  -- Cauchy–Schwarz
+  have hfg : ∀ n ∈ Finset.range (N + 1),
+      (goldbach_count n : ℝ)
+          * (if n ∈ (Finset.Ioc 0 N).filter (fun n => n ∈ prime_pair_sums)
+              then (1 : ℝ) else 0)
+        = (goldbach_count n : ℝ) := by
+    intro n hn
+    by_cases h0 : goldbach_count n = 0
+    · rw [h0, Nat.cast_zero, zero_mul]
+    · rw [ite_eq_left (hmemT n hn h0), mul_one]
+  have hg2 : ∀ n ∈ Finset.range (N + 1),
+      (if n ∈ (Finset.Ioc 0 N).filter (fun n => n ∈ prime_pair_sums)
+          then (1 : ℝ) else 0) ^ 2
+        = (if n ∈ (Finset.Ioc 0 N).filter (fun n => n ∈ prime_pair_sums)
+            then (1 : ℝ) else 0) := by
+    intro n _
+    split_ifs <;> norm_num
+  have hgsum : ∑ n ∈ Finset.range (N + 1),
+        (if n ∈ (Finset.Ioc 0 N).filter (fun n => n ∈ prime_pair_sums)
+          then (1 : ℝ) else 0)
+      ≤ (((Finset.Ioc 0 N).filter (fun n => n ∈ prime_pair_sums)).card : ℝ) := by
+    rw [← Finset.natCast_card_filter]
+    exact_mod_cast Finset.card_le_card (fun x hx => (Finset.mem_filter.mp hx).2)
+  have hcs := Finset.sum_mul_sq_le_sq_mul_sq (Finset.range (N + 1))
+    (fun n => (goldbach_count n : ℝ))
+    (fun n => if n ∈ (Finset.Ioc 0 N).filter (fun n => n ∈ prime_pair_sums)
+      then (1 : ℝ) else 0)
+  beta_reduce at hcs
+  rw [Finset.sum_congr rfl hfg, Finset.sum_congr rfl hg2] at hcs
+  have hS2nn : 0 ≤ ∑ n ∈ Finset.range (N + 1), (goldbach_count n : ℝ) ^ 2 :=
+    Finset.sum_nonneg (fun n _ => sq_nonneg _)
+  have hcs' : (∑ n ∈ Finset.range (N + 1), (goldbach_count n : ℝ)) ^ 2
+      ≤ (∑ n ∈ Finset.range (N + 1), (goldbach_count n : ℝ) ^ 2)
+        * (((Finset.Ioc 0 N).filter (fun n => n ∈ prime_pair_sums)).card : ℝ) :=
+    hcs.trans (mul_le_mul_of_nonneg_left hgsum hS2nn)
+  -- the first moment and Chebyshev
+  have h4 : 4 ≤ N / 2 := by omega
+  have hnat : Nat.primeCounting (N / 2) ^ 2
+      ≤ ∑ n ∈ Finset.range (N + 1), goldbach_count n :=
+    (h1 (N / 2)).trans
+      (Finset.sum_le_sum_of_subset_of_nonneg
+        (fun x hx => Finset.mem_range.mpr (by have := Finset.mem_range.mp hx; omega))
+        (fun _ _ _ => Nat.zero_le _))
+  have hS1 : (Nat.primeCounting (N / 2) : ℝ) ^ 2
+      ≤ ∑ n ∈ Finset.range (N + 1), (goldbach_count n : ℝ) := by
+    exact_mod_cast hnat
+  have hM1 : (1 : ℝ) < ((N / 2 : ℕ) : ℝ) := by
+    have : (4 : ℝ) ≤ ((N / 2 : ℕ) : ℝ) := by exact_mod_cast h4
+    linarith
+  have hMN : ((N / 2 : ℕ) : ℝ) ≤ N := by exact_mod_cast Nat.div_le_self N 2
+  have hM3 : (N : ℝ) ≤ 3 * ((N / 2 : ℕ) : ℝ) := by
+    have : N ≤ 3 * (N / 2) := by omega
+    exact_mod_cast this
+  have hlogM : 0 < Real.log ((N / 2 : ℕ) : ℝ) := Real.log_pos hM1
+  have hc := Chebyshev.pi_ge_of_four_le h4
+  have hc' : ((N / 2 : ℕ) : ℝ) * Real.log 2
+      ≤ (Nat.primeCounting (N / 2) : ℝ) * Real.log ((N / 2 : ℕ) : ℝ) :=
+    (div_le_iff₀ hlogM).mp hc
+  have hmono : Real.log ((N / 2 : ℕ) : ℝ) ≤ Real.log N :=
+    Real.log_le_log (by linarith) hMN
+  have h5 : (Nat.primeCounting (N / 2) : ℝ) * Real.log ((N / 2 : ℕ) : ℝ)
+      ≤ (Nat.primeCounting (N / 2) : ℝ) * Real.log N :=
+    mul_le_mul_of_nonneg_left hmono (Nat.cast_nonneg _)
+  have hlog2 : (1 : ℝ) / 2 ≤ Real.log 2 := by
+    have := Real.log_two_gt_d9
+    linarith
+  have h6 : ((N / 2 : ℕ) : ℝ) * (1 / 2) ≤ ((N / 2 : ℕ) : ℝ) * Real.log 2 :=
+    mul_le_mul_of_nonneg_left hlog2 (Nat.cast_nonneg _)
+  have hP : (N : ℝ) / 6 ≤ (Nat.primeCounting (N / 2) : ℝ) * Real.log N := by linarith
+  exact share_arith hNpos hP hS1 hcs' hmomN (Nat.cast_nonneg _)
+
 /-- The claim `prime_pair_sums_density`, from the two moments. Roadmap: for large N, Cauchy–Schwarz
 plus the first moment (with Chebyshev's bound on the prime count) plus the second moment show
 that at least N/(1296 C) numbers up to N are sums of two primes; small N are covered because 1
@@ -439,91 +556,7 @@ theorem prime_pair_sums_density_step (h1 : goldbach_first_moment)
       (N : ℝ) / 1296
         ≤ C * (((Finset.Ioc 0 N).filter (fun n => n ∈ prime_pair_sums)).card : ℝ) := by
     intro N hN₀ hN8
-    have hNpos : (0 : ℝ) < N := by
-      have : (8 : ℝ) ≤ N := by exact_mod_cast hN8
-      linarith
-    -- a number with a Goldbach pair is in the set
-    have hmemT : ∀ n ∈ Finset.range (N + 1), goldbach_count n ≠ 0 →
-        n ∈ (Finset.Ioc 0 N).filter (fun n => n ∈ prime_pair_sums) := by
-      intro n hn hne
-      have hnN := Finset.mem_range.mp hn
-      unfold goldbach_count at hne
-      obtain ⟨k, hk⟩ := Finset.card_pos.mp (Nat.pos_of_ne_zero hne)
-      obtain ⟨hkI, hkp, hnk⟩ := Finset.mem_filter.mp hk
-      have hkI' := Finset.mem_Ioo.mp hkI
-      have hpps : n ∈ prime_pair_sums :=
-        Or.inr (Or.inr ⟨k, n - k, hkp, hnk, by omega⟩)
-      exact Finset.mem_filter.mpr ⟨Finset.mem_Ioc.mpr ⟨by omega, by omega⟩, hpps⟩
-    -- Cauchy–Schwarz
-    have hfg : ∀ n ∈ Finset.range (N + 1),
-        (goldbach_count n : ℝ)
-            * (if n ∈ (Finset.Ioc 0 N).filter (fun n => n ∈ prime_pair_sums)
-                then (1 : ℝ) else 0)
-          = (goldbach_count n : ℝ) := by
-      intro n hn
-      by_cases h0 : goldbach_count n = 0
-      · rw [h0, Nat.cast_zero, zero_mul]
-      · rw [ite_eq_left (hmemT n hn h0), mul_one]
-    have hg2 : ∀ n ∈ Finset.range (N + 1),
-        (if n ∈ (Finset.Ioc 0 N).filter (fun n => n ∈ prime_pair_sums)
-            then (1 : ℝ) else 0) ^ 2
-          = (if n ∈ (Finset.Ioc 0 N).filter (fun n => n ∈ prime_pair_sums)
-              then (1 : ℝ) else 0) := by
-      intro n _
-      split_ifs <;> norm_num
-    have hgsum : ∑ n ∈ Finset.range (N + 1),
-          (if n ∈ (Finset.Ioc 0 N).filter (fun n => n ∈ prime_pair_sums)
-            then (1 : ℝ) else 0)
-        ≤ (((Finset.Ioc 0 N).filter (fun n => n ∈ prime_pair_sums)).card : ℝ) := by
-      rw [← Finset.natCast_card_filter]
-      exact_mod_cast Finset.card_le_card (fun x hx => (Finset.mem_filter.mp hx).2)
-    have hcs := Finset.sum_mul_sq_le_sq_mul_sq (Finset.range (N + 1))
-      (fun n => (goldbach_count n : ℝ))
-      (fun n => if n ∈ (Finset.Ioc 0 N).filter (fun n => n ∈ prime_pair_sums)
-        then (1 : ℝ) else 0)
-    beta_reduce at hcs
-    rw [Finset.sum_congr rfl hfg, Finset.sum_congr rfl hg2] at hcs
-    have hS2nn : 0 ≤ ∑ n ∈ Finset.range (N + 1), (goldbach_count n : ℝ) ^ 2 :=
-      Finset.sum_nonneg (fun n _ => sq_nonneg _)
-    have hcs' : (∑ n ∈ Finset.range (N + 1), (goldbach_count n : ℝ)) ^ 2
-        ≤ (∑ n ∈ Finset.range (N + 1), (goldbach_count n : ℝ) ^ 2)
-          * (((Finset.Ioc 0 N).filter (fun n => n ∈ prime_pair_sums)).card : ℝ) :=
-      hcs.trans (mul_le_mul_of_nonneg_left hgsum hS2nn)
-    -- the first moment and Chebyshev
-    have h4 : 4 ≤ N / 2 := by omega
-    have hnat : Nat.primeCounting (N / 2) ^ 2
-        ≤ ∑ n ∈ Finset.range (N + 1), goldbach_count n :=
-      (h1 (N / 2)).trans
-        (Finset.sum_le_sum_of_subset_of_nonneg
-          (fun x hx => Finset.mem_range.mpr (by have := Finset.mem_range.mp hx; omega))
-          (fun _ _ _ => Nat.zero_le _))
-    have hS1 : (Nat.primeCounting (N / 2) : ℝ) ^ 2
-        ≤ ∑ n ∈ Finset.range (N + 1), (goldbach_count n : ℝ) := by
-      exact_mod_cast hnat
-    have hM1 : (1 : ℝ) < ((N / 2 : ℕ) : ℝ) := by
-      have : (4 : ℝ) ≤ ((N / 2 : ℕ) : ℝ) := by exact_mod_cast h4
-      linarith
-    have hMN : ((N / 2 : ℕ) : ℝ) ≤ N := by exact_mod_cast Nat.div_le_self N 2
-    have hM3 : (N : ℝ) ≤ 3 * ((N / 2 : ℕ) : ℝ) := by
-      have : N ≤ 3 * (N / 2) := by omega
-      exact_mod_cast this
-    have hlogM : 0 < Real.log ((N / 2 : ℕ) : ℝ) := Real.log_pos hM1
-    have hc := Chebyshev.pi_ge_of_four_le h4
-    have hc' : ((N / 2 : ℕ) : ℝ) * Real.log 2
-        ≤ (Nat.primeCounting (N / 2) : ℝ) * Real.log ((N / 2 : ℕ) : ℝ) :=
-      (div_le_iff₀ hlogM).mp hc
-    have hmono : Real.log ((N / 2 : ℕ) : ℝ) ≤ Real.log N :=
-      Real.log_le_log (by linarith) hMN
-    have h5 : (Nat.primeCounting (N / 2) : ℝ) * Real.log ((N / 2 : ℕ) : ℝ)
-        ≤ (Nat.primeCounting (N / 2) : ℝ) * Real.log N :=
-      mul_le_mul_of_nonneg_left hmono (Nat.cast_nonneg _)
-    have hlog2 : (1 : ℝ) / 2 ≤ Real.log 2 := by
-      have := Real.log_two_gt_d9
-      linarith
-    have h6 : ((N / 2 : ℕ) : ℝ) * (1 / 2) ≤ ((N / 2 : ℕ) : ℝ) * Real.log 2 :=
-      mul_le_mul_of_nonneg_left hlog2 (Nat.cast_nonneg _)
-    have hP : (N : ℝ) / 6 ≤ (Nat.primeCounting (N / 2) : ℝ) * Real.log N := by linarith
-    exact share_arith hNpos hP hS1 hcs' (hmom N hN₀) (Nat.cast_nonneg _)
+    exact share_at h1 hN8 (hmom N hN₀)
   -- the density
   obtain ⟨M, hM⟩ : ∃ M : ℕ, M = max N₀ 8 := ⟨_, rfl⟩
   have hM0 : N₀ ≤ M := by rw [hM]; exact le_max_left _ _
