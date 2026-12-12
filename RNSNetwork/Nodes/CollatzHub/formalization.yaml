@@ -38,6 +38,7 @@ node:
     peak leaving remainder 5 or 13 on division by 16 is always beaten within
     three loops (the free steps of a climb's staircase). Also proved: after a climb's first step, the nearest ladder number into each climb point (4v + 1) is a multiple of 3, so smaller numbers can only join a climb through 16v + 5 or a later ladder number (notes section 53). The Collatz conjecture itself is stated in hub form and never
     claimed.
+  key_step: "counting_step: every index entering v is its ladder rung, its run entry or its branch entry (`predecessors_complete`), and these three trees do not overlap because v is not on a cycle; so a tree's size is 1 plus the three smaller trees."
   improves: >-
     Restates the Collatz map exactly in the network's 6n±1 columns and proves
     the structure (runs, exits, ladders, funnels) that the numerical studies of
@@ -47,6 +48,7 @@ conclusions:
   - id: hub_step_tracks_collatz
     declaration: RNS.CollatzHub.hub_step_tracks_collatz
     summary: "From the hub value 6n-2, two or three Collatz steps (by n's remainder on division by 4) reach the hub value of the next index."
+    plain: "Starting from the hub value 6n − 2, the Collatz map reaches the hub value of the next index in two steps when n is even or leaves remainder 3 on division by 4, and in three steps when n leaves remainder 1."
     imports: []
     imports_status: none
     justifications:
@@ -59,6 +61,7 @@ conclusions:
   - id: run_formula
     declaration: RNS.CollatzHub.run_formula
     summary: "Starting from 2^k·m, k steps of the hub map end at 3^k·m."
+    plain: "Starting from 2^k × m, k steps of the hub map (each a bad loop that turns a factor 2 into a factor 3) end at 3^k × m."
     imports: []
     imports_status: none
     justifications:
@@ -71,6 +74,7 @@ conclusions:
   - id: exit_pairing
     declaration: RNS.CollatzHub.exit_pairing
     summary: "When 3^k·m leaves remainder 1 on division by 4, the runs from 2^(k+1)·m and 2^k·m land on the same index one loop after they end."
+    plain: "When 3^k × m leaves remainder 1 on division by 4, the run from 2^(k+1) × m and the run from 2^k × m land on the same index one loop after they end."
     imports: []
     imports_status: none
     justifications:
@@ -83,6 +87,7 @@ conclusions:
   - id: predecessors_complete
     declaration: RNS.CollatzHub.predecessors_complete
     summary: "Every index stepping onto a value is its ladder rung, its run entry (two thirds of a multiple of 3) or its branch entry."
+    plain: "Every index u that the hub map sends to v is one of three: the ladder rung 4v − 1, the run entry 2v/3 (when 3 divides v), or the branch entry (4v − 1)/3 (when v leaves remainder 1 on division by 3)."
     imports: []
     imports_status: none
     justifications:
@@ -95,6 +100,7 @@ conclusions:
   - id: ladder_entry
     declaration: RNS.CollatzHub.ladder_entry
     summary: "The ladder rung 4v-1 drops into v in one loop, and its hub value is 4 times the hub value of v."
+    plain: "For every index v from 1 on, the ladder rung 4v − 1 drops into v in one loop, and its hub value is exactly 4 times the hub value of v."
     imports: []
     imports_status: none
     justifications:
@@ -107,6 +113,7 @@ conclusions:
   - id: ladder_cycle
     declaration: RNS.CollatzHub.ladder_cycle
     summary: "Each ladder rung leaves remainder one less on division by 3 than the rung below it."
+    plain: "Each ladder rung 4v − 1 leaves a remainder one less on division by 3 than v does (counting round from 0 back to 2)."
     imports: []
     imports_status: none
     justifications:
@@ -119,6 +126,7 @@ conclusions:
   - id: run_entry
     declaration: RNS.CollatzHub.run_entry
     summary: "The even index 2j takes the bad loop to 3j, so every multiple of 3 is entered from two thirds of itself."
+    plain: "The even index 2j goes to 3j in one bad loop, so every multiple of 3 is entered from two thirds of itself."
     imports: []
     imports_status: none
     justifications:
@@ -131,6 +139,7 @@ conclusions:
   - id: pairing_is_ladder
     declaration: RNS.CollatzHub.pairing_is_ladder
     summary: "The branch entry 4j+1 and its double 8j+2 both reach 3j+1, the second by a bad loop to the next ladder rung and down it."
+    plain: "The branch entry 4j + 1 reaches 3j + 1 in one loop, and its double 8j + 2 reaches the same 3j + 1 in two loops (a bad loop to the next ladder rung, then down it)."
     imports: []
     imports_status: none
     justifications:
@@ -143,6 +152,7 @@ conclusions:
   - id: up_only_on_bad_loop
     declaration: RNS.CollatzHub.up_only_on_bad_loop
     summary: "Only an even index can grow in one step, so every peak is the end of a run of bad loops."
+    plain: "If one step of the hub map makes an index larger, the index was even: every peak is the end of a run of bad loops."
     imports: []
     imports_status: none
     justifications:
@@ -155,6 +165,7 @@ conclusions:
   - id: funnel_trunk
     declaration: RNS.CollatzHub.funnel_trunk
     summary: "The only smaller index stepping onto a peak divisible by 3 is two thirds of it, so every climb to that peak passes through it."
+    plain: "If a peak P is divisible by 3, the only smaller index stepping onto it is 2P/3, so every climb to P that does not pass it goes through 2P/3."
     imports: []
     imports_status: none
     justifications:
@@ -167,6 +178,7 @@ conclusions:
   - id: fair_block
     declaration: RNS.CollatzHub.fair_block
     summary: "The hub map sends any four consecutive indices from a multiple of 4 to four indices adding up to exactly one less."
+    plain: "The hub map sends the four indices 4k, 4k + 1, 4k + 2, 4k + 3 to four indices whose total is exactly one less than theirs."
     imports: []
     imports_status: none
     justifications:
@@ -180,6 +192,7 @@ conclusions:
   - id: counting_step
     declaration: RNS.CollatzHub.counting_step
     summary: "For a value below the ceiling and not on a cycle, its tree below the ceiling has 1 plus the trees of its ladder rung, its run entry (if divisible by 3) and its branch entry (if remainder 1 on division by 3)."
+    plain: "For an index v below the ceiling and not on a cycle, its tree below the ceiling has 1 member for itself, plus the tree of its ladder rung, plus the tree of its run entry (if 3 divides v), plus the tree of its branch entry (if v leaves remainder 1 on division by 3)."
     imports: []
     imports_status: none
     justifications:
@@ -192,6 +205,7 @@ conclusions:
   - id: count_zero_at_ceiling
     declaration: RNS.CollatzHub.count_zero_at_ceiling
     summary: "At or above the ceiling a value's tree below the ceiling is empty, so the ladder sum stops at the last rung below it."
+    plain: "A value at or above the ceiling has no tree below the ceiling, so the ladder sum stops at the last rung below it."
     imports: []
     imports_status: none
     justifications:
@@ -205,6 +219,7 @@ conclusions:
   - id: rung_hub_value
     declaration: RNS.CollatzHub.rung_hub_value
     summary: "The hub value of ladder rung i above an index v is 4^i times the hub value of v."
+    plain: "The hub value of the i-th ladder rung above an index v is 4^i times the hub value of v."
     imports: []
     imports_status: none
     justifications:
@@ -217,6 +232,7 @@ conclusions:
   - id: ladder_sum
     declaration: RNS.CollatzHub.ladder_sum
     summary: "For an index not on a cycle, its tree below the ceiling is the sum over its ladder rungs below the ceiling of each rung plus its run entry's or branch entry's tree."
+    plain: "For an index not on a cycle, its tree below the ceiling is the sum over its ladder rungs below the ceiling of what each rung adds: 1 for the rung, plus its run entry's or branch entry's tree."
     imports: []
     imports_status: none
     justifications:
@@ -230,6 +246,7 @@ conclusions:
   - id: sub_peak_rule
     declaration: RNS.CollatzHub.sub_peak_rule
     summary: "A member of a mountain ends a run inside it (odd, stepped onto by an even member's bad loop) exactly when it leaves remainder 3 on division by 6."
+    plain: "A member of a mountain ends a run inside it (it is odd and an even member's bad loop steps onto it) exactly when it leaves remainder 3 on division by 6."
     imports: []
     imports_status: none
     justifications:
@@ -243,6 +260,7 @@ conclusions:
   - id: free_step
     declaration: RNS.CollatzHub.free_step
     summary: "A peak leaving remainder 5 on division by 16 is beaten three loops later and one leaving remainder 13 two loops later, so neither is ever a final peak."
+    plain: "A peak leaving remainder 5 on division by 16 is beaten three loops later, and one leaving remainder 13 two loops later, so neither is ever a final peak."
     imports: []
     imports_status: none
     justifications:
@@ -256,6 +274,7 @@ conclusions:
   - id: block_handoff
     declaration: RNS.CollatzHub.block_handoff
     summary: "When a row number ends in a block of at least three binary ones, five steps take its 6n+1 number to the 6n+1 number of the row whose n + 1 is nine eighths as big, three ones shorter."
+    plain: "When the row number ends in a block of at least three binary ones, five Collatz steps take its 6n + 1 number to the 6n + 1 number of the row whose n + 1 is 9/8 as big and has three fewer ones at the end."
     imports: []
     imports_status: none
     justifications:
@@ -269,6 +288,7 @@ conclusions:
   - id: block_chain
     declaration: RNS.CollatzHub.block_chain
     summary: "A block of 3t + L ones is handed down t times in 5t steps, multiplying n + 1 by 9 each time it removes three factors of 2."
+    plain: "A block of 3t + L ones is handed down t times in 5t steps; each hand-off removes three factors of 2 from n + 1 and puts in two factors of 3."
     imports: []
     imports_status: none
     justifications:
@@ -282,6 +302,7 @@ conclusions:
   - id: block_of_ones_drops
     declaration: RNS.CollatzHub.block_of_ones_drops
     summary: "A 6n+1 number whose row ends in a 0 then 2, 3, 5, 6, 8, 11 or 14 ones drops below itself, whatever the higher digits are."
+    plain: "A 6n + 1 number whose row ends in a 0 followed by 2, 3, 5, 6, 8, 11 or 14 ones drops below itself, whatever the higher digits are."
     imports: []
     imports_status: none
     justifications:
@@ -295,6 +316,7 @@ conclusions:
   - id: climb_formula
     declaration: RNS.CollatzHub.climb_formula
     summary: "A number 2^j times a, less one, climbs j times in 2j steps to 3^j times a, less one."
+    plain: "The number 2^j × a − 1 climbs j times (up then halve, 2j steps) to 3^j × a − 1: each climb trades one binary factor of 2 for a factor of 3."
     imports: []
     imports_status: none
     justifications:
@@ -308,6 +330,7 @@ conclusions:
   - id: halving_formula
     declaration: RNS.CollatzHub.halving_formula
     summary: "h halvings take 2^h times c to c."
+    plain: "h halvings take 2^h × c to c."
     imports: []
     imports_status: none
     justifications:
@@ -321,6 +344,7 @@ conclusions:
   - id: one_drop_tide
     declaration: RNS.CollatzHub.one_drop_tide
     summary: "A climb from 2^j times m, less one, meets the tide in a single drop of h halvings exactly when the last h binary digits of m are those of the 2-adic number 1/3^j and the halvings outweigh the climb."
+    plain: "A climb from 2^j × m − 1 meets the tide in a single drop of h halvings exactly when the last h binary digits of m match those of the 2-adic number 1/3^j and the halvings outweigh the climb."
     imports: []
     imports_status: none
     justifications:
@@ -334,6 +358,7 @@ conclusions:
   - id: block_step
     declaration: RNS.CollatzHub.block_step
     summary: "One block: a climb of j and a drop of d halvings take 2^j times m, less one, to c whenever the top 3^j times m, less one, is 2^d times c."
+    plain: "One block (a climb of j, then d halvings) takes 2^j × m − 1 to c whenever the top 3^j × m − 1 equals 2^d × c."
     imports: []
     imports_status: none
     justifications:
@@ -347,6 +372,7 @@ conclusions:
   - id: block_landing
     declaration: RNS.CollatzHub.block_landing
     summary: "A block lands on the start of the next block, 2^j2 times m2 less one, exactly when 3^j times m plus 2^d equals 2^(d+j2) times m2 plus one."
+    plain: "A block lands on the start of the next block, 2^j₂ × m₂ − 1, exactly when 3^j × m + 2^d = 2^(d + j₂) × m₂ + 1."
     imports: []
     imports_status: none
     justifications:
@@ -360,6 +386,7 @@ conclusions:
   - id: block_ending_lift
     declaration: RNS.CollatzHub.block_ending_lift
     summary: "Two starts agree in their last D + t binary digits exactly when their landing points agree in their last t, so a mountain's ending is the first block's ending followed by the next block's ending carried back."
+    plain: "Two starts agree in their last D + t binary digits exactly when their landing points agree in their last t, so the ending that builds a whole mountain is the first block's ending followed by the next block's ending carried back."
     imports: []
     imports_status: none
     justifications:
@@ -373,6 +400,7 @@ conclusions:
   - id: two_blocks
     declaration: RNS.CollatzHub.two_blocks
     summary: "Two blocks in a row compose: the steps add and the second block starts where the first lands."
+    plain: "Two blocks in a row compose: their steps add, and the second block starts where the first lands."
     imports: []
     imports_status: none
     justifications:
@@ -386,6 +414,7 @@ conclusions:
   - id: shape_landing
     declaration: RNS.CollatzHub.shape_landing
     summary: "After any run of steps with U odd steps and K halvings, 2^K times the number reached is 3^U times the start plus a constant c fixed by the order of the steps."
+    plain: "After any run of steps with U odd steps and K halvings, 2^K times the number reached equals 3^U times the start plus a number c fixed by the order of the steps."
     imports: []
     imports_status: none
     justifications:
@@ -399,6 +428,7 @@ conclusions:
   - id: cycle_equation
     declaration: RNS.CollatzHub.cycle_equation
     summary: "If a run of steps returns a number to itself, then (2^K minus 3^U) times the number equals c: a cycle's start is the fraction c over 2^K minus 3^U."
+    plain: "If a run of steps brings a number back to itself, then (2^K − 3^U) times the number equals c: a cycle's start is the fraction c / (2^K − 3^U)."
     imports: []
     imports_status: none
     justifications:
@@ -412,6 +442,7 @@ conclusions:
   - id: cycle_shape_tests
     declaration: RNS.CollatzHub.cycle_shape_tests
     summary: "The loop 1, 4, 2 gone round twice has c = 7 over 2^4 minus 3^2 = 7, start 1; the shape climb 2, drop 3 has c = 5, and 5/7 is not whole, so it is no cycle."
+    plain: "The loop 1, 4, 2 gone round twice has c = 7 and 2^4 − 3^2 = 7, start 1; the shape climb 2, drop 3 has c = 5, and 5/7 is not whole, so that shape is no cycle."
     imports: []
     imports_status: none
     justifications:
@@ -425,6 +456,7 @@ conclusions:
   - id: neg17_handoff
     declaration: RNS.CollatzHub.neg17_handoff
     summary: "A positive number agreeing with -17 in its last 11 binary digits follows the -17 cycle once (18 steps) and grows by 2187/2048, still agreeing with -17 in 11 fewer digits."
+    plain: "A positive number agreeing with −17 in its last 11 binary digits follows the −17 cycle once (18 steps) and lands on 2187y − 17 from 2048y − 17, still agreeing with −17, now in 11 fewer digits."
     imports: []
     imports_status: none
     justifications:
@@ -438,6 +470,7 @@ conclusions:
   - id: neg17_chain
     declaration: RNS.CollatzHub.neg17_chain
     summary: "t hand-offs take 2048^t times y, less 17, to 2187^t times y, less 17, in 18t steps."
+    plain: "t hand-offs take 2048^t × y − 17 to 2187^t × y − 17 in 18t steps."
     imports: []
     imports_status: none
     justifications:
@@ -451,6 +484,7 @@ conclusions:
   - id: digit_carry
     declaration: RNS.CollatzHub.digit_carry
     summary: "A number agreeing with r in its last K + 1 binary digits (K the halvings of r's run) makes the same run and lands on the same place plus 2 times 3^U times its unread digits."
+    plain: "A number that agrees with r in its last K + 1 binary digits (K the halvings of r's run) makes the same run, and lands on the same place plus 2 × 3^U times its unread digits."
     imports: []
     imports_status: none
     justifications:
@@ -464,6 +498,7 @@ conclusions:
   - id: base3_law
     declaration: RNS.CollatzHub.base3_law
     summary: "After any run of steps, 2^K times the landing point leaves the same remainder on division by 3^U as the shape's offset, so the landing point's last U base-3 digits are fixed by the offset alone."
+    plain: "After any run of steps, 2^K times the landing point leaves the same remainder on division by 3^U as the shape's offset, so the landing point's last U base-3 digits are fixed by the offset alone."
     imports: []
     imports_status: none
     justifications:
@@ -477,6 +512,7 @@ conclusions:
   - id: peak_signature
     declaration: RNS.CollatzHub.peak_signature
     summary: "The top of a climb ends in exactly as many base-3 twos as the climb had steps less one: binary ones at the start become base-3 twos at the top."
+    plain: "The top of a climb ends in exactly as many base-3 twos as the climb had steps, less one: binary ones at the start become base-3 twos at the top."
     imports: []
     imports_status: none
     justifications:
@@ -489,6 +525,7 @@ conclusions:
   - id: short_descents
     declaration: RNS.CollatzHub.short_descents
     summary: "16a + 3 reaches 9a + 2 after 6 steps, and 32a + 11 and 32a + 23 reach 27a + 10 and 27a + 20 after 8, each below its start."
+    plain: "16a + 3 reaches 9a + 2 after 6 steps, and 32a + 11 and 32a + 23 reach 27a + 10 and 27a + 20 after 8 steps; each lands below where it started."
     imports: []
     imports_status: none
     justifications:
@@ -501,6 +538,7 @@ conclusions:
   - id: climbs_never_merge
     declaration: RNS.CollatzHub.climbs_never_merge
     summary: "When two different numbers step onto the same value, the larger is even and halves onto it, so every merge has a path coming down."
+    plain: "When two different numbers step onto the same value, the larger is even and halves onto it, so every merge has a path coming down."
     imports: []
     imports_status: none
     justifications:
@@ -513,6 +551,7 @@ conclusions:
   - id: drop_onto
     declaration: RNS.CollatzHub.drop_onto
     summary: "An odd q with 3q + 1 = 2^h times v reaches v after h + 1 steps; this is how a climb collects larger numbers."
+    plain: "An odd q with 3q + 1 = 2^h × v reaches v after h + 1 steps; this is how a climb collects larger numbers."
     imports: []
     imports_status: none
     justifications:
@@ -525,6 +564,7 @@ conclusions:
   - id: shadow_length
     declaration: RNS.CollatzHub.shadow_length
     summary: "A positive number can agree with a negative number in at most about as many binary digits as it has."
+    plain: "A positive number can agree with a negative number in at most about as many binary digits as it has."
     imports: []
     imports_status: none
     justifications:
@@ -537,6 +577,7 @@ conclusions:
   - id: base6_steps
     declaration: RNS.CollatzHub.base6_steps
     summary: "Every step in base 6: halving is 3x/6 and an odd step is (9x + 3)/6, multiply by a power of 3 then drop a base-6 digit."
+    plain: "Every Collatz step in base 6: halving is 3x/6 and an odd step is (9x + 3)/6; multiply by a power of 3, then drop one base-6 digit."
     imports: []
     imports_status: none
     justifications:
@@ -549,6 +590,7 @@ conclusions:
   - id: hub_base6
     declaration: RNS.CollatzHub.hub_base6
     summary: "The three hub moves in base 6: 9n/6, (27n + 9)/36 and (9n + 9)/36."
+    plain: "The three hub moves in base 6 are 9n/6, (27n + 9)/36 and (9n + 9)/36."
     imports: []
     imports_status: none
     justifications:
@@ -561,6 +603,7 @@ conclusions:
   - id: n_register
     declaration: RNS.CollatzHub.n_register
     summary: "Odd boxes write a base-3 digit onto n and go to 6n - 2; even boxes halve n and its last binary digit picks the next box."
+    plain: "Odd boxes write a base-3 digit onto n and go to 6n − 2; even boxes halve n, and its last binary digit picks the next box."
     imports: []
     imports_status: none
     justifications:
@@ -573,6 +616,7 @@ conclusions:
   - id: syr_carry
     declaration: RNS.CollatzHub.syr_carry
     summary: "With one digit read per step, any number agreeing with r in its last n binary digits makes the same n steps and lands on the same place plus 3^u times its unread digits."
+    plain: "With one binary digit read per step, any number agreeing with r in its last n binary digits makes the same n steps and lands on the same place plus 3^u times its unread digits."
     imports: []
     imports_status: none
     justifications:
@@ -585,6 +629,7 @@ conclusions:
   - id: ending_decides
     declaration: RNS.CollatzHub.ending_decides
     summary: "The odd steps among the first i steps are the same for every number with the same last k binary digits (i at most k), so surviving k steps is decided by the last k digits."
+    plain: "Which of the first i steps are odd is the same for every number with the same last k binary digits (i at most k), so surviving k steps is decided by the last k digits."
     imports: []
     imports_status: none
     justifications:
@@ -597,6 +642,7 @@ conclusions:
   - id: fork_rules
     declaration: RNS.CollatzHub.fork_rules
     summary: "The two children of an ending take opposite steps next, and the odd-step child keeps surviving: 3^u above 2^n gives 3^(u+1) above 2^(n+1)."
+    plain: "The two children of an ending take opposite steps next, and the child taking the odd step keeps surviving: 3^u above 2^n gives 3^(u+1) above 2^(n+1)."
     imports: []
     imports_status: none
     justifications:
@@ -609,6 +655,7 @@ conclusions:
   - id: syr_landing
     declaration: RNS.CollatzHub.syr_landing
     summary: "2^n times the number reached after n one-digit steps is 3^u times the start plus the offset."
+    plain: "2^n times the number reached after n one-digit steps equals 3^u times the start plus the offset."
     imports: []
     imports_status: none
     justifications:
@@ -621,6 +668,7 @@ conclusions:
   - id: offset_third
     declaration: RNS.CollatzHub.offset_third
     summary: "Before the balance point each +1 is worth at most a third: 3 times the offset is at most u times 3^u, so the trip acts like starting from x + s with s at most u/3."
+    plain: "Before the balance point, each added 1 is worth at most a third: 3 times the offset is at most u × 3^u, so the trip acts like starting from x + s with s at most u/3."
     imports: []
     imports_status: none
     justifications:
@@ -633,6 +681,7 @@ conclusions:
   - id: terras_certificate
     declaration: RNS.CollatzHub.terras_certificate
     summary: "At the balance point the number is below its start whenever u times 3^u is less than 3x(2^n - 3^u): Terras's conjecture holds for every such x."
+    plain: "At the balance point the number is below its start whenever u × 3^u is less than 3x(2^n − 3^u); so Terras's conjecture holds for every such x."
     imports: []
     imports_status: none
     justifications:
@@ -645,6 +694,7 @@ conclusions:
   - id: terras_needs_long_trip
     declaration: RNS.CollatzHub.terras_needs_long_trip
     summary: "Conditional on a power gap between 2 and 3 (Baker, Rhin; taken as a hypothesis), Terras's conjecture holds at x whenever C times u^(mu+1) is less than 3x, so a failure needs a trip whose length is a fixed power of x."
+    plain: "If there is a power gap between 2 and 3 (as proved by Baker and Rhin; here taken as a hypothesis), Terras's conjecture holds at x whenever C × u^(μ+1) is less than 3x, so a failure needs a trip whose length is a fixed power of x."
     imports: []
     imports_status: none
     justifications:
@@ -658,6 +708,7 @@ conclusions:
   - id: climb_ladder_dead
     declaration: RNS.CollatzHub.climb_ladder_dead
     summary: "After a climb's first step, the nearest ladder number into each climb point is a multiple of 3, so smaller numbers can only join through the next ladder number or a later one."
+    plain: "After a climb's first step, the nearest ladder number into each climb point is a multiple of 3, so smaller numbers can only join a climb through the next ladder number or a later one."
     imports: []
     imports_status: none
     justifications:
@@ -697,3 +748,23 @@ sources:
 related:
   - node: Wheel6
     note: the hub and its three loops live in the 6n-1 and 6n+1 columns this node defines; no claim of Wheel6 is used
+
+# How the node was found and built (seeded from the commit log, 2026-12-12;
+# add changes of approach and dead ends by hand).
+history:
+  - date: "2026-11-24"
+    note: "CollatzHub: the Collatz map from the 6n-2 hub, eleven claims (draft)"
+  - date: "2026-11-24"
+    note: "CollatzHub: eleven claims, built clean (standard axioms)"
+  - date: "2026-11-24"
+    note: "CollatzHub: counting formula for mountains, counting_step and count_zero_at_ceiling (draft)"
+  - date: "2026-11-29"
+    note: "CollatzHub: Terras's conjecture can only fail on very long trips, conditional on a power gap (draft)"
+  - date: "2026-11-29"
+    note: "CollatzHub: keep the gap's form in the no-odd-step case, fixes from the first build"
+  - date: "2026-11-29"
+    note: "CollatzHub: long-trip theorem built clean, conditional on PowerGap (standard axioms); notes section 39"
+  - date: "2026-12-07"
+    note: "CollatzHub: climb ladder rule (draft); notes section 53 and its script (re-applied on current main from collatz-climb-joins)"
+  - date: "2026-12-07"
+    note: "CollatzHub: climb ladder rule, built clean (standard axioms)"
