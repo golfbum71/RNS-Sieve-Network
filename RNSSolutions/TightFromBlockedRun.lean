@@ -499,6 +499,161 @@ theorem accelerated_even_holds : accelerated_even := by
 /-- The speed of runner `j` once the runners up to `t` have been sped up. -/
 def stage_value (mult : ℤ → ℤ) (t : ℕ) (j : ℤ) : ℤ := if j ≤ (t : ℤ) then mult j * j else j
 
+/-- **Step.** Speeding the runners up one at a time: at every stage `t` (the runners up to `t`
+sped up), the speeds are never strictly lonely. Stage 0 is the consecutive speeds; each later
+stage is one `one_step_replacement`, whose two conditions hold because a sped-up runner is above
+half the field and even (`accelerated_large`, `accelerated_even`). -/
+private theorem stages_never_strictly_lonely (n : ℕ) (mult : ℤ → ℤ) (hn : 2 ≤ n)
+    (hrun : ∀ r, 1 ≤ r → r ≤ (n : ℤ) - 1 → 2 ≤ mult r →
+      blocked_run r ((n : ℤ) - r) (mult r * ((n : ℤ) - r) - 1))
+    (hcases : ∀ j, mult j = 1 ∨ 2 ≤ mult j)
+    (hlarge : ∀ r, 1 ≤ r → r ≤ (n : ℤ) - 1 → 2 ≤ mult r →
+      (n : ℤ) + 1 ≤ 2 * r ∧ mult r * ((n : ℤ) - r) ≤ (n : ℤ) - 1)
+    (heven : ∀ r, 1 ≤ r → r ≤ (n : ℤ) - 1 → 2 ≤ mult r → 2 ∣ r) :
+    ∀ t : ℕ, t ≤ n - 1 →
+      never_strictly_lonely n ((Finset.Icc (1 : ℤ) ((n : ℤ) - 1)).image (stage_value mult t)) := by
+  intro t
+  induction t with
+  -- Stage 0 is the consecutive speeds.
+  | zero =>
+    intro _
+    apply never_strictly_lonely_mono n _ (consecutive_covered_holds n hn)
+    intro j hj
+    refine Finset.mem_image.mpr ⟨j, hj, ?_⟩
+    have := (Finset.mem_Icc.mp hj).1
+    unfold stage_value
+    split_ifs with h
+    · push_cast at h; omega
+    · rfl
+  -- From stage t to stage t + 1: runner r = t + 1 is considered.
+  | succ t ih =>
+    intro ht
+    have ih' := ih (by omega)
+    set r : ℤ := (t : ℤ) + 1 with hr
+    have hr1 : 1 ≤ r := by omega
+    have hrn : r ≤ (n : ℤ) - 1 := by omega
+    have hrI : r ∈ Finset.Icc (1 : ℤ) ((n : ℤ) - 1) := Finset.mem_Icc.mpr ⟨hr1, hrn⟩
+    -- Every other runner keeps its stage-t speed,
+    have hgj : ∀ j, j ≠ r → stage_value mult (t + 1) j = stage_value mult t j := by
+      intro j hj
+      unfold stage_value
+      push_cast
+      split_ifs with h1 h2 h2
+      · rfl
+      · exfalso; omega
+      · exfalso; omega
+      · rfl
+    -- runner r had speed r before,
+    have hgr : stage_value mult t r = r := by
+      unfold stage_value
+      split_ifs with h
+      · exfalso; omega
+      · rfl
+    -- and has speed mult(r) × r now.
+    have hgr' : stage_value mult (t + 1) r = mult r * r := by
+      unfold stage_value
+      split_ifs with h
+      · rfl
+      · exfalso; push_cast at h; omega
+    rcases hcases r with h1 | h2
+    · -- runner r is not sped up: nothing changes
+      apply never_strictly_lonely_mono n _ ih'
+      intro y hy
+      obtain ⟨j, hj, rfl⟩ := Finset.mem_image.mp hy
+      refine Finset.mem_image.mpr ⟨j, hj, ?_⟩
+      by_cases hjr : j = r
+      · rw [hjr, hgr, hgr', h1, one_mul]
+      · exact hgj j hjr
+    · -- runner r is sped up: one replacement
+      have hstep := one_step_replacement_holds n
+        ((Finset.Icc (1 : ℤ) ((n : ℤ) - 1)).image (stage_value mult t)) r (mult r) hn hr1
+        (by linarith) h2 ih' ?c1 ?c2
+      · apply never_strictly_lonely_mono n _ hstep
+        intro y hy
+        rcases Finset.mem_insert.mp hy with h | h
+        · rw [h]
+          exact Finset.mem_image.mpr ⟨r, hrI, hgr'⟩
+        · obtain ⟨hyr, hyX⟩ := Finset.mem_erase.mp h
+          obtain ⟨j, hj, rfl⟩ := Finset.mem_image.mp hyX
+          have hjr : j ≠ r := by
+            rintro rfl
+            exact hyr hgr
+          exact Finset.mem_image.mpr ⟨j, hj, hgj j hjr⟩
+      · -- the runner r / p is an unchanged speed
+        intro p hp hpr
+        obtain ⟨w, hw⟩ := hpr
+        have hp2 : (2 : ℤ) ≤ p := by exact_mod_cast hp.two_le
+        have hrw : r / (p : ℤ) = w := by
+          rw [hw]
+          exact Int.mul_ediv_cancel_left w (by omega)
+        rw [hrw]
+        have hw1 : 1 ≤ w := by
+          by_contra h
+          have h' := not_le.mp h
+          nlinarith
+        have hw2 : 2 * w ≤ r := by nlinarith
+        have hwm : mult w = 1 := by
+          rcases hcases w with h | h
+          · exact h
+          · exfalso
+            have := (hlarge w hw1 (by linarith) h).1
+            linarith
+        apply Finset.mem_insert_of_mem
+        refine Finset.mem_erase.mpr ⟨by linarith, Finset.mem_image.mpr
+          ⟨w, Finset.mem_Icc.mpr ⟨hw1, by linarith⟩, ?_⟩⟩
+        unfold stage_value
+        split_ifs
+        · rw [hwm, one_mul]
+        · rfl
+      · -- each coprime remainder has an unchanged speed from n - r to n - 1
+        -- Take a remainder q coprime to r, moved into n − r … n − 1.
+        intro q hq
+        have hr0 : (0 : ℤ) < r := by omega
+        set b : ℤ := ((n : ℤ) - r) + (q - ((n : ℤ) - r)) % r with hb
+        have h0 : 0 ≤ (q - ((n : ℤ) - r)) % r := Int.emod_nonneg _ (ne_of_gt hr0)
+        have h1' : (q - ((n : ℤ) - r)) % r < r := Int.emod_lt_of_pos _ hr0
+        have hdecomp := Int.emod_add_ediv_mul (q - ((n : ℤ) - r)) r
+        have hbq : b - q = r * (-((q - ((n : ℤ) - r)) / r)) := by rw [hb]; linarith
+        -- That speed b is coprime to r,
+        have hcop : IsCoprime b r := by
+          obtain ⟨s, t', hst⟩ := hq
+          refine ⟨s, t' + s * ((q - ((n : ℤ) - r)) / r), ?_⟩
+          have : b = q + r * (-((q - ((n : ℤ) - r)) / r)) := by linarith
+          rw [this]
+          linear_combination hst
+        have hrunr := hrun r hr1 hrn h2
+        -- outside r's blocked run,
+        have hbbig : mult r * ((n : ℤ) - r) ≤ b := by
+          by_contra hlt
+          have hlt' := not_le.mp hlt
+          exact hrunr b (by linarith) (by linarith) (Int.isCoprime_iff_gcd_eq_one.mp hcop.symm)
+        -- not r (r is even),
+        have hbr : b ≠ r := by
+          intro h
+          rw [h] at hcop
+          have h2r := heven r hr1 hrn h2
+          rcases Int.isUnit_iff.mp (isCoprime_self.mp hcop) with h1 | h1 <;> omega
+        have hb1 : 1 ≤ b := by linarith
+        have hbn : b ≤ (n : ℤ) - 1 := by linarith
+        -- and not sped up at stage t (two even speeds are not coprime).
+        have hgb : stage_value mult t b = b := by
+          unfold stage_value
+          split_ifs with hbt
+          · rcases hcases b with hmb | hmb
+            · rw [hmb, one_mul]
+            · exfalso
+              obtain ⟨b2, hb2⟩ := heven b hb1 hbn hmb
+              obtain ⟨r2, hr2⟩ := heven r hr1 hrn h2
+              obtain ⟨s, t', hst⟩ := hcop
+              have h2one : (2 : ℤ) ∣ 1 := by
+                rw [← hst, hb2, hr2]
+                exact ⟨s * b2 + t' * r2, by ring⟩
+              omega
+          · rfl
+        refine ⟨b, Finset.mem_insert_of_mem (Finset.mem_erase.mpr ⟨hbr, Finset.mem_image.mpr
+          ⟨b, Finset.mem_Icc.mpr ⟨hb1, hbn⟩, hgb⟩⟩), hbbig, by linarith,
+          ⟨-((q - ((n : ℤ) - r)) / r), hbq⟩⟩
+
 /-- The claim `several_acceleration_tight`, from `FieldSizeTimes`. Roadmap: every sped-up speed is
 above n and even (from `accelerated_large` and `accelerated_even`); the new speeds are all
 different, so there are n − 1 of them; at time 1/n none is a multiple of n, so the set is
@@ -590,149 +745,7 @@ theorem several_acceleration_tight_step (hF : RNS.FieldSizeTimes.field_size_far_
       linarith
   · -- never strictly lonely: speed the runners up one at a time
     -- Stage t: the runners up to t have been sped up.
-    have hstage : ∀ t : ℕ, t ≤ n - 1 →
-        never_strictly_lonely n ((Finset.Icc (1 : ℤ) ((n : ℤ) - 1)).image (stage_value mult t)) := by
-      intro t
-      induction t with
-      -- Stage 0 is the consecutive speeds.
-      | zero =>
-        intro _
-        apply never_strictly_lonely_mono n _ (consecutive_covered_holds n hn)
-        intro j hj
-        refine Finset.mem_image.mpr ⟨j, hj, ?_⟩
-        have := (Finset.mem_Icc.mp hj).1
-        unfold stage_value
-        split_ifs with h
-        · push_cast at h; omega
-        · rfl
-      -- From stage t to stage t + 1: runner r = t + 1 is considered.
-      | succ t ih =>
-        intro ht
-        have ih' := ih (by omega)
-        set r : ℤ := (t : ℤ) + 1 with hr
-        have hr1 : 1 ≤ r := by omega
-        have hrn : r ≤ (n : ℤ) - 1 := by omega
-        have hrI : r ∈ Finset.Icc (1 : ℤ) ((n : ℤ) - 1) := Finset.mem_Icc.mpr ⟨hr1, hrn⟩
-        -- Every other runner keeps its stage-t speed,
-        have hgj : ∀ j, j ≠ r → stage_value mult (t + 1) j = stage_value mult t j := by
-          intro j hj
-          unfold stage_value
-          push_cast
-          split_ifs with h1 h2 h2
-          · rfl
-          · exfalso; omega
-          · exfalso; omega
-          · rfl
-        -- runner r had speed r before,
-        have hgr : stage_value mult t r = r := by
-          unfold stage_value
-          split_ifs with h
-          · exfalso; omega
-          · rfl
-        -- and has speed mult(r) × r now.
-        have hgr' : stage_value mult (t + 1) r = mult r * r := by
-          unfold stage_value
-          split_ifs with h
-          · rfl
-          · exfalso; push_cast at h; omega
-        rcases hcases r with h1 | h2
-        · -- runner r is not sped up: nothing changes
-          apply never_strictly_lonely_mono n _ ih'
-          intro y hy
-          obtain ⟨j, hj, rfl⟩ := Finset.mem_image.mp hy
-          refine Finset.mem_image.mpr ⟨j, hj, ?_⟩
-          by_cases hjr : j = r
-          · rw [hjr, hgr, hgr', h1, one_mul]
-          · exact hgj j hjr
-        · -- runner r is sped up: one replacement
-          have hstep := one_step_replacement_holds n
-            ((Finset.Icc (1 : ℤ) ((n : ℤ) - 1)).image (stage_value mult t)) r (mult r) hn hr1
-            (by linarith) h2 ih' ?c1 ?c2
-          · apply never_strictly_lonely_mono n _ hstep
-            intro y hy
-            rcases Finset.mem_insert.mp hy with h | h
-            · rw [h]
-              exact Finset.mem_image.mpr ⟨r, hrI, hgr'⟩
-            · obtain ⟨hyr, hyX⟩ := Finset.mem_erase.mp h
-              obtain ⟨j, hj, rfl⟩ := Finset.mem_image.mp hyX
-              have hjr : j ≠ r := by
-                rintro rfl
-                exact hyr hgr
-              exact Finset.mem_image.mpr ⟨j, hj, hgj j hjr⟩
-          · -- the runner r / p is an unchanged speed
-            intro p hp hpr
-            obtain ⟨w, hw⟩ := hpr
-            have hp2 : (2 : ℤ) ≤ p := by exact_mod_cast hp.two_le
-            have hrw : r / (p : ℤ) = w := by
-              rw [hw]
-              exact Int.mul_ediv_cancel_left w (by omega)
-            rw [hrw]
-            have hw1 : 1 ≤ w := by
-              by_contra h
-              have h' := not_le.mp h
-              nlinarith
-            have hw2 : 2 * w ≤ r := by nlinarith
-            have hwm : mult w = 1 := by
-              rcases hcases w with h | h
-              · exact h
-              · exfalso
-                have := (hlarge w hw1 (by linarith) h).1
-                linarith
-            apply Finset.mem_insert_of_mem
-            refine Finset.mem_erase.mpr ⟨by linarith, Finset.mem_image.mpr
-              ⟨w, Finset.mem_Icc.mpr ⟨hw1, by linarith⟩, ?_⟩⟩
-            unfold stage_value
-            split_ifs
-            · rw [hwm, one_mul]
-            · rfl
-          · -- each coprime remainder has an unchanged speed from n - r to n - 1
-            -- Take a remainder q coprime to r, moved into n − r … n − 1.
-            intro q hq
-            have hr0 : (0 : ℤ) < r := by omega
-            set b : ℤ := ((n : ℤ) - r) + (q - ((n : ℤ) - r)) % r with hb
-            have h0 : 0 ≤ (q - ((n : ℤ) - r)) % r := Int.emod_nonneg _ (ne_of_gt hr0)
-            have h1' : (q - ((n : ℤ) - r)) % r < r := Int.emod_lt_of_pos _ hr0
-            have hdecomp := Int.emod_add_ediv_mul (q - ((n : ℤ) - r)) r
-            have hbq : b - q = r * (-((q - ((n : ℤ) - r)) / r)) := by rw [hb]; linarith
-            -- That speed b is coprime to r,
-            have hcop : IsCoprime b r := by
-              obtain ⟨s, t', hst⟩ := hq
-              refine ⟨s, t' + s * ((q - ((n : ℤ) - r)) / r), ?_⟩
-              have : b = q + r * (-((q - ((n : ℤ) - r)) / r)) := by linarith
-              rw [this]
-              linear_combination hst
-            have hrunr := hrun r hr1 hrn h2
-            -- outside r's blocked run,
-            have hbbig : mult r * ((n : ℤ) - r) ≤ b := by
-              by_contra hlt
-              have hlt' := not_le.mp hlt
-              exact hrunr b (by linarith) (by linarith) (Int.isCoprime_iff_gcd_eq_one.mp hcop.symm)
-            -- not r (r is even),
-            have hbr : b ≠ r := by
-              intro h
-              rw [h] at hcop
-              have h2r := heven r hr1 hrn h2
-              rcases Int.isUnit_iff.mp (isCoprime_self.mp hcop) with h1 | h1 <;> omega
-            have hb1 : 1 ≤ b := by linarith
-            have hbn : b ≤ (n : ℤ) - 1 := by linarith
-            -- and not sped up at stage t (two even speeds are not coprime).
-            have hgb : stage_value mult t b = b := by
-              unfold stage_value
-              split_ifs with hbt
-              · rcases hcases b with hmb | hmb
-                · rw [hmb, one_mul]
-                · exfalso
-                  obtain ⟨b2, hb2⟩ := heven b hb1 hbn hmb
-                  obtain ⟨r2, hr2⟩ := heven r hr1 hrn h2
-                  obtain ⟨s, t', hst⟩ := hcop
-                  have h2one : (2 : ℤ) ∣ 1 := by
-                    rw [← hst, hb2, hr2]
-                    exact ⟨s * b2 + t' * r2, by ring⟩
-                  omega
-              · rfl
-            refine ⟨b, Finset.mem_insert_of_mem (Finset.mem_erase.mpr ⟨hbr, Finset.mem_image.mpr
-              ⟨b, Finset.mem_Icc.mpr ⟨hb1, hbn⟩, hgb⟩⟩), hbbig, by linarith,
-              ⟨-((q - ((n : ℤ) - r)) / r), hbq⟩⟩
+    have hstage := stages_never_strictly_lonely n mult hn hrun hcases hlarge heven
     -- the last stage is the whole set
     apply never_strictly_lonely_mono n _ (hstage (n - 1) le_rfl)
     intro y hy
