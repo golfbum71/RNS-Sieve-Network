@@ -8,6 +8,8 @@ The window is the numbers strictly between a base prime's square and the next pr
 
 **What it adds:** BrocardWindow places each mark and BrocardPrediction counts with the rounding dropped; this node keeps the rounding, so the count of primes in the window is an identity and Step C becomes one stated inequality, and it records the exact constraints the square start puts on which wheels can hit which slots.
 
+**Key step:** step_c_identity: Legendre's exact count (Sawtooth) at P² − 1 minus the same count at p² gives the window's primes; writing each rounded-down quotient as the exact quotient minus its remainder splits it into the main term and the phase error.
+
 ## Published sources
 
 Published work this node rests on or relates to; each entry says how.
@@ -34,10 +36,15 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="hit_rule"></a>
 ### `hit_rule`
 
+**In plain words:** A wheel q divides (q + d)² + k exactly when it divides d² + k: only the distance d past the wheel matters.
+
 A wheel divides the base prime's square plus an offset exactly when it divides its distance below the base prime, squared, plus the offset.
 
 ```lean
-/-- **Hit rule.** A wheel `q` at distance `d` below the base prime `q + d`
+/-- In plain words: A wheel q divides (q + d)² + k exactly when it divides d² + k: only the distance
+d past the wheel matters.
+
+**Hit rule.** A wheel `q` at distance `d` below the base prime `q + d`
 divides the base prime's square plus `k` exactly when it divides `d` squared
 plus `k`. -/
 def hit_rule : Prop :=
@@ -51,10 +58,15 @@ def hit_rule : Prop :=
 <a id="residue_condition"></a>
 ### `residue_condition`
 
+**In plain words:** If a prime wheel q divides p² + k, then minus the offset k is a square on that wheel.
+
 A prime wheel that divides the base prime's square plus an offset makes minus the offset a square on that wheel.
 
 ```lean
-/-- **Residue condition.** If a prime wheel `q` divides `p` squared plus `k`,
+/-- In plain words: If a prime wheel q divides p² + k, then minus the offset k is a square on that
+wheel.
+
+**Residue condition.** If a prime wheel `q` divides `p` squared plus `k`,
 then minus `k` is a square on the wheel of `q`. -/
 def residue_condition : Prop :=
   ∀ q p k : ℕ, q.Prime → q ∣ p ^ 2 + k → IsSquare (-(k : ZMod q))
@@ -67,10 +79,15 @@ def residue_condition : Prop :=
 <a id="residue_legendre"></a>
 ### `residue_legendre`
 
+**In plain words:** If the prime wheel q divides p² + k but not k, then the Legendre symbol of minus k at q is 1.
+
 When the wheel does not divide the offset, the same condition says the Legendre symbol of minus the offset at the wheel is 1.
 
 ```lean
-/-- **Residue condition, Legendre symbol form.** If a prime wheel `q` divides
+/-- In plain words: If the prime wheel q divides p² + k but not k, then the Legendre symbol of minus
+k at q is 1.
+
+**Residue condition, Legendre symbol form.** If a prime wheel `q` divides
 `p` squared plus `k` and does not divide `k`, the Legendre symbol of minus `k`
 at `q` is 1. -/
 def residue_legendre : Prop :=
@@ -85,10 +102,15 @@ def residue_legendre : Prop :=
 <a id="two_square_slots"></a>
 ### `two_square_slots`
 
+**In plain words:** A prime wheel leaving 3 on division by 4 that divides p² + j² must divide both p and j; so it never hits a slot whose offset is a square j² unless it divides j (and p).
+
 A wheel that leaves 3 on division by 4 never hits a slot whose offset is a square, unless it divides both the base prime and the square root of the offset.
 
 ```lean
-/-- **Square offsets.** A prime wheel `q` leaving 3 on division by 4 that
+/-- In plain words: A prime wheel leaving 3 on division by 4 that divides p² + j² must divide both p
+and j; so it never hits a slot whose offset is a square j² unless it divides j (and p).
+
+**Square offsets.** A prime wheel `q` leaving 3 on division by 4 that
 divides `p` squared plus `j` squared divides both `p` and `j`. -/
 def two_square_slots : Prop :=
   ∀ q p j : ℕ, q.Prime → q % 4 = 3 → q ∣ p ^ 2 + j ^ 2 → q ∣ p ∧ q ∣ j
@@ -101,10 +123,15 @@ def two_square_slots : Prop :=
 <a id="slot_classes"></a>
 ### `slot_classes`
 
+**In plain words:** For a base prime p from 5 on, the slot p² + k is on the 6n±1 tracks exactly when the offset k leaves 0 or 4 on division by 6.
+
 For a base prime from 5 on, the slot is on the 6n±1 tracks exactly when the offset leaves 0 or 4 on division by 6.
 
 ```lean
-/-- **Slot classes.** For a prime `p` from 5 on, `p` squared plus `k` is on
+/-- In plain words: For a base prime p from 5 on, the slot p² + k is on the 6n±1 tracks exactly when
+the offset k leaves 0 or 4 on division by 6.
+
+**Slot classes.** For a prime `p` from 5 on, `p` squared plus `k` is on
 the 6n±1 tracks (divisible by neither 2 nor 3) exactly when `k` leaves 0 or 4
 on division by 6. -/
 def slot_classes : Prop :=
@@ -119,10 +146,15 @@ def slot_classes : Prop :=
 <a id="slot_mod_24"></a>
 ### `slot_mod_24`
 
+**In plain words:** For a base prime p from 5 on, p² + k leaves the same remainder on division by 24 as k + 1 (because p² leaves 1).
+
 For a base prime from 5 on, the slot leaves the same remainder on division by 24 as the offset plus one.
 
 ```lean
-/-- **Slots on the cycle of 24.** For a prime `p` from 5 on, `p` squared plus
+/-- In plain words: For a base prime p from 5 on, p² + k leaves the same remainder on division by 24
+as k + 1 (because p² leaves 1).
+
+**Slots on the cycle of 24.** For a prime `p` from 5 on, `p` squared plus
 `k` leaves the same remainder on division by 24 as `k + 1`. -/
 def slot_mod_24 : Prop :=
   ∀ p k : ℕ, p.Prime → 5 ≤ p → (p ^ 2 + k) % 24 = (k + 1) % 24
@@ -135,10 +167,15 @@ def slot_mod_24 : Prop :=
 <a id="collision_floor"></a>
 ### `collision_floor`
 
+**In plain words:** If two wheels q₁ ≤ q₂ (both at most p) hit the same slot q₁ q₂ m above p² and below N, and every prime factor of m is at least q₁, then q₁² q₂ is below N.
+
 When two wheels share a slot above the base prime's square and every prime factor of the rest is at least the smaller wheel, the smaller wheel squared times the larger is below the window's top.
 
 ```lean
-/-- **Collision floor.** Let wheels `q₁` and `q₂`, both at most `p`, share the
+/-- In plain words: If two wheels q₁ ≤ q₂ (both at most p) hit the same slot q₁ q₂ m above p² and
+below N, and every prime factor of m is at least q₁, then q₁² q₂ is below N.
+
+**Collision floor.** Let wheels `q₁` and `q₂`, both at most `p`, share the
 slot `q₁ * q₂ * m`, above `p` squared and below `N`, where every prime factor
 of `m` is at least `q₁`. Then `q₁` squared times `q₂` is below `N`. -/
 def collision_floor : Prop :=
@@ -154,10 +191,16 @@ def collision_floor : Prop :=
 <a id="step_c_identity"></a>
 ### `step_c_identity`
 
+**In plain words:** For consecutive primes p < P, the number of primes in the window between p² and P² equals exactly the main term (window length less one times the product of 1 − 1/q over primes q up to p) minus the phase error.
+
 The primes in the window number exactly the main term (window length less one, times the product of one minus each reciprocal of the primes up to the base prime) minus the phase error (the signed sum, over every set of those primes, of the two ends' remainders on the set's product, over that product).
 
 ```lean
-/-- **Step C identity.** For a prime `p` and `P` above it with no prime
+/-- In plain words: For consecutive primes p < P, the number of primes in the window between p² and
+P² equals exactly the main term (window length less one times the product of 1 − 1/q over primes
+q up to p) minus the phase error.
+
+**Step C identity.** For a prime `p` and `P` above it with no prime
 strictly between, the primes strictly between `p` squared and `P` squared
 number exactly the main term minus the phase error. -/
 def step_c_identity : Prop :=
@@ -178,10 +221,15 @@ def step_c_identity : Prop :=
 <a id="brocard_at_iff"></a>
 ### `brocard_at_iff`
 
+**In plain words:** The window between p² and P² holds at least four primes exactly when the phase error is at most the main term minus 4.
+
 The window at one base prime holds at least four primes exactly when the phase error is at most the main term minus 4.
 
 ```lean
-/-- **Brocard at one base prime, as one inequality.** Under the same
+/-- In plain words: The window between p² and P² holds at least four primes exactly when the phase
+error is at most the main term minus 4.
+
+**Brocard at one base prime, as one inequality.** Under the same
 conditions, the window holds at least four primes exactly when the phase
 error is at most the main term minus 4. -/
 def brocard_at_iff : Prop :=
@@ -202,10 +250,16 @@ def brocard_at_iff : Prop :=
 <a id="large_gap_windows"></a>
 ### `large_gap_windows`
 
+**In plain words:** Assuming the cited Carneiro–Milinovich–Soundararajan prime gap bound (which rests on the Riemann hypothesis): a window longer than 4 × (22/25 × P × log P²) + 4 holds at least four primes.
+
 A window longer than four times (22/25 times the next prime times the log of its square), plus 4, holds at least four primes; given the cited Carneiro-Milinovich-Soundararajan bound and the Riemann hypothesis.
 
 ```lean
-/-- **Large-gap windows.** For a prime `p` and any `P` above it: if the
+/-- In plain words: Assuming the cited Carneiro–Milinovich–Soundararajan prime gap bound (which
+rests on the Riemann hypothesis): a window longer than 4 × (22/25 × P × log P²) + 4 holds at
+least four primes.
+
+**Large-gap windows.** For a prime `p` and any `P` above it: if the
 window from `p` squared to `P` squared is longer than four times
 (22/25 · `P` · log of `P` squared), plus 4, it holds at least four primes. -/
 def large_gap_windows : Prop :=
@@ -225,10 +279,15 @@ def large_gap_windows : Prop :=
 <a id="column_slot_count"></a>
 ### `column_slot_count`
 
+**In plain words:** For primes 5 ≤ p < P, the window has (P² − p²)/6 slots on the 6n − 1 track and one fewer on the 6n + 1 track.
+
 The window has (next square minus base square)/6 slots on the 6n-1 track and one fewer on the 6n+1 track.
 
 ```lean
-/-- **Track slots.** For primes `p` from 5 on and `P` above it, the window has
+/-- In plain words: For primes 5 ≤ p < P, the window has (P² − p²)/6 slots on the 6n − 1 track and
+one fewer on the 6n + 1 track.
+
+**Track slots.** For primes `p` from 5 on and `P` above it, the window has
 (`P` squared − `p` squared)/6 slots on the 6n−1 track and one fewer on the
 6n+1 track. -/
 def column_slot_count : Prop :=
@@ -247,10 +306,15 @@ def column_slot_count : Prop :=
 <a id="empty_set_hits"></a>
 ### `empty_set_hits`
 
+**In plain words:** Every track slot in the window is counted by the divisor 1, so the empty set's term in the track error is zero.
+
 Every track slot in the window is covered by 1, so the empty set's term in the track error is zero.
 
 ```lean
-/-- **The empty set's term.** The track slots covered by 1 are all of them. -/
+/-- In plain words: Every track slot in the window is counted by the divisor 1, so the empty set's
+term in the track error is zero.
+
+**The empty set's term.** The track slots covered by 1 are all of them. -/
 def empty_set_hits : Prop :=
   ∀ p P r : ℕ, p < P → column_hits p P r 1 = column_slots p P r
 ```
@@ -267,10 +331,15 @@ def empty_set_hits : Prop :=
 <a id="window_two_columns"></a>
 ### `window_two_columns`
 
+**In plain words:** The window's primes are its primes on the 6n + 1 track plus its primes on the 6n − 1 track.
+
 The window's primes are its 6n+1 primes plus its 6n-1 primes.
 
 ```lean
-/-- **Two tracks.** For a prime `p`, the primes in the window are its 6n+1
+/-- In plain words: The window's primes are its primes on the 6n + 1 track plus its primes on the 6n
+− 1 track.
+
+**Two tracks.** For a prime `p`, the primes in the window are its 6n+1
 primes plus its 6n−1 primes. -/
 def window_two_columns : Prop :=
   ∀ p P : ℕ, p.Prime → window_primes p P = column_primes p P 1 + column_primes p P 5
@@ -288,10 +357,15 @@ def window_two_columns : Prop :=
 <a id="column_step_c"></a>
 ### `column_step_c`
 
+**In plain words:** For primes 5 ≤ p < P, the primes on one track in the window number exactly the track's slots times the product of 1 − 1/q over the wheels q from 5 to p, minus the track error.
+
 The primes on one track number exactly the track's slots times the product of one minus each reciprocal of the wheels from 5 to the base prime, minus the track error (the signed sum, over every set of those wheels, of the slots over the set's product less the slots the product covers).
 
 ```lean
-/-- **Track Step C identity.** For a prime `p` from 5 on and `P` above it with
+/-- In plain words: For primes 5 ≤ p < P, the primes on one track in the window number exactly the
+track's slots times the product of 1 − 1/q over the wheels q from 5 to p, minus the track error.
+
+**Track Step C identity.** For a prime `p` from 5 on and `P` above it with
 no prime strictly between, and `r` = 1 or 5, the primes of track `r` in the
 window number exactly the track's main term minus its error. -/
 def column_step_c : Prop :=
@@ -313,10 +387,15 @@ def column_step_c : Prop :=
 <a id="brocard_at_iff_columns"></a>
 ### `brocard_at_iff_columns`
 
+**In plain words:** The window holds at least four primes exactly when the two track errors together are at most the two track main terms together minus 4.
+
 The window holds at least four primes exactly when the two track errors together are at most the two track main terms together minus 4.
 
 ```lean
-/-- **Brocard at one base prime, by tracks.** Under the same conditions, the
+/-- In plain words: The window holds at least four primes exactly when the two track errors together
+are at most the two track main terms together minus 4.
+
+**Brocard at one base prime, by tracks.** Under the same conditions, the
 window holds at least four primes exactly when the two track errors together
 are at most the two main terms together minus 4. -/
 def brocard_at_iff_columns : Prop :=
@@ -334,6 +413,18 @@ def brocard_at_iff_columns : Prop :=
 **Rests on:** [`Sawtooth.column_legendre_count`](Sawtooth.md#column_legendre_count)
 
 **Proof:** `RNS.BrocardPhases.brocard_at_iff_columns_step` in [`RNSSolutions/BrocardPhases.lean`](../../RNSSolutions/BrocardPhases.lean)
+
+## History
+
+How this node was found and built, including changes of approach that the final proof does not show.
+
+- 2026-12-02: BrocardPhases: hit rule, residue condition, slot classes, collision floor, Step C identity (draft)
+- 2026-12-02: BrocardPhases: window membership and casts, fixes from the first build
+- 2026-12-02: BrocardPhases: square-start facts and the Step C identity, built clean (standard axioms)
+- 2026-12-02: AlpogeRH, PrimeGapCMS, BrocardPhases: the Riemann hypothesis as an outside source, the cited prime-gap bound, large-gap windows (draft)
+- 2026-12-02: BrocardPhases: large-gap windows, built clean (standard axioms), conditional on PrimeGapCMS and AlpogeRH
+- 2026-12-02: BrocardPhases: the Step C identity on the 6n±1 tracks (draft)
+- 2026-12-02: BrocardPhases: the Step C identity on the 6n±1 tracks, built clean (standard axioms)
 
 ## Files
 

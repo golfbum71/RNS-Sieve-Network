@@ -33,7 +33,11 @@ correction term was not found in the literature searched so far.
 
 namespace RNS.UniformSubdivision
 
-/-- **Frozen wheels repeat.** Survivors of a set of wheels repeat with period
+/-- In plain words: The survivors of a set of wheels repeat with the cycle: up to some number of
+full cycles plus a remainder, there are that many cycles' worth of survivors plus the survivors
+up to the remainder.
+
+**Frozen wheels repeat.** Survivors of a set of wheels repeat with period
 equal to the product of the wheel sizes: up to some number of full cycles
 plus a remainder, the count is that many full cycles' worth plus the count up
 to the remainder. -/
@@ -42,7 +46,11 @@ def frozen_wheels_repeat : Prop :=
     (survivors_upto W (m * W.prod id + r)).card
       = m * (survivors_upto W (W.prod id)).card + (survivors_upto W r).card
 
-/-- **One wheel removed.** Adding a new prime wheel to a set of prime wheels
+/-- In plain words: Adding a new prime wheel removes exactly its multiples among the old survivors,
+and those match one-for-one the old survivors up to the bound divided by the new prime
+(Meissel's identity).
+
+**One wheel removed.** Adding a new prime wheel to a set of prime wheels
 removes exactly its multiples, and those correspond one-for-one with the old
 survivors up to the bound divided by the new prime (Meissel's identity). -/
 def one_wheel_removed : Prop :=
@@ -50,7 +58,10 @@ def one_wheel_removed : Prop :=
     (survivors_upto (insert p W) N).card
       = (survivors_upto W N).card - (survivors_upto W (N / p)).card
 
-/-- **Uniform subdivision.** With frozen wheels `W` and rotating wheel `p`,
+/-- In plain words: With one new wheel added, the full cycle splits into (new wheel − 1) equal
+pieces, and each piece holds exactly one old cycle's worth of survivors.
+
+**Uniform subdivision.** With frozen wheels `W` and rotating wheel `p`,
 the survivors of all the wheels up to the end of the `K`-th interval (the full
 cycle split into `p - 1` equal parts, rounded down) number exactly `K` full
 cycles' worth of the frozen wheels' survivors. -/
@@ -59,7 +70,10 @@ def uniform_subdivision : Prop :=
     (survivors_upto (insert p W) (K * (W.prod id * p) / (p - 1))).card
       = K * (survivors_upto W (W.prod id)).card
 
-/-- **Uniform subdivision, rotating wheel on the 6n+1 side.** When the frozen
+/-- In plain words: With 2 and 3 among the wheels and the new wheel one above a multiple of 6, each
+column gets exactly its fair share in every one of those pieces.
+
+**Uniform subdivision, rotating wheel on the 6n+1 side.** When the frozen
 wheels include 2 and 3 and the rotating wheel leaves remainder 1 on division
 by 6, each column gets exactly its share: `K` full frozen cycles' worth of
 that column's survivors. -/
@@ -69,7 +83,11 @@ def uniform_subdivision_plus_side : Prop :=
     (column_survivors_upto (insert p W) r (K * (W.prod id * p) / (p - 1))).card
       = K * (column_survivors_upto W r (W.prod id)).card
 
-/-- **Uniform subdivision, rotating wheel on the 6n-1 side.** When the frozen
+/-- In plain words: With 2 and 3 among the wheels and the new wheel one below a multiple of 6, each
+column's count in a piece differs from its fair share by the difference between the two columns
+in the overhang.
+
+**Uniform subdivision, rotating wheel on the 6n-1 side.** When the frozen
 wheels include 2 and 3 and the rotating wheel leaves remainder 5 on division
 by 6, its multiples swap columns. Each column's count then differs from its
 share by the difference between the two columns' frozen survivors in the
@@ -83,7 +101,10 @@ def uniform_subdivision_minus_side : Prop :=
       = K * (column_survivors_upto W r (W.prod id)).card
         + (column_survivors_upto W r (K * W.prod id / (p - 1))).card
 
-/-- **Frozen wheels repeat, within one column.** With wheels 2 and 3 frozen,
+/-- In plain words: With 2 and 3 among the wheels, the survivors in each column repeat with the
+cycle.
+
+**Frozen wheels repeat, within one column.** With wheels 2 and 3 frozen,
 survivors in each column repeat with the cycle, exactly as the whole count
 does. -/
 def column_frozen_repeat : Prop :=
@@ -92,7 +113,10 @@ def column_frozen_repeat : Prop :=
       = K * (column_survivors_upto W r (W.prod id)).card
         + (column_survivors_upto W r N).card
 
-/-- **One wheel removed, within one column.** If multiplying by the new prime
+/-- In plain words: Meissel's identity within one column: the new prime's multiples in a column
+match the old survivors in the column that multiplying by the prime carries there.
+
+**One wheel removed, within one column.** If multiplying by the new prime
 carries column `r'` to column `r`, then the survivors in column `r` after
 adding the new wheel, plus the old survivors in column `r'` up to the bound
 divided by the new prime, make up the old survivors in column `r`. -/

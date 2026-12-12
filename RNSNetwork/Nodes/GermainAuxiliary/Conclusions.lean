@@ -52,29 +52,45 @@ def p_not_power_position (p q : Nat) : Prop :=
 def auxiliary_prime (p q : Nat) : Prop :=
   p.Prime ∧ q.Prime ∧ no_neighbouring_powers p q ∧ p_not_power_position p q
 
-/-- **Germain's general theorem.** For an odd prime `p` with an auxiliary
+/-- In plain words: For an odd prime p that has an auxiliary prime (a wheel on which no two nonzero
+p-th powers are neighbours and p itself is not a p-th power), any whole-number solution of x^p +
+y^p + z^p = 0 has p dividing one of x, y, z.
+
+**Germain's general theorem.** For an odd prime `p` with an auxiliary
 prime `q`, any integer solution of `x^p + y^p + z^p = 0` has `p` dividing
 `x y z`. -/
 def auxiliary_prime_theorem : Prop :=
   ∀ p q : Nat, p ≠ 2 → auxiliary_prime p q → ∀ x y z : Int,
     x ^ p + y ^ p + z ^ p = 0 → (p : Int) ∣ x * y * z
 
-/-- **Sophie Germain primes give auxiliary primes.** For an odd prime `p` with
+/-- In plain words: For an odd Sophie Germain prime p, the wheel of size 2p + 1 is an auxiliary
+prime for p.
+
+**Sophie Germain primes give auxiliary primes.** For an odd prime `p` with
 `2p + 1` prime, the wheel of size `2p + 1` is auxiliary for `p`. -/
 def sophie_germain_wheel_auxiliary : Prop :=
   ∀ p : Nat, p.Prime → p ≠ 2 → (2 * p + 1).Prime → auxiliary_prime p (2 * p + 1)
 
-/-- **The wheel of size 29 is auxiliary for 7.** -/
+/-- In plain words: The wheel of size 29 is an auxiliary prime for 7 (checked position by position).
+
+**The wheel of size 29 is auxiliary for 7.** -/
 def auxiliary_seven : Prop := auxiliary_prime 7 29
 
-/-- **The wheel of size 53 is auxiliary for 13.** -/
+/-- In plain words: The wheel of size 53 is an auxiliary prime for 13 (checked position by
+position).
+
+**The wheel of size 53 is auxiliary for 13.** -/
 def auxiliary_thirteen : Prop := auxiliary_prime 13 53
 
-/-- **Fermat's first case for the exponent 7.** -/
+/-- In plain words: Any whole-number solution of x^7 + y^7 = z^7 has 7 dividing one of x, y, z.
+
+**Fermat's first case for the exponent 7.** -/
 def fermat_first_case_seven : Prop :=
   ∀ x y z : Int, x ^ 7 + y ^ 7 = z ^ 7 → (7 : Int) ∣ x * y * z
 
-/-- **Fermat's first case for the exponent 13.** -/
+/-- In plain words: Any whole-number solution of x^13 + y^13 = z^13 has 13 dividing one of x, y, z.
+
+**Fermat's first case for the exponent 13.** -/
 def fermat_first_case_thirteen : Prop :=
   ∀ x y z : Int, x ^ 13 + y ^ 13 = z ^ 13 → (13 : Int) ∣ x * y * z
 

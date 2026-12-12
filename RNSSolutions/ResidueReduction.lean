@@ -26,13 +26,16 @@ namespace RNS.ResidueReduction
 
 open RNS.PileUpLock
 
+/-- **Routine.** Two positions with the same remainder are equally far from the start. -/
 theorem far_congr (n m : ℕ) (y y' : ℤ) (h : y % (m : ℤ) = y' % (m : ℤ)) :
     far n m y ↔ far n m y' := by
   unfold far
   rw [h]
 
+/-- The claim `far_mod`. -/
 theorem far_mod_holds : far_mod := by
   intro n m y
+  -- A remainder has the same remainder as the original.
   exact far_congr n m _ _ (Int.emod_emod y m)
 
 /-- A number is its remainder plus a multiple of the modulus, so anything
@@ -42,15 +45,23 @@ theorem dvd_of_dvd_emod {d y m : ℤ} (hm : d ∣ m) (hr : d ∣ y % m) : d ∣ 
   rw [← h]
   exact dvd_add hr (dvd_mul_of_dvd_right hm _)
 
+/-- The claim `residue_check_forces_divisor`, from TeamShift. Roadmap: suppose no speed is divisible
+by p; reduce every speed modulo M = (k + 1)p; the remainders pass the two conditions of the
+residue check; the check gives a time at which every remainder is far, and so every speed is
+far, contradicting that the set is never lonely. -/
 theorem residue_check_forces_divisor_step (hTS : RNS.TeamShift.team_shift) :
     residue_check_forces_divisor := by
+  -- Take k ≥ 3 runners, the wheel p, and a never-lonely set S of k speeds with no common factor.
   intro k p hk hp hLR hcheck S hcard h0 hgcd hS
+  -- Suppose no speed in S is divisible by p.
   by_contra hnone
   have hnd : ∀ v ∈ S, ¬ (p : ℤ) ∣ v := fun v hv h => hnone ⟨v, hv, h⟩
+  -- The modulus M = (k + 1)p is positive and divisible by p.
   set Mn : ℕ := (k + 1) * p with hMn
   have hMpos : 0 < Mn := Nat.mul_pos (by omega) hp
   have hM : (0 : ℤ) < (Mn : ℤ) := by exact_mod_cast hMpos
   have hpM : (p : ℤ) ∣ (Mn : ℤ) := ⟨(k + 1 : ℕ), by rw [hMn]; push_cast; ring⟩
+  -- The remainders of the speeds modulo M, as a multiset of size k.
   set f : ℤ → ℤ := fun v => v % (Mn : ℤ) with hf
   set R : Multiset ℤ := S.val.map f with hR
   have hRcard : Multiset.card R = k := by
@@ -60,26 +71,33 @@ theorem residue_check_forces_divisor_step (hTS : RNS.TeamShift.team_shift) :
   have hRent : ∀ r ∈ R, 0 ≤ r ∧ r < (Mn : ℤ) ∧ ¬ (p : ℤ) ∣ r := by
     intro r hr
     obtain ⟨v, hv, rfl⟩ := Multiset.mem_map.mp hr
+    -- Each remainder lies in 0 … M − 1, and is not divisible by p (otherwise its speed would be).
     refine ⟨Int.emod_nonneg v (ne_of_gt hM), Int.emod_lt_of_pos v hM, ?_⟩
     intro hpr
     exact hnd v (Finset.mem_val.mp hv) (dvd_of_dvd_emod hpM (show (p : ℤ) ∣ v % (Mn : ℤ) from hpr))
   -- leaving out one speed, the rest share no factor with the modulus
   have hRgcd : ∀ r ∈ R, Int.gcd (R.erase r).gcd (Mn : ℤ) = 1 := by
+    -- Fix the speed u left out.
     intro r hr
     obtain ⟨u, hu', rfl⟩ := Multiset.mem_map.mp hr
     have hu : u ∈ S := Finset.mem_val.mp hu'
+    -- The other remainders are the remainders of S without u.
     have herase : R.erase (f u) = (S.erase u).val.map f := by
       rw [hR, Finset.erase_val, Multiset.map_erase_of_mem f S.val hu']
+    -- Let q be the common factor of those remainders with M.
     set q : ℤ := (Int.gcd (R.erase (f u)).gcd (Mn : ℤ) : ℤ) with hq
     have hqA : q ∣ (R.erase (f u)).gcd := Int.gcd_dvd_left _ _
     have hqM : q ∣ (Mn : ℤ) := Int.gcd_dvd_right _ _
+    -- q divides every other speed (a remainder plus a multiple of M).
     have hqT : ∀ v ∈ S.erase u, q ∣ v := by
       intro v hv
       have hmem : f v ∈ R.erase (f u) := by
         rw [herase]
         exact Multiset.mem_map_of_mem f (Finset.mem_val.mpr hv)
       exact dvd_of_dvd_emod hqM (show q ∣ v % (Mn : ℤ) from dvd_trans hqA (Multiset.gcd_dvd hmem))
+    -- Two cases on whether q also divides u.
     by_cases hqu : q ∣ u
+    -- If it does, q divides every speed, so q divides their gcd 1, and q = 1.
     · have hall : ∀ v ∈ S, q ∣ id v := by
         intro v hv
         by_cases hvu : v = u
@@ -91,17 +109,23 @@ theorem residue_check_forces_divisor_step (hTS : RNS.TeamShift.team_shift) :
       have hq1 : q = 1 := Int.eq_one_of_dvd_one (by rw [hq]; positivity) h1
       rw [hq] at hq1
       exact_mod_cast hq1
+    -- If not, the k − 1 other speeds have a lonely time (the conjecture for one runner fewer),
     · exfalso
       apply hS
       have hTcard : (S.erase u).card = k - 1 := by
         rw [Finset.card_erase_of_mem hu, hcard]
       have hT0 : 0 ∉ S.erase u := fun h => h0 (Finset.mem_of_mem_erase h)
       have hTlonely : has_lonely_time (S.erase u) := hLR (S.erase u) hT0 (by omega)
+      -- and TeamShift adds u back while keeping a lonely time (q divides the others but not u).
+      -- That contradicts S never being lonely.
       have := hTS (S.erase u) u q (by omega) (Finset.notMem_erase u S) hqT hqu hTlonely
       rwa [Finset.insert_erase hu] at this
   -- the check gives a time, and only remainders matter
+  -- The residue check gives a time t at which every remainder is far,
   obtain ⟨t, ht⟩ := hcheck R hRcard hRent hRgcd
   apply hS
+  -- so the time t/M works for S too: the speed times t has the same remainder as the remainder
+  -- times t.
   refine ⟨Mn, t, hMpos, fun v hv => ?_⟩
   have hfar := ht (f v) (Multiset.mem_map_of_mem f (Finset.mem_val.mpr hv))
   rw [hcard]
@@ -146,29 +170,38 @@ def tupleOK (k p : ℕ) (l : List ℤ) : Bool :=
   (List.range ((k + 1) * p)).any
     (fun t => l.all fun r => decide (far (k + 1) ((k + 1) * p) (r * (t : ℤ))))
 
-/-- Every increasing list of `j` entries from `lo` up to below `m`, handed to `P`. -/
+/-- **Routine.**
+
+Every increasing list of `j` entries from `lo` up to below `m`, handed to `P`. -/
 def allSorted (m : ℕ) : ℕ → ℤ → (List ℤ → Bool) → Bool
   | 0, _, P => P []
   | j + 1, lo, P => (List.range m).all fun a =>
       !decide (lo ≤ (a : ℤ)) || allSorted m j (a : ℤ) (fun rest => P ((a : ℤ) :: rest))
 
-/-- The first entry running from `lo` through `lo + c - 1`, the rest increasing from it. -/
+/-- **Routine.**
+
+The first entry running from `lo` through `lo + c - 1`, the rest increasing from it. -/
 def firstFrom (m j : ℕ) (P : List ℤ → Bool) : ℕ → ℕ → Bool
   | _, 0 => true
   | lo, c + 1 => allSorted m j (lo : ℤ) (fun rest => P ((lo : ℤ) :: rest)) &&
       firstFrom m j P (lo + 1) c
 
+/-- **Routine.** If `allSorted` passes, then `P` holds for every increasing list of the right length
+with entries from `lo` up to below `m`. -/
 theorem allSorted_spec (m : ℕ) :
     ∀ (j : ℕ) (lo : ℤ) (P : List ℤ → Bool), allSorted m j lo P = true →
       ∀ l : List ℤ, l.length = j → l.Pairwise (· ≤ ·) →
         (∀ x ∈ l, lo ≤ x ∧ 0 ≤ x ∧ x < (m : ℤ)) → P l = true := by
   intro j
+  -- Induction on the length.
   induction j with
+  -- Length 0: only the empty list.
   | zero =>
     intro lo P h l hl _ _
     cases l with
     | nil => simpa [allSorted] using h
     | cons b l' => simp at hl
+  -- Length j + 1: the first entry x is a whole number a below m,
   | succ j ih =>
     intro lo P h l hl hs hb
     cases l with
@@ -178,13 +211,17 @@ theorem allSorted_spec (m : ℕ) :
       obtain ⟨a, rfl⟩ : ∃ a : ℕ, x = (a : ℤ) := ⟨x.toNat, (Int.toNat_of_nonneg hx.2.1).symm⟩
       have ha : a ∈ List.range m := List.mem_range.mpr (by omega)
       simp only [allSorted] at h
+      -- `allSorted` checked it (x ≥ lo),
       have h1 := List.all_eq_true.mp h a ha
       have key : ∀ u v : Bool, (!u || v) = true → u = true → v = true := by decide
       have h2 := key _ _ h1 (decide_eq_true hx.1)
       rw [List.pairwise_cons] at hs
+      -- and the rest is increasing from x.
       exact ih (a : ℤ) (fun rest => P ((a : ℤ) :: rest)) h2 l' (by simpa using hl) hs.2
         (fun y hy => ⟨hs.1 y hy, (hb y (List.mem_cons_of_mem _ hy)).2⟩)
 
+/-- **Routine.** If `firstFrom` passes on a block, then `allSorted` passes for each first entry in
+the block. -/
 theorem firstFrom_spec (m j : ℕ) (P : List ℤ → Bool) :
     ∀ (c lo : ℕ), firstFrom m j P lo c = true →
       ∀ a, lo ≤ a → a < lo + c →
@@ -199,6 +236,7 @@ theorem firstFrom_spec (m j : ℕ) (P : List ℤ → Bool) :
     · subst hal; exact h.1
     · exact ih (lo + 1) h.2 a (by omega) (by omega)
 
+/-- **Routine.** Two adjacent passing blocks join into one passing block. -/
 theorem firstFrom_append (m j : ℕ) (P : List ℤ → Bool) :
     ∀ (c1 lo c2 : ℕ), firstFrom m j P lo c1 = true →
       firstFrom m j P (lo + c1) c2 = true → firstFrom m j P lo (c1 + c2) = true := by
@@ -218,7 +256,9 @@ the residue check holds. -/
 theorem residue_check_of_blocks (j p : ℕ)
     (h : firstFrom ((j + 1 + 1) * p) j (tupleOK (j + 1) p) 0 ((j + 1 + 1) * p) = true) :
     residue_check (j + 1) p := by
+  -- Take a multiset of remainders meeting the two conditions.
   intro R hcard hR hg
+  -- Write it as a sorted list.
   obtain ⟨l, hls, rfl⟩ : ∃ l : List ℤ, l.Pairwise (· ≤ ·) ∧ (l : Multiset ℤ) = R :=
     ⟨R.sort (· ≤ ·), Multiset.pairwise_sort R _, Multiset.sort_eq R _⟩
   have hl : l.length = j + 1 := by simpa using hcard
@@ -226,20 +266,25 @@ theorem residue_check_of_blocks (j p : ℕ)
     intro x hx
     have := hR x (Multiset.mem_coe.mpr hx)
     exact ⟨this.1, this.1, this.2.1⟩
+  -- The pass covers every first entry, so `allSorted` passes from 0,
   have hall : allSorted ((j + 1 + 1) * p) (j + 1) 0 (tupleOK (j + 1) p) = true := by
     simp only [allSorted]
     refine List.all_eq_true.mpr (fun a ha => ?_)
     have hx := firstFrom_spec _ j _ _ 0 h a (Nat.zero_le a)
       (by simpa using List.mem_range.mp ha)
     simp [hx]
+  -- and so the sorted list passes `tupleOK`.
   have ht := allSorted_spec _ (j + 1) 0 _ hall l hl hls hb
   unfold tupleOK at ht
+  -- It meets the size and wheel condition,
   have h1 : (l.all fun r => decide (0 ≤ r ∧ r < ((((j + 1 + 1) * p : ℕ) : ℤ)) ∧
       ¬ (p : ℤ) ∣ r)) = true :=
     List.all_eq_true.mpr (fun r hr => decide_eq_true (hR r (Multiset.mem_coe.mpr hr)))
+  -- and the common-factor condition,
   have h2 : (l.all fun r => decide (Int.gcd ((l : Multiset ℤ).erase r).gcd
       ((((j + 1 + 1) * p : ℕ) : ℤ)) = 1)) = true :=
     List.all_eq_true.mpr (fun r hr => decide_eq_true (hg r (Multiset.mem_coe.mpr hr)))
+  -- so the third alternative holds: some time puts every runner far.
   have key : ∀ (x y z : Bool), (!x || !y || z) = true → x = true → y = true → z = true := by
     decide
   have hz := key _ _ _ ht h1 h2
@@ -247,6 +292,8 @@ theorem residue_check_of_blocks (j p : ℕ)
   exact ⟨(t : ℤ), fun r hr =>
     of_decide_eq_true (List.all_eq_true.mp htt r (Multiset.mem_coe.mp hr))⟩
 
+/-- **Routine.** One block of the kernel pass (each block is checked by the Lean kernel separately
+so that no single check is too large). -/
 private theorem block_3_2_0 :
     firstFrom ((2 + 1 + 1) * 2) 2 (tupleOK (2 + 1) 2) 0 8 = true := by
   decide +kernel

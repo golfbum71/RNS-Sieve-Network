@@ -6,6 +6,8 @@
 
 For a point x with 0 < x ≤ 1, the Hurwitz zeta function at 0 equals one half minus x. Proved here from Mathlib alone, filling the case s = 0 that Mathlib's hurwitzZeta_neg_nat leaves as a TODO. Mathlib's even part at 0 and its functional equation reduce it to Mathlib's sinZeta x at 1. That is the sum of the sawtooth's Fourier series, a conditionally convergent series. Abel summation and dominated convergence show sinZeta x at 1 is the sum of its series, and Abel's limit theorem sums the series to π(1/2 - x). It is the analytic input GermainCriterion needs beyond Mathlib.
 
+**Key step:** sawtooth_partial_sums_holds: the series is the imaginary part of −log(1 − e^(2πix)); Dirichlet's test makes it converge, Abel's limit theorem identifies the limit with −log(1 − w), and the argument of 1 − w is πx − π/2.
+
 ## Published sources
 
 Published work this node rests on or relates to; each entry says how.
@@ -18,10 +20,15 @@ Published work this node rests on or relates to; each entry says how.
 <a id="hurwitz_zeta_at_zero"></a>
 ### `hurwitz_zeta_at_zero`
 
+**In plain words:** For any x with 0 < x ≤ 1, the Hurwitz zeta function at the input 0 equals 1/2 − x.
+
 For 0 < x ≤ 1, the Hurwitz zeta function at 0 equals 1/2 - x.
 
 ```lean
-/-- **The Hurwitz zeta function at 0.** For `0 < x ≤ 1`, Mathlib's
+/-- In plain words: For any x with 0 < x ≤ 1, the Hurwitz zeta function at the input 0 equals 1/2 −
+x.
+
+**The Hurwitz zeta function at 0.** For `0 < x ≤ 1`, Mathlib's
 `hurwitzZeta x 0` equals `1/2 - x`. -/
 def hurwitz_zeta_at_zero : Prop :=
   ∀ x : ℝ, 0 < x → x ≤ 1 → HurwitzZeta.hurwitzZeta (x : UnitAddCircle) 0 = 1 / 2 - (x : ℂ)
@@ -34,10 +41,15 @@ def hurwitz_zeta_at_zero : Prop :=
 <a id="sin_zeta_at_one"></a>
 ### `sin_zeta_at_one`
 
+**In plain words:** For any x strictly between 0 and 1, Mathlib's sine zeta function of x at the input 1 equals π × (1/2 − x), the sum of the sawtooth wave's Fourier series.
+
 For 0 < x < 1, Mathlib's sinZeta x at 1 equals π(1/2 - x), the sum of the sawtooth's Fourier series.
 
 ```lean
-/-- **The sawtooth's Fourier series at 1.** For `0 < x < 1`, Mathlib's
+/-- In plain words: For any x strictly between 0 and 1, Mathlib's sine zeta function of x at the
+input 1 equals π × (1/2 − x), the sum of the sawtooth wave's Fourier series.
+
+**The sawtooth's Fourier series at 1.** For `0 < x < 1`, Mathlib's
 `sinZeta x`, the continuation of `∑ sin(2π n x) / nˢ`, equals `π (1/2 - x)` at
 1. Proved here from `sawtooth_partial_sums` and the cited
 `sin_zeta_at_one_eq_series`. -/
@@ -53,10 +65,15 @@ def sin_zeta_at_one : Prop :=
 <a id="sawtooth_partial_sums"></a>
 ### `sawtooth_partial_sums`
 
+**In plain words:** For any x strictly between 0 and 1, adding up sin(2πnx)/n for n = 1, 2, 3, ... gets closer and closer to π × (1/2 − x).
+
 For 0 < x < 1, the partial sums of the sawtooth series, sin(2πnx)/n summed over n, tend to π(1/2 - x).
 
 ```lean
-/-- **The sawtooth series sums to the sawtooth.** For `0 < x < 1`, the partial
+/-- In plain words: For any x strictly between 0 and 1, adding up sin(2πnx)/n for n = 1, 2, 3, ...
+gets closer and closer to π × (1/2 − x).
+
+**The sawtooth series sums to the sawtooth.** For `0 < x < 1`, the partial
 sums of `∑ sin(2π n x) / n` tend to `π (1/2 - x)`. The series converges only
 conditionally, so this is a limit of partial sums, not an unconditional sum. -/
 def sawtooth_partial_sums : Prop :=
@@ -72,10 +89,15 @@ def sawtooth_partial_sums : Prop :=
 <a id="sin_zeta_at_one_eq_series"></a>
 ### `sin_zeta_at_one_eq_series`
 
+**In plain words:** For any x strictly between 0 and 1, those partial sums tend to Mathlib's sine zeta function at 1, even though Mathlib only has that series where it converges absolutely.
+
 For 0 < x < 1, the partial sums of the sawtooth series tend to Mathlib's sinZeta x at 1. Mathlib has the series for sinZeta only where it converges absolutely.
 
 ```lean
-/-- **`sinZeta` at 1 is the sum of its series.** For `0 < x < 1`, the
+/-- In plain words: For any x strictly between 0 and 1, those partial sums tend to Mathlib's sine
+zeta function at 1, even though Mathlib only has that series where it converges absolutely.
+
+**`sinZeta` at 1 is the sum of its series.** For `0 < x < 1`, the
 partial sums of `∑ sin(2π n x) / n` tend to Mathlib's `sinZeta x` at 1. Mathlib
 gives the series for `sinZeta` only where it converges absolutely (`s > 1`);
 this carries it to the edge, where it converges only conditionally. -/
@@ -89,6 +111,19 @@ def sin_zeta_at_one_eq_series : Prop :=
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.HurwitzZetaZero.sin_zeta_at_one_eq_series_holds` in [`RNSSolutions/HurwitzZetaZero.lean`](../../RNSSolutions/HurwitzZetaZero.lean)
+
+## History
+
+How this node was found and built, including changes of approach that the final proof does not show.
+
+- 2026-11-05: Draft HurwitzZetaZero (cited) and GermainCriterion's analytic input
+- 2026-11-05: HurwitzZetaZero: use HurwitzZeta.hurwitzZeta; fix metadata quoting
+- 2026-11-06: HurwitzZetaZero: the value at 0 from the sawtooth series at 1 (draft); residue route noted for later
+- 2026-11-06: HurwitzZetaZero: continuousAt_clog is in the root namespace
+- 2026-11-06: HurwitzZetaZero: sawtooth series built clean; docs and graph
+- 2026-11-06: HurwitzZetaZero: sinZeta at 1 is the sum of its series (draft)
+- 2026-11-06: HurwitzZetaZero: name the function in the measurability step
+- 2026-11-06: HurwitzZetaZero and GermainCriterion: fully proved from Mathlib; docs and graph
 
 ## Used by
 

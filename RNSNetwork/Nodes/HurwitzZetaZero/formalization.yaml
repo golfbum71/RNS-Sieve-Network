@@ -15,10 +15,12 @@ node:
     That is the sum of the sawtooth's Fourier series, a conditionally convergent series. Abel summation
     and dominated convergence show sinZeta x at 1 is the sum of its series, and Abel's limit theorem
     sums the series to π(1/2 - x). It is the analytic input GermainCriterion needs beyond Mathlib.
+  key_step: "sawtooth_partial_sums_holds: the series is the imaginary part of −log(1 − e^(2πix)); Dirichlet's test makes it converge, Abel's limit theorem identifies the limit with −log(1 − w), and the argument of 1 − w is πx − π/2."
 conclusions:
 - id: hurwitz_zeta_at_zero
   declaration: RNS.HurwitzZetaZero.hurwitz_zeta_at_zero
   summary: For 0 < x ≤ 1, the Hurwitz zeta function at 0 equals 1/2 - x.
+  plain: "For any x with 0 < x ≤ 1, the Hurwitz zeta function at the input 0 equals 1/2 − x."
   imports: []
   imports_status: none
   justifications:
@@ -39,6 +41,7 @@ conclusions:
 - id: sin_zeta_at_one
   declaration: RNS.HurwitzZetaZero.sin_zeta_at_one
   summary: For 0 < x < 1, Mathlib's sinZeta x at 1 equals π(1/2 - x), the sum of the sawtooth's Fourier series.
+  plain: "For any x strictly between 0 and 1, Mathlib's sine zeta function of x at the input 1 equals π × (1/2 − x), the sum of the sawtooth wave's Fourier series."
   imports: []
   imports_status: none
   justifications:
@@ -57,6 +60,7 @@ conclusions:
 - id: sawtooth_partial_sums
   declaration: RNS.HurwitzZetaZero.sawtooth_partial_sums
   summary: For 0 < x < 1, the partial sums of the sawtooth series, sin(2πnx)/n summed over n, tend to π(1/2 - x).
+  plain: "For any x strictly between 0 and 1, adding up sin(2πnx)/n for n = 1, 2, 3, ... gets closer and closer to π × (1/2 − x)."
   imports: []
   imports_status: none
   justifications:
@@ -69,6 +73,7 @@ conclusions:
 - id: sin_zeta_at_one_eq_series
   declaration: RNS.HurwitzZetaZero.sin_zeta_at_one_eq_series
   summary: For 0 < x < 1, the partial sums of the sawtooth series tend to Mathlib's sinZeta x at 1. Mathlib has the series for sinZeta only where it converges absolutely.
+  plain: "For any x strictly between 0 and 1, those partial sums tend to Mathlib's sine zeta function at 1, even though Mathlib only has that series where it converges absolutely."
   imports: []
   imports_status: none
   justifications:
@@ -85,3 +90,23 @@ sources:
 - title: Mathlib, Hurwitz zeta values (hurwitzZeta_neg_nat)
   url: https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/LSeries/HurwitzZetaValues.html
   relationship: the Lean result for the negative integers, which this node extends to 0 (the TODO in hurwitzZeta_neg_nat)
+
+# How the node was found and built (seeded from the commit log, 2026-12-12;
+# add changes of approach and dead ends by hand).
+history:
+  - date: "2026-11-05"
+    note: "Draft HurwitzZetaZero (cited) and GermainCriterion's analytic input"
+  - date: "2026-11-05"
+    note: "HurwitzZetaZero: use HurwitzZeta.hurwitzZeta; fix metadata quoting"
+  - date: "2026-11-06"
+    note: "HurwitzZetaZero: the value at 0 from the sawtooth series at 1 (draft); residue route noted for later"
+  - date: "2026-11-06"
+    note: "HurwitzZetaZero: continuousAt_clog is in the root namespace"
+  - date: "2026-11-06"
+    note: "HurwitzZetaZero: sawtooth series built clean; docs and graph"
+  - date: "2026-11-06"
+    note: "HurwitzZetaZero: sinZeta at 1 is the sum of its series (draft)"
+  - date: "2026-11-06"
+    note: "HurwitzZetaZero: name the function in the measurability step"
+  - date: "2026-11-06"
+    note: "HurwitzZetaZero and GermainCriterion: fully proved from Mathlib; docs and graph"

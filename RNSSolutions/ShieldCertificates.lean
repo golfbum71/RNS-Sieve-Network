@@ -31,27 +31,38 @@ namespace RNS.ShieldCertificates
 
 /-! ## Certificates (steps from the square-root shield) -/
 
+/-- **Key.** If n survives every wheel in a set covering the primes whose square is at most X, then
+n is prime. -/
 private theorem cover_aux (h_srs : RNS.SquareRootShield.square_root_shield)
     (X n : Nat) (P : Finset Nat) (hn2 : 2 ≤ n) (hnX : n ≤ X)
     (hcover : ∀ q, q.Prime → q * q ≤ X → q ∈ P)
     (havoid : ∀ q ∈ P, q < n → ¬ q ∣ n) : n.Prime := by
+  -- Use the square-root shield: n is prime unless a small prime properly divides it.
   refine (h_srs X n hn2 hnX).mpr ?_
+  -- Suppose such a prime p existed.
   intro hcontra
   obtain ⟨p, hp, hpd, hplt, hple⟩ := hcontra
+  -- Its square is at most X,
   have hpp : p * p ≤ X := Nat.le_sqrt.mp hple
+  -- so it is one of the covering wheels, which n survives. Contradiction.
   exact havoid p (hcover p hp hpp) hplt hpd
 
+/-- **Routine.** Below L², every prime whose square is at most X is below L. -/
 private theorem active_cover_aux (X L : Nat) (hL : X < L * L) :
     ∀ q, q.Prime → q * q ≤ X → q ∈ active_primes L := by
+  -- Take such a prime q.
   intro q hq hqq
   unfold active_primes
   rw [Finset.mem_filter, Finset.mem_range]
+  -- It is prime; show it is below L.
   refine ⟨?_, hq⟩
+  -- If q were at least L, then q² ≥ L² > X. Contradiction.
   by_contra hqL
   have hLq : L ≤ q := not_lt.mp hqL
   have hLL : L * L ≤ q * q := Nat.mul_le_mul hLq hLq
   exact absurd hqq (not_le.mpr (lt_of_lt_of_le hL hLL))
 
+/-- **Routine.** The certificate applied to every member of a family. -/
 private theorem family_aux (h_srs : RNS.SquareRootShield.square_root_shield)
     (ι : Type) (s : Finset ι) (f : ι → Nat) (X : Nat) (P : Finset Nat)
     (hcover : ∀ q, q.Prime → q * q ≤ X → q ∈ P)
@@ -60,27 +71,33 @@ private theorem family_aux (h_srs : RNS.SquareRootShield.square_root_shield)
     ∀ i ∈ s, (f i).Prime :=
   fun i hi => cover_aux h_srs X (f i) P (h2 i hi) (hX i hi) hcover (havoid i hi)
 
+/-- The claim `prime_of_shield_cover`, from `SquareRootShield.square_root_shield`. -/
 theorem prime_of_shield_cover_step (h_srs : RNS.SquareRootShield.square_root_shield) :
     prime_of_shield_cover := by
   unfold prime_of_shield_cover
   exact cover_aux h_srs
 
+/-- The claim `active_primes_cover`. -/
 theorem active_primes_cover_holds : active_primes_cover := by
   unfold active_primes_cover
   exact active_cover_aux
 
+/-- The claim `family_prime_of_shield_cover`, from `SquareRootShield.square_root_shield`. -/
 theorem family_prime_of_shield_cover_step
     (h_srs : RNS.SquareRootShield.square_root_shield) : family_prime_of_shield_cover := by
   unfold family_prime_of_shield_cover
   exact family_aux h_srs
 
+/-- The claim `forward_ap_prime_of_active_shield`, from `SquareRootShield.square_root_shield`. -/
 theorem forward_ap_prime_of_active_shield_step
     (h_srs : RNS.SquareRootShield.square_root_shield) :
     forward_ap_prime_of_active_shield := by
   unfold forward_ap_prime_of_active_shield
   intro a d k X L hL hlast h2 havoid
+  -- The family is the run's terms, and the wheels below L cover;
   exact family_aux h_srs Nat (Finset.range k) (fun i => a + i * d) X
     (active_primes L) (active_cover_aux X L hL) h2
+    -- every term is at most the last term, which is at most X.
     (fun i hi => by
       have hik : i ≤ k - 1 := by
         have := Finset.mem_range.mp hi
@@ -89,66 +106,86 @@ theorem forward_ap_prime_of_active_shield_step
       exact (Nat.add_le_add (le_refl a) hmul).trans hlast)
     havoid
 
+/-- The claim `backward_ap_prime_of_active_shield`, from `SquareRootShield.square_root_shield`. -/
 theorem backward_ap_prime_of_active_shield_step
     (h_srs : RNS.SquareRootShield.square_root_shield) :
     backward_ap_prime_of_active_shield := by
   unfold backward_ap_prime_of_active_shield
   intro a d k X L hL haX h2 havoid
+  -- The family is the run's terms; each is at most the top term, which is at most X.
   exact family_aux h_srs Nat (Finset.range k) (fun i => a - i * d) X
     (active_primes L) (active_cover_aux X L hL) h2
     (fun i _ => (Nat.sub_le a (i * d)).trans haX) havoid
 
+/-- The claim `tuple_prime_of_active_shield`, from `SquareRootShield.square_root_shield`. -/
 theorem tuple_prime_of_active_shield_step
     (h_srs : RNS.SquareRootShield.square_root_shield) :
     tuple_prime_of_active_shield := by
   unfold tuple_prime_of_active_shield
   intro n X L T hL h2 hX havoid
+  -- The family is the pattern's members.
   exact family_aux h_srs Nat T (fun t => n + t) X (active_primes L)
     (active_cover_aux X L hL) h2 hX havoid
 
 /-! ## Why prime runs stop (the divisibility claim is a step from `Admissibility`) -/
 
+/-- **Key.** A prime wheel not dividing the spacing divides some term among the first q terms: the
+term number −a / d on the wheel. -/
 private theorem ap_hits_wheel_aux (a d k q : Nat) (hq : q.Prime) (hnd : ¬ q ∣ d)
     (hqk : q ≤ k) : ∃ i ∈ Finset.range k, q ∣ a + i * d := by
+  -- The wheel's positions form a field.
   have : Fact q.Prime := ⟨hq⟩
   have : NeZero q := ⟨hq.pos.ne'⟩
+  -- The spacing is not 0 on the wheel.
   have hdne : (d : ZMod q) ≠ 0 := fun h => hnd ((ZMod.natCast_eq_zero_iff d q).mp h)
+  -- Let y = −a / d on the wheel.
   set y : ZMod q := -(a : ZMod q) * (d : ZMod q)⁻¹ with hydef
+  -- Term number y is within the run (y is below q ≤ k),
   refine ⟨y.val, Finset.mem_range.mpr (lt_of_lt_of_le (ZMod.val_lt y) hqk), ?_⟩
+  -- and a + y d = a − a = 0 on the wheel.
   apply (ZMod.natCast_eq_zero_iff (a + y.val * d) q).mp
   push_cast
   rw [ZMod.natCast_rightInverse y, hydef, mul_assoc, inv_mul_cancel₀ hdne, mul_one]
   exact add_eq_zero_iff_eq_neg.mpr (neg_neg _).symm
 
+/-- **Step.** In a run of primes, such a wheel must equal one of the terms. -/
 private theorem run_hits_wheel_aux (a d k q : Nat) (hq : q.Prime) (hnd : ¬ q ∣ d)
     (hqk : q ≤ k) (hall : ∀ i ∈ Finset.range k, (a + i * d).Prime) :
     ∃ i ∈ Finset.range k, a + i * d = q := by
+  -- The wheel divides some term,
   obtain ⟨i, hi, hdvd⟩ := ap_hits_wheel_aux a d k q hq hnd hqk
   refine ⟨i, hi, ?_⟩
+  -- and a prime term divisible by a prime equals it.
   rcases (hall i hi).eq_one_or_self_of_dvd q hdvd with h1 | hself
   · exact absurd h1 hq.one_lt.ne'
   · exact hself.symm
 
+/-- **Step.** If no term equals the wheel, the run is shorter than the wheel. -/
 private theorem run_length_lt_aux (a d k q : Nat) (hq : q.Prime) (hnd : ¬ q ∣ d)
     (hall : ∀ i ∈ Finset.range k, (a + i * d).Prime)
     (hnoq : ∀ i ∈ Finset.range k, a + i * d ≠ q) : k < q := by
+  -- Otherwise the wheel would divide (and so equal) some term.
   by_contra hkq
   have hqk : q ≤ k := not_lt.mp hkq
   obtain ⟨i, hi, heq⟩ := run_hits_wheel_aux a d k q hq hnd hqk hall
   exact hnoq i hi heq
 
+/-- **Step.** If the run starts above the wheel, no term equals it, so the run is shorter. -/
 private theorem run_length_lt_of_lt_start_aux (a d k q : Nat) (hq : q.Prime)
     (hnd : ¬ q ∣ d) (hqa : q < a)
     (hall : ∀ i ∈ Finset.range k, (a + i * d).Prime) : k < q :=
+  -- Every term is at least the start, which is above the wheel.
   run_length_lt_aux a d k q hq hnd hall (fun i _ h => by
     have hle : a ≤ a + i * d := Nat.le_add_right a (i * d)
     rw [h] at hle
     exact absurd hle (not_le.mpr hqa))
 
+/-- The claim `ap_hits_wheel`. -/
 theorem ap_hits_wheel_holds : ap_hits_wheel := by
   unfold ap_hits_wheel
   exact ap_hits_wheel_aux
 
+/-- The claim `ap_prime_run_length_lt_of_lt_start`. -/
 theorem ap_prime_run_length_lt_of_lt_start_holds : ap_prime_run_length_lt_of_lt_start := by
   unfold ap_prime_run_length_lt_of_lt_start
   exact run_length_lt_of_lt_start_aux
@@ -157,6 +194,7 @@ theorem ap_prime_run_length_lt_of_lt_start_holds : ap_prime_run_length_lt_of_lt_
 complement of `a`'s remainder. -/
 private theorem dvd_of_mod_eq_complement (a d i q : Nat) (hq : 0 < q)
     (h : i * d % q = (q - a % q) % q) : q ∣ a + i * d := by
+  -- The remainder of a + i d is (a's remainder) + (q − a's remainder), which is q or 0, leaving 0.
   apply Nat.dvd_of_mod_eq_zero
   rw [Nat.add_mod, h]
   have hr : a % q < q := Nat.mod_lt _ hq
@@ -171,31 +209,40 @@ some term, and a larger wheel has more positions than the run has terms. -/
 private theorem ap_prime_run_admissible (a d k : Nat) (hka : k < a)
     (hall : ∀ i ∈ Finset.range k, (a + i * d).Prime) :
     is_admissible (ap_offsets d k) := by
+  -- Take a prime wheel q.
   intro q hq
   unfold w
+  -- Two cases: q small (at most k) or large.
   by_cases hqk : q ≤ k
+  -- Small: the run's remainders lie in 0, ..., q − 1,
   · have hsub : (ap_offsets d k).image (fun t => t % q) ⊆ Finset.range q := by
       intro x hx
       obtain ⟨t, _, rfl⟩ := Finset.mem_image.mp hx
       exact Finset.mem_range.mpr (Nat.mod_lt _ hq.pos)
+    -- and they miss the position q − (a's remainder):
     have hmiss : (q - a % q) % q ∉ (ap_offsets d k).image (fun t => t % q) := by
       intro hx
+      -- otherwise some term would be a multiple of q,
       obtain ⟨t, ht, hteq⟩ := Finset.mem_image.mp hx
       unfold ap_offsets at ht
       obtain ⟨i, hi, rfl⟩ := Finset.mem_image.mp ht
       have hdvd : q ∣ a + i * d := dvd_of_mod_eq_complement a d i q hq.pos hteq
+      -- hence equal to q,
       rcases (hall i hi).eq_one_or_self_of_dvd q hdvd with h1 | hself
       · exact hq.one_lt.ne' h1
+      -- but every term is at least a, which is above k ≥ q.
       · have hle : a ≤ q := by
           rw [hself]
           exact Nat.le_add_right a (i * d)
         omega
+    -- So they cover fewer than q positions.
     have hssub : (ap_offsets d k).image (fun t => t % q) ⊂ Finset.range q :=
       Finset.ssubset_iff_subset_ne.mpr ⟨hsub, fun h => hmiss (by
         rw [h]
         exact Finset.mem_range.mpr (Nat.mod_lt _ hq.pos))⟩
     have hcard := Finset.card_lt_card hssub
     rwa [Finset.card_range] at hcard
+  -- Large: the run has at most k offsets, fewer than q.
   · have h1 : (ap_offsets d k).card ≤ k := by
       unfold ap_offsets
       exact Finset.card_image_le.trans (Finset.card_range k).le
@@ -208,18 +255,26 @@ theorem ap_prime_run_forces_divisibility_step
     (h_lw : RNS.Admissibility.ap_offsets_admissible_iff) :
     ap_prime_run_forces_divisibility := by
   unfold ap_prime_run_forces_divisibility
+  -- Take the run (starting above its length, all prime) and a prime p up to the length.
   intro a d k hka hall p hp hpk
+  -- With spacing 0 everything divides it.
   rcases Nat.eq_zero_or_pos d with hd0 | hdpos
   · rw [hd0]
     exact dvd_zero p
+  -- Otherwise the run's pattern is admissible (above), and the Lagrange-Waring criterion gives p
+  -- dividing the spacing.
   · exact (h_lw d k hdpos.ne').mp (ap_prime_run_admissible a d k hka hall) p hp hpk
 
 /-! ## The two-way window (steps from the square-root shield) -/
 
+/-- **Key.** The window: between the cut-off and its square, prime means surviving the wheels below
+the cut-off. -/
 private theorem window_aux (h_srs : RNS.SquareRootShield.square_root_shield)
     (cutoff n : Nat) (hlo : cutoff ≤ n) (hhi : n < cutoff * cutoff) :
     n.Prime ↔ ∀ q ∈ active_primes cutoff, ¬ q ∣ n := by
+  -- Two directions.
   constructor
+  -- A prime n divisible by a wheel q below the cut-off:
   · intro hp q hq hdvd
     have hqp : q.Prime := by
       unfold active_primes at hq
@@ -227,11 +282,14 @@ private theorem window_aux (h_srs : RNS.SquareRootShield.square_root_shield)
     have hqlt : q < cutoff := by
       unfold active_primes at hq
       exact Finset.mem_range.mp (Finset.mem_filter.mp hq).1
+    -- it would equal q, but q is below the cut-off and n is not.
     rcases hp.eq_one_or_self_of_dvd q hdvd with h1 | hqn
     · exact hqp.one_lt.ne' h1
     · rw [hqn] at hqlt
       exact absurd hqlt (not_lt.mpr hlo)
+  -- Conversely, if n survives:
   · intro hall
+    -- n is at least 2 (a cut-off of 0 or 1 makes the window empty),
     have hn2 : 2 ≤ n := by
       rcases Nat.lt_or_ge n 2 with hsmall | hbig
       · exfalso
@@ -242,41 +300,53 @@ private theorem window_aux (h_srs : RNS.SquareRootShield.square_root_shield)
         have hself : n < n := lt_of_lt_of_le hhi (le_trans hsq hlo)
         exact absurd hself (lt_irrefl n)
       · exact hbig
+    -- and the certificate applies with the wheels below the cut-off covering.
     exact cover_aux h_srs n n (active_primes cutoff) hn2 le_rfl
       (active_cover_aux n cutoff hhi) (fun q hq _ => hall q hq)
 
+/-- The claim `window_prime_iff`, from `SquareRootShield.square_root_shield`. -/
 theorem window_prime_iff_step (h_srs : RNS.SquareRootShield.square_root_shield) :
     window_prime_iff := by
   unfold window_prime_iff
   exact window_aux h_srs
 
+/-- The claim `window_twin_iff`, from `SquareRootShield.square_root_shield`. -/
 theorem window_twin_iff_step (h_srs : RNS.SquareRootShield.square_root_shield) :
     window_twin_iff := by
   unfold window_twin_iff
   intro cutoff n hlo hhi
+  -- Apply the window to n and to n + 2.
   exact and_congr
     (window_aux h_srs cutoff n hlo (lt_of_le_of_lt (Nat.le_add_right n 2) hhi))
     (window_aux h_srs cutoff (n + 2) (le_trans hlo (Nat.le_add_right n 2)) hhi)
 
 /-! ## Backward runs (the divisibility claim is a step from `Admissibility`) -/
 
+/-- **Key.** The backward run: the wheel divides term number top / step on the wheel. -/
 private theorem backward_hits_aux (top step count q : Nat) (hq : q.Prime)
     (hnd : ¬ q ∣ step) (hqk : q ≤ count) (hfit : (count - 1) * step ≤ top) :
     ∃ i ∈ Finset.range count, q ∣ top - i * step := by
+  -- The wheel's positions form a field.
   have : Fact q.Prime := ⟨hq⟩
   have : NeZero q := ⟨hq.pos.ne'⟩
+  -- The step is not 0 on the wheel.
   have hdne : (step : ZMod q) ≠ 0 := fun h => hnd ((ZMod.natCast_eq_zero_iff step q).mp h)
+  -- Let y = top / step on the wheel.
   set y : ZMod q := (top : ZMod q) * (step : ZMod q)⁻¹ with hydef
+  -- y is within the run,
   have hylt : y.val < count := lt_of_lt_of_le (ZMod.val_lt y) hqk
+  -- and y × step is at most top (the run fits above 0).
   have hle : y.val * step ≤ top := by
     have hi : y.val ≤ count - 1 := by omega
     exact le_trans (Nat.mul_le_mul hi (le_refl step)) hfit
+  -- top − y × step = top − top = 0 on the wheel.
   refine ⟨y.val, Finset.mem_range.mpr hylt, ?_⟩
   apply (ZMod.natCast_eq_zero_iff (top - y.val * step) q).mp
   rw [Nat.cast_sub hle]
   push_cast
   rw [ZMod.natCast_rightInverse y, hydef, mul_assoc, inv_mul_cancel₀ hdne, mul_one, sub_self]
 
+/-- **Step.** In a backward run of primes, such a wheel must equal one of the terms. -/
 private theorem backward_run_hits_aux (top step count q : Nat) (hq : q.Prime)
     (hnd : ¬ q ∣ step) (hqk : q ≤ count) (hfit : (count - 1) * step ≤ top)
     (hall : ∀ i ∈ Finset.range count, (top - i * step).Prime) :
@@ -287,6 +357,7 @@ private theorem backward_run_hits_aux (top step count q : Nat) (hq : q.Prime)
   · exact absurd h1 hq.one_lt.ne'
   · exact hself.symm
 
+/-- **Step.** If no term equals the wheel, the backward run is shorter than the wheel. -/
 private theorem backward_length_lt_aux (top step count q : Nat) (hq : q.Prime)
     (hnd : ¬ q ∣ step) (hfit : (count - 1) * step ≤ top)
     (hall : ∀ i ∈ Finset.range count, (top - i * step).Prime)
@@ -296,15 +367,19 @@ private theorem backward_length_lt_aux (top step count q : Nat) (hq : q.Prime)
   obtain ⟨i, hi, heq⟩ := backward_run_hits_aux top step count q hq hnd hqk hfit hall
   exact hnoq i hi heq
 
+/-- **Step.** If the bottom term is above the wheel, no term equals it, so the backward run is
+shorter. -/
 private theorem backward_length_lt_of_above_aux (top step count q : Nat)
     (hq : q.Prime) (hnd : ¬ q ∣ step) (hbot : q < top - (count - 1) * step)
     (hall : ∀ i ∈ Finset.range count, (top - i * step).Prime) : count < q := by
+  -- The run fits above 0 (otherwise the bottom term would be 0, not above q).
   have hfit : (count - 1) * step ≤ top := by
     by_contra h
     have h0 : top - (count - 1) * step = 0 :=
       Nat.sub_eq_zero_of_le (le_of_lt (not_le.mp h))
     rw [h0] at hbot
     exact Nat.not_lt_zero q hbot
+  -- Every term is at least the bottom term, which is above q.
   refine backward_length_lt_aux top step count q hq hnd hfit hall ?_
   intro i hi h
   have hi' : i ≤ count - 1 := by
@@ -315,10 +390,12 @@ private theorem backward_length_lt_of_above_aux (top step count q : Nat)
   generalize (count - 1) * step = B at hmul hbot
   omega
 
+/-- The claim `backward_ap_hits_wheel`. -/
 theorem backward_ap_hits_wheel_holds : backward_ap_hits_wheel := by
   unfold backward_ap_hits_wheel
   exact backward_hits_aux
 
+/-- The claim `backward_ap_prime_run_length_lt_of_above`. -/
 theorem backward_ap_prime_run_length_lt_of_above_holds :
     backward_ap_prime_run_length_lt_of_above := by
   unfold backward_ap_prime_run_length_lt_of_above
@@ -329,17 +406,21 @@ upward, a backward run is a forward run, so the forward step applies. -/
 theorem backward_ap_prime_run_forces_divisibility_step
     (h_lw : RNS.Admissibility.ap_offsets_admissible_iff) :
     backward_ap_prime_run_forces_divisibility := by
+  -- Use the forward version,
   have hfwd := ap_prime_run_forces_divisibility_step h_lw
   unfold ap_prime_run_forces_divisibility at hfwd
   unfold backward_ap_prime_run_forces_divisibility
   intro top step count hka hall p hp hpk
+  -- applied to the run read upward from its bottom term.
   refine hfwd (top - (count - 1) * step) step count hka ?_ p hp hpk
+  -- Term j going up is term (count − 1 − j) going down,
   intro j hj
   have hjlt := Finset.mem_range.mp hj
   have hj' : j ≤ count - 1 := by omega
   have hsplit : (count - 1) * step = (count - 1 - j) * step + j * step := by
     rw [← Nat.add_mul, Nat.sub_add_cancel hj']
   have hmem : count - 1 - j ∈ Finset.range count := Finset.mem_range.mpr (by omega)
+  -- which is prime.
   have hprime := hall (count - 1 - j) hmem
   have heq : top - (count - 1) * step + j * step = top - (count - 1 - j) * step := by
     generalize (count - 1) * step = B at hsplit hka ⊢

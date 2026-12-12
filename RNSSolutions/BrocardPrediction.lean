@@ -34,6 +34,7 @@ namespace RNS.BrocardPrediction
 
 /-! ## Small facts about the wheels -/
 
+/-- **Routine.** What it means to be one of the wheels below z. -/
 private theorem mem_wheels_below {z r : ℕ} :
     r ∈ wheels_below z ↔ r < z ∧ r.Prime ∧ 5 ≤ r := by
   unfold wheels_below
@@ -42,6 +43,7 @@ private theorem mem_wheels_below {z r : ℕ} :
 /-- A prime dividing a number on the 6n±1 tracks is at least 5. -/
 private theorem five_le_of_prime_dvd {m r : ℕ} (h2 : m % 2 ≠ 0) (h3 : m % 3 ≠ 0)
     (hr : r.Prime) (hd : r ∣ m) : 5 ≤ r := by
+  -- If r were 2, 3 or 4:
   by_contra hlt
   have h2le := hr.two_le
   have hr5 : r < 5 := by omega
@@ -81,6 +83,7 @@ private theorem alt_indicator (S : Finset ℕ) (hS : ∀ r ∈ S, r.Prime) (m : 
       (-1 : ℤ) ^ D.card * (if (∏ r ∈ D, r) ∣ m then (1 : ℤ) else 0)
         = if D ∈ (S.filter (fun r => r ∣ m)).powerset then (-1 : ℤ) ^ D.card else 0 := by
     intro D hD
+    -- The product of a set divides m exactly when the set lies among the wheels dividing m.
     have hDS := Finset.mem_powerset.mp hD
     have hiff : (∏ r ∈ D, r) ∣ m ↔ D ∈ (S.filter (fun r => r ∣ m)).powerset := by
       constructor
@@ -92,14 +95,17 @@ private theorem alt_indicator (S : Finset ℕ) (hS : ∀ r ∈ S, r.Prime) (m : 
         have h' := Finset.mem_powerset.mp h
         exact Finset.prod_primes_dvd m (fun r hr => (hS r (hDS hr)).prime)
           (fun r hr => (Finset.mem_filter.mp (h' hr)).2)
+    -- So each term is (−1)^|D| or 0 accordingly.
     by_cases hc : (∏ r ∈ D, r) ∣ m
     · rw [ite_eq_left hc, ite_eq_left (hiff.mp hc), mul_one]
     · rw [ite_eq_right hc, ite_eq_right (fun h => hc (hiff.mpr h)), mul_zero]
+  -- The sets that count are the subsets of the wheels dividing m,
   have h2 : S.powerset.filter (fun D => D ∈ (S.filter (fun r => r ∣ m)).powerset)
       = (S.filter (fun r => r ∣ m)).powerset := by
     ext D
     simp only [Finset.mem_filter, Finset.mem_powerset]
     exact ⟨fun h => h.2, fun h => ⟨fun x hx => (Finset.mem_filter.mp (h hx)).1, h⟩⟩
+  -- and the signed count of subsets of a set is 1 for the empty set and 0 otherwise.
   rw [Finset.sum_congr rfl h1, ← Finset.sum_filter, h2, Finset.sum_powerset_neg_one_pow_card]
   by_cases hc : ∀ r ∈ S, ¬ r ∣ m
   · have he : S.filter (fun r => r ∣ m) = ∅ :=
@@ -119,6 +125,7 @@ private theorem sifted_card (X S : Finset ℕ) (hS : ∀ r ∈ S, r.Prime) :
     ((X.filter (fun m => ∀ r ∈ S, ¬ r ∣ m)).card : ℤ)
       = ∑ D ∈ S.powerset,
           (-1 : ℤ) ^ D.card * ((X.filter (fun m => (∏ r ∈ D, r) ∣ m)).card : ℤ) := by
+  -- Count each side one number at a time,
   have hL : ((X.filter (fun m => ∀ r ∈ S, ¬ r ∣ m)).card : ℤ)
       = ∑ m ∈ X, if ∀ r ∈ S, ¬ r ∣ m then (1 : ℤ) else 0 :=
     Finset.natCast_card_filter _ _
@@ -130,6 +137,7 @@ private theorem sifted_card (X S : Finset ℕ) (hS : ∀ r ∈ S, r.Prime) :
         = ∑ m ∈ X, if (∏ r ∈ D, r) ∣ m then (1 : ℤ) else 0 :=
       Finset.natCast_card_filter _ _
     rw [hc, Finset.mul_sum]
+  -- swap the order of summation, and use the one-number identity.
   rw [hL, Finset.sum_congr rfl hR, Finset.sum_comm]
   exact Finset.sum_congr rfl (fun m _ => (alt_indicator S hS m).symm)
 
@@ -139,7 +147,9 @@ private theorem shared_card (A B n : ℕ) (hn : 0 < n) (h2 : ¬ 2 ∣ n) (h3 : �
     ((Finset.Ioo A B).filter (fun m => m % 2 ≠ 0 ∧ m % 3 ≠ 0 ∧ n ∣ m)).card
       = shared_slots A B n := by
   unfold shared_slots
+  -- Pair each such number m with m/n, and each shared slot t with n × t.
   refine Finset.card_nbij' (fun m => m / n) (fun t => n * t) ?_ ?_ ?_ ?_
+  -- m/n is a shared slot: below B, not divisible by 2 or 3, and n × (m/n) is in the window.
   · intro m hm
     obtain ⟨hI, hm2, hm3, hd⟩ := Finset.mem_filter.mp (Finset.mem_coe.mp hm)
     have hI' := Finset.mem_Ioo.mp hI
@@ -159,6 +169,7 @@ private theorem shared_card (A B n : ℕ) (hn : 0 < n) (h2 : ¬ 2 ∣ n) (h3 : �
     have hB : n * (m / n) < B := by rw [he]; exact hI'.2
     exact Finset.mem_coe.mpr
       (Finset.mem_filter.mpr ⟨Finset.mem_range.mpr hlt, hc2, hc3, hA, hB⟩)
+  -- n × t is a track number in the window divisible by n.
   · intro t ht
     obtain ⟨_, ht2, ht3, hA, hB⟩ := Finset.mem_filter.mp (Finset.mem_coe.mp ht)
     have hc2 : (n * t) % 2 ≠ 0 := by
@@ -173,6 +184,7 @@ private theorem shared_card (A B n : ℕ) (hn : 0 < n) (h2 : ¬ 2 ∣ n) (h3 : �
       · exact ht3 (Nat.mod_eq_zero_of_dvd h')
     exact Finset.mem_coe.mpr
       (Finset.mem_filter.mpr ⟨Finset.mem_Ioo.mpr ⟨hA, hB⟩, hc2, hc3, Dvd.intro t rfl⟩)
+  -- The two maps undo each other.
   · intro m hm
     obtain ⟨_, _, _, hd⟩ := Finset.mem_filter.mp (Finset.mem_coe.mp hm)
     show n * (m / n) = m
@@ -181,8 +193,10 @@ private theorem shared_card (A B n : ℕ) (hn : 0 < n) (h2 : ¬ 2 ∣ n) (h3 : �
     show n * t / n = t
     exact Nat.mul_div_cancel_left t hn
 
+/-- The claim `window_exact_count`. -/
 theorem window_exact_count_holds : window_exact_count := by
   intro A B q hq hq5
+  -- The first-blocked slots are the track slots divisible by q with no smaller wheel dividing them.
   have hfb : first_blocked A B q
       = (((Finset.Ioo A B).filter (fun m => m % 2 ≠ 0 ∧ m % 3 ≠ 0 ∧ q ∣ m)).filter
           (fun m => ∀ r ∈ wheels_below q, ¬ r ∣ m)).card := by
@@ -195,15 +209,20 @@ theorem window_exact_count_holds : window_exact_count := by
       exact ⟨⟨a, b, c⟩, d⟩
     · rintro ⟨⟨a, b, c⟩, d⟩
       exact ⟨a, b, c, d⟩
+  -- Legendre's count over the smaller wheels,
   rw [hfb, sifted_card ((Finset.Ioo A B).filter (fun m => m % 2 ≠ 0 ∧ m % 3 ≠ 0 ∧ q ∣ m))
     (wheels_below q) (fun r hr => (mem_wheels_below.mp hr).2.1)]
+  -- then match each set D:
   refine Finset.sum_congr rfl (fun D hD => ?_)
   have hDS := Finset.mem_powerset.mp hD
+  -- D's members are wheels from 5 on, below q,
   have hDp : ∀ r ∈ D, r.Prime ∧ 5 ≤ r := fun r hr => (mem_wheels_below.mp (hDS hr)).2
   have hqD : q ∉ D := fun h => lt_irrefl q (mem_wheels_below.mp (hDS h)).1
+  -- the product of q and D is positive,
   have hpos : 0 < q * ∏ r ∈ D, r :=
     Nat.mul_pos hq.pos (Finset.prod_pos (fun r hr => (hDp r hr).1.pos))
   have hins : ∏ r ∈ insert q D, r = q * ∏ r ∈ D, r := Finset.prod_insert hqD
+  -- q and D's product both divide m exactly when q times D's product does,
   have hiff : ∀ m : ℕ, (q ∣ m ∧ (∏ r ∈ D, r) ∣ m) ↔ (q * ∏ r ∈ D, r) ∣ m := by
     intro m
     constructor
@@ -219,6 +238,7 @@ theorem window_exact_count_holds : window_exact_count := by
           exact hrd.trans h2
     · intro h
       exact ⟨(dvd_mul_right q _).trans h, (dvd_mul_left _ q).trans h⟩
+  -- so the count is the shared slots of q times D's product.
   have hcard : (((Finset.Ioo A B).filter (fun m => m % 2 ≠ 0 ∧ m % 3 ≠ 0 ∧ q ∣ m)).filter
         (fun m => (∏ r ∈ D, r) ∣ m)).card = shared_slots A B (q * ∏ r ∈ D, r) := by
     rw [← shared_card A B (q * ∏ r ∈ D, r) hpos
@@ -235,8 +255,10 @@ theorem window_exact_count_holds : window_exact_count := by
 
 /-! ## Primes plus first-blocked slots -/
 
+/-- The claim `window_prime_count`. -/
 theorem window_prime_count_holds : window_prime_count := by
   intro p P hp hp5 hnext
+  -- p² ≥ 25 and p ≤ p².
   have hp25 : 25 ≤ p ^ 2 := by
     have := Nat.pow_le_pow_left hp5 2
     norm_num at this
@@ -256,6 +278,7 @@ theorem window_prime_count_holds : window_prime_count := by
     · rintro ⟨a, b⟩
       exact ⟨a, b, one_dvd m⟩
   -- split the slots into primes and the rest
+  -- Split the slots into primes and slots that are not prime.
   have hsplit := Finset.card_filter_add_card_filter_not
     (s := (Finset.Ioo (p ^ 2) (P ^ 2)).filter (fun m => m % 2 ≠ 0 ∧ m % 3 ≠ 0))
     (fun m => Nat.Prime m)
@@ -281,6 +304,8 @@ theorem window_prime_count_holds : window_prime_count := by
           (Nat.prime_dvd_prime_iff_eq Nat.prime_three hm).mp (Nat.dvd_of_mod_eq_zero h)
         omega
   -- the smallest prime factor of a slot that is not prime is a wheel up to p
+  -- Every slot that is not prime has smallest prime factor at least 5 (the slot is on the tracks),
+  -- with square at most the slot,
   have hmaps : ((((Finset.Ioo (p ^ 2) (P ^ 2)).filter (fun m => m % 2 ≠ 0 ∧ m % 3 ≠ 0)).filter
         (fun m => ¬ Nat.Prime m) : Finset ℕ) : Set ℕ).MapsTo Nat.minFac
         (wheels_below (p + 1) : Set ℕ) := by
@@ -292,6 +317,7 @@ theorem window_prime_count_holds : window_prime_count := by
     have hmp : m.minFac.Prime := Nat.minFac_prime hm1'
     have h5 : 5 ≤ m.minFac := five_le_of_prime_dvd h2 h3 hmp (Nat.minFac_dvd m)
     have hsq : m.minFac ^ 2 ≤ m := Nat.minFac_sq_le_self (by omega) hnp
+    -- so below P, hence at most p (no primes between p and P).
     have hltP : m.minFac < P := by
       by_contra hge
       have hge' : P ≤ m.minFac := by omega
@@ -299,6 +325,7 @@ theorem window_prime_count_holds : window_prime_count := by
       omega
     have hle := hnext m.minFac hmp hltP
     exact Finset.mem_coe.mpr (mem_wheels_below.mpr ⟨by omega, hmp, h5⟩)
+  -- The slots with smallest prime factor q are exactly those first blocked by q:
   have hfiber : ∀ q ∈ wheels_below (p + 1),
       ((((Finset.Ioo (p ^ 2) (P ^ 2)).filter (fun m => m % 2 ≠ 0 ∧ m % 3 ≠ 0)).filter
         (fun m => ¬ Nat.Prime m)).filter (fun m => Nat.minFac m = q)).card
@@ -310,6 +337,7 @@ theorem window_prime_count_holds : window_prime_count := by
     ext m
     simp only [Finset.mem_filter]
     constructor
+    -- q divides them and no smaller wheel does;
     · rintro ⟨⟨⟨hI, h2, h3⟩, _⟩, hmf⟩
       refine ⟨hI, h2, h3, ?_, ?_⟩
       · rw [← hmf]
@@ -318,6 +346,7 @@ theorem window_prime_count_holds : window_prime_count := by
         obtain ⟨hrlt, hrp, _⟩ := mem_wheels_below.mp hr
         have := Nat.minFac_le_of_dvd hrp.two_le hd
         omega
+    -- conversely, such a slot is not prime (q divides it and it is above q),
     · rintro ⟨hI, h2, h3, hqd, hsm⟩
       have hI' := Finset.mem_Ioo.mp hI
       have hm1' : m ≠ 1 := by omega
@@ -325,17 +354,20 @@ theorem window_prime_count_holds : window_prime_count := by
       · intro hpm
         have heq : q = m := (Nat.prime_dvd_prime_iff_eq hqp hpm).mp hqd
         omega
+      -- and its smallest prime factor is q (none smaller divides it).
       · have hle : m.minFac ≤ q := Nat.minFac_le_of_dvd hqp.two_le hqd
         have hmp : m.minFac.Prime := Nat.minFac_prime hm1'
         have h5 : 5 ≤ m.minFac := five_le_of_prime_dvd h2 h3 hmp (Nat.minFac_dvd m)
         by_contra hne
         have hlt : m.minFac < q := by omega
         exact hsm m.minFac (mem_wheels_below.mpr ⟨hlt, hmp, h5⟩) (Nat.minFac_dvd m)
+  -- Count the non-prime slots by their smallest prime factor.
   have hb : (((Finset.Ioo (p ^ 2) (P ^ 2)).filter (fun m => m % 2 ≠ 0 ∧ m % 3 ≠ 0)).filter
         (fun m => ¬ Nat.Prime m)).card
       = ∑ q ∈ wheels_below (p + 1), first_blocked (p ^ 2) (P ^ 2) q := by
     rw [Finset.card_eq_sum_card_fiberwise hmaps]
     exact Finset.sum_congr rfl hfiber
+  -- Put the pieces together.
   rw [hslots, ← hsplit, ha, hb]
 
 /-! ## The closed form of the cycling-only count -/
@@ -352,10 +384,13 @@ private noncomputable def wt (L : ℕ) (s : Finset ℕ) : ℝ :=
 private theorem max_split (f : Finset ℕ → ℝ) (W : Finset ℕ) :
     ∑ q ∈ W, ∑ D ∈ (W.filter (fun r => r < q)).powerset, f (insert q D)
       = ∑ s ∈ W.powerset, f s - f ∅ := by
+  -- Induct on the set, adding its largest member each time.
   induction W using Finset.induction_on_max with
   | empty => simp
   | insert a W hlt ih =>
+    -- The new largest wheel a is not already there.
     have haW : a ∉ W := fun h => lt_irrefl a (hlt a h)
+    -- Below a: all of the old set.
     have hfa : (insert a W).filter (fun r => r < a) = W := by
       ext r
       simp only [Finset.mem_filter, Finset.mem_insert]
@@ -365,6 +400,7 @@ private theorem max_split (f : Finset ℕ → ℝ) (W : Finset ℕ) :
         · exact h
       · intro h
         exact ⟨Or.inr h, hlt r h⟩
+    -- Below an old wheel q: the same as before.
     have hfq : ∀ q ∈ W, (insert a W).filter (fun r => r < q) = W.filter (fun r => r < q) := by
       intro q hq
       have hqa := hlt q hq
@@ -380,15 +416,18 @@ private theorem max_split (f : Finset ℕ → ℝ) (W : Finset ℕ) :
         = ∑ q ∈ W, ∑ D ∈ (W.filter (fun r => r < q)).powerset, f (insert q D) := by
       refine Finset.sum_congr rfl (fun q hq => ?_)
       rw [hfq q hq]
+    -- Sets containing a, plus the old sets.
     rw [Finset.sum_insert haW, hfa, hsum, ih, Finset.sum_powerset_insert haW]
     ring
 
 /-- The Möbius function of a product of distinct primes. -/
 private theorem moebius_prod (s : Finset ℕ) (hs : ∀ r ∈ s, r.Prime) :
     ArithmeticFunction.moebius (∏ r ∈ s, r) = (-1 : ℤ) ^ s.card := by
+  -- Mathlib: the Möbius function is multiplicative,
   have h1 : ArithmeticFunction.moebius (∏ r ∈ s, r)
       = ∏ r ∈ s, ArithmeticFunction.moebius r :=
     ArithmeticFunction.isMultiplicative_moebius.map_prod_of_prime s hs
+  -- and is −1 at each prime.
   have h2 : ∏ r ∈ s, ArithmeticFunction.moebius r = ∏ _r ∈ s, (-1 : ℤ) :=
     Finset.prod_congr rfl (fun r hr => ArithmeticFunction.moebius_apply_prime (hs r hr))
   rw [h1, h2, Finset.prod_const]
@@ -397,8 +436,10 @@ private theorem moebius_prod (s : Finset ℕ) (hs : ∀ r ∈ s, r.Prime) :
 window length. -/
 private theorem moebius_side (L : ℕ) :
     (L : ℝ) / 3 * moebius_sum L = ∑ s ∈ (wheels_below (L + 1)).powerset, wt L s := by
+  -- Expand the Möbius sum.
   unfold moebius_sum
   rw [Finset.mul_sum]
+  -- Dropping the numbers with Möbius 0 changes nothing.
   have hsq : ∑ n ∈ ((Finset.Icc 1 L).filter (fun n => n % 2 ≠ 0 ∧ n % 3 ≠ 0)).filter
           (fun n => ArithmeticFunction.moebius n ≠ 0),
         (L : ℝ) / 3 * (((ArithmeticFunction.moebius n : ℤ) : ℝ) / (n : ℝ))
@@ -409,13 +450,17 @@ private theorem moebius_side (L : ℕ) :
     apply hne
     rw [hmu]
     simp
+  -- Only the sets whose product fits in the window have weight.
   have hwt : ∑ s ∈ (wheels_below (L + 1)).powerset, wt L s
       = ∑ s ∈ (wheels_below (L + 1)).powerset.filter (fun s => (∏ r ∈ s, r) ≤ L),
           (-1 : ℝ) ^ s.card * ((L : ℝ) / (3 * ((∏ r ∈ s, r : ℕ) : ℝ))) := by
     rw [Finset.sum_filter]
     exact Finset.sum_congr rfl (fun s _ => rfl)
   rw [← hsq, hwt]
+  -- Pair each squarefree track number n with its set of prime factors, and each set with its
+  -- product.
   refine Finset.sum_nbij' (fun n => n.primeFactors) (fun s => ∏ r ∈ s, r) ?_ ?_ ?_ ?_ ?_
+  -- n's prime factors are wheels up to L, with product n ≤ L.
   · intro n hn
     obtain ⟨hn1, hmu⟩ := Finset.mem_filter.mp hn
     obtain ⟨hI, h2, h3⟩ := Finset.mem_filter.mp hn1
@@ -430,6 +475,7 @@ private theorem moebius_side (L : ℕ) :
       have hrle := Nat.le_of_mem_primeFactors hr
       exact mem_wheels_below.mpr ⟨by omega, hrp, five_le_of_prime_dvd h2 h3 hrp hrd⟩
     exact Finset.mem_filter.mpr ⟨Finset.mem_powerset.mpr hsub, hle⟩
+  -- A set's product is a squarefree track number up to L.
   · intro s hs
     obtain ⟨hsP, hle⟩ := Finset.mem_filter.mp hs
     have hle' : (∏ r ∈ s, r) ≤ L := hle
@@ -445,6 +491,7 @@ private theorem moebius_side (L : ℕ) :
       not_dvd_prod hs5 Nat.prime_three (by norm_num) (Nat.dvd_of_mod_eq_zero h)
     exact Finset.mem_filter.mpr
       ⟨Finset.mem_filter.mpr ⟨Finset.mem_Icc.mpr ⟨hpos, hle'⟩, hc2, hc3⟩, hmu⟩
+  -- The maps undo each other,
   · intro n hn
     obtain ⟨_, hmu⟩ := Finset.mem_filter.mp hn
     have hsqf : Squarefree n := ArithmeticFunction.moebius_ne_zero_iff_squarefree.mp hmu
@@ -455,6 +502,7 @@ private theorem moebius_side (L : ℕ) :
     have hsQ := Finset.mem_powerset.mp hsP
     show (∏ r ∈ s, r).primeFactors = s
     exact Nat.primeFactors_prod (fun r hr => (mem_wheels_below.mp (hsQ hr)).2.1)
+  -- and the terms agree: μ(n) = (−1)^(number of prime factors).
   · intro n hn
     obtain ⟨_, hmu⟩ := Finset.mem_filter.mp hn
     have hsqf : Squarefree n := ArithmeticFunction.moebius_ne_zero_iff_squarefree.mp hmu
@@ -476,10 +524,12 @@ private theorem split_side (p L : ℕ) (hp3 : 3 ≤ p) (hpL : p ≤ L) (hL5 : L 
     ∑ s ∈ (wheels_below (L + 1)).powerset, wt L s
       = ∑ s ∈ (wheels_below (p + 1)).powerset, wt L s
           - (L : ℝ) / 3 * prime_reciprocals p L := by
+  -- The wheels up to p are among the wheels up to L.
   have hsub : wheels_below (p + 1) ⊆ wheels_below (L + 1) := by
     intro r hr
     have h := mem_wheels_below.mp hr
     exact mem_wheels_below.mpr ⟨by omega, h.2⟩
+  -- Split the sets into those inside the wheels up to p and the rest.
   have hsplit := Finset.sum_filter_add_sum_filter_not ((wheels_below (L + 1)).powerset)
     (fun s => s ⊆ wheels_below (p + 1)) (wt L)
   have hA : (wheels_below (L + 1)).powerset.filter (fun s => s ⊆ wheels_below (p + 1))
@@ -504,6 +554,7 @@ private theorem split_side (p L : ℕ) (hp3 : 3 ≤ p) (hpL : p ≤ L) (hL5 : L 
           wt L s
         = ∑ s ∈ (wheels_below (L + 1)).powerset.filter
             (fun s => ¬ s ⊆ wheels_below (p + 1)), wt L s := by
+      -- The singletons {r} for primes r from p to L are among the rest,
       refine Finset.sum_subset ?_ ?_
       · intro s hs
         obtain ⟨r, hr, hrs⟩ := Finset.mem_image.mp hs
@@ -523,20 +574,24 @@ private theorem split_side (p L : ℕ) (hp3 : 3 ≤ p) (hpL : p ≤ L) (hL5 : L 
         · intro hsubW
           have h := mem_wheels_below.mp (hsubW (Finset.mem_singleton_self r))
           omega
+      -- and every other set of the rest has weight 0:
       · intro s hs hnot
         obtain ⟨hsP, hns⟩ := Finset.mem_filter.mp hs
         have hsQ := Finset.mem_powerset.mp hsP
+        -- it contains a wheel r above p,
         obtain ⟨r, hrs, hrW⟩ := Finset.not_subset.mp hns
         have hrQ := mem_wheels_below.mp (hsQ hrs)
         have hrp : p < r := by
           by_contra h
           exact hrW (mem_wheels_below.mpr ⟨by omega, hrQ.2⟩)
+        -- and it is not just {r},
         have hne : s ≠ {r} := by
           intro h
           apply hnot
           rw [h]
           exact Finset.mem_image.mpr
             ⟨r, Finset.mem_filter.mpr ⟨Finset.mem_Ioc.mpr ⟨hrp, by omega⟩, hrQ.2.1⟩, rfl⟩
+        -- so it has another member x ≥ 5,
         obtain ⟨x, hxs, hxr⟩ : ∃ x ∈ s, x ≠ r := by
           by_contra hall
           apply hne
@@ -552,6 +607,7 @@ private theorem split_side (p L : ℕ) (hp3 : 3 ≤ p) (hpL : p ≤ L) (hL5 : L 
             (mem_wheels_below.mp (hsQ (Finset.mem_of_mem_erase hy))).2.1.pos)
         have hxd : x ∣ ∏ y ∈ s.erase r, y := Finset.dvd_prod_of_mem (fun y => y) hxe
         have hxle : x ≤ ∏ y ∈ s.erase r, y := Nat.le_of_dvd hpos hxd
+        -- and its product is at least (p + 1) × 5 > L.
         have hbig : (p + 1) * 5 ≤ r * ∏ y ∈ s.erase r, y :=
           Nat.mul_le_mul (by omega) (hx5.trans hxle)
         have hgt : ¬ (∏ y ∈ s, y) ≤ L := by
@@ -561,6 +617,7 @@ private theorem split_side (p L : ℕ) (hp3 : 3 ≤ p) (hpL : p ≤ L) (hL5 : L 
         exact ite_eq_right hgt
     rw [← himg]
     exact Finset.sum_image (fun a _ b _ hab => Finset.singleton_injective hab)
+  -- The singletons together give minus L/3 times the prime reciprocals.
   have hU : ∑ r ∈ (Finset.Ioc p L).filter Nat.Prime, wt L {r}
       = -((L : ℝ) / 3 * prime_reciprocals p L) := by
     unfold prime_reciprocals
@@ -569,6 +626,7 @@ private theorem split_side (p L : ℕ) (hp3 : 3 ≤ p) (hpL : p ≤ L) (hL5 : L 
   rw [← hsplit, hA, hB, hU]
   ring
 
+/-- The claim `cycling_blocked_closed_form`. -/
 theorem cycling_blocked_closed_form_holds : cycling_blocked_closed_form := by
   intro p L hp3 hpL hL5
   -- the cycling-only count, written with the weights of the nonempty sets
@@ -587,6 +645,7 @@ theorem cycling_blocked_closed_form_holds : cycling_blocked_closed_form := by
     · simp only [ite_eq_left hc]
       ring
     · simp only [ite_eq_right hc, neg_zero]
+  -- The wheels below q are the wheels up to p that are below q.
   have hfil : ∀ q ∈ wheels_below (p + 1),
       wheels_below q = (wheels_below (p + 1)).filter (fun r => r < q) := by
     intro q hq
@@ -598,6 +657,7 @@ theorem cycling_blocked_closed_form_holds : cycling_blocked_closed_form := by
       exact ⟨⟨by omega, h2⟩, h1⟩
     · rintro ⟨⟨_, h2⟩, h1⟩
       exact ⟨h1, h2⟩
+  -- So the cycling-only count is minus the weights of the sets listed by their largest member,
   have hsum : cycling_blocked p L
       = ∑ q ∈ wheels_below (p + 1),
           ∑ D ∈ ((wheels_below (p + 1)).filter (fun r => r < q)).powerset,
@@ -606,26 +666,32 @@ theorem cycling_blocked_closed_form_holds : cycling_blocked_closed_form := by
     refine Finset.sum_congr rfl (fun q hq => ?_)
     rw [← hfil q hq]
     exact Finset.sum_congr rfl (fun D hD => hterm q hq D hD)
+  -- which is minus the weights of all nonempty sets of wheels up to p.
   have hms : ∑ q ∈ wheels_below (p + 1),
         ∑ D ∈ ((wheels_below (p + 1)).filter (fun r => r < q)).powerset,
           -wt L (insert q D)
       = ∑ s ∈ (wheels_below (p + 1)).powerset, -wt L s - -wt L ∅ :=
     max_split (fun s => -wt L s) (wheels_below (p + 1))
+  -- The empty set has weight L/3.
   have hempty : wt L ∅ = (L : ℝ) / 3 := by
     have hpe : ∏ r ∈ (∅ : Finset ℕ), r = 1 := Finset.prod_empty
     have h1L : (1 : ℕ) ≤ L := by omega
     unfold wt
     rw [hpe, ite_eq_left h1L, Finset.card_empty, pow_zero, Nat.cast_one]
     ring
+  -- So cycling_blocked = L/3 − the weights of all sets of wheels up to p.
   have h1 : cycling_blocked p L
       = (L : ℝ) / 3 - ∑ s ∈ (wheels_below (p + 1)).powerset, wt L s := by
     rw [hsum, hms, Finset.sum_neg_distrib, hempty]
     ring
+  -- The Möbius side and the split side
   have h2 := moebius_side L
   have h3 := split_side p L hp3 hpL hL5
+  -- give the weights of all sets of wheels up to p,
   have h4 : ∑ s ∈ (wheels_below (p + 1)).powerset, wt L s
       = (L : ℝ) / 3 * moebius_sum L + (L : ℝ) / 3 * prime_reciprocals p L := by
     linarith
+  -- and so the closed form.
   rw [h1, h4]
   ring
 
@@ -633,6 +699,7 @@ theorem cycling_blocked_closed_form_holds : cycling_blocked_closed_form := by
 cycling-only count. -/
 theorem twin_prediction_closed_form_step (h : cycling_blocked_closed_form) :
     twin_prediction_closed_form := by
+  -- Use the closed form with window length 4p + 4 (which lies between p and 5(p + 1)).
   intro p hp5
   unfold twin_prediction
   rw [h p (4 * p + 4) (by omega) (by omega) (by omega)]

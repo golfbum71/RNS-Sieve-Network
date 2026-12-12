@@ -15,11 +15,13 @@ node:
     converges, and for an admissible pattern the result is strictly positive.
     The exact surviving fraction equals the correction product times the naive
     independent-blocking guess.
+  key_step: "delta_bound_aux: once the wheel exceeds every offset the pattern covers exactly k positions, and the factor's distance from 1 is a polynomial gap ((p − 1)^k − p^(k−1)(p − k)) over (p − 1)^k, which is of size k²/p²; summable over primes, so the product converges, and with no factor 0 its value is positive."
 
 conclusions:
   - id: delta_bound
     declaration: RNS.SingularSeries.delta_bound
     summary: "Each correction factor differs from 1 by at most a constant over the wheel size squared."
+    plain: "For any pattern you choose, once the wheel is bigger than every offset, its correction factor differs from 1 by at most a fixed constant (depending only on the number of offsets) divided by the wheel size squared."
     imports: []
     imports_status: none  # no inputs beyond Mathlib and the Vocabulary
     justifications:
@@ -34,6 +36,7 @@ conclusions:
   - id: factor_multipliable
     declaration: RNS.SingularSeries.factor_multipliable
     summary: "The product of the correction factors over all primes converges."
+    plain: "For any pattern with at least one offset, multiplying the correction factors over all the primes converges to a finite value."
     imports: []
     imports_status: none  # no inputs beyond Mathlib and the Vocabulary
     justifications:
@@ -48,6 +51,7 @@ conclusions:
   - id: hardy_littlewood_constant_pos
     declaration: RNS.SingularSeries.hardy_littlewood_constant_pos
     summary: "For an admissible pattern the Hardy-Littlewood constant is strictly positive."
+    plain: "For any admissible pattern, the Hardy-Littlewood constant (that infinite product) is strictly bigger than 0."
     imports: []
     imports_status: none  # no inputs beyond Mathlib and the Vocabulary
     justifications:
@@ -62,6 +66,7 @@ conclusions:
   - id: local_density_factorization
     declaration: RNS.SingularSeries.local_density_factorization
     summary: "The surviving fraction of the cycle equals the correction product times the naive independent-blocking guess."
+    plain: "For an admissible pattern, the share of the cycle where it survives equals the product of its correction factors times the naive guess (each wheel blocking independently, as if the offsets were random)."
     imports: 
       - SurvivorCount.v1.general_survivor_count
     imports_status: identified  # every input is drawn as an edge
@@ -87,3 +92,9 @@ sources:
     type: "paper"
     url: "https://archive.ymsc.tsinghua.edu.cn/pacm_paperurl/20170108203038474495327"
     relationship: "defines the singular series whose convergence and positivity this node proves"
+
+# How the node was found and built (seeded from the commit log, 2026-12-12;
+# add changes of approach and dead ends by hand).
+history:
+  - date: "2026-11-03"
+    note: "Counting layer: SurvivorCount, SingularSeries, TwinConstant, Assemble"

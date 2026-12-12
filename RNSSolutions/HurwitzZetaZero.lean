@@ -44,22 +44,32 @@ open HurwitzZeta
 by π. -/
 private theorem odd_at_zero (a : UnitAddCircle) :
     hurwitzZetaOdd a 0 = sinZeta a 1 / (Real.pi : ℂ) := by
+  -- The functional equation needs 1 not to be a negative whole number.
   have hs : ∀ n : ℕ, (1 : ℂ) ≠ -(n : ℂ) := by
     intro n h
     have h2 : (1 : ℝ) = -(n : ℝ) := by simpa using congrArg Complex.re h
     have h3 : (0 : ℝ) ≤ n := Nat.cast_nonneg n
     linarith
+  -- Mathlib's functional equation for the odd part, at 1 − 0.
   have h := hurwitzZetaOdd_one_sub a hs
+  -- At s = 1: Γ(1) = 1, sin(π/2) = 1, and (2π)^(−1) = 1/(2π); simplify.
   rw [sub_self, Complex.cpow_neg_one, Complex.Gamma_one, mul_one, mul_one,
     Complex.sin_pi_div_two] at h
   rw [h, mul_inv, div_eq_mul_inv]
   ring
 
+/-- The claim `hurwitz_zeta_at_zero`, from `sin_zeta_at_one`. -/
 theorem hurwitz_zeta_at_zero_step (h_sin : sin_zeta_at_one) : hurwitz_zeta_at_zero := by
+  -- Take x with 0 < x ≤ 1.
   intro x hx0 hx1
+  -- π is not zero.
   have hπ : (Real.pi : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr Real.pi_ne_zero
+  -- The Hurwitz zeta is its even part plus its odd part.
   unfold HurwitzZeta.hurwitzZeta
+  -- The even part at 0 is −1/2 (except at the point 0 of the circle), and the odd part is sinZeta
+  -- at 1 over π.
   rw [hurwitzZetaEven_apply_zero, odd_at_zero]
+  -- Two cases: x < 1 or x = 1.
   rcases hx1.lt_or_eq with hlt | rfl
   · -- `0 < x < 1`: not the point 0 of the circle
     have hne : (x : UnitAddCircle) ≠ 0 := by
@@ -72,6 +82,7 @@ theorem hurwitz_zeta_at_zero_step (h_sin : sin_zeta_at_one) : hurwitz_zeta_at_ze
       · have : (1 : ℝ) ≤ n := Nat.one_le_cast.mpr hpos
         linarith
     simp only [hne, ↓reduceIte]
+    -- sinZeta at 1 is π(1/2 − x), so the odd part is 1/2 − x.
     rw [h_sin x hx0 hlt, zero_add]
     exact mul_div_cancel_left₀ _ hπ
   · -- `x = 1`: the point 0 of the circle, where `sinZeta` vanishes
@@ -109,12 +120,18 @@ private theorem one_sub_exp (t : ℝ) :
     rw [Real.cos_sub_pi_div_two, Real.sin_sub_pi_div_two, Real.sin_two_mul]
     ring
 
+/-- The claim `sawtooth_partial_sums`. -/
 theorem sawtooth_partial_sums_holds : sawtooth_partial_sums := by
+  -- Take x strictly between 0 and 1.
   intro x hx0 hx1
+  -- πx lies strictly between 0 and π,
   have hπx0 : 0 < Real.pi * x := mul_pos Real.pi_pos hx0
   have hπx1 : Real.pi * x < Real.pi := mul_lt_of_lt_one_right Real.pi_pos hx1
+  -- so sin(πx) > 0.
   have hsin : 0 < Real.sin (Real.pi * x) := Real.sin_pos_of_pos_of_lt_pi hπx0 hπx1
+  -- Let w = e^(2πix).
   obtain ⟨w, hw⟩ : ∃ w : ℂ, w = Complex.exp (↑(2 * (Real.pi * x)) * Complex.I) := ⟨_, rfl⟩
+  -- w is on the unit circle.
   have hwn1 : ‖w‖ = 1 := by
     rw [hw]
     exact Complex.norm_exp_ofReal_mul_I _
@@ -125,6 +142,7 @@ theorem sawtooth_partial_sums_holds : sawtooth_partial_sums := by
     rw [Real.cos_two_mul]
     nlinarith [Real.sin_sq_add_cos_sq (Real.pi * x), pow_pos hsin 2]
   have hslit : 1 - w ∈ Complex.slitPlane := Complex.mem_slitPlane_iff.mpr (Or.inl hre)
+  -- w is not 1.
   have hw1 : w ≠ 1 := by
     intro h
     rw [h, sub_self] at hre
@@ -139,11 +157,13 @@ theorem sawtooth_partial_sums_holds : sawtooth_partial_sums := by
     gcongr
     calc ‖w ^ n - 1‖ ≤ ‖w ^ n‖ + ‖(1 : ℂ)‖ := norm_sub_le _ _
       _ = 2 := by rw [norm_pow, hwn1, one_pow, norm_one]; norm_num
+  -- 1/(i + 1) decreases.
   have hfa : Antitone (fun i : ℕ => 1 / ((i : ℝ) + 1)) := by
     intro a b hab
     have : (a : ℝ) ≤ b := Nat.cast_le.mpr hab
     dsimp only
     gcongr
+  -- Dirichlet's test: the series converges to some limit l.
   have hcs := Antitone.cauchySeq_series_mul_of_tendsto_zero_of_bounded
     (f := fun i : ℕ => 1 / ((i : ℝ) + 1)) (z := fun i : ℕ => w ^ (i + 1)) hfa
     tendsto_one_div_add_atTop_nhds_zero_nat hb
@@ -185,15 +205,18 @@ theorem sawtooth_partial_sums_holds : sawtooth_partial_sums := by
     have h2 := hc.tendsto
     simp only [Complex.ofReal_one, one_mul] at h2
     exact h2.mono_left nhdsWithin_le_nhds
+  -- So l = −log(1 − w).
   have hl_eq : l = -Complex.log (1 - w) := tendsto_nhds_unique (habel.congr' heq) hcont
   -- the imaginary part
   have harg : Complex.arg (1 - w) = Real.pi * x - Real.pi / 2 := by
     rw [hw, one_sub_exp (Real.pi * x)]
     have hr2 : 0 < 2 * Real.sin (Real.pi * x) := by linarith
     exact Complex.arg_mul_cos_add_sin_mul_I hr2 ⟨by linarith [Real.pi_pos], by linarith [Real.pi_pos]⟩
+  -- Its imaginary part is −(πx − π/2) = π(1/2 − x).
   have hval : l.im = Real.pi * (1 / 2 - x) := by
     rw [hl_eq, Complex.neg_im, Complex.log_im, harg]
     ring
+  -- Each term's imaginary part is sin(2πxi)/i.
   have hgi : ∀ i : ℕ, (logTerm w i).im = Real.sin (2 * Real.pi * x * i) / i := by
     intro i
     have e : w ^ i = Complex.exp (↑(2 * Real.pi * x * i) * Complex.I) := by
@@ -203,20 +226,26 @@ theorem sawtooth_partial_sums_holds : sawtooth_partial_sums := by
       ring
     unfold logTerm
     rw [e, ← Complex.ofReal_natCast, Complex.div_ofReal_im, Complex.exp_ofReal_mul_I_im]
+  -- Take imaginary parts of the convergent series,
   have him := (Complex.continuous_im.tendsto l).comp hg
   rw [hval] at him
+  -- and match the partial sums term by term.
   refine him.congr (fun N => ?_)
   rw [Function.comp_apply, Complex.im_sum]
   exact Finset.sum_congr rfl (fun i _ => hgi i)
 
+/-- The claim `sin_zeta_at_one`, from `sin_zeta_at_one_eq_series` and the sawtooth limit above. -/
 theorem sin_zeta_at_one_step (h_series : sin_zeta_at_one_eq_series) : sin_zeta_at_one := by
   intro x hx0 hx1
+  -- The real partial sums tend to π(1/2 − x).
   have hr := sawtooth_partial_sums_holds x hx0 hx1
+  -- So do the same sums viewed as complex numbers.
   have hc : Filter.Tendsto
       (fun N : ℕ => ∑ n ∈ Finset.range N, (Real.sin (2 * Real.pi * x * n) : ℂ) / (n : ℂ))
       Filter.atTop (nhds ((Real.pi * (1 / 2 - x) : ℝ) : ℂ)) := by
     refine ((Complex.continuous_ofReal.tendsto _).comp hr).congr (fun N => ?_)
     simp only [Function.comp_apply, Complex.ofReal_sum, Complex.ofReal_div, Complex.ofReal_natCast]
+  -- Two limits of the same sequence agree.
   rw [tendsto_nhds_unique (h_series x hx0 hx1) hc]
   push_cast
   ring
@@ -245,16 +274,19 @@ private theorem partial_sums_tendsto_integral {f : ℕ → ℂ} (hf : f 0 = 0) {
     (hO : (fun n ↦ ∑ k ∈ Icc 1 n, f k) =O[atTop] fun n ↦ (n : ℝ) ^ r) :
     Tendsto (fun n : ℕ ↦ ∑ k ∈ Icc 0 n, f k * (k : ℂ) ^ (-s)) atTop
       (𝓝 (s * ∫ t in Set.Ioi (1 : ℝ), (∑ k ∈ Icc 1 ⌊t⌋₊, f k) * t ^ (-(s + 1)))) := by
+  -- (The exponent conditions Mathlib's Abel summation needs.)
   have h₁ : (-s - 1).re + r < -1 := by
     rwa [sub_re, one_re, neg_re, neg_sub_left, neg_add_lt_iff_lt_add, add_neg_cancel_comm]
   have h₂ : s ≠ 0 := ne_zero_of_re_pos (hr.trans_lt hs)
   have h₃ (t : ℝ) (ht : t ∈ Set.Ici 1) : DifferentiableAt ℝ (fun x : ℝ ↦ (x : ℂ) ^ (-s)) t :=
     differentiableAt_id.ofReal_cpow_const (-s) (zero_lt_one.trans_le ht).ne'
+  -- The coefficient sums from 0 and from 1 agree (the coefficient at 0 is 0).
   have h₄ : ∀ n, ∑ k ∈ Icc 0 n, f k = ∑ k ∈ Icc 1 n, f k := fun n ↦ by
     rw [← insert_Icc_add_one_left_eq_Icc n.zero_le, sum_insert (by aesop), hf, zero_add, zero_add]
   simp_rw [← h₄] at hO
   rw [← integral_const_mul]
   simp_rw [mul_comm (f _)]
+  -- Apply Mathlib's Abel summation and match the pieces.
   convert
     tendsto_sum_mul_atTop_nhds_one_sub_integral₀ (f := fun x ↦ (x : ℂ) ^ (-s)) (l := 0) ?_ hf h₃ ?_
       ?_ ?_ (integrableAtFilter_rpow_atTop_iff.mpr h₁)
@@ -287,22 +319,27 @@ private theorem pow_exp_im (x : ℝ) (m : ℕ) :
 /-- For `0 < x < 1` the partial sums of `sin(2π k x)` are bounded. -/
 private theorem sin_partial_bound (x : ℝ) (hx0 : 0 < x) (hx1 : x < 1) :
     ∃ B : ℝ, ∀ n : ℕ, ‖∑ k ∈ Icc 1 n, ((Real.sin (2 * Real.pi * x * k) : ℝ) : ℂ)‖ ≤ B := by
+  -- πx lies strictly between 0 and π, so sin(πx) > 0.
   have hπx0 : 0 < Real.pi * x := mul_pos Real.pi_pos hx0
   have hπx1 : Real.pi * x < Real.pi := mul_lt_of_lt_one_right Real.pi_pos hx1
   have hsin : 0 < Real.sin (Real.pi * x) := Real.sin_pos_of_pos_of_lt_pi hπx0 hπx1
+  -- Let w = e^(2πix), on the unit circle,
   obtain ⟨w, hw⟩ : ∃ w : ℂ, w = Complex.exp (↑(2 * (Real.pi * x)) * Complex.I) := ⟨_, rfl⟩
   have hwn1 : ‖w‖ = 1 := by
     rw [hw]
     exact Complex.norm_exp_ofReal_mul_I _
+  -- with 1 − w in the right half plane,
   have hre : 0 < (1 - w).re := by
     rw [hw]
     simp only [Complex.sub_re, Complex.one_re, Complex.exp_ofReal_mul_I_re]
     rw [Real.cos_two_mul]
     nlinarith [Real.sin_sq_add_cos_sq (Real.pi * x), pow_pos hsin 2]
+  -- so w ≠ 1.
   have hw1 : w ≠ 1 := by
     intro h
     rw [h, sub_self] at hre
     simp at hre
+  -- The partial sums of w^(i+1) are bounded by 2/|w − 1| (geometric sum).
   have hb : ∀ n, ‖∑ i ∈ range n, w ^ (i + 1)‖ ≤ 2 / ‖w - 1‖ := by
     intro n
     have he : ∑ i ∈ range n, w ^ (i + 1) = w * ((w ^ n - 1) / (w - 1)) := by
@@ -312,6 +349,7 @@ private theorem sin_partial_bound (x : ℝ) (hx0 : 0 < x) (hx1 : x < 1) :
     gcongr
     calc ‖w ^ n - 1‖ ≤ ‖w ^ n‖ + ‖(1 : ℂ)‖ := norm_sub_le _ _
       _ = 2 := by rw [norm_pow, hwn1, one_pow, norm_one]; norm_num
+  -- The partial sums of sin(2πkx) are the imaginary parts of those.
   have key : ∀ n : ℕ, ∑ k ∈ Icc 1 n, ((Real.sin (2 * Real.pi * x * k) : ℝ) : ℂ)
       = (((∑ i ∈ range n, w ^ (i + 1)).im : ℝ) : ℂ) := by
     intro n
@@ -320,6 +358,7 @@ private theorem sin_partial_bound (x : ℝ) (hx0 : 0 < x) (hx1 : x < 1) :
     | succ n ih =>
       rw [Finset.sum_Icc_succ_top (by omega : 1 ≤ n + 1), ih, Finset.sum_range_succ,
         Complex.add_im, Complex.ofReal_add, hw, pow_exp_im]
+  -- So they are bounded by the same constant.
   refine ⟨2 / ‖w - 1‖, fun n => ?_⟩
   rw [key, Complex.norm_real, Real.norm_eq_abs]
   exact (Complex.abs_im_le_norm _).trans (hb n)
@@ -328,9 +367,12 @@ theorem sin_zeta_at_one_eq_series_holds : sin_zeta_at_one_eq_series := by
   intro x hx0 hx1
   -- the coefficients and their partial-sum function
   set a : ℕ → ℂ := fun n => ((Real.sin (2 * Real.pi * x * n) : ℝ) : ℂ) with ha_def
+  -- The coefficient at 0 is 0.
   have ha0 : a 0 = 0 := by simp [ha_def]
+  -- The partial sums are bounded by some B ≥ 0,
   obtain ⟨B, hB⟩ := sin_partial_bound x hx0 hx1
   have hB0 : 0 ≤ B := (norm_nonneg _).trans (hB 0)
+  -- so they are O(n^0).
   have hO : (fun n ↦ ∑ k ∈ Icc 1 n, a k) =O[atTop] fun n ↦ (n : ℝ) ^ (0 : ℝ) := by
     refine IsBigO.of_bound B (Eventually.of_forall fun n => ?_)
     rw [Real.rpow_zero, norm_one, mul_one]
@@ -340,12 +382,15 @@ theorem sin_zeta_at_one_eq_series_holds : sin_zeta_at_one_eq_series := by
   simp only [Complex.cpow_neg_one] at hA
   -- `G(s) = ∫₁^∞ A(t) t^(-s-1) dt`, continuous as `s` falls to 1
   set A : ℝ → ℂ := fun t => ∑ k ∈ Icc 1 ⌊t⌋₊, a k with hA_def
+  -- A is measurable,
   have hAmeas : Measurable A := by
     rw [hA_def]
     exact (measurable_from_nat (f := fun n : ℕ => ∑ k ∈ Icc 1 n, a k)).comp Nat.measurable_floor
+  -- and bounded by B.
   have hAbound : ∀ t : ℝ, ‖A t‖ ≤ B := fun t => hB _
   have hGcont : ContinuousWithinAt
       (fun σ : ℝ => ∫ t in Set.Ioi (1 : ℝ), A t * (t : ℂ) ^ (-((σ : ℂ) + 1))) (Set.Ici 1) 1 := by
+    -- Dominated convergence with the bound B t^(−2).
     refine continuousWithinAt_of_dominated (bound := fun t : ℝ => B * t ^ (-2 : ℝ)) ?_ ?_ ?_ ?_
     · refine Eventually.of_forall fun σ => hAmeas.aestronglyMeasurable.mul ?_
       refine ContinuousOn.aestronglyMeasurable (fun t ht => ?_) measurableSet_Ioi
@@ -378,12 +423,14 @@ theorem sin_zeta_at_one_eq_series_holds : sin_zeta_at_one_eq_series := by
     rw [← hsum.LSeries_eq]
     exact LSeries_eq_mul_integral a le_rfl (by simp; linarith) hsum.LSeriesSummable hO
   -- let `s` fall to 1
+  -- sinZeta is continuous (entire), so its values tend to sinZeta at 1.
   have hlim1 : Tendsto (fun σ : ℝ => HurwitzZeta.sinZeta (x : UnitAddCircle) σ) (𝓝[>] 1)
       (𝓝 (HurwitzZeta.sinZeta (x : UnitAddCircle) 1)) := by
     have h := ((HurwitzZeta.differentiableAt_sinZeta (x : UnitAddCircle)).continuous.tendsto
       ((1 : ℝ) : ℂ)).comp (Complex.continuous_ofReal.tendsto (1 : ℝ))
     simp only [Complex.ofReal_one] at h
     exact h.mono_left nhdsWithin_le_nhds
+  -- s × G(s) tends to 1 × G(1).
   have hlim2 : Tendsto (fun σ : ℝ => (σ : ℂ) * ∫ t in Set.Ioi (1 : ℝ), A t * (t : ℂ) ^ (-((σ : ℂ) + 1)))
       (𝓝[>] 1) (𝓝 ((1 : ℂ) * ∫ t in Set.Ioi (1 : ℝ), A t * (t : ℂ) ^ (-((1 : ℂ) + 1)))) := by
     have h1 : Tendsto (fun σ : ℝ => (σ : ℂ)) (𝓝[>] 1) (𝓝 ((1 : ℝ) : ℂ)) :=
@@ -392,6 +439,7 @@ theorem sin_zeta_at_one_eq_series_holds : sin_zeta_at_one_eq_series := by
     have h3 := h1.mul h2
     simp only [Complex.ofReal_one] at h3
     exact h3
+  -- So sinZeta at 1 = G(1) (the two limits agree on s > 1).
   have hval : HurwitzZeta.sinZeta (x : UnitAddCircle) 1
       = (1 : ℂ) * ∫ t in Set.Ioi (1 : ℝ), A t * (t : ℂ) ^ (-((1 : ℂ) + 1)) := by
     refine tendsto_nhds_unique hlim1 (hlim2.congr' ?_)
@@ -406,9 +454,11 @@ theorem sin_zeta_at_one_eq_series_holds : sin_zeta_at_one_eq_series := by
 
 end edge
 
+/-- The claim `sin_zeta_at_one`, proved outright by plugging in the claims above. -/
 theorem sin_zeta_at_one_holds : sin_zeta_at_one :=
   sin_zeta_at_one_step sin_zeta_at_one_eq_series_holds
 
+/-- The claim `hurwitz_zeta_at_zero`, proved outright by plugging in the claims above. -/
 theorem hurwitz_zeta_at_zero_holds : hurwitz_zeta_at_zero :=
   hurwitz_zeta_at_zero_step sin_zeta_at_one_holds
 

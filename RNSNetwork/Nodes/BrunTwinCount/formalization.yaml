@@ -15,11 +15,13 @@ node:
     times m plus 2 number N times twin_rho divided by d, off by at most twin_rho, where twin_rho is one
     for the wheel at 2 and two for each other wheel, multiplied together. One cycle at a time, with the
     Chinese Remainder Theorem splitting a cycle into the wheels.
+  key_step: "count_bound_real: a condition that repeats with the cycle d holds N/d full cycles' worth of times plus at most one partial cycle; one cycle's count is the number of roots of x(x + 2) on the cycle, which multiplies over the prime wheels by the Chinese Remainder Theorem (1 at 2, 2 elsewhere)."
 conclusions:
 - id: twin_multiples_count
   declaration: RNS.BrunTwinCount.twin_multiples_count
   summary: Up to N, the twin multiples of a product of distinct prime wheels number N times twin_rho
     over the product, off by at most twin_rho.
+  plain: "For a product of different prime wheels, the positions m up to N where the product divides m × (m + 2) number N times (the number of twin roots) divided by the product, off by at most the number of twin roots."
   imports: []
   imports_status: none
   justifications:
@@ -35,6 +37,7 @@ conclusions:
   summary: Up to N, the positions m where a product of distinct prime wheels divides m (m + c) number
     N times shift_rho over the product, off by at most shift_rho (one root for a wheel dividing c, two
     otherwise).
+  plain: "The same for m × (m + c) with any shift c: the count is N times (the number of roots) over the product, off by at most the number of roots (one root for a wheel dividing c, two otherwise)."
   imports: []
   imports_status: none
   justifications:
@@ -48,3 +51,19 @@ conclusions:
 sources:
 - title: Brun sieve (Wikipedia)
   url: https://en.wikipedia.org/wiki/Brun_sieve
+
+# How the node was found and built (seeded from the commit log, 2026-12-12;
+# add changes of approach and dead ends by hand).
+history:
+  - date: "2026-11-06"
+    note: "BrunTwinCount: twin multiples count, Brun stage 2 (draft)"
+  - date: "2026-11-06"
+    note: "BrunTwinCount: fix omega hypotheses, field_simp, ZMod 2 case"
+  - date: "2026-11-06"
+    note: "BrunTwinCount: beta-reduce goals before omega"
+  - date: "2026-11-06"
+    note: "BrunTwinCount built clean (Brun stage 2); docs and graph"
+  - date: "2026-11-09"
+    note: "SelbergTwinRails: prime pairs at any gap and Goldbach pairs (draft); BrunTwinCount: multiples count at any shift"
+  - date: "2026-11-09"
+    note: "SelbergTwinRails: prime pairs at any gap and Goldbach pairs, built clean (standard axioms); BrunTwinCount: multiples count at any shift"

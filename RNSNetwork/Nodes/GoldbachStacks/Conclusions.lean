@@ -63,20 +63,33 @@ def frontier_ahead : Prop :=
     ∀ T, 2 ≤ T → T ≤ h' →
       ∃ a b, is_stack a ∧ is_stack b ∧ a ≤ h ∧ b ≤ h ∧ a + b = T
 
-/-- **Odd primes are enough.** The usual Goldbach conjecture holds exactly
+/-- In plain words: Every even number above 2 is a sum of two primes exactly when every even number
+from 6 on is a sum of two odd primes.
+
+**Odd primes are enough.** The usual Goldbach conjecture holds exactly
 when every even number from 6 on is a sum of two odd primes. -/
 def goldbach_iff_odd_goldbach : Prop := goldbach ↔ odd_goldbach
 
-/-- **Stacks never leave a gap exactly under Goldbach.** Every target from 2
+/-- In plain words: Every target height from 2 on can be built from two prime stacks (a stack of
+height h stands for the odd prime 2h + 1) exactly when every even number from 6 on is a sum of
+two odd primes.
+
+**Stacks never leave a gap exactly under Goldbach.** Every target from 2
 on is built from two stacks exactly when every even number from 6 on is a sum
 of two odd primes. -/
 def no_gap_iff_odd_goldbach : Prop := no_gap ↔ odd_goldbach
 
-/-- **The frontier form.** The frontier staying ahead of every new stack is
+/-- In plain words: The building frontier always stays ahead of each new stack exactly when the
+stacks never leave a target unbuilt.
+
+**The frontier form.** The frontier staying ahead of every new stack is
 the same as the stacks never leaving a gap. -/
 def frontier_ahead_iff_no_gap : Prop := frontier_ahead ↔ no_gap
 
-/-- **The frontier form is Goldbach's conjecture.** The frontier staying
+/-- In plain words: The building frontier always stays ahead of each new stack exactly when
+Goldbach's conjecture holds.
+
+**The frontier form is Goldbach's conjecture.** The frontier staying
 ahead of every new stack holds exactly when every even number above 2 is a
 sum of two primes. -/
 def frontier_ahead_iff_goldbach : Prop := frontier_ahead ↔ goldbach
@@ -93,13 +106,19 @@ unbuilt. -/
 
 namespace RNS.GoldbachStacks
 
-/-- **The wheel of size 3.** Every stack taller than 1 has a height leaving
+/-- In plain words: Every prime stack taller than 1 has a height leaving remainder 0 or 2 on
+division by 3, never 1 (otherwise 2h + 1 would be a multiple of 3).
+
+**The wheel of size 3.** Every stack taller than 1 has a height leaving
 remainder 0 or 2 on division by 3, never 1 (remainder 1 would make its prime a
 multiple of 3). -/
 def stack_mod_three : Prop :=
   ∀ h : ℕ, is_stack h → 2 ≤ h → h % 3 ≠ 1
 
-/-- **No single wheel forces a gap.** For every prime `q` and every remainder
+/-- In plain words: On any single prime wheel, the heights whose stacks survive the wheel, taken in
+pairs, reach every position, so no single wheel can leave a target unbuilt.
+
+**No single wheel forces a gap.** For every prime `q` and every remainder
 `r` modulo `q`, there are two heights `a` and `b` modulo `q` whose stacks
 survive the wheel of size `q` (twice the height plus 1 is not a multiple of
 `q`) and whose sum leaves remainder `r`. -/
@@ -118,7 +137,11 @@ the Chinese Remainder Theorem gives one pair for the whole cycle. -/
 
 namespace RNS.GoldbachStacks
 
-/-- **No combined cycle forces a gap.** For every bound and every target
+/-- In plain words: For the combined cycle of all the wheels below any bound you pick, every target
+position is the sum of two positions whose stacks survive every one of those wheels, so no
+finite set of wheels can leave a gap.
+
+**No combined cycle forces a gap.** For every bound and every target
 position `r` of the combined cycle of the wheels below that bound, there are
 two positions `a` and `b` of the cycle whose stacks survive every one of those
 wheels (on each wheel, twice the height plus 1 is not on the blocked
@@ -153,11 +176,18 @@ def window_no_gap : Prop :=
     ∀ p : ℕ, p.Prime → p * p ≤ 2 * T + 1 →
       (p ∣ 2 * a + 1 → p = 2 * a + 1) ∧ (p ∣ 2 * b + 1 → p = 2 * b + 1)
 
-/-- **The window is exactly the stack picture.** The window statement holds
+/-- In plain words: The window statement (every target is two heights whose stacks survive every
+wheel up to the square root of twice the target plus 1) holds exactly when the stacks never
+leave a gap; the window statement itself is open and not claimed.
+
+**The window is exactly the stack picture.** The window statement holds
 exactly when the stacks never leave a gap. -/
 def window_no_gap_iff_no_gap : Prop := window_no_gap ↔ no_gap
 
-/-- **The window is exactly Goldbach's conjecture.** The window statement
+/-- In plain words: The window statement holds exactly when Goldbach's conjecture holds; the window
+statement itself is open and not claimed.
+
+**The window is exactly Goldbach's conjecture.** The window statement
 holds exactly when every even number above 2 is a sum of two primes. -/
 def window_no_gap_iff_goldbach : Prop := window_no_gap ↔ goldbach
 
@@ -182,23 +212,35 @@ namespace RNS.GoldbachStacks
 `h` plus the height of a stack no taller than `h`. -/
 def layer (h T : ℕ) : Prop := ∃ b, is_stack b ∧ b ≤ h ∧ h + b = T
 
-/-- **The span of a layer.** Every target in the layer of height `h` lies from
+/-- In plain words: The layer of a stack of height h (h plus each stack no taller than it) runs from
+h + 1 up to 2h.
+
+**The span of a layer.** Every target in the layer of height `h` lies from
 one above `h` up to twice `h`. -/
 def layer_span : Prop := ∀ h T : ℕ, layer h T → h + 1 ≤ T ∧ T ≤ 2 * h
 
-/-- **Every target has a stack in its window.** For every target `T` from 2 on
+/-- In plain words: Every target from 2 on lies in the span of some stack's layer: there is a stack
+between half the target and one less than it (Bertrand's postulate).
+
+**Every target has a stack in its window.** For every target `T` from 2 on
 there is a stack whose layer spans `T`: its height is at most one less than
 `T` and at least half of `T`. -/
 def window_has_stack : Prop :=
   ∀ T : ℕ, 2 ≤ T → ∃ h, is_stack h ∧ h + 1 ≤ T ∧ T ≤ 2 * h
 
-/-- **The shift law.** A layer slid over by the difference in height lies
+/-- In plain words: A layer slid over by the difference in heights lies inside every later layer.
+
+**The shift law.** A layer slid over by the difference in height lies
 inside every later layer: if `T` is in the layer of `h` and `h'` is at least
 `h`, then `T` plus the difference is in the layer of `h'`. -/
 def layer_shift : Prop :=
   ∀ h h' T : ℕ, h ≤ h' → layer h T → layer h' (T + (h' - h))
 
-/-- **The next layer.** For two stacks in a row (no stack between them), every
+/-- In plain words: For two stacks in a row, every target of the later layer is either the new top
+mark (twice the later height) or a target of the earlier layer slid over by the difference in
+heights.
+
+**The next layer.** For two stacks in a row (no stack between them), every
 target in the later layer is either the new mark, twice the later height, or a
 target of the earlier layer slid over by the difference in height. With the
 shift law, the later layer is exactly the earlier one slid over plus the new
@@ -212,11 +254,17 @@ def layer_next : Prop :=
 conjecture).** Every target from 2 on is in the layer of some stack. -/
 def layers_cover : Prop := ∀ T : ℕ, 2 ≤ T → ∃ h, is_stack h ∧ layer h T
 
-/-- **The cover is the stack picture.** The layers cover every target exactly
+/-- In plain words: The layers together cover every target from 2 on exactly when the stacks never
+leave a gap.
+
+**The cover is the stack picture.** The layers cover every target exactly
 when the stacks never leave a gap. -/
 def layers_cover_iff_no_gap : Prop := layers_cover ↔ no_gap
 
-/-- **The cover is Goldbach's conjecture.** The layers cover every target
+/-- In plain words: The layers cover every target from 2 on exactly when Goldbach's conjecture
+holds; the cover itself is open and not claimed.
+
+**The cover is Goldbach's conjecture.** The layers cover every target
 exactly when every even number above 2 is a sum of two primes. -/
 def layers_cover_iff_goldbach : Prop := layers_cover ↔ goldbach
 
@@ -236,7 +284,11 @@ wheel divides the even number, and share no tooth otherwise. -/
 
 namespace RNS.GoldbachStacks
 
-/-- **The rail rule.** Two primes from 5 on that add to twice a stack count:
+/-- In plain words: Two primes from 5 on that add to twice a stack count N are both on the 6n + 1
+rail when N leaves remainder 1 on division by 3, both on the 6n − 1 rail when it leaves 2, and
+on different rails when it leaves 0.
+
+**The rail rule.** Two primes from 5 on that add to twice a stack count:
 when the stack count leaves remainder 1 on division by 3 both are on the 6n+1
 rail; remainder 2, both on the 6n−1 rail (remainder 5 on division by 6);
 remainder 0, one on each rail. -/
@@ -246,7 +298,10 @@ def rail_rule : Prop :=
     (N % 3 = 2 → p % 6 = 5 ∧ q % 6 = 5) ∧
     (N % 3 = 0 → (p % 6 = 1 ∧ q % 6 = 5) ∨ (p % 6 = 5 ∧ q % 6 = 1))
 
-/-- **The distance rule.** If a stack count minus a distance and the stack
+/-- In plain words: When N − k and N + k are both primes from 5 on, the distance k is a multiple of
+3 exactly when N is not.
+
+**The distance rule.** If a stack count minus a distance and the stack
 count plus that distance are both primes from 5 on, the distance is a multiple
 of 3 when the stack count is not, and is not a multiple of 3 when the stack
 count is. -/
@@ -270,7 +325,10 @@ def risingFrom : ℕ → List ℕ → Prop
   | _, [] => True
   | a, b :: t => a ≤ b ∧ risingFrom b t
 
-/-- **The reach rule.** Starting from a number and rising through a list, the
+/-- In plain words: Rising from a number through a list, the start plus the gaps along the way is
+the last number reached, so the reach of a fill is the prime gaps added up.
+
+**The reach rule.** Starting from a number and rising through a list, the
 start plus the gaps along the way is the last number reached. Applied to a
 stack count and the primes that arrive until a layer lands on it (the shifts),
 the reach (the filling prime minus the stack count) is the prime gaps added up
@@ -278,14 +336,20 @@ over the shifts. -/
 def reach_is_gap_sum : Prop :=
   ∀ (a : ℕ) (l : List ℕ), risingFrom a l → a + gapsFrom a l = lastFrom a l
 
-/-- **The two combs coincide exactly when the wheel divides.** For a wheel `w`
+/-- In plain words: A wheel's comb counted up from 0 and its comb counted back from an even number
+pick out the same split points exactly when the wheel divides the even number.
+
+**The two combs coincide exactly when the wheel divides.** For a wheel `w`
 and an even number `T` (any number works), "a multiple of the wheel counted from
 0" and "a multiple counted back from `T`" pick out the same split points from 0
 to `T` exactly when the wheel divides `T`. -/
 def combs_coincide_iff : Prop :=
   ∀ w T : ℕ, (∀ x, x ≤ T → (w ∣ x ↔ w ∣ T - x)) ↔ w ∣ T
 
-/-- **Otherwise the two combs share no tooth.** When the wheel does not divide
+/-- In plain words: When the wheel does not divide the even number, its two combs share no split
+point.
+
+**Otherwise the two combs share no tooth.** When the wheel does not divide
 `T`, no split point is a multiple counted from 0 and also a multiple counted back
 from `T`. -/
 def combs_apart : Prop :=

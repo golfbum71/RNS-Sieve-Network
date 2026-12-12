@@ -6,6 +6,8 @@
 
 Each named survivor bound implies its conjecture; Oppermann's conjecture implies both Andrica's and Legendre's, giving Legendre two independent routes.
 
+**Key step:** A composite number below (m + 1)² always has a prime factor at most m, so any number in the window that escapes every prime up to m must be prime; each bound on survivors therefore turns straight into a prime in the window.
+
 ## Published sources
 
 Published work this node rests on or relates to; each entry says how.
@@ -35,10 +37,15 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="legendre_of_jacobsthal"></a>
 ### `legendre_of_jacobsthal`
 
+**In plain words:** If every run of numbers of the survivor-bound length just above n² contains one that no prime up to n divides, then there is always a prime between n² and (n + 1)².
+
 The survivor bound gives Legendre's conjecture.
 
 ```lean
-/-- **The survivor bound gives Legendre.** -/
+/-- In plain words: If every run of numbers of the survivor-bound length just above n² contains one
+that no prime up to n divides, then there is always a prime between n² and (n + 1)².
+
+**The survivor bound gives Legendre.** -/
 def legendre_of_jacobsthal : Prop :=
   (∀ n, 1 ≤ n → jacobsthal_bound_holds n) → legendre_conjecture
 ```
@@ -57,10 +64,16 @@ def legendre_of_jacobsthal : Prop :=
 <a id="brocard_of_four_survivors"></a>
 ### `brocard_of_four_survivors`
 
+**In plain words:** If the four-survivor bound holds (at least four numbers in the stretch of length 4p + 4 above p² escape every prime up to p), then at least four primes lie between the squares of any two consecutive primes from 3 on.
+
 The four-survivor bound gives Brocard's conjecture.
 
 ```lean
-/-- **The four-survivor bound gives Brocard.** -/
+/-- In plain words: If the four-survivor bound holds (at least four numbers in the stretch of length
+4p + 4 above p² escape every prime up to p), then at least four primes lie between the squares
+of any two consecutive primes from 3 on.
+
+**The four-survivor bound gives Brocard.** -/
 def brocard_of_four_survivors : Prop :=
   (∀ p, p.Prime → 3 ≤ p → four_survivors_bound_holds p) → brocard_conjecture
 ```
@@ -79,10 +92,15 @@ def brocard_of_four_survivors : Prop :=
 <a id="oppermann_of_bound"></a>
 ### `oppermann_of_bound`
 
+**In plain words:** If the two-sided survivor bound holds, then for every n ≥ 2 there is a prime between n² − n and n², and another between n² and n² + n.
+
 The two-sided survivor bound gives Oppermann's conjecture.
 
 ```lean
-/-- **The two-sided survivor bound gives Oppermann.** -/
+/-- In plain words: If the two-sided survivor bound holds, then for every n ≥ 2 there is a prime
+between n² − n and n², and another between n² and n² + n.
+
+**The two-sided survivor bound gives Oppermann.** -/
 def oppermann_of_bound : Prop :=
   (∀ n, 2 ≤ n → oppermann_bound_holds n) → oppermann_conjecture
 ```
@@ -101,10 +119,15 @@ def oppermann_of_bound : Prop :=
 <a id="andrica_of_oppermann"></a>
 ### `andrica_of_oppermann`
 
+**In plain words:** If Oppermann's conjecture holds, then the square roots of any two consecutive primes differ by less than 1.
+
 Oppermann's conjecture gives Andrica's.
 
 ```lean
-/-- **Oppermann gives Andrica.** -/
+/-- In plain words: If Oppermann's conjecture holds, then the square roots of any two consecutive
+primes differ by less than 1.
+
+**Oppermann gives Andrica.** -/
 def andrica_of_oppermann : Prop :=
   oppermann_conjecture → andrica_conjecture
 ```
@@ -123,10 +146,15 @@ def andrica_of_oppermann : Prop :=
 <a id="legendre_of_oppermann"></a>
 ### `legendre_of_oppermann`
 
+**In plain words:** If Oppermann's conjecture holds, then so does Legendre's (a prime between each pair of consecutive squares).
+
 Oppermann's conjecture gives Legendre's.
 
 ```lean
-/-- **Oppermann gives Legendre** (a second route to Legendre). -/
+/-- In plain words: If Oppermann's conjecture holds, then so does Legendre's (a prime between each
+pair of consecutive squares).
+
+**Oppermann gives Legendre** (a second route to Legendre). -/
 def legendre_of_oppermann : Prop :=
   oppermann_conjecture → legendre_conjecture
 ```
@@ -145,10 +173,15 @@ def legendre_of_oppermann : Prop :=
 <a id="brocard_of_oppermann"></a>
 ### `brocard_of_oppermann`
 
+**In plain words:** If Oppermann's conjecture holds, then at least four primes lie between the squares of any two consecutive primes from 3 on.
+
 Oppermann's conjecture gives Brocard's: its four intervals around the squares of the smaller prime, the next number and the one after each hold a prime inside the window.
 
 ```lean
-/-- **Oppermann gives Brocard.** Between the squares of two consecutive primes
+/-- In plain words: If Oppermann's conjecture holds, then at least four primes lie between the
+squares of any two consecutive primes from 3 on.
+
+**Oppermann gives Brocard.** Between the squares of two consecutive primes
 from 3 on, Oppermann's four intervals (one above the smaller square, two
 around the next square, one below the square after) each hold a prime. -/
 def brocard_of_oppermann : Prop :=
@@ -165,6 +198,14 @@ def brocard_of_oppermann : Prop :=
 **Open conjectures in its hypotheses (assumed, never claimed):** `oppermann_conjecture`
 
 **Proof:** `RNS.GapConjectures.brocard_of_oppermann_holds` in [`RNSSolutions/GapConjectures.lean`](../../RNSSolutions/GapConjectures.lean)
+
+## History
+
+How this node was found and built, including changes of approach that the final proof does not show.
+
+- 2026-11-12: GapConjectures: record the known methods behind the Brocard window ideas (Legendre's sieve, Buchstab's identity, Harman's split); add docs/BROCARD_NOTES.md
+- 2026-11-22: UnitSquares24, BrocardWindowLength, QuadraticCharSum, StepanovWeil, HasseCurve, VonKochBound, BirchTateRational; GapConjectures: Brocard from Oppermann (draft)
+- 2026-11-22: UnitSquares24, BrocardWindowLength, QuadraticCharSum, HasseCurve, VonKochBound, BirchTateRational, GapConjectures (Brocard from Oppermann): built clean (standard axioms); StepanovWeil cited; node list and graph
 
 ## Files
 

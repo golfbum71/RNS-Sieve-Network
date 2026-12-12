@@ -20,6 +20,7 @@ node:
     SquareRootShield; the Lagrange–Waring claims for real prime runs rest on
     Admissibility (a prime run's offset pattern is admissible); the other
     obstruction claims rest on no other node.
+  key_step: "cover_aux: by the square-root shield a composite number up to X has a prime factor whose square is at most X; if all such primes are wheels the number survived, it has none, so it is prime. Everything else is this certificate applied to particular families of numbers."
   improves: >-
     Over Admissibility: the Lagrange–Waring condition there is about offset
     patterns; here it is forced on actual runs of primes, in both directions,
@@ -30,6 +31,7 @@ conclusions:
   - id: prime_of_shield_cover
     declaration: RNS.ShieldCertificates.prime_of_shield_cover
     summary: "Surviving a set of wheels that covers the square root of the ceiling proves primality."
+    plain: "A number up to a ceiling is proved prime if it survives a set of wheels that includes every prime whose square is at most the ceiling."
     imports: 
       - SquareRootShield.v1.square_root_shield
     imports_status: identified
@@ -47,6 +49,7 @@ conclusions:
   - id: active_primes_cover
     declaration: RNS.ShieldCertificates.active_primes_cover
     summary: "Below the square of the bound, the active wheels cover every prime up to the square root."
+    plain: "If the ceiling is below the square of a bound, the wheels below that bound include every prime whose square is at most the ceiling."
     imports: []
     imports_status: none
     justifications:
@@ -61,6 +64,7 @@ conclusions:
   - id: family_prime_of_shield_cover
     declaration: RNS.ShieldCertificates.family_prime_of_shield_cover
     summary: "The shield certificate for any finite family of numbers."
+    plain: "The same certificate works for any finite list of numbers at once: each one that survives the covering wheels is prime."
     imports: 
       - SquareRootShield.v1.square_root_shield
     imports_status: identified
@@ -78,6 +82,7 @@ conclusions:
   - id: forward_ap_prime_of_active_shield
     declaration: RNS.ShieldCertificates.forward_ap_prime_of_active_shield
     summary: "Certifying an evenly spaced forward run."
+    plain: "The certificate for an evenly spaced run going up: if each term survives the wheels below the bound and the last term is below the bound squared, every term is prime."
     imports: 
       - SquareRootShield.v1.square_root_shield
     imports_status: identified
@@ -95,6 +100,7 @@ conclusions:
   - id: backward_ap_prime_of_active_shield
     declaration: RNS.ShieldCertificates.backward_ap_prime_of_active_shield
     summary: "Certifying an evenly spaced backward run."
+    plain: "The certificate for an evenly spaced run going down from a top term below the bound squared."
     imports: 
       - SquareRootShield.v1.square_root_shield
     imports_status: identified
@@ -112,6 +118,7 @@ conclusions:
   - id: tuple_prime_of_active_shield
     declaration: RNS.ShieldCertificates.tuple_prime_of_active_shield
     summary: "Certifying an offset pattern."
+    plain: "The certificate for any pattern of offsets from a start: every member that survives the wheels below the bound, and is below the bound squared, is prime."
     imports: 
       - SquareRootShield.v1.square_root_shield
     imports_status: identified
@@ -129,6 +136,7 @@ conclusions:
   - id: ap_hits_wheel
     declaration: RNS.ShieldCertificates.ap_hits_wheel
     summary: "A prime wheel not dividing the spacing divides a term of any run as long as the wheel."
+    plain: "A prime wheel that does not divide the spacing divides some term of any evenly spaced run at least as long as the wheel."
     imports: []
     imports_status: none
     justifications:
@@ -143,6 +151,7 @@ conclusions:
   - id: ap_prime_run_length_lt_of_lt_start
     declaration: RNS.ShieldCertificates.ap_prime_run_length_lt_of_lt_start
     summary: "An all-prime run starting above such a wheel is shorter than the wheel."
+    plain: "An evenly spaced run of primes that starts above such a wheel must be shorter than the wheel."
     imports: []
     imports_status: none
     justifications:
@@ -157,6 +166,7 @@ conclusions:
   - id: ap_prime_run_forces_divisibility
     declaration: RNS.ShieldCertificates.ap_prime_run_forces_divisibility
     summary: "An all-prime run starting above its length has every prime up to its length dividing the spacing."
+    plain: "If an evenly spaced run of primes starts above its own length, every prime up to that length divides the spacing."
     imports:
       - Admissibility.v1.ap_offsets_admissible_iff
     imports_status: identified
@@ -175,6 +185,7 @@ conclusions:
   - id: window_prime_iff
     declaration: RNS.ShieldCertificates.window_prime_iff
     summary: "From a cutoff to just below its square, prime means no wheel below the cutoff divides it."
+    plain: "Between a cut-off and just below its square, a number is prime exactly when no wheel below the cut-off divides it."
     imports: 
       - SquareRootShield.v1.square_root_shield
     imports_status: identified
@@ -192,6 +203,7 @@ conclusions:
   - id: window_twin_iff
     declaration: RNS.ShieldCertificates.window_twin_iff
     summary: "The two-way window for twin pairs."
+    plain: "In the same window, a pair n, n + 2 are both prime exactly when no wheel below the cut-off divides either one."
     imports: 
       - SquareRootShield.v1.square_root_shield
     imports_status: identified
@@ -209,6 +221,7 @@ conclusions:
   - id: backward_ap_hits_wheel
     declaration: RNS.ShieldCertificates.backward_ap_hits_wheel
     summary: "The wheel obstruction for backward runs."
+    plain: "A prime wheel that does not divide the step divides some term of any evenly spaced run going down, at least as long as the wheel."
     imports: []
     imports_status: none
     justifications:
@@ -223,6 +236,7 @@ conclusions:
   - id: backward_ap_prime_run_length_lt_of_above
     declaration: RNS.ShieldCertificates.backward_ap_prime_run_length_lt_of_above
     summary: "The run-length bound for backward runs."
+    plain: "An evenly spaced run of primes going down, whose bottom term is above such a wheel, is shorter than the wheel."
     imports: []
     imports_status: none
     justifications:
@@ -237,6 +251,7 @@ conclusions:
   - id: backward_ap_prime_run_forces_divisibility
     declaration: RNS.ShieldCertificates.backward_ap_prime_run_forces_divisibility
     summary: "The Lagrange-Waring condition for backward runs."
+    plain: "If an evenly spaced run of primes going down has its bottom term above its length, every prime up to that length divides the step (Lagrange-Waring for backward runs)."
     imports:
       - Admissibility.v1.ap_offsets_admissible_iff
     imports_status: identified
@@ -265,3 +280,9 @@ sources:
 related:
 - node: Pruning
   note: "Pruning counts the starting positions for a run whose spacing meets the Lagrange–Waring condition; the forward and backward certificates here prove the runs it finds are prime"
+
+# How the node was found and built (seeded from the commit log, 2026-12-12;
+# add changes of approach and dead ends by hand).
+history:
+  - date: "2026-12-07"
+    note: "Tie the progression nodes together: Admissibility -> ShieldCertificates (re-applied on current main from progression-arrows)"

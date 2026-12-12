@@ -35,6 +35,7 @@ node:
     rounding, since both squares leave 1 on division by 24), and each track's
     error has one term per set of wheels from 5 to the base prime. The arrangement is original to this project (Geoffrey Fischer,
     2026-12-02); the facts are classical.
+  key_step: "step_c_identity: Legendre's exact count (Sawtooth) at P² − 1 minus the same count at p² gives the window's primes; writing each rounded-down quotient as the exact quotient minus its remainder splits it into the main term and the phase error."
   improves: >-
     BrocardWindow places each mark and BrocardPrediction counts with the
     rounding dropped; this node keeps the rounding, so the count of primes in
@@ -45,6 +46,7 @@ conclusions:
 - id: hit_rule
   declaration: RNS.BrocardPhases.hit_rule
   summary: "A wheel divides the base prime's square plus an offset exactly when it divides its distance below the base prime, squared, plus the offset."
+  plain: "A wheel q divides (q + d)² + k exactly when it divides d² + k: only the distance d past the wheel matters."
   imports: []
   imports_status: none
   justifications:
@@ -57,6 +59,7 @@ conclusions:
 - id: residue_condition
   declaration: RNS.BrocardPhases.residue_condition
   summary: "A prime wheel that divides the base prime's square plus an offset makes minus the offset a square on that wheel."
+  plain: "If a prime wheel q divides p² + k, then minus the offset k is a square on that wheel."
   imports: []
   imports_status: none
   justifications:
@@ -69,6 +72,7 @@ conclusions:
 - id: residue_legendre
   declaration: RNS.BrocardPhases.residue_legendre
   summary: "When the wheel does not divide the offset, the same condition says the Legendre symbol of minus the offset at the wheel is 1."
+  plain: "If the prime wheel q divides p² + k but not k, then the Legendre symbol of minus k at q is 1."
   imports: []
   imports_status: none
   justifications:
@@ -81,6 +85,7 @@ conclusions:
 - id: two_square_slots
   declaration: RNS.BrocardPhases.two_square_slots
   summary: "A wheel that leaves 3 on division by 4 never hits a slot whose offset is a square, unless it divides both the base prime and the square root of the offset."
+  plain: "A prime wheel leaving 3 on division by 4 that divides p² + j² must divide both p and j; so it never hits a slot whose offset is a square j² unless it divides j (and p)."
   imports: []
   imports_status: none
   justifications:
@@ -93,6 +98,7 @@ conclusions:
 - id: slot_classes
   declaration: RNS.BrocardPhases.slot_classes
   summary: "For a base prime from 5 on, the slot is on the 6n±1 tracks exactly when the offset leaves 0 or 4 on division by 6."
+  plain: "For a base prime p from 5 on, the slot p² + k is on the 6n±1 tracks exactly when the offset k leaves 0 or 4 on division by 6."
   imports: 
   - UnitSquares24.v1.prime_sq_mod_24
   imports_status: identified
@@ -106,6 +112,7 @@ conclusions:
 - id: slot_mod_24
   declaration: RNS.BrocardPhases.slot_mod_24
   summary: "For a base prime from 5 on, the slot leaves the same remainder on division by 24 as the offset plus one."
+  plain: "For a base prime p from 5 on, p² + k leaves the same remainder on division by 24 as k + 1 (because p² leaves 1)."
   imports: 
   - UnitSquares24.v1.prime_sq_mod_24
   imports_status: identified
@@ -119,6 +126,7 @@ conclusions:
 - id: collision_floor
   declaration: RNS.BrocardPhases.collision_floor
   summary: "When two wheels share a slot above the base prime's square and every prime factor of the rest is at least the smaller wheel, the smaller wheel squared times the larger is below the window's top."
+  plain: "If two wheels q₁ ≤ q₂ (both at most p) hit the same slot q₁ q₂ m above p² and below N, and every prime factor of m is at least q₁, then q₁² q₂ is below N."
   imports: []
   imports_status: none
   justifications:
@@ -131,6 +139,7 @@ conclusions:
 - id: step_c_identity
   declaration: RNS.BrocardPhases.step_c_identity
   summary: "The primes in the window number exactly the main term (window length less one, times the product of one minus each reciprocal of the primes up to the base prime) minus the phase error (the signed sum, over every set of those primes, of the two ends' remainders on the set's product, over that product)."
+  plain: "For consecutive primes p < P, the number of primes in the window between p² and P² equals exactly the main term (window length less one times the product of 1 − 1/q over primes q up to p) minus the phase error."
   imports: 
   - Sawtooth.v1.legendre_count
   imports_status: identified
@@ -144,6 +153,7 @@ conclusions:
 - id: brocard_at_iff
   declaration: RNS.BrocardPhases.brocard_at_iff
   summary: "The window at one base prime holds at least four primes exactly when the phase error is at most the main term minus 4."
+  plain: "The window between p² and P² holds at least four primes exactly when the phase error is at most the main term minus 4."
   imports: 
   - Sawtooth.v1.legendre_count
   imports_status: identified
@@ -157,6 +167,7 @@ conclusions:
 - id: large_gap_windows
   declaration: RNS.BrocardPhases.large_gap_windows
   summary: "A window longer than four times (22/25 times the next prime times the log of its square), plus 4, holds at least four primes; given the cited Carneiro-Milinovich-Soundararajan bound and the Riemann hypothesis."
+  plain: "Assuming the cited Carneiro–Milinovich–Soundararajan prime gap bound (which rests on the Riemann hypothesis): a window longer than 4 × (22/25 × P × log P²) + 4 holds at least four primes."
   imports:
   - PrimeGapCMS.v1.cms_prime_gap
   - AlpogeRH.v1.riemann_hypothesis
@@ -171,6 +182,7 @@ conclusions:
 - id: column_slot_count
   declaration: RNS.BrocardPhases.column_slot_count
   summary: "The window has (next square minus base square)/6 slots on the 6n-1 track and one fewer on the 6n+1 track."
+  plain: "For primes 5 ≤ p < P, the window has (P² − p²)/6 slots on the 6n − 1 track and one fewer on the 6n + 1 track."
   imports: 
   - UnitSquares24.v1.prime_sq_mod_24
   imports_status: identified
@@ -184,6 +196,7 @@ conclusions:
 - id: empty_set_hits
   declaration: RNS.BrocardPhases.empty_set_hits
   summary: "Every track slot in the window is covered by 1, so the empty set's term in the track error is zero."
+  plain: "Every track slot in the window is counted by the divisor 1, so the empty set's term in the track error is zero."
   imports: []
   imports_status: none
   justifications:
@@ -196,6 +209,7 @@ conclusions:
 - id: window_two_columns
   declaration: RNS.BrocardPhases.window_two_columns
   summary: "The window's primes are its 6n+1 primes plus its 6n-1 primes."
+  plain: "The window's primes are its primes on the 6n + 1 track plus its primes on the 6n − 1 track."
   imports: []
   imports_status: none
   justifications:
@@ -208,6 +222,7 @@ conclusions:
 - id: column_step_c
   declaration: RNS.BrocardPhases.column_step_c
   summary: "The primes on one track number exactly the track's slots times the product of one minus each reciprocal of the wheels from 5 to the base prime, minus the track error (the signed sum, over every set of those wheels, of the slots over the set's product less the slots the product covers)."
+  plain: "For primes 5 ≤ p < P, the primes on one track in the window number exactly the track's slots times the product of 1 − 1/q over the wheels q from 5 to p, minus the track error."
   imports: 
   - Sawtooth.v1.column_legendre_count
   imports_status: identified
@@ -221,6 +236,7 @@ conclusions:
 - id: brocard_at_iff_columns
   declaration: RNS.BrocardPhases.brocard_at_iff_columns
   summary: "The window holds at least four primes exactly when the two track errors together are at most the two track main terms together minus 4."
+  plain: "The window holds at least four primes exactly when the two track errors together are at most the two track main terms together minus 4."
   imports: 
   - Sawtooth.v1.column_legendre_count
   imports_status: identified
@@ -260,3 +276,21 @@ related:
   note: "character sums of the kind the residue condition leads to"
 - node: ParityBarrier
   note: "why bounding the phase error with wheel counting alone is expected to stall"
+
+# How the node was found and built (seeded from the commit log, 2026-12-12;
+# add changes of approach and dead ends by hand).
+history:
+  - date: "2026-12-02"
+    note: "BrocardPhases: hit rule, residue condition, slot classes, collision floor, Step C identity (draft)"
+  - date: "2026-12-02"
+    note: "BrocardPhases: window membership and casts, fixes from the first build"
+  - date: "2026-12-02"
+    note: "BrocardPhases: square-start facts and the Step C identity, built clean (standard axioms)"
+  - date: "2026-12-02"
+    note: "AlpogeRH, PrimeGapCMS, BrocardPhases: the Riemann hypothesis as an outside source, the cited prime-gap bound, large-gap windows (draft)"
+  - date: "2026-12-02"
+    note: "BrocardPhases: large-gap windows, built clean (standard axioms), conditional on PrimeGapCMS and AlpogeRH"
+  - date: "2026-12-02"
+    note: "BrocardPhases: the Step C identity on the 6n±1 tracks (draft)"
+  - date: "2026-12-02"
+    note: "BrocardPhases: the Step C identity on the 6n±1 tracks, built clean (standard axioms)"

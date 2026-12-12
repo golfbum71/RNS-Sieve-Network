@@ -27,26 +27,38 @@ Source of record: `rns_sieve_6.lean`, "Shield Certificates" sections.
 
 namespace RNS.ShieldCertificates
 
-/-- **The shield certificate.** If a finite set of wheels contains every
+/-- In plain words: A number up to a ceiling is proved prime if it survives a set of wheels that
+includes every prime whose square is at most the ceiling.
+
+**The shield certificate.** If a finite set of wheels contains every
 prime whose square is at most the ceiling, then a number from 2 up to the
 ceiling that no smaller wheel in the set divides is prime. -/
 def prime_of_shield_cover : Prop :=
   ∀ (X n : Nat) (P : Finset Nat), 2 ≤ n → n ≤ X →
     (∀ q, q.Prime → q * q ≤ X → q ∈ P) → (∀ q ∈ P, q < n → ¬ q ∣ n) → n.Prime
 
-/-- **The active wheels cover the ceiling.** When the ceiling is below the
+/-- In plain words: If the ceiling is below the square of a bound, the wheels below that bound
+include every prime whose square is at most the ceiling.
+
+**The active wheels cover the ceiling.** When the ceiling is below the
 square of the bound, every prime whose square is at most the ceiling is one
 of the active wheels. -/
 def active_primes_cover : Prop :=
   ∀ X L : Nat, X < L * L → ∀ q, q.Prime → q * q ≤ X → q ∈ active_primes L
 
-/-- **The certificate for any finite family of numbers.** -/
+/-- In plain words: The same certificate works for any finite list of numbers at once: each one that
+survives the covering wheels is prime.
+
+**The certificate for any finite family of numbers.** -/
 def family_prime_of_shield_cover : Prop :=
   ∀ (ι : Type) (s : Finset ι) (f : ι → Nat) (X : Nat) (P : Finset Nat),
     (∀ q, q.Prime → q * q ≤ X → q ∈ P) → (∀ i ∈ s, 2 ≤ f i) → (∀ i ∈ s, f i ≤ X) →
     (∀ i ∈ s, ∀ q ∈ P, q < f i → ¬ q ∣ f i) → ∀ i ∈ s, (f i).Prime
 
-/-- **Certifying a forward run** (a, a plus the spacing, …), given its last
+/-- In plain words: The certificate for an evenly spaced run going up: if each term survives the
+wheels below the bound and the last term is below the bound squared, every term is prime.
+
+**Certifying a forward run** (a, a plus the spacing, …), given its last
 term is within the ceiling. -/
 def forward_ap_prime_of_active_shield : Prop :=
   ∀ a d k X L : Nat, X < L * L → a + (k - 1) * d ≤ X →
@@ -54,7 +66,10 @@ def forward_ap_prime_of_active_shield : Prop :=
     (∀ i ∈ Finset.range k, ∀ q ∈ active_primes L, q < a + i * d → ¬ q ∣ a + i * d) →
     ∀ i ∈ Finset.range k, (a + i * d).Prime
 
-/-- **Certifying a backward run** (a, a minus the spacing, …), given its first
+/-- In plain words: The certificate for an evenly spaced run going down from a top term below the
+bound squared.
+
+**Certifying a backward run** (a, a minus the spacing, …), given its first
 term is within the ceiling. -/
 def backward_ap_prime_of_active_shield : Prop :=
   ∀ a d k X L : Nat, X < L * L → a ≤ X →
@@ -62,54 +77,81 @@ def backward_ap_prime_of_active_shield : Prop :=
     (∀ i ∈ Finset.range k, ∀ q ∈ active_primes L, q < a - i * d → ¬ q ∣ a - i * d) →
     ∀ i ∈ Finset.range k, (a - i * d).Prime
 
-/-- **Certifying an offset pattern** (a starting number plus each offset). -/
+/-- In plain words: The certificate for any pattern of offsets from a start: every member that
+survives the wheels below the bound, and is below the bound squared, is prime.
+
+**Certifying an offset pattern** (a starting number plus each offset). -/
 def tuple_prime_of_active_shield : Prop :=
   ∀ (n X L : Nat) (T : Finset Nat), X < L * L →
     (∀ t ∈ T, 2 ≤ n + t) → (∀ t ∈ T, n + t ≤ X) →
     (∀ t ∈ T, ∀ q ∈ active_primes L, q < n + t → ¬ q ∣ n + t) →
     ∀ t ∈ T, (n + t).Prime
 
-/-- **The wheel obstruction.** A prime wheel that does not divide the spacing
+/-- In plain words: A prime wheel that does not divide the spacing divides some term of any evenly
+spaced run at least as long as the wheel.
+
+**The wheel obstruction.** A prime wheel that does not divide the spacing
 divides some term among any run at least as long as the wheel. -/
 def ap_hits_wheel : Prop :=
   ∀ a d k q : Nat, q.Prime → ¬ q ∣ d → q ≤ k → ∃ i ∈ Finset.range k, q ∣ a + i * d
 
-/-- **Run-length bound.** An all-prime forward run starting above a prime
+/-- In plain words: An evenly spaced run of primes that starts above such a wheel must be shorter
+than the wheel.
+
+**Run-length bound.** An all-prime forward run starting above a prime
 wheel that does not divide the spacing is shorter than that wheel. -/
 def ap_prime_run_length_lt_of_lt_start : Prop :=
   ∀ a d k q : Nat, q.Prime → ¬ q ∣ d → q < a →
     (∀ i ∈ Finset.range k, (a + i * d).Prime) → k < q
 
-/-- **Lagrange–Waring, for actual prime runs.** If an all-prime forward run
+/-- In plain words: If an evenly spaced run of primes starts above its own length, every prime up to
+that length divides the spacing.
+
+**Lagrange–Waring, for actual prime runs.** If an all-prime forward run
 starts above its own length, every prime up to that length divides the
 spacing. -/
 def ap_prime_run_forces_divisibility : Prop :=
   ∀ a d k : Nat, k < a → (∀ i ∈ Finset.range k, (a + i * d).Prime) →
     ∀ p, p.Prime → p ≤ k → p ∣ d
 
-/-- **The two-way window.** From the cutoff up to just below its square, a
+/-- In plain words: Between a cut-off and just below its square, a number is prime exactly when no
+wheel below the cut-off divides it.
+
+**The two-way window.** From the cutoff up to just below its square, a
 number is prime exactly when no prime below the cutoff divides it. -/
 def window_prime_iff : Prop :=
   ∀ cutoff n : Nat, cutoff ≤ n → n < cutoff * cutoff →
     (n.Prime ↔ ∀ q ∈ active_primes cutoff, ¬ q ∣ n)
 
-/-- **The two-way window for twin pairs.** -/
+/-- In plain words: In the same window, a pair n, n + 2 are both prime exactly when no wheel below
+the cut-off divides either one.
+
+**The two-way window for twin pairs.** -/
 def window_twin_iff : Prop :=
   ∀ cutoff n : Nat, cutoff ≤ n → n + 2 < cutoff * cutoff →
     ((n.Prime ∧ (n + 2).Prime) ↔
       ((∀ q ∈ active_primes cutoff, ¬ q ∣ n) ∧ (∀ q ∈ active_primes cutoff, ¬ q ∣ n + 2)))
 
-/-- **The wheel obstruction, backward.** -/
+/-- In plain words: A prime wheel that does not divide the step divides some term of any evenly
+spaced run going down, at least as long as the wheel.
+
+**The wheel obstruction, backward.** -/
 def backward_ap_hits_wheel : Prop :=
   ∀ top step count q : Nat, q.Prime → ¬ q ∣ step → q ≤ count →
     (count - 1) * step ≤ top → ∃ i ∈ Finset.range count, q ∣ top - i * step
 
-/-- **Run-length bound, backward.** -/
+/-- In plain words: An evenly spaced run of primes going down, whose bottom term is above such a
+wheel, is shorter than the wheel.
+
+**Run-length bound, backward.** -/
 def backward_ap_prime_run_length_lt_of_above : Prop :=
   ∀ top step count q : Nat, q.Prime → ¬ q ∣ step → q < top - (count - 1) * step →
     (∀ i ∈ Finset.range count, (top - i * step).Prime) → count < q
 
-/-- **Lagrange–Waring, backward.** -/
+/-- In plain words: If an evenly spaced run of primes going down has its bottom term above its
+length, every prime up to that length divides the step (Lagrange-Waring for backward runs).
+
+**Lagrange–Waring, backward.** -/
 def backward_ap_prime_run_forces_divisibility : Prop :=
   ∀ top step count : Nat, count < top - (count - 1) * step →
     (∀ i ∈ Finset.range count, (top - i * step).Prime) →

@@ -8,6 +8,8 @@ Prime pairs up to N a fixed gap apart, and the ways of writing a number as a sum
 
 **What it adds:** SelbergTwinRails states its bound with its own factor (the wheels from 5 up dividing the gap, each as the wheel over the wheel minus 2). This node compares that factor with the conjectured correction of GapConstant and with the gap over its totient, the forms used in the literature and by the nodes downstream (Schnirelmann, RomanoffTheorem).
 
+**Key step:** Every prime factor's piece (p − 1)/(p − 2) of the gap correction is p/(p − 1) times the telescoping factor (p − 1)²/(p(p − 2)), and the telescoping factors over all numbers from 3 to h multiply to 2(h − 1)/h, below 2.
+
 ## Published sources
 
 Published work this node rests on or relates to; each entry says how.
@@ -27,10 +29,15 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="pair_factor_le_correction"></a>
 ### `pair_factor_le_correction`
 
+**In plain words:** For every positive number h, the factor from SelbergTwinRails is at most the gap correction from GapConstant times h over its totient.
+
 For a positive number, the factor of SelbergTwinRails is at most the correction of GapConstant times the number over its totient.
 
 ```lean
-/-- **The Selberg factor against the gap's own constant.** For `h > 0`, the
+/-- In plain words: For every positive number h, the factor from SelbergTwinRails is at most the gap
+correction from GapConstant times h over its totient.
+
+**The Selberg factor against the gap's own constant.** For `h > 0`, the
 factor of `SelbergTwinRails` is at most the correction of `GapConstant` times
 `h` over its totient. -/
 def pair_factor_le_correction : Prop :=
@@ -50,10 +57,15 @@ def pair_factor_le_correction : Prop :=
 <a id="correction_le_totient_ratio_sq"></a>
 ### `correction_le_totient_ratio_sq`
 
+**In plain words:** For every positive number h, the gap correction from GapConstant is at most the square of h over its totient.
+
 For a positive number, the correction of GapConstant is at most the square of the number over its totient.
 
 ```lean
-/-- **The correction against the totient.** For `h > 0`, the correction of
+/-- In plain words: For every positive number h, the gap correction from GapConstant is at most the
+square of h over its totient.
+
+**The correction against the totient.** For `h > 0`, the correction of
 `GapConstant` is at most the square of `h` over its totient. -/
 def correction_le_totient_ratio_sq : Prop :=
   ∀ h : ℕ, 0 < h → odd_divisor_correction h ≤ totient_ratio h ^ 2
@@ -71,10 +83,15 @@ def correction_le_totient_ratio_sq : Prop :=
 <a id="gap_pair_bound"></a>
 ### `gap_pair_bound`
 
+**In plain words:** For any gap h above 0 and any N at least 5184⁸, the prime pairs up to N with difference h number at most 40000 × (the gap correction × h over its totient) × N / (log N)².
+
 For a gap h > 0 and N at least 5184^8, the prime pairs up to N at gap h number at most 40000 times the gap's correction times the gap over its totient, times N / log^2 N.
 
 ```lean
-/-- **Prime pairs at any gap.** For a gap `h > 0` and `N` at least 5184⁸, the
+/-- In plain words: For any gap h above 0 and any N at least 5184⁸, the prime pairs up to N with
+difference h number at most 40000 × (the gap correction × h over its totient) × N / (log N)².
+
+**Prime pairs at any gap.** For a gap `h > 0` and `N` at least 5184⁸, the
 prime pairs up to `N` at gap `h` number at most 40000 times the gap's
 correction times the gap over its totient, times N / log² N. -/
 def gap_pair_bound : Prop :=
@@ -96,10 +113,15 @@ def gap_pair_bound : Prop :=
 <a id="goldbach_pair_bound"></a>
 ### `goldbach_pair_bound`
 
+**In plain words:** For any N at least 5184⁸, the ways of writing N as a sum of two primes number at most 40000 × (the correction of N × N over its totient) × N / (log N)².
+
 For N at least 5184^8, the ways of writing N as a sum of two primes number at most 40000 times the correction of N times N over its totient, times N / log^2 N.
 
 ```lean
-/-- **Goldbach pairs.** For `N` at least 5184⁸, the ways of writing `N` as a sum
+/-- In plain words: For any N at least 5184⁸, the ways of writing N as a sum of two primes number at
+most 40000 × (the correction of N × N over its totient) × N / (log N)².
+
+**Goldbach pairs.** For `N` at least 5184⁸, the ways of writing `N` as a sum
 of two primes number at most 40000 times the correction of `N` times `N` over
 its totient, times N / log² N. -/
 def goldbach_pair_bound : Prop :=
@@ -121,10 +143,15 @@ def goldbach_pair_bound : Prop :=
 <a id="gap_pair_bound_totient"></a>
 ### `gap_pair_bound_totient`
 
+**In plain words:** For any gap h above 0 and N at least 5184⁸, the prime pairs up to N at gap h number at most 40000 × (h over its totient)³ × N / (log N)².
+
 The prime pairs up to N at gap h number at most 40000 times the cube of the gap over its totient, times N / log^2 N.
 
 ```lean
-/-- **Prime pairs at any gap, by the totient alone.** The same count is at most
+/-- In plain words: For any gap h above 0 and N at least 5184⁸, the prime pairs up to N at gap h
+number at most 40000 × (h over its totient)³ × N / (log N)².
+
+**Prime pairs at any gap, by the totient alone.** The same count is at most
 40000 times the cube of the gap over its totient, times N / log² N. -/
 def gap_pair_bound_totient : Prop :=
   ∀ h N : ℕ, 0 < h → (5184 : ℝ) ^ 8 ≤ N →
@@ -143,10 +170,15 @@ def gap_pair_bound_totient : Prop :=
 <a id="goldbach_pair_bound_totient"></a>
 ### `goldbach_pair_bound_totient`
 
+**In plain words:** For N at least 5184⁸, the ways of writing N as a sum of two primes number at most 40000 × (N over its totient)³ × N / (log N)².
+
 The ways of writing N as a sum of two primes number at most 40000 times the cube of N over its totient, times N / log^2 N.
 
 ```lean
-/-- **Goldbach pairs, by the totient alone.** -/
+/-- In plain words: For N at least 5184⁸, the ways of writing N as a sum of two primes number at
+most 40000 × (N over its totient)³ × N / (log N)².
+
+**Goldbach pairs, by the totient alone.** -/
 def goldbach_pair_bound_totient : Prop :=
   ∀ N : ℕ, (5184 : ℝ) ^ 8 ≤ N →
     (goldbach_count N : ℝ) ≤ 40000 * totient_ratio N ^ 3 * N / Real.log N ^ 2
@@ -164,10 +196,16 @@ def goldbach_pair_bound_totient : Prop :=
 <a id="gap_pair_bound_ford"></a>
 ### `gap_pair_bound_ford`
 
+**In plain words:** There is one constant and one starting point such that, for every gap h above 0 and every N from that start, the prime pairs up to N at gap h number at most the constant × the gap's own correction × N / (log N)².
+
 There are a constant and a start such that for every gap h > 0 and N from the start, the prime pairs up to N at gap h number at most the constant times the gap's own correction times N / log^2 N.
 
 ```lean
-/-- **Prime pairs at any gap, by the gap's own correction alone.** There are a
+/-- In plain words: There is one constant and one starting point such that, for every gap h above 0
+and every N from that start, the prime pairs up to N at gap h number at most the constant × the
+gap's own correction × N / (log N)².
+
+**Prime pairs at any gap, by the gap's own correction alone.** There are a
 constant and a start such that for every gap `h > 0` and `N` from the start,
 the prime pairs up to `N` at gap `h` number at most the constant times the
 gap's correction times N / log² N. -/
@@ -188,10 +226,15 @@ def gap_pair_bound_ford : Prop :=
 <a id="correction_le_two_totient_ratio"></a>
 ### `correction_le_two_totient_ratio`
 
+**In plain words:** For every positive number h, the gap correction from GapConstant is at most twice h over its totient.
+
 For a positive number, the correction of GapConstant is at most twice the number over its totient.
 
 ```lean
-/-- **The correction against the totient, first power.** For `h > 0`, the
+/-- In plain words: For every positive number h, the gap correction from GapConstant is at most
+twice h over its totient.
+
+**The correction against the totient, first power.** For `h > 0`, the
 correction of `GapConstant` is at most twice `h` over its totient. -/
 def correction_le_two_totient_ratio : Prop :=
   ∀ h : ℕ, 0 < h → odd_divisor_correction h ≤ 2 * totient_ratio h
@@ -209,10 +252,15 @@ def correction_le_two_totient_ratio : Prop :=
 <a id="gap_pair_bound_ford_totient"></a>
 ### `gap_pair_bound_ford_totient`
 
+**In plain words:** Ford's form: one constant and one start work for every gap h above 0, with the prime pairs up to N at gap h at most the constant × (h over its totient) × N / (log N)².
+
 Ford's form: there are a constant and a start such that for every gap h > 0 and N from the start, the prime pairs up to N at gap h number at most the constant times the gap over its totient times N / log^2 N.
 
 ```lean
-/-- **Prime pairs at any gap, Ford's form** (Ford, Corollary 2.6). There are a
+/-- In plain words: Ford's form: one constant and one start work for every gap h above 0, with the
+prime pairs up to N at gap h at most the constant × (h over its totient) × N / (log N)².
+
+**Prime pairs at any gap, Ford's form** (Ford, Corollary 2.6). There are a
 constant and a start such that for every gap `h > 0` and `N` from the start,
 the prime pairs up to `N` at gap `h` number at most the constant times the gap
 over its totient times N / log² N. -/
@@ -229,6 +277,15 @@ def gap_pair_bound_ford_totient : Prop :=
 **Rests on:** [`GapPairs.gap_pair_bound_ford`](GapPairs.md#gap_pair_bound_ford), [`GapPairs.correction_le_two_totient_ratio`](GapPairs.md#correction_le_two_totient_ratio)
 
 **Proof:** `RNS.GapPairs.gap_pair_bound_ford_totient_step` in [`RNSSolutions/GapPairs.lean`](../../RNSSolutions/GapPairs.lean)
+
+## History
+
+How this node was found and built, including changes of approach that the final proof does not show.
+
+- 2026-11-08: Plan 19 nodes from Ford's sieve notes, Ch. 1-4
+- 2026-11-14: GapPairs: pairs at any gap and Goldbach pairs by the gap's own constant and by the totient (draft); Assemble: join the SelbergTwinRails arrows
+- 2026-11-14: GapPairs: pairs at any gap and Goldbach pairs by the gap's own constant and by the totient, built clean (standard axioms)
+- 2026-11-15: PatternUpperBound, GermainReciprocals, GapPairs (Ford's first-power form): built clean (standard axioms); node list and graph
 
 ## Used by
 

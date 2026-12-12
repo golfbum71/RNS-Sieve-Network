@@ -8,6 +8,8 @@ For distinct prime wheels with product d, the positions m from 1 to N where d di
 
 **What it adds:** BrunPureSieve bounds the twin survivors by inclusion-exclusion whose terms count twin multiples of products of wheels; this node counts those multiples, stage 2 of Brun's theorem.
 
+**Key step:** count_bound_real: a condition that repeats with the cycle d holds N/d full cycles' worth of times plus at most one partial cycle; one cycle's count is the number of roots of x(x + 2) on the cycle, which multiplies over the prime wheels by the Chinese Remainder Theorem (1 at 2, 2 elsewhere).
+
 ## Published sources
 
 Published work this node rests on or relates to; each entry says how.
@@ -19,10 +21,16 @@ Published work this node rests on or relates to; each entry says how.
 <a id="twin_multiples_count"></a>
 ### `twin_multiples_count`
 
+**In plain words:** For a product of different prime wheels, the positions m up to N where the product divides m × (m + 2) number N times (the number of twin roots) divided by the product, off by at most the number of twin roots.
+
 Up to N, the twin multiples of a product of distinct prime wheels number N times twin_rho over the product, off by at most twin_rho.
 
 ```lean
-/-- **The twin multiples count.** For a set of distinct prime wheels with
+/-- In plain words: For a product of different prime wheels, the positions m up to N where the
+product divides m × (m + 2) number N times (the number of twin roots) divided by the product,
+off by at most the number of twin roots.
+
+**The twin multiples count.** For a set of distinct prime wheels with
 product `d`, the positions `m` from 1 to `N` where `d` divides `m (m + 2)`
 number `N · twin_rho / d`, off by at most `twin_rho`. -/
 def twin_multiples_count : Prop :=
@@ -43,10 +51,16 @@ def twin_multiples_count : Prop :=
 <a id="shift_multiples_count"></a>
 ### `shift_multiples_count`
 
+**In plain words:** The same for m × (m + c) with any shift c: the count is N times (the number of roots) over the product, off by at most the number of roots (one root for a wheel dividing c, two otherwise).
+
 Up to N, the positions m where a product of distinct prime wheels divides m (m + c) number N times shift_rho over the product, off by at most shift_rho (one root for a wheel dividing c, two otherwise).
 
 ```lean
-/-- **The multiples count at any shift.** For a set of distinct prime wheels
+/-- In plain words: The same for m × (m + c) with any shift c: the count is N times (the number of
+roots) over the product, off by at most the number of roots (one root for a wheel dividing c,
+two otherwise).
+
+**The multiples count at any shift.** For a set of distinct prime wheels
 with product `d` and any shift `c`, the positions `m` from 1 to `N` where `d`
 divides `m (m + c)` number `N · shift_rho / d`, off by at most `shift_rho`. -/
 def shift_multiples_count : Prop :=
@@ -63,6 +77,17 @@ def shift_multiples_count : Prop :=
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.BrunTwinCount.shift_multiples_count_holds` in [`RNSSolutions/BrunTwinCount.lean`](../../RNSSolutions/BrunTwinCount.lean)
+
+## History
+
+How this node was found and built, including changes of approach that the final proof does not show.
+
+- 2026-11-06: BrunTwinCount: twin multiples count, Brun stage 2 (draft)
+- 2026-11-06: BrunTwinCount: fix omega hypotheses, field_simp, ZMod 2 case
+- 2026-11-06: BrunTwinCount: beta-reduce goals before omega
+- 2026-11-06: BrunTwinCount built clean (Brun stage 2); docs and graph
+- 2026-11-09: SelbergTwinRails: prime pairs at any gap and Goldbach pairs (draft); BrunTwinCount: multiples count at any shift
+- 2026-11-09: SelbergTwinRails: prime pairs at any gap and Goldbach pairs, built clean (standard axioms); BrunTwinCount: multiples count at any shift
 
 ## Used by
 

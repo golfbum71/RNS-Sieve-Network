@@ -8,6 +8,8 @@ Split the wheels into ranges and stop inclusion-exclusion separately in each ran
 
 **What it adds:** BrunPureSieve stops once for all wheels and loses a log log factor; stopping per range removes the loss.
 
+**Key step:** brun_hooley_bound_step: at each number, Brun's stopped sum is an upper sieve range by range (Bonferroni), so their product is an upper sieve for all the wheels; summing over the positions turns each choice into X × (share product) + remainder, and the share parts factor back into the stopped products, each within its truncation error.
+
 ## Published sources
 
 Published work this node rests on or relates to; each entry says how.
@@ -26,10 +28,15 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="combined_eq_product"></a>
 ### `combined_eq_product`
 
+**In plain words:** Combining one sieve per range of wheels, the total over all choices (one set of wheels from each range) equals the product of the separate sieve totals.
+
 The combined sieve sum over one choice of a set of wheels from each range is the product of the ranges' sieve sums.
 
 ```lean
-/-- **The expansion.** The combined sieve sum is the product of the sieve sums
+/-- In plain words: Combining one sieve per range of wheels, the total over all choices (one set of
+wheels from each range) equals the product of the separate sieve totals.
+
+**The expansion.** The combined sieve sum is the product of the sieve sums
 of the ranges. -/
 def combined_eq_product : Prop :=
   ∀ (I : Finset ℕ) (P : ℕ → Finset ℕ) (wt : ℕ → Finset ℕ → ℝ) (n : ℕ),
@@ -48,10 +55,15 @@ def combined_eq_product : Prop :=
 <a id="product_upper_sieve"></a>
 ### `product_upper_sieve`
 
+**In plain words:** Multiplying together upper sieves, one for each range of wheels, gives an upper sieve for all the wheels together (Ford, Lemma 2.1).
+
 The product of upper sieves over ranges of wheels is an upper sieve for all the wheels (Ford, Lemma 2.1).
 
 ```lean
-/-- **The product of upper sieves is an upper sieve** (Ford, Lemma 2.1). If
+/-- In plain words: Multiplying together upper sieves, one for each range of wheels, gives an upper
+sieve for all the wheels together (Ford, Lemma 2.1).
+
+**The product of upper sieves is an upper sieve** (Ford, Lemma 2.1). If
 each range has an upper sieve, the combined sieve sum is at least 1 at every
 number no wheel of any range divides, and at least 0 at every other number. -/
 def product_upper_sieve : Prop :=
@@ -72,10 +84,17 @@ def product_upper_sieve : Prop :=
 <a id="brun_hooley_bound"></a>
 ### `brun_hooley_bound`
 
+**In plain words:** Splitting the wheels into ranges and stopping Brun's sieve at an even number of wheels in each range, the survivors are at most X times the product over the ranges of (the range's survival product plus a truncation error), plus the remainders of all the choices used (Ford, Theorem 2.3).
+
 The Brun-Hooley bound (Ford Thm 2.3): survivors at most X times the product over the ranges of (product of one minus the shares plus total share to the b+1 over (b+1)!), plus the absolute remainders of the choices.
 
 ```lean
-/-- **The Brun–Hooley bound** (Ford, Theorem 2.3, before the exponential
+/-- In plain words: Splitting the wheels into ranges and stopping Brun's sieve at an even number of
+wheels in each range, the survivors are at most X times the product over the ranges of (the
+range's survival product plus a truncation error), plus the remainders of all the choices used
+(Ford, Theorem 2.3).
+
+**The Brun–Hooley bound** (Ford, Theorem 2.3, before the exponential
 step). For prime wheels in ranges, even stopping points, `X ≥ 0` and shares
 between 0 and 1: the sifted positions are at most `X` times the product over
 the ranges of (the product of one minus the shares, plus the total share to
@@ -105,10 +124,15 @@ def brun_hooley_bound : Prop :=
 <a id="product_exp_bound"></a>
 ### `product_exp_bound`
 
+**In plain words:** A product of (V + E) terms is at most the product of the V's times e raised to the sum of E/V.
+
 A product of V plus E is at most the product of V times e to the sum of E over V.
 
 ```lean
-/-- **Each range's error as a factor.** For positive `V i` and nonnegative
+/-- In plain words: A product of (V + E) terms is at most the product of the V's times e raised to
+the sum of E/V.
+
+**Each range's error as a factor.** For positive `V i` and nonnegative
 `E i`, the product of `V i + E i` is at most the product of the `V i` times e
 to the sum of `E i / V i`. -/
 def product_exp_bound : Prop :=
@@ -123,10 +147,16 @@ def product_exp_bound : Prop :=
 <a id="brun_hooley_bound_exp"></a>
 ### `brun_hooley_bound_exp`
 
+**In plain words:** The Brun-Hooley bound in exponential form: the survivors are at most X times the full survival product times e raised to the sum of each range's truncation error divided by its product, plus the remainders.
+
 The Brun-Hooley bound in exponential form: X times V times e to the sum of each range's error over its product, plus the remainders.
 
 ```lean
-/-- **The Brun–Hooley bound, exponential form** (Ford, Theorem 2.3). With the
+/-- In plain words: The Brun-Hooley bound in exponential form: the survivors are at most X times the
+full survival product times e raised to the sum of each range's truncation error divided by its
+product, plus the remainders.
+
+**The Brun–Hooley bound, exponential form** (Ford, Theorem 2.3). With the
 shares also below 1: the sifted positions are at most `X` times the product
 over the ranges of the products of one minus the shares, times e to the sum
 over the ranges of (total share to the power `b i + 1` over `(b i + 1)!`)
@@ -156,10 +186,16 @@ def brun_hooley_bound_exp : Prop :=
 <a id="brun_hooley_order"></a>
 ### `brun_hooley_order`
 
+**In plain words:** If the even stopping points are all different, each range's total share is at most L and each range's survival product is at least v, then the survivors are at most X times the survival product times e^(e^L / v), plus the remainders.
+
 With distinct even stopping points, each range's total share at most L and product at least v, the survivors are at most X V e^(e^L / v) plus the remainders.
 
 ```lean
-/-- **Bounded ranges.** If the stopping points are distinct even numbers, each
+/-- In plain words: If the even stopping points are all different, each range's total share is at
+most L and each range's survival product is at least v, then the survivors are at most X times
+the survival product times e^(e^L / v), plus the remainders.
+
+**Bounded ranges.** If the stopping points are distinct even numbers, each
 range's total share is at most `L` (with `L ≥ 0`), each range's product of
 one minus the shares is at least `v > 0`, and the shares are below 1, then the
 sifted positions are at most `X` times the product over all the ranges, times
@@ -189,10 +225,15 @@ def brun_hooley_order : Prop :=
 <a id="choice_product_le"></a>
 ### `choice_product_le`
 
+**In plain words:** A choice of at most b_i wheels from each range, with each wheel in range i at most y_i, has a product of at most the product of y_i^(b_i).
+
 A choice of at most b_i wheels from each range, each wheel at most y_i, has product at most the product of y_i^(b_i).
 
 ```lean
-/-- **The size of a choice.** If every wheel of range `i` is at most `y i`
+/-- In plain words: A choice of at most b_i wheels from each range, with each wheel in range i at
+most y_i, has a product of at most the product of y_i^(b_i).
+
+**The size of a choice.** If every wheel of range `i` is at most `y i`
 (each `y i ≥ 1`), the product of the wheels of any choice of at most `b i`
 wheels from each range is at most the product of `y i ^ b i`: this is how
 the remainders are kept to moduli up to a set level. -/
@@ -210,6 +251,18 @@ def choice_product_le : Prop :=
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.BrunHooley.choice_product_le_holds` in [`RNSSolutions/BrunHooley.lean`](../../RNSSolutions/BrunHooley.lean)
+
+## History
+
+How this node was found and built, including changes of approach that the final proof does not show.
+
+- 2026-11-08: Plan 19 nodes from Ford's sieve notes, Ch. 1-4
+- 2026-11-08: Plan 11 nodes from Ford Ch. 5-9 and other sieve lecture notes
+- 2026-11-09: Next five: SieveDataLimits, PolynomialPatterns, BrunTitchmarshPNT + RailBrunTitchmarsh, BrunHooley, MaierMatrix (draft)
+- 2026-11-09: BrunHooley: the Brun-Hooley bound, Ford Theorem 2.3 (draft)
+- 2026-11-09: BrunHooley: instance fix in the choice count; exponential form of Theorem 2.3
+- 2026-11-09: BrunHooley: bounded ranges give a bounded factor; size of a choice (draft)
+- 2026-11-09: BrunHooley: metadata, node list, regenerated graph
 
 ## Used by
 

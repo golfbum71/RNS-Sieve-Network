@@ -23,11 +23,13 @@ node:
     (small_field_checks); for four runners it fails for 5 (checked numerically, not in Lean). As proved,
     differs from the plan: Rosenfeld''s Corollary 3 size bound is not done and stays planned; times are
     fractions, as in PileUpLock.'
+  key_step: "Reduce every speed modulo (k + 1)p: only remainders matter for being far from the start, so if no speed is divisible by p the remainders satisfy the residue check's conditions, and the check hands back a lonely time."
 conclusions:
 - id: far_mod
   declaration: RNS.ResidueReduction.far_mod
   summary: Being at least one n-th of a lap from the start depends only on the remainder of the position
     for the denominator.
+  plain: "Whether a runner is at least one n-th of a lap from the start depends only on the remainder of its position for the denominator m."
   imports: []
   imports_status: none
   justifications:
@@ -43,6 +45,7 @@ conclusions:
   summary: For at least three moving runners, if the conjecture holds for one runner fewer and the residue
     check for a wheel passes, every never-lonely set of speeds with no common factor has a speed divisible
     by that wheel.
+  plain: "For at least three moving runners: if the lonely runner conjecture holds for one runner fewer and the residue check passes for the wheel p, then every set of speeds with no common factor that never has a lonely time must contain a speed divisible by p."
   imports:
   - TeamShift.v1.team_shift
   imports_status: identified
@@ -61,6 +64,7 @@ conclusions:
   declaration: RNS.ResidueReduction.small_field_checks
   summary: The residue check passes for four runners with the wheels 2, 3, 7, 11 and 13, and for five
     runners with the wheel 5.
+  plain: "The residue check passes for four runners (three speeds) with the wheels 2, 3, 7, 11 and 13, and for five runners (four speeds) with the wheel 5; checked by a finite computation the Lean kernel runs."
   imports: []
   imports_status: none
   justifications:
@@ -86,3 +90,19 @@ related:
   note: Lemma 4 supplies the small divisors the residue checks add to
 - node: CRT
   note: remainders modulo the field size times a wheel, the RNS picture
+
+# How the node was found and built (seeded from the commit log, 2026-12-12;
+# add changes of approach and dead ends by hand).
+history:
+  - date: "2026-11-23"
+    note: "Lonely Runner family: five planned nodes (PileUpLock, SmallDivisorPulse, TeamShift, ResidueReduction, LonelyRecords) with sources; node list and graph"
+  - date: "2026-11-23"
+    note: "ResidueReduction: statements and proofs (draft)"
+  - date: "2026-11-23"
+    note: "ResidueReduction: built clean (standard axioms); metadata, node list and graph"
+  - date: "2026-12-08"
+    note: "ResidueReduction: small_field_checks by kernel pass (draft)"
+  - date: "2026-12-08"
+    note: "ResidueReduction: small_field_checks over increasing lists only, to cut the kernel pass (draft)"
+  - date: "2026-12-08"
+    note: "ResidueReduction: small_field_checks, built clean (standard axioms)"

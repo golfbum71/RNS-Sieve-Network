@@ -8,6 +8,8 @@ For the wheels below L, the product of one minus each twin share is the twin sha
 
 **What it adds:** Turns BrunTwinBound into a bound on the number of twin primes by choosing the wheels and the stopping point; stage 5 of Brun's theorem.
 
+**Key step:** twin_core: choose the largest wheel L near e^(u⁶) and the stopping point 2m near 46u, where u is the eighth root of log N; then the product term, the truncation error and the sieve's error term are each at most N/u¹², and u¹² = (log N)^(3/2).
+
 ## Published sources
 
 Published work this node rests on or relates to; each entry says how.
@@ -19,10 +21,15 @@ Published work this node rests on or relates to; each entry says how.
 <a id="twin_product_bound"></a>
 ### `twin_product_bound`
 
+**In plain words:** For the wheels below L (with L at least 2), the product over those wheels of one minus the twin share is at most 2 × (1 / log L)².
+
 For the wheels below L, the product of one minus each twin share is at most twice one over log L, squared.
 
 ```lean
-/-- **The twin product for the wheels below `L`.** -/
+/-- In plain words: For the wheels below L (with L at least 2), the product over those wheels of one
+minus the twin share is at most 2 × (1 / log L)².
+
+**The twin product for the wheels below `L`.** -/
 def twin_product_bound : Prop :=
   ∀ L : Nat, 2 ≤ L → ∏ p ∈ active_primes L, (1 - twin_g p) ≤ 2 * (1 / Real.log L) ^ 2
 ```
@@ -39,10 +46,16 @@ def twin_product_bound : Prop :=
 <a id="twin_prime_count_bound"></a>
 ### `twin_prime_count_bound`
 
+**In plain words:** From some point on, the number of twin prime pairs up to N is at most a fixed constant times N divided by (log N) to the power three halves; this is Brun's bound in a weaker form, enough to make the sum of twin reciprocals converge.
+
 From some point on, the twin prime pairs up to N are at most a constant times N over log N to the three halves.
 
 ```lean
-/-- **Brun's bound on the twin primes.** -/
+/-- In plain words: From some point on, the number of twin prime pairs up to N is at most a fixed
+constant times N divided by (log N) to the power three halves; this is Brun's bound in a weaker
+form, enough to make the sum of twin reciprocals converge.
+
+**Brun's bound on the twin primes.** -/
 def twin_prime_count_bound : Prop :=
   ∃ C N₀ : ℝ, ∀ N : Nat, N₀ ≤ (N : ℝ) →
     (twin_prime_count N : ℝ) ≤ C * N / Real.log N ^ ((3 : ℝ) / 2)
@@ -55,6 +68,14 @@ def twin_prime_count_bound : Prop :=
 **Rests on:** [`BrunTwinBound.twin_sifted_bound`](BrunTwinBound.md#twin_sifted_bound), [`BrunTwinBound.twin_count_le_sifted`](BrunTwinBound.md#twin_count_le_sifted), [`BrunTruncation.esymm_power_bound`](BrunTruncation.md#esymm_power_bound), [`BrunAnalytic.twin_product_bound`](BrunAnalytic.md#twin_product_bound), [`MertensSecond.prime_reciprocal_upper`](MertensSecond.md#prime_reciprocal_upper)
 
 **Proof:** `RNS.BrunAnalytic.twin_prime_count_bound_step` in [`RNSSolutions/BrunAnalytic.lean`](../../RNSSolutions/BrunAnalytic.lean)
+
+## History
+
+How this node was found and built, including changes of approach that the final proof does not show.
+
+- 2026-11-06: MertensSecond (outside claim from PNT+) and BrunAnalytic: Brun stage 5 (draft)
+- 2026-11-06: BrunAnalytic: explicit argument, smaller arithmetic steps
+- 2026-11-06: MertensSecond and BrunAnalytic built clean (Brun stage 5); docs and graph
 
 ## Used by
 

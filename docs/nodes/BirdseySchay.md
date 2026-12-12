@@ -8,6 +8,8 @@ Birdsey and Schay's heuristic says the twin pairs below a prime's square are abo
 
 **What it adds:** ShareAsymptotics gives the twin share of the whole cycle; this node shows that carrying it to the primes below the next prime's square with Birdsey and Schay's single Mertens correction, e to the Euler constant over 2, lands exactly on the Hardy-Littlewood count for twins.
 
+**Key step:** The squeeze lemma `sandwich`: a growing count whose ratio to the prediction tends to 1 along the prime squares also does so at every bound, because neighbouring prime squares have ratio tending to 1 and every bound sits between two of them.
+
 ## Published sources
 
 Published work this node rests on or relates to; each entry says how.
@@ -28,10 +30,15 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="corrected_share_limit"></a>
 ### `corrected_share_limit`
 
+**In plain words:** The share of twin survivors for the wheels up to q, times e to the Euler constant over 2, times log q, tends to half the twin-prime constant as q grows.
+
 The twin share for the wheels up to q, times e to the Euler constant over 2, times log q, tends to half the twin-prime constant.
 
 ```lean
-/-- **The corrected share tends to half the twin constant over the log.** The
+/-- In plain words: The share of twin survivors for the wheels up to q, times e to the Euler
+constant over 2, times log q, tends to half the twin-prime constant as q grows.
+
+**The corrected share tends to half the twin constant over the log.** The
 twin share for the wheels up to `q`, times e^γ/2, times the logarithm of `q`,
 tends to half the twin-prime constant. -/
 def corrected_share_limit : Prop :=
@@ -52,10 +59,14 @@ def corrected_share_limit : Prop :=
 <a id="next_prime_ratio"></a>
 ### `next_prime_ratio`
 
+**In plain words:** The ratio of each prime to the one before it tends to 1.
+
 The ratio of neighbouring primes tends to 1.
 
 ```lean
-/-- **Neighbouring primes have ratio tending to 1.** -/
+/-- In plain words: The ratio of each prime to the one before it tends to 1.
+
+**Neighbouring primes have ratio tending to 1.** -/
 def next_prime_ratio : Prop :=
   Filter.Tendsto (fun n => (Nat.nth Nat.Prime (n + 1) : ℝ) / Nat.nth Nat.Prime n)
     Filter.atTop (nhds 1)
@@ -68,10 +79,16 @@ def next_prime_ratio : Prop :=
 <a id="twin_count_at_squares"></a>
 ### `twin_count_at_squares`
 
+**In plain words:** If the Birdsey–Schay heuristic holds, then the number of twin pairs below the square of the n-th prime is asymptotically the Hardy–Littlewood prediction at that square (a conditional result; the heuristic is not proved).
+
 If the heuristic holds, the twin pairs below a prime's square are asymptotically the Hardy-Littlewood prediction there.
 
 ```lean
-/-- **At the prime squares, the heuristic gives Hardy and Littlewood's count.**
+/-- In plain words: If the Birdsey–Schay heuristic holds, then the number of twin pairs below the
+square of the n-th prime is asymptotically the Hardy–Littlewood prediction at that square (a
+conditional result; the heuristic is not proved).
+
+**At the prime squares, the heuristic gives Hardy and Littlewood's count.**
 If the heuristic holds, the twin pairs below a prime's square are
 asymptotically the Hardy–Littlewood prediction there. -/
 def twin_count_at_squares : Prop :=
@@ -96,10 +113,15 @@ def twin_count_at_squares : Prop :=
 <a id="birdsey_schay_implies_twin_asymptotic"></a>
 ### `birdsey_schay_implies_twin_asymptotic`
 
+**In plain words:** If the Birdsey–Schay heuristic holds, then the Hardy–Littlewood twin-prime asymptotic holds at every bound, not only at prime squares (a conditional result).
+
 If the heuristic holds, the Hardy-Littlewood conjecture holds for the twin pattern.
 
 ```lean
-/-- **The heuristic implies Hardy–Littlewood for twins.** If the heuristic
+/-- In plain words: If the Birdsey–Schay heuristic holds, then the Hardy–Littlewood twin-prime
+asymptotic holds at every bound, not only at prime squares (a conditional result).
+
+**The heuristic implies Hardy–Littlewood for twins.** If the heuristic
 holds, the Hardy–Littlewood conjecture holds for the twin pattern {0, 2}. -/
 def birdsey_schay_implies_twin_asymptotic : Prop :=
   birdsey_schay_heuristic → RNS.HardyLittlewood.hardy_littlewood_conjecture {0, 2}
@@ -115,6 +137,15 @@ def birdsey_schay_implies_twin_asymptotic : Prop :=
 **Open conjectures in its hypotheses (assumed, never claimed):** `birdsey_schay_heuristic`
 
 **Proof:** `RNS.BirdseySchay.birdsey_schay_implies_twin_asymptotic_step` in [`RNSSolutions/BirdseySchay.lean`](../../RNSSolutions/BirdseySchay.lean)
+
+## History
+
+How this node was found and built, including changes of approach that the final proof does not show.
+
+- 2026-11-09: BirdseySchay: claims and draft proofs
+- 2026-11-09: BirdseySchay: fix two proof steps, clear warnings
+- 2026-11-09: BirdseySchay: restore ring in hfrac; drop unused ring
+- 2026-11-09: BirdseySchay: built clean (standard axioms); node list and graph
 
 ## Used by
 

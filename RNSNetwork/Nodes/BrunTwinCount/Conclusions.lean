@@ -43,7 +43,11 @@ namespace RNS.BrunTwinCount
 wheel at 2, two for every other wheel, multiplied together. -/
 def twin_rho (D : Finset Nat) : Nat := ∏ p ∈ D, (if p = 2 then 1 else 2)
 
-/-- **The twin multiples count.** For a set of distinct prime wheels with
+/-- In plain words: For a product of different prime wheels, the positions m up to N where the
+product divides m × (m + 2) number N times (the number of twin roots) divided by the product,
+off by at most the number of twin roots.
+
+**The twin multiples count.** For a set of distinct prime wheels with
 product `d`, the positions `m` from 1 to `N` where `d` divides `m (m + 2)`
 number `N · twin_rho / d`, off by at most `twin_rho`. -/
 def twin_multiples_count : Prop :=
@@ -56,7 +60,11 @@ def twin_multiples_count : Prop :=
 for a wheel dividing `c`, two for every other wheel, multiplied together. -/
 def shift_rho (c : Nat) (D : Finset Nat) : Nat := ∏ p ∈ D, (if p ∣ c then 1 else 2)
 
-/-- **The multiples count at any shift.** For a set of distinct prime wheels
+/-- In plain words: The same for m × (m + c) with any shift c: the count is N times (the number of
+roots) over the product, off by at most the number of roots (one root for a wheel dividing c,
+two otherwise).
+
+**The multiples count at any shift.** For a set of distinct prime wheels
 with product `d` and any shift `c`, the positions `m` from 1 to `N` where `d`
 divides `m (m + c)` number `N · shift_rho / d`, off by at most `shift_rho`. -/
 def shift_multiples_count : Prop :=

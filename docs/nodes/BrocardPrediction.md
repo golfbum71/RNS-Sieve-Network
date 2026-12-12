@@ -8,6 +8,8 @@ The window is the numbers strictly between a base prime's square and the next pr
 
 **What it adds:** BrocardWindow gives the rule for two wheels sharing a slot. This node counts with it: the exact number of slots each wheel is the first to block, the exact link from those counts to the primes of the window, and the closed form of the count that keeps only the forced shared-slot terms.
 
+**Key step:** Each slot that is not prime has a smallest prime factor, which is a wheel from 5 up to the base prime; sorting the blocked slots by that smallest factor gives the first-blocked counts, and inclusion–exclusion counts each one exactly.
+
 ## Published sources
 
 Published work this node rests on or relates to; each entry says how.
@@ -33,10 +35,16 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="window_exact_count"></a>
 ### `window_exact_count`
 
+**In plain words:** For any window (from A to B) and any prime wheel q from 5 on, the track slots that q is the first wheel to block number exactly the alternating sum, over the sets of smaller wheels, of the slots shared by q and that set.
+
 For any window and any wheel from 5 up, the slots the wheel is the first to block number the alternating sum, over the sets of smaller wheels, of the shared slots of the wheel times the product of the set.
 
 ```lean
-/-- **The exact count for one wheel.** The slots a wheel `q` is the first to
+/-- In plain words: For any window (from A to B) and any prime wheel q from 5 on, the track slots
+that q is the first wheel to block number exactly the alternating sum, over the sets of smaller
+wheels, of the slots shared by q and that set.
+
+**The exact count for one wheel.** The slots a wheel `q` is the first to
 block number the alternating sum, over the sets `D` of smaller wheels, of the
 shared slots of `q` times the product of `D`. Holds for any window. -/
 def window_exact_count : Prop :=
@@ -59,10 +67,16 @@ def window_exact_count : Prop :=
 <a id="window_prime_count"></a>
 ### `window_prime_count`
 
+**In plain words:** Between the square of a prime p ≥ 5 and the square of the next prime, the primes plus the slots first blocked by each wheel from 5 to p add up exactly to the number of track slots in the window.
+
 Between a base prime's square and the next prime's square, the primes plus the slots first blocked by each wheel up to the base prime number exactly the slots.
 
 ```lean
-/-- **Primes plus first-blocked slots are all the slots.** Between a base
+/-- In plain words: Between the square of a prime p ≥ 5 and the square of the next prime, the primes
+plus the slots first blocked by each wheel from 5 to p add up exactly to the number of track
+slots in the window.
+
+**Primes plus first-blocked slots are all the slots.** Between a base
 prime's square and `P` squared, where no prime lies strictly between the base
 prime `p` and `P`: the primes of the window, plus the slots first blocked by
 each wheel up to the base prime, number exactly the slots. -/
@@ -86,10 +100,16 @@ def window_prime_count : Prop :=
 <a id="cycling_blocked_closed_form"></a>
 ### `cycling_blocked_closed_form`
 
+**In plain words:** For a base p ≥ 3 and a window length L from p up to below 5(p + 1), the cycling-only count of blocked slots equals L/3 × (1 − the sum of 1/r over primes r from p to L − the Möbius sum up to L).
+
 For a base of at least 3 and a window length from the base up to five times the base plus four, the cycling-only count of blocked slots is a third of the window length times (one, minus the prime reciprocals above the base up to the window length, minus the Möbius sum up to the window length).
 
 ```lean
-/-- **Closed form of the cycling-only count.** When the base `p` is at least
+/-- In plain words: For a base p ≥ 3 and a window length L from p up to below 5(p + 1), the cycling-
+only count of blocked slots equals L/3 × (1 − the sum of 1/r over primes r from p to L − the
+Möbius sum up to L).
+
+**Closed form of the cycling-only count.** When the base `p` is at least
 3 and the window length `L` is at least `p` and below `5 * (p + 1)`, the
 cycling-only count of blocked slots is a third of `L` times (one, minus the
 prime reciprocals above `p` up to `L`, minus the Möbius sum up to `L`). -/
@@ -111,10 +131,15 @@ def cycling_blocked_closed_form : Prop :=
 <a id="twin_prediction_closed_form"></a>
 ### `twin_prediction_closed_form`
 
+**In plain words:** For a base p ≥ 5, the twin prediction equals (4p + 4)/3 × (the sum of prime reciprocals from p to 4p + 4 + the Möbius sum up to 4p + 4), minus 1.
+
 For a base of at least 5, the twin prediction is a third of the window length (four times the base plus four) times (the prime reciprocals plus the Möbius sum), minus one.
 
 ```lean
-/-- **Closed form of the twin prediction.** For a base at least 5, the twin
+/-- In plain words: For a base p ≥ 5, the twin prediction equals (4p + 4)/3 × (the sum of prime
+reciprocals from p to 4p + 4 + the Möbius sum up to 4p + 4), minus 1.
+
+**Closed form of the twin prediction.** For a base at least 5, the twin
 prediction is a third of the window length times (the prime reciprocals above
 the base up to the window length, plus the Möbius sum up to the window
 length), minus one. -/
@@ -134,6 +159,15 @@ def twin_prediction_closed_form : Prop :=
 **Rests on:** [`BrocardPrediction.cycling_blocked_closed_form`](BrocardPrediction.md#cycling_blocked_closed_form)
 
 **Proof:** `RNS.BrocardPrediction.twin_prediction_closed_form_step` in [`RNSSolutions/BrocardPrediction.lean`](../../RNSSolutions/BrocardPrediction.lean)
+
+## History
+
+How this node was found and built, including changes of approach that the final proof does not show.
+
+- 2026-11-14: BrocardPrediction: planned node for the exact count, the cycling-only prediction and its size; BROCARD_NOTES: the window in formulas
+- 2026-11-14: BrocardPrediction: exact count per wheel, primes plus first-blocked slots, closed form of the cycling-only count and of the twin prediction (draft)
+- 2026-11-14: BrocardPrediction: exact count, primes plus first-blocked slots, closed form of the cycling-only count and of the twin prediction, built clean (standard axioms)
+- 2026-12-08: BrocardPrediction: size of the prediction re-derived and left planned, with the working route and script
 
 ## Used by
 

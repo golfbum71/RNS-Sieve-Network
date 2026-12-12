@@ -62,13 +62,19 @@ noncomputable def combined_sieve_sum (I : Finset ℕ) (P : ℕ → Finset ℕ)
   ∑ c ∈ I.pi (fun i => (P i).powerset),
     ∏ x ∈ I.attach, (if ∀ q ∈ c x.1 x.2, q ∣ n then wt x.1 (c x.1 x.2) else 0)
 
-/-- **The expansion.** The combined sieve sum is the product of the sieve sums
+/-- In plain words: Combining one sieve per range of wheels, the total over all choices (one set of
+wheels from each range) equals the product of the separate sieve totals.
+
+**The expansion.** The combined sieve sum is the product of the sieve sums
 of the ranges. -/
 def combined_eq_product : Prop :=
   ∀ (I : Finset ℕ) (P : ℕ → Finset ℕ) (wt : ℕ → Finset ℕ → ℝ) (n : ℕ),
     combined_sieve_sum I P wt n = ∏ i ∈ I, sieve_sum (P i) (wt i) n
 
-/-- **The product of upper sieves is an upper sieve** (Ford, Lemma 2.1). If
+/-- In plain words: Multiplying together upper sieves, one for each range of wheels, gives an upper
+sieve for all the wheels together (Ford, Lemma 2.1).
+
+**The product of upper sieves is an upper sieve** (Ford, Lemma 2.1). If
 each range has an upper sieve, the combined sieve sum is at least 1 at every
 number no wheel of any range divides, and at least 0 at every other number. -/
 def product_upper_sieve : Prop :=
@@ -112,7 +118,12 @@ noncomputable def choice_remainder (I : Finset ℕ) (S : Finset ℕ) (val : ℕ 
     (g : ℕ → ℝ) (c : (i : ℕ) → i ∈ I → Finset ℕ) : ℝ :=
   (choice_count I S val c : ℝ) - X * ∏ x ∈ I.attach, ∏ q ∈ c x.1 x.2, g q
 
-/-- **The Brun–Hooley bound** (Ford, Theorem 2.3, before the exponential
+/-- In plain words: Splitting the wheels into ranges and stopping Brun's sieve at an even number of
+wheels in each range, the survivors are at most X times the product over the ranges of (the
+range's survival product plus a truncation error), plus the remainders of all the choices used
+(Ford, Theorem 2.3).
+
+**The Brun–Hooley bound** (Ford, Theorem 2.3, before the exponential
 step). For prime wheels in ranges, even stopping points, `X ≥ 0` and shares
 between 0 and 1: the sifted positions are at most `X` times the product over
 the ranges of (the product of one minus the shares, plus the total share to
@@ -134,14 +145,21 @@ end RNS.BrunHooley
 
 namespace RNS.BrunHooley
 
-/-- **Each range's error as a factor.** For positive `V i` and nonnegative
+/-- In plain words: A product of (V + E) terms is at most the product of the V's times e raised to
+the sum of E/V.
+
+**Each range's error as a factor.** For positive `V i` and nonnegative
 `E i`, the product of `V i + E i` is at most the product of the `V i` times e
 to the sum of `E i / V i`. -/
 def product_exp_bound : Prop :=
   ∀ (I : Finset ℕ) (V E : ℕ → ℝ), (∀ i ∈ I, 0 < V i) → (∀ i ∈ I, 0 ≤ E i) →
     ∏ i ∈ I, (V i + E i) ≤ (∏ i ∈ I, V i) * Real.exp (∑ i ∈ I, E i / V i)
 
-/-- **The Brun–Hooley bound, exponential form** (Ford, Theorem 2.3). With the
+/-- In plain words: The Brun-Hooley bound in exponential form: the survivors are at most X times the
+full survival product times e raised to the sum of each range's truncation error divided by its
+product, plus the remainders.
+
+**The Brun–Hooley bound, exponential form** (Ford, Theorem 2.3). With the
 shares also below 1: the sifted positions are at most `X` times the product
 over the ranges of the products of one minus the shares, times e to the sum
 over the ranges of (total share to the power `b i + 1` over `(b i + 1)!`)
@@ -163,7 +181,11 @@ end RNS.BrunHooley
 
 namespace RNS.BrunHooley
 
-/-- **Bounded ranges.** If the stopping points are distinct even numbers, each
+/-- In plain words: If the even stopping points are all different, each range's total share is at
+most L and each range's survival product is at least v, then the survivors are at most X times
+the survival product times e^(e^L / v), plus the remainders.
+
+**Bounded ranges.** If the stopping points are distinct even numbers, each
 range's total share is at most `L` (with `L ≥ 0`), each range's product of
 one minus the shares is at least `v > 0`, and the shares are below 1, then the
 sifted positions are at most `X` times the product over all the ranges, times
@@ -179,7 +201,10 @@ def brun_hooley_order : Prop :=
       X * (∏ i ∈ I, ∏ q ∈ P i, (1 - g q)) * Real.exp (Real.exp L / v) +
       ∑ c ∈ I.pi (fun i => small_sets (P i) (b i)), |choice_remainder I S val X g c|
 
-/-- **The size of a choice.** If every wheel of range `i` is at most `y i`
+/-- In plain words: A choice of at most b_i wheels from each range, with each wheel in range i at
+most y_i, has a product of at most the product of y_i^(b_i).
+
+**The size of a choice.** If every wheel of range `i` is at most `y i`
 (each `y i ≥ 1`), the product of the wheels of any choice of at most `b i`
 wheels from each range is at most the product of `y i ^ b i`: this is how
 the remainders are kept to moduli up to a set level. -/

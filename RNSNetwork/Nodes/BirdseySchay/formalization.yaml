@@ -20,11 +20,13 @@ node:
     Hardy-Littlewood prediction at the prime squares and then at every bound, so the heuristic implies
     the Hardy-Littlewood conjecture for twins. Numerically, below the square of 9973 there are 438,192
     twin pairs against the heuristic's 410,353 (ratio 1.068).
+  key_step: "The squeeze lemma `sandwich`: a growing count whose ratio to the prediction tends to 1 along the prime squares also does so at every bound, because neighbouring prime squares have ratio tending to 1 and every bound sits between two of them."
 conclusions:
 - id: corrected_share_limit
   declaration: RNS.BirdseySchay.corrected_share_limit
   summary: The twin share for the wheels up to q, times e to the Euler constant over 2, times log q,
     tends to half the twin-prime constant.
+  plain: "The share of twin survivors for the wheels up to q, times e to the Euler constant over 2, times log q, tends to half the twin-prime constant as q grows."
   imports:
   - TwinShare.v1.twin_share_eq_prod
   - ShareAsymptotics.v1.survivor_share_asymptotic
@@ -42,6 +44,7 @@ conclusions:
 - id: next_prime_ratio
   declaration: RNS.BirdseySchay.next_prime_ratio
   summary: The ratio of neighbouring primes tends to 1.
+  plain: "The ratio of each prime to the one before it tends to 1."
   imports:
   - PrimeNumberTheorem.v1.prime_number_theorem
   imports_status: identified
@@ -58,6 +61,7 @@ conclusions:
   declaration: RNS.BirdseySchay.twin_count_at_squares
   summary: If the heuristic holds, the twin pairs below a prime's square are asymptotically the
     Hardy-Littlewood prediction there.
+  plain: "If the Birdsey–Schay heuristic holds, then the number of twin pairs below the square of the n-th prime is asymptotically the Hardy–Littlewood prediction at that square (a conditional result; the heuristic is not proved)."
   imports:
   - BirdseySchay.v1.corrected_share_limit
   - PrimeNumberTheorem.v1.prime_number_theorem
@@ -78,6 +82,7 @@ conclusions:
 - id: birdsey_schay_implies_twin_asymptotic
   declaration: RNS.BirdseySchay.birdsey_schay_implies_twin_asymptotic
   summary: If the heuristic holds, the Hardy-Littlewood conjecture holds for the twin pattern.
+  plain: "If the Birdsey–Schay heuristic holds, then the Hardy–Littlewood twin-prime asymptotic holds at every bound, not only at prime squares (a conditional result)."
   imports:
   - BirdseySchay.v1.twin_count_at_squares
   - BirdseySchay.v1.next_prime_ratio
@@ -108,3 +113,15 @@ related:
   note: the twin share of the whole cycle, which the heuristic carries below the ceiling
 - node: CeilingOvershoot
   note: the same Mertens factor for plain survivors below the ceiling
+
+# How the node was found and built (seeded from the commit log, 2026-12-12;
+# add changes of approach and dead ends by hand).
+history:
+  - date: "2026-11-09"
+    note: "BirdseySchay: claims and draft proofs"
+  - date: "2026-11-09"
+    note: "BirdseySchay: fix two proof steps, clear warnings"
+  - date: "2026-11-09"
+    note: "BirdseySchay: restore ring in hfrac; drop unused ring"
+  - date: "2026-11-09"
+    note: "BirdseySchay: built clean (standard axioms); node list and graph"

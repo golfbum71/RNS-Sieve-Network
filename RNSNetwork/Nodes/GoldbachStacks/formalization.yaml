@@ -46,11 +46,13 @@ node:
     Wheel6; the reach of a fill is the prime gaps added up over the shifts;
     and a wheel's two combs for an even number coincide exactly when the
     wheel divides it, and share no split point otherwise.
+  key_step: "wheel_no_gap_holds: on a prime wheel only one height is removed (where 2h + 1 = 0), so for a target r at most two heights are bad for a pair (that one and r minus it), and the wheel has at least three positions; the Chinese Remainder Theorem then combines one good pair per wheel."
 
 conclusions:
   - id: goldbach_iff_odd_goldbach
     declaration: RNS.GoldbachStacks.goldbach_iff_odd_goldbach
     summary: "Every even number above 2 is a sum of two primes exactly when every even number from 6 on is a sum of two odd primes."
+    plain: "Every even number above 2 is a sum of two primes exactly when every even number from 6 on is a sum of two odd primes."
     imports: []
     imports_status: none
     justifications:
@@ -63,6 +65,7 @@ conclusions:
   - id: no_gap_iff_odd_goldbach
     declaration: RNS.GoldbachStacks.no_gap_iff_odd_goldbach
     summary: "Every target height from 2 on is built from two prime stacks exactly when every even number from 6 on is a sum of two odd primes."
+    plain: "Every target height from 2 on can be built from two prime stacks (a stack of height h stands for the odd prime 2h + 1) exactly when every even number from 6 on is a sum of two odd primes."
     imports: []
     imports_status: none
     justifications:
@@ -75,6 +78,7 @@ conclusions:
   - id: frontier_ahead_iff_no_gap
     declaration: RNS.GoldbachStacks.frontier_ahead_iff_no_gap
     summary: "The frontier stays ahead of every new stack exactly when the stacks never leave a gap."
+    plain: "The building frontier always stays ahead of each new stack exactly when the stacks never leave a target unbuilt."
     imports: []
     imports_status: none
     justifications:
@@ -87,6 +91,7 @@ conclusions:
   - id: frontier_ahead_iff_goldbach
     declaration: RNS.GoldbachStacks.frontier_ahead_iff_goldbach
     summary: "The frontier stays ahead of every new stack exactly when every even number above 2 is a sum of two primes."
+    plain: "The building frontier always stays ahead of each new stack exactly when Goldbach's conjecture holds."
     imports: []
     imports_status: none
     justifications:
@@ -99,6 +104,7 @@ conclusions:
   - id: stack_mod_three
     declaration: RNS.GoldbachStacks.stack_mod_three
     summary: "Every prime stack taller than 1 has a height leaving remainder 0 or 2 on division by 3, never 1."
+    plain: "Every prime stack taller than 1 has a height leaving remainder 0 or 2 on division by 3, never 1 (otherwise 2h + 1 would be a multiple of 3)."
     imports: []
     imports_status: none
     justifications:
@@ -111,6 +117,7 @@ conclusions:
   - id: wheel_no_gap
     declaration: RNS.GoldbachStacks.wheel_no_gap
     summary: "At any single wheel, the heights whose stacks survive it, taken in pairs, reach every remainder, so no wheel on its own leaves a target unbuilt."
+    plain: "On any single prime wheel, the heights whose stacks survive the wheel, taken in pairs, reach every position, so no single wheel can leave a target unbuilt."
     imports: []
     imports_status: none
     justifications:
@@ -123,6 +130,7 @@ conclusions:
   - id: wheels_no_gap
     declaration: RNS.GoldbachStacks.wheels_no_gap
     summary: "For the combined cycle of all the wheels below any bound, every target position is the sum of two positions whose stacks survive every one of those wheels, so no finite set of wheels forces a gap."
+    plain: "For the combined cycle of all the wheels below any bound you pick, every target position is the sum of two positions whose stacks survive every one of those wheels, so no finite set of wheels can leave a gap."
     imports:
       - CRT.v1.crt_map_bijective
     imports_status: identified
@@ -137,6 +145,7 @@ conclusions:
   - id: window_no_gap_iff_no_gap
     declaration: RNS.GoldbachStacks.window_no_gap_iff_no_gap
     summary: "The window statement (open: every target is two heights whose stacks survive every wheel up to the square root of twice the target plus 1) holds exactly when the stacks never leave a gap."
+    plain: "The window statement (every target is two heights whose stacks survive every wheel up to the square root of twice the target plus 1) holds exactly when the stacks never leave a gap; the window statement itself is open and not claimed."
     imports: []
     imports_status: none
     justifications:
@@ -149,6 +158,7 @@ conclusions:
   - id: window_no_gap_iff_goldbach
     declaration: RNS.GoldbachStacks.window_no_gap_iff_goldbach
     summary: "The window statement holds exactly when every even number above 2 is a sum of two primes; the window statement itself is open and not claimed."
+    plain: "The window statement holds exactly when Goldbach's conjecture holds; the window statement itself is open and not claimed."
     imports: []
     imports_status: none
     justifications:
@@ -162,6 +172,7 @@ conclusions:
   - id: layer_span
     declaration: RNS.GoldbachStacks.layer_span
     summary: "The layer of the stack of height h (h plus every stack no taller than it) runs from one above h up to twice h."
+    plain: "The layer of a stack of height h (h plus each stack no taller than it) runs from h + 1 up to 2h."
     imports: []
     imports_status: none
     justifications:
@@ -174,6 +185,7 @@ conclusions:
   - id: window_has_stack
     declaration: RNS.GoldbachStacks.window_has_stack
     summary: "Every target from 2 on lies in the span of some stack's layer (a stack from half the target up to one less than it), by Bertrand's postulate."
+    plain: "Every target from 2 on lies in the span of some stack's layer: there is a stack between half the target and one less than it (Bertrand's postulate)."
     imports: []
     imports_status: none
     justifications:
@@ -186,6 +198,7 @@ conclusions:
   - id: layer_shift
     declaration: RNS.GoldbachStacks.layer_shift
     summary: "A layer slid over by the difference in height lies inside every later layer."
+    plain: "A layer slid over by the difference in heights lies inside every later layer."
     imports: []
     imports_status: none
     justifications:
@@ -198,6 +211,7 @@ conclusions:
   - id: layer_next
     declaration: RNS.GoldbachStacks.layer_next
     summary: "For two stacks in a row, every target of the later layer is the new mark (twice the later height) or a target of the earlier layer slid over by the difference in height."
+    plain: "For two stacks in a row, every target of the later layer is either the new top mark (twice the later height) or a target of the earlier layer slid over by the difference in heights."
     imports: []
     imports_status: none
     justifications:
@@ -210,6 +224,7 @@ conclusions:
   - id: layers_cover_iff_no_gap
     declaration: RNS.GoldbachStacks.layers_cover_iff_no_gap
     summary: "The layers cover every target from 2 on exactly when the stacks never leave a gap."
+    plain: "The layers together cover every target from 2 on exactly when the stacks never leave a gap."
     imports: []
     imports_status: none
     justifications:
@@ -222,6 +237,7 @@ conclusions:
   - id: layers_cover_iff_goldbach
     declaration: RNS.GoldbachStacks.layers_cover_iff_goldbach
     summary: "The layers cover every target from 2 on exactly when every even number above 2 is a sum of two primes; the cover itself is open and not claimed."
+    plain: "The layers cover every target from 2 on exactly when Goldbach's conjecture holds; the cover itself is open and not claimed."
     imports: []
     imports_status: none
     justifications:
@@ -235,6 +251,7 @@ conclusions:
   - id: rail_rule
     declaration: RNS.GoldbachStacks.rail_rule
     summary: "Two primes from 5 on that add to twice a stack count are both on the 6n+1 rail when the stack count leaves remainder 1 on division by 3, both on the 6n-1 rail for remainder 2, and one on each rail for remainder 0."
+    plain: "Two primes from 5 on that add to twice a stack count N are both on the 6n + 1 rail when N leaves remainder 1 on division by 3, both on the 6n − 1 rail when it leaves 2, and on different rails when it leaves 0."
     imports:
       - Wheel6.v1.prime_gt_three_is_candidate
     imports_status: identified
@@ -249,6 +266,7 @@ conclusions:
   - id: distance_rule
     declaration: RNS.GoldbachStacks.distance_rule
     summary: "When a stack count minus a distance and plus that distance are both primes from 5 on, the distance is a multiple of 3 exactly when the stack count is not."
+    plain: "When N − k and N + k are both primes from 5 on, the distance k is a multiple of 3 exactly when N is not."
     imports:
       - Wheel6.v1.prime_gt_three_is_candidate
     imports_status: identified
@@ -263,6 +281,7 @@ conclusions:
   - id: reach_is_gap_sum
     declaration: RNS.GoldbachStacks.reach_is_gap_sum
     summary: "Rising from a number through a list, the start plus the gaps along the way is the last number reached; so the reach of a fill is the prime gaps added up over the shifts."
+    plain: "Rising from a number through a list, the start plus the gaps along the way is the last number reached, so the reach of a fill is the prime gaps added up."
     imports: []
     imports_status: none
     justifications:
@@ -275,6 +294,7 @@ conclusions:
   - id: combs_coincide_iff
     declaration: RNS.GoldbachStacks.combs_coincide_iff
     summary: "A wheel's comb counted from 0 and its comb counted back from an even number pick out the same split points exactly when the wheel divides the even number."
+    plain: "A wheel's comb counted up from 0 and its comb counted back from an even number pick out the same split points exactly when the wheel divides the even number."
     imports: []
     imports_status: none
     justifications:
@@ -287,6 +307,7 @@ conclusions:
   - id: combs_apart
     declaration: RNS.GoldbachStacks.combs_apart
     summary: "When the wheel does not divide the even number, its two combs share no split point."
+    plain: "When the wheel does not divide the even number, its two combs share no split point."
     imports: []
     imports_status: none
     justifications:
@@ -339,3 +360,23 @@ related:
     note: proves every number is a sum of boundedly many primes; this node restates the two-prime case as stacks
   - node: SelbergTwinRails
     note: bounds the Goldbach pairs of one number from above; here they are the pairs of stacks building one target
+
+# How the node was found and built (seeded from the commit log, 2026-12-12;
+# add changes of approach and dead ends by hand).
+history:
+  - date: "2026-11-23"
+    note: "GoldbachStacks: stack and frontier forms of Goldbach's conjecture, equivalences (draft)"
+  - date: "2026-11-23"
+    note: "GoldbachStacks: four equivalences, built clean (standard axioms); metadata, node list and graph"
+  - date: "2026-11-23"
+    note: "GoldbachStacks: stacks at the wheel of size 3, no single wheel forces a gap (draft)"
+  - date: "2026-12-05"
+    note: "GoldbachStacks: layers, span, window, shift law, next layer, cover equivalences (draft)"
+  - date: "2026-12-05"
+    note: "GoldbachStacks: layers, built clean (standard axioms)"
+  - date: "2026-12-07"
+    note: "GoldbachStacks: session notes, figures and scripts for the layer picture"
+  - date: "2026-12-07"
+    note: "GoldbachStacks: rail rule, distance rule, reach as a gap sum, the two combs (draft)"
+  - date: "2026-12-07"
+    note: "GoldbachStacks: rail rule, distance rule, reach as a gap sum, the two combs, built clean (standard axioms)"

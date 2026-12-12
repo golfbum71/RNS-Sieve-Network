@@ -41,11 +41,18 @@ namespace RNS.BrunAnalytic
 
 open RNS.BrunTwinBound
 
-/-- **The twin product for the wheels below `L`.** -/
+/-- In plain words: For the wheels below L (with L at least 2), the product over those wheels of one
+minus the twin share is at most 2 × (1 / log L)².
+
+**The twin product for the wheels below `L`.** -/
 def twin_product_bound : Prop :=
   ∀ L : Nat, 2 ≤ L → ∏ p ∈ active_primes L, (1 - twin_g p) ≤ 2 * (1 / Real.log L) ^ 2
 
-/-- **Brun's bound on the twin primes.** -/
+/-- In plain words: From some point on, the number of twin prime pairs up to N is at most a fixed
+constant times N divided by (log N) to the power three halves; this is Brun's bound in a weaker
+form, enough to make the sum of twin reciprocals converge.
+
+**Brun's bound on the twin primes.** -/
 def twin_prime_count_bound : Prop :=
   ∃ C N₀ : ℝ, ∀ N : Nat, N₀ ≤ (N : ℝ) →
     (twin_prime_count N : ℝ) ≤ C * N / Real.log N ^ ((3 : ℝ) / 2)

@@ -63,7 +63,11 @@ def first_blocked (A B q : ℕ) : ℕ :=
   ((Finset.Ioo A B).filter
     (fun m => m % 2 ≠ 0 ∧ m % 3 ≠ 0 ∧ q ∣ m ∧ ∀ r ∈ wheels_below q, ¬ r ∣ m)).card
 
-/-- **The exact count for one wheel.** The slots a wheel `q` is the first to
+/-- In plain words: For any window (from A to B) and any prime wheel q from 5 on, the track slots
+that q is the first wheel to block number exactly the alternating sum, over the sets of smaller
+wheels, of the slots shared by q and that set.
+
+**The exact count for one wheel.** The slots a wheel `q` is the first to
 block number the alternating sum, over the sets `D` of smaller wheels, of the
 shared slots of `q` times the product of `D`. Holds for any window. -/
 def window_exact_count : Prop :=
@@ -72,7 +76,11 @@ def window_exact_count : Prop :=
       ∑ D ∈ (wheels_below q).powerset,
         (-1 : ℤ) ^ D.card * (shared_slots A B (q * ∏ r ∈ D, r) : ℤ)
 
-/-- **Primes plus first-blocked slots are all the slots.** Between a base
+/-- In plain words: Between the square of a prime p ≥ 5 and the square of the next prime, the primes
+plus the slots first blocked by each wheel from 5 to p add up exactly to the number of track
+slots in the window.
+
+**Primes plus first-blocked slots are all the slots.** Between a base
 prime's square and `P` squared, where no prime lies strictly between the base
 prime `p` and `P`: the primes of the window, plus the slots first blocked by
 each wheel up to the base prime, number exactly the slots. -/
@@ -102,7 +110,11 @@ noncomputable def moebius_sum (L : ℕ) : ℝ :=
   ∑ n ∈ (Finset.Icc 1 L).filter (fun n => n % 2 ≠ 0 ∧ n % 3 ≠ 0),
     ((ArithmeticFunction.moebius n : ℤ) : ℝ) / (n : ℝ)
 
-/-- **Closed form of the cycling-only count.** When the base `p` is at least
+/-- In plain words: For a base p ≥ 3 and a window length L from p up to below 5(p + 1), the cycling-
+only count of blocked slots equals L/3 × (1 − the sum of 1/r over primes r from p to L − the
+Möbius sum up to L).
+
+**Closed form of the cycling-only count.** When the base `p` is at least
 3 and the window length `L` is at least `p` and below `5 * (p + 1)`, the
 cycling-only count of blocked slots is a third of `L` times (one, minus the
 prime reciprocals above `p` up to `L`, minus the Möbius sum up to `L`). -/
@@ -116,7 +128,10 @@ count of blocked slots. -/
 noncomputable def twin_prediction (p : ℕ) : ℝ :=
   ((4 * p + 4 : ℕ) : ℝ) / 3 - 1 - cycling_blocked p (4 * p + 4)
 
-/-- **Closed form of the twin prediction.** For a base at least 5, the twin
+/-- In plain words: For a base p ≥ 5, the twin prediction equals (4p + 4)/3 × (the sum of prime
+reciprocals from p to 4p + 4 + the Möbius sum up to 4p + 4), minus 1.
+
+**Closed form of the twin prediction.** For a base at least 5, the twin
 prediction is a third of the window length times (the prime reciprocals above
 the base up to the window length, plus the Möbius sum up to the window
 length), minus one. -/

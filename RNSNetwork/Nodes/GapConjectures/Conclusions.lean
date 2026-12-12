@@ -72,23 +72,39 @@ prime — equivalent to the square roots differing by less than 1. -/
 def andrica_conjecture : Prop :=
   ∀ p q, consecutive_primes p q → 3 ≤ p → (q - p - 1) ^ 2 < 4 * p
 
-/-- **The survivor bound gives Legendre.** -/
+/-- In plain words: If every run of numbers of the survivor-bound length just above n² contains one
+that no prime up to n divides, then there is always a prime between n² and (n + 1)².
+
+**The survivor bound gives Legendre.** -/
 def legendre_of_jacobsthal : Prop :=
   (∀ n, 1 ≤ n → jacobsthal_bound_holds n) → legendre_conjecture
 
-/-- **The four-survivor bound gives Brocard.** -/
+/-- In plain words: If the four-survivor bound holds (at least four numbers in the stretch of length
+4p + 4 above p² escape every prime up to p), then at least four primes lie between the squares
+of any two consecutive primes from 3 on.
+
+**The four-survivor bound gives Brocard.** -/
 def brocard_of_four_survivors : Prop :=
   (∀ p, p.Prime → 3 ≤ p → four_survivors_bound_holds p) → brocard_conjecture
 
-/-- **The two-sided survivor bound gives Oppermann.** -/
+/-- In plain words: If the two-sided survivor bound holds, then for every n ≥ 2 there is a prime
+between n² − n and n², and another between n² and n² + n.
+
+**The two-sided survivor bound gives Oppermann.** -/
 def oppermann_of_bound : Prop :=
   (∀ n, 2 ≤ n → oppermann_bound_holds n) → oppermann_conjecture
 
-/-- **Oppermann gives Andrica.** -/
+/-- In plain words: If Oppermann's conjecture holds, then the square roots of any two consecutive
+primes differ by less than 1.
+
+**Oppermann gives Andrica.** -/
 def andrica_of_oppermann : Prop :=
   oppermann_conjecture → andrica_conjecture
 
-/-- **Oppermann gives Legendre** (a second route to Legendre). -/
+/-- In plain words: If Oppermann's conjecture holds, then so does Legendre's (a prime between each
+pair of consecutive squares).
+
+**Oppermann gives Legendre** (a second route to Legendre). -/
 def legendre_of_oppermann : Prop :=
   oppermann_conjecture → legendre_conjecture
 
@@ -96,7 +112,10 @@ end RNS.GapConjectures
 
 namespace RNS.GapConjectures
 
-/-- **Oppermann gives Brocard.** Between the squares of two consecutive primes
+/-- In plain words: If Oppermann's conjecture holds, then at least four primes lie between the
+squares of any two consecutive primes from 3 on.
+
+**Oppermann gives Brocard.** Between the squares of two consecutive primes
 from 3 on, Oppermann's four intervals (one above the smaller square, two
 around the next square, one below the square after) each hold a prime. -/
 def brocard_of_oppermann : Prop :=

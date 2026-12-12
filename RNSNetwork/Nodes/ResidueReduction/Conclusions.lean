@@ -35,7 +35,10 @@ namespace RNS.ResidueReduction
 
 open RNS.PileUpLock
 
-/-- **Only the remainder matters.** Being at least `1 / n` of a lap from the
+/-- In plain words: Whether a runner is at least one n-th of a lap from the start depends only on
+the remainder of its position for the denominator m.
+
+**Only the remainder matters.** Being at least `1 / n` of a lap from the
 start at the point `y / m` depends only on the remainder of `y` for `m`. -/
 def far_mod : Prop :=
   ∀ (n m : ℕ) (y : ℤ), far n m (y % (m : ℤ)) ↔ far n m y
@@ -50,7 +53,11 @@ def residue_check (k p : ℕ) : Prop :=
     (∀ r ∈ R, Int.gcd (R.erase r).gcd (((k + 1) * p : ℕ) : ℤ) = 1) →
     ∃ t : ℤ, ∀ r ∈ R, far (k + 1) ((k + 1) * p) (r * t)
 
-/-- **A passing residue check forces the wheel into every counterexample.** For
+/-- In plain words: For at least three moving runners: if the lonely runner conjecture holds for one
+runner fewer and the residue check passes for the wheel p, then every set of speeds with no
+common factor that never has a lonely time must contain a speed divisible by p.
+
+**A passing residue check forces the wheel into every counterexample.** For
 at least three moving runners, if the Lonely Runner Conjecture holds for one
 runner fewer and the residue check for `p` passes, then any `k` distinct nonzero
 speeds with no common factor that never give a lonely moment include a speed
@@ -64,7 +71,11 @@ end RNS.ResidueReduction
 
 namespace RNS.ResidueReduction
 
-/-- **The checks for four and five runners.** The residue check passes for four
+/-- In plain words: The residue check passes for four runners (three speeds) with the wheels 2, 3,
+7, 11 and 13, and for five runners (four speeds) with the wheel 5; checked by a finite
+computation the Lean kernel runs.
+
+**The checks for four and five runners.** The residue check passes for four
 runners (three moving) with the wheels 2, 3, 7, 11 and 13, and for five
 runners (four moving) with the wheel 5. Each is a finite check over all
 lists of remainders. -/

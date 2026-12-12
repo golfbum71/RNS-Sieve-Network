@@ -13,11 +13,13 @@ node:
     Each named survivor bound implies its conjecture; Oppermann's conjecture
     implies both Andrica's and Legendre's, giving Legendre two independent
     routes.
+  key_step: "A composite number below (m + 1)² always has a prime factor at most m, so any number in the window that escapes every prime up to m must be prime; each bound on survivors therefore turns straight into a prime in the window."
 
 conclusions:
   - id: legendre_of_jacobsthal
     declaration: RNS.GapConjectures.legendre_of_jacobsthal
     summary: "The survivor bound gives Legendre's conjecture."
+    plain: "If every run of numbers of the survivor-bound length just above n² contains one that no prime up to n divides, then there is always a prime between n² and (n + 1)²."
     imports: []
     imports_status: none
     open_inputs: ["jacobsthal_bound_holds"]  # open conjectures: hypotheses of the claim, never claimed
@@ -33,6 +35,7 @@ conclusions:
   - id: brocard_of_four_survivors
     declaration: RNS.GapConjectures.brocard_of_four_survivors
     summary: "The four-survivor bound gives Brocard's conjecture."
+    plain: "If the four-survivor bound holds (at least four numbers in the stretch of length 4p + 4 above p² escape every prime up to p), then at least four primes lie between the squares of any two consecutive primes from 3 on."
     imports: []
     imports_status: none
     open_inputs: ["four_survivors_bound_holds"]  # open conjectures: hypotheses of the claim, never claimed
@@ -48,6 +51,7 @@ conclusions:
   - id: oppermann_of_bound
     declaration: RNS.GapConjectures.oppermann_of_bound
     summary: "The two-sided survivor bound gives Oppermann's conjecture."
+    plain: "If the two-sided survivor bound holds, then for every n ≥ 2 there is a prime between n² − n and n², and another between n² and n² + n."
     imports: []
     imports_status: none
     open_inputs: ["oppermann_bound_holds"]  # open conjectures: hypotheses of the claim, never claimed
@@ -63,6 +67,7 @@ conclusions:
   - id: andrica_of_oppermann
     declaration: RNS.GapConjectures.andrica_of_oppermann
     summary: "Oppermann's conjecture gives Andrica's."
+    plain: "If Oppermann's conjecture holds, then the square roots of any two consecutive primes differ by less than 1."
     imports: []
     imports_status: none
     open_inputs: ["oppermann_conjecture"]  # open conjectures: hypotheses of the claim, never claimed
@@ -78,6 +83,7 @@ conclusions:
   - id: legendre_of_oppermann
     declaration: RNS.GapConjectures.legendre_of_oppermann
     summary: "Oppermann's conjecture gives Legendre's."
+    plain: "If Oppermann's conjecture holds, then so does Legendre's (a prime between each pair of consecutive squares)."
     imports: []
     imports_status: none
     open_inputs: ["oppermann_conjecture"]  # open conjectures: hypotheses of the claim, never claimed
@@ -94,6 +100,7 @@ conclusions:
   - id: brocard_of_oppermann
     declaration: RNS.GapConjectures.brocard_of_oppermann
     summary: "Oppermann's conjecture gives Brocard's: its four intervals around the squares of the smaller prime, the next number and the one after each hold a prime inside the window."
+    plain: "If Oppermann's conjecture holds, then at least four primes lie between the squares of any two consecutive primes from 3 on."
     imports: []
     imports_status: none
     open_inputs: ["oppermann_conjecture"]  # open conjectures: hypotheses of the claim, never claimed
@@ -144,3 +151,13 @@ related:
   note: "the exact position of every wheel's marks in the Brocard window, the rule for two wheels sharing a slot, and the row rules for large and middle wheels"
 - node: ShieldCertificates
   note: "zero means prime below the next prime's square, the starting fact of the Brocard window picture"
+
+# How the node was found and built (seeded from the commit log, 2026-12-12;
+# add changes of approach and dead ends by hand).
+history:
+  - date: "2026-11-12"
+    note: "GapConjectures: record the known methods behind the Brocard window ideas (Legendre's sieve, Buchstab's identity, Harman's split); add docs/BROCARD_NOTES.md"
+  - date: "2026-11-22"
+    note: "UnitSquares24, BrocardWindowLength, QuadraticCharSum, StepanovWeil, HasseCurve, VonKochBound, BirchTateRational; GapConjectures: Brocard from Oppermann (draft)"
+  - date: "2026-11-22"
+    note: "UnitSquares24, BrocardWindowLength, QuadraticCharSum, HasseCurve, VonKochBound, BirchTateRational, GapConjectures (Brocard from Oppermann): built clean (standard axioms); StepanovWeil cited; node list and graph"

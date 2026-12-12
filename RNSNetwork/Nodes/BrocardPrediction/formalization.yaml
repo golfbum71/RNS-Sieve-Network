@@ -47,11 +47,13 @@ node:
     have not been independently reviewed. The prediction and its closed form
     are original to this project (Geoffrey Fischer, 2026-11-14); the exact
     count is Legendre's formula.
+  key_step: "Each slot that is not prime has a smallest prime factor, which is a wheel from 5 up to the base prime; sorting the blocked slots by that smallest factor gives the first-blocked counts, and inclusion–exclusion counts each one exactly."
 
 conclusions:
   - id: window_exact_count
     declaration: RNS.BrocardPrediction.window_exact_count
     summary: "For any window and any wheel from 5 up, the slots the wheel is the first to block number the alternating sum, over the sets of smaller wheels, of the shared slots of the wheel times the product of the set."
+    plain: "For any window (from A to B) and any prime wheel q from 5 on, the track slots that q is the first wheel to block number exactly the alternating sum, over the sets of smaller wheels, of the slots shared by q and that set."
     imports: []
     imports_status: none
     justifications:
@@ -64,6 +66,7 @@ conclusions:
   - id: window_prime_count
     declaration: RNS.BrocardPrediction.window_prime_count
     summary: "Between a base prime's square and the next prime's square, the primes plus the slots first blocked by each wheel up to the base prime number exactly the slots."
+    plain: "Between the square of a prime p ≥ 5 and the square of the next prime, the primes plus the slots first blocked by each wheel from 5 to p add up exactly to the number of track slots in the window."
     imports: []
     imports_status: none
     justifications:
@@ -76,6 +79,7 @@ conclusions:
   - id: cycling_blocked_closed_form
     declaration: RNS.BrocardPrediction.cycling_blocked_closed_form
     summary: "For a base of at least 3 and a window length from the base up to five times the base plus four, the cycling-only count of blocked slots is a third of the window length times (one, minus the prime reciprocals above the base up to the window length, minus the Möbius sum up to the window length)."
+    plain: "For a base p ≥ 3 and a window length L from p up to below 5(p + 1), the cycling-only count of blocked slots equals L/3 × (1 − the sum of 1/r over primes r from p to L − the Möbius sum up to L)."
     imports: []
     imports_status: none
     justifications:
@@ -88,6 +92,7 @@ conclusions:
   - id: twin_prediction_closed_form
     declaration: RNS.BrocardPrediction.twin_prediction_closed_form
     summary: "For a base of at least 5, the twin prediction is a third of the window length (four times the base plus four) times (the prime reciprocals plus the Möbius sum), minus one."
+    plain: "For a base p ≥ 5, the twin prediction equals (4p + 4)/3 × (the sum of prime reciprocals from p to 4p + 4 + the Möbius sum up to 4p + 4), minus 1."
     imports:
       - BrocardPrediction.v1.cycling_blocked_closed_form
     imports_status: identified
@@ -150,3 +155,15 @@ related:
   note: "states Brocard's conjecture, which this prediction estimates but does not prove"
 - node: ParityBarrier
   note: "why wheel counting alone cannot turn the prediction into a guaranteed floor"
+
+# How the node was found and built (seeded from the commit log, 2026-12-12;
+# add changes of approach and dead ends by hand).
+history:
+  - date: "2026-11-14"
+    note: "BrocardPrediction: planned node for the exact count, the cycling-only prediction and its size; BROCARD_NOTES: the window in formulas"
+  - date: "2026-11-14"
+    note: "BrocardPrediction: exact count per wheel, primes plus first-blocked slots, closed form of the cycling-only count and of the twin prediction (draft)"
+  - date: "2026-11-14"
+    note: "BrocardPrediction: exact count, primes plus first-blocked slots, closed form of the cycling-only count and of the twin prediction, built clean (standard axioms)"
+  - date: "2026-12-08"
+    note: "BrocardPrediction: size of the prediction re-derived and left planned, with the working route and script"
