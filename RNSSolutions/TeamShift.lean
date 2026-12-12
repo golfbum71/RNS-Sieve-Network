@@ -63,6 +63,10 @@ theorem spaced_quarter (p0 s E : ℤ) (hs : 0 < s) (h0 : 0 ≤ p0) (h1 : p0 < s)
     have hc's : 0 ≤ (c' : ℤ) * s := mul_nonneg (by positivity) hs.le
     refine ⟨by linarith, by linarith, by linarith, by linarith⟩
 
+/-- The claim `team_shift`. Roadmap: keep the team's lonely time and slow it down by a factor |q|,
+so every team member's position is scaled but stays far from the start (q divides each team speed);
+the extra runner's possible positions at the scaled times are spaced D m0 apart (D the common
+factor of u and q), and Bézout picks one between a quarter and three quarters of the lap. -/
 theorem team_shift_holds : team_shift := by
   -- Take the team T, the extra speed u, the shared factor q, and the team's lonely time
   -- (denominator m0, numerator k0).

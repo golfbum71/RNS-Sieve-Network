@@ -434,6 +434,8 @@ private theorem mem_active_primes_is_prime (limit : Nat) (q : Nat)
   exact (Finset.mem_filter.mp hq).2
 
 -- (Each wheel's survivor share (q − covered)/q = factor × (1 − 1/q)^k.)
+/-- **Routine.** Each wheel's survivor share (q − covered)/q equals its singular-series factor
+times (1 − 1/q)^k. -/
 private theorem local_density_factor_eq (T : Finset Nat) (hk : 1 ≤ T.card) (q : Nat)
     (hq : q.Prime) :
     ((q : Real) - w T q) / (q : Real)

@@ -122,6 +122,8 @@ private theorem one_range (hbon : RNS.BrunPureSieve.bonferroni_even_fn) (P : Fin
   unfold small_sets
   exact_mod_cast h
 
+/-- The claim `brun_hooley_bound`, from the even-stopping Bonferroni bound in `BrunPureSieve` and
+the truncation error and power bound of `BrunTruncation`. -/
 theorem brun_hooley_bound_step (hbon : RNS.BrunPureSieve.bonferroni_even_fn)
     (htr : RNS.BrunTruncation.truncation_error) (hpow : RNS.BrunTruncation.esymm_power_bound) :
     brun_hooley_bound := by

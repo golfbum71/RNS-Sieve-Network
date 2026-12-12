@@ -363,6 +363,10 @@ private theorem sin_partial_bound (x : ℝ) (hx0 : 0 < x) (hx1 : x < 1) :
   rw [key, Complex.norm_real, Real.norm_eq_abs]
   exact (Complex.abs_im_le_norm _).trans (hb n)
 
+/-- The claim `sin_zeta_at_one_eq_series`. Roadmap: the partial sums of sin(2πnx) are bounded, so
+Abel summation writes the sine zeta function for s > 1 as an integral of the partial sums; that
+integral is continuous as s falls to 1 (dominated convergence), which identifies the value at 1
+with the sum of the series. -/
 theorem sin_zeta_at_one_eq_series_holds : sin_zeta_at_one_eq_series := by
   intro x hx0 hx1
   -- the coefficients and their partial-sum function
