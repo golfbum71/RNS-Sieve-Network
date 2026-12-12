@@ -22,11 +22,13 @@ node:
     proved in this discrete form directly, with no supremum over real fractions; the exact mean-square
     formula (mean_square_gap, their Theorem 3(i)) needs integration of sawtooth products and stays
     planned.
+  key_step: "Meissel's identity (the new count is the old count minus the old count at n/p) turns the new gap at n into the old gap at n minus the old gap near n/p; comparing with the first old survivor past n/p (or the last one before it) bounds each side by 2D − 1/p."
   improves: "Turns UniformSubdivision's one-wheel-removed count into a bound on how far the survivor count can stray from its share as wheels are added."
 conclusions:
 - id: largest_gap_add_wheel
   declaration: RNS.LargestGap.largest_gap_add_wheel
   summary: "If the gap between the survivor count of some prime wheels and its share stays within a bound, then with one more prime wheel it stays within twice the bound minus one over the new prime."
+  plain: "If, for some set of prime wheels, the survivor count up to every point stays within D of its proportional share, then after adding one more prime wheel p it stays within 2D − 1/p."
   imports:
   - UniformSubdivision.v1.frozen_wheels_repeat
   - UniformSubdivision.v1.one_wheel_removed
@@ -51,3 +53,17 @@ sources:
 related:
 - node: JacobsthalTightness
   note: "Jacobsthal's problem decides which lonely-runner speed sets are tight"
+
+# How the node was found and built (seeded from the commit log, 2026-12-12;
+# add changes of approach and dead ends by hand).
+history:
+  - date: "2026-12-08"
+    note: "LargestGap: adding a wheel at most doubles the largest gap, minus one over the new prime (draft)"
+  - date: "2026-12-08"
+    note: "LargestGap: cast the cycle length in share, fixes from the first build"
+  - date: "2026-12-08"
+    note: "LargestGap: name the quotient and remainder, witness and arithmetic fixes from the build"
+  - date: "2026-12-08"
+    note: "LargestGap: adding a wheel at most doubles the largest gap, minus one over the new prime, built clean (standard axioms)"
+  - date: "2026-12-08"
+    note: "LargestGap: node list, graph and wheel site regenerated"

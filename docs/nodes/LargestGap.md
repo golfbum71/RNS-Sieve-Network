@@ -8,6 +8,8 @@ For prime wheels, the survivors up to a point and their proportional share (the 
 
 **What it adds:** Turns UniformSubdivision's one-wheel-removed count into a bound on how far the survivor count can stray from its share as wheels are added.
 
+**Key step:** Meissel's identity (the new count is the old count minus the old count at n/p) turns the new gap at n into the old gap at n minus the old gap near n/p; comparing with the first old survivor past n/p (or the last one before it) bounds each side by 2D − 1/p.
+
 ## Published sources
 
 Published work this node rests on or relates to; each entry says how.
@@ -25,10 +27,16 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="largest_gap_add_wheel"></a>
 ### `largest_gap_add_wheel`
 
+**In plain words:** If, for some set of prime wheels, the survivor count up to every point stays within D of its proportional share, then after adding one more prime wheel p it stays within 2D − 1/p.
+
 If the gap between the survivor count of some prime wheels and its share stays within a bound, then with one more prime wheel it stays within twice the bound minus one over the new prime.
 
 ```lean
-/-- **Adding one wheel at most doubles the largest gap, minus one over the new
+/-- In plain words: If, for some set of prime wheels, the survivor count up to every point stays
+within D of its proportional share, then after adding one more prime wheel p it stays within 2D
+− 1/p.
+
+**Adding one wheel at most doubles the largest gap, minus one over the new
 prime.** For prime wheels `W` and a new prime `p`, if the gap for `W` stays
 within `D`, the gap for `W` with `p` added stays within `2 * D - 1 / p`. -/
 def largest_gap_add_wheel : Prop :=
@@ -43,6 +51,16 @@ def largest_gap_add_wheel : Prop :=
 **Rests on:** [`UniformSubdivision.frozen_wheels_repeat`](UniformSubdivision.md#frozen_wheels_repeat), [`UniformSubdivision.one_wheel_removed`](UniformSubdivision.md#one_wheel_removed)
 
 **Proof:** `RNS.LargestGap.largest_gap_add_wheel_step` in [`RNSSolutions/LargestGap.lean`](../../RNSSolutions/LargestGap.lean)
+
+## History
+
+How this node was found and built, including changes of approach that the final proof does not show.
+
+- 2026-12-08: LargestGap: adding a wheel at most doubles the largest gap, minus one over the new prime (draft)
+- 2026-12-08: LargestGap: cast the cycle length in share, fixes from the first build
+- 2026-12-08: LargestGap: name the quotient and remainder, witness and arithmetic fixes from the build
+- 2026-12-08: LargestGap: adding a wheel at most doubles the largest gap, minus one over the new prime, built clean (standard axioms)
+- 2026-12-08: LargestGap: node list, graph and wheel site regenerated
 
 ## Files
 

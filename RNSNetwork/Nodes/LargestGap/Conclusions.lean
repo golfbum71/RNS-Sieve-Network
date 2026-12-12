@@ -49,7 +49,11 @@ def gap_bound (W : Finset Nat) (D : ℚ) : Prop :=
     ((survivors_upto W n).card : ℚ) - (n : ℚ) * share W ≤ D ∧
       -D ≤ ((survivors_upto W n).card : ℚ) - ((n : ℚ) + 1) * share W
 
-/-- **Adding one wheel at most doubles the largest gap, minus one over the new
+/-- In plain words: If, for some set of prime wheels, the survivor count up to every point stays
+within D of its proportional share, then after adding one more prime wheel p it stays within 2D
+− 1/p.
+
+**Adding one wheel at most doubles the largest gap, minus one over the new
 prime.** For prime wheels `W` and a new prime `p`, if the gap for `W` stays
 within `D`, the gap for `W` with `p` added stays within `2 * D - 1 / p`. -/
 def largest_gap_add_wheel : Prop :=
