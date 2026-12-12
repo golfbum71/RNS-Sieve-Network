@@ -39,7 +39,10 @@ namespace RNS.SieveDataLimits
 def survive_two_three (A : Finset Nat) : Finset Nat :=
   A.filter (fun a => ¬ 2 ∣ a ∧ ¬ 3 ∣ a)
 
-/-- **The worked case: the data pins the survivors to an interval.** If `A`
+/-- In plain words: If 100 numbers include 60 even ones and 10 multiples of 3, then between 30 and
+40 of them avoid both 2 and 3.
+
+**The worked case: the data pins the survivors to an interval.** If `A`
 has 100 members, 60 of them even and 10 divisible by 3, between 30 and 40 of
 them survive the wheels 2 and 3. -/
 def two_three_bounds : Prop :=
@@ -47,7 +50,10 @@ def two_three_bounds : Prop :=
     (A.filter (fun a => 3 ∣ a)).card = 10 →
     30 ≤ (survive_two_three A).card ∧ (survive_two_three A).card ≤ 40
 
-/-- **Both ends occur.** There are sets with that data and exactly 30
+/-- In plain words: Both ends really happen: some set with that data has exactly 30 numbers avoiding
+2 and 3, and another has exactly 40.
+
+**Both ends occur.** There are sets with that data and exactly 30
 survivors, and sets with that data and exactly 40. -/
 def two_three_ends : Prop :=
   (∃ A : Finset Nat, A.card = 100 ∧ (A.filter (fun a => 2 ∣ a)).card = 60 ∧
@@ -64,7 +70,10 @@ def multiple_count (A D : Finset Nat) : Nat :=
 def survivors_in (W A : Finset Nat) : Finset Nat :=
   A.filter (fun a => ∀ q ∈ W, ¬ q ∣ a)
 
-/-- **Every upper sieve bounds the survivors from above.** The known data are
+/-- In plain words: Any choice of weights that works as an upper sieve, using only how many numbers
+each set of wheels divides, gives a valid upper bound on the survivors (weak duality).
+
+**Every upper sieve bounds the survivors from above.** The known data are
 the multiple counts of the sets of wheels in `Ds` (each inside `W`), with
 weights `wt`. If, for every set `S` of wheels in `W`, the weights of the known
 sets inside `S` add up to at least 1 when `S` is empty and at least 0
@@ -76,7 +85,10 @@ def upper_sieve_bound : Prop :=
     (∀ S ⊆ W, (if S = ∅ then (1 : ℝ) else 0) ≤ ∑ D ∈ Ds.filter (fun D => D ⊆ S), wt D) →
     ((survivors_in W A).card : ℝ) ≤ ∑ D ∈ Ds, wt D * (multiple_count A D : ℝ)
 
-/-- **Every lower sieve bounds the survivors from below.** The same with "at
+/-- In plain words: Any choice of weights that works as a lower sieve, using only those multiple
+counts, gives a valid lower bound on the survivors (weak duality).
+
+**Every lower sieve bounds the survivors from below.** The same with "at
 most" in place of "at least". -/
 def lower_sieve_bound : Prop :=
   ∀ (W A : Finset Nat) (Ds : Finset (Finset Nat)) (wt : Finset Nat → ℝ),

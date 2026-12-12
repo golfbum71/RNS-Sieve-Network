@@ -14,11 +14,13 @@ node:
     down). With wheels 2 and 3 frozen, each column splits evenly when a wheel leaves remainder
     1 on division by the least common multiple of 6 and the number of intervals. UniformSubdivision's
     whole-count claim is the case of the rotating prime minus one intervals.
+  key_step: "lehmer_floor: when the extra wheel is k·t + 1, the end of the a-th piece is exactly a·t copies of the smaller cycle plus an overhang whose survivors the extra wheel removes in matching proportion (UniformSubdivision's frozen_wheels_repeat and one_wheel_removed)."
 conclusions:
 - id: lehmer_even_split
   declaration: RNS.LehmerSplit.lehmer_even_split
   summary: If one wheel leaves remainder 1 on division by k, the survivors split evenly across
     k equal intervals.
+  plain: "If one of the wheels leaves remainder 1 on division by some number k, then the survivors are spread perfectly evenly across the k equal pieces of the cycle."
   imports:
   - UniformSubdivision.v1.frozen_wheels_repeat
   - UniformSubdivision.v1.one_wheel_removed
@@ -37,6 +39,7 @@ conclusions:
   declaration: RNS.LehmerSplit.lehmer_even_split_column
   summary: With 2 and 3 frozen, if that wheel also leaves remainder 1 on division by 6, each
     column splits evenly.
+  plain: "With the wheels 2 and 3 included, if that wheel also leaves remainder 1 on division by 6, each column (6n+1 and 6n−1) on its own is spread perfectly evenly across the k pieces."
   imports:
   - UniformSubdivision.v1.column_frozen_repeat
   - UniformSubdivision.v1.column_one_wheel_removed

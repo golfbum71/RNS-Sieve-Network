@@ -47,7 +47,12 @@ def chen_triples (y n : Nat) : Finset (Nat × Nat × Nat) :=
   (n.primeFactors ×ˢ n.primeFactors ×ˢ n.primeFactors).filter
     (fun t => t.1 < y ∧ y ≤ t.2.1 ∧ t.2.1 ≤ t.2.2 ∧ t.1 * t.2.1 * t.2.2 = n)
 
-/-- **Chen's weight is at most the indicator of at most two prime factors.**
+/-- In plain words: For any number below the cube of the cut-off, Chen's weight (1 minus half its
+small prime factors, minus half its splittings as small prime × two large primes, minus half its
+squared small prime factors) is at most 1 if the number has at most two prime factors, and at
+most 0 otherwise.
+
+**Chen's weight is at most the indicator of at most two prime factors.**
 For `1 ≤ n < y ^ 3`: one minus half the wheels dividing `n`, minus half the
 ways of writing `n` as a wheel times two primes at least `y`, minus half the
 wheels whose square divides `n`, is at most 1 if `n` has at most two prime

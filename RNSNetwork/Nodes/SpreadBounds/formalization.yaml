@@ -13,11 +13,13 @@ node:
     to the number of wheels. With wheels 2 and 3 frozen, the two columns' survivor counts up to any
     point differ by at most two to the number of remaining wheels. Both checked numerically beforehand
     (4,761 cases; the column imbalance reaches 18 at the wheels up to 23, against a bound of 128).
+  key_step: "window_bounds: a stretch of fixed length holds either the rounded-down share of multiples of a number or one more, so each term of Legendre's alternating sum moves by at most 1, and there are 2^(number of wheels) terms."
 conclusions:
 - id: interval_spread_bound
   declaration: RNS.SpreadBounds.interval_spread_bound
   summary: Two stretches of the same length hold survivor counts differing by at most two to the
     number of wheels.
+  plain: "Any two stretches of the same length hold numbers of survivors that differ by at most two raised to the number of wheels."
   imports:
   - Sawtooth.v1.legendre_count
   imports_status: identified
@@ -35,6 +37,7 @@ conclusions:
   declaration: RNS.SpreadBounds.column_imbalance_bound
   summary: With wheels 2 and 3 frozen, the two columns' survivor counts up to any point differ by
     at most two to the number of remaining wheels.
+  plain: "With the wheels 2 and 3 included, the two columns' survivor counts up to any point differ by at most two raised to the number of other wheels."
   imports:
   - Sawtooth.v1.column_legendre_count
   imports_status: identified
@@ -52,3 +55,9 @@ sources:
 - title: D. H. Lehmer, The distribution of totatives, Canad. J. Math. 7 (1955), 347-357
   url: https://www.cambridge.org/core/services/aop-cambridge-core/content/view/A1B6054448396406512E4ECE51DC6ADD/S0008414X00030467a.pdf/distribution_of_totatives.pdf
   relationship: Theorems 9 and 10, the interval form
+
+# How the node was found and built (seeded from the commit log, 2026-12-12;
+# add changes of approach and dead ends by hand).
+history:
+  - date: "2026-11-05"
+    note: "Add Sawtooth, SurvivorSymmetry, ColumnAction, SpreadBounds (interval), TwinShare"

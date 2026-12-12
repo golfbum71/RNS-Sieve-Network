@@ -13,11 +13,13 @@ node:
     At a fraction of the cycle, the survivors minus their proportional share, times the fraction's
     denominator, are minus a signed sum of remainders, one for each choice of wheels; so an even
     split is exactly the vanishing of that sum. The identity behind Germain's criterion.
+  key_step: "survives_expand: \"survives every wheel\" as 1 or 0 is the product over the wheels of (1 − divides), and multiplying that product out gives the alternating sum over choices of wheels (inclusion-exclusion)."
 conclusions:
 - id: legendre_count
   declaration: RNS.Sawtooth.legendre_count
   summary: The survivors up to a bound are the signed sum, over choices of wheels, of the bound divided
     by the product of the chosen wheels (rounded down).
+  plain: "The number of survivors up to any bound equals an alternating sum: take every choice of wheels, divide the bound by the product of the chosen wheels (rounding down), and add or subtract according to how many wheels were chosen."
   imports: []
   imports_status: none
   justifications:
@@ -33,6 +35,7 @@ conclusions:
   summary: At a fraction of the cycle, the survivors minus their proportional share, times the fraction's
     denominator, are minus the signed sum of remainders of the numerator times the product of the
     wheels not chosen.
+  plain: "At any fraction of the cycle, how far the survivor count is from its fair share is given exactly by an alternating sum of remainders, one for each choice of wheels."
   imports: []
   imports_status: none
   justifications:
@@ -47,6 +50,7 @@ conclusions:
   declaration: RNS.Sawtooth.even_split_iff_remainders_cancel
   summary: The split at a given fraction of the cycle is even exactly when the signed sum of remainders
     is zero.
+  plain: "The survivors split perfectly evenly at a given fraction of the cycle exactly when that alternating sum of remainders is zero."
   imports: []
   imports_status: none
   justifications:
@@ -62,6 +66,7 @@ conclusions:
   summary: With wheels 2 and 3 in use, a column's survivors up to a bound are the signed sum, over
     choices of the other wheels, of the multipliers up to the bound over their product that put the
     product's multiple in that column.
+  plain: "With the wheels 2 and 3 in use, the survivors in one column up to any bound are an alternating sum over choices of the other wheels, counting only the multiples that land in that column."
   imports: []
   imports_status: none
   justifications:
@@ -77,3 +82,9 @@ sources:
   url: https://doi.org/10.4153/CMB-2005-019-9
   relationship: The identity behind Theorem 1.1, stated over choices of wheels rather than divisors
     and remainders rather than fractional parts
+
+# How the node was found and built (seeded from the commit log, 2026-12-12;
+# add changes of approach and dead ends by hand).
+history:
+  - date: "2026-11-05"
+    note: "Add Sawtooth, SurvivorSymmetry, ColumnAction, SpreadBounds (interval), TwinShare"

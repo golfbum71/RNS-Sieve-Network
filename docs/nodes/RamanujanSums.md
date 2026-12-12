@@ -6,6 +6,8 @@
 
 Ramanujan's sum for the combined cycle, the survivors of one cycle turned by a chosen frequency and added up, is a product over the wheels. A wheel contributes its size minus 1 if it divides the frequency, and minus 1 if not. So each wheel acts on the frequencies independently. Mathlib does not define Ramanujan sums; the sum is defined here.
 
+**Key step:** multiples_root_sum: the multiples of d in one cycle, turned by a frequency, go round a smaller circle and add up to the circle's size if the frequency is a multiple of it and 0 otherwise; inclusion-exclusion over the wheels then gives the product.
+
 ## Published sources
 
 Published work this node rests on or relates to; each entry says how.
@@ -24,10 +26,16 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="ramanujan_wheel_product"></a>
 ### `ramanujan_wheel_product`
 
+**In plain words:** For a set of prime wheels, adding up the survivors of one full cycle turned by any frequency gives a product over the wheels: (wheel size − 1) for a wheel dividing the frequency and −1 for a wheel that does not.
+
 For prime wheels, Ramanujan's sum of the cycle at any frequency is the product over the wheels of (wheel size minus 1) when the wheel divides the frequency and minus 1 when it does not.
 
 ```lean
-/-- **The wheel product.** For prime wheels `W` and any frequency `n`,
+/-- In plain words: For a set of prime wheels, adding up the survivors of one full cycle turned by
+any frequency gives a product over the wheels: (wheel size − 1) for a wheel dividing the
+frequency and −1 for a wheel that does not.
+
+**The wheel product.** For prime wheels `W` and any frequency `n`,
 Ramanujan's sum is the product over the wheels of: the wheel size minus 1 if
 the wheel divides `n`, and minus 1 if it does not. -/
 def ramanujan_wheel_product : Prop :=
@@ -42,6 +50,14 @@ def ramanujan_wheel_product : Prop :=
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.RamanujanSums.ramanujan_wheel_product_holds` in [`RNSSolutions/RamanujanSums.lean`](../../RNSSolutions/RamanujanSums.lean)
+
+## History
+
+How this node was found and built, including changes of approach that the final proof does not show.
+
+- 2026-11-05: PrimeGapsBridge built clean; draft RamanujanSums
+- 2026-11-05: Fix RamanujanSums build errors; cite BrunTwinSum and GapMoments
+- 2026-11-05: Record RamanujanSums as built clean (2026-11-05)
 
 ## Files
 

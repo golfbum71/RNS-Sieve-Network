@@ -23,6 +23,7 @@ node:
     standard identity, found independently by Geoffrey Fischer in building the 6n±1
     framework; reading it as the index doing the carrying is this network's. The
     equivalence restates the conjecture; it does not prove it.
+  key_step: "plus_composite and minus_composite: a composite 6m ± 1 splits into two factors from the 6n ± 1 columns, and the products (6a + 1)(6b + 1), (6a − 1)(6b − 1), (6a + 1)(6b − 1) are exactly what the three forms describe."
   improves: >-
     ColumnStructure shows each column product lands in a column; this node names the
     index it lands at and turns that into an exact test for twin indices.
@@ -31,6 +32,7 @@ conclusions:
   - id: balanced_product
     declaration: RNS.TwinIndexForms.balanced_product
     summary: "For any cycle length, the product's turn count is x a b + a b1 + b a1 and its remainder a1 b1."
+    plain: "Multiplying two numbers each written as (turns × cycle + remainder) gives turns x a b + a b1 + b a1 and remainder a1 b1, for any cycle length."
     imports: []
     imports_status: none
     justifications:
@@ -43,6 +45,7 @@ conclusions:
   - id: twin_index_iff
     declaration: RNS.TwinIndexForms.twin_index_iff
     summary: "For m from 1 on, 6m - 1 and 6m + 1 are both prime exactly when m is of none of the forms 6xy + x + y, 6xy - x - y, 6xy + x - y."
+    plain: "For any position m from 1 on, the numbers 6m − 1 and 6m + 1 are both prime exactly when m cannot be written as 6xy + x + y, 6xy − x − y or 6xy + x − y with x and y at least 1."
     imports: []
     imports_status: none
     justifications:
@@ -55,6 +58,7 @@ conclusions:
   - id: twin_conjecture_iff
     declaration: RNS.TwinIndexForms.twin_conjecture_iff
     summary: "The twin prime conjecture holds exactly when infinitely many indices avoid all three forms (Balestrieri, Theorem 1.1)."
+    plain: "There are infinitely many twin primes exactly when infinitely many positions m avoid all three of those forms (Balestrieri, Theorem 1.1)."
     imports: []
     imports_status: none
     justifications:
@@ -95,3 +99,13 @@ related:
     note: "for each fixed x the form 6xy + x + y runs through one wheel's blockers in index space, one turn of that wheel per step of y"
   - node: HardyLittlewood
     note: "the twin prime conjecture restated here in index form"
+
+# How the node was found and built (seeded from the commit log, 2026-12-12;
+# add changes of approach and dead ends by hand).
+history:
+  - date: "2026-12-09"
+    note: "TwinIndexForms: twin index test by the forms 6xy ± x ± y and Balestrieri's equivalence (draft)"
+  - date: "2026-12-09"
+    note: "TwinIndexForms: name the cofactor before the case split, fix from the first build"
+  - date: "2026-12-10"
+    note: "TwinLift, TwinIndexForms, FermatMersenneWheels built clean (standard axioms); LottPonagandla cited; node list, graph and wheel site regenerated"

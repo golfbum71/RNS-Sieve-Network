@@ -8,6 +8,8 @@ Writing numbers on a cycle as a turn count and a balanced remainder, a product c
 
 **What it adds:** ColumnStructure shows each column product lands in a column; this node names the index it lands at and turns that into an exact test for twin indices.
 
+**Key step:** plus_composite and minus_composite: a composite 6m ± 1 splits into two factors from the 6n ± 1 columns, and the products (6a + 1)(6b + 1), (6a − 1)(6b − 1), (6a + 1)(6b − 1) are exactly what the three forms describe.
+
 ## Published sources
 
 Published work this node rests on or relates to; each entry says how.
@@ -30,10 +32,15 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="balanced_product"></a>
 ### `balanced_product`
 
+**In plain words:** Multiplying two numbers each written as (turns × cycle + remainder) gives turns x a b + a b1 + b a1 and remainder a1 b1, for any cycle length.
+
 For any cycle length, the product's turn count is x a b + a b1 + b a1 and its remainder a1 b1.
 
 ```lean
-/-- **Balanced product.** For any cycle length `x`, turn counts `a, b` and
+/-- In plain words: Multiplying two numbers each written as (turns × cycle + remainder) gives turns
+x a b + a b1 + b a1 and remainder a1 b1, for any cycle length.
+
+**Balanced product.** For any cycle length `x`, turn counts `a, b` and
 remainders `a₁, b₁`, the product's turn count is `x a b + a b₁ + b a₁` and its
 remainder is `a₁ b₁` (before any carrying of `a₁ b₁`). -/
 def balanced_product : Prop :=
@@ -48,10 +55,16 @@ def balanced_product : Prop :=
 <a id="twin_index_iff"></a>
 ### `twin_index_iff`
 
+**In plain words:** For any position m from 1 on, the numbers 6m − 1 and 6m + 1 are both prime exactly when m cannot be written as 6xy + x + y, 6xy − x − y or 6xy + x − y with x and y at least 1.
+
 For m from 1 on, 6m - 1 and 6m + 1 are both prime exactly when m is of none of the forms 6xy + x + y, 6xy - x - y, 6xy + x - y.
 
 ```lean
-/-- **Twin index.** For `m` from 1 on, `6m - 1` and `6m + 1` are both prime
+/-- In plain words: For any position m from 1 on, the numbers 6m − 1 and 6m + 1 are both prime
+exactly when m cannot be written as 6xy + x + y, 6xy − x − y or 6xy + x − y with x and y at
+least 1.
+
+**Twin index.** For `m` from 1 on, `6m - 1` and `6m + 1` are both prime
 exactly when `m` is of none of the three forms. -/
 def twin_index_iff : Prop :=
   ∀ m : Nat, 1 ≤ m → (((6 * m - 1).Prime ∧ (6 * m + 1).Prime) ↔ ¬ in_forms m)
@@ -68,10 +81,15 @@ def twin_index_iff : Prop :=
 <a id="twin_conjecture_iff"></a>
 ### `twin_conjecture_iff`
 
+**In plain words:** There are infinitely many twin primes exactly when infinitely many positions m avoid all three of those forms (Balestrieri, Theorem 1.1).
+
 The twin prime conjecture holds exactly when infinitely many indices avoid all three forms (Balestrieri, Theorem 1.1).
 
 ```lean
-/-- **Balestrieri's Theorem 1.1.** The twin prime conjecture holds exactly when
+/-- In plain words: There are infinitely many twin primes exactly when infinitely many positions m
+avoid all three of those forms (Balestrieri, Theorem 1.1).
+
+**Balestrieri's Theorem 1.1.** The twin prime conjecture holds exactly when
 infinitely many indices avoid all three forms. -/
 def twin_conjecture_iff : Prop :=
   twin_prime_conjecture ↔ infinitely_many_free_indices
@@ -112,6 +130,14 @@ Indices avoiding all three forms exist beyond every bound.
 def infinitely_many_free_indices : Prop :=
   ∀ N : Nat, ∃ m : Nat, N ≤ m ∧ 1 ≤ m ∧ ¬ in_forms m
 ```
+
+## History
+
+How this node was found and built, including changes of approach that the final proof does not show.
+
+- 2026-12-09: TwinIndexForms: twin index test by the forms 6xy ± x ± y and Balestrieri's equivalence (draft)
+- 2026-12-09: TwinIndexForms: name the cofactor before the case split, fix from the first build
+- 2026-12-10: TwinLift, TwinIndexForms, FermatMersenneWheels built clean (standard axioms); LottPonagandla cited; node list, graph and wheel site regenerated
 
 ## Files
 

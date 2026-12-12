@@ -22,7 +22,10 @@ Proof: `RNSSolutions/ShareBounds.lean`, which assumes two claims of
 
 namespace RNS.ShareBounds
 
-/-- **The survivor share is at most one over the logarithm.** For the wheels
+/-- In plain words: Sieving with every prime below a bound (from 2 on) leaves at most a share of one
+over the logarithm of the bound.
+
+**The survivor share is at most one over the logarithm.** For the wheels
 below `limit` (at least 2), the survivors of the pattern `{0}` as a share of
 the cycle length are at most one over the logarithm of `limit`. -/
 def survivor_share_le_inv_log : Prop :=
@@ -30,7 +33,10 @@ def survivor_share_le_inv_log : Prop :=
     ((wheel_survivors_gen {0} limit).card : Real) / (primorial_modulus limit : Real)
       ≤ 1 / Real.log limit
 
-/-- **The twin share is at most twice the square of that.** For the wheels
+/-- In plain words: Sieving twin pairs with every prime below a bound leaves at most a share of
+twice one over the logarithm of the bound, squared.
+
+**The twin share is at most twice the square of that.** For the wheels
 below `limit` (at least 2), the survivors of the twin pattern as a share of
 the cycle length are at most twice the square of one over the logarithm of
 `limit`. -/

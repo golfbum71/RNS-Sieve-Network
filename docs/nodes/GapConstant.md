@@ -8,6 +8,8 @@ For prime pairs a fixed even gap apart, the wheel-built correction constant equa
 
 **What it adds:** TwinConstant covers the gap of two only; this gives every even gap.
 
+**Key step:** factor_gap: wheel by wheel, the factor for the gap equals the twin factor times the correction, because an odd wheel dividing the gap blocks one position instead of two; only finitely many wheels have a correction, so the infinite product splits.
+
 ## Published sources
 
 Published work this node rests on or relates to; each entry says how.
@@ -29,10 +31,16 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="gap_constant_eq_twin_mul"></a>
 ### `gap_constant_eq_twin_mul`
 
+**In plain words:** For any even gap, the Hardy-Littlewood constant for primes that far apart is the twin-prime constant times a correction: the product, over the odd primes dividing the gap, of (prime − 1) over (prime − 2).
+
 For an even gap, the Hardy-Littlewood constant of {0, gap} is the twin constant times, over the odd primes dividing the gap, the prime minus one over the prime minus two.
 
 ```lean
-/-- **The constant for any even gap.** For an even gap `g > 0`, the
+/-- In plain words: For any even gap, the Hardy-Littlewood constant for primes that far apart is the
+twin-prime constant times a correction: the product, over the odd primes dividing the gap, of
+(prime − 1) over (prime − 2).
+
+**The constant for any even gap.** For an even gap `g > 0`, the
 Hardy–Littlewood constant of `{0, g}` is the twin constant (that of `{0, 2}`)
 times the correction for the odd primes dividing `g`. -/
 def gap_constant_eq_twin_mul : Prop :=
@@ -52,10 +60,14 @@ def gap_constant_eq_twin_mul : Prop :=
 <a id="gap_constant_classical"></a>
 ### `gap_constant_classical`
 
+**In plain words:** The same statement written with the classical twin-prime constant.
+
 The same with the classical twin-prime constant.
 
 ```lean
-/-- **The same with the classical twin constant.** -/
+/-- In plain words: The same statement written with the classical twin-prime constant.
+
+**The same with the classical twin constant.** -/
 def gap_constant_classical : Prop :=
   ∀ g : Nat, g ≠ 0 → Even g →
     hardy_littlewood_constant {0, g} =
@@ -75,10 +87,15 @@ def gap_constant_classical : Prop :=
 <a id="sexy_constant_eq_two_twin"></a>
 ### `sexy_constant_eq_two_twin`
 
+**In plain words:** Primes six apart have exactly twice the twin-prime constant, because the only odd prime dividing 6 is 3, and (3 − 1)/(3 − 2) = 2.
+
 The gap of six has exactly twice the twin constant.
 
 ```lean
-/-- **The gap of six has twice the twin constant.** -/
+/-- In plain words: Primes six apart have exactly twice the twin-prime constant, because the only
+odd prime dividing 6 is 3, and (3 − 1)/(3 − 2) = 2.
+
+**The gap of six has twice the twin constant.** -/
 def sexy_constant_eq_two_twin : Prop :=
   hardy_littlewood_constant {0, 6} = 2 * hardy_littlewood_constant {0, 2}
 ```
@@ -94,10 +111,15 @@ def sexy_constant_eq_two_twin : Prop :=
 <a id="goldbach_constant"></a>
 ### `goldbach_constant`
 
+**In plain words:** For an even number N, the constant for writing N as a sum of two primes is the twin-prime constant times the same correction for the odd primes dividing N.
+
 The constant for the pair n, N - n is the twin constant times the same correction for the odd primes dividing N.
 
 ```lean
-/-- **The Goldbach constant.** For an even `N > 0`, the constant for the pair
+/-- In plain words: For an even number N, the constant for writing N as a sum of two primes is the
+twin-prime constant times the same correction for the odd primes dividing N.
+
+**The Goldbach constant.** For an even `N > 0`, the constant for the pair
 `n`, `N − n` is the twin constant times the correction for the odd primes
 dividing `N`. -/
 def goldbach_constant : Prop :=
@@ -114,6 +136,17 @@ def goldbach_constant : Prop :=
 **Rests on:** [`SingularSeries.factor_multipliable`](SingularSeries.md#factor_multipliable)
 
 **Proof:** `RNS.GapConstant.goldbach_constant_step` in [`RNSSolutions/GapConstant.lean`](../../RNSSolutions/GapConstant.lean)
+
+## History
+
+How this node was found and built, including changes of approach that the final proof does not show.
+
+- 2026-11-08: Plan 19 nodes from Ford's sieve notes, Ch. 1-4
+- 2026-11-08: Plan 11 nodes from Ford Ch. 5-9 and other sieve lecture notes
+- 2026-11-08: GapConstant: constant for any even gap, gap six, Goldbach pair (draft)
+- 2026-11-08: GapConstant: support set as a preimage in Nat.Primes
+- 2026-11-08: GapConstant: avoid rewriting through Nat.Primes; LargerSieve: push Not
+- 2026-11-09: GapConstant: cite OEIS A005597 (the prime-pair constant formula)
 
 ## Files
 

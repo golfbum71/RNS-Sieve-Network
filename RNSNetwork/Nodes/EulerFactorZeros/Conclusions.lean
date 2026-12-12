@@ -29,21 +29,30 @@ to choose the topologies for a trace formula. Metadata: `formalization.yaml`.
 
 namespace RNS.EulerFactorZeros
 
-/-- **The zeros of one wheel's Euler factor.** For a prime `p`, the Euler
+/-- In plain words: For a prime p, the factor 1 − p^(−s) from the zeta function's product is zero
+exactly at whole-number multiples of 2πi divided by log p.
+
+**The zeros of one wheel's Euler factor.** For a prime `p`, the Euler
 factor `1 - p^(-s)` vanishes exactly at the whole multiples of `2πi / log p`. -/
 def euler_factor_zeros : Prop :=
   ∀ p : ℕ, p.Prime → ∀ s : ℂ,
     (1 : ℂ) - (p : ℂ) ^ (-s) = 0 ↔
       ∃ k : ℤ, s = (k : ℂ) * (2 * (Real.pi : ℂ) * Complex.I) / (Real.log p : ℂ)
 
-/-- **The periods of two wheels never line up.** For different primes `p` and
+/-- In plain words: For two different primes, a whole-number multiple of the log of one can equal a
+whole-number multiple of the log of the other only when both multiples are zero.
+
+**The periods of two wheels never line up.** For different primes `p` and
 `q`, a whole multiple `a` of `log p` equals a whole multiple `b` of `log q`
 only when both multiples are zero. -/
 def log_periods_independent : Prop :=
   ∀ p q : ℕ, p.Prime → q.Prime → p ≠ q → ∀ a b : ℤ,
     (a : ℝ) * Real.log p = (b : ℝ) * Real.log q → a = 0 ∧ b = 0
 
-/-- **Two wheels share one zero.** For different primes `p` and `q`, the only
+/-- In plain words: For two different primes, the factors 1 − p^(−s) and 1 − q^(−s) are both zero
+only at s = 0.
+
+**Two wheels share one zero.** For different primes `p` and `q`, the only
 common zero of the Euler factors `1 - p^(-s)` and `1 - q^(-s)` is `s = 0`. -/
 def euler_factor_common_zero : Prop :=
   ∀ p q : ℕ, p.Prime → q.Prime → p ≠ q → ∀ s : ℂ,

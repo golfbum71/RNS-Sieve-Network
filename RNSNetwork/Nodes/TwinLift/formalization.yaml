@@ -22,6 +22,7 @@ node:
     infinitely many twin primes. The fact behind it is the Chinese Remainder
     Theorem with the twin factor q - 2 of Brun and Hardy-Littlewood; stating it
     as the lift of one frozen position to the next wheel is this network's.
+  key_step: "twin_lift_two_blocked_holds: on the new prime wheel the cycle step M is invertible, so \"q divides r + kM\" pins down exactly one copy k, and \"q divides r + kM + 2\" pins down exactly one other; they differ because 2 is not 0 on a wheel of 5 or more."
   improves: >-
     SurvivorCount counts the twin survivors of a whole cycle as a product of
     (p - 2) factors; this node follows a single frozen position up one wheel and
@@ -31,6 +32,7 @@ conclusions:
   - id: twin_lift_two_blocked
     declaration: RNS.TwinLift.twin_lift_two_blocked
     summary: "Of the q copies of a frozen position, the new wheel q blocks the twin pair at exactly two, and they are different copies."
+    plain: "When a new prime wheel q (5 or more) is added, the q copies of a frozen twin position under the new wheel include exactly two, at different copies, where q blocks the twin pair."
     imports: []
     imports_status: none
     justifications:
@@ -43,6 +45,7 @@ conclusions:
   - id: twin_lift_count
     declaration: RNS.TwinLift.twin_lift_count
     summary: "Exactly q - 2 of the q copies stay viable for the twin pair on the new wheel."
+    plain: "Exactly q − 2 of those q copies stay open for the twin pair on the new wheel."
     imports: []
     imports_status: none
     justifications:
@@ -69,3 +72,13 @@ related:
     note: "a viable twin position exists at every level because the twin pattern is admissible"
   - node: HardyLittlewood
     note: "the open statement that viable twin positions land on twin primes infinitely often; this node is only the local half"
+
+# How the node was found and built (seeded from the commit log, 2026-12-12;
+# add changes of approach and dead ends by hand).
+history:
+  - date: "2026-12-09"
+    note: "TwinLift: a viable twin position splits into q - 2 viable copies on the next wheel (draft)"
+  - date: "2026-12-09"
+    note: "TwinLift: sign in the distinctness step and the copy rewrite, fixes from the first build"
+  - date: "2026-12-10"
+    note: "TwinLift, TwinIndexForms, FermatMersenneWheels built clean (standard axioms); LottPonagandla cited; node list, graph and wheel site regenerated"

@@ -31,7 +31,11 @@ Jacobsthal's function of the primorial; Erdős Problem 687.
 
 namespace RNS.BlockingRuns
 
-/-- **Every setting of the wheels is a shift of the ordinary sieve.** For the
+/-- In plain words: Any stretch of numbers that some choice of one blocked position per wheel covers
+completely also shows up, shifted, as a stretch of ordinary numbers each divisible by one of the
+wheels.
+
+**Every setting of the wheels is a shift of the ordinary sieve.** For the
 wheels below `limit`, a setting `b` (one blocked position per wheel), and a
 run of `L` numbers from `s` each landing on its blocked position on some
 wheel: there is a starting point `s'` (at least 1) from which `L` consecutive
@@ -41,7 +45,10 @@ def blocked_run_is_shift : Prop :=
     (∀ i < L, ∃ q : active_primes limit, ((s + i : Nat) : ZMod (q : Nat)) = b q) →
     ∃ s', 1 ≤ s' ∧ ∀ i < L, ∃ q ∈ active_primes limit, q ∣ s' + i
 
-/-- **The longest blocked run is one less than the largest survivor gap.** For
+/-- In plain words: Some choice of blocked positions covers a stretch of a given length exactly when
+some gap between consecutive survivors is at least one longer than that stretch.
+
+**The longest blocked run is one less than the largest survivor gap.** For
 the wheels below `limit` and a length `L`: some setting of the wheels blocks
 a run of `L` consecutive numbers exactly when there are two consecutive
 survivors `a < c` (no survivor strictly between) with `c - a` at least

@@ -32,20 +32,31 @@ namespace RNS.FieldSizeTimes
 
 open RNS.PileUpLock
 
-/-- **One part is the loneliness distance.** With `N` parts to the lap and `N`
+/-- In plain words: When the lap is cut into as many parts as there are runners, a point is far
+enough from the start exactly when it is not the start itself.
+
+**One part is the loneliness distance.** With `N` parts to the lap and `N`
 runners, a point is far enough from the start exactly when it is not at the
 start. -/
 def field_size_far_iff : Prop :=
   ∀ (N : ℕ) (y : ℤ), 0 < N → (far N N y ↔ ¬ (N : ℤ) ∣ y)
 
-/-- **Lonely at a field-size time.** The runner standing still is lonely at the
+/-- In plain words: At a time whose denominator is the number of runners (counting the one standing
+still), the runner standing still is lonely exactly when no speed times the numerator is a
+multiple of that number.
+
+**Lonely at a field-size time.** The runner standing still is lonely at the
 time `s / (number of runners)` exactly when no speed times `s` is a multiple of
 the number of runners. -/
 def field_size_lonely_iff : Prop :=
   ∀ (S : Finset ℤ) (s : ℤ),
     lonely_at S (S.card + 1) s ↔ ∀ v ∈ S, ¬ ((S.card + 1 : ℕ) : ℤ) ∣ v * s
 
-/-- **Consecutive speeds with a prime number of runners.** If `k + 1` is prime,
+/-- In plain words: When the number of runners is prime and the speeds are 1, 2, ..., k, the runner
+standing still is lonely at a numerator over that prime exactly when the numerator is not a
+multiple of the prime.
+
+**Consecutive speeds with a prime number of runners.** If `k + 1` is prime,
 the speeds `1, …, k` are lonely at the time `s / (k + 1)` exactly when `s` is
 not a multiple of `k + 1`. -/
 def consecutive_prime_field : Prop :=

@@ -8,6 +8,8 @@ Each prime wheel has an Euler factor, one minus the prime to the power minus s. 
 
 **What it adds:** CRT says the wheels are independent as remainders; this node gives the same independence on the analytic side, as the zeros of the wheels' Euler factors.
 
+**Key step:** log_periods_independent_holds: a log p = b log q would make p^|a| = q^|b|, and by unique factorization two different primes have no common power except 1.
+
 ## Published sources
 
 Published work this node rests on or relates to; each entry says how.
@@ -28,10 +30,15 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="euler_factor_zeros"></a>
 ### `euler_factor_zeros`
 
+**In plain words:** For a prime p, the factor 1 − p^(−s) from the zeta function's product is zero exactly at whole-number multiples of 2πi divided by log p.
+
 For a prime p, the Euler factor 1 - p^(-s) vanishes exactly at the whole multiples of 2πi / log p.
 
 ```lean
-/-- **The zeros of one wheel's Euler factor.** For a prime `p`, the Euler
+/-- In plain words: For a prime p, the factor 1 − p^(−s) from the zeta function's product is zero
+exactly at whole-number multiples of 2πi divided by log p.
+
+**The zeros of one wheel's Euler factor.** For a prime `p`, the Euler
 factor `1 - p^(-s)` vanishes exactly at the whole multiples of `2πi / log p`. -/
 def euler_factor_zeros : Prop :=
   ∀ p : ℕ, p.Prime → ∀ s : ℂ,
@@ -46,10 +53,15 @@ def euler_factor_zeros : Prop :=
 <a id="log_periods_independent"></a>
 ### `log_periods_independent`
 
+**In plain words:** For two different primes, a whole-number multiple of the log of one can equal a whole-number multiple of the log of the other only when both multiples are zero.
+
 For different primes p and q, a whole multiple of log p equals a whole multiple of log q only when both multiples are zero.
 
 ```lean
-/-- **The periods of two wheels never line up.** For different primes `p` and
+/-- In plain words: For two different primes, a whole-number multiple of the log of one can equal a
+whole-number multiple of the log of the other only when both multiples are zero.
+
+**The periods of two wheels never line up.** For different primes `p` and
 `q`, a whole multiple `a` of `log p` equals a whole multiple `b` of `log q`
 only when both multiples are zero. -/
 def log_periods_independent : Prop :=
@@ -64,10 +76,15 @@ def log_periods_independent : Prop :=
 <a id="euler_factor_common_zero"></a>
 ### `euler_factor_common_zero`
 
+**In plain words:** For two different primes, the factors 1 − p^(−s) and 1 − q^(−s) are both zero only at s = 0.
+
 For different primes p and q, the only common zero of 1 - p^(-s) and 1 - q^(-s) is s = 0.
 
 ```lean
-/-- **Two wheels share one zero.** For different primes `p` and `q`, the only
+/-- In plain words: For two different primes, the factors 1 − p^(−s) and 1 − q^(−s) are both zero
+only at s = 0.
+
+**Two wheels share one zero.** For different primes `p` and `q`, the only
 common zero of the Euler factors `1 - p^(-s)` and `1 - q^(-s)` is `s = 0`. -/
 def euler_factor_common_zero : Prop :=
   ∀ p q : ℕ, p.Prime → q.Prime → p ≠ q → ∀ s : ℂ,
@@ -77,6 +94,13 @@ def euler_factor_common_zero : Prop :=
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.EulerFactorZeros.euler_factor_common_zero_step` in [`RNSSolutions/EulerFactorZeros.lean`](../../RNSSolutions/EulerFactorZeros.lean); joined to its inputs in [`RNSSolutions/Assemble.lean`](../../RNSSolutions/Assemble.lean)
+
+## History
+
+How this node was found and built, including changes of approach that the final proof does not show.
+
+- 2026-11-21: EulerFactorZeros, OrbitalTrace: zeros of one wheel's Euler factor, no common zero for two wheels, the trace on a wheel's loop by Poisson summation and its vanishing below the wheel (draft)
+- 2026-11-21: EulerFactorZeros, OrbitalTrace: no common zero for two wheels, the trace on a wheel's loop vanishes below the wheel, built clean (standard axioms); node list and graph
 
 ## Files
 

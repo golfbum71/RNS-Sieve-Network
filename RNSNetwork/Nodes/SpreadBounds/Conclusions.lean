@@ -29,7 +29,10 @@ stretches of equal length).
 
 namespace RNS.SpreadBounds
 
-/-- **The spread bound.** For prime wheels `W` and two stretches of the same
+/-- In plain words: Any two stretches of the same length hold numbers of survivors that differ by at
+most two raised to the number of wheels.
+
+**The spread bound.** For prime wheels `W` and two stretches of the same
 length `L`, one after position `x` and one after position `y`, the survivors
 in the first exceed the survivors in the second by at most two to the number
 of wheels. (Swapping the two stretches gives the bound in the other
@@ -39,7 +42,10 @@ def interval_spread_bound : Prop :=
     ((survivors_upto W (x + L)).card : Int) - (survivors_upto W x).card
       ≤ ((survivors_upto W (y + L)).card : Int) - (survivors_upto W y).card + 2 ^ W.card
 
-/-- **The column-imbalance bound.** For prime wheels `W` including 2 and 3 and
+/-- In plain words: With the wheels 2 and 3 included, the two columns' survivor counts up to any
+point differ by at most two raised to the number of other wheels.
+
+**The column-imbalance bound.** For prime wheels `W` including 2 and 3 and
 any bound `x`, the survivors up to `x` in the 6n-1 column and in the 6n+1
 column differ by at most two to the number of wheels other than 2 and 3, in
 either direction. -/

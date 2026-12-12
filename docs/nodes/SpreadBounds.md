@@ -6,6 +6,8 @@
 
 Any two stretches of the same length hold survivor counts differing by at most two to the number of wheels. With wheels 2 and 3 frozen, the two columns' survivor counts up to any point differ by at most two to the number of remaining wheels. Both checked numerically beforehand (4,761 cases; the column imbalance reaches 18 at the wheels up to 23, against a bound of 128).
 
+**Key step:** window_bounds: a stretch of fixed length holds either the rounded-down share of multiples of a number or one more, so each term of Legendre's alternating sum moves by at most 1, and there are 2^(number of wheels) terms.
+
 ## Published sources
 
 Published work this node rests on or relates to; each entry says how.
@@ -17,10 +19,15 @@ Published work this node rests on or relates to; each entry says how.
 <a id="interval_spread_bound"></a>
 ### `interval_spread_bound`
 
+**In plain words:** Any two stretches of the same length hold numbers of survivors that differ by at most two raised to the number of wheels.
+
 Two stretches of the same length hold survivor counts differing by at most two to the number of wheels.
 
 ```lean
-/-- **The spread bound.** For prime wheels `W` and two stretches of the same
+/-- In plain words: Any two stretches of the same length hold numbers of survivors that differ by at
+most two raised to the number of wheels.
+
+**The spread bound.** For prime wheels `W` and two stretches of the same
 length `L`, one after position `x` and one after position `y`, the survivors
 in the first exceed the survivors in the second by at most two to the number
 of wheels. (Swapping the two stretches gives the bound in the other
@@ -42,10 +49,15 @@ def interval_spread_bound : Prop :=
 <a id="column_imbalance_bound"></a>
 ### `column_imbalance_bound`
 
+**In plain words:** With the wheels 2 and 3 included, the two columns' survivor counts up to any point differ by at most two raised to the number of other wheels.
+
 With wheels 2 and 3 frozen, the two columns' survivor counts up to any point differ by at most two to the number of remaining wheels.
 
 ```lean
-/-- **The column-imbalance bound.** For prime wheels `W` including 2 and 3 and
+/-- In plain words: With the wheels 2 and 3 included, the two columns' survivor counts up to any
+point differ by at most two raised to the number of other wheels.
+
+**The column-imbalance bound.** For prime wheels `W` including 2 and 3 and
 any bound `x`, the survivors up to `x` in the 6n-1 column and in the 6n+1
 column differ by at most two to the number of wheels other than 2 and 3, in
 either direction. -/
@@ -64,6 +76,12 @@ def column_imbalance_bound : Prop :=
 **Rests on:** [`Sawtooth.column_legendre_count`](Sawtooth.md#column_legendre_count)
 
 **Proof:** `RNS.SpreadBounds.column_imbalance_bound_step` in [`RNSSolutions/SpreadBounds.lean`](../../RNSSolutions/SpreadBounds.lean); joined to its inputs in [`RNSSolutions/Assemble.lean`](../../RNSSolutions/Assemble.lean)
+
+## History
+
+How this node was found and built, including changes of approach that the final proof does not show.
+
+- 2026-11-05: Add Sawtooth, SurvivorSymmetry, ColumnAction, SpreadBounds (interval), TwinShare
 
 ## Files
 

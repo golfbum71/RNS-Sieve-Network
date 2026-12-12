@@ -8,6 +8,8 @@ Scaling by a number above 1 (for a prime wheel, the prime) turns the positive nu
 
 **What it adds:** EulerFactorZeros describes the zeros of one wheel's Euler factor; this node uses them as the eigenvalue points of a trace and shows the trace sees only the powers of the wheel's prime.
 
+**Key step:** poisson_scaled: Mathlib's Poisson summation for a Schwartz function, applied after stretching the variable by the loop length L = log γ; the stretch turns the transform at whole numbers into the transform at m / L, divided by L.
+
 ## Published sources
 
 Published work this node rests on or relates to; each entry says how.
@@ -27,10 +29,17 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="orbital_trace_poisson"></a>
 ### `orbital_trace_poisson`
 
+**In plain words:** For a scaling number above 1 and a smooth test function, adding up its Fourier transform at evenly spaced points (spacing one over the log of the scaling number) gives the log of the scaling number times the sum of the test function at every whole power of the scaling number (Poisson summation on one wheel's loop).
+
 For a scaling number above 1 and a test function whose logarithmic form is a Schwartz function, the sum of its Fourier transform at the whole numbers divided by the loop's length equals the loop's length times the sum of the test function at every power of the scaling number.
 
 ```lean
-/-- **The trace on the loop by Poisson summation.** For `γ > 1` and a test
+/-- In plain words: For a scaling number above 1 and a smooth test function, adding up its Fourier
+transform at evenly spaced points (spacing one over the log of the scaling number) gives the log
+of the scaling number times the sum of the test function at every whole power of the scaling
+number (Poisson summation on one wheel's loop).
+
+**The trace on the loop by Poisson summation.** For `γ > 1` and a test
 function `φ` on the positive numbers whose logarithmic form `ψ(u) = φ(e^u)` is
 a Schwartz function, the sum over all whole numbers `m` of the Fourier
 transform of `ψ` at `m / log γ` (the Mellin transform of `φ` at the loop's
@@ -48,10 +57,15 @@ def orbital_trace_poisson : Prop :=
 <a id="orbital_trace_vanishes"></a>
 ### `orbital_trace_vanishes`
 
+**In plain words:** If the test function is also zero outside the stretch from 1 to the scaling number, that sum of Fourier values is exactly zero.
+
 If the test function also vanishes outside the open interval from 1 to the scaling number, the sum of the eigenvalues is zero.
 
 ```lean
-/-- **The trace vanishes below the wheel.** If moreover `φ` vanishes outside
+/-- In plain words: If the test function is also zero outside the stretch from 1 to the scaling
+number, that sum of Fourier values is exactly zero.
+
+**The trace vanishes below the wheel.** If moreover `φ` vanishes outside
 the open interval from 1 to `γ`, the sum of the eigenvalues is zero. -/
 def orbital_trace_vanishes : Prop :=
   ∀ γ : ℝ, 1 < γ → ∀ (φ : ℝ → ℂ) (ψ : 𝓢(ℝ, ℂ)), (∀ u : ℝ, ψ u = φ (Real.exp u)) →
@@ -62,6 +76,13 @@ def orbital_trace_vanishes : Prop :=
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.OrbitalTrace.orbital_trace_vanishes_step` in [`RNSSolutions/OrbitalTrace.lean`](../../RNSSolutions/OrbitalTrace.lean); joined to its inputs in [`RNSSolutions/Assemble.lean`](../../RNSSolutions/Assemble.lean)
+
+## History
+
+How this node was found and built, including changes of approach that the final proof does not show.
+
+- 2026-11-21: EulerFactorZeros, OrbitalTrace: zeros of one wheel's Euler factor, no common zero for two wheels, the trace on a wheel's loop by Poisson summation and its vanishing below the wheel (draft)
+- 2026-11-21: EulerFactorZeros, OrbitalTrace: no common zero for two wheels, the trace on a wheel's loop vanishes below the wheel, built clean (standard axioms); node list and graph
 
 ## Files
 

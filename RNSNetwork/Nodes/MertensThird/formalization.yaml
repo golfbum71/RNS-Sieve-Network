@@ -14,11 +14,13 @@ node:
     is at most a constant over log x. The remainder bound is proved in Lean in PrimeNumberTheoremAnd
     (no sorry) and copied here word for word as a named hypothesis; the identity and the limit form
     used by other nodes are proved here.
+  key_step: "product_identity_holds: the survivor share is a product of (1 − 1/p), which is e to the sum of log(1 − 1/p); PNT+ defines the leftover term so that this exponential is exactly the claimed expression."
 conclusions:
 - id: mertens_third_remainder
   declaration: RNS.MertensThird.mertens_third_remainder
   summary: The remainder in Mertens' third theorem is at most a constant over log x, for x at least 2
     (outside source; word for word PNT+ Mertens.E₃.abs_le).
+  plain: "The leftover term in Mertens' third theorem is at most a constant divided by the log of the point, from 2 on (outside source)."
   imports: []
   imports_status: none
   justifications:
@@ -35,6 +37,7 @@ conclusions:
   declaration: RNS.MertensThird.product_identity
   summary: The survivor share equals e to the minus Euler's constant times e to the remainder over log x
     (blueprint Theorem 7.1.7).
+  plain: "For any point above 1, the share of numbers left after sieving by every prime up to that point equals e to the minus Euler's constant, times e to the leftover term, divided by the log of the point."
   imports: []
   imports_status: none
   justifications:
@@ -48,6 +51,7 @@ conclusions:
 - id: mertens_third
   declaration: RNS.MertensThird.mertens_third
   summary: The survivor share times log x tends to e to the minus Euler's constant.
+  plain: "The share left after sieving by every prime up to a point, times the log of the point, gets closer and closer to e to the minus Euler's constant (about 0.561)."
   imports:
   - MertensThird.v1.mertens_third_remainder
   - MertensThird.v1.product_identity
@@ -73,3 +77,15 @@ sources:
 related:
 - node: ShareBounds
   note: "the elementary bound on the same share (at most one over the logarithm), proved here"
+
+# How the node was found and built (seeded from the commit log, 2026-12-12;
+# add changes of approach and dead ends by hand).
+history:
+  - date: "2026-11-06"
+    note: "MertensThird, PrimeNumberTheorem stated; CeilingOvershoot step (draft)"
+  - date: "2026-11-06"
+    note: "MertensThird, CeilingOvershoot: built clean; docs and graph"
+  - date: "2026-11-06"
+    note: "MertensThird: outside claim is PNT+ E₃.abs_le word for word; identity proved here"
+  - date: "2026-11-06"
+    note: "MertensThird, PrimeNumberTheorem: built clean; docs and graph"

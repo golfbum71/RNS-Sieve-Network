@@ -13,11 +13,13 @@ node:
     frequency and added up, is a product over the wheels. A wheel contributes its size minus 1 if it
     divides the frequency, and minus 1 if not. So each wheel acts on the frequencies independently.
     Mathlib does not define Ramanujan sums; the sum is defined here.
+  key_step: "multiples_root_sum: the multiples of d in one cycle, turned by a frequency, go round a smaller circle and add up to the circle's size if the frequency is a multiple of it and 0 otherwise; inclusion-exclusion over the wheels then gives the product."
 conclusions:
 - id: ramanujan_wheel_product
   declaration: RNS.RamanujanSums.ramanujan_wheel_product
   summary: For prime wheels, Ramanujan's sum of the cycle at any frequency is the product over the wheels
     of (wheel size minus 1) when the wheel divides the frequency and minus 1 when it does not.
+  plain: "For a set of prime wheels, adding up the survivors of one full cycle turned by any frequency gives a product over the wheels: (wheel size − 1) for a wheel dividing the frequency and −1 for a wheel that does not."
   imports: []
   imports_status: none
   justifications:
@@ -40,3 +42,13 @@ related:
   note: "the wheel-by-wheel product is the Chinese Remainder Theorem acting on frequencies"
 - node: MenonIdentity
   note: "another sum over the survivors of one cycle that splits wheel by wheel"
+
+# How the node was found and built (seeded from the commit log, 2026-12-12;
+# add changes of approach and dead ends by hand).
+history:
+  - date: "2026-11-05"
+    note: "PrimeGapsBridge built clean; draft RamanujanSums"
+  - date: "2026-11-05"
+    note: "Fix RamanujanSums build errors; cite BrunTwinSum and GapMoments"
+  - date: "2026-11-05"
+    note: "Record RamanujanSums as built clean (2026-11-05)"

@@ -6,6 +6,8 @@
 
 The survivors up to any point are a signed count over choices of wheels (Legendre). At a fraction of the cycle, the survivors minus their proportional share, times the fraction's denominator, are minus a signed sum of remainders, one for each choice of wheels; so an even split is exactly the vanishing of that sum. The identity behind Germain's criterion.
 
+**Key step:** survives_expand: "survives every wheel" as 1 or 0 is the product over the wheels of (1 − divides), and multiplying that product out gives the alternating sum over choices of wheels (inclusion-exclusion).
+
 ## Published sources
 
 Published work this node rests on or relates to; each entry says how.
@@ -17,10 +19,16 @@ Published work this node rests on or relates to; each entry says how.
 <a id="legendre_count"></a>
 ### `legendre_count`
 
+**In plain words:** The number of survivors up to any bound equals an alternating sum: take every choice of wheels, divide the bound by the product of the chosen wheels (rounding down), and add or subtract according to how many wheels were chosen.
+
 The survivors up to a bound are the signed sum, over choices of wheels, of the bound divided by the product of the chosen wheels (rounded down).
 
 ```lean
-/-- **Legendre's count.** For prime wheels `W` and a bound `x`, the survivors
+/-- In plain words: The number of survivors up to any bound equals an alternating sum: take every
+choice of wheels, divide the bound by the product of the chosen wheels (rounding down), and add
+or subtract according to how many wheels were chosen.
+
+**Legendre's count.** For prime wheels `W` and a bound `x`, the survivors
 from 1 to `x` number the signed sum, over every choice `S` of some of the
 wheels, of `x` divided by the product of the chosen wheels (rounded down),
 with sign `(-1)` to the number chosen. -/
@@ -41,10 +49,15 @@ def legendre_count : Prop :=
 <a id="sawtooth_identity"></a>
 ### `sawtooth_identity`
 
+**In plain words:** At any fraction of the cycle, how far the survivor count is from its fair share is given exactly by an alternating sum of remainders, one for each choice of wheels.
+
 At a fraction of the cycle, the survivors minus their proportional share, times the fraction's denominator, are minus the signed sum of remainders of the numerator times the product of the wheels not chosen.
 
 ```lean
-/-- **The sawtooth identity.** For prime wheels `W`, a number of equal
+/-- In plain words: At any fraction of the cycle, how far the survivor count is from its fair share
+is given exactly by an alternating sum of remainders, one for each choice of wheels.
+
+**The sawtooth identity.** For prime wheels `W`, a number of equal
 intervals `k` and a count of intervals `a`: `k` times the survivors up to `a`
 `k`-ths of the cycle (rounded down), minus `a` times the survivors of the
 whole cycle, equals minus the signed sum, over every choice `S` of some of the
@@ -68,10 +81,15 @@ def sawtooth_identity : Prop :=
 <a id="even_split_iff_remainders_cancel"></a>
 ### `even_split_iff_remainders_cancel`
 
+**In plain words:** The survivors split perfectly evenly at a given fraction of the cycle exactly when that alternating sum of remainders is zero.
+
 The split at a given fraction of the cycle is even exactly when the signed sum of remainders is zero.
 
 ```lean
-/-- **An even split, read off the remainders.** The survivors up to `a`
+/-- In plain words: The survivors split perfectly evenly at a given fraction of the cycle exactly
+when that alternating sum of remainders is zero.
+
+**An even split, read off the remainders.** The survivors up to `a`
 `k`-ths of the cycle are exactly `a` shares of the cycle's survivors (the form
 `LehmerSplit` uses) precisely when the signed sum of remainders in
 `sawtooth_identity` is zero. -/
@@ -93,10 +111,16 @@ def even_split_iff_remainders_cancel : Prop :=
 <a id="column_legendre_count"></a>
 ### `column_legendre_count`
 
+**In plain words:** With the wheels 2 and 3 in use, the survivors in one column up to any bound are an alternating sum over choices of the other wheels, counting only the multiples that land in that column.
+
 With wheels 2 and 3 in use, a column's survivors up to a bound are the signed sum, over choices of the other wheels, of the multipliers up to the bound over their product that put the product's multiple in that column.
 
 ```lean
-/-- **Legendre's count, within one column.** For prime wheels `W` including 2
+/-- In plain words: With the wheels 2 and 3 in use, the survivors in one column up to any bound are
+an alternating sum over choices of the other wheels, counting only the multiples that land in
+that column.
+
+**Legendre's count, within one column.** For prime wheels `W` including 2
 and 3, a column `r` (1 for 6n+1, 5 for 6n-1) and a bound `x`: the column's
 survivors from 1 to `x` number the signed sum, over every choice `S` of some
 of the wheels other than 2 and 3, of how many multipliers from 1 to `x`
@@ -116,6 +140,12 @@ def column_legendre_count : Prop :=
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.Sawtooth.column_legendre_count_holds` in [`RNSSolutions/Sawtooth.lean`](../../RNSSolutions/Sawtooth.lean)
+
+## History
+
+How this node was found and built, including changes of approach that the final proof does not show.
+
+- 2026-11-05: Add Sawtooth, SurvivorSymmetry, ColumnAction, SpreadBounds (interval), TwinShare
 
 ## Used by
 

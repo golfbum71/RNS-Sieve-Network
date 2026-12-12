@@ -60,21 +60,32 @@ small fields (node `LonelyRecords`). Used only as a named hypothesis. -/
 def lonely_runner_upto (c : ℕ) : Prop :=
   ∀ S : Finset ℤ, 0 ∉ S → S.card ≤ c → has_lonely_time S
 
-/-- **When the pack is together at the start.** For pack runners indexed by
+/-- In plain words: A group of runners (the pack) are all at the start at a time with a given
+denominator exactly when that denominator divides the pack's greatest common factor of speeds
+times the numerator.
+
+**When the pack is together at the start.** For pack runners indexed by
 `P` with speeds `sp`, all are at the start at the time `k / m` exactly when `m`
 divides the greatest common factor of their speeds times `k`. -/
 def pack_together_iff : Prop :=
   ∀ (ι : Type) (P : Finset ι) (sp : ι → ℤ) (m : ℕ) (k : ℤ),
     (∀ i ∈ P, (m : ℤ) ∣ sp i * k) ↔ (m : ℤ) ∣ P.gcd sp * k
 
-/-- **A locked target is never separated by a pile-up.** If the target's speed
+/-- In plain words: If a target runner's speed is a multiple of the pack's greatest common factor of
+speeds, the target is at the start whenever the whole pack is.
+
+**A locked target is never separated by a pile-up.** If the target's speed
 `u` is a multiple of the greatest common factor of the pack's speeds, then at
 every moment when the whole pack is at the start, so is the target. -/
 def locked_never_separated : Prop :=
   ∀ (ι : Type) (P : Finset ι) (sp : ι → ℤ) (u : ℤ) (m : ℕ) (k : ℤ), 0 < m →
     (∀ i ∈ P, (m : ℤ) ∣ sp i * k) → P.gcd sp ∣ u → (u * k) % (m : ℤ) = 0
 
-/-- **The pile-up frees exactly the unlocked targets.** Some moment has the
+/-- In plain words: There is a moment when the whole pack is at the start and the target runner is
+at least a third of a lap away exactly when the target's speed is not a multiple of the pack's
+greatest common factor of speeds.
+
+**The pile-up frees exactly the unlocked targets.** Some moment has the
 whole pack at the start and the target at least a third of a lap away if and
 only if the target's speed is not a multiple of the greatest common factor of
 the pack's speeds. A third of a lap is enough for any field of three or more
@@ -84,7 +95,11 @@ def pile_up_frees_iff : Prop :=
     (∃ m : ℕ, ∃ k : ℤ, 0 < m ∧ (∀ i ∈ P, (m : ℤ) ∣ sp i * k) ∧ far 3 m (u * k)) ↔
       ¬ P.gcd sp ∣ u
 
-/-- **Pile-up at a shared point.** Measuring every speed relative to a pack
+/-- In plain words: The same holds with the pack together at any shared point instead of the start:
+measure all speeds relative to one speed, and the target is freed exactly when its relative
+speed is not a multiple of the pack's relative greatest common factor.
+
+**Pile-up at a shared point.** Measuring every speed relative to a pack
 speed `a`: some moment has the whole pack together at one point and the target
 at least a third of a lap from it if and only if the target's relative speed
 is not a multiple of the greatest common factor of the pack's relative speeds. -/

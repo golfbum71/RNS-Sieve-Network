@@ -34,13 +34,19 @@ namespace RNS.SmallWheelSurvivors
 
 open Filter Topology
 
-/-- **Legendre's error.** For prime wheels `W`, the survivors up to `N` differ
+/-- In plain words: For any set of prime wheels, the true number of survivors up to N differs from N
+times the surviving share by at most two raised to the number of wheels.
+
+**Legendre's error.** For prime wheels `W`, the survivors up to `N` differ
 from `N` times the survivor share by at most 2 to the number of wheels. -/
 def legendre_error : Prop :=
   ∀ (W : Finset ℕ) (N : ℕ), (∀ q ∈ W, q.Prime) →
     |((survivors_upto W N).card : ℝ) - (N : ℝ) * ∏ p ∈ W, (1 - 1 / (p : ℝ))| ≤ 2 ^ W.card
 
-/-- **Survivors of the wheels up to log x.** The numbers up to `x` that no
+/-- In plain words: Counting the numbers up to x that no prime up to log x divides, and multiplying
+by log log x over x, the result tends to e to the minus Euler's constant.
+
+**Survivors of the wheels up to log x.** The numbers up to `x` that no
 prime up to `log x` divides, times `log log x`, over `x`, tend to e to minus
 Euler's constant. -/
 def small_wheel_survivors : Prop :=

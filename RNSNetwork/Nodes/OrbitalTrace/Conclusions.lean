@@ -39,7 +39,12 @@ open scoped FourierTransform SchwartzMap
 
 namespace RNS.OrbitalTrace
 
-/-- **The trace on the loop by Poisson summation.** For `γ > 1` and a test
+/-- In plain words: For a scaling number above 1 and a smooth test function, adding up its Fourier
+transform at evenly spaced points (spacing one over the log of the scaling number) gives the log
+of the scaling number times the sum of the test function at every whole power of the scaling
+number (Poisson summation on one wheel's loop).
+
+**The trace on the loop by Poisson summation.** For `γ > 1` and a test
 function `φ` on the positive numbers whose logarithmic form `ψ(u) = φ(e^u)` is
 a Schwartz function, the sum over all whole numbers `m` of the Fourier
 transform of `ψ` at `m / log γ` (the Mellin transform of `φ` at the loop's
@@ -49,7 +54,10 @@ def orbital_trace_poisson : Prop :=
     ∑' m : ℤ, 𝓕 (ψ : ℝ → ℂ) ((m : ℝ) / Real.log γ) =
       (Real.log γ : ℂ) * ∑' k : ℤ, φ (γ ^ k)
 
-/-- **The trace vanishes below the wheel.** If moreover `φ` vanishes outside
+/-- In plain words: If the test function is also zero outside the stretch from 1 to the scaling
+number, that sum of Fourier values is exactly zero.
+
+**The trace vanishes below the wheel.** If moreover `φ` vanishes outside
 the open interval from 1 to `γ`, the sum of the eigenvalues is zero. -/
 def orbital_trace_vanishes : Prop :=
   ∀ γ : ℝ, 1 < γ → ∀ (φ : ℝ → ℂ) (ψ : 𝓢(ℝ, ℂ)), (∀ u : ℝ, ψ u = φ (Real.exp u)) →

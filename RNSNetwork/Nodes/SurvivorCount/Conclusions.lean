@@ -23,20 +23,30 @@ it is dropped here, which makes both claims stronger.
 
 namespace RNS.SurvivorCount
 
-/-- **Twin-pattern survivors.** The positions of the combined cycle that
+/-- In plain words: The number of places in the combined cycle where both a number and the number
+two above it survive every wheel is a product: 1 for the wheel of size 2, and (wheel − 2) for
+every other wheel.
+
+**Twin-pattern survivors.** The positions of the combined cycle that
 survive the twin pattern number exactly the product over the active wheels
 of: 1 at the wheel of size 2, and two fewer than the wheel size elsewhere. -/
 def twin_survivor_count : Prop :=
   ∀ limit : Nat,
     (wheel_survivors limit).card = ∏ q ∈ active_primes limit, (if q = 2 then 1 else q - 2)
 
-/-- **Survivors on one wheel.** On the wheel of size `p`, exactly `p` minus
+/-- In plain words: On a single prime wheel, a pattern you choose leaves free exactly (wheel size −
+the number of positions it covers) positions.
+
+**Survivors on one wheel.** On the wheel of size `p`, exactly `p` minus
 `w` positions survive an offset pattern: each distinct position the pattern
 occupies blocks one position. -/
 def local_survivor_count : Prop :=
   ∀ (T : Finset Nat) (p : Nat) (hp : p.Prime), (local_survivors_gen T p hp).card = p - w T p
 
-/-- **Survivors of the whole cycle.** For any offset pattern, the positions of
+/-- In plain words: The number of places in the combined cycle where a pattern you choose survives
+every wheel is the product, over the wheels, of the positions each wheel leaves free.
+
+**Survivors of the whole cycle.** For any offset pattern, the positions of
 the combined cycle surviving every active wheel number exactly the product,
 over the active wheels, of the wheel size minus `w`. -/
 def general_survivor_count : Prop :=

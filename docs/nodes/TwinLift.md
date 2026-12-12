@@ -8,6 +8,8 @@ Freeze any set of wheels and take a position on their combined cycle where a twi
 
 **What it adds:** SurvivorCount counts the twin survivors of a whole cycle as a product of (p - 2) factors; this node follows a single frozen position up one wheel and shows exactly which two of its copies the new wheel removes.
 
+**Key step:** twin_lift_two_blocked_holds: on the new prime wheel the cycle step M is invertible, so "q divides r + kM" pins down exactly one copy k, and "q divides r + kM + 2" pins down exactly one other; they differ because 2 is not 0 on a wheel of 5 or more.
+
 ## Published sources
 
 Published work this node rests on or relates to; each entry says how.
@@ -29,10 +31,16 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="twin_lift_two_blocked"></a>
 ### `twin_lift_two_blocked`
 
+**In plain words:** When a new prime wheel q (5 or more) is added, the q copies of a frozen twin position under the new wheel include exactly two, at different copies, where q blocks the twin pair.
+
 Of the q copies of a frozen position, the new wheel q blocks the twin pair at exactly two, and they are different copies.
 
 ```lean
-/-- **Exactly two copies are blocked.** For a prime `q` of at least 5 that
+/-- In plain words: When a new prime wheel q (5 or more) is added, the q copies of a frozen twin
+position under the new wheel include exactly two, at different copies, where q blocks the twin
+pair.
+
+**Exactly two copies are blocked.** For a prime `q` of at least 5 that
 does not divide the frozen cycle length `M`, among the copies `r + k * M` with
 `k` below `q`, the new wheel blocks the pair (the copy or the copy plus 2) at
 exactly two values of `k`, and they are different. -/
@@ -50,10 +58,14 @@ def twin_lift_two_blocked : Prop :=
 <a id="twin_lift_count"></a>
 ### `twin_lift_count`
 
+**In plain words:** Exactly q − 2 of those q copies stay open for the twin pair on the new wheel.
+
 Exactly q - 2 of the q copies stay viable for the twin pair on the new wheel.
 
 ```lean
-/-- **Exactly `q - 2` copies stay viable.** Under the same conditions, the
+/-- In plain words: Exactly q − 2 of those q copies stay open for the twin pair on the new wheel.
+
+**Exactly `q - 2` copies stay viable.** Under the same conditions, the
 number of copies `r + k * M` (with `k` below `q`) at which the new wheel
 blocks neither number of the pair is `q - 2`. -/
 def twin_lift_count : Prop :=
@@ -65,6 +77,14 @@ def twin_lift_count : Prop :=
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.TwinLift.twin_lift_count_holds` in [`RNSSolutions/TwinLift.lean`](../../RNSSolutions/TwinLift.lean)
+
+## History
+
+How this node was found and built, including changes of approach that the final proof does not show.
+
+- 2026-12-09: TwinLift: a viable twin position splits into q - 2 viable copies on the next wheel (draft)
+- 2026-12-09: TwinLift: sign in the distinctness step and the copy rewrite, fixes from the first build
+- 2026-12-10: TwinLift, TwinIndexForms, FermatMersenneWheels built clean (standard axioms); LottPonagandla cited; node list, graph and wheel site regenerated
 
 ## Files
 

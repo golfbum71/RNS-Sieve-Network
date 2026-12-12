@@ -22,11 +22,13 @@ node:
     uses the lemma for at least three moving runners). The good spot is at least a quarter of a lap away,
     enough for the enlarged field of at least four runners. Uses only the vocabulary of PileUpLock (no
     claim of it).'
+  key_step: "team_shift_holds: shifting the team's lonely time by whole multiples of 1/q (scaled) leaves every team runner in the same place, while the extra runner, whose speed q does not divide, steps through evenly spaced spots, one of which lies between a quarter and three quarters of the lap (spaced_quarter)."
 conclusions:
 - id: team_shift
   declaration: RNS.TeamShift.team_shift
   summary: A lonely team of at least two runners whose speeds share a factor that does not divide one
     more speed stays lonely with that runner added.
+  plain: "If a team of at least two runners has a lonely moment and all their speeds share a factor that does not divide one more runner's speed, then the team together with that extra runner still has a lonely moment."
   imports: []
   imports_status: none
   justifications:
@@ -41,6 +43,7 @@ conclusions:
   declaration: RNS.TeamShift.team_shift_step
   summary: If the Lonely Runner Conjecture holds for one runner fewer, a team of nonzero speeds sharing
     a factor, plus a speed that factor does not divide, has a lonely moment.
+  plain: "If the Lonely Runner Conjecture holds for one runner fewer, then any team of nonzero speeds sharing a factor, plus one speed that factor does not divide, has a lonely moment."
   imports:
   - TeamShift.v1.team_shift
   imports_status: identified
@@ -66,3 +69,15 @@ sources:
 related:
 - node: PileUpLock
   note: the pile-up holds the pack at one point; this shift only needs the team at a good spread
+
+# How the node was found and built (seeded from the commit log, 2026-12-12;
+# add changes of approach and dead ends by hand).
+history:
+  - date: "2026-11-23"
+    note: "Lonely Runner family: five planned nodes (PileUpLock, SmallDivisorPulse, TeamShift, ResidueReduction, LonelyRecords) with sources; node list and graph"
+  - date: "2026-11-23"
+    note: "PileUpLock, SmallDivisorPulse, TeamShift: statements and proofs (draft)"
+  - date: "2026-11-23"
+    note: "PileUpLock, TeamShift: absolute-value cast and explicit inequality steps, fixes from the first build"
+  - date: "2026-11-23"
+    note: "PileUpLock, SmallDivisorPulse, TeamShift: built clean (standard axioms); metadata, node list and graph"

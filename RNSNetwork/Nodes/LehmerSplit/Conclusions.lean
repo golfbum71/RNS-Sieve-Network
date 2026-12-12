@@ -25,7 +25,10 @@ Source: D. H. Lehmer, "The distribution of totatives", Canad. J. Math. 7
 
 namespace RNS.LehmerSplit
 
-/-- **Lehmer's even split.** If the wheel `p` added to the wheels `W` leaves
+/-- In plain words: If one of the wheels leaves remainder 1 on division by some number k, then the
+survivors are spread perfectly evenly across the k equal pieces of the cycle.
+
+**Lehmer's even split.** If the wheel `p` added to the wheels `W` leaves
 remainder 1 on division by `k`, then `k` times the survivors up to the end of
 the `a`-th of `k` equal intervals equals `a` times the survivors of the whole
 cycle. -/
@@ -34,7 +37,11 @@ def lehmer_even_split : Prop :=
     k * (survivors_upto (insert p W) (a * (W.prod id * p) / k)).card
       = a * (survivors_upto (insert p W) (W.prod id * p)).card
 
-/-- **Lehmer's even split, within one column.** With wheels 2 and 3 frozen, if
+/-- In plain words: With the wheels 2 and 3 included, if that wheel also leaves remainder 1 on
+division by 6, each column (6n+1 and 6n−1) on its own is spread perfectly evenly across the k
+pieces.
+
+**Lehmer's even split, within one column.** With wheels 2 and 3 frozen, if
 the wheel `p` leaves remainder 1 on division by `k` and by 6, each column
 splits evenly across the `k` intervals. -/
 def lehmer_even_split_column : Prop :=

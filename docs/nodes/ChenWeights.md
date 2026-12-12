@@ -8,6 +8,8 @@ For numbers between x to the 2/3 and x, being prime or a product of two primes i
 
 **What it adds:** AlmostPrimeWindow shows survivors below the cube of the cutoff have at most two prime factors; this node gives the weight that lets a sieve count them from below, including numbers with one wheel factor.
 
+**Key step:** cardFactors_le_two: a number below y³ whose prime factors are all at least y has at most two of them; so a number with three or more prime factors must have a small prime factor, and the case analysis shows the weight is then at most 0.
+
 ## Published sources
 
 Published work this node rests on or relates to; each entry says how.
@@ -27,10 +29,17 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="chen_weight_le"></a>
 ### `chen_weight_le`
 
+**In plain words:** For any number below the cube of the cut-off, Chen's weight (1 minus half its small prime factors, minus half its splittings as small prime × two large primes, minus half its squared small prime factors) is at most 1 if the number has at most two prime factors, and at most 0 otherwise.
+
 Below the cube of the cutoff, one minus half the wheel factors, half the wheel-times-two-large-primes splittings and half the squared wheel factors is at most the indicator of having at most two prime factors.
 
 ```lean
-/-- **Chen's weight is at most the indicator of at most two prime factors.**
+/-- In plain words: For any number below the cube of the cut-off, Chen's weight (1 minus half its
+small prime factors, minus half its splittings as small prime × two large primes, minus half its
+squared small prime factors) is at most 1 if the number has at most two prime factors, and at
+most 0 otherwise.
+
+**Chen's weight is at most the indicator of at most two prime factors.**
 For `1 ≤ n < y ^ 3`: one minus half the wheels dividing `n`, minus half the
 ways of writing `n` as a wheel times two primes at least `y`, minus half the
 wheels whose square divides `n`, is at most 1 if `n` has at most two prime
@@ -51,6 +60,13 @@ def chen_weight_le : Prop :=
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.ChenWeights.chen_weight_le_holds` in [`RNSSolutions/ChenWeights.lean`](../../RNSSolutions/ChenWeights.lean)
+
+## History
+
+How this node was found and built, including changes of approach that the final proof does not show.
+
+- 2026-11-08: Plan 11 nodes from Ford Ch. 5-9 and other sieve lecture notes
+- 2026-11-08: ChenWeights: Chen's weight below the cube of the cutoff (draft)
 
 ## Files
 

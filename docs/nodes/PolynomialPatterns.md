@@ -8,6 +8,8 @@ For polynomial patterns such as n^2 + 1, a wheel blocks the roots of the polynom
 
 **What it adds:** Admissibility treats patterns of offsets; this node extends the blocked count to polynomial patterns, reduces admissibility to the wheels up to the total degree, and shows how Bateman-Horn for n^2 + 1 would give Landau's fourth problem.
 
+**Key step:** blocked_one_le: on a prime wheel a nonzero polynomial has at most as many roots as its degree, so it blocks at most that many positions; larger wheels always have a position left over.
+
 ## Published sources
 
 Published work this node rests on or relates to; each entry says how.
@@ -27,10 +29,16 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="poly_admissible_iff"></a>
 ### `poly_admissible_iff`
 
+**In plain words:** For whole-number polynomials whose coefficients share no common prime, checking whether together they leave a free position on every prime wheel only requires checking the wheels up to their total degree.
+
 For polynomials with no prime dividing all their coefficients, admissibility needs checking only on the wheels up to the total degree.
 
 ```lean
-/-- **The finite check.** For polynomials none of whose coefficients share a
+/-- In plain words: For whole-number polynomials whose coefficients share no common prime, checking
+whether together they leave a free position on every prime wheel only requires checking the
+wheels up to their total degree.
+
+**The finite check.** For polynomials none of whose coefficients share a
 prime factor, admissibility needs checking only on the wheels up to the total
 degree. -/
 def poly_admissible_iff : Prop :=
@@ -52,10 +60,15 @@ def poly_admissible_iff : Prop :=
 <a id="sq_add_one_admissible"></a>
 ### `sq_add_one_admissible`
 
+**In plain words:** The polynomial n² + 1 leaves a free position on every prime wheel, so nothing local stops it from being prime infinitely often.
+
 The square plus one leaves a free position on every prime wheel.
 
 ```lean
-/-- **The square plus one is admissible.** -/
+/-- In plain words: The polynomial n² + 1 leaves a free position on every prime wheel, so nothing
+local stops it from being prime infinitely often.
+
+**The square plus one is admissible.** -/
 def sq_add_one_admissible : Prop :=
   poly_admissible {X ^ 2 + 1}
 ```
@@ -71,10 +84,15 @@ def sq_add_one_admissible : Prop :=
 <a id="landau_of_bateman_horn"></a>
 ### `landau_of_bateman_horn`
 
+**In plain words:** If the Bateman-Horn constant for n² + 1 exists and is positive, and the Bateman-Horn prediction for n² + 1 holds, then infinitely many primes are one more than a square.
+
 If the constant for n^2 + 1 exists and is positive and the Bateman-Horn conjecture holds for n^2 + 1, infinitely many primes are a square plus one.
 
 ```lean
-/-- **Landau's fourth problem, from Bateman–Horn.** If the constant exists and
+/-- In plain words: If the Bateman-Horn constant for n² + 1 exists and is positive, and the Bateman-
+Horn prediction for n² + 1 holds, then infinitely many primes are one more than a square.
+
+**Landau's fourth problem, from Bateman–Horn.** If the constant exists and
 is positive, and the Bateman–Horn conjecture holds for the square plus one,
 there are infinitely many primes that are a square plus one. -/
 def landau_of_bateman_horn : Prop :=
@@ -92,6 +110,13 @@ def landau_of_bateman_horn : Prop :=
 **Open conjectures in its hypotheses (assumed, never claimed):** `sq_add_one_constant_converges`, `bateman_horn_sq_add_one`
 
 **Proof:** `RNS.PolynomialPatterns.landau_of_bateman_horn_holds` in [`RNSSolutions/PolynomialPatterns.lean`](../../RNSSolutions/PolynomialPatterns.lean)
+
+## History
+
+How this node was found and built, including changes of approach that the final proof does not show.
+
+- 2026-11-08: Plan 19 nodes from Ford's sieve notes, Ch. 1-4
+- 2026-11-09: Next five: SieveDataLimits, PolynomialPatterns, BrunTitchmarshPNT + RailBrunTitchmarsh, BrunHooley, MaierMatrix (draft)
 
 ## Files
 

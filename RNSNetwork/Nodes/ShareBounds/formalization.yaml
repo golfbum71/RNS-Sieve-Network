@@ -13,11 +13,13 @@ node:
     the logarithm of the bound, and the twin share is at most twice the square of that. Checked numerically
     beforehand for wheels up to 200,000; the share times the logarithm approaches 0.5615, the constant
     in MertensThird.
+  key_step: "harmonic_le_prod: every number up to N factors into primes up to N, so 1 + 1/2 + ... + 1/N is at most the product over those primes of (1 + 1/q + 1/q² + ...) = q/(q − 1); and the harmonic sum is at least log N."
 conclusions:
 - id: survivor_share_le_inv_log
   declaration: RNS.ShareBounds.survivor_share_le_inv_log
   summary: With the wheels below a bound, the surviving share is at most one over the logarithm of
     the bound.
+  plain: "Sieving with every prime below a bound (from 2 on) leaves at most a share of one over the logarithm of the bound."
   imports:
   - SurvivorCount.v1.general_survivor_count
   imports_status: identified
@@ -34,6 +36,7 @@ conclusions:
 - id: twin_share_le_two_inv_log_sq
   declaration: RNS.ShareBounds.twin_share_le_two_inv_log_sq
   summary: The twin share is at most twice the square of one over the logarithm of the bound.
+  plain: "Sieving twin pairs with every prime below a bound leaves at most a share of twice one over the logarithm of the bound, squared."
   imports:
   - SurvivorCount.v1.twin_survivor_count
   - SurvivorCount.v1.general_survivor_count
@@ -55,3 +58,13 @@ sources:
 - title: "J. B. Rosser and L. Schoenfeld, Approximate formulas for some functions of prime numbers, Illinois J. Math. 6 (1962), 64-94"
   url: "https://projecteuclid.org/download/pdf_1/euclid.ijm/1255631807"
   relationship: "a sharper explicit bound of the same kind, proved analytically; this node's bound is weaker and proved directly"
+
+# How the node was found and built (seeded from the commit log, 2026-12-12;
+# add changes of approach and dead ends by hand).
+history:
+  - date: "2026-11-05"
+    note: "Fix casts and a deprecated name; add column imbalance, LehmerExcess, InadmissibleOccurrences, ShareBounds"
+  - date: "2026-11-05"
+    note: "ShareBounds: spell out ArithmeticFunction.sigma; normalise the logarithm cast"
+  - date: "2026-11-05"
+    note: "ShareBounds: use Finset.prod_le_prod₀ (renamed in Mathlib, 2026-09)"

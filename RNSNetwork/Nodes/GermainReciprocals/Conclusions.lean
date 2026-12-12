@@ -31,13 +31,18 @@ namespace RNS.GermainReciprocals
 plus one are both prime. -/
 def germain (n : ℕ) : Prop := n.Prime ∧ (2 * n + 1).Prime
 
-/-- **At most a constant times N / log² N.** From some start on, the Sophie
+/-- In plain words: From some point on, the Sophie Germain primes up to N number at most a constant
+times N divided by the square of log N.
+
+**At most a constant times N / log² N.** From some start on, the Sophie
 Germain primes up to `N` number at most a constant times N / log² N. -/
 def germain_count_le : Prop :=
   ∃ C N₀ : ℝ, ∀ N : ℕ, N₀ ≤ (N : ℝ) →
     (RNS.PatternReciprocals.position_count germain N : ℝ) ≤ C * N / Real.log N ^ 2
 
-/-- **The reciprocals add up to a finite total.** -/
+/-- In plain words: Adding up 1 over each Sophie Germain prime gives a finite total.
+
+**The reciprocals add up to a finite total.** -/
 def germain_reciprocal_summable : Prop :=
   Summable (RNS.PatternReciprocals.reciprocal_of germain)
 

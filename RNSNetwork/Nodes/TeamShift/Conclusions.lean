@@ -31,7 +31,11 @@ namespace RNS.TeamShift
 
 open RNS.PileUpLock
 
-/-- **Team shift.** If the team `T` (at least two moving runners) has a lonely
+/-- In plain words: If a team of at least two runners has a lonely moment and all their speeds share
+a factor that does not divide one more runner's speed, then the team together with that extra
+runner still has a lonely moment.
+
+**Team shift.** If the team `T` (at least two moving runners) has a lonely
 moment, every team speed is a multiple of `q`, and `q` does not divide the speed
 `u` of one more runner, then the team together with that runner has a lonely
 moment. -/
@@ -39,7 +43,11 @@ def team_shift : Prop :=
   ∀ (T : Finset ℤ) (u q : ℤ), 2 ≤ T.card → u ∉ T → (∀ v ∈ T, q ∣ v) → ¬ q ∣ u →
     has_lonely_time T → has_lonely_time (insert u T)
 
-/-- **Rosenfeld's reduction.** If the Lonely Runner Conjecture holds for fields
+/-- In plain words: If the Lonely Runner Conjecture holds for one runner fewer, then any team of
+nonzero speeds sharing a factor, plus one speed that factor does not divide, has a lonely
+moment.
+
+**Rosenfeld's reduction.** If the Lonely Runner Conjecture holds for fields
 of up to `c + 1` runners, then a set made of a team of `2` to `c` nonzero speeds
 sharing a factor, plus one speed that factor does not divide, has a lonely
 moment. -/

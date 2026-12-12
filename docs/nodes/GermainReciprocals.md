@@ -8,6 +8,8 @@ Primes p with 2p + 1 also prime number at most a constant times N over log N squ
 
 **What it adds:** SophieGermainWheel says where Sophie Germain primes can sit on the wheel; this node bounds how many there are and shows their reciprocals add up to a finite total.
 
+**Key step:** germain_bad_factor: for the pair n and 2n + 1 every odd wheel blocks two different positions (0 and (q − 1)/2), so no wheel is bad and the bad factor in PatternUpperBound's count is exactly 1.
+
 ## Published sources
 
 Published work this node rests on or relates to; each entry says how.
@@ -27,10 +29,15 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="germain_count_le"></a>
 ### `germain_count_le`
 
+**In plain words:** From some point on, the Sophie Germain primes up to N number at most a constant times N divided by the square of log N.
+
 From some start on, the Sophie Germain primes up to N number at most a constant times N / log^2 N.
 
 ```lean
-/-- **At most a constant times N / log² N.** From some start on, the Sophie
+/-- In plain words: From some point on, the Sophie Germain primes up to N number at most a constant
+times N divided by the square of log N.
+
+**At most a constant times N / log² N.** From some start on, the Sophie
 Germain primes up to `N` number at most a constant times N / log² N. -/
 def germain_count_le : Prop :=
   ∃ C N₀ : ℝ, ∀ N : ℕ, N₀ ≤ (N : ℝ) →
@@ -49,10 +56,14 @@ def germain_count_le : Prop :=
 <a id="germain_reciprocal_summable"></a>
 ### `germain_reciprocal_summable`
 
+**In plain words:** Adding up 1 over each Sophie Germain prime gives a finite total.
+
 The reciprocals of the Sophie Germain primes add up to a finite total.
 
 ```lean
-/-- **The reciprocals add up to a finite total.** -/
+/-- In plain words: Adding up 1 over each Sophie Germain prime gives a finite total.
+
+**The reciprocals add up to a finite total.** -/
 def germain_reciprocal_summable : Prop :=
   Summable (RNS.PatternReciprocals.reciprocal_of germain)
 ```
@@ -65,6 +76,15 @@ def germain_reciprocal_summable : Prop :=
 **Rests on:** [`PatternReciprocals.summable_of_count_bound`](PatternReciprocals.md#summable_of_count_bound), [`GermainReciprocals.germain_count_le`](GermainReciprocals.md#germain_count_le)
 
 **Proof:** `RNS.GermainReciprocals.germain_reciprocal_summable_step` in [`RNSSolutions/GermainReciprocals.lean`](../../RNSSolutions/GermainReciprocals.lean)
+
+## History
+
+How this node was found and built, including changes of approach that the final proof does not show.
+
+- 2026-11-08: Plan 19 nodes from Ford's sieve notes, Ch. 1-4
+- 2026-11-15: GermainReciprocals: Sophie Germain count and reciprocal sum (draft); GapPairs: Ford's first-power form (draft), Assemble lines
+- 2026-11-15: GermainReciprocals: compare the counts member by member, fix from the first build
+- 2026-11-15: PatternUpperBound, GermainReciprocals, GapPairs (Ford's first-power form): built clean (standard axioms); node list and graph
 
 ## Used by
 

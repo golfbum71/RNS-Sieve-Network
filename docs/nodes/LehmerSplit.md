@@ -6,6 +6,8 @@
 
 If one wheel leaves remainder 1 on division by a chosen number of intervals, the survivors of the cycle split evenly across that many equal intervals (endpoints rounded down). With wheels 2 and 3 frozen, each column splits evenly when a wheel leaves remainder 1 on division by the least common multiple of 6 and the number of intervals. UniformSubdivision's whole-count claim is the case of the rotating prime minus one intervals.
 
+**Key step:** lehmer_floor: when the extra wheel is k·t + 1, the end of the a-th piece is exactly a·t copies of the smaller cycle plus an overhang whose survivors the extra wheel removes in matching proportion (UniformSubdivision's frozen_wheels_repeat and one_wheel_removed).
+
 ## Published sources
 
 Published work this node rests on or relates to; each entry says how.
@@ -17,10 +19,15 @@ Published work this node rests on or relates to; each entry says how.
 <a id="lehmer_even_split"></a>
 ### `lehmer_even_split`
 
+**In plain words:** If one of the wheels leaves remainder 1 on division by some number k, then the survivors are spread perfectly evenly across the k equal pieces of the cycle.
+
 If one wheel leaves remainder 1 on division by k, the survivors split evenly across k equal intervals.
 
 ```lean
-/-- **Lehmer's even split.** If the wheel `p` added to the wheels `W` leaves
+/-- In plain words: If one of the wheels leaves remainder 1 on division by some number k, then the
+survivors are spread perfectly evenly across the k equal pieces of the cycle.
+
+**Lehmer's even split.** If the wheel `p` added to the wheels `W` leaves
 remainder 1 on division by `k`, then `k` times the survivors up to the end of
 the `a`-th of `k` equal intervals equals `a` times the survivors of the whole
 cycle. -/
@@ -41,10 +48,16 @@ def lehmer_even_split : Prop :=
 <a id="lehmer_even_split_column"></a>
 ### `lehmer_even_split_column`
 
+**In plain words:** With the wheels 2 and 3 included, if that wheel also leaves remainder 1 on division by 6, each column (6n+1 and 6n−1) on its own is spread perfectly evenly across the k pieces.
+
 With 2 and 3 frozen, if that wheel also leaves remainder 1 on division by 6, each column splits evenly.
 
 ```lean
-/-- **Lehmer's even split, within one column.** With wheels 2 and 3 frozen, if
+/-- In plain words: With the wheels 2 and 3 included, if that wheel also leaves remainder 1 on
+division by 6, each column (6n+1 and 6n−1) on its own is spread perfectly evenly across the k
+pieces.
+
+**Lehmer's even split, within one column.** With wheels 2 and 3 frozen, if
 the wheel `p` leaves remainder 1 on division by `k` and by 6, each column
 splits evenly across the `k` intervals. -/
 def lehmer_even_split_column : Prop :=

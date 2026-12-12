@@ -31,7 +31,10 @@ Metadata: `formalization.yaml`.
 
 namespace RNS.BuchstabIdentity
 
-/-- **Legendre's recurrence.** For prime wheels `W` and a new prime wheel `q`
+/-- In plain words: Adding one more prime wheel q to a set of wheels removes, from the survivors up
+to N, exactly as many numbers as there are survivors of the old wheels up to N divided by q.
+
+**Legendre's recurrence.** For prime wheels `W` and a new prime wheel `q`
 not among them, the survivors of `W` and `q` up to `N`, plus the survivors of
 `W` up to `N / q`, are the survivors of `W` up to `N`. -/
 def legendre_phi_recurrence : Prop :=
@@ -39,7 +42,10 @@ def legendre_phi_recurrence : Prop :=
     (survivors_upto (insert q W) N).card + (survivors_upto W (N / q)).card =
       (survivors_upto W N).card
 
-/-- **Buchstab's identity.** For prime wheels `W` and further prime wheels `E`
+/-- In plain words: The survivors of old and new wheels together are the survivors of the old
+wheels, minus, for each new wheel, the positions where it is the first new wheel to block.
+
+**Buchstab's identity.** For prime wheels `W` and further prime wheels `E`
 (none of them in `W`), the survivors of all of them up to `N` are the
 survivors of `W` up to `N`, minus, for each new wheel `q` in `E`, the
 survivors up to `N / q` of `W` together with the new wheels smaller than `q`
@@ -50,7 +56,10 @@ def buchstab_identity : Prop :=
       ((survivors_upto W N).card : ℤ) -
         ∑ q ∈ E, ((survivors_upto (W ∪ E.filter (fun r => r < q)) (N / q)).card : ℤ)
 
-/-- **The product form.** For any shares `x` of the wheels in `E`, the
+/-- In plain words: The product of (1 − each share) equals 1 minus the sum, over each share, of that
+share times the product of (1 − share) for all the smaller ones.
+
+**The product form.** For any shares `x` of the wheels in `E`, the
 product of one minus each share is one minus, over each wheel `q`, its share
 times the product of one minus the shares of the wheels smaller than `q`. -/
 def buchstab_product_identity : Prop :=

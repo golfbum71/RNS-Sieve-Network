@@ -23,19 +23,29 @@ Proof: `RNSSolutions/QuadraticCharSum.lean`. Metadata: `formalization.yaml`.
 
 namespace RNS.QuadraticCharSum
 
-/-- **Two different offsets.** On an odd prime wheel, the quadratic character
+/-- In plain words: On an odd prime wheel, go round every position and score +1 when the product of
+its distances to two different offsets is a nonzero square, −1 when it is a non-square, 0 when
+it is zero; the total is always −1.
+
+**Two different offsets.** On an odd prime wheel, the quadratic character
 of the product of the distances to two different offsets adds up to −1. -/
 def pair_char_sum_distinct : Prop :=
   ∀ (p : ℕ) [Fact p.Prime], p ≠ 2 → ∀ a b : ZMod p, a ≠ b →
     ∑ x : ZMod p, quadraticChar (ZMod p) ((x + a) * (x + b)) = -1
 
-/-- **Two equal offsets.** On any prime wheel, the quadratic character of the
+/-- In plain words: On any prime wheel, the same scoring for the square of the distance to one
+offset totals the wheel size minus 1.
+
+**Two equal offsets.** On any prime wheel, the quadratic character of the
 square of the distance to one offset adds up to the wheel size minus 1. -/
 def pair_char_sum_equal : Prop :=
   ∀ (p : ℕ) [Fact p.Prime], ∀ a : ZMod p,
     ∑ x : ZMod p, quadraticChar (ZMod p) ((x + a) * (x + a)) = (p : ℤ) - 1
 
-/-- **Any quadratic with nonzero discriminant.** On an odd prime wheel, the
+/-- In plain words: On an odd prime wheel, scoring a quadratic whose discriminant is not zero (+1
+for nonzero squares, −1 for non-squares, 0 for zero) round every position always totals −1.
+
+**Any quadratic with nonzero discriminant.** On an odd prime wheel, the
 quadratic character of a square plus a multiple plus a constant adds up to −1
 whenever the discriminant is not 0, whether or not the quadratic splits. -/
 def quadratic_char_sum : Prop :=

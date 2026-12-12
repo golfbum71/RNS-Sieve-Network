@@ -11,10 +11,12 @@ node:
   title: what the multiple counts alone can decide
   improves: "BrunPureSieve gives particular upper and lower sieves (inclusion-exclusion stopped early); this node shows that every upper or lower sieve is a valid bound, and on a worked case that the multiple counts alone leave a whole interval of survivor counts."
   description: "Knowing only how many numbers each product of wheels divides pins the survivor count to an interval, not a value; the best upper and lower bounds are linear programs whose duals are the upper and lower sieves. Worked case: if 100 numbers have 60 even and 10 divisible by 3, the numbers coprime to 6 are between 30 and 40, and both ends occur. Tao, 254A Notes 4 (Theorem 5, Exercises 4 and 8). As proved, differs from the plan: the worked case is proved in full (both bounds for every set with that data, and two explicit sets of 100 numbers reaching 30 and 40). Of the duality, only the weak half is proved: every upper sieve bounds the survivors from above and every lower sieve from below, for any wheels (not only primes) and any family of known multiple counts. The strong half, that the best sieve reaches the best possible bound (linear-programming duality), is not proved and stays planned."
+  key_step: "swap: both sides of a sieve bound can be rewritten as a sum over the numbers themselves; then the sieve condition on weights, applied number by number, gives the bound term by term."
 conclusions:
 - id: two_three_bounds
   declaration: RNS.SieveDataLimits.two_three_bounds
   summary: "If 100 numbers have 60 even and 10 divisible by 3, between 30 and 40 survive the wheels 2 and 3."
+  plain: "If 100 numbers include 60 even ones and 10 multiples of 3, then between 30 and 40 of them avoid both 2 and 3."
   imports: []
   imports_status: none
   justifications:
@@ -27,6 +29,7 @@ conclusions:
 - id: two_three_ends
   declaration: RNS.SieveDataLimits.two_three_ends
   summary: "Sets with that data and exactly 30 survivors exist, and so do sets with exactly 40."
+  plain: "Both ends really happen: some set with that data has exactly 30 numbers avoiding 2 and 3, and another has exactly 40."
   imports: []
   imports_status: none
   justifications:
@@ -39,6 +42,7 @@ conclusions:
 - id: upper_sieve_bound
   declaration: RNS.SieveDataLimits.upper_sieve_bound
   summary: "Any upper sieve on the known multiple counts bounds the survivors from above (weak duality)."
+  plain: "Any choice of weights that works as an upper sieve, using only how many numbers each set of wheels divides, gives a valid upper bound on the survivors (weak duality)."
   imports: []
   imports_status: none
   justifications:
@@ -51,6 +55,7 @@ conclusions:
 - id: lower_sieve_bound
   declaration: RNS.SieveDataLimits.lower_sieve_bound
   summary: "Any lower sieve on the known multiple counts bounds the survivors from below (weak duality)."
+  plain: "Any choice of weights that works as a lower sieve, using only those multiple counts, gives a valid lower bound on the survivors (weak duality)."
   imports: []
   imports_status: none
   justifications:
@@ -78,3 +83,11 @@ related:
   note: another limit on what sieve data can decide
 - node: BrunPureSieve
   note: the Bonferroni bounds, particular feasible sieves
+
+# How the node was found and built (seeded from the commit log, 2026-12-12;
+# add changes of approach and dead ends by hand).
+history:
+  - date: "2026-11-08"
+    note: "Plan 11 nodes from Ford Ch. 5-9 and other sieve lecture notes"
+  - date: "2026-11-09"
+    note: "Next five: SieveDataLimits, PolynomialPatterns, BrunTitchmarshPNT + RailBrunTitchmarsh, BrunHooley, MaierMatrix (draft)"

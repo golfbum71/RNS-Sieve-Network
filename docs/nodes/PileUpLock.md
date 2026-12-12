@@ -6,6 +6,8 @@
 
 Runners go round a track of length one, each with its own lap time. Pick one runner as the target and call the rest the pack. The pack is together at the start exactly at the multiples of its combined cycle (the least common multiple of the pack's lap times), the same way the wheels' combined cycle works. At those moments the target stands only on a set of evenly spaced spots, as many as the target's lap time divided by its greatest common factor with the combined cycle. The target is freed by the pile-up if and only if its lap time does not divide the combined cycle; then it stands at least a third of a lap from the pack, enough for any field of three or more runners. When the lap time does divide the cycle (the target is locked), no moment with the whole pack at the start separates it. The same holds with the pack together at any shared point, using the greatest common factor of the pack's speed differences. Original to this project (Geo's pile-up idea, 2026). Settled limit, recorded so it is not re-argued: locked targets are the usual case (about 70 percent of small sets with three runners, about 99 percent with six, and every runner of the consecutive-speed sets from four runners on), so this node frees only some runners and is not a route to the whole conjecture by itself. Times are fractions; the usual statement with real times is equivalent (a classical fact, not proved here). This node also holds the shared vocabulary of the Lonely Runner family (far, lonely_at, has_lonely_time, and lonely_runner_upto as a named hypothesis). As proved, differs from the plan: the count of the target's spots (target_spots_count) is not stated, and freed_third_lap is part of pile_up_frees_iff; the pack is any finite family of speeds, so the same claims cover the empty pack and packs with repeated speeds.
 
+**Key step:** pile_up_frees_iff_holds: if the target's speed u is not a multiple of the pack's factor g, write d = gcd(u, g) and g = d × e with e ≥ 2; Bézout's identity gives a time when the pack is at the start and the target sits at c/e of a lap with c = e/2 rounded down, which is at least a third from the start.
+
 ## Published sources
 
 Published work this node rests on or relates to; each entry says how.
@@ -26,10 +28,16 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="pack_together_iff"></a>
 ### `pack_together_iff`
 
+**In plain words:** A group of runners (the pack) are all at the start at a time with a given denominator exactly when that denominator divides the pack's greatest common factor of speeds times the numerator.
+
 All the pack is at the start at a fractional time exactly when the denominator divides the greatest common factor of the pack's speeds times the numerator.
 
 ```lean
-/-- **When the pack is together at the start.** For pack runners indexed by
+/-- In plain words: A group of runners (the pack) are all at the start at a time with a given
+denominator exactly when that denominator divides the pack's greatest common factor of speeds
+times the numerator.
+
+**When the pack is together at the start.** For pack runners indexed by
 `P` with speeds `sp`, all are at the start at the time `k / m` exactly when `m`
 divides the greatest common factor of their speeds times `k`. -/
 def pack_together_iff : Prop :=
@@ -44,10 +52,15 @@ def pack_together_iff : Prop :=
 <a id="locked_never_separated"></a>
 ### `locked_never_separated`
 
+**In plain words:** If a target runner's speed is a multiple of the pack's greatest common factor of speeds, the target is at the start whenever the whole pack is.
+
 If the target's speed is a multiple of the pack's greatest common factor, the target is at the start whenever the whole pack is.
 
 ```lean
-/-- **A locked target is never separated by a pile-up.** If the target's speed
+/-- In plain words: If a target runner's speed is a multiple of the pack's greatest common factor of
+speeds, the target is at the start whenever the whole pack is.
+
+**A locked target is never separated by a pile-up.** If the target's speed
 `u` is a multiple of the greatest common factor of the pack's speeds, then at
 every moment when the whole pack is at the start, so is the target. -/
 def locked_never_separated : Prop :=
@@ -62,10 +75,16 @@ def locked_never_separated : Prop :=
 <a id="pile_up_frees_iff"></a>
 ### `pile_up_frees_iff`
 
+**In plain words:** There is a moment when the whole pack is at the start and the target runner is at least a third of a lap away exactly when the target's speed is not a multiple of the pack's greatest common factor of speeds.
+
 Some moment has the whole pack at the start and the target at least a third of a lap away exactly when the target's speed is not a multiple of the pack's greatest common factor.
 
 ```lean
-/-- **The pile-up frees exactly the unlocked targets.** Some moment has the
+/-- In plain words: There is a moment when the whole pack is at the start and the target runner is
+at least a third of a lap away exactly when the target's speed is not a multiple of the pack's
+greatest common factor of speeds.
+
+**The pile-up frees exactly the unlocked targets.** Some moment has the
 whole pack at the start and the target at least a third of a lap away if and
 only if the target's speed is not a multiple of the greatest common factor of
 the pack's speeds. A third of a lap is enough for any field of three or more
@@ -87,10 +106,16 @@ def pile_up_frees_iff : Prop :=
 <a id="shared_point_pile_up"></a>
 ### `shared_point_pile_up`
 
+**In plain words:** The same holds with the pack together at any shared point instead of the start: measure all speeds relative to one speed, and the target is freed exactly when its relative speed is not a multiple of the pack's relative greatest common factor.
+
 The same with the pack together at any shared point: speeds measured relative to one speed, the target is freed exactly when its relative speed is not a multiple of the greatest common factor of the pack's relative speeds.
 
 ```lean
-/-- **Pile-up at a shared point.** Measuring every speed relative to a pack
+/-- In plain words: The same holds with the pack together at any shared point instead of the start:
+measure all speeds relative to one speed, and the target is freed exactly when its relative
+speed is not a multiple of the pack's relative greatest common factor.
+
+**Pile-up at a shared point.** Measuring every speed relative to a pack
 speed `a`: some moment has the whole pack together at one point and the target
 at least a third of a lap from it if and only if the target's relative speed
 is not a multiple of the greatest common factor of the pack's relative speeds. -/
@@ -108,6 +133,15 @@ def shared_point_pile_up : Prop :=
 **Rests on:** [`PileUpLock.pile_up_frees_iff`](PileUpLock.md#pile_up_frees_iff)
 
 **Proof:** `RNS.PileUpLock.shared_point_pile_up_step` in [`RNSSolutions/PileUpLock.lean`](../../RNSSolutions/PileUpLock.lean)
+
+## History
+
+How this node was found and built, including changes of approach that the final proof does not show.
+
+- 2026-11-23: Lonely Runner family: five planned nodes (PileUpLock, SmallDivisorPulse, TeamShift, ResidueReduction, LonelyRecords) with sources; node list and graph
+- 2026-11-23: PileUpLock, SmallDivisorPulse, TeamShift: statements and proofs (draft)
+- 2026-11-23: PileUpLock, TeamShift: absolute-value cast and explicit inequality steps, fixes from the first build
+- 2026-11-23: PileUpLock, SmallDivisorPulse, TeamShift: built clean (standard axioms); metadata, node list and graph
 
 ## Used by
 

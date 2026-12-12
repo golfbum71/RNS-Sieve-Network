@@ -20,11 +20,13 @@ node:
     3.2, the reason their method needs a prime number of runners. Not proved here: that these are the
     only lonely times of the consecutive speeds, and their polynomial method over the remainders for a
     prime (Proposition 4.1).'
+  key_step: "field_size_far_iff_holds: with N parts, \"far\" means at least one part away on both sides, and any point other than the start is at least one whole part away from it."
 conclusions:
 - id: field_size_far_iff
   declaration: RNS.FieldSizeTimes.field_size_far_iff
   summary: With as many parts to the lap as runners, a point is far enough from the start exactly when
     it is not at the start.
+  plain: "When the lap is cut into as many parts as there are runners, a point is far enough from the start exactly when it is not the start itself."
   imports: []
   imports_status: none
   justifications:
@@ -39,6 +41,7 @@ conclusions:
   declaration: RNS.FieldSizeTimes.field_size_lonely_iff
   summary: The runner standing still is lonely at a time with the number of runners as denominator exactly
     when no speed times the numerator is a multiple of the number of runners.
+  plain: "At a time whose denominator is the number of runners (counting the one standing still), the runner standing still is lonely exactly when no speed times the numerator is a multiple of that number."
   imports:
   - FieldSizeTimes.v1.field_size_far_iff
   imports_status: identified
@@ -55,6 +58,7 @@ conclusions:
   declaration: RNS.FieldSizeTimes.consecutive_prime_field
   summary: If the number of runners is prime, the consecutive speeds are lonely at a numerator over the
     number of runners exactly when the numerator is not a multiple of it.
+  plain: "When the number of runners is prime and the speeds are 1, 2, ..., k, the runner standing still is lonely at a numerator over that prime exactly when the numerator is not a multiple of the prime."
   imports:
   - FieldSizeTimes.v1.field_size_lonely_iff
   imports_status: identified
@@ -79,3 +83,11 @@ related:
   note: the same kind of time, one over a number; here the number is the number of runners
 - node: JacobsthalTightness
   note: which speed sets are tight, and why that waits on Jacobsthal's problem
+
+# How the node was found and built (seeded from the commit log, 2026-12-12;
+# add changes of approach and dead ends by hand).
+history:
+  - date: "2026-11-23"
+    note: "ModulusLift, FieldSizeTimes: statements and proofs (draft); LonelyConnections, JacobsthalTightness planned (cited) with links to the Jacobsthal nodes"
+  - date: "2026-11-23"
+    note: "ModulusLift, FieldSizeTimes: built clean (standard axioms); node list and graph with LonelyConnections, JacobsthalTightness"

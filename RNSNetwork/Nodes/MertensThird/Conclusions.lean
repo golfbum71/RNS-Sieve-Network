@@ -46,14 +46,21 @@ noncomputable def E₃ (x : ℝ) : ℝ :=
   ∑ p ∈ Finset.Ioc 0 ⌊x⌋₊ with p.Prime, Real.log (1 - (1 : ℝ) / p) + Real.log (Real.log x) +
     Real.eulerMascheroniConstant
 
-/-- **Mertens' third theorem, error bound** (outside source; word for word the
+/-- In plain words: The leftover term in Mertens' third theorem is at most a constant divided by the
+log of the point, from 2 on (outside source).
+
+**Mertens' third theorem, error bound** (outside source; word for word the
 statement of PNT+ `Mertens.E₃.abs_le`, blueprint Theorem 7.1.8). There is a
 constant `C` with the remainder at most `C` over the logarithm of `x`, for every
 `x` at least 2. -/
 def mertens_third_remainder : Prop :=
   ∃ C, ∀ x : ℝ, 2 ≤ x → |E₃ x| ≤ C / Real.log x
 
-/-- **The product as an exponential of the remainder** (blueprint Theorem
+/-- In plain words: For any point above 1, the share of numbers left after sieving by every prime up
+to that point equals e to the minus Euler's constant, times e to the leftover term, divided by
+the log of the point.
+
+**The product as an exponential of the remainder** (blueprint Theorem
 7.1.7, PNT+ `Mertens.prod_one_minus_div_prime_eq`, proved here). For `x` above
 1, the survivor share is e to the minus Euler's constant, times e to the
 remainder, over the logarithm of `x`. -/
@@ -62,7 +69,10 @@ def product_identity : Prop :=
     survivor_share x =
       Real.exp (-Real.eulerMascheroniConstant) * Real.exp (E₃ x) / Real.log x
 
-/-- **Mertens' third theorem, limit form.** The survivor share times the
+/-- In plain words: The share left after sieving by every prime up to a point, times the log of the
+point, gets closer and closer to e to the minus Euler's constant (about 0.561).
+
+**Mertens' third theorem, limit form.** The survivor share times the
 logarithm of `x` tends to e to the minus Euler's constant. -/
 def mertens_third : Prop :=
   Tendsto (fun x : ℝ => survivor_share x * Real.log x) atTop

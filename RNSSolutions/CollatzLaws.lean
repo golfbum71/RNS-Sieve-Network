@@ -31,16 +31,23 @@ namespace RNS.CollatzLaws
 
 open RNS.CollatzHub
 
+/-- **Routine.** The odd-step count over n + 1 steps is (1 if the start is odd) plus the count over
+n steps from the next number. -/
 private theorem tOdd_succ' (x n : Nat) :
     tOdd x (n + 1) = (if x % 2 = 1 then 1 else 0) + tOdd (syr x) n := rfl
 
+/-- **Routine.** n + 1 steps from x are n steps from the next number. -/
 private theorem iter_succ (x n : Nat) : syr^[n + 1] x = syr^[n] (syr x) := rfl
 
-/-- A start below `2^k` lands below `3^(odd steps)` after `k` steps. -/
+/-- **Key.**
+
+A start below `2^k` lands below `3^(odd steps)` after `k` steps. -/
 private theorem below_window (hcarry : syr_carry) (hend : ending_decides) :
     ∀ k r : Nat, r < 2 ^ k → syr^[k] r < 3 ^ tOdd r k := by
+  -- Build up the number of steps k.
   intro k
   induction k with
+  -- With no steps, a start below 1 is 0, and 0 < 1.
   | zero =>
     intro r hr
     have : r = 0 := by simpa using hr
@@ -48,99 +55,142 @@ private theorem below_window (hcarry : syr_carry) (hend : ending_decides) :
     show (0 : Nat) < 3 ^ 0
     norm_num
   | succ k ih =>
+    -- One more step: take a start r below 2^(k + 1).
     intro r hr
+    -- Split off the first step.
     rw [iter_succ, tOdd_succ']
+    -- 2^(k + 1) = 2 × 2^k, and 2^k is positive.
     have hk : 2 ^ (k + 1) = 2 ^ k * 2 := pow_succ 2 k
     have hpos : 0 < 2 ^ k := by positivity
+    -- Two cases on the first step.
     by_cases hodd : r % 2 = 1
     · rw [ite_eq_left hodd]
       -- the next number s is below 3 * 2^k; split it as s' + 2^k * q with q ≤ 2
+      -- An odd step sends r to (3r + 1)/2,
       have hs : syr r = (3 * r + 1) / 2 := by
         unfold syr; split <;> omega
+      -- which is below 3 × 2^k.
       have hs3 : syr r < 2 ^ k * 3 := by rw [hs]; omega
       set s := syr r with hsdef
+      -- So its top part (dividing by 2^k) is at most 2.
       have hq : s / 2 ^ k < 3 := Nat.div_lt_of_lt_mul hs3
+      -- Split s into low part (below 2^k) and top part.
       have hsplit : s = s % 2 ^ k + 2 ^ k * (s / 2 ^ k) := (Nat.mod_add_div s (2 ^ k)).symm
       have hlow : s % 2 ^ k < 2 ^ k := Nat.mod_lt _ hpos
+      -- CollatzHub's carry law: after k steps the top part is multiplied by 3^(odd steps of the low
+      -- part);
       have hc := hcarry k (s % 2 ^ k) (s / 2 ^ k)
+      -- and the low part alone decides the odd steps.
       have he := hend k (s % 2 ^ k) k (s / 2 ^ k) le_rfl
       rw [← hsplit] at hc he
+      -- By induction, the low part lands below 3^(its odd steps).
       have hih := ih (s % 2 ^ k) hlow
       rw [hc, he]
+      -- The top part is at most 2,
       have h3 : 3 ^ tOdd (s % 2 ^ k) k * (s / 2 ^ k) ≤ 3 ^ tOdd (s % 2 ^ k) k * 2 :=
         Nat.mul_le_mul_left _ (by omega)
+      -- and 3^(1 + odd steps) = 3 × 3^(odd steps),
       have e : 3 ^ (1 + tOdd (s % 2 ^ k) k) = 3 ^ tOdd (s % 2 ^ k) k * 3 := by ring
       rw [e]
+      -- so the total is below 3^(1 + odd steps).
       omega
+    -- An even step sends r to r/2,
     · rw [ite_eq_right hodd, Nat.zero_add]
       have hs : syr r = r / 2 := by
         unfold syr; split <;> omega
+      -- which is below 2^k,
       have hlt : syr r < 2 ^ k := by rw [hs]; omega
+      -- and induction finishes it.
       exact ih (syr r) hlt
 
+/-- The claim `same_quotient`, from CollatzHub's carry law (`syr_carry`) and `ending_decides`. -/
 theorem same_quotient_step (hcarry : syr_carry) (hend : ending_decides) :
     same_quotient := by
   unfold same_quotient
+  -- Take a start x and a number of steps k.
   intro x k
+  -- Split x into low part (below 2^k) and top part (x / 2^k).
   have hsplit : x = x % 2 ^ k + 2 ^ k * (x / 2 ^ k) := (Nat.mod_add_div x (2 ^ k)).symm
   have hpos : 0 < 2 ^ k := by positivity
+  -- After k steps: (low part's landing point) + 3^(odd steps) × (top part),
   have hc := hcarry k (x % 2 ^ k) (x / 2 ^ k)
+  -- with the odd steps decided by the low part.
   have he := hend k (x % 2 ^ k) k (x / 2 ^ k) le_rfl
   rw [← hsplit] at hc he
   rw [hc, he]
+  -- The low part's landing point is below 3^(odd steps) (lemma above),
   have hlow := below_window hcarry hend k (x % 2 ^ k) (Nat.mod_lt _ hpos)
+  -- so dividing by 3^(odd steps) leaves exactly the top part.
   have h3 : 0 < 3 ^ tOdd (x % 2 ^ k) k := by positivity
   rw [Nat.add_mul_div_left _ _ h3, Nat.div_eq_of_lt hlow, Nat.zero_add]
 
+/-- The claim `pioneer_peaks`. -/
 theorem pioneer_peaks_holds : pioneer_peaks := by
   unfold pioneer_peaks IsPioneer IsPeak
+  -- Take pioneers a, b with peaks Pa, Pb, and a common value v reached on both climbs.
   rintro a b Pa Pb v ⟨⟨_, hPa⟩, hmina⟩ ⟨⟨_, hPb⟩, hminb⟩ ⟨s, i, hsi, hsv, hia⟩ ⟨t, j, htj, htv, hjb⟩
   -- after the shared value, both paths agree
   have fa : ∀ n, syr^[n + s] a = syr^[n] v := by
     intro n; rw [Function.iterate_add_apply, hsv]
   have fb : ∀ n, syr^[n + t] b = syr^[n] v := by
     intro n; rw [Function.iterate_add_apply, htv]
+  -- v climbs to Pa after i − s more steps,
   have ea : syr^[i - s] v = Pa := by
     rw [← fa, Nat.sub_add_cancel hsi]; exact hia
+  -- and to Pb after j − t more steps.
   have eb : syr^[j - t] v = Pb := by
     rw [← fb, Nat.sub_add_cancel htj]; exact hjb
   -- each peak lies on the other's path
   have h1 : Pa ≤ Pb := by
+    -- Pa is reached from b too, so it is at most b's peak.
     have := hPb (i - s + t); rw [fb, ea] at this; exact this
   have h2 : Pb ≤ Pa := by
+    -- Likewise Pb is at most Pa.
     have := hPa (j - t + s); rw [fa, eb] at this; exact this
+  -- So the peaks are equal.
   have hP : Pa = Pb := le_antisymm h1 h2
   subst hP
   -- equal peaks: the smaller of a and b would be the pioneer of both
+  -- a and b both reach that peak.
   have peakA : IsPeak a Pa := ⟨⟨i, hia⟩, hPa⟩
   have peakB : IsPeak b Pa := ⟨⟨j, hjb⟩, hPb⟩
+  -- If a < b, then b was not the smallest number with that peak; if b < a, likewise for a.
   rcases Nat.lt_trichotomy a b with hab | hab | hab
   · exact absurd peakA (hminb a hab)
   · exact hab
   · exact absurd peakB (hmina b hab)
 
+/-- The claim `three_pow_period`. -/
 theorem three_pow_period_holds : three_pow_period := by
   unfold three_pow_period
+  -- Show 3^(2^(j + 1)) = 1 + 2^(j + 3) × c for some whole number c, by building up j.
   have key : ∀ j : Nat, ∃ c : Nat, 3 ^ 2 ^ (j + 1) = 1 + 2 ^ (j + 3) * c := by
     intro j
     induction j with
+    -- j = 0: 3² = 9 = 1 + 8.
     | zero => exact ⟨1, by norm_num⟩
+    -- From j to j + 1: square both sides.
     | succ j ih =>
       obtain ⟨c, hc⟩ := ih
+      -- (1 + 2^(j+3) c)² = 1 + 2^(j+4) (c + 2^(j+2) c²).
       refine ⟨c + 2 ^ (j + 2) * c ^ 2, ?_⟩
       have e : 3 ^ 2 ^ (j + 1 + 1) = (3 ^ 2 ^ (j + 1)) ^ 2 := by
         rw [pow_succ 2 (j + 1), pow_mul]
       rw [e, hc]
       ring
+  -- So the remainder is 1 (and 1 is below 2^(j + 3)).
   intro j
   obtain ⟨c, hc⟩ := key j
   rw [hc, Nat.add_mul_mod_self_left]
   have : 1 < 2 ^ (j + 3) := Nat.one_lt_two_pow (by omega)
   exact Nat.mod_eq_of_lt this
 
+/-- The claim `run_periodic`, from CollatzHub's carry law (`syr_carry`). -/
 theorem run_periodic_step (hcarry : syr_carry) : run_periodic := by
   unfold run_periodic
+  -- Take m, d, j and a step number i below j + 3.
   intro m d j i hi
+  -- Write 3^(2^(j + 1)) = 1 + 2^(j + 3) × c (claim above).
   obtain ⟨c, hc⟩ : ∃ c : Nat, 3 ^ 2 ^ (j + 1) = 1 + 2 ^ (j + 3) * c := by
     have h := three_pow_period_holds j
     refine ⟨3 ^ 2 ^ (j + 1) / 2 ^ (j + 3), ?_⟩
@@ -148,21 +198,28 @@ theorem run_periodic_step (hcarry : syr_carry) : run_periodic := by
     omega
   -- the second top is the first plus 2^(j+3) * q
   have htop : 3 ^ (d + 2 ^ (j + 1)) * m - 1 = (3 ^ d * m - 1) + 2 ^ (j + 3) * (3 ^ d * m * c) := by
+    -- Expand 3^(d + 2^(j+1)) m with the identity above.
     have e : 3 ^ (d + 2 ^ (j + 1)) * m = 3 ^ d * m + 2 ^ (j + 3) * (3 ^ d * m * c) := by
       rw [pow_add 3 d (2 ^ (j + 1)), hc]; ring
     rw [e]
+    -- If 3^d m is 0 both sides are 0; otherwise subtract 1 from both.
     rcases Nat.eq_zero_or_pos (3 ^ d * m) with h0 | h0
     · rw [h0]; simp
     · omega
   -- write 2^(j+3) = 2^i * 2^(j+3-i), with j + 3 - i at least 1
   obtain ⟨e, he⟩ : ∃ e, j + 3 = i + (e + 1) := ⟨j + 2 - i, by omega⟩
+  -- Carry law after i steps: the extra part is multiplied by 3^(odd steps).
   have hc2 := hcarry i (3 ^ d * m - 1) (2 ^ (e + 1) * (3 ^ d * m * c))
+  -- Rewrite 2^(j + 3) × (...) as 2^i × (2^(e + 1) × (...)).
   have hsplit : 2 ^ (j + 3) * (3 ^ d * m * c) = 2 ^ i * (2 ^ (e + 1) * (3 ^ d * m * c)) := by
     rw [he, pow_add]; ring
+  -- So the i-th number of the second run is the i-th of the first plus 3^(...) × (an even number).
   rw [htop, hsplit, hc2]
+  -- That extra amount is even,
   have heven : 3 ^ tOdd (3 ^ d * m - 1) i * (2 ^ (e + 1) * (3 ^ d * m * c)) =
       2 * (3 ^ tOdd (3 ^ d * m - 1) i * (2 ^ e * (3 ^ d * m * c))) := by ring
   rw [heven]
+  -- so both have the same parity.
   omega
 
 end RNS.CollatzLaws

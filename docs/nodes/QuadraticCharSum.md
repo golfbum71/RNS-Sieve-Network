@@ -6,6 +6,8 @@
 
 On a prime wheel, give each position +1 if it is a nonzero square, −1 if it is not a square, and 0 at 0 (the quadratic character). For two offsets, multiply a position's distances from them and add the character of the product around the wheel: the total is −1 when the offsets sit on different positions of the wheel, and the wheel size minus 1 when they coincide. The same −1 holds for any quadratic whose discriminant is not 0, split or not. This is the exact degree-two case of the square-root bounds of Hasse and Weil (nodes HasseCurve, StepanovWeil); the proof goes through Mathlib's Jacobi sums. A classical fact, not new here.
 
+**Key step:** sum_mul_add_eq: rescaling turns the sum for x(x + d) into the sum for t(t + 1), which is a Jacobi sum of the quadratic character with itself; Mathlib evaluates that as minus the character of −1, and the two factors of the character of −1 multiply to 1.
+
 ## Published sources
 
 Published work this node rests on or relates to; each entry says how.
@@ -26,10 +28,16 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="pair_char_sum_distinct"></a>
 ### `pair_char_sum_distinct`
 
+**In plain words:** On an odd prime wheel, go round every position and score +1 when the product of its distances to two different offsets is a nonzero square, −1 when it is a non-square, 0 when it is zero; the total is always −1.
+
 On an odd prime wheel, the character of the product of the distances to two different offsets adds up to −1.
 
 ```lean
-/-- **Two different offsets.** On an odd prime wheel, the quadratic character
+/-- In plain words: On an odd prime wheel, go round every position and score +1 when the product of
+its distances to two different offsets is a nonzero square, −1 when it is a non-square, 0 when
+it is zero; the total is always −1.
+
+**Two different offsets.** On an odd prime wheel, the quadratic character
 of the product of the distances to two different offsets adds up to −1. -/
 def pair_char_sum_distinct : Prop :=
   ∀ (p : ℕ) [Fact p.Prime], p ≠ 2 → ∀ a b : ZMod p, a ≠ b →
@@ -43,10 +51,15 @@ def pair_char_sum_distinct : Prop :=
 <a id="pair_char_sum_equal"></a>
 ### `pair_char_sum_equal`
 
+**In plain words:** On any prime wheel, the same scoring for the square of the distance to one offset totals the wheel size minus 1.
+
 On any prime wheel, the character of the squared distance to one offset adds up to the wheel size minus 1.
 
 ```lean
-/-- **Two equal offsets.** On any prime wheel, the quadratic character of the
+/-- In plain words: On any prime wheel, the same scoring for the square of the distance to one
+offset totals the wheel size minus 1.
+
+**Two equal offsets.** On any prime wheel, the quadratic character of the
 square of the distance to one offset adds up to the wheel size minus 1. -/
 def pair_char_sum_equal : Prop :=
   ∀ (p : ℕ) [Fact p.Prime], ∀ a : ZMod p,
@@ -60,10 +73,15 @@ def pair_char_sum_equal : Prop :=
 <a id="quadratic_char_sum"></a>
 ### `quadratic_char_sum`
 
+**In plain words:** On an odd prime wheel, scoring a quadratic whose discriminant is not zero (+1 for nonzero squares, −1 for non-squares, 0 for zero) round every position always totals −1.
+
 On an odd prime wheel, the character of a quadratic with nonzero discriminant adds up to −1.
 
 ```lean
-/-- **Any quadratic with nonzero discriminant.** On an odd prime wheel, the
+/-- In plain words: On an odd prime wheel, scoring a quadratic whose discriminant is not zero (+1
+for nonzero squares, −1 for non-squares, 0 for zero) round every position always totals −1.
+
+**Any quadratic with nonzero discriminant.** On an odd prime wheel, the
 quadratic character of a square plus a multiple plus a constant adds up to −1
 whenever the discriminant is not 0, whether or not the quadratic splits. -/
 def quadratic_char_sum : Prop :=
@@ -74,6 +92,14 @@ def quadratic_char_sum : Prop :=
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.QuadraticCharSum.quadratic_char_sum_holds` in [`RNSSolutions/QuadraticCharSum.lean`](../../RNSSolutions/QuadraticCharSum.lean)
+
+## History
+
+How this node was found and built, including changes of approach that the final proof does not show.
+
+- 2026-11-22: UnitSquares24, BrocardWindowLength, QuadraticCharSum, StepanovWeil, HasseCurve, VonKochBound, BirchTateRational; GapConjectures: Brocard from Oppermann (draft)
+- 2026-11-22: QuadraticCharSum: name the factor for map_mul, drop an empty simp, fixes from the second build
+- 2026-11-22: UnitSquares24, BrocardWindowLength, QuadraticCharSum, HasseCurve, VonKochBound, BirchTateRational, GapConjectures (Brocard from Oppermann): built clean (standard axioms); StepanovWeil cited; node list and graph
 
 ## Used by
 

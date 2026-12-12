@@ -24,11 +24,13 @@ node:
     steps and reading the facts as wheel positions in the 6n±1 framework are this
     network's. Nothing here decides whether there are finitely or infinitely many
     Fermat or Mersenne primes.
+  key_step: "mersenne_wheel_form_holds: if q divides 2^p − 1 then 2 has order exactly p on the wheel q, and an order always divides q − 1; since q − 1 is also even, 2p divides q − 1."
 
 conclusions:
   - id: fermat_column
     declaration: RNS.FermatMersenneWheels.fermat_column
     summary: "From j = 1 on, every Fermat number leaves 5 on division by 6 (the 6n - 1 column)."
+    plain: "Every Fermat number from the second one on (5, 17, 257, ...) sits one below a multiple of 6."
     imports: []
     imports_status: none
     justifications:
@@ -41,6 +43,7 @@ conclusions:
   - id: fermat_index_step
     declaration: RNS.FermatMersenneWheels.fermat_index_step
     summary: "If a Fermat number is 6n - 1, the next one is 6(6n² - 4n + 1) - 1."
+    plain: "If one Fermat number sits at position n of the 6n − 1 column, the next Fermat number sits at position 6n² − 4n + 1."
     imports: []
     imports_status: none
     justifications:
@@ -53,6 +56,7 @@ conclusions:
   - id: mersenne_column
     declaration: RNS.FermatMersenneWheels.mersenne_column
     summary: "For every odd exponent, 2^(2k+1) - 1 leaves 1 on division by 6 (the 6n + 1 column)."
+    plain: "Two to any odd power, minus 1, sits one above a multiple of 6."
     imports: []
     imports_status: none
     justifications:
@@ -65,6 +69,7 @@ conclusions:
   - id: mersenne_index_step
     declaration: RNS.FermatMersenneWheels.mersenne_index_step
     summary: "If 2^(2k+1) - 1 is 6n + 1, then 2^(2k+3) - 1 is 6(4n + 1) + 1."
+    plain: "If 2^(2k+1) − 1 sits at position n of the 6n + 1 column, then 2^(2k+3) − 1 sits at position 4n + 1."
     imports: []
     imports_status: none
     justifications:
@@ -77,6 +82,7 @@ conclusions:
   - id: fermat_one_wheel
     declaration: RNS.FermatMersenneWheels.fermat_one_wheel
     summary: "A wheel blocks at most one Fermat number (Goldbach: distinct Fermat numbers share no factor)."
+    plain: "A prime wheel can divide at most one Fermat number, because different Fermat numbers share no factor (Goldbach)."
     imports: []
     imports_status: none
     justifications:
@@ -89,6 +95,7 @@ conclusions:
   - id: mersenne_one_wheel
     declaration: RNS.FermatMersenneWheels.mersenne_one_wheel
     summary: "A wheel blocks at most one Mersenne number with a prime exponent."
+    plain: "A prime wheel can divide at most one Mersenne number 2^p − 1 with p prime."
     imports: []
     imports_status: none
     justifications:
@@ -101,6 +108,7 @@ conclusions:
   - id: fermat_wheel_form
     declaration: RNS.FermatMersenneWheels.fermat_wheel_form
     summary: "A wheel blocking the j-th Fermat number, j at least 2, is k·2^(j+2) + 1 (Euler, sharpened by Lucas)."
+    plain: "Any prime dividing the j-th Fermat number (j at least 2) is one more than a multiple of 2^(j+2) (Euler, sharpened by Lucas)."
     imports: []
     imports_status: none
     justifications:
@@ -113,6 +121,7 @@ conclusions:
   - id: mersenne_wheel_form
     declaration: RNS.FermatMersenneWheels.mersenne_wheel_form
     summary: "For an odd prime p, a wheel blocking 2^p - 1 leaves 1 on division by 2p (Fermat)."
+    plain: "For an odd prime p, any prime dividing 2^p − 1 is one more than a multiple of 2p (Fermat)."
     imports: []
     imports_status: none
     justifications:
@@ -125,6 +134,7 @@ conclusions:
   - id: euler_lagrange_block
     declaration: RNS.FermatMersenneWheels.euler_lagrange_block
     summary: "If p leaves 3 on division by 4 and 2p + 1 is prime, wheel 2p + 1 blocks 2^p - 1 (Euler 1750, Lagrange 1775)."
+    plain: "If p is a prime one below a multiple of 4 and 2p + 1 is also prime, then 2p + 1 divides 2^p − 1 (Euler 1750, Lagrange 1775)."
     imports: []
     imports_status: none
     justifications:
@@ -158,3 +168,11 @@ related:
     note: "the Euler–Lagrange block is a statement about Sophie Germain pairs p, 2p + 1"
   - node: Infinitude
     note: "Goldbach's coprimality of Fermat numbers is a second proof that primes are infinite"
+
+# How the node was found and built (seeded from the commit log, 2026-12-12;
+# add changes of approach and dead ends by hand).
+history:
+  - date: "2026-12-09"
+    note: "FermatMersenneWheels: columns, index steps and one-chance wheels for Fermat and Mersenne numbers (draft)"
+  - date: "2026-12-10"
+    note: "TwinLift, TwinIndexForms, FermatMersenneWheels built clean (standard axioms); LottPonagandla cited; node list, graph and wheel site regenerated"

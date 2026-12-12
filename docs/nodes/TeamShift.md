@@ -6,6 +6,8 @@
 
 Normalize so the runner to be lonely stands still. Suppose all moving runners but one share a common factor, while all speeds together share none. Take a good time for the team (from the conjecture for one runner fewer) and step the clock forward by multiples of one over the shared factor: every team runner returns to the same place, and the last runner moves among evenly spaced spots, one of which is good. So the set is lonely. Rosenfeld 2025, Lemma 5. The working form of Geo's team (co-dependent) idea: the team need not be at the start, only already well spread. Conditional: the conjecture for one runner fewer is a named hypothesis. As proved, differs from the plan: stronger than Rosenfeld's Lemma 5, since the team's factor need only fail to divide the extra speed (the PileUpLock condition), not all speeds sharing no factor; the team must have at least two runners (Rosenfeld uses the lemma for at least three moving runners). The good spot is at least a quarter of a lap away, enough for the enlarged field of at least four runners. Uses only the vocabulary of PileUpLock (no claim of it).
 
+**Key step:** team_shift_holds: shifting the team's lonely time by whole multiples of 1/q (scaled) leaves every team runner in the same place, while the extra runner, whose speed q does not divide, steps through evenly spaced spots, one of which lies between a quarter and three quarters of the lap (spaced_quarter).
+
 ## Published sources
 
 Published work this node rests on or relates to; each entry says how.
@@ -24,10 +26,16 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="team_shift"></a>
 ### `team_shift`
 
+**In plain words:** If a team of at least two runners has a lonely moment and all their speeds share a factor that does not divide one more runner's speed, then the team together with that extra runner still has a lonely moment.
+
 A lonely team of at least two runners whose speeds share a factor that does not divide one more speed stays lonely with that runner added.
 
 ```lean
-/-- **Team shift.** If the team `T` (at least two moving runners) has a lonely
+/-- In plain words: If a team of at least two runners has a lonely moment and all their speeds share
+a factor that does not divide one more runner's speed, then the team together with that extra
+runner still has a lonely moment.
+
+**Team shift.** If the team `T` (at least two moving runners) has a lonely
 moment, every team speed is a multiple of `q`, and `q` does not divide the speed
 `u` of one more runner, then the team together with that runner has a lonely
 moment. -/
@@ -47,10 +55,16 @@ def team_shift : Prop :=
 <a id="team_shift_step"></a>
 ### `team_shift_step`
 
+**In plain words:** If the Lonely Runner Conjecture holds for one runner fewer, then any team of nonzero speeds sharing a factor, plus one speed that factor does not divide, has a lonely moment.
+
 If the Lonely Runner Conjecture holds for one runner fewer, a team of nonzero speeds sharing a factor, plus a speed that factor does not divide, has a lonely moment.
 
 ```lean
-/-- **Rosenfeld's reduction.** If the Lonely Runner Conjecture holds for fields
+/-- In plain words: If the Lonely Runner Conjecture holds for one runner fewer, then any team of
+nonzero speeds sharing a factor, plus one speed that factor does not divide, has a lonely
+moment.
+
+**Rosenfeld's reduction.** If the Lonely Runner Conjecture holds for fields
 of up to `c + 1` runners, then a set made of a team of `2` to `c` nonzero speeds
 sharing a factor, plus one speed that factor does not divide, has a lonely
 moment. -/
@@ -70,6 +84,15 @@ def team_shift_step : Prop :=
 **Open conjectures in its hypotheses (assumed, never claimed):** `lonely_runner_upto`
 
 **Proof:** `RNS.TeamShift.team_shift_step_holds_from` in [`RNSSolutions/TeamShift.lean`](../../RNSSolutions/TeamShift.lean)
+
+## History
+
+How this node was found and built, including changes of approach that the final proof does not show.
+
+- 2026-11-23: Lonely Runner family: five planned nodes (PileUpLock, SmallDivisorPulse, TeamShift, ResidueReduction, LonelyRecords) with sources; node list and graph
+- 2026-11-23: PileUpLock, SmallDivisorPulse, TeamShift: statements and proofs (draft)
+- 2026-11-23: PileUpLock, TeamShift: absolute-value cast and explicit inequality steps, fixes from the first build
+- 2026-11-23: PileUpLock, SmallDivisorPulse, TeamShift: built clean (standard axioms); metadata, node list and graph
 
 ## Used by
 

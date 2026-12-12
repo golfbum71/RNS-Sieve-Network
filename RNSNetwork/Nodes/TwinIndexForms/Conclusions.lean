@@ -30,7 +30,10 @@ Proof: `RNSSolutions/TwinIndexForms.lean`. Metadata: `formalization.yaml`.
 
 namespace RNS.TwinIndexForms
 
-/-- **Balanced product.** For any cycle length `x`, turn counts `a, b` and
+/-- In plain words: Multiplying two numbers each written as (turns × cycle + remainder) gives turns
+x a b + a b1 + b a1 and remainder a1 b1, for any cycle length.
+
+**Balanced product.** For any cycle length `x`, turn counts `a, b` and
 remainders `a₁, b₁`, the product's turn count is `x a b + a b₁ + b a₁` and its
 remainder is `a₁ b₁` (before any carrying of `a₁ b₁`). -/
 def balanced_product : Prop :=
@@ -44,7 +47,11 @@ def in_forms (m : Nat) : Prop :=
     ((m : Int) = 6 * x * y + x + y ∨ (m : Int) = 6 * x * y - x - y ∨
       (m : Int) = 6 * x * y + x - y)
 
-/-- **Twin index.** For `m` from 1 on, `6m - 1` and `6m + 1` are both prime
+/-- In plain words: For any position m from 1 on, the numbers 6m − 1 and 6m + 1 are both prime
+exactly when m cannot be written as 6xy + x + y, 6xy − x − y or 6xy + x − y with x and y at
+least 1.
+
+**Twin index.** For `m` from 1 on, `6m - 1` and `6m + 1` are both prime
 exactly when `m` is of none of the three forms. -/
 def twin_index_iff : Prop :=
   ∀ m : Nat, 1 ≤ m → (((6 * m - 1).Prime ∧ (6 * m + 1).Prime) ↔ ¬ in_forms m)
@@ -58,7 +65,10 @@ def twin_prime_conjecture : Prop :=
 def infinitely_many_free_indices : Prop :=
   ∀ N : Nat, ∃ m : Nat, N ≤ m ∧ 1 ≤ m ∧ ¬ in_forms m
 
-/-- **Balestrieri's Theorem 1.1.** The twin prime conjecture holds exactly when
+/-- In plain words: There are infinitely many twin primes exactly when infinitely many positions m
+avoid all three of those forms (Balestrieri, Theorem 1.1).
+
+**Balestrieri's Theorem 1.1.** The twin prime conjecture holds exactly when
 infinitely many indices avoid all three forms. -/
 def twin_conjecture_iff : Prop :=
   twin_prime_conjecture ↔ infinitely_many_free_indices

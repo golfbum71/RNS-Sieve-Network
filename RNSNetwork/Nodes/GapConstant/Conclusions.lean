@@ -36,20 +36,29 @@ minus one over the prime minus two. -/
 noncomputable def odd_divisor_correction (g : Nat) : ℝ :=
   ∏ p ∈ g.primeFactors.filter (fun p => p ≠ 2), ((p : ℝ) - 1) / ((p : ℝ) - 2)
 
-/-- **The constant for any even gap.** For an even gap `g > 0`, the
+/-- In plain words: For any even gap, the Hardy-Littlewood constant for primes that far apart is the
+twin-prime constant times a correction: the product, over the odd primes dividing the gap, of
+(prime − 1) over (prime − 2).
+
+**The constant for any even gap.** For an even gap `g > 0`, the
 Hardy–Littlewood constant of `{0, g}` is the twin constant (that of `{0, 2}`)
 times the correction for the odd primes dividing `g`. -/
 def gap_constant_eq_twin_mul : Prop :=
   ∀ g : Nat, g ≠ 0 → Even g →
     hardy_littlewood_constant {0, g} = hardy_littlewood_constant {0, 2} * odd_divisor_correction g
 
-/-- **The same with the classical twin constant.** -/
+/-- In plain words: The same statement written with the classical twin-prime constant.
+
+**The same with the classical twin constant.** -/
 def gap_constant_classical : Prop :=
   ∀ g : Nat, g ≠ 0 → Even g →
     hardy_littlewood_constant {0, g} =
       RNS.TwinConstant.twin_prime_classical_constant * odd_divisor_correction g
 
-/-- **The gap of six has twice the twin constant.** -/
+/-- In plain words: Primes six apart have exactly twice the twin-prime constant, because the only
+odd prime dividing 6 is 3, and (3 − 1)/(3 − 2) = 2.
+
+**The gap of six has twice the twin constant.** -/
 def sexy_constant_eq_two_twin : Prop :=
   hardy_littlewood_constant {0, 6} = 2 * hardy_littlewood_constant {0, 2}
 
@@ -59,7 +68,10 @@ noncomputable def goldbach_constant_of (N : Nat) : ℝ :=
   ∏' p : Nat.Primes, (p : ℝ) * ((p : ℝ) - (({0, N % (p : Nat)} : Finset Nat).card : ℝ)) /
     ((p : ℝ) - 1) ^ 2
 
-/-- **The Goldbach constant.** For an even `N > 0`, the constant for the pair
+/-- In plain words: For an even number N, the constant for writing N as a sum of two primes is the
+twin-prime constant times the same correction for the odd primes dividing N.
+
+**The Goldbach constant.** For an even `N > 0`, the constant for the pair
 `n`, `N − n` is the twin constant times the correction for the odd primes
 dividing `N`. -/
 def goldbach_constant : Prop :=

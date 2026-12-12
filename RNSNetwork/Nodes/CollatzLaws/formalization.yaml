@@ -18,11 +18,13 @@ node:
     share a value: two pioneers whose climbs to their peaks meet are the same
     number. Powers of 3 repeat modulo powers of 2 (3^(2^(j+1)) leaves remainder 1
     on division by 2^(j+3)), so what follows a run is periodic in the run length.
+  key_step: "below_window: a start below 2^k ends below 3^(number of odd steps) after k steps; combined with CollatzHub's carry law (the top part of a number just gets multiplied by 3 per odd step), the top part survives as the whole quotient."
 
 conclusions:
   - id: same_quotient
     declaration: RNS.CollatzLaws.same_quotient
     summary: "After k one-digit steps with u odd, the number reached divided by 3^u (rounded down) equals the start divided by 2^k (rounded down)."
+    plain: "After any number of halving-style Collatz steps, the number you reach divided by 3 to the number of odd steps (rounded down) equals the starting number divided by 2 to the number of steps (rounded down)."
     imports:
       - CollatzHub.v1.syr_carry
       - CollatzHub.v1.ending_decides
@@ -38,6 +40,7 @@ conclusions:
   - id: pioneer_peaks
     declaration: RNS.CollatzLaws.pioneer_peaks
     summary: "Two pioneers (each the smallest number whose path tops out at its peak) whose climbs to their peaks share a value are the same number."
+    plain: "If two pioneers (each the smallest starting number whose path tops out at its peak) pass through a common value on the way up to their peaks, they are the same number."
     imports: []
     imports_status: none
     justifications:
@@ -50,6 +53,7 @@ conclusions:
   - id: three_pow_period
     declaration: RNS.CollatzLaws.three_pow_period
     summary: "3^(2^(j+1)) leaves remainder 1 on division by 2^(j+3): powers of 3 repeat modulo powers of 2."
+    plain: "3 raised to the power 2^(j+1) leaves remainder 1 on division by 2^(j+3), so powers of 3 repeat their pattern on each binary cycle."
     imports: []
     imports_status: none
     justifications:
@@ -62,6 +66,7 @@ conclusions:
   - id: run_periodic
     declaration: RNS.CollatzLaws.run_periodic
     summary: "After the top 3^d m - 1 of a run, the first j + 3 steps take the same odd/even pattern for run lengths d and d + 2^(j+1)."
+    plain: "Starting just below 3^d times m, the first j + 3 steps go odd or even in exactly the same pattern whether the run length is d or d + 2^(j+1)."
     imports:
       - CollatzHub.v1.syr_carry
     imports_status: identified  # every input is drawn as an edge
@@ -84,3 +89,13 @@ sources:
   - title: "Collatz notes, sections 42, 44 and 49 (docs/COLLATZ_NOTES.md)"
     url: "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/COLLATZ_NOTES.md"
     relationship: original to this project; the periodicity of 3 modulo powers of 2 is classical
+
+# How the node was found and built (seeded from the commit log, 2026-12-12;
+# add changes of approach and dead ends by hand).
+history:
+  - date: "2026-12-01"
+    note: "CollatzLaws: same-quotient law, pioneer peaks, run periodicity (draft)"
+  - date: "2026-12-01"
+    note: "CollatzLaws: same-quotient law, pioneer peaks, run periodicity, built clean (standard axioms); the Collatz map page"
+  - date: "2026-12-01"
+    note: "CollatzLaws: build date in local time (Nov 30), section 52 heading to match"

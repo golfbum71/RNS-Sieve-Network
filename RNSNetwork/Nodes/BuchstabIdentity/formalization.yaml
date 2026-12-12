@@ -11,10 +11,12 @@ node:
   improves: "SurvivorCount and BrunPureSieve count the survivors of a fixed set of wheels; this node says how the count changes when wheels are added, one at a time (Legendre) or several at once (Buchstab)."
   title: adding one wheel, counted by the first wheel that blocks
   description: "The survivors of the wheels up to a larger prime equal the survivors of the wheels up to a smaller one, minus, for each wheel in between, the positions it is the first to block. With the plain pattern this is Legendre's recurrence for phi(x, a): bringing in the next wheel removes the survivors of the earlier wheels among the multiples of the new prime. Buchstab's identity, Ford Lemma 3.8. As proved: matches the plan (all three claims, for any finite sets of prime wheels)."
+  key_step: "legendre_phi_recurrence_holds: the old survivors that q removes are exactly q times the old survivors up to N/q, because q shares no factor with the old wheels."
 conclusions:
 - id: legendre_phi_recurrence
   declaration: RNS.BuchstabIdentity.legendre_phi_recurrence
   summary: "Adding a prime wheel q removes the survivors of the earlier wheels up to N divided by q."
+  plain: "Adding one more prime wheel q to a set of wheels removes, from the survivors up to N, exactly as many numbers as there are survivors of the old wheels up to N divided by q."
   imports: []
   imports_status: none
   justifications:
@@ -27,6 +29,7 @@ conclusions:
 - id: buchstab_identity
   declaration: RNS.BuchstabIdentity.buchstab_identity
   summary: "Survivors of old and new wheels = survivors of the old wheels minus, per new wheel, the positions it is the first new wheel to block."
+  plain: "The survivors of old and new wheels together are the survivors of the old wheels, minus, for each new wheel, the positions where it is the first new wheel to block."
   imports: []
   imports_status: none
   justifications:
@@ -39,6 +42,7 @@ conclusions:
 - id: buchstab_product_identity
   declaration: RNS.BuchstabIdentity.buchstab_product_identity
   summary: "The product of one minus each share is one minus the sum of each share times the product for the smaller wheels."
+  plain: "The product of (1 − each share) equals 1 minus the sum, over each share, of that share times the product of (1 − share) for all the smaller ones."
   imports: []
   imports_status: none
   justifications:
@@ -63,3 +67,13 @@ related:
   note: the same first-blocker count over one whole cycle
 - node: SurvivorCount
   note: the cycle form of the survivor count
+
+# How the node was found and built (seeded from the commit log, 2026-12-12;
+# add changes of approach and dead ends by hand).
+history:
+  - date: "2026-11-08"
+    note: "Plan 19 nodes from Ford's sieve notes, Ch. 1-4"
+  - date: "2026-11-08"
+    note: "Plan 11 nodes from Ford Ch. 5-9 and other sieve lecture notes"
+  - date: "2026-11-08"
+    note: "BuchstabIdentity: Legendre recurrence, Buchstab identity, product form (draft)"

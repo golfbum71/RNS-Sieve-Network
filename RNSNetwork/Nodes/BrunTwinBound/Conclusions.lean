@@ -44,7 +44,11 @@ open RNS.BrunPureSieve RNS.BrunTwinCount RNS.BrunTruncation
 wheel for every other wheel. -/
 noncomputable def twin_g (p : Nat) : ℝ := (if p = 2 then (1 : ℝ) else 2) / (p : ℝ)
 
-/-- **Brun's twin bound with its error terms.** -/
+/-- In plain words: For any prime wheels and any even cut-off on how many wheels to combine, the
+twin survivors up to N are at most N times (the twin product plus a truncation error), plus an
+error from each set of wheels used.
+
+**Brun's twin bound with its error terms.** -/
 def twin_sifted_bound : Prop :=
   ∀ (W : Finset Nat) (N t : Nat), (∀ q ∈ W, q.Prime) → Even t →
     ((sifted W (fun n => n * (n + 2)) N).card : ℝ) ≤
@@ -55,7 +59,10 @@ def twin_sifted_bound : Prop :=
 def twin_prime_count (N : Nat) : Nat :=
   ((Finset.Ioc 0 N).filter (fun n => n.Prime ∧ (n + 2).Prime)).card
 
-/-- **Twin primes survive the small wheels.** -/
+/-- In plain words: The twin prime pairs up to N number at most L plus the twin survivors of the
+wheels below L, for any L.
+
+**Twin primes survive the small wheels.** -/
 def twin_count_le_sifted : Prop :=
   ∀ (L N : Nat), twin_prime_count N ≤ L + (sifted (active_primes L) (fun n => n * (n + 2)) N).card
 

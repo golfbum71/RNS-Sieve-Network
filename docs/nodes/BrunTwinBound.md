@@ -8,6 +8,8 @@ The twin survivors of prime wheels up to N are at most N times (the product of o
 
 **What it adds:** Joins Brun stages 1 to 3 into one upper bound for the twin survivors with every error term explicit, and links twin primes to twin survivors; stage 4 of Brun's theorem.
 
+**Key step:** twin_sifted_bound_step: Brun's truncated count (stopping at an even number of wheels) is an upper bound; each of its terms is N times the twin share plus an error of at most the number of twin roots, and the truncated product differs from the full product by the truncation error.
+
 ## Published sources
 
 Published work this node rests on or relates to; each entry says how.
@@ -19,10 +21,16 @@ Published work this node rests on or relates to; each entry says how.
 <a id="twin_sifted_bound"></a>
 ### `twin_sifted_bound`
 
+**In plain words:** For any prime wheels and any even cut-off on how many wheels to combine, the twin survivors up to N are at most N times (the twin product plus a truncation error), plus an error from each set of wheels used.
+
 The twin survivors up to N are at most N times the product of one minus the twin shares plus the truncation error, plus the twin roots over the sets used.
 
 ```lean
-/-- **Brun's twin bound with its error terms.** -/
+/-- In plain words: For any prime wheels and any even cut-off on how many wheels to combine, the
+twin survivors up to N are at most N times (the twin product plus a truncation error), plus an
+error from each set of wheels used.
+
+**Brun's twin bound with its error terms.** -/
 def twin_sifted_bound : Prop :=
   ∀ (W : Finset Nat) (N t : Nat), (∀ q ∈ W, q.Prime) → Even t →
     ((sifted W (fun n => n * (n + 2)) N).card : ℝ) ≤
@@ -44,10 +52,15 @@ def twin_sifted_bound : Prop :=
 <a id="twin_count_le_sifted"></a>
 ### `twin_count_le_sifted`
 
+**In plain words:** The twin prime pairs up to N number at most L plus the twin survivors of the wheels below L, for any L.
+
 The twin prime pairs up to N are at most L plus the twin survivors of the wheels below L.
 
 ```lean
-/-- **Twin primes survive the small wheels.** -/
+/-- In plain words: The twin prime pairs up to N number at most L plus the twin survivors of the
+wheels below L, for any L.
+
+**Twin primes survive the small wheels.** -/
 def twin_count_le_sifted : Prop :=
   ∀ (L N : Nat), twin_prime_count N ≤ L + (sifted (active_primes L) (fun n => n * (n + 2)) N).card
 ```
@@ -61,6 +74,14 @@ def twin_count_le_sifted : Prop :=
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.BrunTwinBound.twin_count_le_sifted_holds` in [`RNSSolutions/BrunTwinBound.lean`](../../RNSSolutions/BrunTwinBound.lean)
+
+## History
+
+How this node was found and built, including changes of approach that the final proof does not show.
+
+- 2026-11-06: BrunTwinBound: Brun's twin bound with error terms, Brun stage 4 (draft)
+- 2026-11-06: BrunTwinBound: match the division form for linarith
+- 2026-11-06: BrunTwinBound built clean (Brun stage 4); docs and graph
 
 ## Used by
 

@@ -6,6 +6,8 @@
 
 The number of positions in the combined cycle that survive every wheel is the product, over the wheels, of the open positions on each one: one at the wheel of size 2 and two fewer than the wheel size elsewhere for twin primes, and the wheel size minus `w` for a general pattern.
 
+**Key step:** wheel_survivors_gen_card_eq_prod: by the Chinese Remainder Theorem a place in the combined cycle is the same as a choice of one position on each wheel, so the surviving places match the choices of one free position per wheel, and those multiply.
+
 ## Published sources
 
 Published work this node rests on or relates to; each entry says how.
@@ -18,10 +20,16 @@ Published work this node rests on or relates to; each entry says how.
 <a id="twin_survivor_count"></a>
 ### `twin_survivor_count`
 
+**In plain words:** The number of places in the combined cycle where both a number and the number two above it survive every wheel is a product: 1 for the wheel of size 2, and (wheel − 2) for every other wheel.
+
 Twin-pattern survivors of the combined cycle: 1 at the wheel of size 2, two fewer than the wheel size elsewhere, multiplied.
 
 ```lean
-/-- **Twin-pattern survivors.** The positions of the combined cycle that
+/-- In plain words: The number of places in the combined cycle where both a number and the number
+two above it survive every wheel is a product: 1 for the wheel of size 2, and (wheel − 2) for
+every other wheel.
+
+**Twin-pattern survivors.** The positions of the combined cycle that
 survive the twin pattern number exactly the product over the active wheels
 of: 1 at the wheel of size 2, and two fewer than the wheel size elsewhere. -/
 def twin_survivor_count : Prop :=
@@ -41,10 +49,15 @@ def twin_survivor_count : Prop :=
 <a id="local_survivor_count"></a>
 ### `local_survivor_count`
 
+**In plain words:** On a single prime wheel, a pattern you choose leaves free exactly (wheel size − the number of positions it covers) positions.
+
 On one wheel, the wheel size minus w positions survive an offset pattern.
 
 ```lean
-/-- **Survivors on one wheel.** On the wheel of size `p`, exactly `p` minus
+/-- In plain words: On a single prime wheel, a pattern you choose leaves free exactly (wheel size −
+the number of positions it covers) positions.
+
+**Survivors on one wheel.** On the wheel of size `p`, exactly `p` minus
 `w` positions survive an offset pattern: each distinct position the pattern
 occupies blocks one position. -/
 def local_survivor_count : Prop :=
@@ -63,10 +76,15 @@ def local_survivor_count : Prop :=
 <a id="general_survivor_count"></a>
 ### `general_survivor_count`
 
+**In plain words:** The number of places in the combined cycle where a pattern you choose survives every wheel is the product, over the wheels, of the positions each wheel leaves free.
+
 Survivors of the whole cycle: the product over the active wheels of the wheel size minus w.
 
 ```lean
-/-- **Survivors of the whole cycle.** For any offset pattern, the positions of
+/-- In plain words: The number of places in the combined cycle where a pattern you choose survives
+every wheel is the product, over the wheels, of the positions each wheel leaves free.
+
+**Survivors of the whole cycle.** For any offset pattern, the positions of
 the combined cycle surviving every active wheel number exactly the product,
 over the active wheels, of the wheel size minus `w`. -/
 def general_survivor_count : Prop :=
@@ -83,6 +101,12 @@ def general_survivor_count : Prop :=
 **Rests on:** [`CRT.crt_map_bijective`](CRT.md#crt_map_bijective)
 
 **Proof:** `RNS.SurvivorCount.general_survivor_count_step` in [`RNSSolutions/SurvivorCount.lean`](../../RNSSolutions/SurvivorCount.lean); joined to its inputs in [`RNSSolutions/Assemble.lean`](../../RNSSolutions/Assemble.lean)
+
+## History
+
+How this node was found and built, including changes of approach that the final proof does not show.
+
+- 2026-11-03: Counting layer: SurvivorCount, SingularSeries, TwinConstant, Assemble
 
 ## Used by
 

@@ -35,14 +35,20 @@ namespace RNS.AlmostPrimeWindow
 /-- No wheel below the cutoff divides the number. -/
 def wheel_free (cutoff n : Nat) : Prop := ∀ q ∈ active_primes cutoff, ¬ q ∣ n
 
-/-- **Prime or semiprime below the cube.** From the cutoff (at least 2) up to
+/-- In plain words: Between the cut-off and its cube, any number that no prime below the cut-off
+divides is either prime or the product of exactly two primes.
+
+**Prime or semiprime below the cube.** From the cutoff (at least 2) up to
 just below its cube, a number no wheel divides is prime or a product of
 exactly two primes. -/
 def window_almost_prime : Prop :=
   ∀ cutoff n : Nat, 2 ≤ cutoff → cutoff ≤ n → n < cutoff * cutoff * cutoff →
     wheel_free cutoff n → n.Prime ∨ n.IsSemiprime
 
-/-- **The composite survivors of the window.** From the cutoff (at least 2) up
+/-- In plain words: In that window, the survivors that are not prime are exactly the products of two
+primes that are each at least the cut-off.
+
+**The composite survivors of the window.** From the cutoff (at least 2) up
 to just below its cube, a number is a composite that no wheel divides exactly
 when it is a product of two primes that are each at least the cutoff. -/
 def window_composite_iff : Prop :=
@@ -50,7 +56,10 @@ def window_composite_iff : Prop :=
     ((wheel_free cutoff n ∧ ¬ n.Prime) ↔
       ∃ p r : Nat, p.Prime ∧ r.Prime ∧ cutoff ≤ p ∧ cutoff ≤ r ∧ n = p * r)
 
-/-- **Where parity bites.** From the cutoff (at least 2) up to just below its
+/-- In plain words: In that window, a survivor is prime exactly when it has an odd number of prime
+factors counted with repetition.
+
+**Where parity bites.** From the cutoff (at least 2) up to just below its
 cube, a number no wheel divides is prime exactly when its number of prime
 factors, counted with multiplicity, is odd. -/
 def window_prime_iff_odd_factors : Prop :=

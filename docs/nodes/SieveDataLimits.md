@@ -8,6 +8,8 @@ Knowing only how many numbers each product of wheels divides pins the survivor c
 
 **What it adds:** BrunPureSieve gives particular upper and lower sieves (inclusion-exclusion stopped early); this node shows that every upper or lower sieve is a valid bound, and on a worked case that the multiple counts alone leave a whole interval of survivor counts.
 
+**Key step:** swap: both sides of a sieve bound can be rewritten as a sum over the numbers themselves; then the sieve condition on weights, applied number by number, gives the bound term by term.
+
 ## Published sources
 
 Published work this node rests on or relates to; each entry says how.
@@ -26,10 +28,15 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="two_three_bounds"></a>
 ### `two_three_bounds`
 
+**In plain words:** If 100 numbers include 60 even ones and 10 multiples of 3, then between 30 and 40 of them avoid both 2 and 3.
+
 If 100 numbers have 60 even and 10 divisible by 3, between 30 and 40 survive the wheels 2 and 3.
 
 ```lean
-/-- **The worked case: the data pins the survivors to an interval.** If `A`
+/-- In plain words: If 100 numbers include 60 even ones and 10 multiples of 3, then between 30 and
+40 of them avoid both 2 and 3.
+
+**The worked case: the data pins the survivors to an interval.** If `A`
 has 100 members, 60 of them even and 10 divisible by 3, between 30 and 40 of
 them survive the wheels 2 and 3. -/
 def two_three_bounds : Prop :=
@@ -49,10 +56,15 @@ def two_three_bounds : Prop :=
 <a id="two_three_ends"></a>
 ### `two_three_ends`
 
+**In plain words:** Both ends really happen: some set with that data has exactly 30 numbers avoiding 2 and 3, and another has exactly 40.
+
 Sets with that data and exactly 30 survivors exist, and so do sets with exactly 40.
 
 ```lean
-/-- **Both ends occur.** There are sets with that data and exactly 30
+/-- In plain words: Both ends really happen: some set with that data has exactly 30 numbers avoiding
+2 and 3, and another has exactly 40.
+
+**Both ends occur.** There are sets with that data and exactly 30
 survivors, and sets with that data and exactly 40. -/
 def two_three_ends : Prop :=
   (∃ A : Finset Nat, A.card = 100 ∧ (A.filter (fun a => 2 ∣ a)).card = 60 ∧
@@ -72,10 +84,15 @@ def two_three_ends : Prop :=
 <a id="upper_sieve_bound"></a>
 ### `upper_sieve_bound`
 
+**In plain words:** Any choice of weights that works as an upper sieve, using only how many numbers each set of wheels divides, gives a valid upper bound on the survivors (weak duality).
+
 Any upper sieve on the known multiple counts bounds the survivors from above (weak duality).
 
 ```lean
-/-- **Every upper sieve bounds the survivors from above.** The known data are
+/-- In plain words: Any choice of weights that works as an upper sieve, using only how many numbers
+each set of wheels divides, gives a valid upper bound on the survivors (weak duality).
+
+**Every upper sieve bounds the survivors from above.** The known data are
 the multiple counts of the sets of wheels in `Ds` (each inside `W`), with
 weights `wt`. If, for every set `S` of wheels in `W`, the weights of the known
 sets inside `S` add up to at least 1 when `S` is empty and at least 0
@@ -100,10 +117,15 @@ def upper_sieve_bound : Prop :=
 <a id="lower_sieve_bound"></a>
 ### `lower_sieve_bound`
 
+**In plain words:** Any choice of weights that works as a lower sieve, using only those multiple counts, gives a valid lower bound on the survivors (weak duality).
+
 Any lower sieve on the known multiple counts bounds the survivors from below (weak duality).
 
 ```lean
-/-- **Every lower sieve bounds the survivors from below.** The same with "at
+/-- In plain words: Any choice of weights that works as a lower sieve, using only those multiple
+counts, gives a valid lower bound on the survivors (weak duality).
+
+**Every lower sieve bounds the survivors from below.** The same with "at
 most" in place of "at least". -/
 def lower_sieve_bound : Prop :=
   ∀ (W A : Finset Nat) (Ds : Finset (Finset Nat)) (wt : Finset Nat → ℝ),
@@ -120,6 +142,13 @@ def lower_sieve_bound : Prop :=
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.SieveDataLimits.lower_sieve_bound_holds` in [`RNSSolutions/SieveDataLimits.lean`](../../RNSSolutions/SieveDataLimits.lean)
+
+## History
+
+How this node was found and built, including changes of approach that the final proof does not show.
+
+- 2026-11-08: Plan 11 nodes from Ford Ch. 5-9 and other sieve lecture notes
+- 2026-11-09: Next five: SieveDataLimits, PolynomialPatterns, BrunTitchmarshPNT + RailBrunTitchmarsh, BrunHooley, MaierMatrix (draft)
 
 ## Files
 

@@ -6,6 +6,8 @@
 
 The survivor share after the wheels up to x (the product over the primes up to x of one minus one over the prime) is e to the minus Euler's constant over log x, times e to a remainder that is at most a constant over log x. The remainder bound is proved in Lean in PrimeNumberTheoremAnd (no sorry) and copied here word for word as a named hypothesis; the identity and the limit form used by other nodes are proved here.
 
+**Key step:** product_identity_holds: the survivor share is a product of (1 − 1/p), which is e to the sum of log(1 − 1/p); PNT+ defines the leftover term so that this exponential is exactly the claimed expression.
+
 ## Published sources
 
 Published work this node rests on or relates to; each entry says how.
@@ -25,10 +27,15 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="mertens_third_remainder"></a>
 ### `mertens_third_remainder`
 
+**In plain words:** The leftover term in Mertens' third theorem is at most a constant divided by the log of the point, from 2 on (outside source).
+
 The remainder in Mertens' third theorem is at most a constant over log x, for x at least 2 (outside source; word for word PNT+ Mertens.E₃.abs_le).
 
 ```lean
-/-- **Mertens' third theorem, error bound** (outside source; word for word the
+/-- In plain words: The leftover term in Mertens' third theorem is at most a constant divided by the
+log of the point, from 2 on (outside source).
+
+**Mertens' third theorem, error bound** (outside source; word for word the
 statement of PNT+ `Mertens.E₃.abs_le`, blueprint Theorem 7.1.8). There is a
 constant `C` with the remainder at most `C` over the logarithm of `x`, for every
 `x` at least 2. -/
@@ -47,10 +54,16 @@ def mertens_third_remainder : Prop :=
 <a id="product_identity"></a>
 ### `product_identity`
 
+**In plain words:** For any point above 1, the share of numbers left after sieving by every prime up to that point equals e to the minus Euler's constant, times e to the leftover term, divided by the log of the point.
+
 The survivor share equals e to the minus Euler's constant times e to the remainder over log x (blueprint Theorem 7.1.7).
 
 ```lean
-/-- **The product as an exponential of the remainder** (blueprint Theorem
+/-- In plain words: For any point above 1, the share of numbers left after sieving by every prime up
+to that point equals e to the minus Euler's constant, times e to the leftover term, divided by
+the log of the point.
+
+**The product as an exponential of the remainder** (blueprint Theorem
 7.1.7, PNT+ `Mertens.prod_one_minus_div_prime_eq`, proved here). For `x` above
 1, the survivor share is e to the minus Euler's constant, times e to the
 remainder, over the logarithm of `x`. -/
@@ -72,10 +85,15 @@ def product_identity : Prop :=
 <a id="mertens_third"></a>
 ### `mertens_third`
 
+**In plain words:** The share left after sieving by every prime up to a point, times the log of the point, gets closer and closer to e to the minus Euler's constant (about 0.561).
+
 The survivor share times log x tends to e to the minus Euler's constant.
 
 ```lean
-/-- **Mertens' third theorem, limit form.** The survivor share times the
+/-- In plain words: The share left after sieving by every prime up to a point, times the log of the
+point, gets closer and closer to e to the minus Euler's constant (about 0.561).
+
+**Mertens' third theorem, limit form.** The survivor share times the
 logarithm of `x` tends to e to the minus Euler's constant. -/
 def mertens_third : Prop :=
   Tendsto (fun x : ℝ => survivor_share x * Real.log x) atTop
@@ -89,6 +107,15 @@ def mertens_third : Prop :=
 **Rests on:** [`MertensThird.mertens_third_remainder`](MertensThird.md#mertens_third_remainder), [`MertensThird.product_identity`](MertensThird.md#product_identity)
 
 **Proof:** `RNS.MertensThird.mertens_third_step` in [`RNSSolutions/MertensThird.lean`](../../RNSSolutions/MertensThird.lean)
+
+## History
+
+How this node was found and built, including changes of approach that the final proof does not show.
+
+- 2026-11-06: MertensThird, PrimeNumberTheorem stated; CeilingOvershoot step (draft)
+- 2026-11-06: MertensThird, CeilingOvershoot: built clean; docs and graph
+- 2026-11-06: MertensThird: outside claim is PNT+ E₃.abs_le word for word; identity proved here
+- 2026-11-06: MertensThird, PrimeNumberTheorem: built clean; docs and graph
 
 ## Used by
 

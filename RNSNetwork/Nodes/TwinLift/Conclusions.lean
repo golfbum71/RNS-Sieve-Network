@@ -26,7 +26,11 @@ Proof: `RNSSolutions/TwinLift.lean`. Metadata: `formalization.yaml`.
 
 namespace RNS.TwinLift
 
-/-- **Exactly two copies are blocked.** For a prime `q` of at least 5 that
+/-- In plain words: When a new prime wheel q (5 or more) is added, the q copies of a frozen twin
+position under the new wheel include exactly two, at different copies, where q blocks the twin
+pair.
+
+**Exactly two copies are blocked.** For a prime `q` of at least 5 that
 does not divide the frozen cycle length `M`, among the copies `r + k * M` with
 `k` below `q`, the new wheel blocks the pair (the copy or the copy plus 2) at
 exactly two values of `k`, and they are different. -/
@@ -36,7 +40,9 @@ def twin_lift_two_blocked : Prop :=
       ∀ k : Nat, k < q →
         ((q ∣ r + k * M ∨ q ∣ r + k * M + 2) ↔ (k = k₀ ∨ k = k₁))
 
-/-- **Exactly `q - 2` copies stay viable.** Under the same conditions, the
+/-- In plain words: Exactly q − 2 of those q copies stay open for the twin pair on the new wheel.
+
+**Exactly `q - 2` copies stay viable.** Under the same conditions, the
 number of copies `r + k * M` (with `k` below `q`) at which the new wheel
 blocks neither number of the pair is `q - 2`. -/
 def twin_lift_count : Prop :=

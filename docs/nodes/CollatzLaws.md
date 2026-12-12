@@ -6,6 +6,8 @@
 
 Exact results from COLLATZ_NOTES sections 42, 44 and 49, with CollatzHub's one-digit step. The same-quotient law: after any number of steps, the number reached divided by 3 to the number of odd steps, rounded down, equals the start divided by 2 to the number of steps, rounded down. Pioneer climbs never share a value: two pioneers whose climbs to their peaks meet are the same number. Powers of 3 repeat modulo powers of 2 (3^(2^(j+1)) leaves remainder 1 on division by 2^(j+3)), so what follows a run is periodic in the run length.
 
+**Key step:** below_window: a start below 2^k ends below 3^(number of odd steps) after k steps; combined with CollatzHub's carry law (the top part of a number just gets multiplied by 3 per odd step), the top part survives as the whole quotient.
+
 ## Published sources
 
 Published work this node rests on or relates to; each entry says how.
@@ -24,10 +26,16 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="same_quotient"></a>
 ### `same_quotient`
 
+**In plain words:** After any number of halving-style Collatz steps, the number you reach divided by 3 to the number of odd steps (rounded down) equals the starting number divided by 2 to the number of steps (rounded down).
+
 After k one-digit steps with u odd, the number reached divided by 3^u (rounded down) equals the start divided by 2^k (rounded down).
 
 ```lean
-/-- **The same-quotient law** (notes section 42). For every start `x` and every number
+/-- In plain words: After any number of halving-style Collatz steps, the number you reach divided by
+3 to the number of odd steps (rounded down) equals the starting number divided by 2 to the
+number of steps (rounded down).
+
+**The same-quotient law** (notes section 42). For every start `x` and every number
 of steps `k`, with `u` the odd steps among them:
 `⌊syr^[k] x / 3^u⌋ = ⌊x / 2^k⌋`. -/
 def same_quotient : Prop :=
@@ -46,10 +54,15 @@ def same_quotient : Prop :=
 <a id="pioneer_peaks"></a>
 ### `pioneer_peaks`
 
+**In plain words:** If two pioneers (each the smallest starting number whose path tops out at its peak) pass through a common value on the way up to their peaks, they are the same number.
+
 Two pioneers (each the smallest number whose path tops out at its peak) whose climbs to their peaks share a value are the same number.
 
 ```lean
-/-- **Pioneer climbs never share a value** (notes section 44). If a value lies on
+/-- In plain words: If two pioneers (each the smallest starting number whose path tops out at its
+peak) pass through a common value on the way up to their peaks, they are the same number.
+
+**Pioneer climbs never share a value** (notes section 44). If a value lies on
 pioneer `a`'s climb to its peak and on pioneer `b`'s climb to its peak, then `a = b`. -/
 def pioneer_peaks : Prop :=
   ∀ a b Pa Pb v : Nat, IsPioneer a Pa → IsPioneer b Pb →
@@ -69,10 +82,15 @@ def pioneer_peaks : Prop :=
 <a id="three_pow_period"></a>
 ### `three_pow_period`
 
+**In plain words:** 3 raised to the power 2^(j+1) leaves remainder 1 on division by 2^(j+3), so powers of 3 repeat their pattern on each binary cycle.
+
 3^(2^(j+1)) leaves remainder 1 on division by 2^(j+3): powers of 3 repeat modulo powers of 2.
 
 ```lean
-/-- **Powers of 3 repeat modulo powers of 2**: `3^(2^(j+1))` leaves remainder 1 on
+/-- In plain words: 3 raised to the power 2^(j+1) leaves remainder 1 on division by 2^(j+3), so
+powers of 3 repeat their pattern on each binary cycle.
+
+**Powers of 3 repeat modulo powers of 2**: `3^(2^(j+1))` leaves remainder 1 on
 division by `2^(j+3)`. -/
 def three_pow_period : Prop :=
   ∀ j : Nat, 3 ^ 2 ^ (j + 1) % 2 ^ (j + 3) = 1
@@ -85,10 +103,15 @@ def three_pow_period : Prop :=
 <a id="run_periodic"></a>
 ### `run_periodic`
 
+**In plain words:** Starting just below 3^d times m, the first j + 3 steps go odd or even in exactly the same pattern whether the run length is d or d + 2^(j+1).
+
 After the top 3^d m - 1 of a run, the first j + 3 steps take the same odd/even pattern for run lengths d and d + 2^(j+1).
 
 ```lean
-/-- **What follows a run is periodic in the run length** (notes section 49). After the
+/-- In plain words: Starting just below 3^d times m, the first j + 3 steps go odd or even in exactly
+the same pattern whether the run length is d or d + 2^(j+1).
+
+**What follows a run is periodic in the run length** (notes section 49). After the
 top `3^d · m − 1` of a run, the first `j + 3` steps take the same odd/even pattern for
 the run lengths `d` and `d + 2^(j+1)`. -/
 def run_periodic : Prop :=
@@ -103,6 +126,14 @@ def run_periodic : Prop :=
 **Rests on:** [`CollatzHub.syr_carry`](CollatzHub.md#syr_carry)
 
 **Proof:** `RNS.CollatzLaws.run_periodic_step` in [`RNSSolutions/CollatzLaws.lean`](../../RNSSolutions/CollatzLaws.lean); joined to its inputs in [`RNSSolutions/Assemble.lean`](../../RNSSolutions/Assemble.lean)
+
+## History
+
+How this node was found and built, including changes of approach that the final proof does not show.
+
+- 2026-12-01: CollatzLaws: same-quotient law, pioneer peaks, run periodicity (draft)
+- 2026-12-01: CollatzLaws: same-quotient law, pioneer peaks, run periodicity, built clean (standard axioms); the Collatz map page
+- 2026-12-01: CollatzLaws: build date in local time (Nov 30), section 52 heading to match
 
 ## Files
 

@@ -6,6 +6,8 @@
 
 With the number of runners as the denominator, the track is cut into that many equal parts, and one part is exactly the loneliness distance. So at such a time a runner is far enough exactly when it is not at the start (field_size_far_iff), and the runner standing still is lonely exactly when no speed times the numerator is a multiple of the number of runners (field_size_lonely_iff). When the number of runners is prime, the consecutive speeds 1 up to one less than it are lonely at such a time exactly when the numerator is not a multiple of the number of runners (consecutive_prime_field): the tight cases, one runner per fence post. The easy half of Sungkawichai and Trakulthongchai's Remark 3.2, the reason their method needs a prime number of runners. Not proved here: that these are the only lonely times of the consecutive speeds, and their polynomial method over the remainders for a prime (Proposition 4.1).
 
+**Key step:** field_size_far_iff_holds: with N parts, "far" means at least one part away on both sides, and any point other than the start is at least one whole part away from it.
+
 ## Published sources
 
 Published work this node rests on or relates to; each entry says how.
@@ -25,10 +27,15 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="field_size_far_iff"></a>
 ### `field_size_far_iff`
 
+**In plain words:** When the lap is cut into as many parts as there are runners, a point is far enough from the start exactly when it is not the start itself.
+
 With as many parts to the lap as runners, a point is far enough from the start exactly when it is not at the start.
 
 ```lean
-/-- **One part is the loneliness distance.** With `N` parts to the lap and `N`
+/-- In plain words: When the lap is cut into as many parts as there are runners, a point is far
+enough from the start exactly when it is not the start itself.
+
+**One part is the loneliness distance.** With `N` parts to the lap and `N`
 runners, a point is far enough from the start exactly when it is not at the
 start. -/
 def field_size_far_iff : Prop :=
@@ -46,10 +53,16 @@ def field_size_far_iff : Prop :=
 <a id="field_size_lonely_iff"></a>
 ### `field_size_lonely_iff`
 
+**In plain words:** At a time whose denominator is the number of runners (counting the one standing still), the runner standing still is lonely exactly when no speed times the numerator is a multiple of that number.
+
 The runner standing still is lonely at a time with the number of runners as denominator exactly when no speed times the numerator is a multiple of the number of runners.
 
 ```lean
-/-- **Lonely at a field-size time.** The runner standing still is lonely at the
+/-- In plain words: At a time whose denominator is the number of runners (counting the one standing
+still), the runner standing still is lonely exactly when no speed times the numerator is a
+multiple of that number.
+
+**Lonely at a field-size time.** The runner standing still is lonely at the
 time `s / (number of runners)` exactly when no speed times `s` is a multiple of
 the number of runners. -/
 def field_size_lonely_iff : Prop :=
@@ -68,10 +81,16 @@ def field_size_lonely_iff : Prop :=
 <a id="consecutive_prime_field"></a>
 ### `consecutive_prime_field`
 
+**In plain words:** When the number of runners is prime and the speeds are 1, 2, ..., k, the runner standing still is lonely at a numerator over that prime exactly when the numerator is not a multiple of the prime.
+
 If the number of runners is prime, the consecutive speeds are lonely at a numerator over the number of runners exactly when the numerator is not a multiple of it.
 
 ```lean
-/-- **Consecutive speeds with a prime number of runners.** If `k + 1` is prime,
+/-- In plain words: When the number of runners is prime and the speeds are 1, 2, ..., k, the runner
+standing still is lonely at a numerator over that prime exactly when the numerator is not a
+multiple of the prime.
+
+**Consecutive speeds with a prime number of runners.** If `k + 1` is prime,
 the speeds `1, …, k` are lonely at the time `s / (k + 1)` exactly when `s` is
 not a multiple of `k + 1`. -/
 def consecutive_prime_field : Prop :=
@@ -86,6 +105,13 @@ def consecutive_prime_field : Prop :=
 **Rests on:** [`FieldSizeTimes.field_size_lonely_iff`](FieldSizeTimes.md#field_size_lonely_iff)
 
 **Proof:** `RNS.FieldSizeTimes.consecutive_prime_field_step` in [`RNSSolutions/FieldSizeTimes.lean`](../../RNSSolutions/FieldSizeTimes.lean)
+
+## History
+
+How this node was found and built, including changes of approach that the final proof does not show.
+
+- 2026-11-23: ModulusLift, FieldSizeTimes: statements and proofs (draft); LonelyConnections, JacobsthalTightness planned (cited) with links to the Jacobsthal nodes
+- 2026-11-23: ModulusLift, FieldSizeTimes: built clean (standard axioms); node list and graph with LonelyConnections, JacobsthalTightness
 
 ## Used by
 

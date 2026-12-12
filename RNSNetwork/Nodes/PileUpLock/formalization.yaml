@@ -29,11 +29,13 @@ node:
     the count of the target''s spots (target_spots_count) is not stated, and freed_third_lap is part of
     pile_up_frees_iff; the pack is any finite family of speeds, so the same claims cover the empty pack
     and packs with repeated speeds.'
+  key_step: "pile_up_frees_iff_holds: if the target's speed u is not a multiple of the pack's factor g, write d = gcd(u, g) and g = d × e with e ≥ 2; Bézout's identity gives a time when the pack is at the start and the target sits at c/e of a lap with c = e/2 rounded down, which is at least a third from the start."
 conclusions:
 - id: pack_together_iff
   declaration: RNS.PileUpLock.pack_together_iff
   summary: All the pack is at the start at a fractional time exactly when the denominator divides the
     greatest common factor of the pack's speeds times the numerator.
+  plain: "A group of runners (the pack) are all at the start at a time with a given denominator exactly when that denominator divides the pack's greatest common factor of speeds times the numerator."
   imports: []
   imports_status: none
   justifications:
@@ -48,6 +50,7 @@ conclusions:
   declaration: RNS.PileUpLock.locked_never_separated
   summary: If the target's speed is a multiple of the pack's greatest common factor, the target is at
     the start whenever the whole pack is.
+  plain: "If a target runner's speed is a multiple of the pack's greatest common factor of speeds, the target is at the start whenever the whole pack is."
   imports: []
   imports_status: none
   justifications:
@@ -62,6 +65,7 @@ conclusions:
   declaration: RNS.PileUpLock.pile_up_frees_iff
   summary: Some moment has the whole pack at the start and the target at least a third of a lap away exactly
     when the target's speed is not a multiple of the pack's greatest common factor.
+  plain: "There is a moment when the whole pack is at the start and the target runner is at least a third of a lap away exactly when the target's speed is not a multiple of the pack's greatest common factor of speeds."
   imports: []
   imports_status: none
   justifications:
@@ -77,6 +81,7 @@ conclusions:
   summary: 'The same with the pack together at any shared point: speeds measured relative to one speed,
     the target is freed exactly when its relative speed is not a multiple of the greatest common factor
     of the pack''s relative speeds.'
+  plain: "The same holds with the pack together at any shared point instead of the start: measure all speeds relative to one speed, and the target is freed exactly when its relative speed is not a multiple of the pack's relative greatest common factor."
   imports:
   - PileUpLock.v1.pile_up_frees_iff
   imports_status: identified
@@ -105,3 +110,15 @@ related:
   note: 'the even/odd pulse in general form: times one over a small number'
 - node: TeamShift
   note: 'the working form of the team idea: shift by steps of one over a shared factor'
+
+# How the node was found and built (seeded from the commit log, 2026-12-12;
+# add changes of approach and dead ends by hand).
+history:
+  - date: "2026-11-23"
+    note: "Lonely Runner family: five planned nodes (PileUpLock, SmallDivisorPulse, TeamShift, ResidueReduction, LonelyRecords) with sources; node list and graph"
+  - date: "2026-11-23"
+    note: "PileUpLock, SmallDivisorPulse, TeamShift: statements and proofs (draft)"
+  - date: "2026-11-23"
+    note: "PileUpLock, TeamShift: absolute-value cast and explicit inequality steps, fixes from the first build"
+  - date: "2026-11-23"
+    note: "PileUpLock, SmallDivisorPulse, TeamShift: built clean (standard axioms); metadata, node list and graph"

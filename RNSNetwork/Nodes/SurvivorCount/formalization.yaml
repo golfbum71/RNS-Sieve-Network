@@ -14,11 +14,13 @@ node:
     the product, over the wheels, of the open positions on each one: one at
     the wheel of size 2 and two fewer than the wheel size elsewhere for twin
     primes, and the wheel size minus `w` for a general pattern.
+  key_step: "wheel_survivors_gen_card_eq_prod: by the Chinese Remainder Theorem a place in the combined cycle is the same as a choice of one position on each wheel, so the surviving places match the choices of one free position per wheel, and those multiply."
 
 conclusions:
   - id: twin_survivor_count
     declaration: RNS.SurvivorCount.twin_survivor_count
     summary: "Twin-pattern survivors of the combined cycle: 1 at the wheel of size 2, two fewer than the wheel size elsewhere, multiplied."
+    plain: "The number of places in the combined cycle where both a number and the number two above it survive every wheel is a product: 1 for the wheel of size 2, and (wheel − 2) for every other wheel."
     imports: 
       - CRT.v1.crt_map_bijective
     imports_status: identified  # every input is drawn as an edge
@@ -36,6 +38,7 @@ conclusions:
   - id: local_survivor_count
     declaration: RNS.SurvivorCount.local_survivor_count
     summary: "On one wheel, the wheel size minus w positions survive an offset pattern."
+    plain: "On a single prime wheel, a pattern you choose leaves free exactly (wheel size − the number of positions it covers) positions."
     imports: []
     imports_status: none  # no inputs beyond Mathlib and the Vocabulary
     justifications:
@@ -50,6 +53,7 @@ conclusions:
   - id: general_survivor_count
     declaration: RNS.SurvivorCount.general_survivor_count
     summary: "Survivors of the whole cycle: the product over the active wheels of the wheel size minus w."
+    plain: "The number of places in the combined cycle where a pattern you choose survives every wheel is the product, over the wheels, of the positions each wheel leaves free."
     imports: 
       - CRT.v1.crt_map_bijective
     imports_status: identified  # every input is drawn as an edge
@@ -76,3 +80,9 @@ sources:
     authors: ["Geoffrey Fischer"]
     type: "lean-file"
     relationship: formalizes
+
+# How the node was found and built (seeded from the commit log, 2026-12-12;
+# add changes of approach and dead ends by hand).
+history:
+  - date: "2026-11-03"
+    note: "Counting layer: SurvivorCount, SingularSeries, TwinConstant, Assemble"

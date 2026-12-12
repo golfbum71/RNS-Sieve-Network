@@ -8,6 +8,8 @@ The survivors of the wheels up to a larger prime equal the survivors of the whee
 
 **What it adds:** SurvivorCount and BrunPureSieve count the survivors of a fixed set of wheels; this node says how the count changes when wheels are added, one at a time (Legendre) or several at once (Buchstab).
 
+**Key step:** legendre_phi_recurrence_holds: the old survivors that q removes are exactly q times the old survivors up to N/q, because q shares no factor with the old wheels.
+
 ## Published sources
 
 Published work this node rests on or relates to; each entry says how.
@@ -28,10 +30,15 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="legendre_phi_recurrence"></a>
 ### `legendre_phi_recurrence`
 
+**In plain words:** Adding one more prime wheel q to a set of wheels removes, from the survivors up to N, exactly as many numbers as there are survivors of the old wheels up to N divided by q.
+
 Adding a prime wheel q removes the survivors of the earlier wheels up to N divided by q.
 
 ```lean
-/-- **Legendre's recurrence.** For prime wheels `W` and a new prime wheel `q`
+/-- In plain words: Adding one more prime wheel q to a set of wheels removes, from the survivors up
+to N, exactly as many numbers as there are survivors of the old wheels up to N divided by q.
+
+**Legendre's recurrence.** For prime wheels `W` and a new prime wheel `q`
 not among them, the survivors of `W` and `q` up to `N`, plus the survivors of
 `W` up to `N / q`, are the survivors of `W` up to `N`. -/
 def legendre_phi_recurrence : Prop :=
@@ -51,10 +58,15 @@ def legendre_phi_recurrence : Prop :=
 <a id="buchstab_identity"></a>
 ### `buchstab_identity`
 
+**In plain words:** The survivors of old and new wheels together are the survivors of the old wheels, minus, for each new wheel, the positions where it is the first new wheel to block.
+
 Survivors of old and new wheels = survivors of the old wheels minus, per new wheel, the positions it is the first new wheel to block.
 
 ```lean
-/-- **Buchstab's identity.** For prime wheels `W` and further prime wheels `E`
+/-- In plain words: The survivors of old and new wheels together are the survivors of the old
+wheels, minus, for each new wheel, the positions where it is the first new wheel to block.
+
+**Buchstab's identity.** For prime wheels `W` and further prime wheels `E`
 (none of them in `W`), the survivors of all of them up to `N` are the
 survivors of `W` up to `N`, minus, for each new wheel `q` in `E`, the
 survivors up to `N / q` of `W` together with the new wheels smaller than `q`
@@ -77,10 +89,15 @@ def buchstab_identity : Prop :=
 <a id="buchstab_product_identity"></a>
 ### `buchstab_product_identity`
 
+**In plain words:** The product of (1 − each share) equals 1 minus the sum, over each share, of that share times the product of (1 − share) for all the smaller ones.
+
 The product of one minus each share is one minus the sum of each share times the product for the smaller wheels.
 
 ```lean
-/-- **The product form.** For any shares `x` of the wheels in `E`, the
+/-- In plain words: The product of (1 − each share) equals 1 minus the sum, over each share, of that
+share times the product of (1 − share) for all the smaller ones.
+
+**The product form.** For any shares `x` of the wheels in `E`, the
 product of one minus each share is one minus, over each wheel `q`, its share
 times the product of one minus the shares of the wheels smaller than `q`. -/
 def buchstab_product_identity : Prop :=
@@ -91,6 +108,14 @@ def buchstab_product_identity : Prop :=
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.BuchstabIdentity.buchstab_product_identity_holds` in [`RNSSolutions/BuchstabIdentity.lean`](../../RNSSolutions/BuchstabIdentity.lean)
+
+## History
+
+How this node was found and built, including changes of approach that the final proof does not show.
+
+- 2026-11-08: Plan 19 nodes from Ford's sieve notes, Ch. 1-4
+- 2026-11-08: Plan 11 nodes from Ford Ch. 5-9 and other sieve lecture notes
+- 2026-11-08: BuchstabIdentity: Legendre recurrence, Buchstab identity, product form (draft)
 
 ## Used by
 

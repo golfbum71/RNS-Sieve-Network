@@ -6,6 +6,8 @@
 
 With the wheels below a bound, the surviving share of the cycle is at most one over the logarithm of the bound, and the twin share is at most twice the square of that. Checked numerically beforehand for wheels up to 200,000; the share times the logarithm approaches 0.5615, the constant in MertensThird.
 
+**Key step:** harmonic_le_prod: every number up to N factors into primes up to N, so 1 + 1/2 + ... + 1/N is at most the product over those primes of (1 + 1/q + 1/q² + ...) = q/(q − 1); and the harmonic sum is at least log N.
+
 ## Published sources
 
 Published work this node rests on or relates to; each entry says how.
@@ -18,10 +20,15 @@ Published work this node rests on or relates to; each entry says how.
 <a id="survivor_share_le_inv_log"></a>
 ### `survivor_share_le_inv_log`
 
+**In plain words:** Sieving with every prime below a bound (from 2 on) leaves at most a share of one over the logarithm of the bound.
+
 With the wheels below a bound, the surviving share is at most one over the logarithm of the bound.
 
 ```lean
-/-- **The survivor share is at most one over the logarithm.** For the wheels
+/-- In plain words: Sieving with every prime below a bound (from 2 on) leaves at most a share of one
+over the logarithm of the bound.
+
+**The survivor share is at most one over the logarithm.** For the wheels
 below `limit` (at least 2), the survivors of the pattern `{0}` as a share of
 the cycle length are at most one over the logarithm of `limit`. -/
 def survivor_share_le_inv_log : Prop :=
@@ -42,10 +49,15 @@ def survivor_share_le_inv_log : Prop :=
 <a id="twin_share_le_two_inv_log_sq"></a>
 ### `twin_share_le_two_inv_log_sq`
 
+**In plain words:** Sieving twin pairs with every prime below a bound leaves at most a share of twice one over the logarithm of the bound, squared.
+
 The twin share is at most twice the square of one over the logarithm of the bound.
 
 ```lean
-/-- **The twin share is at most twice the square of that.** For the wheels
+/-- In plain words: Sieving twin pairs with every prime below a bound leaves at most a share of
+twice one over the logarithm of the bound, squared.
+
+**The twin share is at most twice the square of that.** For the wheels
 below `limit` (at least 2), the survivors of the twin pattern as a share of
 the cycle length are at most twice the square of one over the logarithm of
 `limit`. -/
@@ -63,6 +75,14 @@ def twin_share_le_two_inv_log_sq : Prop :=
 **Rests on:** [`SurvivorCount.twin_survivor_count`](SurvivorCount.md#twin_survivor_count), [`SurvivorCount.general_survivor_count`](SurvivorCount.md#general_survivor_count)
 
 **Proof:** `RNS.ShareBounds.twin_share_le_two_inv_log_sq_step` in [`RNSSolutions/ShareBounds.lean`](../../RNSSolutions/ShareBounds.lean); joined to its inputs in [`RNSSolutions/Assemble.lean`](../../RNSSolutions/Assemble.lean)
+
+## History
+
+How this node was found and built, including changes of approach that the final proof does not show.
+
+- 2026-11-05: Fix casts and a deprecated name; add column imbalance, LehmerExcess, InadmissibleOccurrences, ShareBounds
+- 2026-11-05: ShareBounds: spell out ArithmeticFunction.sigma; normalise the logarithm cast
+- 2026-11-05: ShareBounds: use Finset.prod_le_prod₀ (renamed in Mathlib, 2026-09)
 
 ## Used by
 

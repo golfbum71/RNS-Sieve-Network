@@ -58,7 +58,11 @@ def poly_admissible (F : Finset ℤ[X]) : Prop :=
 def coeffs_coprime (f : ℤ[X]) : Prop :=
   ∀ p : ℕ, p.Prime → ∃ i, ¬ (p : ℤ) ∣ f.coeff i
 
-/-- **The finite check.** For polynomials none of whose coefficients share a
+/-- In plain words: For whole-number polynomials whose coefficients share no common prime, checking
+whether together they leave a free position on every prime wheel only requires checking the
+wheels up to their total degree.
+
+**The finite check.** For polynomials none of whose coefficients share a
 prime factor, admissibility needs checking only on the wheels up to the total
 degree. -/
 def poly_admissible_iff : Prop :=
@@ -66,7 +70,10 @@ def poly_admissible_iff : Prop :=
     (poly_admissible F ↔
       ∀ p : ℕ, p.Prime → p ≤ ∑ f ∈ F, f.natDegree → (poly_blocked F p).card < p)
 
-/-- **The square plus one is admissible.** -/
+/-- In plain words: The polynomial n² + 1 leaves a free position on every prime wheel, so nothing
+local stops it from being prime infinitely often.
+
+**The square plus one is admissible.** -/
 def sq_add_one_admissible : Prop :=
   poly_admissible {X ^ 2 + 1}
 
@@ -92,7 +99,10 @@ def bateman_horn_sq_add_one : Prop :=
   ∀ C : ℝ, Tendsto sq_add_one_partial atTop (𝓝 C) →
     (fun x : ℕ => (sq_add_one_count x : ℝ)) ~[atTop] (fun x : ℕ => C / 2 * (x : ℝ) / Real.log x)
 
-/-- **Landau's fourth problem, from Bateman–Horn.** If the constant exists and
+/-- In plain words: If the Bateman-Horn constant for n² + 1 exists and is positive, and the Bateman-
+Horn prediction for n² + 1 holds, then infinitely many primes are one more than a square.
+
+**Landau's fourth problem, from Bateman–Horn.** If the constant exists and
 is positive, and the Bateman–Horn conjecture holds for the square plus one,
 there are infinitely many primes that are a square plus one. -/
 def landau_of_bateman_horn : Prop :=

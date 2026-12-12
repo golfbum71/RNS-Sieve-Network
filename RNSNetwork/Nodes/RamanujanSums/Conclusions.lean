@@ -42,7 +42,11 @@ survivor times the frequency, added up. -/
 noncomputable def ramanujan_sum (W : Finset Nat) (n : Nat) : ℂ :=
   ∑ k ∈ survivors_upto W (W.prod id), cycle_root W ^ (k * n)
 
-/-- **The wheel product.** For prime wheels `W` and any frequency `n`,
+/-- In plain words: For a set of prime wheels, adding up the survivors of one full cycle turned by
+any frequency gives a product over the wheels: (wheel size − 1) for a wheel dividing the
+frequency and −1 for a wheel that does not.
+
+**The wheel product.** For prime wheels `W` and any frequency `n`,
 Ramanujan's sum is the product over the wheels of: the wheel size minus 1 if
 the wheel divides `n`, and minus 1 if it does not. -/
 def ramanujan_wheel_product : Prop :=

@@ -10,10 +10,12 @@ node:
   status: active
   title: survivors match the share when the wheels stay below log x
   description: "With the wheels up to about log x, the numbers up to x surviving every wheel number e to minus Euler's constant times x over the logarithm of the largest wheel, asymptotically. The proof is Legendre's exact identity, whose 2 to the number of wheels error terms are small in this range, plus Mertens' third theorem. Heath-Brown, Corollary 1.2. As proved, differs from the plan: the wheels are the primes up to the integer part of log x, and the limit is stated with log log x in place of the logarithm of the largest wheel (the same limit, since that wheel is about log x). Legendre's error bound (at most 2 to the number of wheels) is added as its own claim, legendre_error."
+  key_step: "two_pow_card_le: with wheels only up to log x there are at most log x + 1 of them, so Legendre's error 2^(number of wheels) is at most 2·x^(log 2), much smaller than x; then Mertens' third theorem gives the main term."
 conclusions:
 - id: legendre_error
   declaration: RNS.SmallWheelSurvivors.legendre_error
   summary: "The survivors of prime wheels up to N differ from N times the survivor share by at most 2 to the number of wheels."
+  plain: "For any set of prime wheels, the true number of survivors up to N differs from N times the surviving share by at most two raised to the number of wheels."
   imports:
   - BrunPureSieve.v1.legendre_exact
   imports_status: identified
@@ -27,6 +29,7 @@ conclusions:
 - id: small_wheel_survivors
   declaration: RNS.SmallWheelSurvivors.small_wheel_survivors
   summary: "The numbers up to x that no prime up to log x divides, times log log x over x, tend to e to minus Euler's constant."
+  plain: "Counting the numbers up to x that no prime up to log x divides, and multiplying by log log x over x, the result tends to e to the minus Euler's constant."
   imports:
   - SmallWheelSurvivors.v1.legendre_error
   - MertensThird.v1.mertens_third
@@ -50,3 +53,13 @@ related:
   note: the same conclusion for wheels up to a small power of x
 - node: CeilingOvershoot
   note: the failure when the wheels reach the square root
+
+# How the node was found and built (seeded from the commit log, 2026-12-12;
+# add changes of approach and dead ends by hand).
+history:
+  - date: "2026-11-08"
+    note: "Plan 11 nodes from Ford Ch. 5-9 and other sieve lecture notes"
+  - date: "2026-11-08"
+    note: "SmallWheelSurvivors: Legendre's error and survivors of the wheels up to log x (draft)"
+  - date: "2026-11-08"
+    note: "GallagherLocal: one wheel's correction averages to 1 (draft); SmallWheelSurvivors: cast fix"
