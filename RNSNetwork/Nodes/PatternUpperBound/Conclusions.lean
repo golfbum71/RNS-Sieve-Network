@@ -107,7 +107,11 @@ noncomputable def bad_factor (L : Finset (ℕ × ℕ)) : ℝ :=
 def pattern_count (L : Finset (ℕ × ℕ)) (N : ℕ) : ℕ :=
   ((Finset.Ioc 0 N).filter (fun n => ∀ ℓ ∈ L, (ℓ.1 * n + ℓ.2).Prime)).card
 
-/-- **The multiples count.** For any set of prime wheels `D`, the positions `m`
+/-- In plain words: For any set of prime wheels, the positions 1 to N where the product of the
+wheels divides the product of the forms number N times (the product of the blocked counts)/(the
+product of the wheels), give or take at most the product of the blocked counts.
+
+**The multiples count.** For any set of prime wheels `D`, the positions `m`
 from 1 to `N` where the product of `D` divides the product of the forms number
 `N` times the product of the blocked counts over the product of `D`, off by at
 most the product of the blocked counts. -/
@@ -117,7 +121,12 @@ def pattern_multiples_count : Prop :=
         - (N : ℝ) * ((pattern_rho L D : ℕ) : ℝ) / ((D.prod id : ℕ) : ℝ)|
       ≤ ((pattern_rho L D : ℕ) : ℝ)
 
-/-- **Selberg's bound for the pattern.** For a nonempty pattern of primitive
+/-- In plain words: For a nonempty pattern of primitive forms and any level y ≥ 1, the positions 1
+to N surviving every pattern wheel below the cut-off number at most N over Selberg's pattern
+sum, plus a sum over the divisors d of the wheel product up to y of (3k) to the number of prime
+factors of d, where k is the number of forms.
+
+**Selberg's bound for the pattern.** For a nonempty pattern of primitive
 forms and any level `y` at least 1, the survivors among the positions 1 to `N`
 number at most `N` over Selberg's pattern sum, plus, over the divisors `d` of
 the wheel product up to the level, `3k` to the number of prime factors of `d`
@@ -131,7 +140,12 @@ def pattern_sieve_bound : Prop :=
             (3 * (L.card : ℝ)) ^ ArithmeticFunction.cardDistinctFactors d
           else 0
 
-/-- **The pattern sum grows like log^k of the level.** For every number of
+/-- In plain words: For each number of forms k ≥ 1 there are a constant c > 0 and a starting level,
+depending only on k, such that for every pattern of k primitive forms and every level y from
+that start up to the square of the cut-off, c × (log y)^k is at most the bad factor times
+Selberg's pattern sum.
+
+**The pattern sum grows like log^k of the level.** For every number of
 forms `k ≥ 1` there are a constant `c > 0` and a starting level, depending only
 on `k`, such that for every pattern of `k` primitive forms and every level `y`
 from the start up to (not including) the square of the cut-off `z`, `c` times
@@ -142,7 +156,11 @@ def pattern_selberg_sum_lower : Prop :=
       ∀ (z : ℕ) (y : ℝ), y₀ ≤ y → y < (z : ℝ) ^ 2 →
         c * Real.log y ^ k ≤ bad_factor L * pattern_selberg_sum L z y
 
-/-- **Every pattern at most its conjectured order.** For every number of forms
+/-- In plain words: For each number of forms k ≥ 1 there are a constant and a starting point,
+depending only on k, such that for every pattern of k primitive forms, the positions up to N
+where every form is prime number at most the constant × the bad factor × N/(log N)^k.
+
+**Every pattern at most its conjectured order.** For every number of forms
 `k ≥ 1` there are a constant and a start, depending only on `k`, such that for
 every pattern of `k` primitive forms and every `N` from the start, the
 positions up to `N` where every form is prime number at most the constant

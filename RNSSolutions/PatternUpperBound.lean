@@ -102,6 +102,8 @@ theorem ioc_count_eq (P : ℕ → Prop) [DecidablePred P] (N : ℕ) :
     show k + 1 - 1 = k
     omega
 
+/-- **Routine.** For a property repeating every d, counting up to d + N is the count up to d plus
+the count up to N. -/
 theorem count_period_add (Q : ℕ → Prop) [DecidablePred Q] (d : ℕ)
     (hQ : ∀ k, Q (d + k) ↔ Q k) (N : ℕ) :
     Nat.count Q (d + N) = Nat.count Q d + Nat.count Q N := by
@@ -110,6 +112,8 @@ theorem count_period_add (Q : ℕ → Prop) [DecidablePred Q] (d : ℕ)
   rw [Nat.count_eq_card_filter_range, Nat.count_eq_card_filter_range,
     Finset.filter_congr (fun k _ => hQ k)]
 
+/-- **Routine.** For a property repeating every d, counting up to q d + r is q times the count up
+to d plus the count up to r. -/
 theorem count_period_mul (Q : ℕ → Prop) [DecidablePred Q] (d : ℕ)
     (hQ : ∀ k, Q (d + k) ↔ Q k) (q r : ℕ) :
     Nat.count Q (q * d + r) = q * Nat.count Q d + Nat.count Q r := by
@@ -119,6 +123,8 @@ theorem count_period_mul (Q : ℕ → Prop) [DecidablePred Q] (d : ℕ)
     rw [show (q + 1) * d + r = d + (q * d + r) by ring, count_period_add Q d hQ, ih]
     ring
 
+/-- **Step.** For a property repeating every d, the count up to N differs from N times (the count
+over one period)/d by at most the count over one period. -/
 theorem count_bound_real (Q : ℕ → Prop) [DecidablePred Q] (d : ℕ) (hd : 0 < d)
     (hQ : ∀ k, Q (d + k) ↔ Q k) (N : ℕ) :
     |(Nat.count Q N : ℝ) - (N : ℝ) * (Nat.count Q d : ℝ) / (d : ℝ)|
@@ -159,6 +165,7 @@ theorem count_bound_real (Q : ℕ → Prop) [DecidablePred Q] (d : ℕ) (hd : 0 
 def patR {R : Type*} [CommSemiring R] (L : Finset (ℕ × ℕ)) (x : R) : R :=
   ∏ ℓ ∈ L, ((ℓ.1 : R) * x + (ℓ.2 : R))
 
+/-- **Routine.** A ring map passes through the product of the forms. -/
 theorem patR_map {R S : Type*} [CommSemiring R] [CommSemiring S] (f : R →+* S)
     (L : Finset (ℕ × ℕ)) (x : R) : f (patR L x) = patR L (f x) := by
   unfold patR
@@ -166,6 +173,8 @@ theorem patR_map {R S : Type*} [CommSemiring R] [CommSemiring S] (f : R →+* S)
   refine Finset.prod_congr rfl (fun ℓ _ => ?_)
   rw [map_add, map_mul, map_natCast, map_natCast]
 
+/-- **Routine.** The product of the forms at m, cast into a ring, is the product of the forms at
+the cast of m. -/
 theorem patR_cast {R : Type*} [CommSemiring R] (L : Finset (ℕ × ℕ)) (m : ℕ) :
     ((pattern_value L m : ℕ) : R) = patR L (m : R) := by
   unfold pattern_value patR
@@ -173,14 +182,17 @@ theorem patR_cast {R : Type*} [CommSemiring R] (L : Finset (ℕ × ℕ)) (m : �
   refine Finset.prod_congr rfl (fun ℓ _ => ?_)
   rw [Nat.cast_add, Nat.cast_mul]
 
+/-- **Routine.** The product of the forms, first coordinate of a pair. -/
 theorem patR_fst {R S : Type*} [CommSemiring R] [CommSemiring S] (L : Finset (ℕ × ℕ))
     (y : R × S) : (patR L y).1 = patR L y.1 :=
   patR_map (RingHom.fst R S) L y
 
+/-- **Routine.** The product of the forms, second coordinate of a pair. -/
 theorem patR_snd {R S : Type*} [CommSemiring R] [CommSemiring S] (L : Finset (ℕ × ℕ))
     (y : R × S) : (patR L y).2 = patR L y.2 :=
   patR_map (RingHom.snd R S) L y
 
+/-- **Routine.** Whether d divides the product of the forms repeats every d positions. -/
 theorem pattern_periodic (L : Finset (ℕ × ℕ)) (d k : ℕ) :
     d ∣ pattern_value L (d + k + 1) ↔ d ∣ pattern_value L (k + 1) := by
   rw [← ZMod.natCast_eq_zero_iff, ← ZMod.natCast_eq_zero_iff, patR_cast, patR_cast]
@@ -189,6 +201,8 @@ theorem pattern_periodic (L : Finset (ℕ × ℕ)) (d k : ℕ) :
     rw [ZMod.natCast_self, zero_add]
   rw [h]
 
+/-- **Step.** Over one period of length d, the positions where d divides the product of the forms
+are counted by the roots of the product modulo d. -/
 theorem pattern_period_count (L : Finset (ℕ × ℕ)) (d : ℕ) (hd : 0 < d) :
     Nat.count (fun k => d ∣ pattern_value L (k + 1)) d =
       Nat.card {x : ZMod d // patR L x = 0} := by
@@ -223,6 +237,8 @@ theorem pattern_period_count (L : Finset (ℕ × ℕ)) (d : ℕ) (hd : 0 < d) :
     show ((x.val : ℕ) : ZMod d) = x
     exact ZMod.natCast_zmod_val x
 
+/-- **Step.** The roots modulo m n are the pairs of roots modulo m and modulo n, for m and n
+sharing no factor (Chinese Remainder Theorem). -/
 theorem pattern_roots_mul (L : Finset (ℕ × ℕ)) (m n : ℕ) (h : m.Coprime n) :
     Nat.card {x : ZMod (m * n) // patR L x = 0} =
       Nat.card {x : ZMod m // patR L x = 0} * Nat.card {x : ZMod n // patR L x = 0} := by
@@ -239,11 +255,13 @@ theorem pattern_roots_mul (L : Finset (ℕ × ℕ)) (m n : ℕ) (h : m.Coprime n
   rw [← e.injective.eq_iff, map_zero, hx, Prod.ext_iff, patR_fst, patR_snd]
   simp only [Prod.fst_zero, Prod.snd_zero]
 
+/-- **Routine.** Modulo 1 there is exactly one root. -/
 theorem pattern_roots_one (L : Finset (ℕ × ℕ)) :
     Nat.card {x : ZMod 1 // patR L x = 0} = 1 := by
   haveI : Subsingleton (ZMod 1) := ZMod.subsingleton_iff.mpr rfl
   rw [Nat.card_congr (Equiv.subtypeUnivEquiv (fun x => Subsingleton.elim _ _)), Nat.card_zmod]
 
+/-- **Step.** The roots modulo a prime p are exactly the positions the wheel p blocks. -/
 theorem pattern_roots_prime (L : Finset (ℕ × ℕ)) (p : ℕ) (hp : p.Prime) :
     Nat.card {x : ZMod p // patR L x = 0} = blocked_count L p := by
   haveI := Fact.mk hp
@@ -282,6 +300,8 @@ theorem pattern_roots_prime (L : Finset (ℕ × ℕ)) (p : ℕ) (hp : p.Prime) :
     show ((r : ZMod p)).val = r
     rw [ZMod.val_natCast, Nat.mod_eq_of_lt hr.1]
 
+/-- **Step.** The roots modulo a product of distinct primes number the product of their blocked
+counts. -/
 theorem pattern_roots_prod (L : Finset (ℕ × ℕ)) (D : Finset ℕ) (hD : ∀ p ∈ D, p.Prime) :
     Nat.card {x : ZMod (D.prod id) // patR L x = 0} = pattern_rho L D := by
   induction D using Finset.induction_on with
@@ -300,6 +320,8 @@ theorem pattern_roots_prod (L : Finset (ℕ × ℕ)) (D : Finset ℕ) (hD : ∀ 
     rw [hprod, pattern_roots_mul L a (s.prod id) hcop, pattern_roots_prime L a haP, ih hsP]
     simp only [pattern_rho, Finset.prod_insert ha]
 
+/-- The claim `pattern_multiples_count`: the count is periodic, one period holds the product of the
+blocked counts, and the rest is the periodic count bound. -/
 theorem pattern_multiples_count_holds : pattern_multiples_count := by
   intro L D N hD
   have hd : 0 < D.prod id := Finset.prod_pos (fun p hp => (hD p hp).pos)
@@ -337,6 +359,7 @@ theorem cross_ne_zero {ℓ ℓ' : ℕ × ℕ} (h1 : 1 ≤ ℓ.1 ∧ Nat.Coprime 
     exact Nat.eq_of_mul_eq_mul_left (by omega) h'
   exact hne (Prod.ext heq hb.symm)
 
+/-- **Routine.** For primitive forms the bad product is not 0. -/
 theorem bad_product_ne_zero {L : Finset (ℕ × ℕ)} (hL : primitive_forms L) :
     bad_product L ≠ 0 := by
   unfold bad_product
@@ -356,10 +379,12 @@ theorem mem_pattern_wheels {L : Finset (ℕ × ℕ)} {z p : ℕ} :
   simp only [Finset.mem_filter, Finset.mem_range]
   tauto
 
+/-- **Routine.** Every wheel of the pattern is prime. -/
 theorem pattern_wheels_prime {L : Finset (ℕ × ℕ)} {z p : ℕ} (hp : p ∈ pattern_wheels L z) :
     p.Prime :=
   (mem_pattern_wheels.mp hp).1
 
+/-- **Routine.** The product of the pattern's wheels has no square factor. -/
 theorem pattern_product_squarefree (L : Finset (ℕ × ℕ)) (z : ℕ) :
     Squarefree (pattern_wheel_product L z) := by
   unfold pattern_wheel_product
@@ -369,6 +394,7 @@ theorem pattern_product_squarefree (L : Finset (ℕ × ℕ)) (z : ℕ) :
     ((Nat.coprime_primes (pattern_wheels_prime (Finset.mem_coe.mp ha))
       (pattern_wheels_prime (Finset.mem_coe.mp hb))).mpr hab)
 
+/-- **Routine.** A prime dividing the product of the pattern's wheels is one of them. -/
 theorem pattern_mem_of_prime_dvd {L : Finset (ℕ × ℕ)} {z p : ℕ} (hp : p.Prime)
     (h : p ∣ pattern_wheel_product L z) : p ∈ pattern_wheels L z := by
   unfold pattern_wheel_product at h
@@ -379,20 +405,22 @@ theorem pattern_mem_of_prime_dvd {L : Finset (ℕ × ℕ)} {z p : ℕ} (hp : p.P
 
 /-- The sum, over the sets of wheels from `S` with product at most `M`, of the
 product of the weights. -/
-noncomputable def setSumW (w : ℕ → ℝ) (S : Finset ℕ) (M : ℕ) : ℝ :=
+noncomputable def weighted_set_sum (w : ℕ → ℝ) (S : Finset ℕ) (M : ℕ) : ℝ :=
   ∑ T ∈ S.powerset, if (∏ p ∈ T, p) ≤ M then ∏ p ∈ T, w p else 0
 
-theorem setSumW_nonneg {w : ℕ → ℝ} {S : Finset ℕ} (hS : ∀ p ∈ S, 0 ≤ w p) (M : ℕ) :
-    0 ≤ setSumW w S M := by
-  unfold setSumW
+/-- **Routine.** With nonnegative weights the weighted set sum is at least 0. -/
+theorem weighted_set_sum_nonneg {w : ℕ → ℝ} {S : Finset ℕ} (hS : ∀ p ∈ S, 0 ≤ w p) (M : ℕ) :
+    0 ≤ weighted_set_sum w S M := by
+  unfold weighted_set_sum
   refine Finset.sum_nonneg (fun T hT => ?_)
   split_ifs
   · exact Finset.prod_nonneg (fun p hp => hS p (Finset.mem_powerset.mp hT hp))
   · exact le_rfl
 
-theorem setSumW_mono {w : ℕ → ℝ} {S : Finset ℕ} (hS : ∀ p ∈ S, 0 ≤ w p) {M M' : ℕ}
-    (h : M ≤ M') : setSumW w S M ≤ setSumW w S M' := by
-  unfold setSumW
+/-- **Routine.** With nonnegative weights the weighted set sum grows with the bound M. -/
+theorem weighted_set_sum_mono {w : ℕ → ℝ} {S : Finset ℕ} (hS : ∀ p ∈ S, 0 ≤ w p) {M M' : ℕ}
+    (h : M ≤ M') : weighted_set_sum w S M ≤ weighted_set_sum w S M' := by
+  unfold weighted_set_sum
   refine Finset.sum_le_sum (fun T hT => ?_)
   by_cases h1 : (∏ p ∈ T, p) ≤ M
   · rw [ite_eq_left h1, ite_eq_left (h1.trans h)]
@@ -401,9 +429,11 @@ theorem setSumW_mono {w : ℕ → ℝ} {S : Finset ℕ} (hS : ∀ p ∈ S, 0 ≤
     · exact Finset.prod_nonneg (fun p hp => hS p (Finset.mem_powerset.mp hT hp))
     · exact le_rfl
 
-theorem setSumW_insert {w : ℕ → ℝ} {S : Finset ℕ} {q : ℕ} (hq : q ∉ S) (hq0 : 0 < q)
-    (M : ℕ) : setSumW w (insert q S) M = setSumW w S M + w q * setSumW w S (M / q) := by
-  unfold setSumW
+/-- **Routine.** Adding a wheel q: the sets without q, plus the weight of q times the sets with
+product up to M / q. -/
+theorem weighted_set_sum_insert {w : ℕ → ℝ} {S : Finset ℕ} {q : ℕ} (hq : q ∉ S) (hq0 : 0 < q)
+    (M : ℕ) : weighted_set_sum w (insert q S) M = weighted_set_sum w S M + w q * weighted_set_sum w S (M / q) := by
+  unfold weighted_set_sum
   rw [Finset.sum_powerset_insert hq]
   congr 1
   rw [Finset.mul_sum]
@@ -418,9 +448,10 @@ theorem setSumW_insert {w : ℕ → ℝ} {S : Finset ℕ} {q : ℕ} (hq : q ∉ 
   · rw [ite_eq_left (hiff.mpr h), ite_eq_left h]
   · rw [ite_eq_right (fun h' => h (hiff.mp h')), ite_eq_right h, mul_zero]
 
-theorem setSumW_subset {w : ℕ → ℝ} {S S' : Finset ℕ} (hsub : S' ⊆ S)
-    (hz : ∀ p ∈ S, p ∉ S' → w p = 0) (M : ℕ) : setSumW w S' M = setSumW w S M := by
-  unfold setSumW
+/-- **Routine.** Wheels of weight 0 can be added without changing the sum. -/
+theorem weighted_set_sum_subset {w : ℕ → ℝ} {S S' : Finset ℕ} (hsub : S' ⊆ S)
+    (hz : ∀ p ∈ S, p ∉ S' → w p = 0) (M : ℕ) : weighted_set_sum w S' M = weighted_set_sum w S M := by
+  unfold weighted_set_sum
   apply Finset.sum_subset (Finset.powerset_mono.mpr hsub)
   intro T hT hT'
   rw [Finset.mem_powerset] at hT hT'
@@ -432,13 +463,13 @@ theorem setSumW_subset {w : ℕ → ℝ} {S S' : Finset ℕ} (hsub : S' ⊆ S)
 /-- **Raising the weights.** With weights `g ≤ h` on `S`, the product over `S`
 of (1 + g) times the sum with `h` is at most the product of (1 + h) times the
 sum with `g`. -/
-theorem setSumW_replace (g h : ℕ → ℝ) (S : Finset ℕ) :
+theorem weighted_set_sum_replace (g h : ℕ → ℝ) (S : Finset ℕ) :
     (∀ p ∈ S, 0 < p ∧ 0 ≤ g p ∧ g p ≤ h p) → ∀ M : ℕ,
-      (∏ p ∈ S, (1 + g p)) * setSumW h S M ≤ (∏ p ∈ S, (1 + h p)) * setSumW g S M := by
+      (∏ p ∈ S, (1 + g p)) * weighted_set_sum h S M ≤ (∏ p ∈ S, (1 + h p)) * weighted_set_sum g S M := by
   induction S using Finset.induction_on with
   | empty =>
     intro _ M
-    simp [setSumW]
+    simp [weighted_set_sum]
   | insert q S hq ih =>
     intro hS M
     have hS' : ∀ p ∈ S, 0 < p ∧ 0 ≤ g p ∧ g p ≤ h p :=
@@ -446,57 +477,59 @@ theorem setSumW_replace (g h : ℕ → ℝ) (S : Finset ℕ) :
     obtain ⟨hq0, hg0, hgh⟩ := hS q (Finset.mem_insert_self q S)
     have hgS : ∀ p ∈ S, 0 ≤ g p := fun p hp => (hS' p hp).2.1
     have hhS : ∀ p ∈ S, 0 ≤ h p := fun p hp => (hS' p hp).2.1.trans (hS' p hp).2.2
-    rw [setSumW_insert hq hq0, setSumW_insert hq hq0, Finset.prod_insert hq,
+    rw [weighted_set_sum_insert hq hq0, weighted_set_sum_insert hq hq0, Finset.prod_insert hq,
       Finset.prod_insert hq]
     have i1 := ih hS' M
     have i2 := ih hS' (M / q)
     have hPh : 0 ≤ ∏ p ∈ S, (1 + h p) :=
       Finset.prod_nonneg (fun p hp => by linarith [hhS p hp])
-    have hBA : setSumW g S (M / q) ≤ setSumW g S M := setSumW_mono hgS (Nat.div_le_self M q)
+    have hBA : weighted_set_sum g S (M / q) ≤ weighted_set_sum g S M := weighted_set_sum_mono hgS (Nat.div_le_self M q)
     have hhq : 0 ≤ h q := hg0.trans hgh
     have i2' := mul_le_mul_of_nonneg_left i2 hhq
-    have step1 : (∏ p ∈ S, (1 + g p)) * (setSumW h S M + h q * setSumW h S (M / q)) ≤
-        (∏ p ∈ S, (1 + h p)) * (setSumW g S M + h q * setSumW g S (M / q)) := by
+    have step1 : (∏ p ∈ S, (1 + g p)) * (weighted_set_sum h S M + h q * weighted_set_sum h S (M / q)) ≤
+        (∏ p ∈ S, (1 + h p)) * (weighted_set_sum g S M + h q * weighted_set_sum g S (M / q)) := by
       nlinarith
-    have step2 : (1 + g q) * (setSumW g S M + h q * setSumW g S (M / q)) ≤
-        (1 + h q) * (setSumW g S M + g q * setSumW g S (M / q)) := by
+    have step2 : (1 + g q) * (weighted_set_sum g S M + h q * weighted_set_sum g S (M / q)) ≤
+        (1 + h q) * (weighted_set_sum g S M + g q * weighted_set_sum g S (M / q)) := by
       nlinarith [mul_nonneg (sub_nonneg.mpr hgh) (sub_nonneg.mpr hBA)]
-    calc (1 + g q) * (∏ p ∈ S, (1 + g p)) * (setSumW h S M + h q * setSumW h S (M / q))
+    calc (1 + g q) * (∏ p ∈ S, (1 + g p)) * (weighted_set_sum h S M + h q * weighted_set_sum h S (M / q))
         = (1 + g q) * ((∏ p ∈ S, (1 + g p)) *
-            (setSumW h S M + h q * setSumW h S (M / q))) := by ring
+            (weighted_set_sum h S M + h q * weighted_set_sum h S (M / q))) := by ring
       _ ≤ (1 + g q) * ((∏ p ∈ S, (1 + h p)) *
-            (setSumW g S M + h q * setSumW g S (M / q))) :=
+            (weighted_set_sum g S M + h q * weighted_set_sum g S (M / q))) :=
           mul_le_mul_of_nonneg_left step1 (by linarith)
       _ = (∏ p ∈ S, (1 + h p)) *
-            ((1 + g q) * (setSumW g S M + h q * setSumW g S (M / q))) := by ring
+            ((1 + g q) * (weighted_set_sum g S M + h q * weighted_set_sum g S (M / q))) := by ring
       _ ≤ (∏ p ∈ S, (1 + h p)) *
-            ((1 + h q) * (setSumW g S M + g q * setSumW g S (M / q))) :=
+            ((1 + h q) * (weighted_set_sum g S M + g q * weighted_set_sum g S (M / q))) :=
           mul_le_mul_of_nonneg_left step2 hPh
-      _ = (1 + h q) * (∏ p ∈ S, (1 + h p)) * (setSumW g S M + g q * setSumW g S (M / q)) := by
+      _ = (1 + h q) * (∏ p ∈ S, (1 + h p)) * (weighted_set_sum g S M + g q * weighted_set_sum g S (M / q)) := by
           ring
 
 /-! ## The smooth sum -/
 
 /-- The raised weight `k` over (the wheel − `k`). -/
-noncomputable def kw (k : ℕ) (p : ℕ) : ℝ := (k : ℝ) / ((p : ℝ) - k)
+noncomputable def selberg_term_bound (k : ℕ) (p : ℕ) : ℝ := (k : ℝ) / ((p : ℝ) - k)
 
 /-- The smooth term: `k` to the number of prime factors of `n` over `n`, when
 every prime factor of `n` lies in `S`. -/
-noncomputable def smoothTermK (k : ℕ) (S : Finset ℕ) (n : ℕ) : ℝ :=
+noncomputable def smooth_term (k : ℕ) (S : Finset ℕ) (n : ℕ) : ℝ :=
   if n.primeFactors ⊆ S then (k : ℝ) ^ ArithmeticFunction.cardFactors n / n else 0
 
 /-- The smooth sum over the numbers from 1 to `M`. -/
-noncomputable def smoothSumK (k : ℕ) (S : Finset ℕ) (M : ℕ) : ℝ :=
-  ∑ n ∈ Finset.Icc 1 M, smoothTermK k S n
+noncomputable def smooth_sum (k : ℕ) (S : Finset ℕ) (M : ℕ) : ℝ :=
+  ∑ n ∈ Finset.Icc 1 M, smooth_term k S n
 
-theorem smoothTermK_nonneg (k : ℕ) (S : Finset ℕ) (n : ℕ) : 0 ≤ smoothTermK k S n := by
-  unfold smoothTermK
+/-- **Routine.** The smooth term is at least 0. -/
+theorem smooth_term_nonneg (k : ℕ) (S : Finset ℕ) (n : ℕ) : 0 ≤ smooth_term k S n := by
+  unfold smooth_term
   split_ifs
   · positivity
   · exact le_rfl
 
-theorem smoothTermK_mul {k : ℕ} {S : Finset ℕ} {q m : ℕ} (hq : q.Prime) (hqS : q ∈ S)
-    (hm0 : m ≠ 0) : smoothTermK k S (q * m) = (k : ℝ) / (q : ℝ) * smoothTermK k S m := by
+/-- **Routine.** Multiplying by a wheel q of S multiplies the smooth term by k/q. -/
+theorem smooth_term_mul {k : ℕ} {S : Finset ℕ} {q m : ℕ} (hq : q.Prime) (hqS : q ∈ S)
+    (hm0 : m ≠ 0) : smooth_term k S (q * m) = (k : ℝ) / (q : ℝ) * smooth_term k S m := by
   have hcond : (q * m).primeFactors ⊆ S ↔ m.primeFactors ⊆ S := by
     rw [Nat.primeFactors_mul hq.ne_zero hm0, hq.primeFactors, Finset.union_subset_iff,
       Finset.singleton_subset_iff]
@@ -504,7 +537,7 @@ theorem smoothTermK_mul {k : ℕ} {S : Finset ℕ} {q m : ℕ} (hq : q.Prime) (h
   have hΩ : ArithmeticFunction.cardFactors (q * m) = ArithmeticFunction.cardFactors m + 1 := by
     rw [ArithmeticFunction.cardFactors_mul hq.ne_zero hm0,
       ArithmeticFunction.cardFactors_apply_prime hq, Nat.add_comm]
-  unfold smoothTermK
+  unfold smooth_term
   by_cases h : m.primeFactors ⊆ S
   · rw [ite_eq_left (hcond.mpr h), ite_eq_left h, hΩ, pow_succ]
     have hq' : (q : ℝ) ≠ 0 := by exact_mod_cast hq.ne_zero
@@ -513,15 +546,17 @@ theorem smoothTermK_mul {k : ℕ} {S : Finset ℕ} {q m : ℕ} (hq : q.Prime) (h
     first | (field_simp; ring) | field_simp
   · rw [ite_eq_right (fun h' => h (hcond.mp h')), ite_eq_right h, mul_zero]
 
-theorem smoothSumK_insert_le {k : ℕ} {S : Finset ℕ} {q : ℕ} (hq : q ∉ S) (hqP : q.Prime)
-    (M : ℕ) : smoothSumK k (insert q S) M ≤
-      smoothSumK k S M + (k : ℝ) / (q : ℝ) * smoothSumK k (insert q S) (M / q) := by
+/-- **Step.** Adding a wheel q: the smooth sum is at most the old sum plus k/q times the new sum up
+to M / q. -/
+theorem smooth_sum_insert_le {k : ℕ} {S : Finset ℕ} {q : ℕ} (hq : q ∉ S) (hqP : q.Prime)
+    (M : ℕ) : smooth_sum k (insert q S) M ≤
+      smooth_sum k S M + (k : ℝ) / (q : ℝ) * smooth_sum k (insert q S) (M / q) := by
   have hq0 : 0 < q := hqP.pos
-  unfold smoothSumK
+  unfold smooth_sum
   rw [← Finset.sum_filter_add_sum_filter_not (Finset.Icc 1 M) (fun n => q ∣ n), add_comm]
   refine add_le_add ?_ ?_
-  · calc ∑ n ∈ (Finset.Icc 1 M).filter (fun n => ¬ q ∣ n), smoothTermK k (insert q S) n
-        = ∑ n ∈ (Finset.Icc 1 M).filter (fun n => ¬ q ∣ n), smoothTermK k S n := by
+  · calc ∑ n ∈ (Finset.Icc 1 M).filter (fun n => ¬ q ∣ n), smooth_term k (insert q S) n
+        = ∑ n ∈ (Finset.Icc 1 M).filter (fun n => ¬ q ∣ n), smooth_term k S n := by
           refine Finset.sum_congr rfl (fun n hn => ?_)
           have hqn : ¬ q ∣ n := (Finset.mem_filter.mp hn).2
           have hnq : q ∉ n.primeFactors := fun h => hqn (Nat.dvd_of_mem_primeFactors h)
@@ -533,13 +568,13 @@ theorem smoothSumK_insert_le {k : ℕ} {S : Finset ℕ} {q : ℕ} (hq : q ∉ S)
               · exact h'
             · intro h
               exact h.trans (Finset.subset_insert _ _)
-          unfold smoothTermK
+          unfold smooth_term
           by_cases h : n.primeFactors ⊆ S
           · rw [ite_eq_left (hiff.mpr h), ite_eq_left h]
           · rw [ite_eq_right (fun h' => h (hiff.mp h')), ite_eq_right h]
-      _ ≤ ∑ n ∈ Finset.Icc 1 M, smoothTermK k S n :=
+      _ ≤ ∑ n ∈ Finset.Icc 1 M, smooth_term k S n :=
           Finset.sum_le_sum_of_subset_of_nonneg (Finset.filter_subset _ _)
-            (fun n _ _ => smoothTermK_nonneg k S n)
+            (fun n _ _ => smooth_term_nonneg k S n)
   · have hsub : (Finset.Icc 1 M).filter (fun n => q ∣ n) ⊆
         (Finset.Icc 1 (M / q)).image (fun m => q * m) := by
       intro n hn
@@ -556,30 +591,30 @@ theorem smoothSumK_insert_le {k : ℕ} {S : Finset ℕ} {q : ℕ} (hq : q ∉ S)
       · rw [Nat.le_div_iff_mul_le hq0, Nat.mul_comm]
         exact h2
     rw [Finset.mul_sum]
-    calc ∑ n ∈ (Finset.Icc 1 M).filter (fun n => q ∣ n), smoothTermK k (insert q S) n
-        ≤ ∑ n ∈ (Finset.Icc 1 (M / q)).image (fun m => q * m), smoothTermK k (insert q S) n :=
-          Finset.sum_le_sum_of_subset_of_nonneg hsub (fun n _ _ => smoothTermK_nonneg _ _ n)
-      _ = ∑ m ∈ Finset.Icc 1 (M / q), smoothTermK k (insert q S) (q * m) := by
+    calc ∑ n ∈ (Finset.Icc 1 M).filter (fun n => q ∣ n), smooth_term k (insert q S) n
+        ≤ ∑ n ∈ (Finset.Icc 1 (M / q)).image (fun m => q * m), smooth_term k (insert q S) n :=
+          Finset.sum_le_sum_of_subset_of_nonneg hsub (fun n _ _ => smooth_term_nonneg _ _ n)
+      _ = ∑ m ∈ Finset.Icc 1 (M / q), smooth_term k (insert q S) (q * m) := by
           rw [Finset.sum_image]
           intro a _ b _ h
           exact Nat.eq_of_mul_eq_mul_left hq0 h
-      _ = ∑ m ∈ Finset.Icc 1 (M / q), (k : ℝ) / (q : ℝ) * smoothTermK k (insert q S) m := by
+      _ = ∑ m ∈ Finset.Icc 1 (M / q), (k : ℝ) / (q : ℝ) * smooth_term k (insert q S) m := by
           refine Finset.sum_congr rfl (fun m hm => ?_)
           have hm0 : m ≠ 0 := by
             have := (Finset.mem_Icc.mp hm).1
             omega
-          exact smoothTermK_mul hqP (Finset.mem_insert_self q S) hm0
+          exact smooth_term_mul hqP (Finset.mem_insert_self q S) hm0
 
 /-- **The sum with raised weights is at least the smooth sum.** -/
-theorem smoothSumK_le_setSumW (k : ℕ) (S : Finset ℕ) :
-    (∀ p ∈ S, p.Prime ∧ k < p) → ∀ M, smoothSumK k S M ≤ setSumW (kw k) S M := by
+theorem smooth_sum_le_weighted_set_sum (k : ℕ) (S : Finset ℕ) :
+    (∀ p ∈ S, p.Prime ∧ k < p) → ∀ M, smooth_sum k S M ≤ weighted_set_sum (selberg_term_bound k) S M := by
   refine Finset.induction_on S ?_ ?_
   · intro _ M
-    have h1 : smoothSumK k ∅ M ≤ ∑ n ∈ Finset.Icc 1 M, (if n = 1 then (1 : ℝ) else 0) := by
-      unfold smoothSumK
+    have h1 : smooth_sum k ∅ M ≤ ∑ n ∈ Finset.Icc 1 M, (if n = 1 then (1 : ℝ) else 0) := by
+      unfold smooth_sum
       refine Finset.sum_le_sum (fun n hn => ?_)
       have hn1 : 1 ≤ n := (Finset.mem_Icc.mp hn).1
-      unfold smoothTermK
+      unfold smooth_term
       split_ifs with h h'
       · rw [h', ArithmeticFunction.cardFactors_one]
         norm_num
@@ -591,58 +626,58 @@ theorem smoothSumK_le_setSumW (k : ℕ) (S : Finset ℕ) :
       · exact le_rfl
     refine h1.trans (le_of_eq ?_)
     rw [Finset.sum_ite_eq']
-    unfold setSumW
+    unfold weighted_set_sum
     by_cases hM : 1 ≤ M
     · simp [hM]
     · simp [hM]
   · intro q S hq ih hS' M
     have hSS : ∀ p ∈ S, p.Prime ∧ k < p := fun p hp => hS' p (Finset.mem_insert_of_mem hp)
     have hqP := hS' q (Finset.mem_insert_self q S)
-    have hkw : ∀ p ∈ S, 0 ≤ kw k p := by
+    have hkw : ∀ p ∈ S, 0 ≤ selberg_term_bound k p := by
       intro p hp
       have : (k : ℝ) < p := by exact_mod_cast (hSS p hp).2
-      unfold kw
+      unfold selberg_term_bound
       exact div_nonneg (Nat.cast_nonneg k) (by linarith)
-    have hkw' : ∀ p ∈ insert q S, 0 ≤ kw k p := by
+    have hkw' : ∀ p ∈ insert q S, 0 ≤ selberg_term_bound k p := by
       intro p hp
       have : (k : ℝ) < p := by exact_mod_cast (hS' p hp).2
-      unfold kw
+      unfold selberg_term_bound
       exact div_nonneg (Nat.cast_nonneg k) (by linarith)
     have ihS := ih hSS
     have hq0 : 0 < q := hqP.1.pos
     have hqk : (k : ℝ) < q := by exact_mod_cast hqP.2
-    have hg0 : 0 ≤ kw k q := by
-      unfold kw
+    have hg0 : 0 ≤ selberg_term_bound k q := by
+      unfold selberg_term_bound
       exact div_nonneg (Nat.cast_nonneg k) (by linarith)
     have hkq0 : 0 ≤ (k : ℝ) / (q : ℝ) := div_nonneg (Nat.cast_nonneg k) (by linarith)
     induction M using Nat.strong_induction_on with
     | _ M ihM =>
       rcases Nat.eq_zero_or_pos M with hM | hM
       · subst hM
-        have : smoothSumK k (insert q S) 0 = 0 := by simp [smoothSumK]
+        have : smooth_sum k (insert q S) 0 = 0 := by simp [smooth_sum]
         rw [this]
-        exact setSumW_nonneg hkw' 0
+        exact weighted_set_sum_nonneg hkw' 0
       · have hlt : M / q < M := Nat.div_lt_self hM hqP.1.one_lt
-        calc smoothSumK k (insert q S) M
-            ≤ smoothSumK k S M + (k : ℝ) / (q : ℝ) * smoothSumK k (insert q S) (M / q) :=
-              smoothSumK_insert_le hq hqP.1 M
-          _ ≤ setSumW (kw k) S M + (k : ℝ) / (q : ℝ) * setSumW (kw k) (insert q S) (M / q) :=
+        calc smooth_sum k (insert q S) M
+            ≤ smooth_sum k S M + (k : ℝ) / (q : ℝ) * smooth_sum k (insert q S) (M / q) :=
+              smooth_sum_insert_le hq hqP.1 M
+          _ ≤ weighted_set_sum (selberg_term_bound k) S M + (k : ℝ) / (q : ℝ) * weighted_set_sum (selberg_term_bound k) (insert q S) (M / q) :=
               add_le_add (ihS M) (mul_le_mul_of_nonneg_left (ihM _ hlt) hkq0)
-          _ = setSumW (kw k) S M + (k : ℝ) / (q : ℝ) *
-                (setSumW (kw k) S (M / q) + kw k q * setSumW (kw k) S (M / q / q)) := by
-              rw [setSumW_insert hq hq0]
-          _ ≤ setSumW (kw k) S M + (k : ℝ) / (q : ℝ) *
-                (setSumW (kw k) S (M / q) + kw k q * setSumW (kw k) S (M / q)) :=
+          _ = weighted_set_sum (selberg_term_bound k) S M + (k : ℝ) / (q : ℝ) *
+                (weighted_set_sum (selberg_term_bound k) S (M / q) + selberg_term_bound k q * weighted_set_sum (selberg_term_bound k) S (M / q / q)) := by
+              rw [weighted_set_sum_insert hq hq0]
+          _ ≤ weighted_set_sum (selberg_term_bound k) S M + (k : ℝ) / (q : ℝ) *
+                (weighted_set_sum (selberg_term_bound k) S (M / q) + selberg_term_bound k q * weighted_set_sum (selberg_term_bound k) S (M / q)) :=
               add_le_add le_rfl (mul_le_mul_of_nonneg_left
                 (add_le_add le_rfl (mul_le_mul_of_nonneg_left
-                  (setSumW_mono hkw (Nat.div_le_self _ _)) hg0)) hkq0)
-          _ = setSumW (kw k) S M + kw k q * setSumW (kw k) S (M / q) := by
-              unfold kw
+                  (weighted_set_sum_mono hkw (Nat.div_le_self _ _)) hg0)) hkq0)
+          _ = weighted_set_sum (selberg_term_bound k) S M + selberg_term_bound k q * weighted_set_sum (selberg_term_bound k) S (M / q) := by
+              unfold selberg_term_bound
               have h1 : (q : ℝ) ≠ 0 := by linarith [(Nat.cast_nonneg k : (0 : ℝ) ≤ k)]
               have h2 : (q : ℝ) - k ≠ 0 := by linarith
               field_simp
               ring
-          _ = setSumW (kw k) (insert q S) M := (setSumW_insert hq hq0 M).symm
+          _ = weighted_set_sum (selberg_term_bound k) (insert q S) M := (weighted_set_sum_insert hq hq0 M).symm
 
 /-! ## Products of `k` factors -/
 
@@ -743,6 +778,7 @@ theorem sum_divisors_pow_le (j : ℝ) (hj : 0 ≤ j) (n : ℕ) (hn : n ≠ 0) :
 /-- The numbers from 1 to `K` leaving the same remainder as 1 on division by `Q`. -/
 def oneMod (Q K : ℕ) : Finset ℕ := (Finset.Icc 1 K).filter (fun a => a % Q = 1 % Q)
 
+/-- **Routine.** The only number up to 1 is 1. -/
 theorem oneMod_one (Q : ℕ) : oneMod Q 1 = {1} := by
   ext n
   unfold oneMod
@@ -753,6 +789,8 @@ theorem oneMod_one (Q : ℕ) : oneMod Q 1 = {1} := by
   · rintro rfl
     exact ⟨⟨le_rfl, le_rfl⟩, rfl⟩
 
+/-- **Routine.** Splitting m as a product a × b: the weighted count of the ways is at most the
+weight of m. -/
 theorem fiber_le (Q K j m : ℕ) (hm : 1 ≤ m) :
     ∑ x ∈ (oneMod Q K ×ˢ oneMod Q (K ^ j)).filter (fun x => x.1 * x.2 = m),
       (1 : ℝ) / x.1 * ((j : ℝ) ^ ArithmeticFunction.cardFactors x.2 / x.2) ≤
@@ -935,11 +973,13 @@ theorem exists_root (m M : ℕ) (hm : 1 ≤ m) : ∃ t : ℕ, t ^ m ≤ M ∧ M 
 /-! ## Selberg's pattern sum from below -/
 
 /-- Selberg's term for one wheel: the blocked count over (wheel − blocked count). -/
-noncomputable def gw (L : Finset (ℕ × ℕ)) (p : ℕ) : ℝ :=
+noncomputable def selberg_term (L : Finset (ℕ × ℕ)) (p : ℕ) : ℝ :=
   (blocked_count L p : ℝ) / ((p : ℝ) - blocked_count L p)
 
+/-- **Step.** Selberg's pattern sum is the weighted set sum of Selberg's terms over the pattern's
+wheels, with products up to the square root of the level. -/
 theorem pattern_selberg_sum_eq (L : Finset (ℕ × ℕ)) (z : ℕ) (y : ℝ) (hy : 0 ≤ y) :
-    pattern_selberg_sum L z y = setSumW (gw L) (pattern_wheels L z) ⌊Real.sqrt y⌋₊ := by
+    pattern_selberg_sum L z y = weighted_set_sum (selberg_term L) (pattern_wheels L z) ⌊Real.sqrt y⌋₊ := by
   have hpf : ∀ T ⊆ pattern_wheels L z, (∏ p ∈ T, p).primeFactors = T := by
     intro T hT
     have hTP : ∀ p ∈ T, p.Prime := fun p hp => pattern_wheels_prime (hT hp)
@@ -955,7 +995,7 @@ theorem pattern_selberg_sum_eq (L : Finset (ℕ × ℕ)) (z : ℕ) (y : ℝ) (hy
   have hP0 : pattern_wheel_product L z ≠ 0 := by
     unfold pattern_wheel_product
     exact Finset.prod_ne_zero_iff.mpr (fun p hp => (pattern_wheels_prime hp).ne_zero)
-  unfold pattern_selberg_sum setSumW
+  unfold pattern_selberg_sum weighted_set_sum
   refine Finset.sum_nbij' (fun l => l.primeFactors) (fun T => ∏ p ∈ T, p) ?_ ?_ ?_ ?_ ?_
   · intro l hl
     rw [Nat.mem_divisors] at hl
@@ -997,122 +1037,124 @@ theorem pattern_selberg_sum_eq (L : Finset (ℕ × ℕ)) (z : ℕ) (y : ℝ) (hy
       rfl
     · rw [ite_eq_right h, ite_eq_right (fun h' => h (hiff.mpr h'))]
 
-set_option maxHeartbeats 1000000 in
-theorem pattern_selberg_sum_lower_step (h_le : blocked_le_card) (h_eq : blocked_eq_card_iff) :
-    pattern_selberg_sum_lower := by
-  intro k hk
-  obtain ⟨Q, hQdef⟩ : ∃ Q : ℕ, Q = k.factorial := ⟨_, rfl⟩
-  have hQ : 0 < Q := by rw [hQdef]; exact Nat.factorial_pos k
+/-- **Step.** The numbers up to `K^k` leaving remainder 1 on division by `Q = k!`
+are built only from wheels above `k` below the cut-off (a prime factor at most `k`
+would divide `Q` and so divide the remainder 1), so their weighted sum is at most
+the smooth sum over those wheels. -/
+private theorem one_mod_sum_le_smooth_sum {k Q K M z : ℕ} (hQdef : Q = k.factorial)
+    (hK1 : K ^ k ≤ M) (hMz : M < z) {S : Finset ℕ}
+    (hmemS : ∀ {p : ℕ}, p ∈ S ↔ p.Prime ∧ p < z ∧ k < p) :
+    ∑ n ∈ oneMod Q (K ^ k), (k : ℝ) ^ ArithmeticFunction.cardFactors n / n ≤
+      smooth_sum k S M := by
+  unfold smooth_sum
+  have hsub' : oneMod Q (K ^ k) ⊆ Finset.Icc 1 M := by
+    intro n hn
+    unfold oneMod at hn
+    have := Finset.mem_Icc.mp (Finset.mem_filter.mp hn).1
+    exact Finset.mem_Icc.mpr ⟨this.1, this.2.trans hK1⟩
+  refine le_trans ?_ (Finset.sum_le_sum_of_subset_of_nonneg hsub'
+    (fun n _ _ => smooth_term_nonneg k S n))
+  refine Finset.sum_le_sum (fun n hn => le_of_eq ?_)
+  unfold oneMod at hn
+  obtain ⟨hnI, hnmod⟩ := Finset.mem_filter.mp hn
+  obtain ⟨hn1, hn2⟩ := Finset.mem_Icc.mp hnI
+  have hpf : n.primeFactors ⊆ S := by
+    intro p hp
+    have hpP := Nat.prime_of_mem_primeFactors hp
+    have hpn := Nat.dvd_of_mem_primeFactors hp
+    have hple : p ≤ n := Nat.le_of_dvd (by omega) hpn
+    have hKz : K ^ k < z := lt_of_le_of_lt hK1 hMz
+    refine hmemS.mpr ⟨hpP, by omega, ?_⟩
+    by_contra hpk
+    push Not at hpk
+    have h2 := hpP.two_le
+    have hpQ : p ∣ Q := by
+      rw [hQdef]
+      exact Nat.dvd_factorial hpP.pos hpk
+    have hk2 : 2 ≤ k := by omega
+    have hQ2 : 2 ≤ Q := by
+      rw [hQdef]
+      exact le_trans hk2 (Nat.self_le_factorial k)
+    have hdm := Nat.div_add_mod n Q
+    have hmod : p ∣ n % Q := by
+      have h' : p ∣ Q * (n / Q) + n % Q := by rw [hdm]; exact hpn
+      exact (Nat.dvd_add_right (Dvd.dvd.mul_right hpQ _)).mp h'
+    rw [hnmod, Nat.mod_eq_of_lt (by omega)] at hmod
+    exact hpP.one_lt.ne' (Nat.dvd_one.mp hmod)
+  unfold smooth_term
+  rw [ite_eq_left hpf]
+
+/-- **Step.** Over the wheels above `k` below the cut-off, the product of
+(wheel − blocked count)/(wheel − k) is at most the bad factor: a wheel not dividing
+the bad product blocks exactly `k` positions and gives the factor 1, and every
+factor is at least 1. -/
+private theorem wheel_ratio_prod_le_bad_factor (h_le : blocked_le_card)
+    (h_eq : blocked_eq_card_iff) {L : Finset (ℕ × ℕ)} (hL : primitive_forms L) {k : ℕ}
+    (hLk : L.card = k) {S : Finset ℕ} {z : ℕ}
+    (hmemS : ∀ {p : ℕ}, p ∈ S ↔ p.Prime ∧ p < z ∧ k < p) :
+    ∏ p ∈ S, (((p : ℝ) - blocked_count L p) / ((p : ℝ) - k)) ≤ bad_factor L := by
+  have hcop : ∀ ℓ ∈ L, Nat.Coprime ℓ.1 ℓ.2 := fun ℓ hℓ => (hL ℓ hℓ).2
+  -- every factor is at least 1 (each wheel blocks at most `k` positions)
+  have hfac_one : ∀ p, p.Prime → k < p →
+      1 ≤ ((p : ℝ) - blocked_count L p) / ((p : ℝ) - k) := by
+    intro p hp hpk
+    have hpR : (k : ℝ) < p := by exact_mod_cast hpk
+    have hrR : (blocked_count L p : ℝ) ≤ k := by
+      have := h_le L p hp hcop
+      unfold blocked_count
+      rw [← hLk]
+      exact_mod_cast this
+    rw [le_div_iff₀ (by linarith)]
+    linarith
+  -- drop the factors equal to 1, then the rest are bad wheels
+  have hfilt : ∏ p ∈ S.filter (fun p => blocked_count L p ≠ k),
+      (((p : ℝ) - blocked_count L p) / ((p : ℝ) - k)) =
+      ∏ p ∈ S, (((p : ℝ) - blocked_count L p) / ((p : ℝ) - k)) := by
+    apply Finset.prod_filter_of_ne
+    intro p _ hne hk'
+    apply hne
+    rw [hk']
+    have hpR : (k : ℝ) < p := by exact_mod_cast (hmemS.mp ‹p ∈ S›).2.2
+    exact div_self (by linarith)
+  rw [← hfilt]
+  unfold bad_factor
+  rw [hLk]
+  apply Finset.prod_le_prod_of_subset_of_one_le₀
+  · intro p hp
+    obtain ⟨hpS, hne⟩ := Finset.mem_filter.mp hp
+    obtain ⟨h1, _, h3⟩ := hmemS.mp hpS
+    rw [Finset.mem_filter, Nat.mem_primeFactors]
+    refine ⟨⟨h1, ?_, Int.natAbs_ne_zero.mpr (bad_product_ne_zero hL)⟩, h3⟩
+    have hd : (p : ℤ) ∣ bad_product L := by
+      by_contra hnd
+      apply hne
+      have := (h_eq L p h1 hcop).mpr hnd
+      unfold blocked_count
+      rw [this, hLk]
+    exact Int.natCast_dvd.mp hd
+  · intro p hp
+    have := hfac_one p (hmemS.mp (Finset.mem_filter.mp hp).1).1
+      (hmemS.mp (Finset.mem_filter.mp hp).1).2.2
+    linarith
+  · intro p hp _
+    obtain ⟨hp1, hp2⟩ := Finset.mem_filter.mp hp
+    exact hfac_one p (Nat.prime_of_mem_primeFactors hp1) hp2
+
+/-- **Step.** The logarithm part: with `M = ⌊√y⌋`, `M < (K + 1)^k` and
+`y ≥ Q^(4k)`, the sum of `1/a` over the `a` up to `K` leaving remainder 1 on
+division by `Q` is at least `log y / (4kQ)`; so the `k`-th powers compare too.
+The choice `y ≥ Q^(4k)` makes `log Q` at most a quarter of `log y / k`, which
+is what leaves `log y / (4k)` after subtracting it. -/
+private theorem log_pow_le_one_mod_sum {k Q K M : ℕ} {y : ℝ} (hk : 1 ≤ k) (hQ : 0 < Q)
+    (hy : (Q : ℝ) ^ (4 * k) ≤ y) (hy0 : 0 < y) (hM : M = ⌊Real.sqrt y⌋₊)
+    (hK2 : M < (K + 1) ^ k) :
+    (Real.log y / (4 * k * Q)) ^ k ≤ (∑ a ∈ oneMod Q K, (1 : ℝ) / a) ^ k := by
   have hQR : (1 : ℝ) ≤ Q := by exact_mod_cast hQ
   have hkR : (1 : ℝ) ≤ k := by exact_mod_cast hk
   have hkQ : (0 : ℝ) < 4 * k * Q := by nlinarith
-  refine ⟨1 / (4 * k * Q : ℝ) ^ k, (Q : ℝ) ^ (4 * k), div_pos one_pos (pow_pos hkQ k),
-    one_le_pow₀ hQR, ?_⟩
-  intro L hL hLk z y hy hyz
   have hy1 : (1 : ℝ) ≤ y := le_trans (one_le_pow₀ hQR) hy
-  have hy0 : (0 : ℝ) < y := by linarith
-  -- the sizes
-  obtain ⟨M, hM⟩ : ∃ M : ℕ, M = ⌊Real.sqrt y⌋₊ := ⟨_, rfl⟩
-  obtain ⟨K, hK1, hK2⟩ := exists_root k M hk
-  have hz0 : (0 : ℝ) < z := by
-    by_contra h
-    push Not at h
-    have : (z : ℝ) = 0 := le_antisymm h (Nat.cast_nonneg z)
-    rw [this] at hyz
-    linarith
-  have hMz : M < z := by
-    have h1 : (M : ℝ) ≤ Real.sqrt y := by rw [hM]; exact Nat.floor_le (Real.sqrt_nonneg y)
-    have h2 : Real.sqrt y < z := (Real.sqrt_lt' hz0).mpr hyz
-    exact_mod_cast h1.trans_lt h2
-  -- the wheels larger than `k` below the cut-off
-  obtain ⟨S, hSdef⟩ : ∃ S : Finset ℕ, S = (active_primes z).filter (fun p => k < p) := ⟨_, rfl⟩
-  have hmemS : ∀ {p : ℕ}, p ∈ S ↔ p.Prime ∧ p < z ∧ k < p := by
-    intro p
-    rw [hSdef]
-    unfold active_primes
-    simp only [Finset.mem_filter, Finset.mem_range]
-    tauto
-  have hcop : ∀ ℓ ∈ L, Nat.Coprime ℓ.1 ℓ.2 := fun ℓ hℓ => (hL ℓ hℓ).2
-  have hρk : ∀ p ∈ S, blocked_count L p ≤ k := by
-    intro p hp
-    have := h_le L p (hmemS.mp hp).1 hcop
-    unfold blocked_count
-    omega
-  -- the actual sum equals the sum over `S`
-  have hsub : pattern_wheels L z ⊆ S := by
-    intro p hp
-    obtain ⟨h1, h2, h3, _⟩ := mem_pattern_wheels.mp hp
-    exact hmemS.mpr ⟨h1, h2, by omega⟩
-  have hzero : ∀ p ∈ S, p ∉ pattern_wheels L z → gw L p = 0 := by
-    intro p hp hpn
-    obtain ⟨h1, h2, h3⟩ := hmemS.mp hp
-    have h0 : blocked_count L p = 0 := by
-      by_contra h
-      exact hpn (mem_pattern_wheels.mpr ⟨h1, h2, by omega, Nat.pos_of_ne_zero h⟩)
-    unfold gw
-    rw [h0]
-    simp
-  have hG : pattern_selberg_sum L z y = setSumW (gw L) S M := by
-    rw [pattern_selberg_sum_eq L z y hy0.le, ← hM]
-    exact setSumW_subset hsub hzero M
-  -- the weights on `S`
-  have hw : ∀ p ∈ S, 0 < p ∧ 0 ≤ gw L p ∧ gw L p ≤ kw k p := by
-    intro p hp
-    obtain ⟨h1, _, h3⟩ := hmemS.mp hp
-    have hr := hρk p hp
-    have hpR : (k : ℝ) < p := by exact_mod_cast h3
-    have hrR : (blocked_count L p : ℝ) ≤ k := by exact_mod_cast hr
-    have hr0 : (0 : ℝ) ≤ blocked_count L p := Nat.cast_nonneg _
-    refine ⟨h1.pos, ?_, ?_⟩
-    · unfold gw
-      exact div_nonneg hr0 (by linarith)
-    · unfold gw kw
-      rw [div_le_div_iff₀ (by linarith) (by linarith)]
-      nlinarith
-  have hrep := setSumW_replace (gw L) (kw k) S hw M
-  have hsmooth := smoothSumK_le_setSumW k S (fun p hp => ⟨(hmemS.mp hp).1, (hmemS.mp hp).2.2⟩) M
-  have hpow := pow_sum_le Q K k
+  -- the sum over remainder-1 numbers is at least log((K + Q)/Q)/Q
   have hlog := log_le_sum_oneMod Q K hQ
-  -- the numbers with remainder 1 up to `K^k` are built from `S`
-  have hsm : ∑ n ∈ oneMod Q (K ^ k), (k : ℝ) ^ ArithmeticFunction.cardFactors n / n ≤
-      smoothSumK k S M := by
-    unfold smoothSumK
-    have hsub' : oneMod Q (K ^ k) ⊆ Finset.Icc 1 M := by
-      intro n hn
-      unfold oneMod at hn
-      have := Finset.mem_Icc.mp (Finset.mem_filter.mp hn).1
-      exact Finset.mem_Icc.mpr ⟨this.1, this.2.trans hK1⟩
-    refine le_trans ?_ (Finset.sum_le_sum_of_subset_of_nonneg hsub'
-      (fun n _ _ => smoothTermK_nonneg k S n))
-    refine Finset.sum_le_sum (fun n hn => le_of_eq ?_)
-    unfold oneMod at hn
-    obtain ⟨hnI, hnmod⟩ := Finset.mem_filter.mp hn
-    obtain ⟨hn1, hn2⟩ := Finset.mem_Icc.mp hnI
-    have hpf : n.primeFactors ⊆ S := by
-      intro p hp
-      have hpP := Nat.prime_of_mem_primeFactors hp
-      have hpn := Nat.dvd_of_mem_primeFactors hp
-      have hple : p ≤ n := Nat.le_of_dvd (by omega) hpn
-      have hKz : K ^ k < z := lt_of_le_of_lt hK1 hMz
-      refine hmemS.mpr ⟨hpP, by omega, ?_⟩
-      by_contra hpk
-      push Not at hpk
-      have h2 := hpP.two_le
-      have hpQ : p ∣ Q := by
-        rw [hQdef]
-        exact Nat.dvd_factorial hpP.pos hpk
-      have hk2 : 2 ≤ k := by omega
-      have hQ2 : 2 ≤ Q := by
-        rw [hQdef]
-        exact le_trans hk2 (Nat.self_le_factorial k)
-      have hdm := Nat.div_add_mod n Q
-      have hmod : p ∣ n % Q := by
-        have h' : p ∣ Q * (n / Q) + n % Q := by rw [hdm]; exact hpn
-        exact (Nat.dvd_add_right (Dvd.dvd.mul_right hpQ _)).mp h'
-      rw [hnmod, Nat.mod_eq_of_lt (by omega)] at hmod
-      exact hpP.one_lt.ne' (Nat.dvd_one.mp hmod)
-    unfold smoothTermK
-    rw [ite_eq_left hpf]
   -- logarithms: `y < (K + 1)^(2k)`
   have hyK : Real.log y < 2 * k * Real.log ((K : ℝ) + 1) := by
     have hM1 : Real.sqrt y < (M : ℝ) + 1 := by rw [hM]; exact Nat.lt_floor_add_one _
@@ -1164,81 +1206,128 @@ theorem pattern_selberg_sum_lower_step (h_le : blocked_le_card) (h_eq : blocked_
           div_le_div_of_nonneg_right (hlq.trans hKlog) (by positivity)
       _ ≤ _ := hlog
   have hL0 : 0 ≤ Real.log y / (4 * k * Q) := div_nonneg hlogy0 hkQ.le
-  have hLpow : (Real.log y / (4 * k * Q)) ^ k ≤ (∑ a ∈ oneMod Q K, (1 : ℝ) / a) ^ k :=
-    pow_le_pow_left₀ hL0 hL1 k
+  exact pow_le_pow_left₀ hL0 hL1 k
+
+-- The proof works with large real expressions (logs and powers); the default heartbeat
+-- limit runs out, so it is raised to 1,000,000.
+set_option maxHeartbeats 1000000 in
+/-- The claim `pattern_selberg_sum_lower`, from BadWheels. Roadmap: with Q = k! and c = 1/(4kQ)^k,
+start at y₀ = Q^(4k); take S the wheels above k below the cut-off; Selberg's sum over S is at least
+the sum with each term replaced by k/(p − k), divided by the product of (p − ρ)/(p − k), which is
+at most the bad factor (`wheel_ratio_prod_le_bad_factor`); the replaced sum is at least the smooth
+sum, which covers the numbers up to K^k leaving remainder 1 on division by Q
+(`one_mod_sum_le_smooth_sum`), whose weighted sum is at least the k-th power of the sum of 1/a, at
+least (log y/(4kQ))^k (`log_pow_le_one_mod_sum`). Why Q = k!: every prime up to k divides it, so
+numbers leaving remainder 1 avoid all small wheels. -/
+theorem pattern_selberg_sum_lower_step (h_le : blocked_le_card) (h_eq : blocked_eq_card_iff) :
+    pattern_selberg_sum_lower := by
+  intro k hk
+  obtain ⟨Q, hQdef⟩ : ∃ Q : ℕ, Q = k.factorial := ⟨_, rfl⟩
+  have hQ : 0 < Q := by rw [hQdef]; exact Nat.factorial_pos k
+  have hQR : (1 : ℝ) ≤ Q := by exact_mod_cast hQ
+  have hkR : (1 : ℝ) ≤ k := by exact_mod_cast hk
+  have hkQ : (0 : ℝ) < 4 * k * Q := by nlinarith
+  refine ⟨1 / (4 * k * Q : ℝ) ^ k, (Q : ℝ) ^ (4 * k), div_pos one_pos (pow_pos hkQ k),
+    one_le_pow₀ hQR, ?_⟩
+  intro L hL hLk z y hy hyz
+  have hy1 : (1 : ℝ) ≤ y := le_trans (one_le_pow₀ hQR) hy
+  have hy0 : (0 : ℝ) < y := by linarith
+  -- the sizes
+  obtain ⟨M, hM⟩ : ∃ M : ℕ, M = ⌊Real.sqrt y⌋₊ := ⟨_, rfl⟩
+  obtain ⟨K, hK1, hK2⟩ := exists_root k M hk
+  have hz0 : (0 : ℝ) < z := by
+    by_contra h
+    push Not at h
+    have : (z : ℝ) = 0 := le_antisymm h (Nat.cast_nonneg z)
+    rw [this] at hyz
+    linarith
+  have hMz : M < z := by
+    have h1 : (M : ℝ) ≤ Real.sqrt y := by rw [hM]; exact Nat.floor_le (Real.sqrt_nonneg y)
+    have h2 : Real.sqrt y < z := (Real.sqrt_lt' hz0).mpr hyz
+    exact_mod_cast h1.trans_lt h2
+  -- the wheels larger than `k` below the cut-off
+  obtain ⟨S, hSdef⟩ : ∃ S : Finset ℕ, S = (active_primes z).filter (fun p => k < p) := ⟨_, rfl⟩
+  have hmemS : ∀ {p : ℕ}, p ∈ S ↔ p.Prime ∧ p < z ∧ k < p := by
+    intro p
+    rw [hSdef]
+    unfold active_primes
+    simp only [Finset.mem_filter, Finset.mem_range]
+    tauto
+  have hcop : ∀ ℓ ∈ L, Nat.Coprime ℓ.1 ℓ.2 := fun ℓ hℓ => (hL ℓ hℓ).2
+  have hρk : ∀ p ∈ S, blocked_count L p ≤ k := by
+    intro p hp
+    have := h_le L p (hmemS.mp hp).1 hcop
+    unfold blocked_count
+    omega
+  -- the actual sum equals the sum over `S`
+  have hsub : pattern_wheels L z ⊆ S := by
+    intro p hp
+    obtain ⟨h1, h2, h3, _⟩ := mem_pattern_wheels.mp hp
+    exact hmemS.mpr ⟨h1, h2, by omega⟩
+  have hzero : ∀ p ∈ S, p ∉ pattern_wheels L z → selberg_term L p = 0 := by
+    intro p hp hpn
+    obtain ⟨h1, h2, h3⟩ := hmemS.mp hp
+    have h0 : blocked_count L p = 0 := by
+      by_contra h
+      exact hpn (mem_pattern_wheels.mpr ⟨h1, h2, by omega, Nat.pos_of_ne_zero h⟩)
+    unfold selberg_term
+    rw [h0]
+    simp
+  have hG : pattern_selberg_sum L z y = weighted_set_sum (selberg_term L) S M := by
+    rw [pattern_selberg_sum_eq L z y hy0.le, ← hM]
+    exact weighted_set_sum_subset hsub hzero M
+  -- the weights on `S`
+  have hw : ∀ p ∈ S, 0 < p ∧ 0 ≤ selberg_term L p ∧ selberg_term L p ≤ selberg_term_bound k p := by
+    intro p hp
+    obtain ⟨h1, _, h3⟩ := hmemS.mp hp
+    have hr := hρk p hp
+    have hpR : (k : ℝ) < p := by exact_mod_cast h3
+    have hrR : (blocked_count L p : ℝ) ≤ k := by exact_mod_cast hr
+    have hr0 : (0 : ℝ) ≤ blocked_count L p := Nat.cast_nonneg _
+    refine ⟨h1.pos, ?_, ?_⟩
+    · unfold selberg_term
+      exact div_nonneg hr0 (by linarith)
+    · unfold selberg_term selberg_term_bound
+      rw [div_le_div_iff₀ (by linarith) (by linarith)]
+      nlinarith
+  have hrep := weighted_set_sum_replace (selberg_term L) (selberg_term_bound k) S hw M
+  have hsmooth := smooth_sum_le_weighted_set_sum k S (fun p hp => ⟨(hmemS.mp hp).1, (hmemS.mp hp).2.2⟩) M
+  have hpow := pow_sum_le Q K k
+  -- the numbers with remainder 1 up to `K^k` are built from `S`
+  have hsm := one_mod_sum_le_smooth_sum (S := S) hQdef hK1 hMz hmemS
+  -- the logarithm part
+  have hLpow := log_pow_le_one_mod_sum (K := K) hk hQ hy hy0 hM hK2
   -- the bad factor
-  have hratio : ∀ p ∈ S, 1 + kw k p = (1 + gw L p) * (((p : ℝ) - blocked_count L p) /
+  have hratio : ∀ p ∈ S, 1 + selberg_term_bound k p = (1 + selberg_term L p) * (((p : ℝ) - blocked_count L p) /
       ((p : ℝ) - k)) := by
     intro p hp
     have hpR : (k : ℝ) < p := by exact_mod_cast (hmemS.mp hp).2.2
     have hrR : (blocked_count L p : ℝ) ≤ k := by exact_mod_cast hρk p hp
-    unfold gw kw
+    unfold selberg_term selberg_term_bound
     have h1 : (p : ℝ) - k ≠ 0 := by linarith
     have h2 : (p : ℝ) - blocked_count L p ≠ 0 := by linarith
     first | (field_simp; ring) | field_simp
-  have hprodeq : ∏ p ∈ S, (1 + kw k p) =
-      (∏ p ∈ S, (1 + gw L p)) * ∏ p ∈ S, (((p : ℝ) - blocked_count L p) / ((p : ℝ) - k)) := by
+  have hprodeq : ∏ p ∈ S, (1 + selberg_term_bound k p) =
+      (∏ p ∈ S, (1 + selberg_term L p)) * ∏ p ∈ S, (((p : ℝ) - blocked_count L p) / ((p : ℝ) - k)) := by
     rw [← Finset.prod_mul_distrib]
     exact Finset.prod_congr rfl hratio
-  have hfac_one : ∀ p, p.Prime → k < p →
-      1 ≤ ((p : ℝ) - blocked_count L p) / ((p : ℝ) - k) := by
-    intro p hp hpk
-    have hpR : (k : ℝ) < p := by exact_mod_cast hpk
-    have hrR : (blocked_count L p : ℝ) ≤ k := by
-      have := h_le L p hp hcop
-      unfold blocked_count
-      rw [← hLk]
-      exact_mod_cast this
-    rw [le_div_iff₀ (by linarith)]
-    linarith
-  have hbad : ∏ p ∈ S, (((p : ℝ) - blocked_count L p) / ((p : ℝ) - k)) ≤ bad_factor L := by
-    have hfilt : ∏ p ∈ S.filter (fun p => blocked_count L p ≠ k),
-        (((p : ℝ) - blocked_count L p) / ((p : ℝ) - k)) =
-        ∏ p ∈ S, (((p : ℝ) - blocked_count L p) / ((p : ℝ) - k)) := by
-      apply Finset.prod_filter_of_ne
-      intro p _ hne hk'
-      apply hne
-      rw [hk']
-      have hpR : (k : ℝ) < p := by exact_mod_cast (hmemS.mp ‹p ∈ S›).2.2
-      exact div_self (by linarith)
-    rw [← hfilt]
-    unfold bad_factor
-    rw [hLk]
-    apply Finset.prod_le_prod_of_subset_of_one_le₀
-    · intro p hp
-      obtain ⟨hpS, hne⟩ := Finset.mem_filter.mp hp
-      obtain ⟨h1, _, h3⟩ := hmemS.mp hpS
-      rw [Finset.mem_filter, Nat.mem_primeFactors]
-      refine ⟨⟨h1, ?_, Int.natAbs_ne_zero.mpr (bad_product_ne_zero hL)⟩, h3⟩
-      have hd : (p : ℤ) ∣ bad_product L := by
-        by_contra hnd
-        apply hne
-        have := (h_eq L p h1 hcop).mpr hnd
-        unfold blocked_count
-        rw [this, hLk]
-      exact Int.natCast_dvd.mp hd
-    · intro p hp
-      have := hfac_one p (hmemS.mp (Finset.mem_filter.mp hp).1).1
-        (hmemS.mp (Finset.mem_filter.mp hp).1).2.2
-      linarith
-    · intro p hp _
-      obtain ⟨hp1, hp2⟩ := Finset.mem_filter.mp hp
-      exact hfac_one p (Nat.prime_of_mem_primeFactors hp1) hp2
+  -- the bad factor bounds the product of the ratios
+  have hbad := wheel_ratio_prod_le_bad_factor h_le h_eq hL hLk hmemS
   -- putting it together
-  have hPg : 0 < ∏ p ∈ S, (1 + gw L p) :=
+  have hPg : 0 < ∏ p ∈ S, (1 + selberg_term L p) :=
     Finset.prod_pos (fun p hp => by linarith [(hw p hp).2.1])
-  have hGg0 : 0 ≤ setSumW (gw L) S M := setSumW_nonneg (fun p hp => (hw p hp).2.1) M
-  have hkey : setSumW (kw k) S M ≤
-      (∏ p ∈ S, (((p : ℝ) - blocked_count L p) / ((p : ℝ) - k))) * setSumW (gw L) S M := by
+  have hGg0 : 0 ≤ weighted_set_sum (selberg_term L) S M := weighted_set_sum_nonneg (fun p hp => (hw p hp).2.1) M
+  have hkey : weighted_set_sum (selberg_term_bound k) S M ≤
+      (∏ p ∈ S, (((p : ℝ) - blocked_count L p) / ((p : ℝ) - k))) * weighted_set_sum (selberg_term L) S M := by
     rw [hprodeq] at hrep
-    have h' : (∏ p ∈ S, (1 + gw L p)) * setSumW (kw k) S M ≤
-        (∏ p ∈ S, (1 + gw L p)) * ((∏ p ∈ S, (((p : ℝ) - blocked_count L p) /
-          ((p : ℝ) - k))) * setSumW (gw L) S M) := by
-      calc (∏ p ∈ S, (1 + gw L p)) * setSumW (kw k) S M ≤ _ := hrep
+    have h' : (∏ p ∈ S, (1 + selberg_term L p)) * weighted_set_sum (selberg_term_bound k) S M ≤
+        (∏ p ∈ S, (1 + selberg_term L p)) * ((∏ p ∈ S, (((p : ℝ) - blocked_count L p) /
+          ((p : ℝ) - k))) * weighted_set_sum (selberg_term L) S M) := by
+      calc (∏ p ∈ S, (1 + selberg_term L p)) * weighted_set_sum (selberg_term_bound k) S M ≤ _ := hrep
         _ = _ := by ring
     exact le_of_mul_le_mul_left h' hPg
   have hbadG : (∏ p ∈ S, (((p : ℝ) - blocked_count L p) / ((p : ℝ) - k))) *
-      setSumW (gw L) S M ≤ bad_factor L * setSumW (gw L) S M :=
+      weighted_set_sum (selberg_term L) S M ≤ bad_factor L * weighted_set_sum (selberg_term L) S M :=
     mul_le_mul_of_nonneg_right hbad hGg0
   rw [hG]
   calc 1 / (4 * k * Q : ℝ) ^ k * Real.log y ^ k = (Real.log y / (4 * k * Q)) ^ k := by
@@ -1246,8 +1335,8 @@ theorem pattern_selberg_sum_lower_step (h_le : blocked_le_card) (h_eq : blocked_
         ring
     _ ≤ (∑ a ∈ oneMod Q K, (1 : ℝ) / a) ^ k := hLpow
     _ ≤ ∑ n ∈ oneMod Q (K ^ k), (k : ℝ) ^ ArithmeticFunction.cardFactors n / n := hpow
-    _ ≤ smoothSumK k S M := hsm
-    _ ≤ setSumW (kw k) S M := hsmooth
+    _ ≤ smooth_sum k S M := hsm
+    _ ≤ weighted_set_sum (selberg_term_bound k) S M := hsmooth
     _ ≤ _ := hkey
     _ ≤ _ := hbadG
 
@@ -1258,10 +1347,13 @@ count over the prime. -/
 noncomputable def pattern_nu (L : Finset (ℕ × ℕ)) : ArithmeticFunction ℝ :=
   ArithmeticFunction.prodPrimeFactors (fun p => (blocked_count L p : ℝ) / p)
 
+/-- **Routine.** The share of a divisor is the product over its prime factors of (blocked
+count)/prime. -/
 theorem pattern_nu_apply (L : Finset (ℕ × ℕ)) {d : ℕ} (hd : d ≠ 0) :
     pattern_nu L d = ∏ p ∈ d.primeFactors, (blocked_count L p : ℝ) / p :=
   ArithmeticFunction.prodPrimeFactors_apply hd
 
+/-- **Routine.** The share of a prime is its blocked count over itself. -/
 theorem pattern_nu_prime (L : Finset (ℕ × ℕ)) {p : ℕ} (hp : p.Prime) :
     pattern_nu L p = (blocked_count L p : ℝ) / p := by
   rw [pattern_nu_apply L hp.ne_zero, hp.primeFactors, Finset.prod_singleton]
@@ -1293,6 +1385,7 @@ noncomputable def pattern_sieve (L : Finset (ℕ × ℕ)) (N z : ℕ) (y : ℝ) 
   level := y
   one_le_level := hy
 
+/-- **Routine.** The product of the forms increases with the position. -/
 theorem pattern_value_lt {L : Finset (ℕ × ℕ)} (hne : L.Nonempty) (hL : primitive_forms L)
     {m m' : ℕ} (hm : 1 ≤ m) (h : m < m') : pattern_value L m < pattern_value L m' := by
   unfold pattern_value
@@ -1306,6 +1399,7 @@ theorem pattern_value_lt {L : Finset (ℕ × ℕ)} (hne : L.Nonempty) (hL : prim
     have : ℓ.1 * m < ℓ.1 * m' := Nat.mul_lt_mul_of_pos_left h (by omega)
     omega
 
+/-- **Routine.** Different positions give different products. -/
 theorem pattern_value_injOn {L : Finset (ℕ × ℕ)} (hne : L.Nonempty) (hL : primitive_forms L)
     (N : ℕ) : Set.InjOn (pattern_value L) (Finset.Ioc 0 N : Set ℕ) := by
   intro a ha b hb h
@@ -1316,6 +1410,7 @@ theorem pattern_value_injOn {L : Finset (ℕ × ℕ)} (hne : L.Nonempty) (hL : p
   · exact hab
   · exact absurd h (pattern_value_lt hne hL (by omega) hab).ne'
 
+/-- **Routine.** Counting the products is counting the positions. -/
 theorem pattern_card_image_filter {L : Finset (ℕ × ℕ)} (hne : L.Nonempty)
     (hL : primitive_forms L) (N : ℕ) (q : ℕ → Prop) [DecidablePred q] :
     (((Finset.Ioc 0 N).image (pattern_value L)).filter q).card =
@@ -1323,6 +1418,7 @@ theorem pattern_card_image_filter {L : Finset (ℕ × ℕ)} (hne : L.Nonempty)
   rw [Finset.filter_image, Finset.card_image_of_injOn]
   exact (pattern_value_injOn hne hL N).mono (Finset.coe_subset.mpr (Finset.filter_subset _ _))
 
+/-- **Routine.** The sieve's sifted sum is the number of survivors. -/
 theorem pattern_sifted_eq {L : Finset (ℕ × ℕ)} (hne : L.Nonempty) (hL : primitive_forms L)
     (N z : ℕ) (y : ℝ) (hy : 1 ≤ y) (hlt : ∀ p ∈ pattern_wheels L z, blocked_count L p < p) :
     BoundingSieve.siftedSum (s := (pattern_sieve L N z y hy hlt).toBoundingSieve) =
@@ -1332,6 +1428,8 @@ theorem pattern_sifted_eq {L : Finset (ℕ × ℕ)} (hne : L.Nonempty) (hL : pri
       if Nat.Coprime (pattern_wheel_product L z) d then (1 : ℝ) else 0) = _
   rw [Finset.sum_boole, pattern_card_image_filter hne hL]
 
+/-- **Routine.** The sieve's multiple count for d is the number of positions where d divides the
+product. -/
 theorem pattern_multSum_eq {L : Finset (ℕ × ℕ)} (hne : L.Nonempty) (hL : primitive_forms L)
     (N z : ℕ) (y : ℝ) (hy : 1 ≤ y) (hlt : ∀ p ∈ pattern_wheels L z, blocked_count L p < p)
     (d : ℕ) :
@@ -1342,6 +1440,8 @@ theorem pattern_multSum_eq {L : Finset (ℕ × ℕ)} (hne : L.Nonempty) (hL : pr
       if d ∣ n then (1 : ℝ) else 0) = _
   rw [Finset.sum_boole, pattern_card_image_filter hne hL]
 
+/-- **Step.** Each error term of the sieve is at most the product of the blocked counts, so at most
+k to the number of prime factors. -/
 theorem pattern_rem_le {L : Finset (ℕ × ℕ)} (hne : L.Nonempty) (hL : primitive_forms L)
     (N z : ℕ) (y : ℝ) (hy : 1 ≤ y) (hlt : ∀ p ∈ pattern_wheels L z, blocked_count L p < p)
     (h_mc : pattern_multiples_count) (h_le : blocked_le_card)
@@ -1377,6 +1477,7 @@ theorem pattern_rem_le {L : Finset (ℕ × ℕ)} (hne : L.Nonempty) (hL : primit
   congr 1
   ring
 
+/-- **Routine.** Selberg's bounding sum for the pattern sieve is Selberg's pattern sum. -/
 theorem pattern_bounding_eq {L : Finset (ℕ × ℕ)} (N z : ℕ) (y : ℝ) (hy : 1 ≤ y)
     (hlt : ∀ p ∈ pattern_wheels L z, blocked_count L p < p) :
     RNS.SelbergBound.bounding_sum (pattern_sieve L N z y hy hlt) = pattern_selberg_sum L z y := by
@@ -1407,6 +1508,9 @@ theorem pattern_bounding_eq {L : Finset (ℕ × ℕ)} (N z : ℕ) (y : ℝ) (hy 
   rw [hg]
   rfl
 
+/-- The claim `pattern_sieve_bound`, from Selberg's bound (`SelbergBound`), the multiples count and
+BadWheels. Roadmap: set up the pattern as a Selberg sieve (shares: blocked count over prime), apply
+Selberg's bound, and bound each error term by 3k to the number of prime factors. -/
 theorem pattern_sieve_bound_step (h_sb : RNS.SelbergBound.selberg_bound)
     (h_mc : pattern_multiples_count) (h_le : blocked_le_card) : pattern_sieve_bound := by
   intro L hne hL N z y hy
@@ -1514,6 +1618,7 @@ theorem pattern_error_le (L : Finset (ℕ × ℕ)) (z t : ℕ) :
         push_cast
         ring
 
+/-- **Routine.** The bad factor is at least 1 (each of its factors is). -/
 theorem bad_factor_one_le {L : Finset (ℕ × ℕ)} (hL : primitive_forms L)
     (h_le : blocked_le_card) : 1 ≤ bad_factor L := by
   unfold bad_factor
@@ -1529,7 +1634,15 @@ theorem bad_factor_one_le {L : Finset (ℕ × ℕ)} (hL : primitive_forms L)
   rw [le_div_iff₀ (by linarith)]
   linarith
 
+-- The proof carries large real expressions through many rewrites; the default heartbeat
+-- limit runs out, so it is raised to 1,000,000.
 set_option maxHeartbeats 1000000 in
+/-- The claim `pattern_count_le`, from the sieve bound and the lower bound for Selberg's sum.
+Roadmap: with m = k + 6 and t the m-th root of N (rounded down), sieve at level t² with cut-off one
+above t²; the main term N over Selberg's sum is at most N × bad factor/(c (log t²)^k), and log t² is at
+least a fixed share of log N; the error sum and the positions below the cut-off are small powers of
+t, a smaller power of N (the exponent m = k + 6 leaves room), so also at most a constant times
+N/(log N)^k. -/
 theorem pattern_count_le_step (h_sieve : pattern_sieve_bound) (h_low : pattern_selberg_sum_lower)
     (h_le : blocked_le_card) : pattern_count_le := by
   intro k hk

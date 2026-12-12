@@ -8,6 +8,8 @@ For a pattern of primitive linear forms (each form a times the position plus b, 
 
 **What it adds:** BrunAnalytic bounds the twins by N over log N to the 3/2, and SelbergTwinRails bounds pairs at a gap by leaving the wheels dividing the gap out of the sieve, which costs a factor of up to the gap over its totient. This node covers every pattern of linear forms at the full conjectured power of the logarithm, and keeps the wheels dividing the gap in the sieve, so a pair at gap h carries only the gap's own correction.
 
+**Key step:** pattern_selberg_sum_lower_step: the numbers leaving remainder 1 on division by k! avoid every wheel up to k, so Selberg's sum over the larger wheels is at least the sum of k^(number of prime factors)/n over those numbers, which is at least (log y/(4k·k!))^k; the bad factor absorbs the wheels whose blocked count is below k.
+
 ## Published sources
 
 Published work this node rests on or relates to; each entry says how.
@@ -29,10 +31,16 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="pattern_multiples_count"></a>
 ### `pattern_multiples_count`
 
+**In plain words:** For any set of prime wheels, the positions 1 to N where the product of the wheels divides the product of the forms number N times (the product of the blocked counts)/(the product of the wheels), give or take at most the product of the blocked counts.
+
 For any set of prime wheels, the positions 1 to N where their product divides the product of the forms number N times the product of their blocked counts over their product, off by at most that product of blocked counts.
 
 ```lean
-/-- **The multiples count.** For any set of prime wheels `D`, the positions `m`
+/-- In plain words: For any set of prime wheels, the positions 1 to N where the product of the
+wheels divides the product of the forms number N times (the product of the blocked counts)/(the
+product of the wheels), give or take at most the product of the blocked counts.
+
+**The multiples count.** For any set of prime wheels `D`, the positions `m`
 from 1 to `N` where the product of `D` divides the product of the forms number
 `N` times the product of the blocked counts over the product of `D`, off by at
 most the product of the blocked counts. -/
@@ -55,10 +63,17 @@ def pattern_multiples_count : Prop :=
 <a id="pattern_sieve_bound"></a>
 ### `pattern_sieve_bound`
 
+**In plain words:** For a nonempty pattern of primitive forms and any level y ≥ 1, the positions 1 to N surviving every pattern wheel below the cut-off number at most N over Selberg's pattern sum, plus a sum over the divisors d of the wheel product up to y of (3k) to the number of prime factors of d, where k is the number of forms.
+
 For a nonempty pattern of primitive forms and any level at least 1, the survivors among the positions 1 to N number at most N over Selberg's pattern sum, plus, over the divisors d of the wheel product up to the level, 3k to the number of prime factors of d (k the number of forms).
 
 ```lean
-/-- **Selberg's bound for the pattern.** For a nonempty pattern of primitive
+/-- In plain words: For a nonempty pattern of primitive forms and any level y ≥ 1, the positions 1
+to N surviving every pattern wheel below the cut-off number at most N over Selberg's pattern
+sum, plus a sum over the divisors d of the wheel product up to y of (3k) to the number of prime
+factors of d, where k is the number of forms.
+
+**Selberg's bound for the pattern.** For a nonempty pattern of primitive
 forms and any level `y` at least 1, the survivors among the positions 1 to `N`
 number at most `N` over Selberg's pattern sum, plus, over the divisors `d` of
 the wheel product up to the level, `3k` to the number of prime factors of `d`
@@ -87,10 +102,17 @@ def pattern_sieve_bound : Prop :=
 <a id="pattern_selberg_sum_lower"></a>
 ### `pattern_selberg_sum_lower`
 
+**In plain words:** For each number of forms k ≥ 1 there are a constant c > 0 and a starting level, depending only on k, such that for every pattern of k primitive forms and every level y from that start up to the square of the cut-off, c × (log y)^k is at most the bad factor times Selberg's pattern sum.
+
 For every number of forms k at least 1 there are a constant c > 0 and a starting level, depending only on k, such that for every pattern of k primitive forms and every level from the start up to the square of the cut-off, c times log^k of the level is at most the bad factor times Selberg's pattern sum.
 
 ```lean
-/-- **The pattern sum grows like log^k of the level.** For every number of
+/-- In plain words: For each number of forms k ≥ 1 there are a constant c > 0 and a starting level,
+depending only on k, such that for every pattern of k primitive forms and every level y from
+that start up to the square of the cut-off, c × (log y)^k is at most the bad factor times
+Selberg's pattern sum.
+
+**The pattern sum grows like log^k of the level.** For every number of
 forms `k ≥ 1` there are a constant `c > 0` and a starting level, depending only
 on `k`, such that for every pattern of `k` primitive forms and every level `y`
 from the start up to (not including) the square of the cut-off `z`, `c` times
@@ -115,10 +137,16 @@ def pattern_selberg_sum_lower : Prop :=
 <a id="pattern_count_le"></a>
 ### `pattern_count_le`
 
+**In plain words:** For each number of forms k ≥ 1 there are a constant and a starting point, depending only on k, such that for every pattern of k primitive forms, the positions up to N where every form is prime number at most the constant × the bad factor × N/(log N)^k.
+
 For every number of forms k at least 1 there are a constant and a start, depending only on k, such that for every pattern of k primitive forms the positions up to N where every form is prime number at most the constant times the bad factor times N / log^k N.
 
 ```lean
-/-- **Every pattern at most its conjectured order.** For every number of forms
+/-- In plain words: For each number of forms k ≥ 1 there are a constant and a starting point,
+depending only on k, such that for every pattern of k primitive forms, the positions up to N
+where every form is prime number at most the constant × the bad factor × N/(log N)^k.
+
+**Every pattern at most its conjectured order.** For every number of forms
 `k ≥ 1` there are a constant and a start, depending only on `k`, such that for
 every pattern of `k` primitive forms and every `N` from the start, the
 positions up to `N` where every form is prime number at most the constant
@@ -139,6 +167,16 @@ def pattern_count_le : Prop :=
 **Rests on:** [`PatternUpperBound.pattern_sieve_bound`](PatternUpperBound.md#pattern_sieve_bound), [`PatternUpperBound.pattern_selberg_sum_lower`](PatternUpperBound.md#pattern_selberg_sum_lower), [`BadWheels.blocked_le_card`](BadWheels.md#blocked_le_card)
 
 **Proof:** `RNS.PatternUpperBound.pattern_count_le_step` in [`RNSSolutions/PatternUpperBound.lean`](../../RNSSolutions/PatternUpperBound.lean)
+
+## History
+
+How this node was found and built, including changes of approach that the final proof does not show.
+
+- 2026-11-08: Plan 19 nodes from Ford's sieve notes, Ch. 1-4
+- 2026-11-15: PatternUpperBound: multiples count, Selberg's bound, the pattern sum from below and the count for any pattern of linear forms (draft)
+- 2026-11-15: PatternUpperBound: cast the wheel product from the naturals, fix from the first build
+- 2026-11-15: PatternUpperBound: empty case, explicit sum in the fiber bound, renamed power bound, real product lemma, more heartbeats for the count, fixes from the second build
+- 2026-11-15: PatternUpperBound, GermainReciprocals, GapPairs (Ford's first-power form): built clean (standard axioms); node list and graph
 
 ## Used by
 
