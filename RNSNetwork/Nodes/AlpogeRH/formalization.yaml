@@ -19,10 +19,12 @@ node:
     out. The proof is not rebuilt in this repository, so nodes that use the
     Riemann hypothesis take this claim as a named hypothesis; the arrow from
     here records which nodes those are.
+  key_step: "Outside source: the claim is Mathlib's RiemannHypothesis word for word, proved in Lean outside this repository; nothing is proved here."
 conclusions:
 - id: riemann_hypothesis
   declaration: RNS.AlpogeRH.riemann_hypothesis
   summary: "Every nontrivial zero of the Riemann zeta function has real part one half (Mathlib's RiemannHypothesis; outside Lean proof by Alpöge, 2026)."
+  plain: "Every nontrivial zero of the Riemann zeta function lies on the line where the real part is one half (taken from Alpöge's outside Lean proof, 2026)."
   imports: []
   imports_status: none
   justifications:
@@ -47,3 +49,9 @@ related:
   note: "von Koch's error term, which the Riemann hypothesis gives"
 - node: PrimeGapCMS
   note: "the explicit prime-gap bound proved from the Riemann hypothesis"
+
+# How the node was found and built (seeded from the commit log, 2026-12-12;
+# add changes of approach and dead ends by hand).
+history:
+  - date: "2026-12-02"
+    note: "AlpogeRH, PrimeGapCMS, BrocardPhases: the Riemann hypothesis as an outside source, the cited prime-gap bound, large-gap windows (draft)"

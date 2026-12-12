@@ -6,6 +6,8 @@
 
 On an odd prime wheel, take an offset pattern whose members sit on different positions of the wheel and multiply a position's distances from all of them. The quadratic character of that product, added around the wheel, has square at most (the number of offsets minus 1) squared times the wheel size: a sum of wheel-size many terms of size 1 cancels down to about the square root of the wheel size. This is Weil's bound (1948) for the curve y² = the product; Stepanov (1969) found an elementary proof with an auxiliary polynomial that vanishes to high order. Cited, not proved in Lean; Stepanov's method is the route to a Lean proof, since it needs no algebraic geometry.
 
+**Key step:** Cited (Weil's bound, with Stepanov's elementary method); recorded as a statement with its source, not proved in Lean here.
+
 ## Published sources
 
 Published work this node rests on or relates to; each entry says how.
@@ -26,10 +28,16 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="weil_pattern_bound"></a>
 ### `weil_pattern_bound`
 
+**In plain words:** On an odd prime wheel, for a pattern whose offsets all sit on different positions, the character sum of the product of distances, squared, is at most (number of offsets − 1)² times the wheel size (cited).
+
 On an odd prime wheel, for a pattern of at least one offset with no two on the same position, the squared character sum of the product of distances is at most (pattern size − 1)² times the wheel size (cited).
 
 ```lean
-/-- **Weil's bound, pattern form** (cited). On an odd prime wheel, for an offset
+/-- In plain words: On an odd prime wheel, for a pattern whose offsets all sit on different
+positions, the character sum of the product of distances, squared, is at most (number of offsets
+− 1)² times the wheel size (cited).
+
+**Weil's bound, pattern form** (cited). On an odd prime wheel, for an offset
 pattern with at least one member and no two members on the same position, the
 square of the character sum of the product of distances is at most (pattern
 size − 1)² times the wheel size. -/
@@ -46,6 +54,12 @@ def weil_pattern_bound : Prop :=
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Justification:** cited — A. Weil, Sur les courbes algébriques et les variétés qui s'en déduisent (1948); elementary proof by S. A. Stepanov (1969), in the form of W. M. Schmidt, Equations over Finite Fields (1976), the bound on the character sum of a polynomial with distinct roots, by the degree minus 1 times the square root of the field size. Not proved in Lean.
+
+## History
+
+How this node was found and built, including changes of approach that the final proof does not show.
+
+- 2026-11-22: UnitSquares24, BrocardWindowLength, QuadraticCharSum, StepanovWeil, HasseCurve, VonKochBound, BirchTateRational; GapConjectures: Brocard from Oppermann (draft)
 
 ## Files
 

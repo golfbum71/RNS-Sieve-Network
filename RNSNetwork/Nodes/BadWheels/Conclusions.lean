@@ -53,23 +53,35 @@ all ordered pairs of distinct forms. -/
 def bad_product (L : Finset (Nat × Nat)) : ℤ :=
   (∏ ℓ ∈ L, (ℓ.1 : ℤ)) * ∏ e ∈ L.offDiag, cross e.1 e.2
 
-/-- **At most one position per form.** -/
+/-- In plain words: For a pattern of linear forms (each a·n + b with a and b sharing no factor), a
+prime wheel blocks at most one position per form.
+
+**At most one position per form.** -/
 def blocked_le_card : Prop :=
   ∀ (L : Finset (Nat × Nat)) (p : Nat), p.Prime → (∀ ℓ ∈ L, Nat.Coprime ℓ.1 ℓ.2) →
     (blocked L p).card ≤ L.card
 
-/-- **Exactly one per form unless the wheel divides the bad product.** -/
+/-- In plain words: A prime wheel blocks exactly one position per form unless it divides the
+pattern's bad product (the leading coefficients times all the cross differences a·b′ − a′·b).
+
+**Exactly one per form unless the wheel divides the bad product.** -/
 def blocked_eq_card_iff : Prop :=
   ∀ (L : Finset (Nat × Nat)) (p : Nat), p.Prime → (∀ ℓ ∈ L, Nat.Coprime ℓ.1 ℓ.2) →
     ((blocked L p).card = L.card ↔ ¬ (p : ℤ) ∣ bad_product L)
 
-/-- **The two columns: the bad wheels are 2 and 3.** The forms `6n + 5` and
+/-- In plain words: For the two columns 6n − 1 and 6n + 1 (written as the forms 6n + 5 and 6n + 7),
+the only wheels that block fewer than two positions are 2 and 3.
+
+**The two columns: the bad wheels are 2 and 3.** The forms `6n + 5` and
 `6n + 7` block fewer than two positions on a prime wheel exactly when the
 wheel is 2 or 3. -/
 def twin_columns_bad_wheels : Prop :=
   ∀ p : Nat, p.Prime → ((blocked {(6, 5), (6, 7)} p).card < 2 ↔ p = 2 ∨ p = 3)
 
-/-- **Ford's Lemma 7.7.** If at the position `n` each form `ℓ` is divisible by
+/-- In plain words: If at one position you pick a divisor of each form, and each divisor shares no
+factor with the bad product, then any two of those divisors share no factor (Ford, Lemma 7.7).
+
+**Ford's Lemma 7.7.** If at the position `n` each form `ℓ` is divisible by
 `d ℓ`, and each `d ℓ` shares no factor with the bad product, then the `d ℓ`
 of different forms share no factor. -/
 def divisors_pairwise_coprime : Prop :=

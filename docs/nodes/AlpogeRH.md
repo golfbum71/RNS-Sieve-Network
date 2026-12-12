@@ -6,6 +6,8 @@
 
 Every nontrivial zero of the Riemann zeta function has real part one half, in Mathlib's wording (RiemannHypothesis). Levent Alpöge released a Lean proof on 2026-11-20, about 17 million lines depending only on Mathlib, found working with Anthropic's Claude; on 2026-11-21 the Lean FRO and the Mathlib Initiative certified in a joint statement that both the statement and the proof are correct. A human-readable account is still being worked out. The proof is not rebuilt in this repository, so nodes that use the Riemann hypothesis take this claim as a named hypothesis; the arrow from here records which nodes those are.
 
+**Key step:** Outside source: the claim is Mathlib's RiemannHypothesis word for word, proved in Lean outside this repository; nothing is proved here.
+
 ## Published sources
 
 Published work this node rests on or relates to; each entry says how.
@@ -26,10 +28,15 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="riemann_hypothesis"></a>
 ### `riemann_hypothesis`
 
+**In plain words:** Every nontrivial zero of the Riemann zeta function lies on the line where the real part is one half (taken from Alpöge's outside Lean proof, 2026).
+
 Every nontrivial zero of the Riemann zeta function has real part one half (Mathlib's RiemannHypothesis; outside Lean proof by Alpöge, 2026).
 
 ```lean
-/-- **The Riemann hypothesis**, as stated in Mathlib (outside proof: Alpöge,
+/-- In plain words: Every nontrivial zero of the Riemann zeta function lies on the line where the
+real part is one half (taken from Alpöge's outside Lean proof, 2026).
+
+**The Riemann hypothesis**, as stated in Mathlib (outside proof: Alpöge,
 2026). -/
 def riemann_hypothesis : Prop := RiemannHypothesis
 ```
@@ -37,6 +44,12 @@ def riemann_hypothesis : Prop := RiemannHypothesis
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `None` in [`None`](../../None)
+
+## History
+
+How this node was found and built, including changes of approach that the final proof does not show.
+
+- 2026-12-02: AlpogeRH, PrimeGapCMS, BrocardPhases: the Riemann hypothesis as an outside source, the cited prime-gap bound, large-gap windows (draft)
 
 ## Used by
 

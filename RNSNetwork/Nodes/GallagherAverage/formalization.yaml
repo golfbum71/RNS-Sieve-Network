@@ -12,11 +12,13 @@ node:
   description: Averaged over all patterns of k distinct offsets from 1 to h, the Hardy-Littlewood constant
     (the product of every wheel's correction factor) tends to 1 as h grows, so on average the wheels block
     as if independently. Gallagher's theorem, cited.
+  key_step: "Cited from Gallagher; recorded as a statement with its source, not proved in Lean here."
 conclusions:
 - id: singular_series_average_one
   declaration: RNS.GallagherAverage.singular_series_average_one
   summary: For each number of offsets, the average Hardy-Littlewood constant over offset sets from 1 to h
     tends to 1 as h grows (cited).
+  plain: "For any fixed number of offsets, the Hardy-Littlewood constant averaged over all offset sets from 1 to h gets closer and closer to 1 as h grows (cited)."
   imports: []
   imports_status: none
   justifications:
@@ -38,3 +40,9 @@ sources:
 related:
 - node: SingularSeries
   note: "defines the Hardy-Littlewood constant whose average over patterns this node says is 1"
+
+# How the node was found and built (seeded from the commit log, 2026-12-12;
+# add changes of approach and dead ends by hand).
+history:
+  - date: "2026-11-05"
+    note: "Cite MenonIdentity and GallagherAverage; add LongGaps outside-source node"

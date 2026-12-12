@@ -8,6 +8,8 @@ The numbers up to x whose prime factors are all wheels up to y. Rankin's bound: 
 
 **What it adds:** ShareBounds expands the reciprocal of the survivor share over the numbers built from the wheels (the alpha = 1 case); this node bounds how many such numbers lie below x, from above (Rankin) and below, and gives their recurrence.
 
+**Key step:** sum_le_prod: every number built from the wheels splits uniquely into a power of the new wheel times a number built from the old ones, so the sum of n^(−α) is at most the geometric series in p^(−α) times the old sum; that is the product formula.
+
 ## Published sources
 
 Published work this node rests on or relates to; each entry says how.
@@ -26,10 +28,16 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="rankin_upper"></a>
 ### `rankin_upper`
 
+**In plain words:** For any prime wheels and any positive α, the numbers up to x built only from those wheels number at most x^α times the product over the wheels of 1/(1 − wheel^(−α)) (Rankin's trick).
+
 The smooth numbers up to x are at most x to the alpha times the product over the wheels of one over one minus the wheel to the minus alpha, for every positive alpha.
 
 ```lean
-/-- **Rankin's bound.** -/
+/-- In plain words: For any prime wheels and any positive α, the numbers up to x built only from
+those wheels number at most x^α times the product over the wheels of 1/(1 − wheel^(−α))
+(Rankin's trick).
+
+**Rankin's bound.** -/
 def rankin_upper : Prop :=
   ∀ (W : Finset Nat) (x : Nat) (α : ℝ), (∀ p ∈ W, p.Prime) → 0 < α →
     ((smooth_upto W x).card : ℝ) ≤ (x : ℝ) ^ α * ∏ p ∈ W, (1 - (p : ℝ) ^ (-α))⁻¹
@@ -46,10 +54,15 @@ def rankin_upper : Prop :=
 <a id="smooth_count_lower"></a>
 ### `smooth_count_lower`
 
+**In plain words:** If every wheel is at most y and y^u is at most x, then there are at least as many numbers up to x built only from the wheels as there are sets of at most u wheels.
+
 If every wheel is at most y and y to the u is at most x, there are at least as many smooth numbers up to x as sets of at most u wheels.
 
 ```lean
-/-- **The lower bound from products of distinct wheels.** If every wheel is at
+/-- In plain words: If every wheel is at most y and y^u is at most x, then there are at least as
+many numbers up to x built only from the wheels as there are sets of at most u wheels.
+
+**The lower bound from products of distinct wheels.** If every wheel is at
 most `y` (with `y ≥ 1`) and `y ^ u ≤ x`, the smooth numbers up to `x` are at
 least the number of sets of at most `u` wheels. -/
 def smooth_count_lower : Prop :=
@@ -68,10 +81,15 @@ def smooth_count_lower : Prop :=
 <a id="smooth_buchstab"></a>
 ### `smooth_buchstab`
 
+**In plain words:** Adding one more prime wheel p adds exactly the numbers built from the enlarged set of wheels up to x divided by p.
+
 Adding a wheel p adds the smooth numbers (for the enlarged set) up to x divided by p.
 
 ```lean
-/-- **The Buchstab-type recurrence.** For a prime `p` not in `W`, the smooth
+/-- In plain words: Adding one more prime wheel p adds exactly the numbers built from the enlarged
+set of wheels up to x divided by p.
+
+**The Buchstab-type recurrence.** For a prime `p` not in `W`, the smooth
 numbers for `W` and `p` up to `x` are the smooth numbers for `W` up to `x`
 plus the smooth numbers for `W` and `p` up to `x / p`. -/
 def smooth_buchstab : Prop :=
@@ -87,6 +105,13 @@ def smooth_buchstab : Prop :=
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.SmoothNumbers.smooth_buchstab_holds` in [`RNSSolutions/SmoothNumbers.lean`](../../RNSSolutions/SmoothNumbers.lean)
+
+## History
+
+How this node was found and built, including changes of approach that the final proof does not show.
+
+- 2026-11-08: Plan 11 nodes from Ford Ch. 5-9 and other sieve lecture notes
+- 2026-11-08: SmoothNumbers: Rankin's bound, lower bound, recurrence (draft)
 
 ## Files
 

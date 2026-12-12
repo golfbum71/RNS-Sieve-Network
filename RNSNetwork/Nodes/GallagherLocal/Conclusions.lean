@@ -39,7 +39,10 @@ open Filter Topology
 noncomputable def one_wheel_factor (p : Nat) (T : Finset Nat) : ℝ :=
   (1 - (w T p : ℝ) / (p : ℝ)) / (1 - 1 / (p : ℝ)) ^ T.card
 
-/-- **One wheel's correction averages to 1.** For a prime wheel `p` and
+/-- In plain words: For a single prime wheel, the correction factor of a pattern, averaged over all
+sets of k offsets below h, gets closer and closer to 1 as h grows.
+
+**One wheel's correction averages to 1.** For a prime wheel `p` and
 `k ≥ 1`, the average of the correction factor over the sets of `k` offsets
 below `h` tends to 1 as `h` tends to infinity. -/
 def one_wheel_average : Prop :=

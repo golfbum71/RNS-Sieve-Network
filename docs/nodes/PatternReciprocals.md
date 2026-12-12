@@ -8,6 +8,8 @@ For every pattern of two or more offsets, the reciprocals of the positions where
 
 **What it adds:** BrunTheorem covers twins only, from BrunAnalytic's bound with the logarithm to the power 3/2. This node covers every pattern of two or more, and its general fact can be reused for any count bound of the same shape (GermainReciprocals uses it).
 
+**Key step:** block_le_tail: split the positions into stretches from 2^k to 2^(k+1); each adds at most (count up to 2^(k+1)) / 2^k, which the count bound makes at most a constant over (k + 1)², and those add up to a finite total.
+
 ## Published sources
 
 Published work this node rests on or relates to; each entry says how.
@@ -27,10 +29,16 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="summable_of_count_bound"></a>
 ### `summable_of_count_bound`
 
+**In plain words:** If, from some point on, the positions up to N with some property number at most a constant times N divided by (log N)², then adding up 1 over each such position gives a finite total.
+
 If, from some start on, the positions with a property up to N number at most a constant times N / log^2 N, then the reciprocals of those positions add up to a finite total.
 
 ```lean
-/-- **The general fact.** If, from some start on, the positions with `P` up to
+/-- In plain words: If, from some point on, the positions up to N with some property number at most
+a constant times N divided by (log N)², then adding up 1 over each such position gives a finite
+total.
+
+**The general fact.** If, from some start on, the positions with `P` up to
 `N` number at most a constant times `N` over log² N, then the reciprocals of
 the positions with `P` add up to a finite total. -/
 def summable_of_count_bound : Prop :=
@@ -51,10 +59,16 @@ def summable_of_count_bound : Prop :=
 <a id="pattern_count_bound"></a>
 ### `pattern_count_bound`
 
+**In plain words:** For any pattern of two or more offsets, the positions up to N where the whole pattern is prime number at most a constant (depending on the pattern) times N divided by (log N)², from some point on.
+
 For every pattern of two or more offsets, the positions up to N fitting it number at most a constant (depending on the pattern) times N / log^2 N from some start on.
 
 ```lean
-/-- **Patterns of two or more.** For every pattern with at least two offsets,
+/-- In plain words: For any pattern of two or more offsets, the positions up to N where the whole
+pattern is prime number at most a constant (depending on the pattern) times N divided by (log
+N)², from some point on.
+
+**Patterns of two or more.** For every pattern with at least two offsets,
 the positions fitting it, up to `N`, number at most a constant (depending on
 the pattern) times N / log² N from some start on. -/
 def pattern_count_bound : Prop :=
@@ -75,10 +89,15 @@ def pattern_count_bound : Prop :=
 <a id="pattern_reciprocal_summable"></a>
 ### `pattern_reciprocal_summable`
 
+**In plain words:** For any pattern of two or more offsets, adding up 1 over each position where the whole pattern is prime gives a finite total.
+
 For every pattern of two or more offsets, the reciprocals of the positions fitting it add up to a finite total.
 
 ```lean
-/-- **Reciprocal sums converge for every pattern of two or more.** For every
+/-- In plain words: For any pattern of two or more offsets, adding up 1 over each position where the
+whole pattern is prime gives a finite total.
+
+**Reciprocal sums converge for every pattern of two or more.** For every
 pattern with at least two offsets, the reciprocals of the positions fitting it
 add up to a finite total. -/
 def pattern_reciprocal_summable : Prop :=
@@ -93,6 +112,15 @@ def pattern_reciprocal_summable : Prop :=
 **Rests on:** [`PatternReciprocals.summable_of_count_bound`](PatternReciprocals.md#summable_of_count_bound), [`PatternReciprocals.pattern_count_bound`](PatternReciprocals.md#pattern_count_bound)
 
 **Proof:** `RNS.PatternReciprocals.pattern_reciprocal_summable_step` in [`RNSSolutions/PatternReciprocals.lean`](../../RNSSolutions/PatternReciprocals.lean)
+
+## History
+
+How this node was found and built, including changes of approach that the final proof does not show.
+
+- 2026-11-08: Plan 19 nodes from Ford's sieve notes, Ch. 1-4
+- 2026-11-15: PatternReciprocals: general reciprocal-sum fact, every pattern of two or more from GapPairs (draft)
+- 2026-11-15: PatternReciprocals: reduce the moved position before omega, fix from the first build
+- 2026-11-15: PatternReciprocals: every pattern of two or more, from GapPairs, built clean (standard axioms)
 
 ## Used by
 

@@ -6,6 +6,8 @@
 
 Terras (1976), the first major paper on the Collatz map, read with the one-digit step of CollatzHub. The coefficient stopping time of a number is the first step where the growth factor (3 to the number of odd steps, over 2 to the number of steps) falls below 1. Stated here: every pattern of odd and even steps is taken by some ending below the matching power of 2 (the existence half of Terras's Theorem 1.2); a step count is a coefficient stopping time exactly when the largest power of 3 not above 2^k is above 2^(k-1), so the counts 3, 6, 9, 11, 14, ... never occur (Theorem 2.1 and Corollary 2.5); the coefficient stopping time is fixed on each residue class modulo 2^k (Proposition 1.6); and it never comes after the stopping time (Proposition 1.8). Also the finite-block law for paradoxical sequences (Rozier and Terracol): along a residue class modulo 2^j, a pattern whose growth factor is below 1 returns to its start only on an initial block of the class, set by the gap 2^j - 3^u. Terras's conjecture that the two stopping times agree from 2 on is stated and never claimed.
 
+**Key step:** shape_realized_step: build the starting number one bit at a time; adding 2^n does not change the first n steps (ending_decides) and flips step n (fork_rules), so any next step can be chosen.
+
 ## Published sources
 
 Published work this node rests on or relates to; each entry says how.
@@ -25,10 +27,15 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="shape_realized"></a>
 ### `shape_realized`
 
+**In plain words:** Every pattern of odd and even Collatz steps of length n is followed by some starting number below 2^n (the existence half of Terras's Theorem 1.2).
+
 Every pattern of odd and even steps of length n is taken by some number below 2^n (the existence half of Terras's Theorem 1.2).
 
 ```lean
-/-- **Every shape has an ending** (the existence half of Terras's Theorem 1.2).
+/-- In plain words: Every pattern of odd and even Collatz steps of length n is followed by some
+starting number below 2^n (the existence half of Terras's Theorem 1.2).
+
+**Every shape has an ending** (the existence half of Terras's Theorem 1.2).
 For any choice of odd and even steps and any length `n`, some number below `2^n`
 takes exactly those first `n` steps. -/
 def shape_realized : Prop :=
@@ -47,10 +54,16 @@ def shape_realized : Prop :=
 <a id="terras_values"></a>
 ### `terras_values`
 
+**In plain words:** A step count k is the coefficient stopping time of some number exactly when k is 1, or the largest power of 3 not above 2^k is bigger than 2^(k−1) (Terras, Theorem 2.1 and Corollary 2.5).
+
 A step count k is a coefficient stopping time exactly when k is 1 or the largest power of 3 not above 2^k is above 2^(k-1) (Terras, Theorem 2.1 and Corollary 2.5).
 
 ```lean
-/-- **The values of the coefficient stopping time** (Terras, Theorem 2.1 and
+/-- In plain words: A step count k is the coefficient stopping time of some number exactly when k is
+1, or the largest power of 3 not above 2^k is bigger than 2^(k−1) (Terras, Theorem 2.1 and
+Corollary 2.5).
+
+**The values of the coefficient stopping time** (Terras, Theorem 2.1 and
 Corollary 2.5). A step count `k` is the coefficient stopping time of some
 number exactly when Terras's test holds. The counts that fail start
 3, 6, 9, 11, 14, 17, 19, 22, ... (Terras's Table B). -/
@@ -70,10 +83,16 @@ def terras_values : Prop :=
 <a id="coeff_stop_coset"></a>
 ### `coeff_stop_coset`
 
+**In plain words:** If k is the coefficient stopping time of a number, it is also the coefficient stopping time of every number with the same remainder on division by 2^k (Terras, Proposition 1.6).
+
 If k is the coefficient stopping time of x, it is also that of every number with the same remainder on division by 2^k (Terras, Proposition 1.6).
 
 ```lean
-/-- **Fixed on the residue class** (Terras, Proposition 1.6). If `k` is the
+/-- In plain words: If k is the coefficient stopping time of a number, it is also the coefficient
+stopping time of every number with the same remainder on division by 2^k (Terras, Proposition
+1.6).
+
+**Fixed on the residue class** (Terras, Proposition 1.6). If `k` is the
 coefficient stopping time of `x`, it is also the coefficient stopping time of every
 number with the same remainder on division by `2^k`. -/
 def coeff_stop_coset : Prop :=
@@ -91,10 +110,15 @@ def coeff_stop_coset : Prop :=
 <a id="coeff_stop_le_stop"></a>
 ### `coeff_stop_le_stop`
 
+**In plain words:** The coefficient stopping time never comes after the stopping time (Terras, Proposition 1.8).
+
 The coefficient stopping time never comes after the stopping time (Terras, Proposition 1.8).
 
 ```lean
-/-- **The coefficient stopping time comes first** (Terras, Proposition 1.8). -/
+/-- In plain words: The coefficient stopping time never comes after the stopping time (Terras,
+Proposition 1.8).
+
+**The coefficient stopping time comes first** (Terras, Proposition 1.8). -/
 def coeff_stop_le_stop : Prop :=
   ∀ x j k : Nat, IsCoeffStop x j → IsStop x k → j ≤ k
 ```
@@ -111,10 +135,16 @@ def coeff_stop_le_stop : Prop :=
 <a id="paradox_block"></a>
 ### `paradox_block`
 
+**In plain words:** Along a residue class modulo 2^j whose step pattern shrinks (3^(odd steps) below 2^j), the members that come back up to at least their start after j steps are exactly an initial block of the class, so there are only finitely many.
+
 Along a residue class modulo 2^j, a pattern whose growth factor is below 1 comes back up to its start exactly on an initial block of the class: member t qualifies when r + (2^j - 3^u) t is at most where r lands, so there are finitely many.
 
 ```lean
-/-- **The finite-block law for paradoxical sequences.** Fix an ending `r` and a
+/-- In plain words: Along a residue class modulo 2^j whose step pattern shrinks (3^(odd steps) below
+2^j), the members that come back up to at least their start after j steps are exactly an initial
+block of the class, so there are only finitely many.
+
+**The finite-block law for paradoxical sequences.** Fix an ending `r` and a
 length `j` whose growth factor `3^(odd steps) / 2^j` is below 1. Every number
 `r + 2^j · t` takes the same `j` steps (the carry law), and it comes back up to or
 above its start after those steps exactly when `r + (2^j - 3^(odd steps)) · t` is
@@ -153,6 +183,15 @@ no coefficient stopping time there is no stopping time either. Open. -/
 def terras_coefficient_conjecture : Prop :=
   ∀ x k : Nat, 2 ≤ x → IsCoeffStop x k → syr^[k] x < x
 ```
+
+## History
+
+How this node was found and built, including changes of approach that the final proof does not show.
+
+- 2026-11-29: TerrasStoppingTime: Terras (1976) values, coset, ordering; conjecture stated (draft)
+- 2026-11-29: TerrasStoppingTime: four claims built clean (standard axioms); if_pos/if_neg replaced as the linter asks
+- 2026-11-29: TerrasStoppingTime: finite-block law for paradoxical sequences (draft); notes section 40, the two climbs
+- 2026-11-29: TerrasStoppingTime: finite-block law built clean (standard axioms)
 
 ## Files
 

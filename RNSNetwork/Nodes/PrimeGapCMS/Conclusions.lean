@@ -20,7 +20,10 @@ Metadata: `formalization.yaml`.
 
 namespace RNS.PrimeGapCMS
 
-/-- **A prime in every window of length 22/25 √x log x** (cited). If the
+/-- In plain words: If the Riemann hypothesis is true, then from 4 on there is always a prime
+between x and x plus 22/25 of the square root of x times log x (cited).
+
+**A prime in every window of length 22/25 √x log x** (cited). If the
 Riemann hypothesis holds, every `x` from 4 on has a prime `q` with
 `x ≤ q ≤ x + 22/25 · √x · log x`. -/
 def cms_prime_gap : Prop :=

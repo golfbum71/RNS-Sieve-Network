@@ -12,11 +12,13 @@ node:
   description: For prime wheels, add up over the survivors of one cycle the greatest common divisor of
     (the survivor minus one) with the cycle length; the total is the number of survivors times two to
     the number of wheels. Menon's identity for a squarefree modulus, proved.
+  key_step: "count_one_mod: for each divisor d of the cycle, the survivors leaving remainder 1 on division by d number φ(cycle/d); writing gcd(k − 1, cycle) as the sum of φ(d) over the divisors d of it and swapping the sums, every one of the 2^(number of wheels) divisors contributes the same total φ(cycle)."
 conclusions:
 - id: menon_wheel_sum
   declaration: RNS.MenonIdentity.menon_wheel_sum
   summary: Over the survivors of one cycle, the gcds of (survivor minus one) with the cycle length add up
     to the survivor count times two to the number of wheels.
+  plain: "Over the survivors of one cycle, adding up the greatest common factor of (survivor − 1) with the cycle length gives the number of survivors times two to the number of wheels."
   imports: []
   imports_status: none
   justifications:
@@ -47,3 +49,13 @@ related:
   note: "counts the survivors of one cycle, the factor in front of Menon's total"
 - node: RamanujanSums
   note: "another sum over the survivors of one cycle that splits wheel by wheel"
+
+# How the node was found and built (seeded from the commit log, 2026-12-12;
+# add changes of approach and dead ends by hand).
+history:
+  - date: "2026-11-05"
+    note: "Cite MenonIdentity and GallagherAverage; add LongGaps outside-source node"
+  - date: "2026-11-06"
+    note: "MenonIdentity: draft proof of Menon's identity for the wheel cycle"
+  - date: "2026-11-06"
+    note: "MenonIdentity: proved (standard axioms); docs and graph"

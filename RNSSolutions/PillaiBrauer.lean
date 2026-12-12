@@ -27,11 +27,13 @@ namespace RNS.PillaiBrauer
 /-- **The run of 17 from 2184**, by direct check. -/
 theorem pillai_witness_17_holds : pillai_witness_17 := by
   unfold pillai_witness_17 small_wheels
+  -- Lean checks all 17 members directly.
   decide
 
 /-- Every wheel up to 13 divides the cycle 30030. -/
 private theorem small_wheels_dvd_cycle : ∀ p ∈ small_wheels, p ∣ 30030 := by
   unfold small_wheels
+  -- 2, 3, 5, 7, 11 and 13 each divide 30030; checked directly.
   decide
 
 /-- Every wheel up to 13 is at least 2. -/
@@ -43,20 +45,28 @@ private theorem small_wheels_ge_two : ∀ p ∈ small_wheels, 2 ≤ p := by
 same member of the run shifted by `m` cycles. -/
 private theorem dvd_shift {p m i : Nat} (hp : p ∈ small_wheels) (h : p ∣ 2184 + i) :
     p ∣ 30030 * m + 2184 + i := by
+  -- Split off the whole cycles.
   have e : 30030 * m + 2184 + i = 30030 * m + (2184 + i) := by omega
   rw [e]
+  -- The wheel divides the cycles part and the original member, so it divides the sum.
   exact Nat.dvd_add (Dvd.dvd.mul_right (small_wheels_dvd_cycle p hp) m) h
 
 /-- **The run repeats with the cycle**, from the run of 17 from 2184. -/
 theorem pillai_witness_17_repeats_holds : pillai_witness_17_repeats := by
+  -- Take a shift m and a member i.
   intro m i hi
+  -- The original run gives another member j and a wheel p dividing both.
   obtain ⟨j, hj, hji, p, hp, hpi, hpj⟩ := pillai_witness_17_holds i hi
   refine ⟨j, hj, hji, ?_⟩
+  -- p divides both shifted members, hence their common factor,
   have hdvd : p ∣ Nat.gcd (30030 * m + 2184 + i) (30030 * m + 2184 + j) :=
     Nat.dvd_gcd (dvd_shift hp hpi) (dvd_shift hp hpj)
+  -- which is positive,
   have hpos : 0 < Nat.gcd (30030 * m + 2184 + i) (30030 * m + 2184 + j) :=
     Nat.gcd_pos_of_pos_left _ (by omega)
+  -- so it is at least p,
   have hle := Nat.le_of_dvd hpos hdvd
+  -- and p is at least 2, so the common factor is above 1.
   have h2 := small_wheels_ge_two p hp
   omega
 
@@ -85,10 +95,12 @@ wheel has no other multiple in the run. -/
 private def goodAt (r k i : Nat) : Bool :=
   [2, 3, 5, 7, 11, 13].all fun p => (r + i) % p != 0 || (decide (i < p) && decide (k ≤ i + p))
 
+/-- **Routine.** The pass checker is correct. -/
 private theorem goodAt_spec {r k i : Nat} (h : goodAt r k i = true) :
     ∀ p ∈ [2, 3, 5, 7, 11, 13], (r + i) % p ≠ 0 ∨ (i < p ∧ k ≤ i + p) := by
   intro p hp
   unfold goodAt at h
+  -- Read the checker's answer for this wheel.
   have := List.all_eq_true.mp h p hp
   simpa [Bool.or_eq_true, Bool.and_eq_true, bne_iff_ne, decide_eq_true_eq] using this
 
@@ -97,9 +109,12 @@ private def someGood (r k : Nat) : Nat → Bool
   | 0 => false
   | i + 1 => goodAt r k i || someGood r k i
 
+/-- **Routine.** The "some position passes" checker is correct. -/
 private theorem someGood_spec {r k : Nat} :
     ∀ b, someGood r k b = true → ∃ i < b, goodAt r k i = true
+  -- With no positions, the checker says no.
   | 0, h => by simp [someGood] at h
+  -- Otherwise either position b passes or an earlier one does.
   | b + 1, h => by
     simp only [someGood, Bool.or_eq_true] at h
     rcases h with h | h
@@ -112,9 +127,12 @@ private def allK (r : Nat) : Nat → Bool
   | 0 => true
   | k + 1 => someGood r (k + 1) (k + 1) && allK r k
 
+/-- **Routine.** The "every length" checker is correct. -/
 private theorem allK_spec {r : Nat} :
     ∀ K, allK r K = true → ∀ k, 1 ≤ k → k ≤ K → someGood r k k = true
+  -- Nothing to check for K = 0.
   | 0, _, k, h1, h2 => by exfalso; omega
+  -- For K + 1: either the length is K + 1 (checked first) or it is at most K (the rest).
   | K + 1, h, k, h1, h2 => by
     simp only [allK, Bool.and_eq_true] at h
     rcases Nat.lt_or_ge k (K + 1) with hk | hk
@@ -128,9 +146,12 @@ private def allIn (lo : Nat) : Nat → Bool
   | 0 => true
   | len + 1 => allK (lo + len) 16 && allIn lo len
 
+/-- **Routine.** The "every start" checker is correct. -/
 private theorem allIn_spec {lo : Nat} :
     ∀ len, allIn lo len = true → ∀ r, lo ≤ r → r < lo + len → allK r 16 = true
+  -- Nothing to check for an empty range.
   | 0, _, r, h1, h2 => by exfalso; omega
+  -- One more start: either it is the new last one or in the old range.
   | len + 1, h, r, h1, h2 => by
     simp only [allIn, Bool.and_eq_true] at h
     rcases Nat.lt_or_ge r (lo + len) with hr | hr
@@ -141,6 +162,8 @@ private theorem allIn_spec {lo : Nat} :
 
 /-- The cycle 30030 in 30 blocks of 1001 starts, each checked by the kernel
 separately (one check over the whole cycle is too large for the build). -/
+-- (Each block is computed by Lean's kernel; one block per theorem keeps each check small enough for
+-- the build.)
 private theorem block_0 : allIn 0 1001 = true := by decide +kernel
 private theorem block_1 : allIn 1001 1001 = true := by decide +kernel
 private theorem block_2 : allIn 2002 1001 = true := by decide +kernel
@@ -173,12 +196,16 @@ private theorem block_28 : allIn 28028 1001 = true := by decide +kernel
 private theorem block_29 : allIn 29029 1001 = true := by decide +kernel
 
 /-- The whole cycle 30030 passes. -/
+-- Take a start r in the cycle.
 private theorem cycle_checked : ∀ r, r < 30030 → allK r 16 = true := by
+  -- It falls in block r / 1001,
   intro r hr
   have hb : r / 1001 < 30 := by omega
+  -- which covers starts from (r / 1001) × 1001 up to that plus 1001.
   have hlo : r / 1001 * 1001 ≤ r := Nat.div_mul_le_self r 1001
   have hhi : r < r / 1001 * 1001 + 1001 := by omega
   generalize r / 1001 = b at hb hlo hhi
+  -- Use that block's check (30 cases).
   interval_cases b
   · exact allIn_spec 1001 block_0 r (by omega) (by omega)
   · exact allIn_spec 1001 block_1 r (by omega) (by omega)
@@ -211,32 +238,45 @@ private theorem cycle_checked : ∀ r, r < 30030 → allK r 16 = true := by
   · exact allIn_spec 1001 block_28 r (by omega) (by omega)
   · exact allIn_spec 1001 block_29 r (by omega) (by omega)
 
+/-- **Routine.** Each wheel up to 13 divides 30030. -/
 private theorem list_wheels_dvd_cycle : ∀ q ∈ [2, 3, 5, 7, 11, 13], q ∣ 30030 := by
   decide
 
-/-- A prime dividing a positive number at most 15 is one of the wheels up to 13. -/
+/-- **Routine.**
+
+A prime dividing a positive number at most 15 is one of the wheels up to 13. -/
 private theorem prime_le_fifteen_mem {q d : Nat} (hq : q.Prime) (hd : 0 < d) (hqd : q ∣ d)
     (hd15 : d ≤ 15) : q ∈ [2, 3, 5, 7, 11, 13] := by
+  -- q is at least 2 and at most d ≤ 15,
   have h2 := hq.two_le
   have hle := Nat.le_of_dvd hd hqd
   have hq15 : q ≤ 15 := by omega
+  -- so it is one of the primes up to 13 (check each candidate).
   interval_cases q <;> first | decide | (exfalso; norm_num at hq)
 
-/-- A passing position is coprime to every other member of the run. -/
+/-- **Key.**
+
+A passing position is coprime to every other member of the run. -/
 private theorem coprime_of_good (n k i j : Nat) (hik : i < k) (hjk : j < k) (hji : j ≠ i)
     (hk : k ≤ 16)
     (hg : ∀ p ∈ [2, 3, 5, 7, 11, 13], (n % 30030 + i) % p ≠ 0 ∨ (i < p ∧ k ≤ i + p)) :
     Nat.Coprime (n + i) (n + j) := by
+  -- Suppose the two members shared a factor.
   by_contra hne
+  -- Let q be the smallest prime factor of their common factor.
   have hq : (Nat.gcd (n + i) (n + j)).minFac.Prime := Nat.minFac_prime hne
+  -- q divides both members.
   have hqi : (Nat.gcd (n + i) (n + j)).minFac ∣ n + i :=
     (Nat.minFac_dvd _).trans (Nat.gcd_dvd_left _ _)
   have hqj : (Nat.gcd (n + i) (n + j)).minFac ∣ n + j :=
     (Nat.minFac_dvd _).trans (Nat.gcd_dvd_right _ _)
   generalize (Nat.gcd (n + i) (n + j)).minFac = q at hq hqi hqj
+  -- If q is a wheel up to 13, the member at i is a multiple of q (its position on the cycle shows
+  -- this).
   have hmod_of (hmem : q ∈ [2, 3, 5, 7, 11, 13]) : (n % 30030 + i) % q = 0 := by
     rw [Nat.add_mod, Nat.mod_mod_of_dvd n (list_wheels_dvd_cycle q hmem), ← Nat.add_mod]
     exact Nat.mod_eq_zero_of_dvd hqi
+  -- Two cases on the order of i and j.
   rcases Nat.lt_or_gt_of_ne hji with hlt | hlt
   · -- the other member comes first
     have hd : q ∣ i - j := by
@@ -251,18 +291,27 @@ private theorem coprime_of_good (n k i j : Nat) (hik : i < k) (hjk : j < k) (hji
     have hd : q ∣ j - i := by
       have h := Nat.dvd_sub hqj hqi
       rwa [show n + j - (n + i) = j - i by omega] at h
+    -- q divides the difference j − i, which is at most 15, so q is a wheel up to 13;
     have hmem := prime_le_fifteen_mem hq (by omega) hd (by omega)
+    -- the checker says either q does not divide the member at i (contradiction), or q has no other
+    -- multiple after i in the run (but the member at j is one).
     rcases hg q hmem with h | ⟨_, hkq⟩
     · exact h (hmod_of hmem)
     · have := Nat.le_of_dvd (by omega) hd
       omega
 
-/-- **Pillai's theorem for runs of up to 16**, proved: by the cycle check and
+/-- The claim `pillai_sixteen` (Pillai).
+
+**Pillai's theorem for runs of up to 16**, proved: by the cycle check and
 `coprime_of_good`. -/
 theorem pillai_sixteen_holds : pillai_sixteen := by
+  -- Take a start n and a length k from 1 to 16.
   intro n k _ hk1 hk16
+  -- The start's position on the cycle passed the check for all lengths up to 16,
   have hall := cycle_checked (n % 30030) (Nat.mod_lt _ (by norm_num))
+  -- so some position i passes for length k,
   obtain ⟨i, hik, hgood⟩ := someGood_spec k (allK_spec 16 hall k hk1 hk16)
+  -- and that member is coprime to every other member (key lemma).
   exact ⟨i, hik, fun j hjk hji => coprime_of_good n k i j hik hjk hji hk16 (goodAt_spec hgood)⟩
 
 end RNS.PillaiBrauer

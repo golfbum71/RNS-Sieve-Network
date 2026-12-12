@@ -8,6 +8,8 @@ On an odd prime wheel, multiply three consecutive positions together and ask whe
 
 **What it adds:** QuadraticCharSum settles two offsets exactly; this node uses it to bound three consecutive offsets with Hasse's sharp constant, with no input from Weil. An earlier version took Hasse's bound from the cited Weil bound; that step is kept as a second justification.
 
+**Key step:** jacobsthal_second_moment_step: expanding the square and summing over the twist first turns each pair of positions into a two-offset character sum (QuadraticCharSum), which is −1 except when the squares agree; then the bound follows because the untwisted sum appears among the twists by squares, about (wheel − 1)/2 times each counted twice.
+
 ## Published sources
 
 Published work this node rests on or relates to; each entry says how.
@@ -28,10 +30,16 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="three_consecutive_sum_zero"></a>
 ### `three_consecutive_sum_zero`
 
+**In plain words:** On a prime wheel whose size is 3 more than a multiple of 4, scoring each position by whether the product of three consecutive positions there is a square (+1), a non-square (−1) or zero (0), the scores add up to exactly 0.
+
 On a prime wheel of size 3 more than a multiple of 4, the character of the product of three consecutive positions adds up to 0.
 
 ```lean
-/-- **The supersingular sum.** On a prime wheel whose size leaves remainder 3
+/-- In plain words: On a prime wheel whose size is 3 more than a multiple of 4, scoring each
+position by whether the product of three consecutive positions there is a square (+1), a non-
+square (−1) or zero (0), the scores add up to exactly 0.
+
+**The supersingular sum.** On a prime wheel whose size leaves remainder 3
 on dividing by 4, the quadratic character of the product of three consecutive
 positions adds up to 0. -/
 def three_consecutive_sum_zero : Prop :=
@@ -46,10 +54,15 @@ def three_consecutive_sum_zero : Prop :=
 <a id="three_consecutive_point_count"></a>
 ### `three_consecutive_point_count`
 
+**In plain words:** On such a wheel, the curve y² = x(x + 1)(x + 2) has exactly as many points as the wheel has positions.
+
 On a prime wheel of size 3 more than a multiple of 4, the curve y² = x(x + 1)(x + 2) has exactly the wheel size many points.
 
 ```lean
-/-- **The supersingular count.** On a prime wheel whose size leaves remainder 3
+/-- In plain words: On such a wheel, the curve y² = x(x + 1)(x + 2) has exactly as many points as
+the wheel has positions.
+
+**The supersingular count.** On a prime wheel whose size leaves remainder 3
 on dividing by 4, the pairs of positions with the second squared equal to the
 product of three consecutive positions starting at the first number exactly the
 wheel size. -/
@@ -66,10 +79,15 @@ def three_consecutive_point_count : Prop :=
 <a id="jacobsthal_twist"></a>
 ### `jacobsthal_twist`
 
+**In plain words:** Multiplying the twist of Jacobsthal's sum by the square of a nonzero position multiplies the sum by that position's character (+1 or −1).
+
 Multiplying the twist by the square of a nonzero position multiplies Jacobsthal's sum by that position's character.
 
 ```lean
-/-- **Twisting by a square.** Multiplying the twist by the square of a nonzero
+/-- In plain words: Multiplying the twist of Jacobsthal's sum by the square of a nonzero position
+multiplies the sum by that position's character (+1 or −1).
+
+**Twisting by a square.** Multiplying the twist by the square of a nonzero
 position multiplies Jacobsthal's sum by that position's character. -/
 def jacobsthal_twist : Prop :=
   ∀ (p : ℕ) [Fact p.Prime], ∀ n t : ZMod p, t ≠ 0 →
@@ -87,10 +105,15 @@ def jacobsthal_twist : Prop :=
 <a id="jacobsthal_second_moment"></a>
 ### `jacobsthal_second_moment`
 
+**In plain words:** On an odd prime wheel, the squares of Jacobsthal's sums over all twists add up to wheel × (wheel − 1) × (1 + the character of −1).
+
 On an odd prime wheel, the squares of Jacobsthal's sums over all twists add up to the wheel size times the wheel size minus 1 times (1 plus the character of −1).
 
 ```lean
-/-- **The second moment.** On an odd prime wheel, the squares of Jacobsthal's
+/-- In plain words: On an odd prime wheel, the squares of Jacobsthal's sums over all twists add up
+to wheel × (wheel − 1) × (1 + the character of −1).
+
+**The second moment.** On an odd prime wheel, the squares of Jacobsthal's
 sums over all twists add up to the wheel size times the wheel size minus 1
 times (1 plus the character of −1). -/
 def jacobsthal_second_moment : Prop :=
@@ -110,10 +133,15 @@ def jacobsthal_second_moment : Prop :=
 <a id="hasse_bound"></a>
 ### `hasse_bound`
 
+**In plain words:** On every odd prime wheel, the character sum of the product of three consecutive positions, squared, is at most four times the wheel size (Hasse's bound for this curve).
+
 On every odd prime wheel, the squared character sum of the product of three consecutive positions is at most four times the wheel size.
 
 ```lean
-/-- **Hasse's bound.** On every odd prime wheel, the square of the character
+/-- In plain words: On every odd prime wheel, the character sum of the product of three consecutive
+positions, squared, is at most four times the wheel size (Hasse's bound for this curve).
+
+**Hasse's bound.** On every odd prime wheel, the square of the character
 sum of the product of three consecutive positions is at most 4 times the wheel
 size. -/
 def hasse_bound : Prop :=
@@ -124,6 +152,15 @@ def hasse_bound : Prop :=
 **Rests on:** [`HasseCurve.jacobsthal_twist`](HasseCurve.md#jacobsthal_twist), [`HasseCurve.jacobsthal_second_moment`](HasseCurve.md#jacobsthal_second_moment)
 
 **Proof:** `RNS.HasseCurve.hasse_bound_of_moment_step` in [`RNSSolutions/HasseCurve.lean`](../../RNSSolutions/HasseCurve.lean)
+
+## History
+
+How this node was found and built, including changes of approach that the final proof does not show.
+
+- 2026-11-22: UnitSquares24, BrocardWindowLength, QuadraticCharSum, StepanovWeil, HasseCurve, VonKochBound, BirchTateRational; GapConjectures: Brocard from Oppermann (draft)
+- 2026-11-22: UnitSquares24, BrocardWindowLength, QuadraticCharSum, HasseCurve, VonKochBound, BirchTateRational, GapConjectures (Brocard from Oppermann): built clean (standard axioms); StepanovWeil cited; node list and graph
+- 2026-11-22: HasseCurve: Jacobsthal's sums, the twist by a square, the second moment and Hasse's bound without Weil (draft)
+- 2026-11-22: HasseCurve: Jacobsthal's sums, the second moment and Hasse's bound without Weil, built clean (standard axioms); node list and graph
 
 ## Used by
 

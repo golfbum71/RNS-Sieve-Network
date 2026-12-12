@@ -13,11 +13,13 @@ node:
     up, are at most a constant times what they would total if every gap were the average gap (the cycle
     length times the survivor share to one minus the power). Erdős's conjecture, proved by Montgomery and
     Vaughan; cited.
+  key_step: "Cited; recorded as a statement with its source, not proved in Lean here."
 conclusions:
 - id: gap_moment_bound
   declaration: RNS.GapMoments.gap_moment_bound
   summary: For each positive power, the survivor gaps of one cycle raised to that power add up to at most
     a constant times the cycle length times the survivor share to one minus the power (cited).
+  plain: "For any positive power, adding up the gaps between survivors of one cycle raised to that power gives at most a constant times what perfectly even spacing would give (cited)."
   imports: []
   imports_status: none
   justifications:
@@ -41,3 +43,11 @@ related:
   note: "the largest survivor gap, the extreme case of the gaps whose powers this node sums"
 - node: GapCertificate
   note: "which gap sizes occur at all for the wheels up to 13"
+
+# How the node was found and built (seeded from the commit log, 2026-12-12;
+# add changes of approach and dead ends by hand).
+history:
+  - date: "2026-11-05"
+    note: "Fix RamanujanSums build errors; cite BrunTwinSum and GapMoments"
+  - date: "2026-11-05"
+    note: "GapMoments: cast the cycle length from Nat, not compute it in Real"

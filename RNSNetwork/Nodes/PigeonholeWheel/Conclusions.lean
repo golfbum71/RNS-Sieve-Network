@@ -34,19 +34,27 @@ them divides it. Defined here because only this node uses it. -/
 def survives (W : Finset Nat) (x : Nat) : Prop :=
   ¬ 2 ∣ x ∧ ¬ 3 ∣ x ∧ ∀ q ∈ W, ¬ q ∣ x
 
-/-- **One pigeon per wheel.** For a new wheel whose size `q` does not divide
+/-- In plain words: When a new prime wheel does not divide the old cycle length, exactly one of the
+new wheel's copies of any old position lands on the new wheel's blocked slot.
+
+**One pigeon per wheel.** For a new wheel whose size `q` does not divide
 the product `M` of the earlier wheels, exactly one copy of any position lands
 on the blocked slot. -/
 def one_closed_copy : Prop :=
   ∀ q M start : Nat, q.Prime → ¬ q ∣ M → ∃! i : Fin q, lift_slot q M start i = 0
 
-/-- **The holes.** Under the same conditions, the copies left open number
+/-- In plain words: So exactly (new wheel size − 1) of those copies stay open on the new wheel.
+
+**The holes.** Under the same conditions, the copies left open number
 exactly one fewer than the wheel size. -/
 def open_copies : Prop :=
   ∀ q M start : Nat, q.Prime → ¬ q ∣ M →
     (Finset.univ.filter (fun i : Fin q => lift_slot q M start i ≠ 0)).card = q - 1
 
-/-- **Two survivors persist.** For any set `W` of wheels of size at least 5,
+/-- In plain words: For any wheels of size 5 or more, the cycle of 6 times their product always has
+two different positions that survive every wheel, including 2 and 3.
+
+**Two survivors persist.** For any set `W` of wheels of size at least 5,
 the cycle of length 6 times the product of `W` has two different positions
 open on the wheels 2, 3 and every wheel in `W`. -/
 def two_survivors_persist : Prop :=
@@ -54,7 +62,10 @@ def two_survivors_persist : Prop :=
     ∃ x y, x < 6 * ∏ p ∈ W, p ∧ y < 6 * ∏ p ∈ W, p ∧ x ≠ y ∧
       survives W x ∧ survives W y
 
-/-- **Infinitude by pigeonhole.** Above every bound there is a prime: if every
+/-- In plain words: However big a number you pick, there is a prime at least that big: with finitely
+many primes, two different survivors would both have to sit at the one safe position, 1.
+
+**Infinitude by pigeonhole.** Above every bound there is a prime: if every
 prime were below the bound, every position other than 1 would be closed, yet
 two different positions survive. -/
 def pigeonhole_primes_unbounded : Prop :=

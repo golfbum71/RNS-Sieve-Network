@@ -18,11 +18,13 @@ node:
     nonempty admissible pattern's share times log n to the number of offsets tends to its
     Hardy-Littlewood constant times e to the minus Euler's constant to that power. Numerically 0.56144,
     0.41618, and 0.50583 for the pattern 0, 2, 6 (limit 0.50589), at n a million.
+  key_step: "The share for any pattern factors as (the partial product of its correction factors) × (the plain survivor share) raised to the number of offsets (local_density_factorization); the first tends to the Hardy-Littlewood constant and the second, by Mertens' third theorem, to e^(−γ)/log n."
 conclusions:
 - id: survivor_share_asymptotic
   declaration: RNS.ShareAsymptotics.survivor_share_asymptotic
   summary: With the wheels up to n, the survivor share of the cycle times log n tends to e to the minus
     Euler's constant.
+  plain: "Sieving with all the primes up to n, the share of the cycle left over, times log n, gets closer and closer to e to the minus Euler's constant."
   imports:
   - SurvivorCount.v1.general_survivor_count
   - MertensThird.v1.mertens_third
@@ -40,6 +42,7 @@ conclusions:
   declaration: RNS.ShareAsymptotics.twin_share_asymptotic
   summary: With the wheels up to n, the twin share of the cycle times log n squared tends to twice the
     odd twin product times e to the minus twice Euler's constant.
+  plain: "Sieving twin pairs with all the primes up to n, the share left over, times (log n)², tends to twice the odd twin product times e to the minus twice Euler's constant."
   imports:
   - SurvivorCount.v1.general_survivor_count
   - TwinShare.v1.twin_share_eq_prod
@@ -58,6 +61,7 @@ conclusions:
 - id: odd_twin_product_eq_classical
   declaration: RNS.ShareAsymptotics.odd_twin_product_eq_classical
   summary: Twice the odd twin product is the classical twin-prime constant.
+  plain: "Twice the product over the odd primes of (1 − 1/(p − 1)²) is exactly the classical twin-prime constant."
   imports: []
   imports_status: none
   justifications:
@@ -73,6 +77,7 @@ conclusions:
   declaration: RNS.ShareAsymptotics.twin_share_asymptotic_classical
   summary: With the wheels up to n, the twin share of the cycle times log n squared tends to the
     twin-prime constant times e to the minus twice Euler's constant.
+  plain: "Sieving twin pairs with all the primes up to n, the share left over, times (log n)², tends to the twin-prime constant times e to the minus twice Euler's constant."
   imports:
   - SurvivorCount.v1.general_survivor_count
   - TwinShare.v1.twin_share_eq_prod
@@ -93,6 +98,7 @@ conclusions:
   summary: For every nonempty admissible offset pattern, with the wheels up to n, the pattern's share of
     the cycle times log n to the number of offsets tends to its Hardy-Littlewood constant times e to the
     minus Euler's constant to the number of offsets.
+  plain: "For any admissible pattern you choose, sieving with all primes up to n, the share left over, times (log n) to the number of offsets, tends to the pattern's Hardy-Littlewood constant times e to the minus Euler's constant, raised to the number of offsets."
   imports:
   - SingularSeries.v1.local_density_factorization
   - SingularSeries.v1.factor_multipliable
@@ -119,3 +125,17 @@ related:
   note: "the elementary upper bounds these rates sharpen"
 - node: TwinConstant
   note: "the classical twin-prime constant, twice the odd twin product (odd_twin_product_eq_classical)"
+
+# How the node was found and built (seeded from the commit log, 2026-12-12;
+# add changes of approach and dead ends by hand).
+history:
+  - date: "2026-11-06"
+    note: "ShareAsymptotics: survivor and twin share rates from Mertens (draft)"
+  - date: "2026-11-06"
+    note: "ShareAsymptotics: fix name; link the odd twin product to TwinConstant"
+  - date: "2026-11-06"
+    note: "ShareAsymptotics: built clean; docs and graph"
+  - date: "2026-11-06"
+    note: "ShareAsymptotics: the rate for every admissible pattern (draft)"
+  - date: "2026-11-06"
+    note: "ShareAsymptotics: pattern rate built clean; docs and graph"

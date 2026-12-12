@@ -8,6 +8,8 @@ Count the survivors of prime wheels among 1 to N by inclusion-exclusion over set
 
 **What it adds:** SurvivorCount and Sawtooth count survivors exactly; this node shows how inclusion-exclusion stopped early brackets that count from above and below, the step Brun's sieve and the fundamental lemma are built on.
 
+**Key step:** point_even and point_odd: for one position hit by k wheels, the truncated signed count is the alternating binomial sum, which equals ±(k − 1 choose t); so it is at least 1-or-0 when t is even and at most it when t is odd. Summing over positions gives the bounds.
+
 ## Published sources
 
 Published work this node rests on or relates to; each entry says how.
@@ -28,10 +30,15 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="bonferroni_even"></a>
 ### `bonferroni_even`
 
+**In plain words:** If you run inclusion-exclusion over the wheels but stop after sets of an even size, you get at least the true number of survivors.
+
 Inclusion-exclusion stopped at an even number of wheels is at least the survivor count.
 
 ```lean
-/-- **Stopping at an even number of wheels overcounts** (Bonferroni). -/
+/-- In plain words: If you run inclusion-exclusion over the wheels but stop after sets of an even
+size, you get at least the true number of survivors.
+
+**Stopping at an even number of wheels overcounts** (Bonferroni). -/
 def bonferroni_even : Prop :=
   ∀ (W : Finset Nat) (N t : Nat), (∀ q ∈ W, q.Prime) → Even t →
     ((survivors_upto W N).card : ℤ) ≤ truncated_count W N t
@@ -49,10 +56,15 @@ def bonferroni_even : Prop :=
 <a id="bonferroni_odd"></a>
 ### `bonferroni_odd`
 
+**In plain words:** If you stop after sets of an odd size, you get at most the true number of survivors.
+
 Inclusion-exclusion stopped at an odd number of wheels is at most the survivor count.
 
 ```lean
-/-- **Stopping at an odd number of wheels undercounts** (Bonferroni). -/
+/-- In plain words: If you stop after sets of an odd size, you get at most the true number of
+survivors.
+
+**Stopping at an odd number of wheels undercounts** (Bonferroni). -/
 def bonferroni_odd : Prop :=
   ∀ (W : Finset Nat) (N t : Nat), (∀ q ∈ W, q.Prime) → Odd t →
     truncated_count W N t ≤ ((survivors_upto W N).card : ℤ)
@@ -70,10 +82,15 @@ def bonferroni_odd : Prop :=
 <a id="legendre_exact"></a>
 ### `legendre_exact`
 
+**In plain words:** If you keep every set of wheels, inclusion-exclusion gives the number of survivors exactly (Legendre).
+
 Inclusion-exclusion over all sets of wheels gives the survivor count exactly (Legendre).
 
 ```lean
-/-- **Going all the way is exact** (Legendre's identity). -/
+/-- In plain words: If you keep every set of wheels, inclusion-exclusion gives the number of
+survivors exactly (Legendre).
+
+**Going all the way is exact** (Legendre's identity). -/
 def legendre_exact : Prop :=
   ∀ (W : Finset Nat) (N t : Nat), (∀ q ∈ W, q.Prime) → W.card ≤ t →
     ((survivors_upto W N).card : ℤ) = truncated_count W N t
@@ -91,10 +108,15 @@ def legendre_exact : Prop :=
 <a id="bonferroni_even_fn"></a>
 ### `bonferroni_even_fn`
 
+**In plain words:** For any rule turning a position into a number, stopping inclusion-exclusion at an even size gives at least the number of positions where no wheel divides that number.
+
 For any function of the position, inclusion-exclusion stopped at an even number of wheels is at least the number of positions where no wheel divides the function's value.
 
 ```lean
-/-- **Stopping at an even number of wheels overcounts, for any `g`.** -/
+/-- In plain words: For any rule turning a position into a number, stopping inclusion-exclusion at
+an even size gives at least the number of positions where no wheel divides that number.
+
+**Stopping at an even number of wheels overcounts, for any `g`.** -/
 def bonferroni_even_fn : Prop :=
   ∀ (W : Finset Nat) (g : Nat → Nat) (N t : Nat), (∀ q ∈ W, q.Prime) → Even t →
     ((sifted W g N).card : ℤ) ≤ truncated_count_fn W g N t
@@ -112,10 +134,15 @@ def bonferroni_even_fn : Prop :=
 <a id="bonferroni_odd_fn"></a>
 ### `bonferroni_odd_fn`
 
+**In plain words:** For the same setup, stopping at an odd size gives at most that number of positions.
+
 For any function of the position, inclusion-exclusion stopped at an odd number of wheels is at most that number.
 
 ```lean
-/-- **Stopping at an odd number of wheels undercounts, for any `g`.** -/
+/-- In plain words: For the same setup, stopping at an odd size gives at most that number of
+positions.
+
+**Stopping at an odd number of wheels undercounts, for any `g`.** -/
 def bonferroni_odd_fn : Prop :=
   ∀ (W : Finset Nat) (g : Nat → Nat) (N t : Nat), (∀ q ∈ W, q.Prime) → Odd t →
     truncated_count_fn W g N t ≤ ((sifted W g N).card : ℤ)
@@ -133,10 +160,15 @@ def bonferroni_odd_fn : Prop :=
 <a id="twin_bonferroni_upper"></a>
 ### `twin_bonferroni_upper`
 
+**In plain words:** For the twin pattern (no wheel dividing n × (n + 2)), stopping inclusion-exclusion at an even size gives an upper bound on the twin survivors (Brun's upper bound).
+
 Brun's upper bound for the twin pattern - the positions n where no wheel divides n(n+2) are at most inclusion-exclusion stopped at an even number of wheels.
 
 ```lean
-/-- **Brun's upper bound for the twin pattern.** The positions `n` from 1 to `N`
+/-- In plain words: For the twin pattern (no wheel dividing n × (n + 2)), stopping inclusion-
+exclusion at an even size gives an upper bound on the twin survivors (Brun's upper bound).
+
+**Brun's upper bound for the twin pattern.** The positions `n` from 1 to `N`
 at which no wheel divides `n (n + 2)` are at most inclusion–exclusion stopped
 at an even number of wheels. -/
 def twin_bonferroni_upper : Prop :=
@@ -153,6 +185,17 @@ def twin_bonferroni_upper : Prop :=
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.BrunPureSieve.twin_bonferroni_upper_holds` in [`RNSSolutions/BrunPureSieve.lean`](../../RNSSolutions/BrunPureSieve.lean)
+
+## History
+
+How this node was found and built, including changes of approach that the final proof does not show.
+
+- 2026-11-06: BrunPureSieve: Bonferroni and Legendre for the wheels (draft)
+- 2026-11-06: BrunPureSieve: binder fix
+- 2026-11-06: BrunPureSieve: built clean; docs and graph
+- 2026-11-06: BrunPureSieve: truncation for any function of the position; twin case (Brun stage 1, draft)
+- 2026-11-06: BrunPureSieve: drop redundant case split
+- 2026-11-06: BrunPureSieve stage 1 built clean; docs and graph
 
 ## Used by
 

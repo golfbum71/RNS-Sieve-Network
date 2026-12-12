@@ -8,6 +8,8 @@ When a new wheel joins, each position that survived the earlier wheels has one c
 
 **What it adds:** A third proof that the primes never run out, next to the two in Infinitude: it builds no special number (Euclid) and counts no square-free parts, but follows the wheels one at a time, showing by pigeonhole that each new wheel closes exactly one copy of every survivor and leaves the rest open.
 
+**Key step:** lift_slot_injective: the q copies of a position, spaced by the old cycle length M, land on q different slots of the new wheel because q does not divide M; so every slot, including the blocked one, gets exactly one copy (pigeonhole).
+
 ## Published sources
 
 Published work this node rests on or relates to; each entry says how.
@@ -30,10 +32,15 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="one_closed_copy"></a>
 ### `one_closed_copy`
 
+**In plain words:** When a new prime wheel does not divide the old cycle length, exactly one of the new wheel's copies of any old position lands on the new wheel's blocked slot.
+
 For a new wheel not dividing the product of the earlier wheels, exactly one copy of any position lands on the blocked slot.
 
 ```lean
-/-- **One pigeon per wheel.** For a new wheel whose size `q` does not divide
+/-- In plain words: When a new prime wheel does not divide the old cycle length, exactly one of the
+new wheel's copies of any old position lands on the new wheel's blocked slot.
+
+**One pigeon per wheel.** For a new wheel whose size `q` does not divide
 the product `M` of the earlier wheels, exactly one copy of any position lands
 on the blocked slot. -/
 def one_closed_copy : Prop :=
@@ -51,10 +58,14 @@ def one_closed_copy : Prop :=
 <a id="open_copies"></a>
 ### `open_copies`
 
+**In plain words:** So exactly (new wheel size − 1) of those copies stay open on the new wheel.
+
 The copies left open on the new wheel number exactly one fewer than the wheel size.
 
 ```lean
-/-- **The holes.** Under the same conditions, the copies left open number
+/-- In plain words: So exactly (new wheel size − 1) of those copies stay open on the new wheel.
+
+**The holes.** Under the same conditions, the copies left open number
 exactly one fewer than the wheel size. -/
 def open_copies : Prop :=
   ∀ q M start : Nat, q.Prime → ¬ q ∣ M →
@@ -72,10 +83,15 @@ def open_copies : Prop :=
 <a id="two_survivors_persist"></a>
 ### `two_survivors_persist`
 
+**In plain words:** For any wheels of size 5 or more, the cycle of 6 times their product always has two different positions that survive every wheel, including 2 and 3.
+
 For any wheels of size at least 5, the cycle of 6 times their product has two different positions open on every wheel, including 2 and 3.
 
 ```lean
-/-- **Two survivors persist.** For any set `W` of wheels of size at least 5,
+/-- In plain words: For any wheels of size 5 or more, the cycle of 6 times their product always has
+two different positions that survive every wheel, including 2 and 3.
+
+**Two survivors persist.** For any set `W` of wheels of size at least 5,
 the cycle of length 6 times the product of `W` has two different positions
 open on the wheels 2, 3 and every wheel in `W`. -/
 def two_survivors_persist : Prop :=
@@ -95,10 +111,15 @@ def two_survivors_persist : Prop :=
 <a id="pigeonhole_primes_unbounded"></a>
 ### `pigeonhole_primes_unbounded`
 
+**In plain words:** However big a number you pick, there is a prime at least that big: with finitely many primes, two different survivors would both have to sit at the one safe position, 1.
+
 Above every bound there is a prime: two survivors cannot both sit on the one safe position.
 
 ```lean
-/-- **Infinitude by pigeonhole.** Above every bound there is a prime: if every
+/-- In plain words: However big a number you pick, there is a prime at least that big: with finitely
+many primes, two different survivors would both have to sit at the one safe position, 1.
+
+**Infinitude by pigeonhole.** Above every bound there is a prime: if every
 prime were below the bound, every position other than 1 would be closed, yet
 two different positions survive. -/
 def pigeonhole_primes_unbounded : Prop :=
@@ -108,6 +129,13 @@ def pigeonhole_primes_unbounded : Prop :=
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.PigeonholeWheel.pigeonhole_primes_unbounded_holds` in [`RNSSolutions/PigeonholeWheel.lean`](../../RNSSolutions/PigeonholeWheel.lean)
+
+## History
+
+How this node was found and built, including changes of approach that the final proof does not show.
+
+- 2026-11-10: Add PigeonholeWheel node: one pigeon per wheel
+- 2026-11-10: PigeonholeWheel: mark claims proved after clean build
 
 ## Files
 

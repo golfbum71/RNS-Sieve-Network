@@ -8,6 +8,8 @@ Adding one over p and one over p plus 2 for every twin prime pair gives a finite
 
 **What it adds:** Turns BrunAnalytic's bound on the number of twin primes into Brun's theorem.
 
+**Key step:** block_le_tail: split the numbers into stretches from 2^k to 2^(k+1); each stretch adds at most (twin count up to 2^(k+1)) × 2/2^k, and Brun's count bound N/(log N)^(3/2) makes that at most a constant over (k + 1)^(3/2), whose sum is finite.
+
 ## Published sources
 
 Published work this node rests on or relates to; each entry says how.
@@ -25,10 +27,15 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="brun_theorem"></a>
 ### `brun_theorem`
 
+**In plain words:** Adding up 1/p + 1/(p + 2) over all twin prime pairs gives a finite total (Brun's theorem).
+
 The sum over the twin prime pairs p, p plus 2 of one over p plus one over p plus 2 converges.
 
 ```lean
-/-- **Brun's theorem.** -/
+/-- In plain words: Adding up 1/p + 1/(p + 2) over all twin prime pairs gives a finite total (Brun's
+theorem).
+
+**Brun's theorem.** -/
 def brun_theorem : Prop := Summable twin_reciprocal
 ```
 
@@ -39,6 +46,14 @@ def brun_theorem : Prop := Summable twin_reciprocal
 **Rests on:** [`BrunAnalytic.twin_prime_count_bound`](BrunAnalytic.md#twin_prime_count_bound)
 
 **Proof:** `RNS.BrunTheorem.brun_theorem_step` in [`RNSSolutions/BrunTheorem.lean`](../../RNSSolutions/BrunTheorem.lean)
+
+## History
+
+How this node was found and built, including changes of approach that the final proof does not show.
+
+- 2026-11-06: BrunTheorem: the reciprocals of the twin primes have a finite sum (draft)
+- 2026-11-06: BrunTheorem: type the position as a natural number
+- 2026-11-06: BrunTheorem built clean; BrunTwinSum now proved from it; docs and graph
 
 ## Used by
 

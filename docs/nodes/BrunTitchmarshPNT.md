@@ -6,6 +6,8 @@
 
 The number of primes in any window of a given length is at most twice the length over the logarithm of the sieve level, plus an error of the level times a power of its logarithm, proved with the Selberg sieve in PrimeNumberTheoremAnd (primesBetween_le). Windows only, not arithmetic progressions. The statement and the definition primesBetween are copied here word for word as a named hypothesis.
 
+**Key step:** Outside source: word for word PNT+'s BrunTitchmarsh.primesBetween_le, proved there with Selberg's sieve; nothing is proved here.
+
 ## Published sources
 
 Published work this node rests on or relates to; each entry says how.
@@ -18,10 +20,16 @@ Published work this node rests on or relates to; each entry says how.
 <a id="primes_between_le"></a>
 ### `primes_between_le`
 
+**In plain words:** In any window of length y, the number of primes is at most twice the length divided by the log of any sieve level above 1, plus an error that depends only on that level (outside source).
+
 Primes in a window of length y starting at x number at most 2y / log z + 6z(1 + log z)^3 for any sieve level z > 1 (outside source; word for word PNT+ BrunTitchmarsh.primesBetween_le).
 
 ```lean
-/-- **Primes in a short window** (outside source; word for word the statement
+/-- In plain words: In any window of length y, the number of primes is at most twice the length
+divided by the log of any sieve level above 1, plus an error that depends only on that level
+(outside source).
+
+**Primes in a short window** (outside source; word for word the statement
 of PNT+ `BrunTitchmarsh.primesBetween_le`, with its section variables
 `0 < x`, `0 < y` written out). -/
 def primes_between_le : Prop :=
@@ -36,6 +44,13 @@ def primes_between_le : Prop :=
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `None` in [`None`](../../None)
+
+## History
+
+How this node was found and built, including changes of approach that the final proof does not show.
+
+- 2026-11-08: Plan 19 nodes from Ford's sieve notes, Ch. 1-4
+- 2026-11-09: Next five: SieveDataLimits, PolynomialPatterns, BrunTitchmarshPNT + RailBrunTitchmarsh, BrunHooley, MaierMatrix (draft)
 
 ## Used by
 

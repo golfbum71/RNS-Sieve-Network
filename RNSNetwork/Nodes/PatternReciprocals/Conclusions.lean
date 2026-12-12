@@ -49,7 +49,11 @@ noncomputable def reciprocal_of (P : ℕ → Prop) (n : ℕ) : ℝ :=
 offset is prime. -/
 def fits (H : Finset ℕ) (n : ℕ) : Prop := ∀ h ∈ H, (n + h).Prime
 
-/-- **The general fact.** If, from some start on, the positions with `P` up to
+/-- In plain words: If, from some point on, the positions up to N with some property number at most
+a constant times N divided by (log N)², then adding up 1 over each such position gives a finite
+total.
+
+**The general fact.** If, from some start on, the positions with `P` up to
 `N` number at most a constant times `N` over log² N, then the reciprocals of
 the positions with `P` add up to a finite total. -/
 def summable_of_count_bound : Prop :=
@@ -57,7 +61,11 @@ def summable_of_count_bound : Prop :=
       (position_count P N : ℝ) ≤ C * N / Real.log N ^ 2) →
     Summable (reciprocal_of P)
 
-/-- **Patterns of two or more.** For every pattern with at least two offsets,
+/-- In plain words: For any pattern of two or more offsets, the positions up to N where the whole
+pattern is prime number at most a constant (depending on the pattern) times N divided by (log
+N)², from some point on.
+
+**Patterns of two or more.** For every pattern with at least two offsets,
 the positions fitting it, up to `N`, number at most a constant (depending on
 the pattern) times N / log² N from some start on. -/
 def pattern_count_bound : Prop :=
@@ -65,7 +73,10 @@ def pattern_count_bound : Prop :=
     ∃ C N₀ : ℝ, ∀ N : ℕ, N₀ ≤ (N : ℝ) →
       (position_count (fits H) N : ℝ) ≤ C * N / Real.log N ^ 2
 
-/-- **Reciprocal sums converge for every pattern of two or more.** For every
+/-- In plain words: For any pattern of two or more offsets, adding up 1 over each position where the
+whole pattern is prime gives a finite total.
+
+**Reciprocal sums converge for every pattern of two or more.** For every
 pattern with at least two offsets, the reciprocals of the positions fitting it
 add up to a finite total. -/
 def pattern_reciprocal_summable : Prop :=

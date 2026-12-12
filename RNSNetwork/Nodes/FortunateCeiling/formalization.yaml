@@ -19,10 +19,12 @@ node:
     Applied to the Fortunate numbers this proves each is at least the next prime and prime below the
     ceiling, so Fortune's conjecture follows from the ceiling bound; applied to OEIS A038771 it proves
     the ceiling floor for every wheel count and Kamenetsky's two-factor conjecture below the cube.
+  key_step: "shift_avoids_wheels_holds: a wheel dividing m also divides the cycle, so it would divide the prime cycle + m, which is bigger than the wheel. So every prime factor of m is at least L, and the square and cube bounds follow."
 conclusions:
 - id: shift_avoids_wheels
   declaration: RNS.FortunateCeiling.shift_avoids_wheels
   summary: If a number above 1, added to the cycle of the wheels, gives a prime, no wheel divides it.
+  plain: "If adding a number m (above 1) to the cycle of the wheels below L gives a prime, then none of those wheels divides m."
   imports: []
   imports_status: none
   justifications:
@@ -36,6 +38,7 @@ conclusions:
 - id: shift_prime_below_ceiling
   declaration: RNS.FortunateCeiling.shift_prime_below_ceiling
   summary: Such a number below the next prime's square is prime.
+  plain: "If adding m to the cycle gives a prime and m is below L², then m itself is prime."
   imports:
   - ShieldCertificates.v1.window_prime_iff
   imports_status: identified
@@ -51,6 +54,7 @@ conclusions:
 - id: composite_shift_at_least_ceiling
   declaration: RNS.FortunateCeiling.composite_shift_at_least_ceiling
   summary: Such a number that is composite is at least the next prime's square.
+  plain: "If adding a composite m to the cycle gives a prime, then m is at least L²."
   imports: []
   imports_status: none
   justifications:
@@ -64,6 +68,7 @@ conclusions:
 - id: composite_shift_semiprime_below_cube
   declaration: RNS.FortunateCeiling.composite_shift_semiprime_below_cube
   summary: Such a composite number below the next prime's cube is a product of exactly two primes.
+  plain: "If adding a composite m below L³ to the cycle gives a prime, then m is a product of exactly two primes."
   imports: []
   imports_status: none
   justifications:
@@ -77,6 +82,7 @@ conclusions:
 - id: first_primes_eq_cycle
   declaration: RNS.FortunateCeiling.first_primes_eq_cycle
   summary: The product of the first wheels is the cycle of the wheels below the next prime.
+  plain: "The product of the first k primes is the cycle of the wheels below the (k + 1)-th prime."
   imports: []
   imports_status: none
   justifications:
@@ -90,6 +96,7 @@ conclusions:
 - id: primorial_eq_cycle
   declaration: RNS.FortunateCeiling.primorial_eq_cycle
   summary: Mathlib's primorial up to a prime is the cycle of the wheels below the next prime.
+  plain: "Mathlib's primorial up to the n-th prime is the cycle of the wheels below the next prime."
   imports: []
   imports_status: none
   justifications:
@@ -103,6 +110,7 @@ conclusions:
 - id: fortunate_spec
   declaration: RNS.FortunateCeiling.fortunate_spec
   summary: The Fortunate number is above 1 and lands on a prime.
+  plain: "Each Fortunate number is bigger than 1 and, added to the primorial, gives a prime."
   imports: []
   imports_status: none
   justifications:
@@ -116,6 +124,7 @@ conclusions:
 - id: fortunate_at_least_next_prime
   declaration: RNS.FortunateCeiling.fortunate_at_least_next_prime
   summary: Every Fortunate number is at least the next prime.
+  plain: "Every Fortunate number is at least the next prime after the ones in the primorial."
   imports: []
   imports_status: none
   justifications:
@@ -129,6 +138,7 @@ conclusions:
 - id: fortunate_prime_below_ceiling
   declaration: RNS.FortunateCeiling.fortunate_prime_below_ceiling
   summary: A Fortunate number below the next prime's square is prime.
+  plain: "A Fortunate number below the square of the next prime is prime."
   imports:
   - ShieldCertificates.v1.window_prime_iff
   imports_status: identified
@@ -144,6 +154,7 @@ conclusions:
 - id: fortune_of_ceiling
   declaration: RNS.FortunateCeiling.fortune_of_ceiling
   summary: Fortune's conjecture holds if every Fortunate number lies below the next prime's square.
+  plain: "Fortune's conjecture (every Fortunate number is prime) would follow if every Fortunate number were below the square of the next prime."
   imports:
   - ShieldCertificates.v1.window_prime_iff
   imports_status: identified
@@ -159,6 +170,7 @@ conclusions:
 - id: smallest_composite_shift_spec
   declaration: RNS.FortunateCeiling.smallest_composite_shift_spec
   summary: OEIS A038771 is well defined (Dirichlet's theorem gives a composite that lands on a prime).
+  plain: "The OEIS sequence A038771 (the smallest composite that, added to the product of the first n primes, gives a prime) is well defined: such a composite always exists."
   imports: []
   imports_status: none
   justifications:
@@ -172,6 +184,7 @@ conclusions:
 - id: smallest_composite_shift_floor
   declaration: RNS.FortunateCeiling.smallest_composite_shift_floor
   summary: OEIS A038771 is never below the next prime's square, for every wheel count.
+  plain: "Every value of A038771 is at least the square of the next prime."
   imports: []
   imports_status: none
   justifications:
@@ -185,6 +198,7 @@ conclusions:
 - id: smallest_composite_shift_semiprime_below_cube
   declaration: RNS.FortunateCeiling.smallest_composite_shift_semiprime_below_cube
   summary: An OEIS A038771 value below the next prime's cube is a product of exactly two primes.
+  plain: "An A038771 value below the cube of the next prime is a product of exactly two primes."
   imports: []
   imports_status: none
   justifications:
@@ -199,6 +213,7 @@ conclusions:
   declaration: RNS.FortunateCeiling.semiprime_conjecture_of_cube
   summary: Kamenetsky's conjecture (every A038771 value has two prime factors) holds if every value
     lies below the next prime's cube.
+  plain: "Kamenetsky's conjecture (every A038771 value has exactly two prime factors) would follow if every value were below the cube of the next prime."
   imports: []
   imports_status: none
   justifications:
@@ -228,3 +243,13 @@ related:
   note: "the same ceiling argument, used there to force the wheels of a number whose survivors are all prime"
 - node: SquareRootShield
   note: "trial division by the small wheels; the window claim used here is built on it"
+
+# How the node was found and built (seeded from the commit log, 2026-12-12;
+# add changes of approach and dead ends by hand).
+history:
+  - date: "2026-11-06"
+    note: "FortunateCeiling: Fortune's conjecture and OEIS A038771 from the ceiling (draft)"
+  - date: "2026-11-06"
+    note: "FortunateCeiling: fix two omega goals (explicit types)"
+  - date: "2026-11-06"
+    note: "FortunateCeiling: built clean; docs and graph"

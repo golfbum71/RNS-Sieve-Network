@@ -26,7 +26,10 @@ Metadata: `formalization.yaml`.
 
 namespace RNS.GallagherAverage
 
-/-- **Gallagher's average** (cited). For every number of offsets `k` from 1
+/-- In plain words: For any fixed number of offsets, the Hardy-Littlewood constant averaged over all
+offset sets from 1 to h gets closer and closer to 1 as h grows (cited).
+
+**Gallagher's average** (cited). For every number of offsets `k` from 1
 on, the average of the Hardy–Littlewood constant over the sets of `k`
 distinct offsets from 1 to `h` tends to 1 as `h` grows. -/
 def singular_series_average_one : Prop :=

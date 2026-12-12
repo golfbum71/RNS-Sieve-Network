@@ -6,6 +6,8 @@
 
 For the wheels up to 13 (cycle 30030), the gaps between consecutive survivors take every even value up to the largest gap, 22, except 20. This refutes de Polignac's 1849 guess (every even gap up to twice the second-largest wheel occurs) and Erdős's first guess for this cycle (every even value up to the largest gap occurs; Erdős Problem 854). Erdős asked for large enough cycles, so that eventual form stays open. Every survivor gap is even.
 
+**Key step:** gapM_iff_exists_lt: survivorship repeats with the cycle, so a gap occurs anywhere exactly when it starts at a survivor in the first cycle; then Lean's kernel checks all 30030 starting points (in 30 blocks) for the gap 20, and one witness each for the gaps that occur.
+
 ## Published sources
 
 Published work this node rests on or relates to; each entry says how.
@@ -27,10 +29,14 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="survivor_gaps_even"></a>
 ### `survivor_gaps_even`
 
+**In plain words:** Once the wheel 2 is included, every gap between consecutive survivors is even.
+
 Once the wheel 2 is in, every gap between consecutive survivors is even.
 
 ```lean
-/-- **Every survivor gap is even** once the wheel 2 is in (bound at least 3). -/
+/-- In plain words: Once the wheel 2 is included, every gap between consecutive survivors is even.
+
+**Every survivor gap is even** once the wheel 2 is in (bound at least 3). -/
 def survivor_gaps_even : Prop :=
   ∀ limit g : Nat, 3 ≤ limit → survivor_gap limit g → 2 ∣ g
 ```
@@ -46,10 +52,15 @@ def survivor_gaps_even : Prop :=
 <a id="survivor_gaps_30030_miss_20"></a>
 ### `survivor_gaps_30030_miss_20`
 
+**In plain words:** With the wheels up to 13 (cycle length 30030), two consecutive survivors are never exactly 20 apart.
+
 For the wheels up to 13 (cycle 30030), the gap 20 never occurs.
 
 ```lean
-/-- **The gap 20 never occurs** for the wheels up to 13 (cycle 30030). -/
+/-- In plain words: With the wheels up to 13 (cycle length 30030), two consecutive survivors are
+never exactly 20 apart.
+
+**The gap 20 never occurs** for the wheels up to 13 (cycle 30030). -/
 def survivor_gaps_30030_miss_20 : Prop :=
   ¬ survivor_gap 14 20
 ```
@@ -65,10 +76,15 @@ def survivor_gaps_30030_miss_20 : Prop :=
 <a id="survivor_gaps_30030_present"></a>
 ### `survivor_gaps_30030_present`
 
+**In plain words:** With the wheels up to 13, every other even gap up to 22 does occur, each shown by an explicit starting survivor.
+
 For the wheels up to 13, every other even gap up to 22 occurs, each with an explicit starting survivor.
 
 ```lean
-/-- **Every other even gap up to 22 does occur** for the wheels up to 13. -/
+/-- In plain words: With the wheels up to 13, every other even gap up to 22 does occur, each shown
+by an explicit starting survivor.
+
+**Every other even gap up to 22 does occur** for the wheels up to 13. -/
 def survivor_gaps_30030_present : Prop :=
   ∀ g ∈ ({2, 4, 6, 8, 10, 12, 14, 16, 18, 22} : Finset Nat), survivor_gap 14 g
 ```
@@ -84,10 +100,15 @@ def survivor_gaps_30030_present : Prop :=
 <a id="de_polignac_gap_guess_false"></a>
 ### `de_polignac_gap_guess_false`
 
+**In plain words:** De Polignac's 1849 guess, that every even gap up to twice the second-largest wheel appears, is false: it fails for the neighbouring wheels 11 and 13.
+
 de Polignac's 1849 guess (every even gap up to twice the second-largest wheel occurs) is false; it fails for the neighbouring wheels 11 and 13.
 
 ```lean
-/-- **de Polignac's guess is false**: it fails for the neighbouring wheels 11
+/-- In plain words: De Polignac's 1849 guess, that every even gap up to twice the second-largest
+wheel appears, is false: it fails for the neighbouring wheels 11 and 13.
+
+**de Polignac's guess is false**: it fails for the neighbouring wheels 11
 and 13. -/
 def de_polignac_gap_guess_false : Prop :=
   ¬ de_polignac_gap_guess
@@ -104,10 +125,15 @@ def de_polignac_gap_guess_false : Prop :=
 <a id="erdos_first_guess_fails_at_13"></a>
 ### `erdos_first_guess_fails_at_13`
 
+**In plain words:** With the wheels up to 13, the gap 22 occurs but the smaller even gap 20 does not.
+
 For the wheels up to 13 the gap 22 occurs but the smaller even number 20 does not.
 
 ```lean
-/-- **Erdős's first guess fails for the wheels up to 13**: the gap 22 occurs,
+/-- In plain words: With the wheels up to 13, the gap 22 occurs but the smaller even gap 20 does
+not.
+
+**Erdős's first guess fails for the wheels up to 13**: the gap 22 occurs,
 the smaller even number 20 does not. -/
 def erdos_first_guess_fails_at_13 : Prop :=
   survivor_gap 14 22 ∧ ¬ survivor_gap 14 20
@@ -120,6 +146,13 @@ def erdos_first_guess_fails_at_13 : Prop :=
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.GapCertificate.erdos_first_guess_fails_at_13_holds` in [`RNSSolutions/GapCertificate.lean`](../../RNSSolutions/GapCertificate.lean)
+
+## History
+
+How this node was found and built, including changes of approach that the final proof does not show.
+
+- 2026-11-05: Draft GapCertificate: the gap 20 is missing at 30030; de Polignac's 1849 guess refuted
+- 2026-11-05: Record GapCertificate as built clean (2026-11-05)
 
 ## Files
 

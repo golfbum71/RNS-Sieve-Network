@@ -25,13 +25,20 @@ Proof: `RNSSolutions/SophieGermainTheorem.lean`. Metadata: `formalization.yaml`.
 
 namespace RNS.SophieGermainTheorem
 
-/-- **Sophie Germain's theorem.** For a prime `p` with `2p + 1` prime, any
+/-- In plain words: If p and 2p + 1 are both prime and three whole numbers satisfy x^p + y^p + z^p =
+0, then p divides one of them.
+
+**Sophie Germain's theorem.** For a prime `p` with `2p + 1` prime, any
 integer solution of `x^p + y^p + z^p = 0` has `p` dividing `x y z`. -/
 def sophie_germain_theorem : Prop :=
   ∀ p : Nat, p.Prime → (2 * p + 1).Prime → ∀ x y z : Int,
     x ^ p + y ^ p + z ^ p = 0 → (p : Int) ∣ x * y * z
 
-/-- **Fermat's Last Theorem, first case, for Sophie Germain primes.** For an
+/-- In plain words: If p is an odd prime and 2p + 1 is also prime, then any whole-number solution of
+x^p + y^p = z^p has p dividing one of x, y, z (the first case of Fermat's Last Theorem for
+Sophie Germain primes).
+
+**Fermat's Last Theorem, first case, for Sophie Germain primes.** For an
 odd prime `p` with `2p + 1` prime, any integer solution of `x^p + y^p = z^p`
 has `p` dividing `x y z`. -/
 def fermat_first_case : Prop :=

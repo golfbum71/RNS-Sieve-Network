@@ -6,6 +6,8 @@
 
 The gaps between consecutive survivors of one cycle, raised to any fixed power and added up, are at most a constant times what they would total if every gap were the average gap (the cycle length times the survivor share to one minus the power). Erdős's conjecture, proved by Montgomery and Vaughan; cited.
 
+**Key step:** Cited; recorded as a statement with its source, not proved in Lean here.
+
 ## Published sources
 
 Published work this node rests on or relates to; each entry says how.
@@ -25,10 +27,15 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="gap_moment_bound"></a>
 ### `gap_moment_bound`
 
+**In plain words:** For any positive power, adding up the gaps between survivors of one cycle raised to that power gives at most a constant times what perfectly even spacing would give (cited).
+
 For each positive power, the survivor gaps of one cycle raised to that power add up to at most a constant times the cycle length times the survivor share to one minus the power (cited).
 
 ```lean
-/-- **The gap-moment bound** (cited). For every positive power `e` there is a
+/-- In plain words: For any positive power, adding up the gaps between survivors of one cycle raised
+to that power gives at most a constant times what perfectly even spacing would give (cited).
+
+**The gap-moment bound** (cited). For every positive power `e` there is a
 constant `C` such that, for every set of prime wheels, the gaps between
 consecutive survivors of one cycle, each raised to the power `e`, add up to
 at most `C` times the cycle length times the survivor share to the power
@@ -48,6 +55,13 @@ def gap_moment_bound : Prop :=
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Justification:** cited — H. L. Montgomery and R. C. Vaughan, On the distribution of reduced residues, Ann. of Math. 123 (1986), 311-333, the bound for all positive powers, as stated in arXiv:1502.05062, inequality (1.2). Not proved in Lean.
+
+## History
+
+How this node was found and built, including changes of approach that the final proof does not show.
+
+- 2026-11-05: Fix RamanujanSums build errors; cite BrunTwinSum and GapMoments
+- 2026-11-05: GapMoments: cast the cycle length from Nat, not compute it in Real
 
 ## Files
 

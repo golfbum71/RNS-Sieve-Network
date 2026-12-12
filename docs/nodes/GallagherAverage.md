@@ -6,6 +6,8 @@
 
 Averaged over all patterns of k distinct offsets from 1 to h, the Hardy-Littlewood constant (the product of every wheel's correction factor) tends to 1 as h grows, so on average the wheels block as if independently. Gallagher's theorem, cited.
 
+**Key step:** Cited from Gallagher; recorded as a statement with its source, not proved in Lean here.
+
 ## Published sources
 
 Published work this node rests on or relates to; each entry says how.
@@ -24,10 +26,15 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="singular_series_average_one"></a>
 ### `singular_series_average_one`
 
+**In plain words:** For any fixed number of offsets, the Hardy-Littlewood constant averaged over all offset sets from 1 to h gets closer and closer to 1 as h grows (cited).
+
 For each number of offsets, the average Hardy-Littlewood constant over offset sets from 1 to h tends to 1 as h grows (cited).
 
 ```lean
-/-- **Gallagher's average** (cited). For every number of offsets `k` from 1
+/-- In plain words: For any fixed number of offsets, the Hardy-Littlewood constant averaged over all
+offset sets from 1 to h gets closer and closer to 1 as h grows (cited).
+
+**Gallagher's average** (cited). For every number of offsets `k` from 1
 on, the average of the Hardy–Littlewood constant over the sets of `k`
 distinct offsets from 1 to `h` tends to 1 as `h` grows. -/
 def singular_series_average_one : Prop :=
@@ -46,6 +53,12 @@ def singular_series_average_one : Prop :=
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Justification:** cited — P. X. Gallagher, On the distribution of primes in short intervals, Mathematika 23 (1976), 4-9, the singular-series average, as restated by Kowalski, equation (1.5). Not proved in Lean.
+
+## History
+
+How this node was found and built, including changes of approach that the final proof does not show.
+
+- 2026-11-05: Cite MenonIdentity and GallagherAverage; add LongGaps outside-source node
 
 ## Files
 

@@ -6,6 +6,8 @@
 
 Lott and Ponagandla (2025): there is one gap b of at most 246 such that, for every finite list of integer polynomials vanishing at 0, some x, y make every x + P(y) and every x + P(y) + b prime; the gap is chosen before the polynomials. Their proof freezes the small wheels (the W-trick): it starts on a position of the small wheels' cycle that blocks neither n nor n + b and steps by multiples of that cycle, so the frozen wheels stay put; the larger wheels are handled by averaging (Maynard's sieve weights and transference), not wheel by wheel. Cited, not proved in Lean. It extends Pintz's arithmetic-progression result and Tao and Ziegler's polynomial progressions in the primes.
 
+**Key step:** Cited from Lott and Ponagandla; recorded as a statement with its source, not proved in Lean here.
+
 ## Published sources
 
 Published work this node rests on or relates to; each entry says how.
@@ -26,10 +28,15 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="lott_ponagandla_statement"></a>
 ### `lott_ponagandla_statement`
 
+**In plain words:** Some gap b from 1 to 246 works for every finite list of whole-number polynomials that are 0 at 0: for some positive x and y, every x + P(y) and x + P(y) + b is prime (cited).
+
 Some gap b from 1 to 246 works for every finite list of integer polynomials vanishing at 0: all x + P(y) and x + P(y) + b are prime for some x, y (cited).
 
 ```lean
-/-- **Lott–Ponagandla, Corollary 1.2** (cited): some gap `b` from 1 to 246
+/-- In plain words: Some gap b from 1 to 246 works for every finite list of whole-number polynomials
+that are 0 at 0: for some positive x and y, every x + P(y) and x + P(y) + b is prime (cited).
+
+**Lott–Ponagandla, Corollary 1.2** (cited): some gap `b` from 1 to 246
 works for every finite list of integer polynomials vanishing at 0. -/
 def lott_ponagandla_statement : Prop :=
   ∃ b : Nat, 1 ≤ b ∧ b ≤ 246 ∧
@@ -46,6 +53,12 @@ def lott_ponagandla_statement : Prop :=
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Justification:** cited — A. Lott and N. R. Ponagandla, Polynomial progressions in the generalized twin primes, arXiv:2505.17375 (2025, revised 2026), Corollary 1.2. Not proved in Lean.
+
+## History
+
+How this node was found and built, including changes of approach that the final proof does not show.
+
+- 2026-12-09: LottPonagandla: polynomial progressions in the generalized twin primes, cited outside node
 
 ## Files
 

@@ -33,7 +33,10 @@ namespace RNS.LottPonagandla
 value is a prime number. -/
 def isPrimeInt (z : Int) : Prop := 0 < z ∧ z.natAbs.Prime
 
-/-- **Lott–Ponagandla, Corollary 1.2** (cited): some gap `b` from 1 to 246
+/-- In plain words: Some gap b from 1 to 246 works for every finite list of whole-number polynomials
+that are 0 at 0: for some positive x and y, every x + P(y) and x + P(y) + b is prime (cited).
+
+**Lott–Ponagandla, Corollary 1.2** (cited): some gap `b` from 1 to 246
 works for every finite list of integer polynomials vanishing at 0. -/
 def lott_ponagandla_statement : Prop :=
   ∃ b : Nat, 1 ≤ b ∧ b ≤ 246 ∧

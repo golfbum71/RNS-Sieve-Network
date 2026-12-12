@@ -20,11 +20,13 @@ node:
     weights and transference), not wheel by wheel. Cited, not proved in Lean. It extends
     Pintz's arithmetic-progression result and Tao and Ziegler's polynomial progressions
     in the primes.
+  key_step: "Cited from Lott and Ponagandla; recorded as a statement with its source, not proved in Lean here."
 
 conclusions:
   - id: lott_ponagandla_statement
     declaration: RNS.LottPonagandla.lott_ponagandla_statement
     summary: "Some gap b from 1 to 246 works for every finite list of integer polynomials vanishing at 0: all x + P(y) and x + P(y) + b are prime for some x, y (cited)."
+    plain: "Some gap b from 1 to 246 works for every finite list of whole-number polynomials that are 0 at 0: for some positive x and y, every x + P(y) and x + P(y) + b is prime (cited)."
     imports: []
     imports_status: none
     justifications:
@@ -55,3 +57,9 @@ related:
     note: "polynomial patterns and Bateman-Horn in the network; this node is a proved polynomial-progression result"
   - node: LevelOfDistribution
     note: "Maynard and Polymath's bounded gaps, the source of the bound 246"
+
+# How the node was found and built (seeded from the commit log, 2026-12-12;
+# add changes of approach and dead ends by hand).
+history:
+  - date: "2026-12-09"
+    note: "LottPonagandla: polynomial progressions in the generalized twin primes, cited outside node"

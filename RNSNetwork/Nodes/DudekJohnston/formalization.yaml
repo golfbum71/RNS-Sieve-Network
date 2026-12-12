@@ -13,11 +13,13 @@ node:
     Between every two consecutive squares there is a number with at most four
     prime factors, counted with repetition. This is a proven, published
     weakening of Legendre's conjecture, which asks for a prime there.
+  key_step: "Cited from Dudek and Johnston; recorded as a statement with its source, not proved in Lean here."
 
 conclusions:
   - id: dudek_johnston_statement
     declaration: RNS.DudekJohnston.dudek_johnston_statement
     summary: "Between every two consecutive squares lies a number with at most four prime factors (cited)."
+    plain: "Between any two consecutive squares there is a number with at most four prime factors (cited)."
     imports: []
     imports_status: none
     justifications:

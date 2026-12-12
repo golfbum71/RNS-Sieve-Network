@@ -14,10 +14,12 @@ node:
     gap up to twice the second-largest wheel occurs) and Erdős's first guess for this cycle (every even
     value up to the largest gap occurs; Erdős Problem 854). Erdős asked for large enough cycles, so that
     eventual form stays open. Every survivor gap is even.
+  key_step: "gapM_iff_exists_lt: survivorship repeats with the cycle, so a gap occurs anywhere exactly when it starts at a survivor in the first cycle; then Lean's kernel checks all 30030 starting points (in 30 blocks) for the gap 20, and one witness each for the gaps that occur."
 conclusions:
 - id: survivor_gaps_even
   declaration: RNS.GapCertificate.survivor_gaps_even
   summary: Once the wheel 2 is in, every gap between consecutive survivors is even.
+  plain: "Once the wheel 2 is included, every gap between consecutive survivors is even."
   imports: []
   imports_status: none
   justifications:
@@ -30,6 +32,7 @@ conclusions:
 - id: survivor_gaps_30030_miss_20
   declaration: RNS.GapCertificate.survivor_gaps_30030_miss_20
   summary: For the wheels up to 13 (cycle 30030), the gap 20 never occurs.
+  plain: "With the wheels up to 13 (cycle length 30030), two consecutive survivors are never exactly 20 apart."
   imports: []
   imports_status: none
   justifications:
@@ -45,6 +48,7 @@ conclusions:
   declaration: RNS.GapCertificate.survivor_gaps_30030_present
   summary: For the wheels up to 13, every other even gap up to 22 occurs, each with an explicit
     starting survivor.
+  plain: "With the wheels up to 13, every other even gap up to 22 does occur, each shown by an explicit starting survivor."
   imports: []
   imports_status: none
   justifications:
@@ -58,6 +62,7 @@ conclusions:
   declaration: RNS.GapCertificate.de_polignac_gap_guess_false
   summary: de Polignac's 1849 guess (every even gap up to twice the second-largest wheel occurs) is
     false; it fails for the neighbouring wheels 11 and 13.
+  plain: "De Polignac's 1849 guess, that every even gap up to twice the second-largest wheel appears, is false: it fails for the neighbouring wheels 11 and 13."
   imports: []
   imports_status: none
   justifications:
@@ -70,6 +75,7 @@ conclusions:
 - id: erdos_first_guess_fails_at_13
   declaration: RNS.GapCertificate.erdos_first_guess_fails_at_13
   summary: For the wheels up to 13 the gap 22 occurs but the smaller even number 20 does not.
+  plain: "With the wheels up to 13, the gap 22 occurs but the smaller even gap 20 does not."
   imports: []
   imports_status: none
   justifications:
@@ -98,3 +104,11 @@ related:
   note: "bounds the largest survivor gap by two to the number of wheels; for the wheels up to 13 that is 64, against the actual 22"
 - node: GapMoments
   note: "how the survivor gaps are spread on average; this node records which gap sizes occur at all"
+
+# How the node was found and built (seeded from the commit log, 2026-12-12;
+# add changes of approach and dead ends by hand).
+history:
+  - date: "2026-11-05"
+    note: "Draft GapCertificate: the gap 20 is missing at 30030; de Polignac's 1849 guess refuted"
+  - date: "2026-11-05"
+    note: "Record GapCertificate as built clean (2026-11-05)"

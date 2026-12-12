@@ -26,11 +26,13 @@ node:
     pattern whose growth factor is below 1 returns to its start only on an
     initial block of the class, set by the gap 2^j - 3^u. Terras's conjecture that the two stopping times
     agree from 2 on is stated and never claimed.
+  key_step: "shape_realized_step: build the starting number one bit at a time; adding 2^n does not change the first n steps (ending_decides) and flips step n (fork_rules), so any next step can be chosen."
 
 conclusions:
   - id: shape_realized
     declaration: RNS.TerrasStoppingTime.shape_realized
     summary: "Every pattern of odd and even steps of length n is taken by some number below 2^n (the existence half of Terras's Theorem 1.2)."
+    plain: "Every pattern of odd and even Collatz steps of length n is followed by some starting number below 2^n (the existence half of Terras's Theorem 1.2)."
     imports:
       - CollatzHub.v1.ending_decides
       - CollatzHub.v1.fork_rules
@@ -47,6 +49,7 @@ conclusions:
   - id: terras_values
     declaration: RNS.TerrasStoppingTime.terras_values
     summary: "A step count k is a coefficient stopping time exactly when k is 1 or the largest power of 3 not above 2^k is above 2^(k-1) (Terras, Theorem 2.1 and Corollary 2.5)."
+    plain: "A step count k is the coefficient stopping time of some number exactly when k is 1, or the largest power of 3 not above 2^k is bigger than 2^(k−1) (Terras, Theorem 2.1 and Corollary 2.5)."
     imports:
       - CollatzHub.v1.ending_decides
       - CollatzHub.v1.fork_rules
@@ -65,6 +68,7 @@ conclusions:
   - id: coeff_stop_coset
     declaration: RNS.TerrasStoppingTime.coeff_stop_coset
     summary: "If k is the coefficient stopping time of x, it is also that of every number with the same remainder on division by 2^k (Terras, Proposition 1.6)."
+    plain: "If k is the coefficient stopping time of a number, it is also the coefficient stopping time of every number with the same remainder on division by 2^k (Terras, Proposition 1.6)."
     imports:
       - CollatzHub.v1.ending_decides
     imports_status: identified  # every input is drawn as an edge
@@ -80,6 +84,7 @@ conclusions:
   - id: coeff_stop_le_stop
     declaration: RNS.TerrasStoppingTime.coeff_stop_le_stop
     summary: "The coefficient stopping time never comes after the stopping time (Terras, Proposition 1.8)."
+    plain: "The coefficient stopping time never comes after the stopping time (Terras, Proposition 1.8)."
     imports:
       - CollatzHub.v1.syr_landing
     imports_status: identified  # every input is drawn as an edge
@@ -95,6 +100,7 @@ conclusions:
   - id: paradox_block
     declaration: RNS.TerrasStoppingTime.paradox_block
     summary: "Along a residue class modulo 2^j, a pattern whose growth factor is below 1 comes back up to its start exactly on an initial block of the class: member t qualifies when r + (2^j - 3^u) t is at most where r lands, so there are finitely many."
+    plain: "Along a residue class modulo 2^j whose step pattern shrinks (3^(odd steps) below 2^j), the members that come back up to at least their start after j steps are exactly an initial block of the class, so there are only finitely many."
     imports:
       - CollatzHub.v1.syr_carry
     imports_status: identified  # every input is drawn as an edge
@@ -136,3 +142,15 @@ sources:
       4614; the finite-block law here is a direct consequence of the carry law,
       and the two-climbs reading of their list (COLLATZ_NOTES section 40) is
       original to this project
+
+# How the node was found and built (seeded from the commit log, 2026-12-12;
+# add changes of approach and dead ends by hand).
+history:
+  - date: "2026-11-29"
+    note: "TerrasStoppingTime: Terras (1976) values, coset, ordering; conjecture stated (draft)"
+  - date: "2026-11-29"
+    note: "TerrasStoppingTime: four claims built clean (standard axioms); if_pos/if_neg replaced as the linter asks"
+  - date: "2026-11-29"
+    note: "TerrasStoppingTime: finite-block law for paradoxical sequences (draft); notes section 40, the two climbs"
+  - date: "2026-11-29"
+    note: "TerrasStoppingTime: finite-block law built clean (standard axioms)"

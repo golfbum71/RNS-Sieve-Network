@@ -43,7 +43,11 @@ def trunc_prod (W : Finset Nat) (x : Nat → ℝ) (t : Nat) : ℝ :=
 def esymm_k (W : Finset Nat) (x : Nat → ℝ) (k : Nat) : ℝ :=
   ∑ D ∈ W.powerset.filter (fun D => D.card = k), ∏ p ∈ D, x p
 
-/-- **Stopping early, with its sign and size.** With shares between zero and
+/-- In plain words: Stopping the expansion of the product of (1 − share) after a fixed number of
+wheels makes an error with a known sign, no bigger than the next term (the sum over sets of one
+more wheel of the product of their shares).
+
+**Stopping early, with its sign and size.** With shares between zero and
 one, the stopped sum minus the product, times plus or minus one by the parity
 of the stopping point, lies between zero and the sum over the sets of one
 more wheel. -/
@@ -52,7 +56,10 @@ def truncation_error : Prop :=
     0 ≤ (-1 : ℝ) ^ t * (trunc_prod W x t - ∏ p ∈ W, (1 - x p)) ∧
     (-1 : ℝ) ^ t * (trunc_prod W x t - ∏ p ∈ W, (1 - x p)) ≤ esymm_k W x (t + 1)
 
-/-- **The power bound.** With nonnegative shares, the sum over the sets of `k`
+/-- In plain words: The sum over all sets of k wheels of the product of their shares is at most the
+total share raised to the k-th power, divided by k factorial.
+
+**The power bound.** With nonnegative shares, the sum over the sets of `k`
 wheels of the product of their shares is at most the total share to the `k`,
 divided by `k` factorial. -/
 def esymm_power_bound : Prop :=

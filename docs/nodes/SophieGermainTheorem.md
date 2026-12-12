@@ -6,6 +6,8 @@
 
 For a prime p with 2p+1 prime, any integer solution of x^p + y^p + z^p = 0 has p dividing x y z; so for odd p, x^p + y^p = z^p has no solution with p dividing none of x, y, z. The proof runs on the wheel of size 2p+1, using SophieGermainPowers twice.
 
+**Key step:** core: the wheel 2p + 1 sees p-th powers only at 0, ±1 (SophieGermainPowers), so it must divide one of x, y, z; the pairwise sums are then p-th powers, and reading the cofactor on that wheel puts p itself at 0 or ±1, which is impossible.
+
 ## Published sources
 
 Published work this node rests on or relates to; each entry says how.
@@ -18,10 +20,15 @@ Published work this node rests on or relates to; each entry says how.
 <a id="sophie_germain_theorem"></a>
 ### `sophie_germain_theorem`
 
+**In plain words:** If p and 2p + 1 are both prime and three whole numbers satisfy x^p + y^p + z^p = 0, then p divides one of them.
+
 For a prime p with 2p+1 prime, any integer solution of x^p + y^p + z^p = 0 has p dividing x y z.
 
 ```lean
-/-- **Sophie Germain's theorem.** For a prime `p` with `2p + 1` prime, any
+/-- In plain words: If p and 2p + 1 are both prime and three whole numbers satisfy x^p + y^p + z^p =
+0, then p divides one of them.
+
+**Sophie Germain's theorem.** For a prime `p` with `2p + 1` prime, any
 integer solution of `x^p + y^p + z^p = 0` has `p` dividing `x y z`. -/
 def sophie_germain_theorem : Prop :=
   ∀ p : Nat, p.Prime → (2 * p + 1).Prime → ∀ x y z : Int,
@@ -35,10 +42,16 @@ def sophie_germain_theorem : Prop :=
 <a id="fermat_first_case"></a>
 ### `fermat_first_case`
 
+**In plain words:** If p is an odd prime and 2p + 1 is also prime, then any whole-number solution of x^p + y^p = z^p has p dividing one of x, y, z (the first case of Fermat's Last Theorem for Sophie Germain primes).
+
 For an odd prime p with 2p+1 prime, any integer solution of x^p + y^p = z^p has p dividing x y z.
 
 ```lean
-/-- **Fermat's Last Theorem, first case, for Sophie Germain primes.** For an
+/-- In plain words: If p is an odd prime and 2p + 1 is also prime, then any whole-number solution of
+x^p + y^p = z^p has p dividing one of x, y, z (the first case of Fermat's Last Theorem for
+Sophie Germain primes).
+
+**Fermat's Last Theorem, first case, for Sophie Germain primes.** For an
 odd prime `p` with `2p + 1` prime, any integer solution of `x^p + y^p = z^p`
 has `p` dividing `x y z`. -/
 def fermat_first_case : Prop :=
@@ -49,6 +62,12 @@ def fermat_first_case : Prop :=
 **Rests on:** [`SophieGermainTheorem.sophie_germain_theorem`](SophieGermainTheorem.md#sophie_germain_theorem)
 
 **Proof:** `RNS.SophieGermainTheorem.fermat_first_case_step` in [`RNSSolutions/SophieGermainTheorem.lean`](../../RNSSolutions/SophieGermainTheorem.lean); joined to its inputs in [`RNSSolutions/Assemble.lean`](../../RNSSolutions/Assemble.lean)
+
+## History
+
+How this node was found and built, including changes of approach that the final proof does not show.
+
+- 2026-11-05: SophieGermainTheorem: fix sign, namespace and deprecations
 
 ## Used by
 

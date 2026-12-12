@@ -42,7 +42,10 @@ noncomputable def odd_twin_factor (n : ℕ) : ℝ :=
 prime minus 1) squared (about 0.6602; half the classical twin-prime constant). -/
 noncomputable def odd_twin_product : ℝ := ∏' n : ℕ, odd_twin_factor n
 
-/-- **The survivor share's rate.** With the wheels up to `n`, the share of the
+/-- In plain words: Sieving with all the primes up to n, the share of the cycle left over, times log
+n, gets closer and closer to e to the minus Euler's constant.
+
+**The survivor share's rate.** With the wheels up to `n`, the share of the
 cycle that survives, times the logarithm of `n`, tends to e to the minus
 Euler's constant. -/
 def survivor_share_asymptotic : Prop :=
@@ -50,7 +53,10 @@ def survivor_share_asymptotic : Prop :=
       (primorial_modulus (n + 1) : ℝ) * Real.log n)
     atTop (𝓝 (Real.exp (-Real.eulerMascheroniConstant)))
 
-/-- **The twin share's rate.** With the wheels up to `n`, the twin share of the
+/-- In plain words: Sieving twin pairs with all the primes up to n, the share left over, times (log
+n)², tends to twice the odd twin product times e to the minus twice Euler's constant.
+
+**The twin share's rate.** With the wheels up to `n`, the twin share of the
 cycle, times the logarithm of `n` squared, tends to twice the odd twin product
 times e to the minus Euler's constant, squared. -/
 def twin_share_asymptotic : Prop :=
@@ -58,13 +64,19 @@ def twin_share_asymptotic : Prop :=
       (primorial_modulus (n + 1) : ℝ) * Real.log n ^ 2)
     atTop (𝓝 (2 * odd_twin_product * Real.exp (-Real.eulerMascheroniConstant) ^ 2))
 
-/-- **The odd twin product, linked.** Twice the odd twin product is the
+/-- In plain words: Twice the product over the odd primes of (1 − 1/(p − 1)²) is exactly the
+classical twin-prime constant.
+
+**The odd twin product, linked.** Twice the odd twin product is the
 classical twin-prime constant of `TwinConstant` (about 1.3203), which that node
 proves equal to the Hardy–Littlewood constant of the twin pattern. -/
 def odd_twin_product_eq_classical : Prop :=
   2 * odd_twin_product = RNS.TwinConstant.twin_prime_classical_constant
 
-/-- **The twin share's rate, with the classical constant.** With the wheels up
+/-- In plain words: Sieving twin pairs with all the primes up to n, the share left over, times (log
+n)², tends to the twin-prime constant times e to the minus twice Euler's constant.
+
+**The twin share's rate, with the classical constant.** With the wheels up
 to `n`, the twin share of the cycle times the logarithm of `n` squared tends to
 the twin-prime constant times e to the minus Euler's constant, squared. -/
 def twin_share_asymptotic_classical : Prop :=
@@ -73,7 +85,11 @@ def twin_share_asymptotic_classical : Prop :=
     atTop (𝓝 (RNS.TwinConstant.twin_prime_classical_constant *
       Real.exp (-Real.eulerMascheroniConstant) ^ 2))
 
-/-- **Every admissible pattern's rate.** For a nonempty admissible offset
+/-- In plain words: For any admissible pattern you choose, sieving with all primes up to n, the
+share left over, times (log n) to the number of offsets, tends to the pattern's Hardy-Littlewood
+constant times e to the minus Euler's constant, raised to the number of offsets.
+
+**Every admissible pattern's rate.** For a nonempty admissible offset
 pattern, with the wheels up to `n`, the share of the cycle surviving the
 pattern, times the logarithm of `n` to the number of offsets, tends to the
 pattern's Hardy–Littlewood constant times e to the minus Euler's constant, to

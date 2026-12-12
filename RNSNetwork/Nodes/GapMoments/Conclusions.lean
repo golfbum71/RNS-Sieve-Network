@@ -32,7 +32,10 @@ Metadata: `formalization.yaml`.
 
 namespace RNS.GapMoments
 
-/-- **The gap-moment bound** (cited). For every positive power `e` there is a
+/-- In plain words: For any positive power, adding up the gaps between survivors of one cycle raised
+to that power gives at most a constant times what perfectly even spacing would give (cited).
+
+**The gap-moment bound** (cited). For every positive power `e` there is a
 constant `C` such that, for every set of prime wheels, the gaps between
 consecutive survivors of one cycle, each raised to the power `e`, add up to
 at most `C` times the cycle length times the survivor share to the power

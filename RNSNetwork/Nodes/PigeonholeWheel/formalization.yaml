@@ -28,11 +28,13 @@ node:
     Chinese Remainder Theorem seen one wheel at a time; the infinitude proof
     is a known variant of Euclid's, related to the proofs through Euler's
     totient function.
+  key_step: "lift_slot_injective: the q copies of a position, spaced by the old cycle length M, land on q different slots of the new wheel because q does not divide M; so every slot, including the blocked one, gets exactly one copy (pigeonhole)."
 
 conclusions:
   - id: one_closed_copy
     declaration: RNS.PigeonholeWheel.one_closed_copy
     summary: "For a new wheel not dividing the product of the earlier wheels, exactly one copy of any position lands on the blocked slot."
+    plain: "When a new prime wheel does not divide the old cycle length, exactly one of the new wheel's copies of any old position lands on the new wheel's blocked slot."
     imports: []
     imports_status: none
     justifications:
@@ -47,6 +49,7 @@ conclusions:
   - id: open_copies
     declaration: RNS.PigeonholeWheel.open_copies
     summary: "The copies left open on the new wheel number exactly one fewer than the wheel size."
+    plain: "So exactly (new wheel size − 1) of those copies stay open on the new wheel."
     imports: []
     imports_status: none
     justifications:
@@ -61,6 +64,7 @@ conclusions:
   - id: two_survivors_persist
     declaration: RNS.PigeonholeWheel.two_survivors_persist
     summary: "For any wheels of size at least 5, the cycle of 6 times their product has two different positions open on every wheel, including 2 and 3."
+    plain: "For any wheels of size 5 or more, the cycle of 6 times their product always has two different positions that survive every wheel, including 2 and 3."
     imports: []
     imports_status: none
     justifications:
@@ -75,6 +79,7 @@ conclusions:
   - id: pigeonhole_primes_unbounded
     declaration: RNS.PigeonholeWheel.pigeonhole_primes_unbounded
     summary: "Above every bound there is a prime: two survivors cannot both sit on the one safe position."
+    plain: "However big a number you pick, there is a prime at least that big: with finitely many primes, two different survivors would both have to sit at the one safe position, 1."
     imports: []
     imports_status: none
     justifications:
@@ -114,3 +119,11 @@ related:
     note: "with no later wheels, its marginal count says each new wheel closes as many positions as there were earlier survivors: one pigeon per survivor, counted in bulk"
   - node: SurvivorCount
     note: "the exact survivor count (the product of each wheel size minus one) that the open copies build up wheel by wheel"
+
+# How the node was found and built (seeded from the commit log, 2026-12-12;
+# add changes of approach and dead ends by hand).
+history:
+  - date: "2026-11-10"
+    note: "Add PigeonholeWheel node: one pigeon per wheel"
+  - date: "2026-11-10"
+    note: "PigeonholeWheel: mark claims proved after clean build"

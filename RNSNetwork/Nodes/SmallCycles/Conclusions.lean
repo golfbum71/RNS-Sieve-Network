@@ -41,7 +41,11 @@ def EllisonWeak : Prop :=
   ∀ x y : Nat, 12 ≤ x → x ≠ 13 → x ≠ 14 → x ≠ 16 → x ≠ 19 → x ≠ 27 →
     3 ^ y < 2 ^ x → 18 ^ x < 10 ^ x * (2 ^ x - 3 ^ y)
 
-/-- **No small positive Collatz cycles** (Stérin–Woods Open Problem 3.2, literal
+/-- In plain words: Assuming a weakened form of Ellison's bound, no positive number comes back to
+itself after m halving-style Collatz steps, for any m from 1 up to the number of binary digits
+of the number (Sterin-Woods Open Problem 3.2).
+
+**No small positive Collatz cycles** (Stérin–Woods Open Problem 3.2, literal
 reading), conditional on `EllisonWeak`: no `x` returns to itself after `m` one-digit
 steps with `0 < m ≤ ⌈log2 x⌉`. -/
 def no_small_cycles : Prop :=

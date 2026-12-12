@@ -8,6 +8,8 @@ With the wheels up to n, the share of the cycle that survives, times log n, tend
 
 **What it adds:** ShareBounds bounds the survivor share by one over the logarithm and the twin share by twice its square; this node gives the true rates, showing the first bound is sharp up to the factor e to the minus Euler's constant.
 
+**Key step:** The share for any pattern factors as (the partial product of its correction factors) × (the plain survivor share) raised to the number of offsets (local_density_factorization); the first tends to the Hardy-Littlewood constant and the second, by Mertens' third theorem, to e^(−γ)/log n.
+
 ## Published sources
 
 Published work this node rests on or relates to; each entry says how.
@@ -27,10 +29,15 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="survivor_share_asymptotic"></a>
 ### `survivor_share_asymptotic`
 
+**In plain words:** Sieving with all the primes up to n, the share of the cycle left over, times log n, gets closer and closer to e to the minus Euler's constant.
+
 With the wheels up to n, the survivor share of the cycle times log n tends to e to the minus Euler's constant.
 
 ```lean
-/-- **The survivor share's rate.** With the wheels up to `n`, the share of the
+/-- In plain words: Sieving with all the primes up to n, the share of the cycle left over, times log
+n, gets closer and closer to e to the minus Euler's constant.
+
+**The survivor share's rate.** With the wheels up to `n`, the share of the
 cycle that survives, times the logarithm of `n`, tends to e to the minus
 Euler's constant. -/
 def survivor_share_asymptotic : Prop :=
@@ -51,10 +58,15 @@ def survivor_share_asymptotic : Prop :=
 <a id="twin_share_asymptotic"></a>
 ### `twin_share_asymptotic`
 
+**In plain words:** Sieving twin pairs with all the primes up to n, the share left over, times (log n)², tends to twice the odd twin product times e to the minus twice Euler's constant.
+
 With the wheels up to n, the twin share of the cycle times log n squared tends to twice the odd twin product times e to the minus twice Euler's constant.
 
 ```lean
-/-- **The twin share's rate.** With the wheels up to `n`, the twin share of the
+/-- In plain words: Sieving twin pairs with all the primes up to n, the share left over, times (log
+n)², tends to twice the odd twin product times e to the minus twice Euler's constant.
+
+**The twin share's rate.** With the wheels up to `n`, the twin share of the
 cycle, times the logarithm of `n` squared, tends to twice the odd twin product
 times e to the minus Euler's constant, squared. -/
 def twin_share_asymptotic : Prop :=
@@ -76,10 +88,15 @@ def twin_share_asymptotic : Prop :=
 <a id="odd_twin_product_eq_classical"></a>
 ### `odd_twin_product_eq_classical`
 
+**In plain words:** Twice the product over the odd primes of (1 − 1/(p − 1)²) is exactly the classical twin-prime constant.
+
 Twice the odd twin product is the classical twin-prime constant.
 
 ```lean
-/-- **The odd twin product, linked.** Twice the odd twin product is the
+/-- In plain words: Twice the product over the odd primes of (1 − 1/(p − 1)²) is exactly the
+classical twin-prime constant.
+
+**The odd twin product, linked.** Twice the odd twin product is the
 classical twin-prime constant of `TwinConstant` (about 1.3203), which that node
 proves equal to the Hardy–Littlewood constant of the twin pattern. -/
 def odd_twin_product_eq_classical : Prop :=
@@ -98,10 +115,15 @@ def odd_twin_product_eq_classical : Prop :=
 <a id="twin_share_asymptotic_classical"></a>
 ### `twin_share_asymptotic_classical`
 
+**In plain words:** Sieving twin pairs with all the primes up to n, the share left over, times (log n)², tends to the twin-prime constant times e to the minus twice Euler's constant.
+
 With the wheels up to n, the twin share of the cycle times log n squared tends to the twin-prime constant times e to the minus twice Euler's constant.
 
 ```lean
-/-- **The twin share's rate, with the classical constant.** With the wheels up
+/-- In plain words: Sieving twin pairs with all the primes up to n, the share left over, times (log
+n)², tends to the twin-prime constant times e to the minus twice Euler's constant.
+
+**The twin share's rate, with the classical constant.** With the wheels up
 to `n`, the twin share of the cycle times the logarithm of `n` squared tends to
 the twin-prime constant times e to the minus Euler's constant, squared. -/
 def twin_share_asymptotic_classical : Prop :=
@@ -124,10 +146,16 @@ def twin_share_asymptotic_classical : Prop :=
 <a id="pattern_share_asymptotic"></a>
 ### `pattern_share_asymptotic`
 
+**In plain words:** For any admissible pattern you choose, sieving with all primes up to n, the share left over, times (log n) to the number of offsets, tends to the pattern's Hardy-Littlewood constant times e to the minus Euler's constant, raised to the number of offsets.
+
 For every nonempty admissible offset pattern, with the wheels up to n, the pattern's share of the cycle times log n to the number of offsets tends to its Hardy-Littlewood constant times e to the minus Euler's constant to the number of offsets.
 
 ```lean
-/-- **Every admissible pattern's rate.** For a nonempty admissible offset
+/-- In plain words: For any admissible pattern you choose, sieving with all primes up to n, the
+share left over, times (log n) to the number of offsets, tends to the pattern's Hardy-Littlewood
+constant times e to the minus Euler's constant, raised to the number of offsets.
+
+**Every admissible pattern's rate.** For a nonempty admissible offset
 pattern, with the wheels up to `n`, the share of the cycle surviving the
 pattern, times the logarithm of `n` to the number of offsets, tends to the
 pattern's Hardy–Littlewood constant times e to the minus Euler's constant, to
@@ -150,6 +178,16 @@ def pattern_share_asymptotic : Prop :=
 **Rests on:** [`SingularSeries.local_density_factorization`](SingularSeries.md#local_density_factorization), [`SingularSeries.factor_multipliable`](SingularSeries.md#factor_multipliable), [`MertensThird.mertens_third`](MertensThird.md#mertens_third)
 
 **Proof:** `RNS.ShareAsymptotics.pattern_share_asymptotic_step` in [`RNSSolutions/ShareAsymptotics.lean`](../../RNSSolutions/ShareAsymptotics.lean)
+
+## History
+
+How this node was found and built, including changes of approach that the final proof does not show.
+
+- 2026-11-06: ShareAsymptotics: survivor and twin share rates from Mertens (draft)
+- 2026-11-06: ShareAsymptotics: fix name; link the odd twin product to TwinConstant
+- 2026-11-06: ShareAsymptotics: built clean; docs and graph
+- 2026-11-06: ShareAsymptotics: the rate for every admissible pattern (draft)
+- 2026-11-06: ShareAsymptotics: pattern rate built clean; docs and graph
 
 ## Used by
 

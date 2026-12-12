@@ -33,7 +33,10 @@ and zero otherwise. -/
 noncomputable def twin_reciprocal (n : Nat) : ℝ :=
   if n.Prime ∧ (n + 2).Prime then 1 / (n : ℝ) + 1 / ((n : ℝ) + 2) else 0
 
-/-- **Brun's theorem.** -/
+/-- In plain words: Adding up 1/p + 1/(p + 2) over all twin prime pairs gives a finite total (Brun's
+theorem).
+
+**Brun's theorem.** -/
 def brun_theorem : Prop := Summable twin_reciprocal
 
 end RNS.BrunTheorem

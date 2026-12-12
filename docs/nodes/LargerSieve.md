@@ -6,6 +6,8 @@
 
 If a set of numbers in a window of length N occupies at most g(q) positions on each wheel q (prime powers allowed), then its size is at most the sum of log q minus log N, over the sum of log q over g(q) minus log N, whenever the denominator is positive. So when every wheel leaves at most G positions open and the wheels are numerous enough, fewer than G numbers survive. Elementary: counting pairs that agree on a wheel. Gallagher 1971. As proved: matches the plan, with the von Mangoldt weight (log of the prime for a prime power, 0 otherwise) on any finite set of wheel sizes.
 
+**Key step:** offdiag_bound: two different numbers in the window can share a position only on wheels dividing their difference, and the weights (von Mangoldt values) of all divisors of a number add up to its log, which is at most log N; Cauchy-Schwarz supplies the matching lower bound on pairs.
+
 ## Published sources
 
 Published work this node rests on or relates to; each entry says how.
@@ -24,10 +26,16 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="larger_sieve"></a>
 ### `larger_sieve`
 
+**In plain words:** A set of numbers inside a window of length N that sits on only a few positions of each wheel (weighted by the log of the wheel) has at most (total weight − log N) divided by (weight spread over the occupied positions − log N) members (Gallagher's larger sieve).
+
 A set in a window of length N occupying few positions on weighted wheels has at most (total weight - log N)/(sum of weight over occupied positions - log N) members.
 
 ```lean
-/-- **Gallagher's larger sieve.** For a set `A` inside a window of length `N`
+/-- In plain words: A set of numbers inside a window of length N that sits on only a few positions
+of each wheel (weighted by the log of the wheel) has at most (total weight − log N) divided by
+(weight spread over the occupied positions − log N) members (Gallagher's larger sieve).
+
+**Gallagher's larger sieve.** For a set `A` inside a window of length `N`
 (`M ≤ a < M + N`) and any finite set `S` of wheel sizes, weighted by the von
 Mangoldt function: if the sum of weight over occupied positions exceeds
 `log N`, then `A` has at most (total weight − log N) / (sum of weight over
@@ -50,10 +58,15 @@ def larger_sieve : Prop :=
 <a id="larger_sieve_few"></a>
 ### `larger_sieve_few`
 
+**In plain words:** If the set sits on at most G positions of every wheel, it has at most (total weight − log N) divided by (total weight / G − log N) members.
+
 If every wheel leaves at most G positions open, the set has at most (total weight - log N)/(total weight/G - log N) members.
 
 ```lean
-/-- **Few open positions on every wheel.** If `A` occupies at most `G ≥ 1`
+/-- In plain words: If the set sits on at most G positions of every wheel, it has at most (total
+weight − log N) divided by (total weight / G − log N) members.
+
+**Few open positions on every wheel.** If `A` occupies at most `G ≥ 1`
 positions on every wheel of `S` and the total weight over `G` exceeds
 `log N`, then `A` has at most (total weight − log N) / (total weight / G −
 log N) members. -/
@@ -72,6 +85,14 @@ def larger_sieve_few : Prop :=
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.LargerSieve.larger_sieve_few_holds` in [`RNSSolutions/LargerSieve.lean`](../../RNSSolutions/LargerSieve.lean)
+
+## History
+
+How this node was found and built, including changes of approach that the final proof does not show.
+
+- 2026-11-08: Plan 11 nodes from Ford Ch. 5-9 and other sieve lecture notes
+- 2026-11-08: LargerSieve: Gallagher's larger sieve and the few-positions corollary (draft)
+- 2026-11-08: GapConstant: avoid rewriting through Nat.Primes; LargerSieve: push Not
 
 ## Files
 

@@ -38,7 +38,11 @@ namespace RNS.LargerSieve
 /-- The number of positions the set `A` occupies on the wheel of size `q`. -/
 def classes (A : Finset Nat) (q : Nat) : Nat := (A.image (fun a => a % q)).card
 
-/-- **Gallagher's larger sieve.** For a set `A` inside a window of length `N`
+/-- In plain words: A set of numbers inside a window of length N that sits on only a few positions
+of each wheel (weighted by the log of the wheel) has at most (total weight − log N) divided by
+(weight spread over the occupied positions − log N) members (Gallagher's larger sieve).
+
+**Gallagher's larger sieve.** For a set `A` inside a window of length `N`
 (`M ≤ a < M + N`) and any finite set `S` of wheel sizes, weighted by the von
 Mangoldt function: if the sum of weight over occupied positions exceeds
 `log N`, then `A` has at most (total weight − log N) / (sum of weight over
@@ -49,7 +53,10 @@ def larger_sieve : Prop :=
     (A.card : ℝ) ≤ (∑ q ∈ S, ArithmeticFunction.vonMangoldt q - Real.log N) /
       (∑ q ∈ S, ArithmeticFunction.vonMangoldt q / (classes A q : ℝ) - Real.log N)
 
-/-- **Few open positions on every wheel.** If `A` occupies at most `G ≥ 1`
+/-- In plain words: If the set sits on at most G positions of every wheel, it has at most (total
+weight − log N) divided by (total weight / G − log N) members.
+
+**Few open positions on every wheel.** If `A` occupies at most `G ≥ 1`
 positions on every wheel of `S` and the total weight over `G` exceeds
 `log N`, then `A` has at most (total weight − log N) / (total weight / G −
 log N) members. -/

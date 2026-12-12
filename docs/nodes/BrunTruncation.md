@@ -8,6 +8,8 @@ With shares between zero and one, inclusion-exclusion for the product of one min
 
 **What it adds:** BrunPureSieve stops inclusion-exclusion early for counts; this node does the same for the product of one minus each wheel's share, with the size of the error, stage 3 of Brun's theorem.
 
+**Key step:** trunc_prod_insert: adding one wheel a changes the truncated sum by −(share of a) × (the truncated sum one level shorter), which matches how the full product changes, so the error bounds pass from s to s ∪ {a} by induction.
+
 ## Published sources
 
 Published work this node rests on or relates to; each entry says how.
@@ -19,10 +21,16 @@ Published work this node rests on or relates to; each entry says how.
 <a id="truncation_error"></a>
 ### `truncation_error`
 
+**In plain words:** Stopping the expansion of the product of (1 − share) after a fixed number of wheels makes an error with a known sign, no bigger than the next term (the sum over sets of one more wheel of the product of their shares).
+
 The signed error of stopping early lies between zero and the sum over the sets of one more wheel of the product of their shares.
 
 ```lean
-/-- **Stopping early, with its sign and size.** With shares between zero and
+/-- In plain words: Stopping the expansion of the product of (1 − share) after a fixed number of
+wheels makes an error with a known sign, no bigger than the next term (the sum over sets of one
+more wheel of the product of their shares).
+
+**Stopping early, with its sign and size.** With shares between zero and
 one, the stopped sum minus the product, times plus or minus one by the parity
 of the stopping point, lies between zero and the sum over the sets of one
 more wheel. -/
@@ -44,10 +52,15 @@ def truncation_error : Prop :=
 <a id="esymm_power_bound"></a>
 ### `esymm_power_bound`
 
+**In plain words:** The sum over all sets of k wheels of the product of their shares is at most the total share raised to the k-th power, divided by k factorial.
+
 The sum over the sets of k wheels of the product of their shares is at most the total share to the k over k factorial.
 
 ```lean
-/-- **The power bound.** With nonnegative shares, the sum over the sets of `k`
+/-- In plain words: The sum over all sets of k wheels of the product of their shares is at most the
+total share raised to the k-th power, divided by k factorial.
+
+**The power bound.** With nonnegative shares, the sum over the sets of `k`
 wheels of the product of their shares is at most the total share to the `k`,
 divided by `k` factorial. -/
 def esymm_power_bound : Prop :=
@@ -62,6 +75,13 @@ def esymm_power_bound : Prop :=
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.BrunTruncation.esymm_power_bound_holds` in [`RNSSolutions/BrunTruncation.lean`](../../RNSSolutions/BrunTruncation.lean)
+
+## History
+
+How this node was found and built, including changes of approach that the final proof does not show.
+
+- 2026-11-06: BrunTruncation: stopping early for a product of shares, Brun stage 3 (draft)
+- 2026-11-06: BrunTruncation built clean (Brun stage 3); docs and graph
 
 ## Used by
 

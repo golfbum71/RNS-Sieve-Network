@@ -6,6 +6,8 @@
 
 Carneiro, Milinovich and Soundararajan (2019): if the Riemann hypothesis holds, then for every x from 4 on there is a prime between x and x plus 22/25 times the square root of x times the logarithm of x. Their proof is Fourier analysis on the zeros of the zeta function, not wheel counting. Cited, not reproduced in Lean; with the Riemann hypothesis now proved (AlpogeRH) the bound holds outright, but the step from the hypothesis to the bound is not formalized here.
 
+**Key step:** Cited; recorded as a statement with its source, with the Riemann hypothesis as a named hypothesis, not proved in Lean here.
+
 ## Published sources
 
 Published work this node rests on or relates to; each entry says how.
@@ -26,10 +28,15 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="cms_prime_gap"></a>
 ### `cms_prime_gap`
 
+**In plain words:** If the Riemann hypothesis is true, then from 4 on there is always a prime between x and x plus 22/25 of the square root of x times log x (cited).
+
 If the Riemann hypothesis holds, every x from 4 on has a prime from x to x + (22/25) √x log x (cited).
 
 ```lean
-/-- **A prime in every window of length 22/25 √x log x** (cited). If the
+/-- In plain words: If the Riemann hypothesis is true, then from 4 on there is always a prime
+between x and x plus 22/25 of the square root of x times log x (cited).
+
+**A prime in every window of length 22/25 √x log x** (cited). If the
 Riemann hypothesis holds, every `x` from 4 on has a prime `q` with
 `x ≤ q ≤ x + 22/25 · √x · log x`. -/
 def cms_prime_gap : Prop :=
@@ -39,11 +46,17 @@ def cms_prime_gap : Prop :=
 
 **Terms used:**
 
-- `riemann_hypothesis` ([`AlpogeRH`](AlpogeRH.md)) — The Riemann hypothesis, as stated in Mathlib (outside proof: Alpöge, 2026).
+- `riemann_hypothesis` ([`AlpogeRH`](AlpogeRH.md)) — In plain words: Every nontrivial zero of the Riemann zeta function lies on the line where the real part is one half (taken from Alpöge's outside Lean proof, 2026).
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Justification:** cited — E. Carneiro, M. B. Milinovich, K. Soundararajan, Fourier optimization and prime gaps, Comment. Math. Helv. 94 (2019), 533-568, Theorem 5. Not proved in Lean.
+
+## History
+
+How this node was found and built, including changes of approach that the final proof does not show.
+
+- 2026-12-02: AlpogeRH, PrimeGapCMS, BrocardPhases: the Riemann hypothesis as an outside source, the cited prime-gap bound, large-gap windows (draft)
 
 ## Used by
 

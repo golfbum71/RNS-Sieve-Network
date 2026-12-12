@@ -21,7 +21,10 @@ Metadata: `formalization.yaml`.
 
 namespace RNS.AlpogeRH
 
-/-- **The Riemann hypothesis**, as stated in Mathlib (outside proof: Alpöge,
+/-- In plain words: Every nontrivial zero of the Riemann zeta function lies on the line where the
+real part is one half (taken from Alpöge's outside Lean proof, 2026).
+
+**The Riemann hypothesis**, as stated in Mathlib (outside proof: Alpöge,
 2026). -/
 def riemann_hypothesis : Prop := RiemannHypothesis
 

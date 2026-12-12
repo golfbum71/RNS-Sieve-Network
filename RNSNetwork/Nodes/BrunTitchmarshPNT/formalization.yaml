@@ -10,10 +10,12 @@ node:
   status: active
   title: primes in a short window (PNT+)
   description: "The number of primes in any window of a given length is at most twice the length over the logarithm of the sieve level, plus an error of the level times a power of its logarithm, proved with the Selberg sieve in PrimeNumberTheoremAnd (primesBetween_le). Windows only, not arithmetic progressions. The statement and the definition primesBetween are copied here word for word as a named hypothesis."
+  key_step: "Outside source: word for word PNT+'s BrunTitchmarsh.primesBetween_le, proved there with Selberg's sieve; nothing is proved here."
 conclusions:
 - id: primes_between_le
   declaration: RNS.BrunTitchmarshPNT.primes_between_le
   summary: "Primes in a window of length y starting at x number at most 2y / log z + 6z(1 + log z)^3 for any sieve level z > 1 (outside source; word for word PNT+ BrunTitchmarsh.primesBetween_le)."
+  plain: "In any window of length y, the number of primes is at most twice the length divided by the log of any sieve level above 1, plus an error that depends only on that level (outside source)."
   imports: []
   imports_status: none
   justifications:
@@ -30,3 +32,11 @@ sources:
 - title: K. Ford, Sieve Methods Lecture Notes, Spring 2023
   url: https://mail.ford126.web.illinois.edu/sieve2023.pdf
   relationship: Theorem 2.7
+
+# How the node was found and built (seeded from the commit log, 2026-12-12;
+# add changes of approach and dead ends by hand).
+history:
+  - date: "2026-11-08"
+    note: "Plan 19 nodes from Ford's sieve notes, Ch. 1-4"
+  - date: "2026-11-09"
+    note: "Next five: SieveDataLimits, PolynomialPatterns, BrunTitchmarshPNT + RailBrunTitchmarsh, BrunHooley, MaierMatrix (draft)"

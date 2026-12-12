@@ -6,6 +6,8 @@
 
 For a single wheel, its correction factor for a pattern of k offsets (one minus the occupied positions over the wheel, divided by one minus one over the wheel to the k), averaged over all patterns of k distinct offsets up to h, tends to 1 as h grows. This is the one-wheel step of Gallagher's theorem, which GallagherAverage currently cites. As proved, differs from the plan: the offsets run below h (0 to h - 1) rather than up to h, and at least one offset is required; the proof needs only Mathlib, so the planned arrow from SingularSeries is not drawn.
 
+**Key step:** sum_avoid: swapping the sums, the total of (free positions) over all k-sets is a sum over the positions c of the number of k-sets avoiding c; each of those is a binomial coefficient, and its ratio to all k-sets tends to (1 − 1/p)^k, which the correction factor's denominator exactly cancels.
+
 ## Published sources
 
 Published work this node rests on or relates to; each entry says how.
@@ -23,10 +25,15 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="one_wheel_average"></a>
 ### `one_wheel_average`
 
+**In plain words:** For a single prime wheel, the correction factor of a pattern, averaged over all sets of k offsets below h, gets closer and closer to 1 as h grows.
+
 For one prime wheel, the correction factor averaged over all sets of k offsets below h tends to 1 as h grows.
 
 ```lean
-/-- **One wheel's correction averages to 1.** For a prime wheel `p` and
+/-- In plain words: For a single prime wheel, the correction factor of a pattern, averaged over all
+sets of k offsets below h, gets closer and closer to 1 as h grows.
+
+**One wheel's correction averages to 1.** For a prime wheel `p` and
 `k ≥ 1`, the average of the correction factor over the sets of `k` offsets
 below `h` tends to 1 as `h` tends to infinity. -/
 def one_wheel_average : Prop :=
@@ -43,6 +50,13 @@ def one_wheel_average : Prop :=
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.GallagherLocal.one_wheel_average_holds` in [`RNSSolutions/GallagherLocal.lean`](../../RNSSolutions/GallagherLocal.lean)
+
+## History
+
+How this node was found and built, including changes of approach that the final proof does not show.
+
+- 2026-11-08: Plan 11 nodes from Ford Ch. 5-9 and other sieve lecture notes
+- 2026-11-08: GallagherLocal: one wheel's correction averages to 1 (draft); SmallWheelSurvivors: cast fix
 
 ## Files
 

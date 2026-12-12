@@ -27,7 +27,11 @@ Metadata: `formalization.yaml`.
 
 namespace RNS.MenonIdentity
 
-/-- **Menon's identity, wheel form**. For a finite set `W` of prime
+/-- In plain words: Over the survivors of one cycle, adding up the greatest common factor of
+(survivor − 1) with the cycle length gives the number of survivors times two to the number of
+wheels.
+
+**Menon's identity, wheel form**. For a finite set `W` of prime
 wheels with cycle length `W.prod id`, the sum over the survivors `k` of one
 cycle of `gcd (k - 1, cycle length)` equals the number of survivors times
 two to the number of wheels. -/

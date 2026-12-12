@@ -6,6 +6,8 @@
 
 Bringing wheels in one at a time, the positions a wheel blocks for the first time equal the open positions left by every earlier wheel times the full size of every later wheel. Separately, from any 6n±1 position, the next number with a chosen last digit is reached in the raw digit distance or at most one further step of 10.
 
+**Key step:** card_filter_mod_mul and avoid_count_eq_prod: a condition that depends only on the position within a smaller cycle M repeats A times in the cycle M × A; so the open positions multiply as (wheel − 1) per wheel, and the first-time blocks of a wheel are (earlier open positions) × (later sizes).
+
 ## Published sources
 
 Published work this node rests on or relates to; each entry says how.
@@ -17,10 +19,16 @@ Published work this node rests on or relates to; each entry says how.
 <a id="wheel_marginal_new_formula"></a>
 ### `wheel_marginal_new_formula`
 
+**In plain words:** When the wheels arrive one at a time, the number of positions a wheel blocks for the first time (not already blocked by earlier wheels) is the number of positions the earlier wheels left open, times the sizes of the wheels that come after it.
+
 The positions a wheel blocks first equal the open positions of the earlier wheels times the sizes of the later ones.
 
 ```lean
-/-- **The marginal contribution of one wheel.** For distinct primes `before`
+/-- In plain words: When the wheels arrive one at a time, the number of positions a wheel blocks for
+the first time (not already blocked by earlier wheels) is the number of positions the earlier
+wheels left open, times the sizes of the wheels that come after it.
+
+**The marginal contribution of one wheel.** For distinct primes `before`
 brought in first, then the prime `p`, then any further moduli `after`: the
 positions of the full cycle that `p` blocks while every earlier wheel leaves
 them open number exactly the product of (each earlier wheel size minus one),
@@ -40,10 +48,14 @@ def wheel_marginal_new_formula : Prop :=
 <a id="prime_gt_five_digit_ok"></a>
 ### `prime_gt_five_digit_ok`
 
+**In plain words:** Every prime bigger than 5 ends in 1, 3, 7 or 9.
+
 Every prime above 5 ends in 1, 3, 7 or 9.
 
 ```lean
-/-- **Every prime above 5 passes the last-digit wheel.** -/
+/-- In plain words: Every prime bigger than 5 ends in 1, 3, 7 or 9.
+
+**Every prime above 5 passes the last-digit wheel.** -/
 def prime_gt_five_digit_ok : Prop :=
   ∀ p : Nat, p.Prime → p > 5 → digit_ok p = true
 ```
@@ -59,10 +71,16 @@ def prime_gt_five_digit_ok : Prop :=
 <a id="wheel_gap_floor"></a>
 ### `wheel_gap_floor`
 
+**In plain words:** From any position in the 6n ± 1 columns, the next number ending in a chosen digit (1, 3, 7 or 9) that is also in a column is either the plain digit distance away or 10 more.
+
 From any 6n+-1 position, the next number with a chosen last digit is the raw digit distance away, or 10 more.
 
 ```lean
-/-- **The wheel-gap floor.** From any number on the 6n±1 wheel, stepping
+/-- In plain words: From any position in the 6n ± 1 columns, the next number ending in a chosen
+digit (1, 3, 7 or 9) that is also in a column is either the plain digit distance away or 10
+more.
+
+**The wheel-gap floor.** From any number on the 6n±1 wheel, stepping
 forward by the raw last-digit distance to a target digit 1, 3, 7 or 9 lands
 on the wheel again, or does after exactly one further step of 10. -/
 def wheel_gap_floor : Prop :=

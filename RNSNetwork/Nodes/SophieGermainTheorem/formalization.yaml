@@ -12,11 +12,13 @@ node:
   description: For a prime p with 2p+1 prime, any integer solution of x^p + y^p + z^p = 0 has p dividing
     x y z; so for odd p, x^p + y^p = z^p has no solution with p dividing none of x, y, z. The proof runs
     on the wheel of size 2p+1, using SophieGermainPowers twice.
+  key_step: "core: the wheel 2p + 1 sees p-th powers only at 0, ±1 (SophieGermainPowers), so it must divide one of x, y, z; the pairwise sums are then p-th powers, and reading the cofactor on that wheel puts p itself at 0 or ±1, which is impossible."
 conclusions:
 - id: sophie_germain_theorem
   declaration: RNS.SophieGermainTheorem.sophie_germain_theorem
   summary: For a prime p with 2p+1 prime, any integer solution of x^p + y^p + z^p = 0 has p dividing
     x y z.
+  plain: "If p and 2p + 1 are both prime and three whole numbers satisfy x^p + y^p + z^p = 0, then p divides one of them."
   imports:
   - SophieGermainPowers.v1.pth_power_positions
   - SophieGermainPowers.v1.three_powers_blocked
@@ -35,6 +37,7 @@ conclusions:
   declaration: RNS.SophieGermainTheorem.fermat_first_case
   summary: For an odd prime p with 2p+1 prime, any integer solution of x^p + y^p = z^p has p dividing
     x y z.
+  plain: "If p is an odd prime and 2p + 1 is also prime, then any whole-number solution of x^p + y^p = z^p has p dividing one of x, y, z (the first case of Fermat's Last Theorem for Sophie Germain primes)."
   imports:
   - SophieGermainTheorem.v1.sophie_germain_theorem
   imports_status: identified
@@ -55,3 +58,9 @@ sources:
 - title: Sophie Germain's theorem, worked case p = 5 (MathPages)
   url: https://mathpages.com/home/kmath367/kmath367.htm
   relationship: the classical argument followed here
+
+# How the node was found and built (seeded from the commit log, 2026-12-12;
+# add changes of approach and dead ends by hand).
+history:
+  - date: "2026-11-05"
+    note: "SophieGermainTheorem: fix sign, namespace and deprecations"

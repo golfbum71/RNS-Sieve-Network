@@ -30,7 +30,10 @@ namespace RNS.DudekJohnston
 here because only this node uses it. -/
 def primeOmega (n : Nat) : Nat := n.primeFactorsList.length
 
-/-- **Dudek–Johnston, Theorem 1.2** (cited): for every n from 1 on, some number
+/-- In plain words: Between any two consecutive squares there is a number with at most four prime
+factors (cited).
+
+**Dudek–Johnston, Theorem 1.2** (cited): for every n from 1 on, some number
 strictly between n² and (n + 1)² has at most four prime factors, counted with
 repetition. -/
 def dudek_johnston_statement : Prop :=

@@ -10,10 +10,12 @@ node:
   status: active
   title: 'Gallagher''s larger sieve: when each wheel leaves few positions'
   description: "If a set of numbers in a window of length N occupies at most g(q) positions on each wheel q (prime powers allowed), then its size is at most the sum of log q minus log N, over the sum of log q over g(q) minus log N, whenever the denominator is positive. So when every wheel leaves at most G positions open and the wheels are numerous enough, fewer than G numbers survive. Elementary: counting pairs that agree on a wheel. Gallagher 1971. As proved: matches the plan, with the von Mangoldt weight (log of the prime for a prime power, 0 otherwise) on any finite set of wheel sizes."
+  key_step: "offdiag_bound: two different numbers in the window can share a position only on wheels dividing their difference, and the weights (von Mangoldt values) of all divisors of a number add up to its log, which is at most log N; Cauchy-Schwarz supplies the matching lower bound on pairs."
 conclusions:
 - id: larger_sieve
   declaration: RNS.LargerSieve.larger_sieve
   summary: "A set in a window of length N occupying few positions on weighted wheels has at most (total weight - log N)/(sum of weight over occupied positions - log N) members."
+  plain: "A set of numbers inside a window of length N that sits on only a few positions of each wheel (weighted by the log of the wheel) has at most (total weight − log N) divided by (weight spread over the occupied positions − log N) members (Gallagher's larger sieve)."
   imports: []
   imports_status: none
   justifications:
@@ -26,6 +28,7 @@ conclusions:
 - id: larger_sieve_few
   declaration: RNS.LargerSieve.larger_sieve_few
   summary: "If every wheel leaves at most G positions open, the set has at most (total weight - log N)/(total weight/G - log N) members."
+  plain: "If the set sits on at most G positions of every wheel, it has at most (total weight − log N) divided by (total weight / G − log N) members."
   imports: []
   imports_status: none
   justifications:
@@ -44,3 +47,13 @@ related:
   note: the small sieve, for wheels that block few positions; this is for wheels that leave few
 - node: ArithmeticLargeSieve
   note: the large sieve, the other tool for many blocked positions
+
+# How the node was found and built (seeded from the commit log, 2026-12-12;
+# add changes of approach and dead ends by hand).
+history:
+  - date: "2026-11-08"
+    note: "Plan 11 nodes from Ford Ch. 5-9 and other sieve lecture notes"
+  - date: "2026-11-08"
+    note: "LargerSieve: Gallagher's larger sieve and the few-positions corollary (draft)"
+  - date: "2026-11-08"
+    note: "GapConstant: avoid rewriting through Nat.Primes; LargerSieve: push Not"

@@ -8,6 +8,8 @@ For a pattern of linear forms whose two coefficients share no factor, a wheel bl
 
 **What it adds:** Admissibility asks only that every wheel block fewer positions than its size; this node counts exactly how many a pattern of linear forms blocks, and names the wheels that block fewer than one per form.
 
+**Key step:** roots_subsingleton and root_transfer: a primitive form a·n + b has at most one root on a prime wheel (exactly one when the wheel does not divide a), and two forms can share a root only when the wheel divides their cross difference.
+
 ## Published sources
 
 Published work this node rests on or relates to; each entry says how.
@@ -28,10 +30,15 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="blocked_le_card"></a>
 ### `blocked_le_card`
 
+**In plain words:** For a pattern of linear forms (each a·n + b with a and b sharing no factor), a prime wheel blocks at most one position per form.
+
 For forms whose two coefficients share no factor, a prime wheel blocks at most one position per form.
 
 ```lean
-/-- **At most one position per form.** -/
+/-- In plain words: For a pattern of linear forms (each a·n + b with a and b sharing no factor), a
+prime wheel blocks at most one position per form.
+
+**At most one position per form.** -/
 def blocked_le_card : Prop :=
   ∀ (L : Finset (Nat × Nat)) (p : Nat), p.Prime → (∀ ℓ ∈ L, Nat.Coprime ℓ.1 ℓ.2) →
     (blocked L p).card ≤ L.card
@@ -48,10 +55,15 @@ def blocked_le_card : Prop :=
 <a id="blocked_eq_card_iff"></a>
 ### `blocked_eq_card_iff`
 
+**In plain words:** A prime wheel blocks exactly one position per form unless it divides the pattern's bad product (the leading coefficients times all the cross differences a·b′ − a′·b).
+
 It blocks exactly one per form unless it divides the bad product (leading coefficients times cross differences).
 
 ```lean
-/-- **Exactly one per form unless the wheel divides the bad product.** -/
+/-- In plain words: A prime wheel blocks exactly one position per form unless it divides the
+pattern's bad product (the leading coefficients times all the cross differences a·b′ − a′·b).
+
+**Exactly one per form unless the wheel divides the bad product.** -/
 def blocked_eq_card_iff : Prop :=
   ∀ (L : Finset (Nat × Nat)) (p : Nat), p.Prime → (∀ ℓ ∈ L, Nat.Coprime ℓ.1 ℓ.2) →
     ((blocked L p).card = L.card ↔ ¬ (p : ℤ) ∣ bad_product L)
@@ -69,10 +81,15 @@ def blocked_eq_card_iff : Prop :=
 <a id="twin_columns_bad_wheels"></a>
 ### `twin_columns_bad_wheels`
 
+**In plain words:** For the two columns 6n − 1 and 6n + 1 (written as the forms 6n + 5 and 6n + 7), the only wheels that block fewer than two positions are 2 and 3.
+
 For the columns 6n-1 and 6n+1 (forms 6n+5 and 6n+7) the bad wheels are exactly 2 and 3.
 
 ```lean
-/-- **The two columns: the bad wheels are 2 and 3.** The forms `6n + 5` and
+/-- In plain words: For the two columns 6n − 1 and 6n + 1 (written as the forms 6n + 5 and 6n + 7),
+the only wheels that block fewer than two positions are 2 and 3.
+
+**The two columns: the bad wheels are 2 and 3.** The forms `6n + 5` and
 `6n + 7` block fewer than two positions on a prime wheel exactly when the
 wheel is 2 or 3. -/
 def twin_columns_bad_wheels : Prop :=
@@ -90,10 +107,15 @@ def twin_columns_bad_wheels : Prop :=
 <a id="divisors_pairwise_coprime"></a>
 ### `divisors_pairwise_coprime`
 
+**In plain words:** If at one position you pick a divisor of each form, and each divisor shares no factor with the bad product, then any two of those divisors share no factor (Ford, Lemma 7.7).
+
 Divisors of the forms at one position, each coprime to the bad product, are pairwise coprime (Ford Lemma 7.7).
 
 ```lean
-/-- **Ford's Lemma 7.7.** If at the position `n` each form `ℓ` is divisible by
+/-- In plain words: If at one position you pick a divisor of each form, and each divisor shares no
+factor with the bad product, then any two of those divisors share no factor (Ford, Lemma 7.7).
+
+**Ford's Lemma 7.7.** If at the position `n` each form `ℓ` is divisible by
 `d ℓ`, and each `d ℓ` shares no factor with the bad product, then the `d ℓ`
 of different forms share no factor. -/
 def divisors_pairwise_coprime : Prop :=
@@ -109,6 +131,15 @@ def divisors_pairwise_coprime : Prop :=
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.BadWheels.divisors_pairwise_coprime_holds` in [`RNSSolutions/BadWheels.lean`](../../RNSSolutions/BadWheels.lean)
+
+## History
+
+How this node was found and built, including changes of approach that the final proof does not show.
+
+- 2026-11-08: Plan 19 nodes from Ford's sieve notes, Ch. 1-4
+- 2026-11-08: Plan 11 nodes from Ford Ch. 5-9 and other sieve lecture notes
+- 2026-11-08: BadWheels: blocked positions of linear forms, bad product, twin columns (draft)
+- 2026-11-08: BadWheels: name the pair in dvd_prod_of_mem
 
 ## Used by
 

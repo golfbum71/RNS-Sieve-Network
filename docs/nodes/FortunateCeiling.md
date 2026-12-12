@@ -8,6 +8,8 @@ Add a number above 1 to the combined cycle of the wheels. If the sum is prime, n
 
 **What it adds:** ShieldCertificates gives the window (from a cutoff up to its square, prime means no wheel divides); this node shows that every number which, added to the cycle, lands on a prime is already wheel-free, so the window applies to it. That settles the RNS half of two open statements in DeepMind's formal-conjectures (Fortune's conjecture and OEIS A038771).
 
+**Key step:** shift_avoids_wheels_holds: a wheel dividing m also divides the cycle, so it would divide the prime cycle + m, which is bigger than the wheel. So every prime factor of m is at least L, and the square and cube bounds follow.
+
 ## Published sources
 
 Published work this node rests on or relates to; each entry says how.
@@ -29,10 +31,15 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="shift_avoids_wheels"></a>
 ### `shift_avoids_wheels`
 
+**In plain words:** If adding a number m (above 1) to the cycle of the wheels below L gives a prime, then none of those wheels divides m.
+
 If a number above 1, added to the cycle of the wheels, gives a prime, no wheel divides it.
 
 ```lean
-/-- **No wheel divides the shift.** If a number above 1, added to the cycle of
+/-- In plain words: If adding a number m (above 1) to the cycle of the wheels below L gives a prime,
+then none of those wheels divides m.
+
+**No wheel divides the shift.** If a number above 1, added to the cycle of
 the wheels below `L`, gives a prime, then no wheel below `L` divides it. -/
 def shift_avoids_wheels : Prop :=
   ∀ L m q : Nat, 1 < m → (primorial_modulus L + m).Prime → q.Prime → q < L → ¬ q ∣ m
@@ -49,10 +56,15 @@ def shift_avoids_wheels : Prop :=
 <a id="shift_prime_below_ceiling"></a>
 ### `shift_prime_below_ceiling`
 
+**In plain words:** If adding m to the cycle gives a prime and m is below L², then m itself is prime.
+
 Such a number below the next prime's square is prime.
 
 ```lean
-/-- **Below the ceiling the shift is prime.** If a number above 1, added to
+/-- In plain words: If adding m to the cycle gives a prime and m is below L², then m itself is
+prime.
+
+**Below the ceiling the shift is prime.** If a number above 1, added to
 the cycle of the wheels below `L`, gives a prime, and the number lies below
 `L` squared, it is prime. -/
 def shift_prime_below_ceiling : Prop :=
@@ -70,10 +82,14 @@ def shift_prime_below_ceiling : Prop :=
 <a id="composite_shift_at_least_ceiling"></a>
 ### `composite_shift_at_least_ceiling`
 
+**In plain words:** If adding a composite m to the cycle gives a prime, then m is at least L².
+
 Such a number that is composite is at least the next prime's square.
 
 ```lean
-/-- **A composite shift reaches the ceiling.** A composite number that, added
+/-- In plain words: If adding a composite m to the cycle gives a prime, then m is at least L².
+
+**A composite shift reaches the ceiling.** A composite number that, added
 to the cycle of the wheels below `L`, gives a prime is at least `L` squared. -/
 def composite_shift_at_least_ceiling : Prop :=
   ∀ L m : Nat, 1 < m → ¬ m.Prime → (primorial_modulus L + m).Prime → L * L ≤ m
@@ -90,10 +106,15 @@ def composite_shift_at_least_ceiling : Prop :=
 <a id="composite_shift_semiprime_below_cube"></a>
 ### `composite_shift_semiprime_below_cube`
 
+**In plain words:** If adding a composite m below L³ to the cycle gives a prime, then m is a product of exactly two primes.
+
 Such a composite number below the next prime's cube is a product of exactly two primes.
 
 ```lean
-/-- **Below the cube a composite shift has two prime factors.** A composite
+/-- In plain words: If adding a composite m below L³ to the cycle gives a prime, then m is a product
+of exactly two primes.
+
+**Below the cube a composite shift has two prime factors.** A composite
 number that, added to the cycle of the wheels below `L`, gives a prime, and
 lies below `L` cubed, is a product of exactly two primes. -/
 def composite_shift_semiprime_below_cube : Prop :=
@@ -112,10 +133,15 @@ def composite_shift_semiprime_below_cube : Prop :=
 <a id="first_primes_eq_cycle"></a>
 ### `first_primes_eq_cycle`
 
+**In plain words:** The product of the first k primes is the cycle of the wheels below the (k + 1)-th prime.
+
 The product of the first wheels is the cycle of the wheels below the next prime.
 
 ```lean
-/-- **The first wheels are the wheels below the next prime.** The product of
+/-- In plain words: The product of the first k primes is the cycle of the wheels below the (k +
+1)-th prime.
+
+**The first wheels are the wheels below the next prime.** The product of
 the first `k` primes is the cycle of the wheels below the `(k+1)`-st prime
 (`Nat.nth Nat.Prime k`, counting from 0). -/
 def first_primes_eq_cycle : Prop :=
@@ -133,10 +159,15 @@ def first_primes_eq_cycle : Prop :=
 <a id="primorial_eq_cycle"></a>
 ### `primorial_eq_cycle`
 
+**In plain words:** Mathlib's primorial up to the n-th prime is the cycle of the wheels below the next prime.
+
 Mathlib's primorial up to a prime is the cycle of the wheels below the next prime.
 
 ```lean
-/-- **The primorial is the cycle of the wheels below the next prime.** The
+/-- In plain words: Mathlib's primorial up to the n-th prime is the cycle of the wheels below the
+next prime.
+
+**The primorial is the cycle of the wheels below the next prime.** The
 product of the primes up to the `(n+1)`-st prime is the cycle of the wheels
 below the `(n+2)`-nd prime. -/
 def primorial_eq_cycle : Prop :=
@@ -154,10 +185,15 @@ def primorial_eq_cycle : Prop :=
 <a id="fortunate_spec"></a>
 ### `fortunate_spec`
 
+**In plain words:** Each Fortunate number is bigger than 1 and, added to the primorial, gives a prime.
+
 The Fortunate number is above 1 and lands on a prime.
 
 ```lean
-/-- **The Fortunate number is well defined**: it is above 1 and lands on a
+/-- In plain words: Each Fortunate number is bigger than 1 and, added to the primorial, gives a
+prime.
+
+**The Fortunate number is well defined**: it is above 1 and lands on a
 prime. -/
 def fortunate_spec : Prop :=
   ∀ n : Nat, 1 < fortunate n ∧ (primorial (Nat.nth Nat.Prime n) + fortunate n).Prime
@@ -174,10 +210,15 @@ def fortunate_spec : Prop :=
 <a id="fortunate_at_least_next_prime"></a>
 ### `fortunate_at_least_next_prime`
 
+**In plain words:** Every Fortunate number is at least the next prime after the ones in the primorial.
+
 Every Fortunate number is at least the next prime.
 
 ```lean
-/-- **The Fortunate number is at least the next prime**: every prime factor of
+/-- In plain words: Every Fortunate number is at least the next prime after the ones in the
+primorial.
+
+**The Fortunate number is at least the next prime**: every prime factor of
 it lies beyond the wheels. -/
 def fortunate_at_least_next_prime : Prop :=
   ∀ n : Nat, Nat.nth Nat.Prime (n + 1) ≤ fortunate n
@@ -194,10 +235,14 @@ def fortunate_at_least_next_prime : Prop :=
 <a id="fortunate_prime_below_ceiling"></a>
 ### `fortunate_prime_below_ceiling`
 
+**In plain words:** A Fortunate number below the square of the next prime is prime.
+
 A Fortunate number below the next prime's square is prime.
 
 ```lean
-/-- **A Fortunate number below the ceiling is prime.** -/
+/-- In plain words: A Fortunate number below the square of the next prime is prime.
+
+**A Fortunate number below the ceiling is prime.** -/
 def fortunate_prime_below_ceiling : Prop :=
   ∀ n : Nat, fortunate n < Nat.nth Nat.Prime (n + 1) * Nat.nth Nat.Prime (n + 1) →
     (fortunate n).Prime
@@ -214,10 +259,15 @@ def fortunate_prime_below_ceiling : Prop :=
 <a id="fortune_of_ceiling"></a>
 ### `fortune_of_ceiling`
 
+**In plain words:** Fortune's conjecture (every Fortunate number is prime) would follow if every Fortunate number were below the square of the next prime.
+
 Fortune's conjecture holds if every Fortunate number lies below the next prime's square.
 
 ```lean
-/-- **Fortune's conjecture from the ceiling.** If every Fortunate number lies
+/-- In plain words: Fortune's conjecture (every Fortunate number is prime) would follow if every
+Fortunate number were below the square of the next prime.
+
+**Fortune's conjecture from the ceiling.** If every Fortunate number lies
 below the next prime's square, every Fortunate number is prime. -/
 def fortune_of_ceiling : Prop :=
   (∀ n : Nat, fortunate n < Nat.nth Nat.Prime (n + 1) * Nat.nth Nat.Prime (n + 1)) →
@@ -235,10 +285,15 @@ def fortune_of_ceiling : Prop :=
 <a id="smallest_composite_shift_spec"></a>
 ### `smallest_composite_shift_spec`
 
+**In plain words:** The OEIS sequence A038771 (the smallest composite that, added to the product of the first n primes, gives a prime) is well defined: such a composite always exists.
+
 OEIS A038771 is well defined (Dirichlet's theorem gives a composite that lands on a prime).
 
 ```lean
-/-- **The sequence is well defined**: the value is composite and lands on a
+/-- In plain words: The OEIS sequence A038771 (the smallest composite that, added to the product of
+the first n primes, gives a prime) is well defined: such a composite always exists.
+
+**The sequence is well defined**: the value is composite and lands on a
 prime (by Dirichlet's theorem, as in `formal-conjectures`' `a_n_exists`). -/
 def smallest_composite_shift_spec : Prop :=
   ∀ n : Nat, (1 < smallest_composite_shift n ∧ ¬ (smallest_composite_shift n).Prime) ∧
@@ -256,10 +311,14 @@ def smallest_composite_shift_spec : Prop :=
 <a id="smallest_composite_shift_floor"></a>
 ### `smallest_composite_shift_floor`
 
+**In plain words:** Every value of A038771 is at least the square of the next prime.
+
 OEIS A038771 is never below the next prime's square, for every wheel count.
 
 ```lean
-/-- **The ceiling floor.** The value is never below the square of the next
+/-- In plain words: Every value of A038771 is at least the square of the next prime.
+
+**The ceiling floor.** The value is never below the square of the next
 prime (`Nat.nth Nat.Prime n`, the `(n+1)`-st prime). This is the "ratio at
 least 1" half of the Greathouse–Ordowski conjecture, for every `n`. -/
 def smallest_composite_shift_floor : Prop :=
@@ -277,10 +336,15 @@ def smallest_composite_shift_floor : Prop :=
 <a id="smallest_composite_shift_semiprime_below_cube"></a>
 ### `smallest_composite_shift_semiprime_below_cube`
 
+**In plain words:** An A038771 value below the cube of the next prime is a product of exactly two primes.
+
 An OEIS A038771 value below the next prime's cube is a product of exactly two primes.
 
 ```lean
-/-- **Two prime factors below the cube.** If the value lies below the cube of
+/-- In plain words: An A038771 value below the cube of the next prime is a product of exactly two
+primes.
+
+**Two prime factors below the cube.** If the value lies below the cube of
 the next prime, it is a product of exactly two primes. -/
 def smallest_composite_shift_semiprime_below_cube : Prop :=
   ∀ n : Nat, smallest_composite_shift n < Nat.nth Nat.Prime n * Nat.nth Nat.Prime n * Nat.nth Nat.Prime n →
@@ -298,10 +362,15 @@ def smallest_composite_shift_semiprime_below_cube : Prop :=
 <a id="semiprime_conjecture_of_cube"></a>
 ### `semiprime_conjecture_of_cube`
 
+**In plain words:** Kamenetsky's conjecture (every A038771 value has exactly two prime factors) would follow if every value were below the cube of the next prime.
+
 Kamenetsky's conjecture (every A038771 value has two prime factors) holds if every value lies below the next prime's cube.
 
 ```lean
-/-- **Kamenetsky's conjecture from the cube.** If every value lies below the
+/-- In plain words: Kamenetsky's conjecture (every A038771 value has exactly two prime factors)
+would follow if every value were below the cube of the next prime.
+
+**Kamenetsky's conjecture from the cube.** If every value lies below the
 cube of the next prime, every value is a product of exactly two primes. -/
 def semiprime_conjecture_of_cube : Prop :=
   (∀ n : Nat, smallest_composite_shift n <
@@ -316,6 +385,14 @@ def semiprime_conjecture_of_cube : Prop :=
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.FortunateCeiling.semiprime_conjecture_of_cube_holds` in [`RNSSolutions/FortunateCeiling.lean`](../../RNSSolutions/FortunateCeiling.lean)
+
+## History
+
+How this node was found and built, including changes of approach that the final proof does not show.
+
+- 2026-11-06: FortunateCeiling: Fortune's conjecture and OEIS A038771 from the ceiling (draft)
+- 2026-11-06: FortunateCeiling: fix two omega goals (explicit types)
+- 2026-11-06: FortunateCeiling: built clean; docs and graph
 
 ## Files
 
