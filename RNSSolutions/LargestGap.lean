@@ -128,6 +128,7 @@ private theorem upper_side (W : Finset ℕ) (p : ℕ) (D : ℚ) (hp : p.Prime)
       ≤ 2 * D - 1 / (p : ℚ) := by
   classical
   have hppos : (0 : ℚ) < p := by exact_mod_cast hp.pos
+  have hp2 : (2 : ℚ) ≤ p := by exact_mod_cast hp.two_le
   -- the first old survivor `b` above `q`, with no survivor strictly between
   obtain ⟨b, ⟨hb1, hb2⟩, hbmin⟩ : ∃ b, (q + 1 ≤ b ∧ ∀ w ∈ W, ¬ w ∣ b) ∧
       ∀ k, q < k → k < b → ¬ ∀ w ∈ W, ¬ w ∣ k :=
