@@ -6,6 +6,8 @@
 
 The number of primes up to x is asymptotically x over log x. Proved in Lean in PrimeNumberTheoremAnd and copied here word for word as a named hypothesis (PNT+ builds on a different toolchain); the limit form used by other nodes is proved here from it.
 
+**Key step:** "Asymptotically equivalent" means the ratio tends to 1 (Mathlib's isEquivalent_iff_tendsto_one); the ratio is the claimed expression after one rearrangement of fractions.
+
 ## Published sources
 
 Published work this node rests on or relates to; each entry says how.
@@ -18,10 +20,15 @@ Published work this node rests on or relates to; each entry says how.
 <a id="pnt_equivalent"></a>
 ### `pnt_equivalent`
 
+**In plain words:** The number of primes up to a point grows like the point divided by its logarithm, in the sense that their ratio tends to 1 (outside source).
+
 The number of primes up to x is asymptotically equivalent to x over log x (outside source; word for word PNT+ pi_alt').
 
 ```lean
-/-- **The prime number theorem** (outside source; word for word the statement
+/-- In plain words: The number of primes up to a point grows like the point divided by its
+logarithm, in the sense that their ratio tends to 1 (outside source).
+
+**The prime number theorem** (outside source; word for word the statement
 of PNT+ `pi_alt'`). -/
 def pnt_equivalent : Prop :=
   Asymptotics.IsEquivalent atTop (fun (x : ℝ) ↦ (Nat.primeCounting ⌊x⌋₊ : ℝ))
@@ -35,10 +42,15 @@ def pnt_equivalent : Prop :=
 <a id="prime_number_theorem"></a>
 ### `prime_number_theorem`
 
+**In plain words:** The number of primes up to a point, times the logarithm of the point, divided by the point, gets closer and closer to 1 as the point grows.
+
 The number of primes up to x times log x over x tends to 1.
 
 ```lean
-/-- **The prime number theorem, limit form.** The number of primes up to `x`,
+/-- In plain words: The number of primes up to a point, times the logarithm of the point, divided by
+the point, gets closer and closer to 1 as the point grows.
+
+**The prime number theorem, limit form.** The number of primes up to `x`,
 times the logarithm of `x`, divided by `x`, tends to 1. -/
 def prime_number_theorem : Prop :=
   Tendsto (fun x : ℝ => (Nat.primeCounting ⌊x⌋₊ : ℝ) * Real.log x / x) atTop (𝓝 1)
@@ -47,6 +59,14 @@ def prime_number_theorem : Prop :=
 **Rests on:** [`PrimeNumberTheorem.pnt_equivalent`](PrimeNumberTheorem.md#pnt_equivalent)
 
 **Proof:** `RNS.PrimeNumberTheorem.prime_number_theorem_step` in [`RNSSolutions/PrimeNumberTheorem.lean`](../../RNSSolutions/PrimeNumberTheorem.lean)
+
+## History
+
+How this node was found and built, including changes of approach that the final proof does not show.
+
+- 2026-11-06: MertensThird, PrimeNumberTheorem stated; CeilingOvershoot step (draft)
+- 2026-11-06: PrimeNumberTheorem: outside claim is PNT+ pi_alt' word for word; limit form proved here
+- 2026-11-06: MertensThird, PrimeNumberTheorem: built clean; docs and graph
 
 ## Used by
 

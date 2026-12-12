@@ -34,14 +34,21 @@ noncomputable def log_integral (x : ℝ) : ℝ := ∫ t in (2 : ℝ)..x, 1 / Rea
 2026; see node `AlpogeRH`). -/
 def riemann_hypothesis : Prop := RiemannHypothesis
 
-/-- **Von Koch's bound** (cited). If the Riemann hypothesis holds, the prime
+/-- In plain words: If the Riemann hypothesis is true, then counting the primes up to any point from
+2 on misses the smooth estimate (the logarithmic integral) by at most a fixed constant times the
+square root of the point times its logarithm (cited, not proved here).
+
+**Von Koch's bound** (cited). If the Riemann hypothesis holds, the prime
 count up to `x` is within a constant times the square root of `x` times its
 logarithm of the logarithmic integral, for every `x` from 2 on. -/
 def von_koch_bound : Prop :=
   riemann_hypothesis → ∃ C : ℝ, ∀ x : ℝ, 2 ≤ x →
     |(Nat.primeCounting ⌊x⌋₊ : ℝ) - log_integral x| ≤ C * Real.sqrt x * Real.log x
 
-/-- **The error term outgrows the window.** Once `x` is past e⁴, four times the
+/-- In plain words: Once a number is bigger than e to the fourth (about 54.6), four times its square
+root is smaller than its square root times its logarithm.
+
+**The error term outgrows the window.** Once `x` is past e⁴, four times the
 square root of `x` is smaller than the square root of `x` times its
 logarithm. -/
 def error_exceeds_window : Prop :=

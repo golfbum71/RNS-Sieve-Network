@@ -8,6 +8,8 @@ If the wheels run only up to the power one over e to Euler's constant (about 0.5
 
 **What it adds:** ShareAsymptotics leaves a factor e to minus Euler's constant per offset; at this cutoff it disappears.
 
+**Key step:** ShareAsymptotics gives the share times (log of the cut-off) to the number of offsets tending to the constant times e^(γ·k); with the cut-off at x^c, log of the cut-off is c times log x, and the choice c = e^(−γ) cancels the extra factor.
+
 ## Published sources
 
 Published work this node rests on or relates to; each entry says how.
@@ -27,10 +29,16 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="polya_cutoff_share"></a>
 ### `polya_cutoff_share`
 
+**In plain words:** If you sieve an admissible pattern with all primes up to x raised to the power e to the minus Euler's constant (about x^0.56), then the share of survivors times (log x) to the number of offsets tends to the pattern's Hardy-Littlewood constant exactly.
+
 With the wheels up to x to the power e to minus Euler's constant, the survivor share of an admissible pattern times (log x) to the number of offsets tends to its Hardy-Littlewood constant.
 
 ```lean
-/-- **Pólya's cutoff.** For a nonempty admissible pattern, with the wheels up
+/-- In plain words: If you sieve an admissible pattern with all primes up to x raised to the power e
+to the minus Euler's constant (about x^0.56), then the share of survivors times (log x) to the
+number of offsets tends to the pattern's Hardy-Littlewood constant exactly.
+
+**Pólya's cutoff.** For a nonempty admissible pattern, with the wheels up
 to the integer part of `x` to the power e to minus Euler's constant, the share
 of the cycle surviving the pattern times the logarithm of `x` to the number of
 offsets tends to the pattern's Hardy–Littlewood constant. -/
@@ -53,6 +61,13 @@ def polya_cutoff_share : Prop :=
 **Rests on:** [`ShareAsymptotics.pattern_share_asymptotic`](ShareAsymptotics.md#pattern_share_asymptotic)
 
 **Proof:** `RNS.PolyaCutoff.polya_cutoff_share_step` in [`RNSSolutions/PolyaCutoff.lean`](../../RNSSolutions/PolyaCutoff.lean)
+
+## History
+
+How this node was found and built, including changes of approach that the final proof does not show.
+
+- 2026-11-08: Plan 19 nodes from Ford's sieve notes, Ch. 1-4
+- 2026-11-08: PolyaCutoff: Polya's cutoff gives the Hardy-Littlewood constant exactly (draft)
 
 ## Files
 

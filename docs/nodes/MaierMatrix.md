@@ -8,6 +8,8 @@ Maier's matrix: rows are windows of length (log x) to a power A, columns are the
 
 **What it adds:** UniformSubdivision and SpreadBounds compare survivor counts with their share over whole cycles; this node sets up Maier's matrix, where that comparison in short windows decides whether windows hold too many or too few primes.
 
+**Key step:** maier_row_count_holds: each row is a shifted copy of the cycle, and a position the wheels removed is a multiple of a wheel, so it cannot be prime in a row past the first; the matching shift therefore pairs row primes with window primes one-for-one.
+
 ## Published sources
 
 Published work this node rests on or relates to; each entry says how.
@@ -26,10 +28,15 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="maier_column_identity"></a>
 ### `maier_column_identity`
 
+**In plain words:** In Maier's table of numbers, counting the primes row by row gives the same total as counting them column by column.
+
 The prime entries of Maier's matrix counted by rows equal those counted by columns.
 
 ```lean
-/-- **The double count.** Over the rows `r` and the columns `c` (the
+/-- In plain words: In Maier's table of numbers, counting the primes row by row gives the same total
+as counting them column by column.
+
+**The double count.** Over the rows `r` and the columns `c` (the
 survivors of the wheels `W` from 1 to `U`), the prime entries `r P + c`
 (`P` the product of the wheels) counted by rows equal those counted by
 columns. -/
@@ -50,10 +57,16 @@ def maier_column_identity : Prop :=
 <a id="maier_row_count"></a>
 ### `maier_row_count`
 
+**In plain words:** In any row from the first on, the primes in the row are exactly all the primes in that row's window, because the sieved-out positions are multiples of a small prime and so cannot be prime there.
+
 From the first row on, a row's prime entries are exactly the primes of its window.
 
 ```lean
-/-- **A row counts the primes of its window.** For prime wheels `W` with
+/-- In plain words: In any row from the first on, the primes in the row are exactly all the primes
+in that row's window, because the sieved-out positions are multiples of a small prime and so
+cannot be prime there.
+
+**A row counts the primes of its window.** For prime wheels `W` with
 product `P` and a row number `r` of at least 1, the prime entries of row `r`
 are as many as the primes from `r P + 1` to `r P + U`. -/
 def maier_row_count : Prop :=
@@ -73,10 +86,16 @@ def maier_row_count : Prop :=
 <a id="maier_irregularity"></a>
 ### `maier_irregularity`
 
+**In plain words:** For any window length a little bigger than the log of the starting point, there are windows holding noticeably more primes than expected and windows holding noticeably fewer, infinitely often (cited).
+
 Windows of length a power above 1 of log x hold infinitely often noticeably more, and infinitely often noticeably fewer, primes than their length over log x (cited).
 
 ```lean
-/-- **Maier's theorem** (Maier 1985; cited). For every power `A` above 1 there
+/-- In plain words: For any window length a little bigger than the log of the starting point, there
+are windows holding noticeably more primes than expected and windows holding noticeably fewer,
+infinitely often (cited).
+
+**Maier's theorem** (Maier 1985; cited). For every power `A` above 1 there
 is a margin `δ > 0` such that, beyond every point, some window of length
 `(log x) ^ A` holds at least `1 + δ` times `(log x) ^ (A - 1)` primes, and
 some holds at most `1 - δ` times that. -/
@@ -93,6 +112,13 @@ def maier_irregularity : Prop :=
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Justification:** cited — H. Maier, Primes in short intervals, Michigan Math. J. 32 (1985), 221-225, Theorem 1 (limsup above 1 and liminf below 1 of the ratio). Not proved in Lean.
+
+## History
+
+How this node was found and built, including changes of approach that the final proof does not show.
+
+- 2026-11-08: Plan 11 nodes from Ford Ch. 5-9 and other sieve lecture notes
+- 2026-11-09: Next five: SieveDataLimits, PolynomialPatterns, BrunTitchmarshPNT + RailBrunTitchmarsh, BrunHooley, MaierMatrix (draft)
 
 ## Files
 

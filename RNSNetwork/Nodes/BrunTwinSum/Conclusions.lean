@@ -33,7 +33,10 @@ namespace RNS.BrunTwinSum
 noncomputable def twin_reciprocal (p : Nat) : ℝ :=
   if p.Prime ∧ (p + 2).Prime then 1 / (p : ℝ) + 1 / ((p + 2 : Nat) : ℝ) else 0
 
-/-- **Brun's theorem** (cited). The twin-prime reciprocals have a finite sum. -/
+/-- In plain words: Adding up 1 over each twin prime gives a finite total, even though there may be
+infinitely many twin primes.
+
+**Brun's theorem** (cited). The twin-prime reciprocals have a finite sum. -/
 def brun_sum_finite : Prop :=
   Summable twin_reciprocal
 

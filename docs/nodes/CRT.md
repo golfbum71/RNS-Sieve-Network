@@ -6,6 +6,8 @@
 
 A position in the combined cycle of all the wheels carries exactly the same information as one position on each individual wheel.
 
+**Key step:** Mathlib's Chinese Remainder Theorem (ZMod.prodEquivPi) applies because different primes share no common factor; the rest is checking that the network's map is the same as Mathlib's.
+
 ## Published sources
 
 Published work this node rests on or relates to; each entry says how.
@@ -17,10 +19,16 @@ Published work this node rests on or relates to; each entry says how.
 <a id="crt_map_bijective"></a>
 ### `crt_map_bijective`
 
+**In plain words:** Knowing where a number sits in the one big cycle (the product of all the wheels up to the limit you choose) is exactly the same information as knowing where it sits on each wheel separately.
+
 A position in the combined cycle of the wheels matches exactly one position on each individual wheel.
 
 ```lean
-/-- **The combined cycle matches the individual wheels exactly.** For every
+/-- In plain words: Knowing where a number sits in the one big cycle (the product of all the wheels
+up to the limit you choose) is exactly the same information as knowing where it sits on each
+wheel separately.
+
+**The combined cycle matches the individual wheels exactly.** For every
 bound, reading a position of the combined cycle as one position on each
 active wheel (`crt_map`) is a one-to-one correspondence: every choice of
 positions on the individual wheels comes from exactly one position of the
@@ -36,6 +44,12 @@ def crt_map_bijective : Prop :=
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.CRT.crt_map_bijective_holds` in [`RNSSolutions/CRT.lean`](../../RNSSolutions/CRT.lean)
+
+## History
+
+How this node was found and built, including changes of approach that the final proof does not show.
+
+- 2026-11-03: Foundation nodes: CRT, SquareRootShield, Admissibility
 
 ## Used by
 

@@ -14,12 +14,14 @@ node:
     end of each interval has an exact closed form, of size two to the number of wheels times the
     distance of the fraction from one half. The 6n-1 side of Lehmer's picture, and the natural partner
     to UniformSubdivision's 6n-1-side claim. Checked numerically beforehand on 1,479 cases.
+  key_step: "prod_mod: a product of wheels each one short of k leaves remainder 1 on division by k for an even number of wheels and k − 1 for an odd number; feeding that into the Sawtooth identity turns every term into the same two-valued pattern."
 conclusions:
 - id: lehmer_excess_closed_form
   declaration: RNS.LehmerExcess.lehmer_excess_closed_form
   summary: With every wheel one short of the number of intervals, twice the number of intervals times
     the excess at the end of each interval is minus (minus one to the number of wheels) times two
     to the number of wheels times (twice the count of intervals minus their number).
+  plain: "When every wheel leaves remainder (k − 1) on division by k, the count of survivors at the end of each of the k equal pieces of the cycle differs from its fair share by an exact formula: plus or minus two to the number of wheels, scaled by how far the piece is from the middle."
   imports:
   - Sawtooth.v1.sawtooth_identity
   imports_status: identified
@@ -40,3 +42,9 @@ sources:
 - title: D. H. Lehmer, The distribution of totatives, Canad. J. Math. 7 (1955), 347-357
   url: https://www.cambridge.org/core/services/aop-cambridge-core/content/view/A1B6054448396406512E4ECE51DC6ADD/S0008414X00030467a.pdf/distribution_of_totatives.pdf
   relationship: Theorem 8, as recorded in the node list; not yet checked against the paper
+
+# How the node was found and built (seeded from the commit log, 2026-12-12;
+# add changes of approach and dead ends by hand).
+history:
+  - date: "2026-11-05"
+    note: "Fix casts and a deprecated name; add column imbalance, LehmerExcess, InadmissibleOccurrences, ShareBounds"

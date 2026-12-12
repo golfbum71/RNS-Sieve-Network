@@ -8,6 +8,8 @@ The window is the numbers strictly between a base prime's square and the next pr
 
 **What it adds:** GapConjectures states Brocard's conjecture and docs/BROCARD_NOTES.md describes the window in words; this node gives the exact position of every mark a wheel makes in the window, the exact rule for two wheels sharing a slot, and the row rules behind the small, middle and large wheel kinds, as checked statements. It proves nothing about how many primes the window holds.
 
+**Key step:** collision_cofactor_holds: a shared mark is the product of the two wheels times a leftover that must be odd, not a multiple of 3, and bigger than 1, so at least 5; that pushes it past the window when the product is large.
+
 ## Published sources
 
 Published work this node rests on or relates to; each entry says how.
@@ -33,10 +35,15 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="mark_formula"></a>
 ### `mark_formula`
 
+**In plain words:** The place where a wheel marks a row is a difference of two squares: wheel × row plus the half-gap squared equals the center squared.
+
 The wheel times its row, plus the half-gap squared, is the center squared (the mark is a difference of two squares).
 
 ```lean
-/-- **Mark formula.** The wheel times its row, plus the half-gap's square, is
+/-- In plain words: The place where a wheel marks a row is a difference of two squares: wheel × row
+plus the half-gap squared equals the center squared.
+
+**Mark formula.** The wheel times its row, plus the half-gap's square, is
 the center's square. -/
 def mark_formula : Prop :=
   ∀ q d i : Nat, q * (q + 2 * d + 2 * i) + (d + i) ^ 2 = (q + d + i) ^ 2
@@ -49,10 +56,16 @@ def mark_formula : Prop :=
 <a id="mark_in_window_iff"></a>
 ### `mark_in_window_iff`
 
+**In plain words:** A wheel's mark lands inside the window between two squares exactly when twice the step times the wheel lies strictly between the distance squared and the distance squared plus the window length.
+
 The mark lies inside the window exactly when twice the step times the wheel is strictly between the distance squared and the distance squared plus the window length.
 
 ```lean
-/-- **The mark is inside the window** (above the base prime's square and below
+/-- In plain words: A wheel's mark lands inside the window between two squares exactly when twice
+the step times the wheel lies strictly between the distance squared and the distance squared
+plus the window length.
+
+**The mark is inside the window** (above the base prime's square and below
 the next prime's square) exactly when twice the step times the wheel lies
 strictly between the distance squared and the distance squared plus the
 window length. -/
@@ -69,10 +82,15 @@ def mark_in_window_iff : Prop :=
 <a id="collision_product"></a>
 ### `collision_product`
 
+**In plain words:** A place marked by two different prime wheels is a multiple of both, and so of their product.
+
 A slot marked by two different wheels is a multiple of their product.
 
 ```lean
-/-- **Collision rule, the product.** A slot marked by two different wheels is
+/-- In plain words: A place marked by two different prime wheels is a multiple of both, and so of
+their product.
+
+**Collision rule, the product.** A slot marked by two different wheels is
 a multiple of their product. -/
 def collision_product : Prop :=
   ∀ q₁ q₂ n : Nat, q₁.Prime → q₂.Prime → q₁ ≠ q₂ → q₁ ∣ n → q₂ ∣ n → q₁ * q₂ ∣ n
@@ -85,10 +103,15 @@ def collision_product : Prop :=
 <a id="collision_cofactor"></a>
 ### `collision_cofactor`
 
+**In plain words:** If two wheels share a place above the base prime's square, and that place is in the 6n±1 columns, the remaining factor is at least 5.
+
 When two wheels share a slot above the base prime's square, the remaining factor is at least 5.
 
 ```lean
-/-- **Collision rule, the cofactor.** If the product of two wheels is below
+/-- In plain words: If two wheels share a place above the base prime's square, and that place is in
+the 6n±1 columns, the remaining factor is at least 5.
+
+**Collision rule, the cofactor.** If the product of two wheels is below
 the base prime's square and the slot `q₁ * q₂ * t` is above it, with `t` on
 the 6n±1 tracks (not divisible by 2 or 3), then `t` is at least 5. -/
 def collision_cofactor : Prop :=
@@ -103,10 +126,15 @@ def collision_cofactor : Prop :=
 <a id="no_collision_large_product"></a>
 ### `no_collision_large_product`
 
+**In plain words:** Two wheels whose product is at least a fifth of the next prime's square cannot share a place inside the window.
+
 Two wheels whose product is at least a fifth of the next prime's square share no slot in the window.
 
 ```lean
-/-- **No collision for a large product.** If five times the product of two
+/-- In plain words: Two wheels whose product is at least a fifth of the next prime's square cannot
+share a place inside the window.
+
+**No collision for a large product.** If five times the product of two
 wheels is at least `N` (the next prime's square), every slot they share above
 the base prime's square is at least `N`, so they share none in the window. -/
 def no_collision_large_product : Prop :=
@@ -121,10 +149,15 @@ def no_collision_large_product : Prop :=
 <a id="large_wheel_row"></a>
 ### `large_wheel_row`
 
+**In plain words:** If a wheel's cube reaches the next prime's square, a row that splits into two factors each at least the wheel puts that wheel's mark beyond the window.
+
 For a wheel whose cube reaches the next prime's square, a row made of two factors each at least the wheel puts the mark outside the window.
 
 ```lean
-/-- **Large-wheel row rule.** If the wheel's cube is at least `N` (the next
+/-- In plain words: If a wheel's cube reaches the next prime's square, a row that splits into two
+factors each at least the wheel puts that wheel's mark beyond the window.
+
+**Large-wheel row rule.** If the wheel's cube is at least `N` (the next
 prime's square), a row that is a product of two numbers each at least the
 wheel puts the mark at or beyond `N`. So inside the window such a wheel's
 mark is new only when its row is prime. -/
@@ -139,10 +172,15 @@ def large_wheel_row : Prop :=
 <a id="middle_wheel_row"></a>
 ### `middle_wheel_row`
 
+**In plain words:** If a wheel's fourth power reaches the next prime's square, a row that splits into three factors each at least the wheel puts that wheel's mark beyond the window.
+
 For a wheel whose fourth power reaches the next prime's square, a row made of three factors each at least the wheel puts the mark outside the window.
 
 ```lean
-/-- **Middle-wheel row rule.** If the wheel's fourth power is at least `N`, a
+/-- In plain words: If a wheel's fourth power reaches the next prime's square, a row that splits
+into three factors each at least the wheel puts that wheel's mark beyond the window.
+
+**Middle-wheel row rule.** If the wheel's fourth power is at least `N`, a
 row that is a product of three numbers each at least the wheel puts the mark
 at or beyond `N`. -/
 def middle_wheel_row : Prop :=
@@ -152,6 +190,13 @@ def middle_wheel_row : Prop :=
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.BrocardWindow.middle_wheel_row_holds` in [`RNSSolutions/BrocardWindow.lean`](../../RNSSolutions/BrocardWindow.lean)
+
+## History
+
+How this node was found and built, including changes of approach that the final proof does not show.
+
+- 2026-11-14: BrocardWindow: mark formula, collision rule and row rules for the window between prime squares (draft)
+- 2026-11-14: BrocardWindow: mark formula, collision rule and row rules, built clean (standard axioms)
 
 ## Files
 

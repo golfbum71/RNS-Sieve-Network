@@ -21,7 +21,10 @@ Source of record: `rns_sieve_6.lean`, Part A, Step 1
 
 namespace RNS.Wheel6
 
-/-- **Every prime above 3 passes the mod-6 wheel.** For every prime number
+/-- In plain words: Every prime bigger than 3 sits one step away from a multiple of 6, either one
+above it or one below it.
+
+**Every prime above 3 passes the mod-6 wheel.** For every prime number
 greater than 3, `is_candidate` returns `true`: its remainder on division by 6
 is 1 or 5. -/
 def prime_gt_three_is_candidate : Prop :=

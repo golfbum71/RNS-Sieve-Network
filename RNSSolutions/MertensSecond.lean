@@ -25,17 +25,29 @@ constant gives one constant that works for every `x` at least 2.
 
 namespace RNS.MertensSecond
 
+/-- The claim `prime_reciprocal_upper`, from Mertens' second theorem with its remainder
+(`mertens_second_remainder`) as a named hypothesis. -/
 theorem prime_reciprocal_upper_step (h : mertens_second_remainder) : prime_reciprocal_upper := by
+  -- Mertens' constant is `M`; the remainder is at most the constant `C` over log x.
   obtain ⟨M, C, hMC⟩ := h
+  -- log 2 is positive.
   have hl2 : 0 < Real.log 2 := Real.log_pos (by norm_num)
+  -- Choose the new constant: the size of `M` plus the size of `C` over log 2. It is not negative.
   refine ⟨|M| + |C| / Real.log 2, by positivity, fun x hx => ?_⟩
+  -- Mertens gives: sum ≤ log log x + M + C / log x.
   have h1 := (abs_le.mp (hMC x hx)).2
+  -- From 2 on, log x is at least log 2 ...
   have hlx : Real.log 2 ≤ Real.log x := Real.log_le_log (by norm_num) hx
+  -- ... and so log x is positive.
   have hlx0 : 0 < Real.log x := lt_of_lt_of_le hl2 hlx
+  -- So the remainder C / log x is at most the size of C over log 2: dividing by the larger log x
+  -- only shrinks it.
   have h2 : C / Real.log x ≤ |C| / Real.log 2 :=
     calc C / Real.log x ≤ |C| / Real.log x := div_le_div_of_nonneg_right (le_abs_self C) hlx0.le
       _ ≤ |C| / Real.log 2 := div_le_div_of_nonneg_left (abs_nonneg C) hl2 hlx
+  -- And M is at most its own size.
   have h3 : M ≤ |M| := le_abs_self M
+  -- Add the three bounds.
   linarith
 
 end RNS.MertensSecond

@@ -22,13 +22,18 @@ Proof: `RNSSolutions/UnitSquares24.lean`. Metadata: `formalization.yaml`.
 
 namespace RNS.UnitSquares24
 
-/-- **Every open position squares to 1 exactly on the divisors of 24.** For a
+/-- In plain words: For any cycle length you pick (other than 0), every open position on the cycle
+squares back to 1 exactly when the length divides 24.
+
+**Every open position squares to 1 exactly on the divisors of 24.** For a
 cycle length `m` other than 0, every unit of the cycle squares to 1 if and
 only if `m` divides 24. -/
 def units_square_one_iff : Prop :=
   ∀ m : ℕ, m ≠ 0 → ((∀ u : (ZMod m)ˣ, u ^ 2 = 1) ↔ m ∣ 24)
 
-/-- **Prime squares on the cycle of 24.** Every prime from 5 on squares to one
+/-- In plain words: The square of any prime from 5 on is one more than a multiple of 24.
+
+**Prime squares on the cycle of 24.** Every prime from 5 on squares to one
 more than a multiple of 24. -/
 def prime_sq_mod_24 : Prop :=
   ∀ p : ℕ, p.Prime → 5 ≤ p → p ^ 2 % 24 = 1

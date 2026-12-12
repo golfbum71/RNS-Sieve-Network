@@ -12,11 +12,13 @@ node:
   description: "A position survives the wheels exactly when its reflection in the combined cycle
     survives. Counting form (Legendre's mirror for phi(x, a)): the survivors up to a point and up to its
     mirror point together number one full cycle's survivors."
+  key_step: "dvd_reflection_iff: every wheel divides the cycle length, so a wheel divides a position exactly when it divides the cycle length minus that position."
 conclusions:
 - id: survivor_reflection
   declaration: RNS.SurvivorSymmetry.survivor_reflection
   summary: A position at or below the cycle length survives exactly when the cycle length minus the
     position survives.
+  plain: "Within one full cycle of the wheels, a position survives exactly when its mirror image (the cycle length minus the position) survives."
   imports: []
   imports_status: none
   justifications:
@@ -31,6 +33,7 @@ conclusions:
   declaration: RNS.SurvivorSymmetry.survivor_count_reflection
   summary: For nonempty wheels and a point t before the end of the cycle, the survivors up to t and up to
     the cycle length minus t minus 1 together number one full cycle's survivors.
+  plain: "For a nonempty set of wheels and any point before the end of the cycle, the survivors up to that point and the survivors up to its mirror point together make up exactly one cycle's worth of survivors."
   imports:
   - SurvivorSymmetry.v1.survivor_reflection
   imports_status: identified
@@ -55,3 +58,11 @@ sources:
     Theorem 2
   url: https://arxiv.org/abs/1905.03117
   relationship: restates it
+
+# How the node was found and built (seeded from the commit log, 2026-12-12;
+# add changes of approach and dead ends by hand).
+history:
+  - date: "2026-11-05"
+    note: "Add Sawtooth, SurvivorSymmetry, ColumnAction, SpreadBounds (interval), TwinShare"
+  - date: "2026-11-05"
+    note: "SurvivorSymmetry: draft the counting form of the mirror (Legendre)"

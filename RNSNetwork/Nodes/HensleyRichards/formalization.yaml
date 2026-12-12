@@ -14,11 +14,13 @@ node:
     primes in a window of that length, Conjecture A (every admissible pattern
     repeats forever) and Conjecture B (prime counts are subadditive) cannot
     both hold.
+  key_step: "Conjecture A puts the whole pattern on primes somewhere far out, which packs more primes into one window than Conjecture B allows (B says no window of length y beats the first y numbers)."
 
 conclusions:
   - id: HL_A_and_B_incompatible
     declaration: RNS.HensleyRichards.HL_A_and_B_incompatible
     summary: "Given a dense enough admissible pattern, Hardy-Littlewood Conjectures A and B cannot both hold."
+    plain: "If you can find an admissible pattern that fits inside a window of some length and has more members than there are primes up to that length, then Hardy and Littlewood's two conjectures cannot both be true."
     imports: []
     imports_status: none
     open_inputs: ["HL_conjecture_A", "HL_conjecture_B"]  # open conjectures: hypotheses of the claim, never claimed

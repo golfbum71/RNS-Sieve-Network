@@ -29,7 +29,10 @@ Proof: `RNSSolutions/SophieGermainPowers.lean`. Metadata: `formalization.yaml`.
 
 namespace RNS.SophieGermainPowers
 
-/-- **Three positions for p-th powers.** For a prime `p` with `2p + 1` prime,
+/-- In plain words: When p and 2p + 1 are both prime, any whole number raised to the p-th power
+lands on just three positions of the wheel of size 2p + 1: 0, 1 or −1.
+
+**Three positions for p-th powers.** For a prime `p` with `2p + 1` prime,
 every integer's `p`-th power sits at position 0, 1 or -1 on the wheel of size
 `2p + 1`. -/
 def pth_power_positions : Prop :=
@@ -37,7 +40,10 @@ def pth_power_positions : Prop :=
     ((t ^ p : Int) : ZMod (2 * p + 1)) = 0 ∨ ((t ^ p : Int) : ZMod (2 * p + 1)) = 1 ∨
       ((t ^ p : Int) : ZMod (2 * p + 1)) = -1
 
-/-- **Three p-th powers: the wheel blocks one.** For a prime `p` with `2p + 1`
+/-- In plain words: When p and 2p + 1 are both prime and the wheel of size 2p + 1 divides x^p + y^p
++ z^p, it must divide one of x, y or z.
+
+**Three p-th powers: the wheel blocks one.** For a prime `p` with `2p + 1`
 prime, if the wheel of size `2p + 1` divides `x^p + y^p + z^p`, it divides one
 of `x`, `y`, `z`. -/
 def three_powers_blocked : Prop :=

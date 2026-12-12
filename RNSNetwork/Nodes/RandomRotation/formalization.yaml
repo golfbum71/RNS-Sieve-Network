@@ -11,10 +11,12 @@ node:
   improves: "SurvivorCount counts the surviving positions of the cycle; this node reads that count as a probability: each setting of the wheels is one shift of the cycle (CRT), so the survival chance under random rotations is the pattern's survivor share."
   title: rotating every wheel at random
   description: "Turn each wheel to a position chosen uniformly at random, independently. The chance that every member of a given finite set of positions survives equals the product over the wheels of one minus the number of distinct positions the set occupies on that wheel over the wheel size: exactly the pattern's survivor share. By the Chinese Remainder Theorem each choice of rotations is a shift of the whole cycle, so this is a count of shifts. The random-sieve model of Banks, Ford and Tao and the starting point of the large-gap construction (Ford Lemma 8.4). As proved: matches the plan; the survival share is stated for the wheels below the limit, as the share of the cycle surviving the pattern."
+  key_step: "The survivor count multiplies over the wheels (SurvivorCount), so dividing by the cycle length, which also multiplies, gives a product of per-wheel shares."
 conclusions:
 - id: rotation_is_shift
   declaration: RNS.RandomRotation.rotation_is_shift
   summary: "Every choice of one position per active wheel is exactly one position of the combined cycle."
+  plain: "Picking one position on each wheel up to the limit, in any way you like, always picks out exactly one position of the combined cycle."
   imports:
   - CRT.v1.crt_map_bijective
   imports_status: identified
@@ -28,6 +30,7 @@ conclusions:
 - id: random_rotation_survival
   declaration: RNS.RandomRotation.random_rotation_survival
   summary: "Under random rotations the chance that a pattern survives is the product over the wheels of one minus w over the wheel size."
+  plain: "The share of the combined cycle where a pattern you choose survives every wheel is the product, over the wheels, of the share of each wheel's positions the pattern leaves free."
   imports:
   - SurvivorCount.v1.general_survivor_count
   imports_status: identified
@@ -53,3 +56,11 @@ related:
   note: a setting of the wheels is a shift of the cycle; blocked runs are the worst rotations
 - node: PolyaCutoff
   note: the Banks-Ford-Tao model sifts at Polya's cutoff
+
+# How the node was found and built (seeded from the commit log, 2026-12-12;
+# add changes of approach and dead ends by hand).
+history:
+  - date: "2026-11-08"
+    note: "Plan 11 nodes from Ford Ch. 5-9 and other sieve lecture notes"
+  - date: "2026-11-08"
+    note: "RandomRotation: wheel settings are cycle shifts; random-rotation survival share (draft)"

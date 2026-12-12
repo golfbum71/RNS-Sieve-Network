@@ -31,7 +31,11 @@ namespace RNS.CeilingOvershoot
 
 open Filter Topology
 
-/-- **The overshoot at the ceiling.** With the wheels up to the square root of
+/-- In plain words: Sieving with all the primes up to the square root of a point leaves about 12%
+more survivors than there are primes: the ratio tends to twice e to the minus Euler's constant,
+about 1.123.
+
+**The overshoot at the ceiling.** With the wheels up to the square root of
 `x`, the survivor share times `x`, divided by the number of primes up to `x`,
 tends to twice e to the minus Euler's constant. -/
 def ceiling_overshoot : Prop :=

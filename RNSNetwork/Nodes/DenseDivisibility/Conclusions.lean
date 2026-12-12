@@ -37,13 +37,20 @@ a factor `d` of `n` with `d ≤ R ≤ y * d` (a factor between `R / y` and `R`).
 def densely_divisible (y n : Nat) : Prop :=
   ∀ R : Nat, 1 ≤ R → R ≤ n → ∃ d : Nat, d ∣ n ∧ d ≤ R ∧ R ≤ y * d
 
-/-- **Smooth cycles are densely divisible.** A product of distinct prime wheels,
+/-- In plain words: If you multiply together different primes, each at most some bound you choose,
+then for any target from 1 up to the product there is a factor of the product at most the target
+but at least the target divided by the bound.
+
+**Smooth cycles are densely divisible.** A product of distinct prime wheels,
 each at most the bound `y` (with `y` positive), is densely divisible at `y`. -/
 def smooth_densely_divisible : Prop :=
   ∀ (y : Nat), 0 < y → ∀ (s : Finset Nat), (∀ p ∈ s, p.Prime ∧ p ≤ y) →
     densely_divisible y (∏ p ∈ s, p)
 
-/-- **Splitting the cycle.** For a product of distinct prime wheels at most `y`
+/-- In plain words: Such a product of small primes can be split into two factors, one close to any
+target you choose (within a factor of the bound) and the other making up the rest.
+
+**Splitting the cycle.** For a product of distinct prime wheels at most `y`
 and any target `R` from 1 up to the cycle, the cycle is `d * e` with `d`
 between `R / y` and `R`, and the cofactor `e` between the cycle over `R` and
 `y` times that. -/

@@ -8,6 +8,8 @@ The Riemann zeta function at −1 is −1/12 (from Mathlib's Bernoulli values). 
 
 **What it adds:** UnitSquares24 finds the 24 on the wheels; this node shows it is the same 24 that clears the denominator of ζ(−1).
 
+**Key step:** Mathlib gives zeta at negative whole numbers through Bernoulli numbers; at −1 that is −B₂/2 = −1/12, and UnitSquares24 supplies the 24.
+
 ## Published sources
 
 Published work this node rests on or relates to; each entry says how.
@@ -26,10 +28,14 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="zeta_neg_one"></a>
 ### `zeta_neg_one`
 
+**In plain words:** The Riemann zeta function, extended to the input −1, gives exactly −1/12.
+
 ζ(−1) = −1/12.
 
 ```lean
-/-- **ζ(−1) = −1/12.** -/
+/-- In plain words: The Riemann zeta function, extended to the input −1, gives exactly −1/12.
+
+**ζ(−1) = −1/12.** -/
 def zeta_neg_one : Prop := riemannZeta (-1) = -1 / 12
 ```
 
@@ -40,10 +46,15 @@ def zeta_neg_one : Prop := riemannZeta (-1) = -1 / 12
 <a id="w2_times_zeta"></a>
 ### `w2_times_zeta`
 
+**In plain words:** The biggest cycle length on which every open position squares to 1 is 24, and 24 times the zeta value at −1 is exactly −2.
+
 The largest cycle length on which every open position squares to 1 is 24, and it times ζ(−1) is −2.
 
 ```lean
-/-- **w₂ times ζ(−1) is −2.** There is a largest cycle length on which every
+/-- In plain words: The biggest cycle length on which every open position squares to 1 is 24, and 24
+times the zeta value at −1 is exactly −2.
+
+**w₂ times ζ(−1) is −2.** There is a largest cycle length on which every
 open position squares to 1; it is 24, and it times ζ(−1) is −2. -/
 def w2_times_zeta : Prop :=
   ∃ m : ℕ, m ≠ 0 ∧ (∀ u : (ZMod m)ˣ, u ^ 2 = 1) ∧
@@ -54,6 +65,13 @@ def w2_times_zeta : Prop :=
 **Rests on:** [`UnitSquares24.units_square_one_iff`](UnitSquares24.md#units_square_one_iff), [`BirchTateRational.zeta_neg_one`](BirchTateRational.md#zeta_neg_one)
 
 **Proof:** `RNS.BirchTateRational.w2_times_zeta_step` in [`RNSSolutions/BirchTateRational.lean`](../../RNSSolutions/BirchTateRational.lean)
+
+## History
+
+How this node was found and built, including changes of approach that the final proof does not show.
+
+- 2026-11-22: UnitSquares24, BrocardWindowLength, QuadraticCharSum, StepanovWeil, HasseCurve, VonKochBound, BirchTateRational; GapConjectures: Brocard from Oppermann (draft)
+- 2026-11-22: UnitSquares24, BrocardWindowLength, QuadraticCharSum, HasseCurve, VonKochBound, BirchTateRational, GapConjectures (Brocard from Oppermann): built clean (standard axioms); StepanovWeil cited; node list and graph
 
 ## Used by
 

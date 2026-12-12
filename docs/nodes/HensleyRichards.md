@@ -6,6 +6,8 @@
 
 If an admissible pattern packs more offsets into a window than there are primes in a window of that length, Conjecture A (every admissible pattern repeats forever) and Conjecture B (prime counts are subadditive) cannot both hold.
 
+**Key step:** Conjecture A puts the whole pattern on primes somewhere far out, which packs more primes into one window than Conjecture B allows (B says no window of length y beats the first y numbers).
+
 ## Published sources
 
 Published work this node rests on or relates to; each entry says how.
@@ -25,10 +27,16 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="hl_a_and_b_incompatible"></a>
 ### `HL_A_and_B_incompatible`
 
+**In plain words:** If you can find an admissible pattern that fits inside a window of some length and has more members than there are primes up to that length, then Hardy and Littlewood's two conjectures cannot both be true.
+
 Given a dense enough admissible pattern, Hardy-Littlewood Conjectures A and B cannot both hold.
 
 ```lean
-/-- **The two conjectures are incompatible.** If a nonempty admissible pattern
+/-- In plain words: If you can find an admissible pattern that fits inside a window of some length
+and has more members than there are primes up to that length, then Hardy and Littlewood's two
+conjectures cannot both be true.
+
+**The two conjectures are incompatible.** If a nonempty admissible pattern
 fits in a window of a given length (at least 2) and has more offsets than
 there are primes up to that length, Conjectures A and B cannot both hold. -/
 def HL_A_and_B_incompatible : Prop :=

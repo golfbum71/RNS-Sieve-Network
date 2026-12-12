@@ -13,11 +13,13 @@ node:
     is the same as PrimeGapsLib's (some residue class missed, at every prime). So PrimeGapsLib's Lean
     results on admissible sets, including infinitely many prime gaps of at most 246 assuming
     Bombieri-Vinogradov, apply to the network's admissible patterns unchanged.
+  key_step: "w_lt_iff: covering fewer than all of a wheel's positions is the same as missing some position below the wheel size."
 conclusions:
 - id: admissible_iff_primegaps
   declaration: RNS.PrimeGapsBridge.admissible_iff_primegaps
   summary: An offset pattern is admissible in the network's sense exactly when it is admissible in
     PrimeGapsLib's sense.
+  plain: "For any offset pattern, the network's test \"every wheel keeps a free position\" and PrimeGapsLib's test \"every wheel misses some remainder\" give the same answer."
   imports: []
   imports_status: none
   justifications:
@@ -43,3 +45,11 @@ related:
   note: "the network's admissibility, here shown equal to PrimeGapsLib's"
 - node: HardyLittlewood
   note: "the conjecture whose admissible patterns PrimeGapsLib's conditional gap results address"
+
+# How the node was found and built (seeded from the commit log, 2026-12-12;
+# add changes of approach and dead ends by hand).
+history:
+  - date: "2026-11-05"
+    note: "Draft PrimeGapsBridge: network admissibility equals PrimeGapsLib's"
+  - date: "2026-11-05"
+    note: "PrimeGapsBridge built clean; draft RamanujanSums"

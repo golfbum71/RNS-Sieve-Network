@@ -19,12 +19,17 @@ on `UnitSquares24.prime_sq_mod_24`. Metadata: `formalization.yaml`.
 
 namespace RNS.BrocardWindowLength
 
-/-- **The window is a multiple of 24.** For primes from 5 on, the larger square
+/-- In plain words: For any two primes from 5 on, the gap between their squares is a multiple of 24.
+
+**The window is a multiple of 24.** For primes from 5 on, the larger square
 minus the smaller square is divisible by 24. -/
 def window_length_mod_24 : Prop :=
   ∀ p q : ℕ, p.Prime → q.Prime → 5 ≤ p → p < q → 24 ∣ q ^ 2 - p ^ 2
 
-/-- **The window is at least four times the smaller prime plus 4.** For primes
+/-- In plain words: For any two primes from 3 on, the gap between their squares is at least four
+times the smaller prime plus 4.
+
+**The window is at least four times the smaller prime plus 4.** For primes
 from 3 on, the larger square minus the smaller square is at least four times the
 smaller prime plus 4. -/
 def window_length_lower : Prop :=

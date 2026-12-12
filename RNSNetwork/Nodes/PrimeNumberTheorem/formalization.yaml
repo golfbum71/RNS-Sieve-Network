@@ -12,11 +12,13 @@ node:
   description: The number of primes up to x is asymptotically x over log x. Proved in Lean in
     PrimeNumberTheoremAnd and copied here word for word as a named hypothesis (PNT+ builds on a
     different toolchain); the limit form used by other nodes is proved here from it.
+  key_step: "\"Asymptotically equivalent\" means the ratio tends to 1 (Mathlib's isEquivalent_iff_tendsto_one); the ratio is the claimed expression after one rearrangement of fractions."
 conclusions:
 - id: pnt_equivalent
   declaration: RNS.PrimeNumberTheorem.pnt_equivalent
   summary: The number of primes up to x is asymptotically equivalent to x over log x (outside source;
     word for word PNT+ pi_alt').
+  plain: "The number of primes up to a point grows like the point divided by its logarithm, in the sense that their ratio tends to 1 (outside source)."
   imports: []
   imports_status: none
   justifications:
@@ -33,6 +35,7 @@ conclusions:
 - id: prime_number_theorem
   declaration: RNS.PrimeNumberTheorem.prime_number_theorem
   summary: The number of primes up to x times log x over x tends to 1.
+  plain: "The number of primes up to a point, times the logarithm of the point, divided by the point, gets closer and closer to 1 as the point grows."
   imports:
   - PrimeNumberTheorem.v1.pnt_equivalent
   imports_status: identified
@@ -51,3 +54,13 @@ sources:
 - title: "Prime number theorem (Wikipedia)"
   url: "https://en.wikipedia.org/wiki/Prime_number_theorem"
   relationship: "the classical statement"
+
+# How the node was found and built (seeded from the commit log, 2026-12-12;
+# add changes of approach and dead ends by hand).
+history:
+  - date: "2026-11-06"
+    note: "MertensThird, PrimeNumberTheorem stated; CeilingOvershoot step (draft)"
+  - date: "2026-11-06"
+    note: "PrimeNumberTheorem: outside claim is PNT+ pi_alt' word for word; limit form proved here"
+  - date: "2026-11-06"
+    note: "MertensThird, PrimeNumberTheorem: built clean; docs and graph"

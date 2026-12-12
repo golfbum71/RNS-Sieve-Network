@@ -22,7 +22,10 @@ out in full, with the same meaning.
 
 namespace RNS.SquareRootShield
 
-/-- **The square-root shield.** For every ceiling and every number from 2 up
+/-- In plain words: Up to any ceiling you pick, a number is prime exactly when none of the primes up
+to the square root of the ceiling divides it (other than the number itself).
+
+**The square-root shield.** For every ceiling and every number from 2 up
 to that ceiling: the number is prime exactly when it has no prime factor
 that is smaller than itself and at most the (whole-number) square root of
 the ceiling. -/

@@ -16,11 +16,18 @@ comparison: past e⁴ the logarithm exceeds 4.
 
 namespace RNS.VonKochBound
 
+/-- The claim `error_exceeds_window`: past e to the fourth, four times the square root is less than
+the square root times the logarithm. -/
 theorem error_exceeds_window_holds : error_exceeds_window := by
+  -- Take a number past e to the fourth.
   intro x hx
+  -- It is positive, since e to the fourth is.
   have hx0 : 0 < x := lt_trans (Real.exp_pos 4) hx
+  -- Its logarithm is bigger than 4 (the logarithm increases and the log of e to the fourth is 4).
   have hlog : 4 < Real.log x := (Real.lt_log_iff_exp_lt hx0).mpr hx
+  -- Its square root is positive.
   have hs : 0 < Real.sqrt x := Real.sqrt_pos.mpr hx0
+  -- Multiply "4 < logarithm" by the positive square root.
   nlinarith
 
 end RNS.VonKochBound

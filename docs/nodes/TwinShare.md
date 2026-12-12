@@ -6,6 +6,8 @@
 
 Among all survivors of a cycle, the twin survivors make up exactly the product over the wheels from 3 up of the wheel size minus 2 over the wheel size minus 1. That product splits into the partial twin-prime constant times the coprime share.
 
+**Key step:** Both survivor counts are products over the wheels (SurvivorCount); the twin pattern blocks 2 positions on an odd wheel and the single pattern blocks 1, so dividing gives (wheel − 2)/(wheel − 1) wheel by wheel.
+
 ## Published sources
 
 Published work this node rests on or relates to; each entry says how.
@@ -17,10 +19,15 @@ Published work this node rests on or relates to; each entry says how.
 <a id="twin_share_eq_prod"></a>
 ### `twin_share_eq_prod`
 
+**In plain words:** Among the positions of the cycle that survive as single numbers, the share that also survive as twin pairs is a product over the odd wheels of (wheel − 2) over (wheel − 1).
+
 The twin survivors of the cycle, as a share of the survivors of the pattern {0}, equal the product over the odd active wheels of the wheel size minus 2 over the wheel size minus 1.
 
 ```lean
-/-- **The twin share of the cycle.** For the wheels below `limit`, the twin
+/-- In plain words: Among the positions of the cycle that survive as single numbers, the share that
+also survive as twin pairs is a product over the odd wheels of (wheel − 2) over (wheel − 1).
+
+**The twin share of the cycle.** For the wheels below `limit`, the twin
 survivors of the cycle divided by the survivors of the pattern `{0}` equal
 the product, over the active wheels other than 2, of the wheel size minus 2
 over the wheel size minus 1. -/
@@ -43,10 +50,15 @@ def twin_share_eq_prod : Prop :=
 <a id="twin_share_split"></a>
 ### `twin_share_split`
 
+**In plain words:** That product splits into two factors: the partial twin-prime constant, and the share of positions the odd wheels leave open.
+
 That product is the partial twin-prime constant times the share the odd wheels leave open.
 
 ```lean
-/-- **The twin share, split.** The same product equals the partial twin-prime
+/-- In plain words: That product splits into two factors: the partial twin-prime constant, and the
+share of positions the odd wheels leave open.
+
+**The twin share, split.** The same product equals the partial twin-prime
 constant (one minus one over the wheel size minus 1, squared, over the odd
 active wheels) times the share the odd active wheels leave open (the wheel
 size minus 1 over the wheel size). -/
@@ -64,6 +76,12 @@ def twin_share_split : Prop :=
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.TwinShare.twin_share_split_holds` in [`RNSSolutions/TwinShare.lean`](../../RNSSolutions/TwinShare.lean)
+
+## History
+
+How this node was found and built, including changes of approach that the final proof does not show.
+
+- 2026-11-05: Add Sawtooth, SurvivorSymmetry, ColumnAction, SpreadBounds (interval), TwinShare
 
 ## Used by
 

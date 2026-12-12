@@ -13,12 +13,14 @@ node:
   title: the sum of the reciprocals of the primes (Mertens' second theorem)
   description: The sum of one over each prime up to x is log log x plus a constant plus a remainder at most
     a constant over log x (outside claim, from PNT+); so it is at most log log x plus a constant.
+  key_step: "The remainder in Mertens' theorem is at most a constant over log x, and log x is at least log 2, so the remainder is at most a constant; fold it into the constant."
 conclusions:
 - id: mertens_second_remainder
   declaration: RNS.MertensSecond.mertens_second_remainder
   summary: The sum of the prime reciprocals up to x is log log x plus a constant, with remainder at most a
     constant over log x, for x at least 2 (outside source; PNT+ Mertens.sum_prime_div_eq with
     Mertens.E₂p.abs_le, the two explicit constants replaced by some constant).
+  plain: "Adding 1 over each prime up to any point from 2 on gives the log of the log of that point plus a fixed constant, off by at most another constant divided by the log of the point (outside source)."
   imports: []
   imports_status: none
   justifications:
@@ -36,6 +38,7 @@ conclusions:
 - id: prime_reciprocal_upper
   declaration: RNS.MertensSecond.prime_reciprocal_upper
   summary: The sum of the prime reciprocals up to x is at most log log x plus a constant, for x at least 2.
+  plain: "Adding 1 over each prime up to any point from 2 on gives at most the log of the log of that point plus some fixed constant."
   imports:
   - MertensSecond.v1.mertens_second_remainder
   imports_status: identified
@@ -53,3 +56,11 @@ sources:
   url: https://en.wikipedia.org/wiki/Mertens%27_theorems
 - title: PrimeNumberTheoremAnd, Mertens.lean
   url: https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/blob/main/PrimeNumberTheoremAnd/IEANTN/Mertens.lean
+
+# How the node was found and built (seeded from the commit log, 2026-12-12;
+# add changes of approach and dead ends by hand).
+history:
+  - date: "2026-11-06"
+    note: "MertensSecond (outside claim from PNT+) and BrunAnalytic: Brun stage 5 (draft)"
+  - date: "2026-11-06"
+    note: "MertensSecond and BrunAnalytic built clean (Brun stage 5); docs and graph"

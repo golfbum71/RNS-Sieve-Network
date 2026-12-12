@@ -25,7 +25,10 @@ statement).
 
 namespace RNS.InadmissibleOccurrences
 
-/-- **A covered wheel forces its prime into every occurrence.** If the offset
+/-- In plain words: If a pattern fills every position of some prime's wheel, then any place where
+the whole pattern is prime must have that prime itself as one of its members.
+
+**A covered wheel forces its prime into every occurrence.** If the offset
 pattern `T` occupies all `p` positions on the wheel of the prime `p`, and
 every member `n + t` of the pattern starting at `n` is prime, then some member
 equals `p`. -/
@@ -33,7 +36,10 @@ def inadmissible_occurrence_contains_prime : Prop :=
   ∀ (T : Finset Nat) (p n : Nat), p.Prime → w T p = p →
     (∀ t ∈ T, (n + t).Prime) → ∃ t ∈ T, n + t = p
 
-/-- **The gap block 2, 4, 2, 4, 2 occurs once.** The six numbers at offsets 0,
+/-- In plain words: The only place where six numbers spaced by gaps 2, 4, 2, 4, 2 are all prime is
+starting from 5 (5, 7, 11, 13, 17, 19).
+
+**The gap block 2, 4, 2, 4, 2 occurs once.** The six numbers at offsets 0,
 2, 6, 8, 12, 14 from a starting number are all prime only when the starting
 number is 5. -/
 def gap_block_24242_unique : Prop :=

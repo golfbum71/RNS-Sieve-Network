@@ -35,7 +35,10 @@ def next_prime_after (p q : Nat) : Prop :=
 def open_upto (p n : Nat) : Prop :=
   ∀ w : Nat, w.Prime → w ≤ p → ¬ w ∣ n
 
-/-- **Open below the next square means prime.** If `q` is the next prime after
+/-- In plain words: Between a prime and the square of the next prime, any number that no prime up to
+the first prime divides is itself prime.
+
+**Open below the next square means prime.** If `q` is the next prime after
 `p`, a number from 2 up, above `p` and below `q²`, open on every wheel up to
 `p`, is prime. -/
 def open_below_next_square : Prop :=
@@ -53,7 +56,11 @@ claimed. -/
 def twin_prime_conjecture : Prop :=
   ∀ N : Nat, ∃ t : Nat, N ≤ t ∧ t.Prime ∧ (t + 2).Prime
 
-/-- **Twin primes as open pairs in the window.** The twin prime conjecture
+/-- In plain words: There are infinitely many twin primes exactly when, however far out you go, some
+prime has a twin pair between itself and the square of the next prime, with neither member
+divisible by any prime up to it.
+
+**Twin primes as open pairs in the window.** The twin prime conjecture
 holds exactly when, beyond every bound, some prime `p` has an open twin pair
 between `p` and the next prime's square. -/
 def twin_window_iff : Prop :=

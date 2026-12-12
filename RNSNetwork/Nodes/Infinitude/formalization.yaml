@@ -13,11 +13,13 @@ node:
     Euclid's argument using the combined cycle plus one; and a counting
     argument showing a fixed finite set of wheels cannot build enough
     square-free parts for every number.
+  key_step: "euclid_primes_unbounded_holds: the combined cycle plus one leaves remainder 1 on every wheel, so its smallest prime factor is a new prime past the limit. The second proof counts: every number is a square times a square-free part, and with finitely many primes there are too few such pairs."
 
 conclusions:
   - id: euclid_primes_unbounded
     declaration: RNS.Infinitude.euclid_primes_unbounded
     summary: "Above every bound there is a prime (Euclid, via the combined cycle plus one)."
+    plain: "However big a number you pick, there is a prime at least that big (Euclid: multiply all the wheels below it and add one)."
     imports: []
     imports_status: none
     justifications:
@@ -36,6 +38,7 @@ conclusions:
   - id: squarefree_counting_no_finite_supply
     declaration: RNS.Infinitude.squarefree_counting_no_finite_supply
     summary: "No bound has all primes below it (square-free counting)."
+    plain: "No number has all the primes below it; if it did, there would not be enough ways to build the numbers up to a big enough ceiling."
     imports: []
     imports_status: none
     justifications:

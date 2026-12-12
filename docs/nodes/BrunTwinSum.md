@@ -6,6 +6,8 @@
 
 The reciprocals of the twin primes have a finite sum (Brun's constant, about 1.902), whether or not there are infinitely many twin primes. Its sieve heart is the wheel-level twin share of ShareBounds. Brun's theorem; proved in this network through BrunTheorem, resting on one outside claim (Mertens' second theorem, from PNT+).
 
+**Key step:** Nothing new is proved here: the node checks that its own definition of the twin reciprocals is the same function as BrunTheorem's, then takes Brun's theorem as its named hypothesis.
+
 ## Published sources
 
 Published work this node rests on or relates to; each entry says how.
@@ -28,10 +30,15 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="brun_sum_finite"></a>
 ### `brun_sum_finite`
 
+**In plain words:** Adding up 1 over each twin prime gives a finite total, even though there may be infinitely many twin primes.
+
 The twin-prime reciprocals have a finite sum.
 
 ```lean
-/-- **Brun's theorem** (cited). The twin-prime reciprocals have a finite sum. -/
+/-- In plain words: Adding up 1 over each twin prime gives a finite total, even though there may be
+infinitely many twin primes.
+
+**Brun's theorem** (cited). The twin-prime reciprocals have a finite sum. -/
 def brun_sum_finite : Prop :=
   Summable twin_reciprocal
 ```
@@ -43,6 +50,16 @@ def brun_sum_finite : Prop :=
 **Rests on:** [`BrunTheorem.brun_theorem`](BrunTheorem.md#brun_theorem)
 
 **Proof:** `RNS.BrunTwinSum.brun_sum_finite_step` in [`RNSSolutions/BrunTwinSum.lean`](../../RNSSolutions/BrunTwinSum.lean)
+
+## History
+
+How this node was found and built, including changes of approach that the final proof does not show.
+
+- 2026-11-05: Fix RamanujanSums build errors; cite BrunTwinSum and GapMoments
+- 2026-11-06: BrunTwinSum: record the outside Lean proofs (identified, not yet checked)
+- 2026-11-06: BrunTwinSum: the public Brun gist is no longer listed
+- 2026-11-06: BrunTwinSum: the cited claim as a step from BrunTheorem (draft)
+- 2026-11-06: BrunTheorem built clean; BrunTwinSum now proved from it; docs and graph
 
 ## Files
 

@@ -8,6 +8,8 @@ The sum of one over each prime up to x is log log x plus a constant plus a remai
 
 **What it adds:** Supplies the upper bound on the sum of prime reciprocals that Brun's choice of stopping point needs.
 
+**Key step:** The remainder in Mertens' theorem is at most a constant over log x, and log x is at least log 2, so the remainder is at most a constant; fold it into the constant.
+
 ## Published sources
 
 Published work this node rests on or relates to; each entry says how.
@@ -20,10 +22,16 @@ Published work this node rests on or relates to; each entry says how.
 <a id="mertens_second_remainder"></a>
 ### `mertens_second_remainder`
 
+**In plain words:** Adding 1 over each prime up to any point from 2 on gives the log of the log of that point plus a fixed constant, off by at most another constant divided by the log of the point (outside source).
+
 The sum of the prime reciprocals up to x is log log x plus a constant, with remainder at most a constant over log x, for x at least 2 (outside source; PNT+ Mertens.sum_prime_div_eq with Mertens.E₂p.abs_le, the two explicit constants replaced by some constant).
 
 ```lean
-/-- **Mertens' second theorem, with its remainder** (outside claim, from PNT+). -/
+/-- In plain words: Adding 1 over each prime up to any point from 2 on gives the log of the log of
+that point plus a fixed constant, off by at most another constant divided by the log of the
+point (outside source).
+
+**Mertens' second theorem, with its remainder** (outside claim, from PNT+). -/
 def mertens_second_remainder : Prop :=
   ∃ M C : ℝ, ∀ x : ℝ, 2 ≤ x →
     |(∑ p ∈ Finset.Ioc 0 ⌊x⌋₊ with p.Prime, (1 : ℝ) / p) - Real.log (Real.log x) - M|
@@ -37,10 +45,15 @@ def mertens_second_remainder : Prop :=
 <a id="prime_reciprocal_upper"></a>
 ### `prime_reciprocal_upper`
 
+**In plain words:** Adding 1 over each prime up to any point from 2 on gives at most the log of the log of that point plus some fixed constant.
+
 The sum of the prime reciprocals up to x is at most log log x plus a constant, for x at least 2.
 
 ```lean
-/-- **The sum of the prime reciprocals is at most the logarithm of the
+/-- In plain words: Adding 1 over each prime up to any point from 2 on gives at most the log of the
+log of that point plus some fixed constant.
+
+**The sum of the prime reciprocals is at most the logarithm of the
 logarithm plus a constant.** -/
 def prime_reciprocal_upper : Prop :=
   ∃ B : ℝ, 0 ≤ B ∧ ∀ x : ℝ, 2 ≤ x →
@@ -50,6 +63,13 @@ def prime_reciprocal_upper : Prop :=
 **Rests on:** [`MertensSecond.mertens_second_remainder`](MertensSecond.md#mertens_second_remainder)
 
 **Proof:** `RNS.MertensSecond.prime_reciprocal_upper_step` in [`RNSSolutions/MertensSecond.lean`](../../RNSSolutions/MertensSecond.lean)
+
+## History
+
+How this node was found and built, including changes of approach that the final proof does not show.
+
+- 2026-11-06: MertensSecond (outside claim from PNT+) and BrunAnalytic: Brun stage 5 (draft)
+- 2026-11-06: MertensSecond and BrunAnalytic built clean (Brun stage 5); docs and graph
 
 ## Used by
 

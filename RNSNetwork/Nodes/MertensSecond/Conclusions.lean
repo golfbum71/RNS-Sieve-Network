@@ -29,13 +29,20 @@ Proof: `RNSSolutions/MertensSecond.lean`. Metadata: `formalization.yaml`.
 
 namespace RNS.MertensSecond
 
-/-- **Mertens' second theorem, with its remainder** (outside claim, from PNT+). -/
+/-- In plain words: Adding 1 over each prime up to any point from 2 on gives the log of the log of
+that point plus a fixed constant, off by at most another constant divided by the log of the
+point (outside source).
+
+**Mertens' second theorem, with its remainder** (outside claim, from PNT+). -/
 def mertens_second_remainder : Prop :=
   ∃ M C : ℝ, ∀ x : ℝ, 2 ≤ x →
     |(∑ p ∈ Finset.Ioc 0 ⌊x⌋₊ with p.Prime, (1 : ℝ) / p) - Real.log (Real.log x) - M|
       ≤ C / Real.log x
 
-/-- **The sum of the prime reciprocals is at most the logarithm of the
+/-- In plain words: Adding 1 over each prime up to any point from 2 on gives at most the log of the
+log of that point plus some fixed constant.
+
+**The sum of the prime reciprocals is at most the logarithm of the
 logarithm plus a constant.** -/
 def prime_reciprocal_upper : Prop :=
   ∃ B : ℝ, 0 ≤ B ∧ ∀ x : ℝ, 2 ≤ x →

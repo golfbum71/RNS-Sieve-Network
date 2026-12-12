@@ -17,11 +17,13 @@ node:
     least common multiple of each ordered pair of wheels, both exactly. Turán's second-moment
     inequality then bounds the survivors, since a survivor has no hits. Weak (about 15,100 against the
     true 5760 for the wheels up to 13 on one cycle) but exact in every ingredient.
+  key_step: "turan_inequality_holds: each position with count zero contributes the full (average)² to the sum of squared distances from the average, and that whole sum is the variance expression; so the zero-count positions cannot be too many."
 conclusions:
 - id: hits_sum
   declaration: RNS.TuranCycle.hits_sum
   summary: Over the positions 1 to N, the wheel hits total the sum over the wheels of N divided by the
     wheel.
+  plain: "Adding up, over the positions 1 to N, how many wheels hit each position gives the same total as adding up, over the wheels, how many multiples each wheel has up to N."
   imports: []
   imports_status: none
   justifications:
@@ -36,6 +38,7 @@ conclusions:
   declaration: RNS.TuranCycle.hits_sq_sum
   summary: Over the positions 1 to N, the squared hits total the sum over ordered pairs of wheels of N
     divided by their least common multiple.
+  plain: "Adding up the squares of the hit counts over the positions 1 to N gives the sum, over all ordered pairs of wheels, of how many common multiples each pair has up to N."
   imports: []
   imports_status: none
   justifications:
@@ -49,6 +52,7 @@ conclusions:
 - id: turan_inequality
   declaration: RNS.TuranCycle.turan_inequality
   summary: Turán's second-moment inequality for any counting function on a finite set.
+  plain: "For any way of giving each position in a finite set a count, the number of positions with count zero is controlled by how much the counts spread out around their average (Turán's inequality)."
   imports: []
   imports_status: none
   justifications:
@@ -62,6 +66,7 @@ conclusions:
 - id: turan_wheels
   declaration: RNS.TuranCycle.turan_wheels
   summary: Turán's sieve for the wheels, with both moments exact.
+  plain: "Turán's inequality applied to the wheels: the survivors up to N are bounded using only the number of multiples of each wheel and of each pair of wheels, both counted exactly."
   imports: []
   imports_status: none
   justifications:
@@ -84,3 +89,13 @@ related:
   note: "the exact survivor count that Turán's bound is compared with"
 - node: SpreadBounds
   note: "another exact bound on how survivors distribute over intervals"
+
+# How the node was found and built (seeded from the commit log, 2026-12-12;
+# add changes of approach and dead ends by hand).
+history:
+  - date: "2026-11-06"
+    note: "TuranCycle: Turán's sieve with exact moments (draft)"
+  - date: "2026-11-06"
+    note: "TuranCycle: fix binder in survivor set equality"
+  - date: "2026-11-06"
+    note: "TuranCycle: built clean; docs and graph"

@@ -27,7 +27,10 @@ Metadata: `formalization.yaml`.
 
 namespace RNS.KanoldBound
 
-/-- **Kanold's bound** (cited). For any finite set `W` of prime wheels and any
+/-- In plain words: For any set of prime wheels, every run of consecutive numbers as long as two
+raised to the number of wheels contains a number none of the wheels divides (cited).
+
+**Kanold's bound** (cited). For any finite set `W` of prime wheels and any
 starting point `x`, one of the two-to-the-`|W|` numbers `x, x + 1, ...`
 survives every wheel. -/
 def stretch_holds_survivor : Prop :=
@@ -45,7 +48,11 @@ prime wheel can lengthen the longest survivor gap. -/
 
 namespace RNS.KanoldBound
 
-/-- **Progressions.** If every stretch of `L` consecutive numbers holds a
+/-- In plain words: If every run of some length you choose holds a survivor of a set of prime
+wheels, then so does every evenly spaced run of that many terms, as long as no wheel divides the
+spacing.
+
+**Progressions.** If every stretch of `L` consecutive numbers holds a
 survivor of the prime wheels `W`, so does every progression of `L` terms whose
 step no wheel of `W` divides. -/
 def progression_holds_survivor : Prop :=
@@ -53,7 +60,11 @@ def progression_holds_survivor : Prop :=
     (∀ x : ℕ, ∃ i < L, ∀ q ∈ W, ¬ q ∣ x + i) →
     ∀ a d : ℕ, (∀ q ∈ W, ¬ q ∣ d) → ∃ i < L, ∀ q ∈ W, ¬ q ∣ a + i * d
 
-/-- **Adding a wheel** (Kanold's Lemma 4, prime case). If every stretch of `L`
+/-- In plain words: If every run of some length holds a survivor of a set of prime wheels, then
+after adding one more prime wheel every run of length (new wheel × (old length − 1)) + 2 holds a
+survivor.
+
+**Adding a wheel** (Kanold's Lemma 4, prime case). If every stretch of `L`
 consecutive numbers holds a survivor of the prime wheels `W`, then for a new
 prime wheel `r`, every stretch of `r` times (`L` − 1), plus 2, consecutive
 numbers holds a survivor of `W` with `r` added. -/

@@ -20,7 +20,11 @@ Proof: `RNSSolutions/ColumnAction.lean`. Metadata: `formalization.yaml`.
 
 namespace RNS.ColumnAction
 
-/-- **How a wheel moves the columns.** For a multiplier `p` and any number
+/-- In plain words: Multiplying a number by something one above a multiple of 6 leaves it in the
+same column; multiplying by something one below a multiple of 6 moves it to the other column
+(6n+1 to 6n−1 and back).
+
+**How a wheel moves the columns.** For a multiplier `p` and any number
 `n`: if `p` leaves remainder 1 on division by 6, then `p * n` leaves the same
 remainder as `n`; if `p` leaves remainder 5, then `p * n` lands in the 6n-1
 column when `n` is in the 6n+1 column, and in the 6n+1 column when `n` is in

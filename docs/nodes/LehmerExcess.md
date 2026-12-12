@@ -6,6 +6,8 @@
 
 When every wheel leaves remainder one less than the number of intervals (for six intervals, every wheel on the 6n-1 side), the survivor count's excess over its proportional share at the end of each interval has an exact closed form, of size two to the number of wheels times the distance of the fraction from one half. The 6n-1 side of Lehmer's picture, and the natural partner to UniformSubdivision's 6n-1-side claim. Checked numerically beforehand on 1,479 cases.
 
+**Key step:** prod_mod: a product of wheels each one short of k leaves remainder 1 on division by k for an even number of wheels and k − 1 for an odd number; feeding that into the Sawtooth identity turns every term into the same two-valued pattern.
+
 ## Published sources
 
 Published work this node rests on or relates to; each entry says how.
@@ -18,10 +20,17 @@ Published work this node rests on or relates to; each entry says how.
 <a id="lehmer_excess_closed_form"></a>
 ### `lehmer_excess_closed_form`
 
+**In plain words:** When every wheel leaves remainder (k − 1) on division by k, the count of survivors at the end of each of the k equal pieces of the cycle differs from its fair share by an exact formula: plus or minus two to the number of wheels, scaled by how far the piece is from the middle.
+
 With every wheel one short of the number of intervals, twice the number of intervals times the excess at the end of each interval is minus (minus one to the number of wheels) times two to the number of wheels times (twice the count of intervals minus their number).
 
 ```lean
-/-- **The closed form for wheels one short.** For a nonempty set of prime
+/-- In plain words: When every wheel leaves remainder (k − 1) on division by k, the count of
+survivors at the end of each of the k equal pieces of the cycle differs from its fair share by
+an exact formula: plus or minus two to the number of wheels, scaled by how far the piece is from
+the middle.
+
+**The closed form for wheels one short.** For a nonempty set of prime
 wheels `W`, each leaving remainder `k - 1` on division by the number of
 intervals `k`, and a count of intervals `a` strictly between 0 and `k`: twice
 `k` times the survivors up to `a` `k`-ths of the cycle (rounded down), minus
@@ -42,6 +51,12 @@ def lehmer_excess_closed_form : Prop :=
 **Rests on:** [`Sawtooth.sawtooth_identity`](Sawtooth.md#sawtooth_identity)
 
 **Proof:** `RNS.LehmerExcess.lehmer_excess_closed_form_step` in [`RNSSolutions/LehmerExcess.lean`](../../RNSSolutions/LehmerExcess.lean); joined to its inputs in [`RNSSolutions/Assemble.lean`](../../RNSSolutions/Assemble.lean)
+
+## History
+
+How this node was found and built, including changes of approach that the final proof does not show.
+
+- 2026-11-05: Fix casts and a deprecated name; add column imbalance, LehmerExcess, InadmissibleOccurrences, ShareBounds
 
 ## Files
 

@@ -29,14 +29,20 @@ Metadata: `formalization.yaml`.
 
 namespace RNS.RandomRotation
 
-/-- **A setting of the wheels is a shift of the cycle.** For every choice of
+/-- In plain words: Picking one position on each wheel up to the limit, in any way you like, always
+picks out exactly one position of the combined cycle.
+
+**A setting of the wheels is a shift of the cycle.** For every choice of
 a position on each active wheel there is exactly one position of the combined
 cycle reading as that choice. -/
 def rotation_is_shift : Prop :=
   ∀ (limit : Nat) (s : ∀ q : active_primes limit, ZMod (q : Nat)),
     ∃! n : ZMod (primorial_modulus limit), crt_map limit n = s
 
-/-- **The survival chance under random rotations.** The shifts of the cycle
+/-- In plain words: The share of the combined cycle where a pattern you choose survives every wheel
+is the product, over the wheels, of the share of each wheel's positions the pattern leaves free.
+
+**The survival chance under random rotations.** The shifts of the cycle
 under which every member of the pattern `T` survives every active wheel, as a
 share of the cycle length, equal the product over the active wheels of one
 minus `w T q` over `q`. -/

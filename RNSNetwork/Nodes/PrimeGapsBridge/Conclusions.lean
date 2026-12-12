@@ -34,7 +34,10 @@ namespace RNS.PrimeGapsBridge
 def primegaps_admissible (H : Finset Nat) : Prop :=
   ∀ p : Nat, p.Prime → ∃ a : Nat, ∀ h ∈ H, ¬ (h ≡ a [MOD p])
 
-/-- **The two definitions agree.** An offset pattern is admissible in the
+/-- In plain words: For any offset pattern, the network's test "every wheel keeps a free position"
+and PrimeGapsLib's test "every wheel misses some remainder" give the same answer.
+
+**The two definitions agree.** An offset pattern is admissible in the
 network's sense (fewer occupied positions than the wheel size, at every wheel)
 exactly when it is admissible in PrimeGapsLib's sense (some residue class
 missed, at every prime). -/

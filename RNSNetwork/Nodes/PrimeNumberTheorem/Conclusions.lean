@@ -27,13 +27,19 @@ namespace RNS.PrimeNumberTheorem
 
 open Filter Topology
 
-/-- **The prime number theorem** (outside source; word for word the statement
+/-- In plain words: The number of primes up to a point grows like the point divided by its
+logarithm, in the sense that their ratio tends to 1 (outside source).
+
+**The prime number theorem** (outside source; word for word the statement
 of PNT+ `pi_alt'`). -/
 def pnt_equivalent : Prop :=
   Asymptotics.IsEquivalent atTop (fun (x : ℝ) ↦ (Nat.primeCounting ⌊x⌋₊ : ℝ))
     (fun x ↦ x / Real.log x)
 
-/-- **The prime number theorem, limit form.** The number of primes up to `x`,
+/-- In plain words: The number of primes up to a point, times the logarithm of the point, divided by
+the point, gets closer and closer to 1 as the point grows.
+
+**The prime number theorem, limit form.** The number of primes up to `x`,
 times the logarithm of `x`, divided by `x`, tends to 1. -/
 def prime_number_theorem : Prop :=
   Tendsto (fun x : ℝ => (Nat.primeCounting ⌊x⌋₊ : ℝ) * Real.log x / x) atTop (𝓝 1)

@@ -6,6 +6,8 @@
 
 Every prime above 3 leaves remainder 1 or 5 on division by 6.
 
+**Key step:** A prime above 3 is divisible by neither 2 nor 3, and the only remainders on division by 6 that avoid both are 1 and 5.
+
 ## Published sources
 
 Published work this node rests on or relates to; each entry says how.
@@ -17,10 +19,15 @@ Published work this node rests on or relates to; each entry says how.
 <a id="prime_gt_three_is_candidate"></a>
 ### `prime_gt_three_is_candidate`
 
+**In plain words:** Every prime bigger than 3 sits one step away from a multiple of 6, either one above it or one below it.
+
 Every prime above 3 leaves remainder 1 or 5 on division by 6.
 
 ```lean
-/-- **Every prime above 3 passes the mod-6 wheel.** For every prime number
+/-- In plain words: Every prime bigger than 3 sits one step away from a multiple of 6, either one
+above it or one below it.
+
+**Every prime above 3 passes the mod-6 wheel.** For every prime number
 greater than 3, `is_candidate` returns `true`: its remainder on division by 6
 is 1 or 5. -/
 def prime_gt_three_is_candidate : Prop :=
@@ -34,6 +41,12 @@ def prime_gt_three_is_candidate : Prop :=
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.Wheel6.prime_gt_three_is_candidate_holds` in [`RNSSolutions/Wheel6.lean`](../../RNSSolutions/Wheel6.lean)
+
+## History
+
+How this node was found and built, including changes of approach that the final proof does not show.
+
+- 2026-11-03: Wheel6 node: claim, metadata, proof
 
 ## Used by
 

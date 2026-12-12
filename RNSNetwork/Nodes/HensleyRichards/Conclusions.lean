@@ -43,7 +43,11 @@ def HL_conjecture_B : Prop :=
   ∀ x y : Nat, 2 ≤ x → 2 ≤ y →
     Nat.primeCounting (x + y) ≤ Nat.primeCounting x + Nat.primeCounting y
 
-/-- **The two conjectures are incompatible.** If a nonempty admissible pattern
+/-- In plain words: If you can find an admissible pattern that fits inside a window of some length
+and has more members than there are primes up to that length, then Hardy and Littlewood's two
+conjectures cannot both be true.
+
+**The two conjectures are incompatible.** If a nonempty admissible pattern
 fits in a window of a given length (at least 2) and has more offsets than
 there are primes up to that length, Conjectures A and B cannot both hold. -/
 def HL_A_and_B_incompatible : Prop :=

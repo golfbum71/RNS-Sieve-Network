@@ -11,10 +11,12 @@ node:
   title: short windows with too many and too few primes
   improves: "UniformSubdivision and SpreadBounds compare survivor counts with their share over whole cycles; this node sets up Maier's matrix, where that comparison in short windows decides whether windows hold too many or too few primes."
   description: "Maier's matrix: rows are windows of length (log x) to a power A, columns are the positions coprime to a product P of wheels from a middle range. Counting primes by rows and by columns must agree, but the number of columns differs from the length times the share of P by a factor that oscillates (the Buchstab function minus e to minus Euler's constant). So some windows hold noticeably more primes than average and some fewer. The column count is finite and wheel-native; the prime counts in progressions modulo P are cited. As proved, differs from the plan: the double count is proved, plus an added claim, maier_row_count: from the first row on, a row's prime entries are exactly the primes of its window. Maier's theorem itself (maier_irregularity) is cited from Maier 1985, not proved, as planned. The oscillation of the column count (Buchstab's identity for the wheels of a middle range, Soundararajan's Exercise 11) is not stated, so the planned arrows from SpreadBounds and BuchstabIdentity are not drawn."
+  key_step: "maier_row_count_holds: each row is a shifted copy of the cycle, and a position the wheels removed is a multiple of a wheel, so it cannot be prime in a row past the first; the matching shift therefore pairs row primes with window primes one-for-one."
 conclusions:
 - id: maier_column_identity
   declaration: RNS.MaierMatrix.maier_column_identity
   summary: "The prime entries of Maier's matrix counted by rows equal those counted by columns."
+  plain: "In Maier's table of numbers, counting the primes row by row gives the same total as counting them column by column."
   imports: []
   imports_status: none
   justifications:
@@ -27,6 +29,7 @@ conclusions:
 - id: maier_row_count
   declaration: RNS.MaierMatrix.maier_row_count
   summary: "From the first row on, a row's prime entries are exactly the primes of its window."
+  plain: "In any row from the first on, the primes in the row are exactly all the primes in that row's window, because the sieved-out positions are multiples of a small prime and so cannot be prime there."
   imports: []
   imports_status: none
   justifications:
@@ -39,6 +42,7 @@ conclusions:
 - id: maier_irregularity
   declaration: RNS.MaierMatrix.maier_irregularity
   summary: "Windows of length a power above 1 of log x hold infinitely often noticeably more, and infinitely often noticeably fewer, primes than their length over log x (cited)."
+  plain: "For any window length a little bigger than the log of the starting point, there are windows holding noticeably more primes than expected and windows holding noticeably fewer, infinitely often (cited)."
   imports: []
   imports_status: none
   justifications:
@@ -57,3 +61,11 @@ related:
   note: equal shares in equal intervals of the whole cycle; Maier windows are much shorter
 - node: CeilingOvershoot
   note: the same e to minus Euler's constant
+
+# How the node was found and built (seeded from the commit log, 2026-12-12;
+# add changes of approach and dead ends by hand).
+history:
+  - date: "2026-11-08"
+    note: "Plan 11 nodes from Ford Ch. 5-9 and other sieve lecture notes"
+  - date: "2026-11-09"
+    note: "Next five: SieveDataLimits, PolynomialPatterns, BrunTitchmarshPNT + RailBrunTitchmarsh, BrunHooley, MaierMatrix (draft)"

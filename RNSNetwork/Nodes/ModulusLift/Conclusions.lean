@@ -35,27 +35,42 @@ of `n` runners when some time with denominator `d` puts every speed at least
 def good_at (n d : ℕ) (R : Multiset ℤ) : Prop :=
   ∃ t : ℤ, ∀ r ∈ R, far n d (r * t)
 
-/-- **Stretching the cycle.** The point `c * y` of a lap of `c * d` parts is the
+/-- In plain words: Cutting a lap into more parts (c times as many) and moving c times as far lands
+you in the same place, so being far from the start is unchanged.
+
+**Stretching the cycle.** The point `c * y` of a lap of `c * d` parts is the
 same place as the point `y` of a lap of `d` parts. -/
 def far_scale : Prop :=
   ∀ (n d c : ℕ) (y : ℤ), 0 < c → (far n (c * d) ((c : ℤ) * y) ↔ far n d y)
 
-/-- **Good at a cycle, good at every multiple.** -/
+/-- In plain words: If a list of speeds has a lonely time when the lap is cut into some number of
+parts, it still has one when the lap is cut into any multiple of that number.
+
+**Good at a cycle, good at every multiple.** -/
 def good_lifts : Prop :=
   ∀ (n d d' : ℕ) (R : Multiset ℤ), 0 < d' → d ∣ d' → good_at n d R → good_at n d' R
 
-/-- **Only remainders matter for being good.** -/
+/-- In plain words: Whether a list of speeds has a lonely time for a given number of parts depends
+only on each speed's remainder for that number.
+
+**Only remainders matter for being good.** -/
 def good_residues : Prop :=
   ∀ (n d : ℕ) (R : Multiset ℤ), good_at n d (R.map (fun r => r % (d : ℤ))) ↔ good_at n d R
 
-/-- **Bad lists at a larger cycle lie over bad lists at the smaller.** If the
+/-- In plain words: If the speeds' remainders for one cycle have a lonely time, then their
+remainders for any multiple of that cycle have one too (Trakulthongchai's Lemma 7).
+
+**Bad lists at a larger cycle lie over bad lists at the smaller.** If the
 remainders of a list for the cycle `d` are good, so are its remainders for any
 multiple `d'` of `d`. -/
 def bad_lists_lift : Prop :=
   ∀ (n d d' : ℕ) (R : Multiset ℤ), 0 < d' → d ∣ d' →
     good_at n d (R.map (fun r => r % (d : ℤ))) → good_at n d' (R.map (fun r => r % (d' : ℤ)))
 
-/-- **A shared factor with the cycle carries up.** If a number shares a factor
+/-- In plain words: If a number shares a factor with a cycle length, it shares a factor with every
+multiple of that length.
+
+**A shared factor with the cycle carries up.** If a number shares a factor
 with the cycle `d`, it shares one with every multiple of `d`. -/
 def proper_lifts : Prop :=
   ∀ (A : ℤ) (d d' : ℕ), d ∣ d' → Int.gcd A d ≠ 1 → Int.gcd A d' ≠ 1

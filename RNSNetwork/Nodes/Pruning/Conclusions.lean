@@ -23,7 +23,11 @@ Source of record: `rns_sieve_6.lean`, Part E
 
 namespace RNS.Pruning
 
-/-- **Exact pruning count.** For a nonzero spacing, a run length of at least
+/-- In plain words: Once every prime up to the run's length divides the spacing, the number of
+starting positions worth testing for an evenly spaced run of primes is a product over the
+wheels: wheel − 1 for wheels that divide the spacing, wheel − (run length) for the others.
+
+**Exact pruning count.** For a nonzero spacing, a run length of at least
 1, and the Lagrange–Waring condition met, the starting positions of the
 combined cycle that survive every active wheel number exactly the product
 over those wheels of: one fewer than the wheel size where the wheel divides

@@ -6,6 +6,8 @@
 
 A number is prime exactly when no prime at or below the square root of the ceiling divides it.
 
+**Key step:** A number that is not prime has a factor no bigger than its own square root, and the smallest factor of that factor is a prime that is just as small (Nat.prime_def_le_sqrt and Nat.minFac).
+
 ## Published sources
 
 Published work this node rests on or relates to; each entry says how.
@@ -18,10 +20,15 @@ Published work this node rests on or relates to; each entry says how.
 <a id="square_root_shield"></a>
 ### `square_root_shield`
 
+**In plain words:** Up to any ceiling you pick, a number is prime exactly when none of the primes up to the square root of the ceiling divides it (other than the number itself).
+
 Below a ceiling, a number is prime exactly when no smaller prime at or below the square root of the ceiling divides it.
 
 ```lean
-/-- **The square-root shield.** For every ceiling and every number from 2 up
+/-- In plain words: Up to any ceiling you pick, a number is prime exactly when none of the primes up
+to the square root of the ceiling divides it (other than the number itself).
+
+**The square-root shield.** For every ceiling and every number from 2 up
 to that ceiling: the number is prime exactly when it has no prime factor
 that is smaller than itself and at most the (whole-number) square root of
 the ceiling. -/
@@ -33,6 +40,12 @@ def square_root_shield : Prop :=
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.SquareRootShield.square_root_shield_holds` in [`RNSSolutions/SquareRootShield.lean`](../../RNSSolutions/SquareRootShield.lean)
+
+## History
+
+How this node was found and built, including changes of approach that the final proof does not show.
+
+- 2026-11-03: Foundation nodes: CRT, SquareRootShield, Admissibility
 
 ## Used by
 

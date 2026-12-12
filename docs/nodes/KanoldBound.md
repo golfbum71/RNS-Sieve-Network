@@ -8,6 +8,8 @@ For any k prime wheels, every stretch of two to the k consecutive numbers contai
 
 **What it adds:** Adds the proved add-a-wheel step (Kanold's Lemma 4, prime case) beside the cited bound; with the wheel 2 it says adding 2 to odd wheels at most doubles the largest survivor gap plus one.
 
+**Key step:** progression_holds_survivor_holds: multiplying by the inverse of the spacing on the cycle turns an evenly spaced run into an ordinary run of consecutive numbers without changing which terms the wheels divide.
+
 ## Published sources
 
 Published work this node rests on or relates to; each entry says how.
@@ -30,10 +32,15 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="stretch_holds_survivor"></a>
 ### `stretch_holds_survivor`
 
+**In plain words:** For any set of prime wheels, every run of consecutive numbers as long as two raised to the number of wheels contains a number none of the wheels divides (cited).
+
 For any set of prime wheels, every stretch of two to the number of wheels consecutive numbers contains a survivor (cited).
 
 ```lean
-/-- **Kanold's bound** (cited). For any finite set `W` of prime wheels and any
+/-- In plain words: For any set of prime wheels, every run of consecutive numbers as long as two
+raised to the number of wheels contains a number none of the wheels divides (cited).
+
+**Kanold's bound** (cited). For any finite set `W` of prime wheels and any
 starting point `x`, one of the two-to-the-`|W|` numbers `x, x + 1, ...`
 survives every wheel. -/
 def stretch_holds_survivor : Prop :=
@@ -48,10 +55,16 @@ def stretch_holds_survivor : Prop :=
 <a id="progression_holds_survivor"></a>
 ### `progression_holds_survivor`
 
+**In plain words:** If every run of some length you choose holds a survivor of a set of prime wheels, then so does every evenly spaced run of that many terms, as long as no wheel divides the spacing.
+
 If every stretch of a given length holds a survivor of some prime wheels, so does every progression of that many terms whose step no wheel divides.
 
 ```lean
-/-- **Progressions.** If every stretch of `L` consecutive numbers holds a
+/-- In plain words: If every run of some length you choose holds a survivor of a set of prime
+wheels, then so does every evenly spaced run of that many terms, as long as no wheel divides the
+spacing.
+
+**Progressions.** If every stretch of `L` consecutive numbers holds a
 survivor of the prime wheels `W`, so does every progression of `L` terms whose
 step no wheel of `W` divides. -/
 def progression_holds_survivor : Prop :=
@@ -67,10 +80,16 @@ def progression_holds_survivor : Prop :=
 <a id="add_wheel_stretch"></a>
 ### `add_wheel_stretch`
 
+**In plain words:** If every run of some length holds a survivor of a set of prime wheels, then after adding one more prime wheel every run of length (new wheel × (old length − 1)) + 2 holds a survivor.
+
 If every stretch of a given length holds a survivor of some prime wheels, then with one more prime wheel every stretch of the new wheel times (that length minus 1), plus 2, holds a survivor.
 
 ```lean
-/-- **Adding a wheel** (Kanold's Lemma 4, prime case). If every stretch of `L`
+/-- In plain words: If every run of some length holds a survivor of a set of prime wheels, then
+after adding one more prime wheel every run of length (new wheel × (old length − 1)) + 2 holds a
+survivor.
+
+**Adding a wheel** (Kanold's Lemma 4, prime case). If every stretch of `L`
 consecutive numbers holds a survivor of the prime wheels `W`, then for a new
 prime wheel `r`, every stretch of `r` times (`L` − 1), plus 2, consecutive
 numbers holds a survivor of `W` with `r` added. -/
@@ -84,6 +103,15 @@ def add_wheel_stretch : Prop :=
 **Rests on:** [`KanoldBound.progression_holds_survivor`](KanoldBound.md#progression_holds_survivor)
 
 **Proof:** `RNS.KanoldBound.add_wheel_stretch_step` in [`RNSSolutions/KanoldBound.lean`](../../RNSSolutions/KanoldBound.lean)
+
+## History
+
+How this node was found and built, including changes of approach that the final proof does not show.
+
+- 2026-11-05: Draft BonseCeiling and PillaiBrauer; cite KanoldBound; draft status in graph
+- 2026-11-22: KanoldBound: progressions hold a survivor, and adding one wheel (Kanold's Lemma 4, prime case) (draft)
+- 2026-11-22: KanoldBound: divisibility of a sum through Nat.dvd_add_iff_right, fix from the first build; metadata
+- 2026-11-22: KanoldBound: progressions and adding one wheel, built clean (standard axioms); node list and graph
 
 ## Used by
 

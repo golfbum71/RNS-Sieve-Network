@@ -38,7 +38,10 @@ def hardy_littlewood_conjecture (T : Finset Nat) : Prop :=
     (fun N => (actual_tuple_count T N : Real))
     (fun N => hardy_littlewood_main_term T N)
 
-/-- **The conjecture would give infinitely many twin primes.** If the
+/-- In plain words: If the Hardy-Littlewood prediction for twin primes is true, there are infinitely
+many twin primes.
+
+**The conjecture would give infinitely many twin primes.** If the
 Hardy–Littlewood conjecture holds for the twin pattern {0, 2}, then there are
 infinitely many primes whose successor-but-one is also prime. -/
 def twin_prime_conjecture_implies_infinite_twin_primes : Prop :=

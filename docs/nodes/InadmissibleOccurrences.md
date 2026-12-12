@@ -6,6 +6,8 @@
 
 If an offset pattern covers every position on some wheel, every prime occurrence of it contains that wheel's prime, so it occurs only finitely often. Corollary: the prime-gap block 2, 4, 2, 4, 2 occurs only at 5, 7, 11, 13, 17, 19. Proved directly from the definition of w; Admissibility's claims are not needed.
 
+**Key step:** inadmissible_occurrence_contains_prime_holds: when the pattern fills the wheel, one member lands on the position that is a multiple of the prime, and a prime that is a multiple of p is p itself.
+
 ## Published sources
 
 Published work this node rests on or relates to; each entry says how.
@@ -23,10 +25,15 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="inadmissible_occurrence_contains_prime"></a>
 ### `inadmissible_occurrence_contains_prime`
 
+**In plain words:** If a pattern fills every position of some prime's wheel, then any place where the whole pattern is prime must have that prime itself as one of its members.
+
 If a pattern covers every position on a prime's wheel, every all-prime occurrence has that prime as a member.
 
 ```lean
-/-- **A covered wheel forces its prime into every occurrence.** If the offset
+/-- In plain words: If a pattern fills every position of some prime's wheel, then any place where
+the whole pattern is prime must have that prime itself as one of its members.
+
+**A covered wheel forces its prime into every occurrence.** If the offset
 pattern `T` occupies all `p` positions on the wheel of the prime `p`, and
 every member `n + t` of the pattern starting at `n` is prime, then some member
 equals `p`. -/
@@ -46,10 +53,15 @@ def inadmissible_occurrence_contains_prime : Prop :=
 <a id="gap_block_24242_unique"></a>
 ### `gap_block_24242_unique`
 
+**In plain words:** The only place where six numbers spaced by gaps 2, 4, 2, 4, 2 are all prime is starting from 5 (5, 7, 11, 13, 17, 19).
+
 The numbers at offsets 0, 2, 6, 8, 12, 14 are all prime only from the start 5.
 
 ```lean
-/-- **The gap block 2, 4, 2, 4, 2 occurs once.** The six numbers at offsets 0,
+/-- In plain words: The only place where six numbers spaced by gaps 2, 4, 2, 4, 2 are all prime is
+starting from 5 (5, 7, 11, 13, 17, 19).
+
+**The gap block 2, 4, 2, 4, 2 occurs once.** The six numbers at offsets 0,
 2, 6, 8, 12, 14 from a starting number are all prime only when the starting
 number is 5. -/
 def gap_block_24242_unique : Prop :=
@@ -60,6 +72,12 @@ def gap_block_24242_unique : Prop :=
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.InadmissibleOccurrences.gap_block_24242_unique_holds` in [`RNSSolutions/InadmissibleOccurrences.lean`](../../RNSSolutions/InadmissibleOccurrences.lean)
+
+## History
+
+How this node was found and built, including changes of approach that the final proof does not show.
+
+- 2026-11-05: Fix casts and a deprecated name; add column imbalance, LehmerExcess, InadmissibleOccurrences, ShareBounds
 
 ## Files
 

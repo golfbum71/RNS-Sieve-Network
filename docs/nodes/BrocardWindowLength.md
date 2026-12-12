@@ -8,6 +8,8 @@ For primes from 5 on, the distance from the smaller prime's square to the larger
 
 **What it adds:** BrocardWindow gives where each wheel's marks fall inside the window; this node gives the window's own length: a multiple of 24 and at least four times the base prime plus 4.
 
+**Key step:** Every prime square from 5 on leaves remainder 1 on division by 24 (UnitSquares24), so two of them differ by a multiple of 24; and the next odd number is at least two above.
+
 ## Published sources
 
 Published work this node rests on or relates to; each entry says how.
@@ -28,10 +30,14 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="window_length_mod_24"></a>
 ### `window_length_mod_24`
 
+**In plain words:** For any two primes from 5 on, the gap between their squares is a multiple of 24.
+
 For primes from 5 on, the larger square minus the smaller square is divisible by 24.
 
 ```lean
-/-- **The window is a multiple of 24.** For primes from 5 on, the larger square
+/-- In plain words: For any two primes from 5 on, the gap between their squares is a multiple of 24.
+
+**The window is a multiple of 24.** For primes from 5 on, the larger square
 minus the smaller square is divisible by 24. -/
 def window_length_mod_24 : Prop :=
   ∀ p q : ℕ, p.Prime → q.Prime → 5 ≤ p → p < q → 24 ∣ q ^ 2 - p ^ 2
@@ -44,10 +50,15 @@ def window_length_mod_24 : Prop :=
 <a id="window_length_lower"></a>
 ### `window_length_lower`
 
+**In plain words:** For any two primes from 3 on, the gap between their squares is at least four times the smaller prime plus 4.
+
 For primes from 3 on, the larger square minus the smaller square is at least four times the smaller prime plus 4.
 
 ```lean
-/-- **The window is at least four times the smaller prime plus 4.** For primes
+/-- In plain words: For any two primes from 3 on, the gap between their squares is at least four
+times the smaller prime plus 4.
+
+**The window is at least four times the smaller prime plus 4.** For primes
 from 3 on, the larger square minus the smaller square is at least four times the
 smaller prime plus 4. -/
 def window_length_lower : Prop :=
@@ -57,6 +68,13 @@ def window_length_lower : Prop :=
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.BrocardWindowLength.window_length_lower_holds` in [`RNSSolutions/BrocardWindowLength.lean`](../../RNSSolutions/BrocardWindowLength.lean)
+
+## History
+
+How this node was found and built, including changes of approach that the final proof does not show.
+
+- 2026-11-22: UnitSquares24, BrocardWindowLength, QuadraticCharSum, StepanovWeil, HasseCurve, VonKochBound, BirchTateRational; GapConjectures: Brocard from Oppermann (draft)
+- 2026-11-22: UnitSquares24, BrocardWindowLength, QuadraticCharSum, HasseCurve, VonKochBound, BirchTateRational, GapConjectures (Brocard from Oppermann): built clean (standard axioms); StepanovWeil cited; node list and graph
 
 ## Files
 

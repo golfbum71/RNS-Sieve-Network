@@ -26,7 +26,10 @@ arXiv:1906.09220 (2019): the exact share their second method uses.
 
 namespace RNS.TwinShare
 
-/-- **The twin share of the cycle.** For the wheels below `limit`, the twin
+/-- In plain words: Among the positions of the cycle that survive as single numbers, the share that
+also survive as twin pairs is a product over the odd wheels of (wheel − 2) over (wheel − 1).
+
+**The twin share of the cycle.** For the wheels below `limit`, the twin
 survivors of the cycle divided by the survivors of the pattern `{0}` equal
 the product, over the active wheels other than 2, of the wheel size minus 2
 over the wheel size minus 1. -/
@@ -35,7 +38,10 @@ def twin_share_eq_prod : Prop :=
     ((wheel_survivors limit).card : Real) / (wheel_survivors_gen {0} limit).card
       = ∏ q ∈ (active_primes limit).erase 2, ((q : Real) - 2) / ((q : Real) - 1)
 
-/-- **The twin share, split.** The same product equals the partial twin-prime
+/-- In plain words: That product splits into two factors: the partial twin-prime constant, and the
+share of positions the odd wheels leave open.
+
+**The twin share, split.** The same product equals the partial twin-prime
 constant (one minus one over the wheel size minus 1, squared, over the odd
 active wheels) times the share the odd active wheels leave open (the wheel
 size minus 1 over the wheel size). -/

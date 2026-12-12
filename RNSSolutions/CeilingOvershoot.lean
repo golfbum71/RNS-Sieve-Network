@@ -32,28 +32,42 @@ namespace RNS.CeilingOvershoot
 
 open Filter Topology
 
+/-- The claim `ceiling_overshoot`, from Mertens' third theorem (`MertensThird.mertens_third`) and
+the prime number theorem (`PrimeNumberTheorem.prime_number_theorem`) as named hypotheses. -/
 theorem ceiling_overshoot_step (hm : RNS.MertensThird.mertens_third)
     (hp : RNS.PrimeNumberTheorem.prime_number_theorem) : ceiling_overshoot := by
+  -- Write out the claim and both hypotheses as limits.
   unfold ceiling_overshoot
   unfold RNS.MertensThird.mertens_third at hm
   unfold RNS.PrimeNumberTheorem.prime_number_theorem at hp
+  -- Mertens at the square root of x: survivor share × log √x tends to e^(−γ).
   have h1 := hm.comp Real.tendsto_sqrt_atTop
+  -- One over the prime number theorem's ratio tends to 1.
   have h2 := hp.inv₀ one_ne_zero
+  -- Multiply: (share × log √x × 2) × (one over the prime ratio) tends to e^(−γ) × 2 × 1.
   have h3 := (h1.mul_const 2).mul h2
+  -- That limit is the claimed 2e^(−γ).
   have hlim : Real.exp (-Real.eulerMascheroniConstant) * 2 * (1 : ℝ)⁻¹ =
       2 * Real.exp (-Real.eulerMascheroniConstant) := by ring
   rw [hlim] at h3
+  -- Now show the claim's expression equals that product from 1 on, so the limits agree.
   refine h3.congr' ?_
   filter_upwards [Filter.eventually_gt_atTop (1 : ℝ)] with x hx
+  -- The product written out ...
   show RNS.MertensThird.survivor_share (Real.sqrt x) * Real.log (Real.sqrt x) * 2 *
       ((Nat.primeCounting ⌊x⌋₊ : ℝ) * Real.log x / x)⁻¹ =
+    -- ... should equal share × x / (prime count).
     RNS.MertensThird.survivor_share (Real.sqrt x) * x / (Nat.primeCounting ⌊x⌋₊ : ℝ)
+  -- log x is not zero from 1 on, and neither is x.
   have hl : Real.log x ≠ 0 := (Real.log_pos hx).ne'
   have hx0 : x ≠ 0 := by linarith
+  -- log √x = (log x)/2, and flip the fraction being inverted.
   rw [Real.log_sqrt (by linarith), inv_div]
+  -- If the prime count were 0 both sides are 0 ...
   by_cases hπ : (Nat.primeCounting ⌊x⌋₊ : ℝ) = 0
   · rw [hπ]
     simp
+  -- ... otherwise clear denominators: the 2s and the logs cancel.
   · first | (field_simp; ring) | field_simp
 
 end RNS.CeilingOvershoot

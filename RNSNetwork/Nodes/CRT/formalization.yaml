@@ -12,11 +12,13 @@ node:
   description: >-
     A position in the combined cycle of all the wheels carries exactly the
     same information as one position on each individual wheel.
+  key_step: "Mathlib's Chinese Remainder Theorem (ZMod.prodEquivPi) applies because different primes share no common factor; the rest is checking that the network's map is the same as Mathlib's."
 
 conclusions:
   - id: crt_map_bijective
     declaration: RNS.CRT.crt_map_bijective
     summary: "A position in the combined cycle of the wheels matches exactly one position on each individual wheel."
+    plain: "Knowing where a number sits in the one big cycle (the product of all the wheels up to the limit you choose) is exactly the same information as knowing where it sits on each wheel separately."
     imports: []           # rests on no other node
     imports_status: none  # basis: Mathlib's Chinese Remainder isomorphism ZMod.prodEquivPi
     justifications:
@@ -37,3 +39,9 @@ sources:
     authors: ["Geoffrey Fischer"]
     type: "lean-file"
     relationship: formalizes
+
+# How the node was found and built (seeded from the commit log, 2026-12-12;
+# add changes of approach and dead ends by hand).
+history:
+  - date: "2026-11-03"
+    note: "Foundation nodes: CRT, SquareRootShield, Admissibility"

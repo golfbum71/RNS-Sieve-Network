@@ -6,6 +6,8 @@
 
 On the cycle of a given length, call a position open when it shares no factor with the length. Every open position squares to 1 on the cycle exactly when the length divides 24. So every prime from 5 on squares to one more than a multiple of 24. In number-field language this says the number w₂ of the rational numbers is 24 (the largest cycle whose units all have order dividing 2, the Carmichael function dividing 2); it is the same 24 that appears in the Birch–Tate formula (node BirchTateRational). A classical fact, not new here.
 
+**Key step:** units_square_one_iff_holds: if 5 divides the length, the position 2 (seen on the wheel of 5) squares to 4, not 1; if not, 5 itself is open and 25 = 1 forces the length to divide 24. The reverse is a finite check on the cycle of 24.
+
 ## Published sources
 
 Published work this node rests on or relates to; each entry says how.
@@ -25,10 +27,15 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="units_square_one_iff"></a>
 ### `units_square_one_iff`
 
+**In plain words:** For any cycle length you pick (other than 0), every open position on the cycle squares back to 1 exactly when the length divides 24.
+
 For a cycle length other than 0, every unit of the cycle squares to 1 exactly when the length divides 24.
 
 ```lean
-/-- **Every open position squares to 1 exactly on the divisors of 24.** For a
+/-- In plain words: For any cycle length you pick (other than 0), every open position on the cycle
+squares back to 1 exactly when the length divides 24.
+
+**Every open position squares to 1 exactly on the divisors of 24.** For a
 cycle length `m` other than 0, every unit of the cycle squares to 1 if and
 only if `m` divides 24. -/
 def units_square_one_iff : Prop :=
@@ -42,10 +49,14 @@ def units_square_one_iff : Prop :=
 <a id="prime_sq_mod_24"></a>
 ### `prime_sq_mod_24`
 
+**In plain words:** The square of any prime from 5 on is one more than a multiple of 24.
+
 Every prime from 5 on squares to one more than a multiple of 24.
 
 ```lean
-/-- **Prime squares on the cycle of 24.** Every prime from 5 on squares to one
+/-- In plain words: The square of any prime from 5 on is one more than a multiple of 24.
+
+**Prime squares on the cycle of 24.** Every prime from 5 on squares to one
 more than a multiple of 24. -/
 def prime_sq_mod_24 : Prop :=
   ∀ p : ℕ, p.Prime → 5 ≤ p → p ^ 2 % 24 = 1
@@ -54,6 +65,13 @@ def prime_sq_mod_24 : Prop :=
 **Rests on:** [`UnitSquares24.units_square_one_iff`](UnitSquares24.md#units_square_one_iff)
 
 **Proof:** `RNS.UnitSquares24.prime_sq_mod_24_step` in [`RNSSolutions/UnitSquares24.lean`](../../RNSSolutions/UnitSquares24.lean)
+
+## History
+
+How this node was found and built, including changes of approach that the final proof does not show.
+
+- 2026-11-22: UnitSquares24, BrocardWindowLength, QuadraticCharSum, StepanovWeil, HasseCurve, VonKochBound, BirchTateRational; GapConjectures: Brocard from Oppermann (draft)
+- 2026-11-22: UnitSquares24, BrocardWindowLength, QuadraticCharSum, HasseCurve, VonKochBound, BirchTateRational, GapConjectures (Brocard from Oppermann): built clean (standard axioms); StepanovWeil cited; node list and graph
 
 ## Used by
 

@@ -21,6 +21,7 @@ node:
     for the equivalence in this form was found. The wheel wording was introduced by
     Claude in a discussion with Geoffrey Fischer on 2026-12-09. It restates the
     conjecture; it does not prove it.
+  key_step: "open_below_next_square_step: below the next prime's square, any composite number would have a prime factor below that next prime, so at most the current prime; a number avoiding all of those must be prime (SquareRootShield)."
   improves: >-
     SquareRootShield certifies one number at a time; this node turns it into the
     window where the frozen wheels alone decide primality, and states the twin prime
@@ -30,6 +31,7 @@ conclusions:
   - id: open_below_next_square
     declaration: RNS.TwinSquareWindow.open_below_next_square
     summary: "A number above p and below the next prime's square, open on every wheel up to p, is prime."
+    plain: "Between a prime and the square of the next prime, any number that no prime up to the first prime divides is itself prime."
     imports:
       - SquareRootShield.v1.square_root_shield
     imports_status: identified
@@ -44,6 +46,7 @@ conclusions:
   - id: twin_window_iff
     declaration: RNS.TwinSquareWindow.twin_window_iff
     summary: "The twin prime conjecture holds exactly when, beyond every bound, some prime p has an open twin pair between p and the next prime's square."
+    plain: "There are infinitely many twin primes exactly when, however far out you go, some prime has a twin pair between itself and the square of the next prime, with neither member divisible by any prime up to it."
     imports:
       - SquareRootShield.v1.square_root_shield
     imports_status: identified
@@ -76,3 +79,13 @@ related:
     note: "a second exact restatement of the twin prime conjecture, in index form"
   - node: HardyLittlewood
     note: "the twin prime conjecture and its quantitative form"
+
+# How the node was found and built (seeded from the commit log, 2026-12-12;
+# add changes of approach and dead ends by hand).
+history:
+  - date: "2026-12-10"
+    note: "TwinSquareWindow: twin prime conjecture as open pairs below the next prime's square, from SquareRootShield (draft)"
+  - date: "2026-12-10"
+    note: "TwinSquareWindow: case split and the window predicate, fixes from the first build"
+  - date: "2026-12-10"
+    note: "TwinSquareWindow: built clean (standard axioms); node list, graph and wheel site regenerated"

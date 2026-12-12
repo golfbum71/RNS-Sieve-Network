@@ -28,7 +28,12 @@ fraction `a / k` of the cycle).
 
 namespace RNS.LehmerExcess
 
-/-- **The closed form for wheels one short.** For a nonempty set of prime
+/-- In plain words: When every wheel leaves remainder (k − 1) on division by k, the count of
+survivors at the end of each of the k equal pieces of the cycle differs from its fair share by
+an exact formula: plus or minus two to the number of wheels, scaled by how far the piece is from
+the middle.
+
+**The closed form for wheels one short.** For a nonempty set of prime
 wheels `W`, each leaving remainder `k - 1` on division by the number of
 intervals `k`, and a count of intervals `a` strictly between 0 and `k`: twice
 `k` times the survivors up to `a` `k`-ths of the cycle (rounded down), minus

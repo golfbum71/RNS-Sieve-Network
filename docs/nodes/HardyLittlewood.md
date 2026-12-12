@@ -6,6 +6,8 @@
 
 The prime-pattern count is stated to grow like the constant times the number divided by its logarithm raised to the number of offsets. Proved: if that holds for the twin pattern, there are infinitely many twin primes.
 
+**Key step:** main_term_tendsto_atTop: the predicted count, a positive constant times N over (log N) squared, grows without bound; a count that matches it cannot stay below a fixed finite number.
+
 ## Published sources
 
 Published work this node rests on or relates to; each entry says how.
@@ -17,10 +19,15 @@ Published work this node rests on or relates to; each entry says how.
 <a id="twin_prime_conjecture_implies_infinite_twin_primes"></a>
 ### `twin_prime_conjecture_implies_infinite_twin_primes`
 
+**In plain words:** If the Hardy-Littlewood prediction for twin primes is true, there are infinitely many twin primes.
+
 If the Hardy-Littlewood conjecture holds for the twin pattern, there are infinitely many twin primes.
 
 ```lean
-/-- **The conjecture would give infinitely many twin primes.** If the
+/-- In plain words: If the Hardy-Littlewood prediction for twin primes is true, there are infinitely
+many twin primes.
+
+**The conjecture would give infinitely many twin primes.** If the
 Hardy–Littlewood conjecture holds for the twin pattern {0, 2}, then there are
 infinitely many primes whose successor-but-one is also prime. -/
 def twin_prime_conjecture_implies_infinite_twin_primes : Prop :=

@@ -6,6 +6,8 @@
 
 Normalize so the runner to be lonely stands still and the others have whole-number speeds. If no speed is divisible by some number from 2 up to the field size, then at the time one over that number every moving runner is at least one over that number from the start, which is enough. So in any set of speeds that is never lonely, every number from 2 up to the field size divides some speed, and their least common multiple divides the product of the speeds. Rosenfeld 2025, Lemma 4. The general form of the even/odd pulse. Uses only the vocabulary of PileUpLock (no claim of it), so no arrow is drawn. Times are fractions, as in PileUpLock.
 
+**Key step:** small_divisor_time_works_holds: at time 1/j a runner whose speed is not a multiple of j sits at a nonzero fraction r/j of the track, which is at least 1/j from the start in both directions.
+
 ## Published sources
 
 Published work this node rests on or relates to; each entry says how.
@@ -23,10 +25,16 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="small_divisor_time_works"></a>
 ### `small_divisor_time_works`
 
+**In plain words:** If some number from 2 up to the number of runners divides none of the speeds, then at the time one over that number every moving runner is far enough from the runner standing still.
+
 If a number from 2 up to the number of runners divides none of the speeds, the time one over that number is lonely for the runner standing still.
 
 ```lean
-/-- **One over a small number works when it divides no speed.** If `j` is from
+/-- In plain words: If some number from 2 up to the number of runners divides none of the speeds,
+then at the time one over that number every moving runner is far enough from the runner standing
+still.
+
+**One over a small number works when it divides no speed.** If `j` is from
 2 up to the number of runners and divides none of the speeds, the time `1 / j`
 is lonely for the runner standing still. -/
 def small_divisor_time_works : Prop :=
@@ -45,10 +53,16 @@ def small_divisor_time_works : Prop :=
 <a id="counterexample_lcm_dvd_product"></a>
 ### `counterexample_lcm_dvd_product`
 
+**In plain words:** If the runner standing still is never lonely, then every number from 2 up to the number of runners must divide the product of the speeds, and so does their least common multiple.
+
 If the runner standing still is never lonely, the least common multiple of 2 up to the number of runners divides the product of the speeds.
 
 ```lean
-/-- **The small numbers divide the product of a counterexample's speeds.** If
+/-- In plain words: If the runner standing still is never lonely, then every number from 2 up to the
+number of runners must divide the product of the speeds, and so does their least common
+multiple.
+
+**The small numbers divide the product of a counterexample's speeds.** If
 the runner standing still never has a lonely moment, the least common multiple
 of 2 up to the number of runners divides the product of the speeds. -/
 def counterexample_lcm_dvd_product : Prop :=
@@ -63,6 +77,14 @@ def counterexample_lcm_dvd_product : Prop :=
 **Rests on:** [`SmallDivisorPulse.small_divisor_time_works`](SmallDivisorPulse.md#small_divisor_time_works)
 
 **Proof:** `RNS.SmallDivisorPulse.counterexample_lcm_dvd_product_step` in [`RNSSolutions/SmallDivisorPulse.lean`](../../RNSSolutions/SmallDivisorPulse.lean)
+
+## History
+
+How this node was found and built, including changes of approach that the final proof does not show.
+
+- 2026-11-23: Lonely Runner family: five planned nodes (PileUpLock, SmallDivisorPulse, TeamShift, ResidueReduction, LonelyRecords) with sources; node list and graph
+- 2026-11-23: PileUpLock, SmallDivisorPulse, TeamShift: statements and proofs (draft)
+- 2026-11-23: PileUpLock, SmallDivisorPulse, TeamShift: built clean (standard axioms); metadata, node list and graph
 
 ## Used by
 

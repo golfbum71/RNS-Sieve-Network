@@ -6,6 +6,8 @@
 
 Every Sophie Germain prime above 3 lies in the 6n-1 column; none ends in the digit 7; so above 5 its last digit is 1, 3 or 9.
 
+**Key step:** If the prime sat one above a multiple of 6, then twice it plus one would be a multiple of 3; if it ended in 7, twice it plus one would end in 5. Either way the partner could not be prime.
+
 ## Published sources
 
 Published work this node rests on or relates to; each entry says how.
@@ -17,10 +19,14 @@ Published work this node rests on or relates to; each entry says how.
 <a id="sophie_germain_mod_six"></a>
 ### `sophie_germain_mod_six`
 
+**In plain words:** Every Sophie Germain prime bigger than 3 sits one below a multiple of 6.
+
 Every Sophie Germain prime above 3 lies in the 6n-1 column.
 
 ```lean
-/-- **Sophie Germain primes sit in the 6n-1 column.** Every Sophie Germain
+/-- In plain words: Every Sophie Germain prime bigger than 3 sits one below a multiple of 6.
+
+**Sophie Germain primes sit in the 6n-1 column.** Every Sophie Germain
 prime above 3 leaves remainder 5 on division by 6. -/
 def sophie_germain_mod_six : Prop :=
   ∀ p : Nat, sophie_germain p → 3 < p → p % 6 = 5
@@ -37,10 +43,14 @@ def sophie_germain_mod_six : Prop :=
 <a id="sophie_germain_not_ends_in_seven"></a>
 ### `sophie_germain_not_ends_in_seven`
 
+**In plain words:** No Sophie Germain prime ends in the digit 7.
+
 No Sophie Germain prime ends in 7.
 
 ```lean
-/-- **No Sophie Germain prime ends in 7.** (Its double plus one would end in
+/-- In plain words: No Sophie Germain prime ends in the digit 7.
+
+**No Sophie Germain prime ends in 7.** (Its double plus one would end in
 5.) -/
 def sophie_germain_not_ends_in_seven : Prop :=
   ∀ p : Nat, sophie_germain p → p % 10 ≠ 7
@@ -57,10 +67,14 @@ def sophie_germain_not_ends_in_seven : Prop :=
 <a id="sophie_germain_last_digit"></a>
 ### `sophie_germain_last_digit`
 
+**In plain words:** Every Sophie Germain prime bigger than 5 ends in 1, 3 or 9.
+
 A Sophie Germain prime above 5 ends in 1, 3 or 9.
 
 ```lean
-/-- **The last digit of a Sophie Germain prime above 5 is 1, 3 or 9.** -/
+/-- In plain words: Every Sophie Germain prime bigger than 5 ends in 1, 3 or 9.
+
+**The last digit of a Sophie Germain prime above 5 is 1, 3 or 9.** -/
 def sophie_germain_last_digit : Prop :=
   ∀ p : Nat, sophie_germain p → 5 < p → p % 10 = 1 ∨ p % 10 = 3 ∨ p % 10 = 9
 ```

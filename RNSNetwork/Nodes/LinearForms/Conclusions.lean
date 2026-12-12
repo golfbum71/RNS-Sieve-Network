@@ -52,11 +52,17 @@ def sophie_germain_conjecture : Prop :=
 /-- The Sophie Germain system: the forms `n` (as `1·n + 0`) and `2n + 1`. -/
 def sophieGermainSystem : Finset (Nat × Nat) := {(1, 0), (2, 1)}
 
-/-- **The Sophie Germain pair is admissible.** -/
+/-- In plain words: The pair "a number, and twice it plus one" never has both members blocked at
+every position of any prime wheel, so nothing local stops both from being prime.
+
+**The Sophie Germain pair is admissible.** -/
 def sophieGermainSystem_admissible : Prop :=
   is_admissible_lin sophieGermainSystem
 
-/-- **Dickson's conjecture would give infinitely many Sophie Germain
+/-- In plain words: If Dickson's conjecture is true, there are infinitely many Sophie Germain
+primes.
+
+**Dickson's conjecture would give infinitely many Sophie Germain
 primes.** -/
 def sophie_germain_of_LinearForms_conjecture : Prop :=
   LinearForms_conjecture → sophie_germain_conjecture

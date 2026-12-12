@@ -13,10 +13,12 @@ node:
     whether or not there are infinitely many twin primes. Its sieve heart is the wheel-level twin share
     of ShareBounds. Brun's theorem; proved in this network through BrunTheorem, resting on one outside
     claim (Mertens' second theorem, from PNT+).
+  key_step: "Nothing new is proved here: the node checks that its own definition of the twin reciprocals is the same function as BrunTheorem's, then takes Brun's theorem as its named hypothesis."
 conclusions:
 - id: brun_sum_finite
   declaration: RNS.BrunTwinSum.brun_sum_finite
   summary: The twin-prime reciprocals have a finite sum.
+  plain: "Adding up 1 over each twin prime gives a finite total, even though there may be infinitely many twin primes."
   imports:
   - BrunTheorem.v1.brun_theorem
   imports_status: identified
@@ -69,3 +71,17 @@ related:
   note: "its wheel-level twin share is the sieve heart of Brun's argument; the cited proof does not use the Lean claim"
 - node: TwinConstant
   note: "the twin-prime constant that sets the size of the twin count Brun's sum adds up"
+
+# How the node was found and built (seeded from the commit log, 2026-12-12;
+# add changes of approach and dead ends by hand).
+history:
+  - date: "2026-11-05"
+    note: "Fix RamanujanSums build errors; cite BrunTwinSum and GapMoments"
+  - date: "2026-11-06"
+    note: "BrunTwinSum: record the outside Lean proofs (identified, not yet checked)"
+  - date: "2026-11-06"
+    note: "BrunTwinSum: the public Brun gist is no longer listed"
+  - date: "2026-11-06"
+    note: "BrunTwinSum: the cited claim as a step from BrunTheorem (draft)"
+  - date: "2026-11-06"
+    note: "BrunTheorem built clean; BrunTwinSum now proved from it; docs and graph"

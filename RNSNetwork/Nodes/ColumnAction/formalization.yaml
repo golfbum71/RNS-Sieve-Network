@@ -13,11 +13,13 @@ node:
     remainder 1 on division by 6, and swaps them if it leaves remainder 5. The lemma behind every
     column form in the network. Proved directly from remainders; ColumnStructure's columns_multiply
     says the same for column entries.
+  key_step: "The remainder of a product on division by 6 is the product of the remainders (Nat.mul_mod); then 1 × anything stays put and 5 × 1 = 5, 5 × 5 = 25, which leaves 1."
 conclusions:
 - id: column_action
   declaration: RNS.ColumnAction.column_action
   summary: Multiplying by a number leaving remainder 1 on division by 6 keeps the column; by one
     leaving remainder 5, swaps the 6n+1 and 6n-1 columns.
+  plain: "Multiplying a number by something one above a multiple of 6 leaves it in the same column; multiplying by something one below a multiple of 6 moves it to the other column (6n+1 to 6n−1 and back)."
   imports: []
   imports_status: none
   justifications:
@@ -35,3 +37,9 @@ sources:
 related:
 - node: ColumnStructure
   note: "columns_multiply states the same fact for explicit column entries (6n-1, 6n+1) rather than remainders; each is proved directly, in three lines"
+
+# How the node was found and built (seeded from the commit log, 2026-12-12;
+# add changes of approach and dead ends by hand).
+history:
+  - date: "2026-11-05"
+    note: "Add Sawtooth, SurvivorSymmetry, ColumnAction, SpreadBounds (interval), TwinShare"

@@ -27,14 +27,21 @@ Theorem 2.
 
 namespace RNS.SurvivorSymmetry
 
-/-- **Mirror symmetry.** For any wheels `W` and a position `k` at or below
+/-- In plain words: Within one full cycle of the wheels, a position survives exactly when its mirror
+image (the cycle length minus the position) survives.
+
+**Mirror symmetry.** For any wheels `W` and a position `k` at or below
 the cycle length, `k` survives every wheel exactly when the cycle length
 minus `k` does. (No primality is needed.) -/
 def survivor_reflection : Prop :=
   ∀ (W : Finset Nat) (k : Nat), k ≤ W.prod id →
     ((∀ q ∈ W, ¬ q ∣ k) ↔ (∀ q ∈ W, ¬ q ∣ W.prod id - k))
 
-/-- **Mirror symmetry, counting form.** For a nonempty set of wheels `W` and a
+/-- In plain words: For a nonempty set of wheels and any point before the end of the cycle, the
+survivors up to that point and the survivors up to its mirror point together make up exactly one
+cycle's worth of survivors.
+
+**Mirror symmetry, counting form.** For a nonempty set of wheels `W` and a
 point `t` before the end of the cycle, the survivors up to `t` and the
 survivors up to the cycle length minus `t` minus 1 together number one full
 cycle's survivors. -/

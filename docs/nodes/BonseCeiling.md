@@ -6,6 +6,8 @@
 
 For every prime from 11 on, its square (the ceiling of the wheels below it) is smaller than the product of the wheels below it (their combined cycle). With wheels 2, 3, 5 the ceiling 49 lies outside the cycle 30; once 7 is in, the ceiling 121 lies inside the cycle 210, and it stays inside from then on. This is Bonse's inequality.
 
+**Key step:** cycle_step with Bertrand's postulate: there is a prime q between p/2 and p, and the product below p is at least q times the product below q, which by induction beats q³ ≥ (p/2)² × 4.
+
 ## Published sources
 
 Published work this node rests on or relates to; each entry says how.
@@ -18,10 +20,15 @@ Published work this node rests on or relates to; each entry says how.
 <a id="ceiling_inside_cycle"></a>
 ### `ceiling_inside_cycle`
 
+**In plain words:** For every prime from 11 on, its square is smaller than the product of all the primes below it (Bonse's inequality).
+
 For every prime from 11 on, its square is smaller than the product of the primes below it (Bonse's inequality).
 
 ```lean
-/-- **The ceiling lies inside one combined cycle.** For every prime `p` from
+/-- In plain words: For every prime from 11 on, its square is smaller than the product of all the
+primes below it (Bonse's inequality).
+
+**The ceiling lies inside one combined cycle.** For every prime `p` from
 11 on, the square of `p` (the ceiling of the wheels below `p`) is smaller
 than the product of the wheels below `p` (their combined cycle). -/
 def ceiling_inside_cycle : Prop :=
@@ -35,6 +42,13 @@ def ceiling_inside_cycle : Prop :=
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.BonseCeiling.ceiling_inside_cycle_holds` in [`RNSSolutions/BonseCeiling.lean`](../../RNSSolutions/BonseCeiling.lean)
+
+## History
+
+How this node was found and built, including changes of approach that the final proof does not show.
+
+- 2026-11-05: Draft BonseCeiling and PillaiBrauer; cite KanoldBound; draft status in graph
+- 2026-11-05: Record BonseCeiling and PillaiBrauer as built clean (2026-11-05)
 
 ## Used by
 

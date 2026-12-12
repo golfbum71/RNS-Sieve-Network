@@ -32,11 +32,17 @@ remainder `r` on division by 6. -/
 noncomputable def column_primes_between (r : ℕ) (a b : ℝ) : ℕ :=
   ((Finset.Icc (Nat.ceil a) (Nat.floor b)).filter (fun n => n.Prime ∧ n % 6 = r)).card
 
-/-- **A column holds at most the window's primes.** -/
+/-- In plain words: In any window, one column holds no more primes than the whole window does.
+
+**A column holds at most the window's primes.** -/
 def column_window_le_all : Prop :=
   ∀ (r : ℕ) (a b : ℝ), column_primes_between r a b ≤ RNS.BrunTitchmarshPNT.primesBetween a b
 
-/-- **The first bound for one column.** For a window of length `y > 0`
+/-- In plain words: For any window length and any cut-off above 1, the primes of one column in the
+window number at most twice the length over the log of the cut-off, plus an error that depends
+only on the cut-off.
+
+**The first bound for one column.** For a window of length `y > 0`
 starting at `x > 0` and any sieve level `z > 1`, the primes of one column in
 the window are at most twice `y` over the logarithm of `z`, plus `6 z` times
 `(1 + log z)` cubed. -/

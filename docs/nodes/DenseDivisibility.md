@@ -8,6 +8,8 @@ Take a cycle that is a product of distinct wheels, all at most a bound. For any 
 
 **What it adds:** First node of the distribution family with Lean: the wheel-arithmetic fact that SmoothLevel's cited results (Zhang, Polymath, Stadlmann) rely on.
 
+**Key step:** densely_divisible_of_le: add the wheels one at a time; when the target is above the old product, the old product itself is a factor within a factor of the bound, since the new wheel is at most the bound.
+
 ## Published sources
 
 Published work this node rests on or relates to; each entry says how.
@@ -27,10 +29,16 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="smooth_densely_divisible"></a>
 ### `smooth_densely_divisible`
 
+**In plain words:** If you multiply together different primes, each at most some bound you choose, then for any target from 1 up to the product there is a factor of the product at most the target but at least the target divided by the bound.
+
 A product of distinct prime wheels, each at most a positive bound, has a factor between any target from 1 up to the product divided by the bound and the target itself.
 
 ```lean
-/-- **Smooth cycles are densely divisible.** A product of distinct prime wheels,
+/-- In plain words: If you multiply together different primes, each at most some bound you choose,
+then for any target from 1 up to the product there is a factor of the product at most the target
+but at least the target divided by the bound.
+
+**Smooth cycles are densely divisible.** A product of distinct prime wheels,
 each at most the bound `y` (with `y` positive), is densely divisible at `y`. -/
 def smooth_densely_divisible : Prop :=
   ∀ (y : Nat), 0 < y → ∀ (s : Finset Nat), (∀ p ∈ s, p.Prime ∧ p ≤ y) →
@@ -48,10 +56,15 @@ def smooth_densely_divisible : Prop :=
 <a id="densely_divisible_factor"></a>
 ### `densely_divisible_factor`
 
+**In plain words:** Such a product of small primes can be split into two factors, one close to any target you choose (within a factor of the bound) and the other making up the rest.
+
 Such a product splits as a factor between the target over the bound and the target, times a cofactor between the product over the target and the bound times that.
 
 ```lean
-/-- **Splitting the cycle.** For a product of distinct prime wheels at most `y`
+/-- In plain words: Such a product of small primes can be split into two factors, one close to any
+target you choose (within a factor of the bound) and the other making up the rest.
+
+**Splitting the cycle.** For a product of distinct prime wheels at most `y`
 and any target `R` from 1 up to the cycle, the cycle is `d * e` with `d`
 between `R / y` and `R`, and the cofactor `e` between the cycle over `R` and
 `y` times that. -/
@@ -65,6 +78,15 @@ def densely_divisible_factor : Prop :=
 **Rests on:** [`DenseDivisibility.smooth_densely_divisible`](DenseDivisibility.md#smooth_densely_divisible)
 
 **Proof:** `RNS.DenseDivisibility.densely_divisible_factor_step` in [`RNSSolutions/DenseDivisibility.lean`](../../RNSSolutions/DenseDivisibility.lean)
+
+## History
+
+How this node was found and built, including changes of approach that the final proof does not show.
+
+- 2026-11-23: Elliott-Halberstam family: four planned nodes (ProgressionPNT, DenseDivisibility, LevelOfDistribution, SmoothLevel) with sources; node list and graph
+- 2026-12-08: DenseDivisibility: smooth cycles are densely divisible, splitting step (draft)
+- 2026-12-08: DenseDivisibility: fix the empty case, fixes from the first build
+- 2026-12-08: DenseDivisibility: dense divisibility of smooth cycles and the splitting, built clean (standard axioms)
 
 ## Used by
 

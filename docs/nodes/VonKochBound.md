@@ -6,6 +6,8 @@
 
 Von Koch (1901): if the Riemann hypothesis holds, the number of primes up to x is within a constant times the square root of x times the logarithm of x of the logarithmic integral (cited; the Riemann hypothesis is the hypothesis, proved in Lean by Alpöge in 2026, see AlpogeRH). The proved claim compares sizes: past e⁴, that error term is larger than four times the square root of x, which is the guaranteed Brocard window length (BrocardWindowLength) in the same units. It only compares two sizes. It does not show that the Riemann hypothesis fails to imply Brocard's conjecture; it shows that the von Koch error term alone is too coarse to settle it.
 
+**Key step:** Past e to the fourth the logarithm is bigger than 4, so multiplying the positive square root by the logarithm beats multiplying it by 4.
+
 ## Published sources
 
 Published work this node rests on or relates to; each entry says how.
@@ -27,10 +29,16 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="von_koch_bound"></a>
 ### `von_koch_bound`
 
+**In plain words:** If the Riemann hypothesis is true, then counting the primes up to any point from 2 on misses the smooth estimate (the logarithmic integral) by at most a fixed constant times the square root of the point times its logarithm (cited, not proved here).
+
 If the Riemann hypothesis holds, the prime count up to x is within a constant times √x log x of the logarithmic integral, for x from 2 on (cited).
 
 ```lean
-/-- **Von Koch's bound** (cited). If the Riemann hypothesis holds, the prime
+/-- In plain words: If the Riemann hypothesis is true, then counting the primes up to any point from
+2 on misses the smooth estimate (the logarithmic integral) by at most a fixed constant times the
+square root of the point times its logarithm (cited, not proved here).
+
+**Von Koch's bound** (cited). If the Riemann hypothesis holds, the prime
 count up to `x` is within a constant times the square root of `x` times its
 logarithm of the logarithmic integral, for every `x` from 2 on. -/
 def von_koch_bound : Prop :=
@@ -50,10 +58,15 @@ def von_koch_bound : Prop :=
 <a id="error_exceeds_window"></a>
 ### `error_exceeds_window`
 
+**In plain words:** Once a number is bigger than e to the fourth (about 54.6), four times its square root is smaller than its square root times its logarithm.
+
 Past e⁴, four times √x is smaller than √x log x.
 
 ```lean
-/-- **The error term outgrows the window.** Once `x` is past e⁴, four times the
+/-- In plain words: Once a number is bigger than e to the fourth (about 54.6), four times its square
+root is smaller than its square root times its logarithm.
+
+**The error term outgrows the window.** Once `x` is past e⁴, four times the
 square root of `x` is smaller than the square root of `x` times its
 logarithm. -/
 def error_exceeds_window : Prop :=
@@ -63,6 +76,14 @@ def error_exceeds_window : Prop :=
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.VonKochBound.error_exceeds_window_holds` in [`RNSSolutions/VonKochBound.lean`](../../RNSSolutions/VonKochBound.lean)
+
+## History
+
+How this node was found and built, including changes of approach that the final proof does not show.
+
+- 2026-11-22: UnitSquares24, BrocardWindowLength, QuadraticCharSum, StepanovWeil, HasseCurve, VonKochBound, BirchTateRational; GapConjectures: Brocard from Oppermann (draft)
+- 2026-11-22: VonKochBound: import the prime count, fix from the first build; metadata for the new nodes
+- 2026-11-22: UnitSquares24, BrocardWindowLength, QuadraticCharSum, HasseCurve, VonKochBound, BirchTateRational, GapConjectures (Brocard from Oppermann): built clean (standard axioms); StepanovWeil cited; node list and graph
 
 ## Files
 

@@ -18,11 +18,13 @@ node:
     (proper_lifts). This is the same climb as rotating one more wheel into the combined cycle. Trakulthongchai
     2026, Definition 6 and Lemma 7: the sieve on the modulus that took the record to nine and ten runners.
     Uses only the vocabulary of PileUpLock.'
+  key_step: "far_scale_holds: multiplying both the number of parts and the position by the same positive number multiplies every distance by it, so \"far\" is unchanged; everything else is bookkeeping on top."
 conclusions:
 - id: far_scale
   declaration: RNS.ModulusLift.far_scale
   summary: The point c times y of a lap cut into c times d parts is the same place as the point y of a
     lap cut into d parts.
+  plain: "Cutting a lap into more parts (c times as many) and moving c times as far lands you in the same place, so being far from the start is unchanged."
   imports: []
   imports_status: none
   justifications:
@@ -36,6 +38,7 @@ conclusions:
 - id: good_lifts
   declaration: RNS.ModulusLift.good_lifts
   summary: A list good at a denominator is good at every multiple of it.
+  plain: "If a list of speeds has a lonely time when the lap is cut into some number of parts, it still has one when the lap is cut into any multiple of that number."
   imports:
   - ModulusLift.v1.far_scale
   imports_status: identified
@@ -51,6 +54,7 @@ conclusions:
 - id: good_residues
   declaration: RNS.ModulusLift.good_residues
   summary: Whether a list is good at a denominator depends only on the speeds' remainders for it.
+  plain: "Whether a list of speeds has a lonely time for a given number of parts depends only on each speed's remainder for that number."
   imports: []
   imports_status: none
   justifications:
@@ -65,6 +69,7 @@ conclusions:
   declaration: RNS.ModulusLift.bad_lists_lift
   summary: If a list's remainders for a cycle are good, so are its remainders for every multiple of that
     cycle (Trakulthongchai's Lemma 7).
+  plain: "If the speeds' remainders for one cycle have a lonely time, then their remainders for any multiple of that cycle have one too (Trakulthongchai's Lemma 7)."
   imports:
   - ModulusLift.v1.good_lifts
   - ModulusLift.v1.good_residues
@@ -81,6 +86,7 @@ conclusions:
 - id: proper_lifts
   declaration: RNS.ModulusLift.proper_lifts
   summary: A number sharing a factor with a cycle shares one with every multiple of the cycle.
+  plain: "If a number shares a factor with a cycle length, it shares a factor with every multiple of that length."
   imports: []
   imports_status: none
   justifications:
@@ -101,3 +107,11 @@ related:
   note: the check this sieve speeds up; Trakulthongchai climbs the modulus up to the number of runners
 - node: CRT
   note: a larger cycle built on a smaller one, as when one more wheel rotates in
+
+# How the node was found and built (seeded from the commit log, 2026-12-12;
+# add changes of approach and dead ends by hand).
+history:
+  - date: "2026-11-23"
+    note: "ModulusLift, FieldSizeTimes: statements and proofs (draft); LonelyConnections, JacobsthalTightness planned (cited) with links to the Jacobsthal nodes"
+  - date: "2026-11-23"
+    note: "ModulusLift, FieldSizeTimes: built clean (standard axioms); node list and graph with LonelyConnections, JacobsthalTightness"

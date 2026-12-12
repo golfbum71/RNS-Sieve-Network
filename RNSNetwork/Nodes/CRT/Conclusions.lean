@@ -18,7 +18,11 @@ Source of record: `rns_sieve_6.lean`, Part A, Step 3 (`crt_map_bijective`).
 
 namespace RNS.CRT
 
-/-- **The combined cycle matches the individual wheels exactly.** For every
+/-- In plain words: Knowing where a number sits in the one big cycle (the product of all the wheels
+up to the limit you choose) is exactly the same information as knowing where it sits on each
+wheel separately.
+
+**The combined cycle matches the individual wheels exactly.** For every
 bound, reading a position of the combined cycle as one position on each
 active wheel (`crt_map`) is a one-to-one correspondence: every choice of
 positions on the individual wheels comes from exactly one position of the

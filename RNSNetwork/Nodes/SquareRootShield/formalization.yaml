@@ -12,11 +12,13 @@ node:
   description: >-
     A number is prime exactly when no prime at or below the square root of the
     ceiling divides it.
+  key_step: "A number that is not prime has a factor no bigger than its own square root, and the smallest factor of that factor is a prime that is just as small (Nat.prime_def_le_sqrt and Nat.minFac)."
 
 conclusions:
   - id: square_root_shield
     declaration: RNS.SquareRootShield.square_root_shield
     summary: "Below a ceiling, a number is prime exactly when no smaller prime at or below the square root of the ceiling divides it."
+    plain: "Up to any ceiling you pick, a number is prime exactly when none of the primes up to the square root of the ceiling divides it (other than the number itself)."
     imports: []           # rests on no other node
     imports_status: none  # basis: Mathlib's Nat.prime_def_le_sqrt
     justifications:
@@ -40,3 +42,9 @@ sources:
     authors: ["Geoffrey Fischer"]
     type: "lean-file"
     relationship: formalizes
+
+# How the node was found and built (seeded from the commit log, 2026-12-12;
+# add changes of approach and dead ends by hand).
+history:
+  - date: "2026-11-03"
+    note: "Foundation nodes: CRT, SquareRootShield, Admissibility"

@@ -11,11 +11,13 @@ node:
   title: how many primes one column can hold in a window
   improves: "BrunTitchmarshPNT bounds the primes of a short window; this node carries the bound to one column of the 6n±1 wheel."
   description: "Each column, 6n-1 or 6n+1, holds at most about the window's length over the logarithm of five sixths of that length primes in any window, uniformly in where the window sits (Brun-Titchmarsh with modulus 6, constant 2 of Montgomery and Vaughan). A first, weaker form follows at once from the window bound for all primes. As proved, differs from the plan: only the first, weaker form is proved: the primes of one column in a window are among the window's primes, so PNT+'s window bound (twice the length over the logarithm of the sieve level, plus an error) bounds each column. The sharper bound for one column (about the length over the logarithm of five sixths of it, a Selberg sieve for the modulus 6) is not proved and stays planned. The column is any remainder on division by 6, not only 5 and 1; Wheel6 is not used, so the planned arrow from it is not drawn."
+  key_step: "A column's primes are some of the window's primes, so the window bound from BrunTitchmarshPNT applies to them directly."
   improves: The window bound counts both columns together; this halves it per column.
 conclusions:
 - id: column_window_le_all
   declaration: RNS.RailBrunTitchmarsh.column_window_le_all
   summary: "The primes of one column in a window are at most all the primes of the window."
+  plain: "In any window, one column holds no more primes than the whole window does."
   imports: []
   imports_status: none
   justifications:
@@ -28,6 +30,7 @@ conclusions:
 - id: column_window_weak
   declaration: RNS.RailBrunTitchmarsh.column_window_weak
   summary: "The primes of one column in a window of length y number at most 2y / log z + 6z(1 + log z)^3."
+  plain: "For any window length and any cut-off above 1, the primes of one column in the window number at most twice the length over the log of the cut-off, plus an error that depends only on the cut-off."
   imports:
   - BrunTitchmarshPNT.v1.primes_between_le
   imports_status: identified
@@ -58,3 +61,11 @@ related:
   note: which gaps each column allows
 - node: DirichletColumns
   note: "the same two progressions modulo 6: each column holds infinitely many primes, the lower-bound side of this node's upper bound"
+
+# How the node was found and built (seeded from the commit log, 2026-12-12;
+# add changes of approach and dead ends by hand).
+history:
+  - date: "2026-11-08"
+    note: "Plan 19 nodes from Ford's sieve notes, Ch. 1-4"
+  - date: "2026-11-09"
+    note: "Next five: SieveDataLimits, PolynomialPatterns, BrunTitchmarshPNT + RailBrunTitchmarsh, BrunHooley, MaierMatrix (draft)"

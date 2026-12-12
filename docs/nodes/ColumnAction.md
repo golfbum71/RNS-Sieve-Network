@@ -6,6 +6,8 @@
 
 Multiplying by a prime keeps the 6n-1 and 6n+1 columns in place if the prime leaves remainder 1 on division by 6, and swaps them if it leaves remainder 5. The lemma behind every column form in the network. Proved directly from remainders; ColumnStructure's columns_multiply says the same for column entries.
 
+**Key step:** The remainder of a product on division by 6 is the product of the remainders (Nat.mul_mod); then 1 × anything stays put and 5 × 1 = 5, 5 × 5 = 25, which leaves 1.
+
 ## Published sources
 
 Published work this node rests on or relates to; each entry says how.
@@ -23,10 +25,16 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="column_action"></a>
 ### `column_action`
 
+**In plain words:** Multiplying a number by something one above a multiple of 6 leaves it in the same column; multiplying by something one below a multiple of 6 moves it to the other column (6n+1 to 6n−1 and back).
+
 Multiplying by a number leaving remainder 1 on division by 6 keeps the column; by one leaving remainder 5, swaps the 6n+1 and 6n-1 columns.
 
 ```lean
-/-- **How a wheel moves the columns.** For a multiplier `p` and any number
+/-- In plain words: Multiplying a number by something one above a multiple of 6 leaves it in the
+same column; multiplying by something one below a multiple of 6 moves it to the other column
+(6n+1 to 6n−1 and back).
+
+**How a wheel moves the columns.** For a multiplier `p` and any number
 `n`: if `p` leaves remainder 1 on division by 6, then `p * n` leaves the same
 remainder as `n`; if `p` leaves remainder 5, then `p * n` lands in the 6n-1
 column when `n` is in the 6n+1 column, and in the 6n+1 column when `n` is in
@@ -40,6 +48,12 @@ def column_action : Prop :=
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.ColumnAction.column_action_holds` in [`RNSSolutions/ColumnAction.lean`](../../RNSSolutions/ColumnAction.lean)
+
+## History
+
+How this node was found and built, including changes of approach that the final proof does not show.
+
+- 2026-11-05: Add Sawtooth, SurvivorSymmetry, ColumnAction, SpreadBounds (interval), TwinShare
 
 ## Files
 

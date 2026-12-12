@@ -33,14 +33,21 @@ Proof: `RNSSolutions/TraversalOrder.lean`. Metadata: `formalization.yaml`.
 
 namespace RNS.TraversalOrder
 
-/-- **Stride.** Reading the rotating wheel `p` at the survivor rungs
+/-- In plain words: Reading a rotating wheel at evenly spaced rungs, each step up the ladder moves
+the reading on the wheel forward by the same fixed amount (the spacing's remainder on that
+wheel).
+
+**Stride.** Reading the rotating wheel `p` at the survivor rungs
 `base + j * step`, one rung up advances the reading by the fixed amount
 `step % p`. -/
 def traversal_stride : Prop :=
   ∀ (p base step j : Nat),
     (base + (j + 1) * step) % p = ((base + j * step) % p + step % p) % p
 
-/-- **Monotone rungs.** With a positive spacing, the survivor rungs climb by a
+/-- In plain words: With a positive spacing, each rung is bigger than the one before by exactly the
+spacing, so climbing the ladder means going up in size.
+
+**Monotone rungs.** With a positive spacing, the survivor rungs climb by a
 fixed `step` in size as the rung index climbs, so rung order is size order and
 walking the index downward decreases the value. -/
 def traversal_monotone : Prop :=
@@ -48,14 +55,21 @@ def traversal_monotone : Prop :=
     base + j * step < base + (j + 1) * step ∧
       (base + (j + 1) * step) - (base + j * step) = step
 
-/-- **Covers.** When the spacing shares no factor with the rotating wheel, one
+/-- In plain words: On a prime wheel, if the spacing is not a multiple of the wheel, one full turn
+of the ladder lands on every position of the wheel exactly once.
+
+**Covers.** When the spacing shares no factor with the rotating wheel, one
 full turn lands on every reading exactly once: the reading map on the wheel's
 cycle is a bijection. -/
 def traversal_covers : Prop :=
   ∀ (p : Nat), p.Prime → ∀ (base step : ZMod p), step ≠ 0 →
     Function.Bijective (fun j : ZMod p => base + step * j)
 
-/-- **Winding number.** The stride has a multiplicative inverse on the wheel:
+/-- In plain words: On a prime wheel, a spacing that is not a multiple of the wheel can be undone:
+some number of steps lands exactly one position further on (the winding number of the star
+polygon).
+
+**Winding number.** The stride has a multiplicative inverse on the wheel:
 the number of rungs one notch of the wheel jumps — the winding number `y` of
 the star polygon `{p / y}`. -/
 def traversal_winding : Prop :=

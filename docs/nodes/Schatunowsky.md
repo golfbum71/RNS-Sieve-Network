@@ -8,6 +8,8 @@ Treat a number as a cycle; its survivors are the numbers below it sharing no fac
 
 **What it adds:** BonseCeiling shows the ceiling sits inside one cycle from four wheels on; this node turns that into a classification, using the ceiling to force the wheels and Bonse to cap the number.
 
+**Key step:** ceiling_forces_wheels_holds: if a small prime p did not divide N, then p × p would be below N, share no factor with N, and not be prime. So N must be a multiple of all those primes, and Bonse's inequality makes that product too big past 30.
+
 ## Published sources
 
 Published work this node rests on or relates to; each entry says how.
@@ -21,10 +23,15 @@ Published work this node rests on or relates to; each entry says how.
 <a id="ceiling_forces_wheels"></a>
 ### `ceiling_forces_wheels`
 
+**In plain words:** If every number below N that shares no factor with N is prime, then every prime whose square is below N must divide N.
+
 If every survivor of a number is prime, every prime whose square lies below the number divides it.
 
 ```lean
-/-- **The ceiling forces the wheels.** If every survivor of `N` is prime, then
+/-- In plain words: If every number below N that shares no factor with N is prime, then every prime
+whose square is below N must divide N.
+
+**The ceiling forces the wheels.** If every survivor of `N` is prime, then
 every prime `p` whose square lies below `N` divides `N`. -/
 def ceiling_forces_wheels : Prop :=
   ∀ N p : Nat, survivors_all_prime N → p.Prime → p * p < N → p ∣ N
@@ -41,10 +48,14 @@ def ceiling_forces_wheels : Prop :=
 <a id="thirty_survivors_all_prime"></a>
 ### `thirty_survivors_all_prime`
 
+**In plain words:** Every number below 30 that shares no factor with 30, other than 1, is prime.
+
 Every survivor of 30 other than 1 is prime.
 
 ```lean
-/-- **30 has the property**: every survivor of 30 other than 1 is prime. -/
+/-- In plain words: Every number below 30 that shares no factor with 30, other than 1, is prime.
+
+**30 has the property**: every survivor of 30 other than 1 is prime. -/
 def thirty_survivors_all_prime : Prop :=
   survivors_all_prime 30
 ```
@@ -60,10 +71,15 @@ def thirty_survivors_all_prime : Prop :=
 <a id="schatunowsky_bound"></a>
 ### `schatunowsky_bound`
 
+**In plain words:** 30 is the biggest number for which every smaller number sharing no factor with it (other than 1) is prime (Schatunowsky's theorem).
+
 A number whose survivors are all prime is at most 30 (Schatunowsky's theorem).
 
 ```lean
-/-- **Schatunowsky's theorem (1893).** A number whose survivors are all prime is
+/-- In plain words: 30 is the biggest number for which every smaller number sharing no factor with
+it (other than 1) is prime (Schatunowsky's theorem).
+
+**Schatunowsky's theorem (1893).** A number whose survivors are all prime is
 at most 30. -/
 def schatunowsky_bound : Prop :=
   ∀ N : Nat, survivors_all_prime N → N ≤ 30
@@ -76,6 +92,14 @@ def schatunowsky_bound : Prop :=
 **Rests on:** [`BonseCeiling.ceiling_inside_cycle`](BonseCeiling.md#ceiling_inside_cycle)
 
 **Proof:** `RNS.Schatunowsky.schatunowsky_bound_step` in [`RNSSolutions/Schatunowsky.lean`](../../RNSSolutions/Schatunowsky.lean); joined to its inputs in [`RNSSolutions/Assemble.lean`](../../RNSSolutions/Assemble.lean)
+
+## History
+
+How this node was found and built, including changes of approach that the final proof does not show.
+
+- 2026-11-05: Draft Schatunowsky: 30 is the largest number whose survivors are all prime
+- 2026-11-05: Schatunowsky: rule out non-survivors before deciding primality
+- 2026-11-05: Record Schatunowsky as built clean (2026-11-05)
 
 ## Files
 

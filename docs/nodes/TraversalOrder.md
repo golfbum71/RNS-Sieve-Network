@@ -6,6 +6,8 @@
 
 With every wheel frozen but one, the surviving positions are evenly spaced, a fixed step apart, where the step is the product of the frozen wheels (UniformSubdivision counts this set). Numbering survivors by size, rung j at base plus j times step, the rotating wheel's reading advances by a fixed step-mod-the-wheel per rung, while the rungs climb by a fixed step in size, so one fixed backward rotation walks the survivors from largest to smallest. When the step shares no factor with the wheel (it is a product of other wheels, so it never does), one full turn lands on every reading exactly once, a single closed cycle, the star polygon on the wheel, whose winding number is the inverse of the stride. The visiting-order sawtooth, distinct from this network's Sawtooth node (Legendre's survivor-count-minus-share). Original to this network; the three-gap structure of the run lengths is noted as motivation but not formalized here.
 
+**Key step:** traversal_covers_holds: on a prime wheel the positions form a field, so "start plus spacing times step number" never repeats itself, and a map from a finite set to itself that never repeats hits everything.
+
 ## Published sources
 
 Published work this node rests on or relates to; each entry says how.
@@ -25,10 +27,16 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="traversal_stride"></a>
 ### `traversal_stride`
 
+**In plain words:** Reading a rotating wheel at evenly spaced rungs, each step up the ladder moves the reading on the wheel forward by the same fixed amount (the spacing's remainder on that wheel).
+
 Reading the rotating wheel at the survivor rungs base plus j times step, one rung up advances the reading by the fixed amount step-mod-the-wheel.
 
 ```lean
-/-- **Stride.** Reading the rotating wheel `p` at the survivor rungs
+/-- In plain words: Reading a rotating wheel at evenly spaced rungs, each step up the ladder moves
+the reading on the wheel forward by the same fixed amount (the spacing's remainder on that
+wheel).
+
+**Stride.** Reading the rotating wheel `p` at the survivor rungs
 `base + j * step`, one rung up advances the reading by the fixed amount
 `step % p`. -/
 def traversal_stride : Prop :=
@@ -43,10 +51,15 @@ def traversal_stride : Prop :=
 <a id="traversal_monotone"></a>
 ### `traversal_monotone`
 
+**In plain words:** With a positive spacing, each rung is bigger than the one before by exactly the spacing, so climbing the ladder means going up in size.
+
 With positive spacing the rungs rise by a fixed step in size as the index rises, so rung order is size order and walking the index down decreases the value.
 
 ```lean
-/-- **Monotone rungs.** With a positive spacing, the survivor rungs climb by a
+/-- In plain words: With a positive spacing, each rung is bigger than the one before by exactly the
+spacing, so climbing the ladder means going up in size.
+
+**Monotone rungs.** With a positive spacing, the survivor rungs climb by a
 fixed `step` in size as the rung index climbs, so rung order is size order and
 walking the index downward decreases the value. -/
 def traversal_monotone : Prop :=
@@ -62,10 +75,15 @@ def traversal_monotone : Prop :=
 <a id="traversal_covers"></a>
 ### `traversal_covers`
 
+**In plain words:** On a prime wheel, if the spacing is not a multiple of the wheel, one full turn of the ladder lands on every position of the wheel exactly once.
+
 When the spacing shares no factor with the rotating wheel, one full turn lands on every reading exactly once: the reading map on the wheel's cycle is a bijection.
 
 ```lean
-/-- **Covers.** When the spacing shares no factor with the rotating wheel, one
+/-- In plain words: On a prime wheel, if the spacing is not a multiple of the wheel, one full turn
+of the ladder lands on every position of the wheel exactly once.
+
+**Covers.** When the spacing shares no factor with the rotating wheel, one
 full turn lands on every reading exactly once: the reading map on the wheel's
 cycle is a bijection. -/
 def traversal_covers : Prop :=
@@ -80,10 +98,16 @@ def traversal_covers : Prop :=
 <a id="traversal_winding"></a>
 ### `traversal_winding`
 
+**In plain words:** On a prime wheel, a spacing that is not a multiple of the wheel can be undone: some number of steps lands exactly one position further on (the winding number of the star polygon).
+
 The stride has a multiplicative inverse on the wheel, the number of rungs one notch jumps, the winding number of the star polygon.
 
 ```lean
-/-- **Winding number.** The stride has a multiplicative inverse on the wheel:
+/-- In plain words: On a prime wheel, a spacing that is not a multiple of the wheel can be undone:
+some number of steps lands exactly one position further on (the winding number of the star
+polygon).
+
+**Winding number.** The stride has a multiplicative inverse on the wheel:
 the number of rungs one notch of the wheel jumps — the winding number `y` of
 the star polygon `{p / y}`. -/
 def traversal_winding : Prop :=
@@ -94,6 +118,17 @@ def traversal_winding : Prop :=
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.TraversalOrder.traversal_winding_holds` in [`RNSSolutions/TraversalOrder.lean`](../../RNSSolutions/TraversalOrder.lean)
+
+## History
+
+How this node was found and built, including changes of approach that the final proof does not show.
+
+- 2026-12-08: TraversalOrder: single-wheel visiting order, stride/monotone/covers/winding (draft)
+- 2026-12-08: TraversalOrder: register the Fact prime instance for covers and winding, fixes from the first build
+- 2026-12-08: TraversalOrder: take p.Prime explicitly and register with Fact.mk, fixes the field instance
+- 2026-12-08: TraversalOrder: prove covers via Equiv.mulLeft₀ and infer the winding inverse, fixes the instance clashes
+- 2026-12-08: TraversalOrder: import Mathlib so the ZMod field instance is in scope for covers and winding
+- 2026-12-08: TraversalOrder: built clean (standard axioms); node list, graph, wheel site and family regenerated
 
 ## Files
 

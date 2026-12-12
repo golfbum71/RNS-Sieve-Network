@@ -26,25 +26,36 @@ namespace RNS.SelbergBound
 
 open BoundingSieve
 
-/-- The node's bounding sum is PrimeNumberTheoremAnd's `selbergBoundingSum`. -/
+/-- **Routine.**
+
+The node's bounding sum is PrimeNumberTheoremAnd's `selbergBoundingSum`. -/
 private theorem bounding_sum_eq (s : SelbergSieve) :
     bounding_sum s = SelbergSieve.selbergBoundingSum s := by
+  -- Write out the node's bounding sum.
   unfold bounding_sum
+  -- Write out theirs; both are sums over the same divisors.
   rw [SelbergSieve.selbergBoundingSum]
+  -- Compare them term by term.
   refine Finset.sum_congr rfl (fun l _ => ?_)
+  -- The Selberg terms in the two libraries are the same.
   have hg : s.toBoundingSieve.selbergTerms l =
       SelbergSieve.selbergTerms s.toBoundingSieve l := by
     simp only [BoundingSieve.selbergTerms_apply, SelbergSieve.selbergTerms_apply, one_div]
   rw [hg]
+  -- Whatever form is left matches by definition or after a cast of powers.
   first | done | rfl | simp only [Nat.cast_pow]
 
+/-- The claim `bounding_sum_pos`, from PrimeNumberTheoremAnd's `selbergBoundingSum_pos`. -/
 theorem bounding_sum_pos_holds : bounding_sum_pos := by
   intro s
+  -- Switch to their bounding sum, which they prove positive.
   rw [bounding_sum_eq]
   exact s.selbergBoundingSum_pos
 
+/-- The claim `selberg_bound`, from PrimeNumberTheoremAnd's `selberg_bound_simple`. -/
 theorem selberg_bound_holds : selberg_bound := by
   intro s
+  -- Switch to their bounding sum; the bound is then theirs word for word.
   rw [bounding_sum_eq]
   exact s.selberg_bound_simple
 

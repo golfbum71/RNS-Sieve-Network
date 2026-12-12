@@ -6,6 +6,8 @@
 
 A product of two numbers from the 6n-1 column lands in the 6n+1 column, and so on for all four combinations; each prime above 3 hits the 6n-1 column at exactly one position per cycle; every number in the 6n-1 column has a prime factor from that same column.
 
+**Key step:** minus_factor_aux: if all prime factors of a 6n−1 number were 6n+1 primes, their product would leave remainder 1 on division by 6, not 5.
+
 ## Published sources
 
 Published work this node rests on or relates to; each entry says how.
@@ -18,10 +20,15 @@ Published work this node rests on or relates to; each entry says how.
 <a id="columns_multiply"></a>
 ### `columns_multiply`
 
+**In plain words:** Multiplying two numbers from the 6n−1 column gives a 6n+1 number; mixing the columns gives a 6n−1 number; two 6n+1 numbers give a 6n+1 number.
+
 How the 6n-1 and 6n+1 columns multiply into each other.
 
 ```lean
-/-- **How the columns multiply.** (6n-1)·(6n-1) lands in 6n+1; (6n-1)·(6n+1)
+/-- In plain words: Multiplying two numbers from the 6n−1 column gives a 6n+1 number; mixing the
+columns gives a 6n−1 number; two 6n+1 numbers give a 6n+1 number.
+
+**How the columns multiply.** (6n-1)·(6n-1) lands in 6n+1; (6n-1)·(6n+1)
 and (6n+1)·(6n-1) land in 6n-1; (6n+1)·(6n+1) lands in 6n+1. -/
 def columns_multiply : Prop :=
   ∀ a b : Nat,
@@ -43,10 +50,15 @@ def columns_multiply : Prop :=
 <a id="col_minus_periodicity"></a>
 ### `col_minus_periodicity`
 
+**In plain words:** Each prime other than 2 and 3 divides the 6n−1 column at exactly one position in every stretch of that prime's length.
+
 Each prime other than 2 and 3 divides the 6n-1 column at exactly one position per cycle.
 
 ```lean
-/-- **Each prime hits the 6n-1 column once per cycle.** For a prime other than
+/-- In plain words: Each prime other than 2 and 3 divides the 6n−1 column at exactly one position in
+every stretch of that prime's length.
+
+**Each prime hits the 6n-1 column once per cycle.** For a prime other than
 2 and 3 there is exactly one position, below the prime, at which it divides
 the 6n-1 column: it divides the entry at a position exactly when that
 position leaves this remainder on division by the prime. -/
@@ -66,10 +78,15 @@ def col_minus_periodicity : Prop :=
 <a id="col_minus_has_minus_prime_factor"></a>
 ### `col_minus_has_minus_prime_factor`
 
+**In plain words:** Every number in the 6n−1 column has at least one prime factor that is itself in the 6n−1 column.
+
 Every 6n-1 number has a 6n-1 prime factor.
 
 ```lean
-/-- **Every 6n-1 number has a 6n-1 prime factor.** -/
+/-- In plain words: Every number in the 6n−1 column has at least one prime factor that is itself in
+the 6n−1 column.
+
+**Every 6n-1 number has a 6n-1 prime factor.** -/
 def col_minus_has_minus_prime_factor : Prop :=
   ∀ n : Nat, ∃ p, p.Prime ∧ p ∣ col_minus n ∧ p % 6 = 5
 ```
@@ -85,10 +102,15 @@ def col_minus_has_minus_prime_factor : Prop :=
 <a id="col_minus_composite_has_proper_minus_factor"></a>
 ### `col_minus_composite_has_proper_minus_factor`
 
+**In plain words:** A composite number in the 6n−1 column has a smaller prime factor in the 6n−1 column.
+
 A composite 6n-1 number has a smaller 6n-1 prime factor.
 
 ```lean
-/-- **A composite 6n-1 number has a smaller 6n-1 prime factor.** -/
+/-- In plain words: A composite number in the 6n−1 column has a smaller prime factor in the 6n−1
+column.
+
+**A composite 6n-1 number has a smaller 6n-1 prime factor.** -/
 def col_minus_composite_has_proper_minus_factor : Prop :=
   ∀ n : Nat, ¬ (col_minus n).Prime →
     ∃ p, p.Prime ∧ p ∣ col_minus n ∧ p % 6 = 5 ∧ p < col_minus n

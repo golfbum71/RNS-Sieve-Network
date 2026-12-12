@@ -17,11 +17,13 @@ node:
     and their least common multiple divides the product of the speeds. Rosenfeld 2025, Lemma 4. The general
     form of the even/odd pulse. Uses only the vocabulary of PileUpLock (no claim of it), so no arrow is
     drawn. Times are fractions, as in PileUpLock.
+  key_step: "small_divisor_time_works_holds: at time 1/j a runner whose speed is not a multiple of j sits at a nonzero fraction r/j of the track, which is at least 1/j from the start in both directions."
 conclusions:
 - id: small_divisor_time_works
   declaration: RNS.SmallDivisorPulse.small_divisor_time_works
   summary: If a number from 2 up to the number of runners divides none of the speeds, the time one over
     that number is lonely for the runner standing still.
+  plain: "If some number from 2 up to the number of runners divides none of the speeds, then at the time one over that number every moving runner is far enough from the runner standing still."
   imports: []
   imports_status: none
   justifications:
@@ -36,6 +38,7 @@ conclusions:
   declaration: RNS.SmallDivisorPulse.counterexample_lcm_dvd_product
   summary: If the runner standing still is never lonely, the least common multiple of 2 up to the number
     of runners divides the product of the speeds.
+  plain: "If the runner standing still is never lonely, then every number from 2 up to the number of runners must divide the product of the speeds, and so does their least common multiple."
   imports:
   - SmallDivisorPulse.v1.small_divisor_time_works
   imports_status: identified
@@ -56,3 +59,13 @@ sources:
 related:
 - node: PileUpLock
   note: the same pulse idea, with the target moving and the pack held at the start
+
+# How the node was found and built (seeded from the commit log, 2026-12-12;
+# add changes of approach and dead ends by hand).
+history:
+  - date: "2026-11-23"
+    note: "Lonely Runner family: five planned nodes (PileUpLock, SmallDivisorPulse, TeamShift, ResidueReduction, LonelyRecords) with sources; node list and graph"
+  - date: "2026-11-23"
+    note: "PileUpLock, SmallDivisorPulse, TeamShift: statements and proofs (draft)"
+  - date: "2026-11-23"
+    note: "PileUpLock, SmallDivisorPulse, TeamShift: built clean (standard axioms); metadata, node list and graph"

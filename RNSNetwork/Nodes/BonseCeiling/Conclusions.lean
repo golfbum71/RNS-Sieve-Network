@@ -23,7 +23,10 @@ Proof: `RNSSolutions/BonseCeiling.lean`. Metadata: `formalization.yaml`.
 
 namespace RNS.BonseCeiling
 
-/-- **The ceiling lies inside one combined cycle.** For every prime `p` from
+/-- In plain words: For every prime from 11 on, its square is smaller than the product of all the
+primes below it (Bonse's inequality).
+
+**The ceiling lies inside one combined cycle.** For every prime `p` from
 11 on, the square of `p` (the ceiling of the wheels below `p`) is smaller
 than the product of the wheels below `p` (their combined cycle). -/
 def ceiling_inside_cycle : Prop :=

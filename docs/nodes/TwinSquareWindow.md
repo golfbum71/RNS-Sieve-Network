@@ -8,6 +8,8 @@ Freeze the wheels up to a prime p and let q be the next prime. Between p and q²
 
 **What it adds:** SquareRootShield certifies one number at a time; this node turns it into the window where the frozen wheels alone decide primality, and states the twin prime conjecture as a statement about that window.
 
+**Key step:** open_below_next_square_step: below the next prime's square, any composite number would have a prime factor below that next prime, so at most the current prime; a number avoiding all of those must be prime (SquareRootShield).
+
 ## Published sources
 
 Published work this node rests on or relates to; each entry says how.
@@ -29,10 +31,15 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="open_below_next_square"></a>
 ### `open_below_next_square`
 
+**In plain words:** Between a prime and the square of the next prime, any number that no prime up to the first prime divides is itself prime.
+
 A number above p and below the next prime's square, open on every wheel up to p, is prime.
 
 ```lean
-/-- **Open below the next square means prime.** If `q` is the next prime after
+/-- In plain words: Between a prime and the square of the next prime, any number that no prime up to
+the first prime divides is itself prime.
+
+**Open below the next square means prime.** If `q` is the next prime after
 `p`, a number from 2 up, above `p` and below `q²`, open on every wheel up to
 `p`, is prime. -/
 def open_below_next_square : Prop :=
@@ -52,10 +59,16 @@ def open_below_next_square : Prop :=
 <a id="twin_window_iff"></a>
 ### `twin_window_iff`
 
+**In plain words:** There are infinitely many twin primes exactly when, however far out you go, some prime has a twin pair between itself and the square of the next prime, with neither member divisible by any prime up to it.
+
 The twin prime conjecture holds exactly when, beyond every bound, some prime p has an open twin pair between p and the next prime's square.
 
 ```lean
-/-- **Twin primes as open pairs in the window.** The twin prime conjecture
+/-- In plain words: There are infinitely many twin primes exactly when, however far out you go, some
+prime has a twin pair between itself and the square of the next prime, with neither member
+divisible by any prime up to it.
+
+**Twin primes as open pairs in the window.** The twin prime conjecture
 holds exactly when, beyond every bound, some prime `p` has an open twin pair
 between `p` and the next prime's square. -/
 def twin_window_iff : Prop :=
@@ -86,6 +99,14 @@ claimed. -/
 def twin_prime_conjecture : Prop :=
   ∀ N : Nat, ∃ t : Nat, N ≤ t ∧ t.Prime ∧ (t + 2).Prime
 ```
+
+## History
+
+How this node was found and built, including changes of approach that the final proof does not show.
+
+- 2026-12-10: TwinSquareWindow: twin prime conjecture as open pairs below the next prime's square, from SquareRootShield (draft)
+- 2026-12-10: TwinSquareWindow: case split and the window predicate, fixes from the first build
+- 2026-12-10: TwinSquareWindow: built clean (standard axioms); node list, graph and wheel site regenerated
 
 ## Files
 

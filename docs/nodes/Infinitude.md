@@ -6,6 +6,8 @@
 
 Euclid's argument using the combined cycle plus one; and a counting argument showing a fixed finite set of wheels cannot build enough square-free parts for every number.
 
+**Key step:** euclid_primes_unbounded_holds: the combined cycle plus one leaves remainder 1 on every wheel, so its smallest prime factor is a new prime past the limit. The second proof counts: every number is a square times a square-free part, and with finitely many primes there are too few such pairs.
+
 ## Published sources
 
 Published work this node rests on or relates to; each entry says how.
@@ -24,10 +26,15 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="euclid_primes_unbounded"></a>
 ### `euclid_primes_unbounded`
 
+**In plain words:** However big a number you pick, there is a prime at least that big (Euclid: multiply all the wheels below it and add one).
+
 Above every bound there is a prime (Euclid, via the combined cycle plus one).
 
 ```lean
-/-- **Euclid, via the combined cycle.** Above every bound there is a prime:
+/-- In plain words: However big a number you pick, there is a prime at least that big (Euclid:
+multiply all the wheels below it and add one).
+
+**Euclid, via the combined cycle.** Above every bound there is a prime:
 the combined cycle of all primes below the bound, plus one, has a prime
 factor that cannot be below the bound. -/
 def euclid_primes_unbounded : Prop :=
@@ -41,10 +48,15 @@ def euclid_primes_unbounded : Prop :=
 <a id="squarefree_counting_no_finite_supply"></a>
 ### `squarefree_counting_no_finite_supply`
 
+**In plain words:** No number has all the primes below it; if it did, there would not be enough ways to build the numbers up to a big enough ceiling.
+
 No bound has all primes below it (square-free counting).
 
 ```lean
-/-- **No finite supply of wheels, by counting.** For no bound are all primes
+/-- In plain words: No number has all the primes below it; if it did, there would not be enough ways
+to build the numbers up to a big enough ceiling.
+
+**No finite supply of wheels, by counting.** For no bound are all primes
 below it: if they were, every number would be a square times a divisor of the
 fixed combined cycle, and there are too few such pairs to cover every number
 up to a large enough ceiling. -/

@@ -6,6 +6,8 @@
 
 A list of speeds is good at a denominator when some time with that denominator is lonely. A good time with one denominator is also good with any multiple of it (stretch the numerator by the same factor), and whether a list is good depends only on the speeds' remainders. So a list whose remainders were good at a smaller cycle never needs checking at a larger cycle built on it (bad_lists_lift); a list whose all-but-one share a factor with the smaller cycle still shares it with the larger one (proper_lifts). This is the same climb as rotating one more wheel into the combined cycle. Trakulthongchai 2026, Definition 6 and Lemma 7: the sieve on the modulus that took the record to nine and ten runners. Uses only the vocabulary of PileUpLock.
 
+**Key step:** far_scale_holds: multiplying both the number of parts and the position by the same positive number multiplies every distance by it, so "far" is unchanged; everything else is bookkeeping on top.
+
 ## Published sources
 
 Published work this node rests on or relates to; each entry says how.
@@ -24,10 +26,15 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="far_scale"></a>
 ### `far_scale`
 
+**In plain words:** Cutting a lap into more parts (c times as many) and moving c times as far lands you in the same place, so being far from the start is unchanged.
+
 The point c times y of a lap cut into c times d parts is the same place as the point y of a lap cut into d parts.
 
 ```lean
-/-- **Stretching the cycle.** The point `c * y` of a lap of `c * d` parts is the
+/-- In plain words: Cutting a lap into more parts (c times as many) and moving c times as far lands
+you in the same place, so being far from the start is unchanged.
+
+**Stretching the cycle.** The point `c * y` of a lap of `c * d` parts is the
 same place as the point `y` of a lap of `d` parts. -/
 def far_scale : Prop :=
   ∀ (n d c : ℕ) (y : ℤ), 0 < c → (far n (c * d) ((c : ℤ) * y) ↔ far n d y)
@@ -44,10 +51,15 @@ def far_scale : Prop :=
 <a id="good_lifts"></a>
 ### `good_lifts`
 
+**In plain words:** If a list of speeds has a lonely time when the lap is cut into some number of parts, it still has one when the lap is cut into any multiple of that number.
+
 A list good at a denominator is good at every multiple of it.
 
 ```lean
-/-- **Good at a cycle, good at every multiple.** -/
+/-- In plain words: If a list of speeds has a lonely time when the lap is cut into some number of
+parts, it still has one when the lap is cut into any multiple of that number.
+
+**Good at a cycle, good at every multiple.** -/
 def good_lifts : Prop :=
   ∀ (n d d' : ℕ) (R : Multiset ℤ), 0 < d' → d ∣ d' → good_at n d R → good_at n d' R
 ```
@@ -63,10 +75,15 @@ def good_lifts : Prop :=
 <a id="good_residues"></a>
 ### `good_residues`
 
+**In plain words:** Whether a list of speeds has a lonely time for a given number of parts depends only on each speed's remainder for that number.
+
 Whether a list is good at a denominator depends only on the speeds' remainders for it.
 
 ```lean
-/-- **Only remainders matter for being good.** -/
+/-- In plain words: Whether a list of speeds has a lonely time for a given number of parts depends
+only on each speed's remainder for that number.
+
+**Only remainders matter for being good.** -/
 def good_residues : Prop :=
   ∀ (n d : ℕ) (R : Multiset ℤ), good_at n d (R.map (fun r => r % (d : ℤ))) ↔ good_at n d R
 ```
@@ -82,10 +99,15 @@ def good_residues : Prop :=
 <a id="bad_lists_lift"></a>
 ### `bad_lists_lift`
 
+**In plain words:** If the speeds' remainders for one cycle have a lonely time, then their remainders for any multiple of that cycle have one too (Trakulthongchai's Lemma 7).
+
 If a list's remainders for a cycle are good, so are its remainders for every multiple of that cycle (Trakulthongchai's Lemma 7).
 
 ```lean
-/-- **Bad lists at a larger cycle lie over bad lists at the smaller.** If the
+/-- In plain words: If the speeds' remainders for one cycle have a lonely time, then their
+remainders for any multiple of that cycle have one too (Trakulthongchai's Lemma 7).
+
+**Bad lists at a larger cycle lie over bad lists at the smaller.** If the
 remainders of a list for the cycle `d` are good, so are its remainders for any
 multiple `d'` of `d`. -/
 def bad_lists_lift : Prop :=
@@ -104,10 +126,15 @@ def bad_lists_lift : Prop :=
 <a id="proper_lifts"></a>
 ### `proper_lifts`
 
+**In plain words:** If a number shares a factor with a cycle length, it shares a factor with every multiple of that length.
+
 A number sharing a factor with a cycle shares one with every multiple of the cycle.
 
 ```lean
-/-- **A shared factor with the cycle carries up.** If a number shares a factor
+/-- In plain words: If a number shares a factor with a cycle length, it shares a factor with every
+multiple of that length.
+
+**A shared factor with the cycle carries up.** If a number shares a factor
 with the cycle `d`, it shares one with every multiple of `d`. -/
 def proper_lifts : Prop :=
   ∀ (A : ℤ) (d d' : ℕ), d ∣ d' → Int.gcd A d ≠ 1 → Int.gcd A d' ≠ 1
@@ -116,6 +143,13 @@ def proper_lifts : Prop :=
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.ModulusLift.proper_lifts_holds` in [`RNSSolutions/ModulusLift.lean`](../../RNSSolutions/ModulusLift.lean)
+
+## History
+
+How this node was found and built, including changes of approach that the final proof does not show.
+
+- 2026-11-23: ModulusLift, FieldSizeTimes: statements and proofs (draft); LonelyConnections, JacobsthalTightness planned (cited) with links to the Jacobsthal nodes
+- 2026-11-23: ModulusLift, FieldSizeTimes: built clean (standard axioms); node list and graph with LonelyConnections, JacobsthalTightness
 
 ## Used by
 

@@ -8,6 +8,8 @@ Each column, 6n-1 or 6n+1, holds at most about the window's length over the loga
 
 **What it adds:** The window bound counts both columns together; this halves it per column.
 
+**Key step:** A column's primes are some of the window's primes, so the window bound from BrunTitchmarshPNT applies to them directly.
+
 ## Published sources
 
 Published work this node rests on or relates to; each entry says how.
@@ -27,10 +29,14 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="column_window_le_all"></a>
 ### `column_window_le_all`
 
+**In plain words:** In any window, one column holds no more primes than the whole window does.
+
 The primes of one column in a window are at most all the primes of the window.
 
 ```lean
-/-- **A column holds at most the window's primes.** -/
+/-- In plain words: In any window, one column holds no more primes than the whole window does.
+
+**A column holds at most the window's primes.** -/
 def column_window_le_all : Prop :=
   ∀ (r : ℕ) (a b : ℝ), column_primes_between r a b ≤ RNS.BrunTitchmarshPNT.primesBetween a b
 ```
@@ -47,10 +53,16 @@ def column_window_le_all : Prop :=
 <a id="column_window_weak"></a>
 ### `column_window_weak`
 
+**In plain words:** For any window length and any cut-off above 1, the primes of one column in the window number at most twice the length over the log of the cut-off, plus an error that depends only on the cut-off.
+
 The primes of one column in a window of length y number at most 2y / log z + 6z(1 + log z)^3.
 
 ```lean
-/-- **The first bound for one column.** For a window of length `y > 0`
+/-- In plain words: For any window length and any cut-off above 1, the primes of one column in the
+window number at most twice the length over the log of the cut-off, plus an error that depends
+only on the cut-off.
+
+**The first bound for one column.** For a window of length `y > 0`
 starting at `x > 0` and any sieve level `z > 1`, the primes of one column in
 the window are at most twice `y` over the logarithm of `z`, plus `6 z` times
 `(1 + log z)` cubed. -/
@@ -66,6 +78,13 @@ def column_window_weak : Prop :=
 **Rests on:** [`BrunTitchmarshPNT.primes_between_le`](BrunTitchmarshPNT.md#primes_between_le)
 
 **Proof:** `RNS.RailBrunTitchmarsh.column_window_weak_step` in [`RNSSolutions/RailBrunTitchmarsh.lean`](../../RNSSolutions/RailBrunTitchmarsh.lean)
+
+## History
+
+How this node was found and built, including changes of approach that the final proof does not show.
+
+- 2026-11-08: Plan 19 nodes from Ford's sieve notes, Ch. 1-4
+- 2026-11-09: Next five: SieveDataLimits, PolynomialPatterns, BrunTitchmarshPNT + RailBrunTitchmarsh, BrunHooley, MaierMatrix (draft)
 
 ## Files
 

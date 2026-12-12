@@ -17,11 +17,13 @@ node:
     that is a multiple of 6 keeps both primes in the same column. One claim is
     refuted rather than proved: the number between two primes six apart is not
     always composite (5, 7, 11 is a counterexample).
+  key_step: "Wheel6 puts every prime above 3 at remainder 1 or 5 on division by 6; each claim is that fact applied to both primes, plus the arithmetic of remainders."
 
 conclusions:
   - id: twin_prime_mod_six
     declaration: RNS.GapTracks.twin_prime_mod_six
     summary: "Twin primes above 3 start in the 6n-1 column."
+    plain: "Every pair of twin primes above 3 starts one below a multiple of 6 (like 5 and 7, 11 and 13)."
     imports: 
       - Wheel6.v1.prime_gt_three_is_candidate
     imports_status: identified
@@ -39,6 +41,7 @@ conclusions:
   - id: cousin_prime_mod_six
     declaration: RNS.GapTracks.cousin_prime_mod_six
     summary: "Cousin primes above 3 start in the 6n+1 column."
+    plain: "Every pair of primes four apart, above 3, starts one above a multiple of 6 (like 7 and 11, 13 and 17)."
     imports: 
       - Wheel6.v1.prime_gt_three_is_candidate
     imports_status: identified
@@ -56,6 +59,7 @@ conclusions:
   - id: sexy_prime_same_track
     declaration: RNS.GapTracks.sexy_prime_same_track
     summary: "Adding 6 never changes the column."
+    plain: "Adding 6 to a number never changes its remainder on division by 6, so it stays in the same column."
     imports: []
     imports_status: none
     justifications:
@@ -70,6 +74,7 @@ conclusions:
   - id: sexy_middle_not_always_blocked
     declaration: RNS.GapTracks.sexy_middle_not_always_blocked
     summary: "Refuted: the wheel number between primes six apart is not always composite."
+    plain: "It is false that the number halfway between two primes six apart is always composite: 5 and 11 have 7 in the middle."
     imports: []
     imports_status: none
     justifications:
@@ -84,6 +89,7 @@ conclusions:
   - id: prime_gap_forbidden_four_from_six_minus_one
     declaration: RNS.GapTracks.prime_gap_forbidden_four_from_six_minus_one
     summary: "From the 6n-1 column, no prime gap leaves remainder 4 on division by 6."
+    plain: "Starting from a prime one below a multiple of 6, the gap to any later prime never leaves remainder 4 on division by 6."
     imports: 
       - Wheel6.v1.prime_gt_three_is_candidate
     imports_status: identified
@@ -101,6 +107,7 @@ conclusions:
   - id: prime_gap_forbidden_two_from_six_plus_one
     declaration: RNS.GapTracks.prime_gap_forbidden_two_from_six_plus_one
     summary: "From the 6n+1 column, no prime gap leaves remainder 2 on division by 6."
+    plain: "Starting from a prime one above a multiple of 6, the gap to any later prime never leaves remainder 2 on division by 6."
     imports: 
       - Wheel6.v1.prime_gt_three_is_candidate
     imports_status: identified
@@ -118,6 +125,7 @@ conclusions:
   - id: prime_gap_same_track_of_six_dvd
     declaration: RNS.GapTracks.prime_gap_same_track_of_six_dvd
     summary: "A prime gap that is a multiple of 6 keeps both primes in the same column."
+    plain: "If the gap between two primes above 3 is a multiple of 6, both primes are in the same column."
     imports: 
       - Wheel6.v1.prime_gt_three_is_candidate
     imports_status: identified

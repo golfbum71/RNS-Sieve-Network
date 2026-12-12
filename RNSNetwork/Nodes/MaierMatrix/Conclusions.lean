@@ -37,7 +37,10 @@ node. Metadata: `formalization.yaml`.
 
 namespace RNS.MaierMatrix
 
-/-- **The double count.** Over the rows `r` and the columns `c` (the
+/-- In plain words: In Maier's table of numbers, counting the primes row by row gives the same total
+as counting them column by column.
+
+**The double count.** Over the rows `r` and the columns `c` (the
 survivors of the wheels `W` from 1 to `U`), the prime entries `r P + c`
 (`P` the product of the wheels) counted by rows equal those counted by
 columns. -/
@@ -46,7 +49,11 @@ def maier_column_identity : Prop :=
     ∑ r ∈ rows, ((survivors_upto W U).filter (fun c => (r * W.prod id + c).Prime)).card =
       ∑ c ∈ survivors_upto W U, (rows.filter (fun r => (r * W.prod id + c).Prime)).card
 
-/-- **A row counts the primes of its window.** For prime wheels `W` with
+/-- In plain words: In any row from the first on, the primes in the row are exactly all the primes
+in that row's window, because the sieved-out positions are multiples of a small prime and so
+cannot be prime there.
+
+**A row counts the primes of its window.** For prime wheels `W` with
 product `P` and a row number `r` of at least 1, the prime entries of row `r`
 are as many as the primes from `r P + 1` to `r P + U`. -/
 def maier_row_count : Prop :=
@@ -58,7 +65,11 @@ def maier_row_count : Prop :=
 noncomputable def primes_in_window (x : ℕ) (A : ℝ) : ℕ :=
   ((Finset.Ioc x (x + ⌊Real.log x ^ A⌋₊)).filter Nat.Prime).card
 
-/-- **Maier's theorem** (Maier 1985; cited). For every power `A` above 1 there
+/-- In plain words: For any window length a little bigger than the log of the starting point, there
+are windows holding noticeably more primes than expected and windows holding noticeably fewer,
+infinitely often (cited).
+
+**Maier's theorem** (Maier 1985; cited). For every power `A` above 1 there
 is a margin `δ > 0` such that, beyond every point, some window of length
 `(log x) ^ A` holds at least `1 + δ` times `(log x) ^ (A - 1)` primes, and
 some holds at most `1 - δ` times that. -/

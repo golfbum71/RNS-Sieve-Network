@@ -32,16 +32,24 @@ up to `N - 1` that shares no factor with `N` is prime. -/
 def survivors_all_prime (N : Nat) : Prop :=
   ∀ m : Nat, 1 < m → m < N → Nat.gcd m N = 1 → m.Prime
 
-/-- **The ceiling forces the wheels.** If every survivor of `N` is prime, then
+/-- In plain words: If every number below N that shares no factor with N is prime, then every prime
+whose square is below N must divide N.
+
+**The ceiling forces the wheels.** If every survivor of `N` is prime, then
 every prime `p` whose square lies below `N` divides `N`. -/
 def ceiling_forces_wheels : Prop :=
   ∀ N p : Nat, survivors_all_prime N → p.Prime → p * p < N → p ∣ N
 
-/-- **30 has the property**: every survivor of 30 other than 1 is prime. -/
+/-- In plain words: Every number below 30 that shares no factor with 30, other than 1, is prime.
+
+**30 has the property**: every survivor of 30 other than 1 is prime. -/
 def thirty_survivors_all_prime : Prop :=
   survivors_all_prime 30
 
-/-- **Schatunowsky's theorem (1893).** A number whose survivors are all prime is
+/-- In plain words: 30 is the biggest number for which every smaller number sharing no factor with
+it (other than 1) is prime (Schatunowsky's theorem).
+
+**Schatunowsky's theorem (1893).** A number whose survivors are all prime is
 at most 30. -/
 def schatunowsky_bound : Prop :=
   ∀ N : Nat, survivors_all_prime N → N ≤ 30

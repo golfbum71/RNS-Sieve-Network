@@ -30,14 +30,22 @@ namespace RNS.SmallDivisorPulse
 
 open RNS.PileUpLock
 
-/-- **One over a small number works when it divides no speed.** If `j` is from
+/-- In plain words: If some number from 2 up to the number of runners divides none of the speeds,
+then at the time one over that number every moving runner is far enough from the runner standing
+still.
+
+**One over a small number works when it divides no speed.** If `j` is from
 2 up to the number of runners and divides none of the speeds, the time `1 / j`
 is lonely for the runner standing still. -/
 def small_divisor_time_works : Prop :=
   ∀ (S : Finset ℤ) (j : ℕ), 2 ≤ j → j ≤ S.card + 1 → (∀ v ∈ S, ¬ (j : ℤ) ∣ v) →
     lonely_at S j 1
 
-/-- **The small numbers divide the product of a counterexample's speeds.** If
+/-- In plain words: If the runner standing still is never lonely, then every number from 2 up to the
+number of runners must divide the product of the speeds, and so does their least common
+multiple.
+
+**The small numbers divide the product of a counterexample's speeds.** If
 the runner standing still never has a lonely moment, the least common multiple
 of 2 up to the number of runners divides the product of the speeds. -/
 def counterexample_lcm_dvd_product : Prop :=

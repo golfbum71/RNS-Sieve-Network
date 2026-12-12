@@ -23,10 +23,15 @@ Proof: `RNSSolutions/BirchTateRational.lean`. Metadata: `formalization.yaml`.
 
 namespace RNS.BirchTateRational
 
-/-- **ζ(−1) = −1/12.** -/
+/-- In plain words: The Riemann zeta function, extended to the input −1, gives exactly −1/12.
+
+**ζ(−1) = −1/12.** -/
 def zeta_neg_one : Prop := riemannZeta (-1) = -1 / 12
 
-/-- **w₂ times ζ(−1) is −2.** There is a largest cycle length on which every
+/-- In plain words: The biggest cycle length on which every open position squares to 1 is 24, and 24
+times the zeta value at −1 is exactly −2.
+
+**w₂ times ζ(−1) is −2.** There is a largest cycle length on which every
 open position squares to 1; it is 24, and it times ζ(−1) is −2. -/
 def w2_times_zeta : Prop :=
   ∃ m : ℕ, m ≠ 0 ∧ (∀ u : (ZMod m)ˣ, u ^ 2 = 1) ∧

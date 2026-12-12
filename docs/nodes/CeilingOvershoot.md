@@ -8,6 +8,8 @@ With the wheels up to the square root of x, the survivors below x are 1 and the 
 
 **What it adds:** ShieldCertificates shows that below the ceiling the survivors are exactly the primes; this node shows that the wheel product does not count them correctly, overshooting by the factor twice e to the minus Euler's constant.
 
+**Key step:** Mertens' third theorem gives the survivor share at the square root as about e^(−γ) over log √x = 2e^(−γ)/log x, and the prime number theorem gives the prime count as about x/log x; dividing, the logs cancel.
+
 ## Published sources
 
 Published work this node rests on or relates to; each entry says how.
@@ -28,10 +30,16 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="ceiling_overshoot"></a>
 ### `ceiling_overshoot`
 
+**In plain words:** Sieving with all the primes up to the square root of a point leaves about 12% more survivors than there are primes: the ratio tends to twice e to the minus Euler's constant, about 1.123.
+
 With the wheels up to the square root, x times the survivor share over the prime count tends to twice e to the minus Euler's constant.
 
 ```lean
-/-- **The overshoot at the ceiling.** With the wheels up to the square root of
+/-- In plain words: Sieving with all the primes up to the square root of a point leaves about 12%
+more survivors than there are primes: the ratio tends to twice e to the minus Euler's constant,
+about 1.123.
+
+**The overshoot at the ceiling.** With the wheels up to the square root of
 `x`, the survivor share times `x`, divided by the number of primes up to `x`,
 tends to twice e to the minus Euler's constant. -/
 def ceiling_overshoot : Prop :=
@@ -47,6 +55,13 @@ def ceiling_overshoot : Prop :=
 **Rests on:** [`MertensThird.mertens_third`](MertensThird.md#mertens_third), [`PrimeNumberTheorem.prime_number_theorem`](PrimeNumberTheorem.md#prime_number_theorem)
 
 **Proof:** `RNS.CeilingOvershoot.ceiling_overshoot_step` in [`RNSSolutions/CeilingOvershoot.lean`](../../RNSSolutions/CeilingOvershoot.lean)
+
+## History
+
+How this node was found and built, including changes of approach that the final proof does not show.
+
+- 2026-11-06: MertensThird, PrimeNumberTheorem stated; CeilingOvershoot step (draft)
+- 2026-11-06: MertensThird, CeilingOvershoot: built clean; docs and graph
 
 ## Files
 

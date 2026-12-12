@@ -8,6 +8,8 @@ Turn each wheel to a position chosen uniformly at random, independently. The cha
 
 **What it adds:** SurvivorCount counts the surviving positions of the cycle; this node reads that count as a probability: each setting of the wheels is one shift of the cycle (CRT), so the survival chance under random rotations is the pattern's survivor share.
 
+**Key step:** The survivor count multiplies over the wheels (SurvivorCount), so dividing by the cycle length, which also multiplies, gives a product of per-wheel shares.
+
 ## Published sources
 
 Published work this node rests on or relates to; each entry says how.
@@ -28,10 +30,15 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="rotation_is_shift"></a>
 ### `rotation_is_shift`
 
+**In plain words:** Picking one position on each wheel up to the limit, in any way you like, always picks out exactly one position of the combined cycle.
+
 Every choice of one position per active wheel is exactly one position of the combined cycle.
 
 ```lean
-/-- **A setting of the wheels is a shift of the cycle.** For every choice of
+/-- In plain words: Picking one position on each wheel up to the limit, in any way you like, always
+picks out exactly one position of the combined cycle.
+
+**A setting of the wheels is a shift of the cycle.** For every choice of
 a position on each active wheel there is exactly one position of the combined
 cycle reading as that choice. -/
 def rotation_is_shift : Prop :=
@@ -52,10 +59,15 @@ def rotation_is_shift : Prop :=
 <a id="random_rotation_survival"></a>
 ### `random_rotation_survival`
 
+**In plain words:** The share of the combined cycle where a pattern you choose survives every wheel is the product, over the wheels, of the share of each wheel's positions the pattern leaves free.
+
 Under random rotations the chance that a pattern survives is the product over the wheels of one minus w over the wheel size.
 
 ```lean
-/-- **The survival chance under random rotations.** The shifts of the cycle
+/-- In plain words: The share of the combined cycle where a pattern you choose survives every wheel
+is the product, over the wheels, of the share of each wheel's positions the pattern leaves free.
+
+**The survival chance under random rotations.** The shifts of the cycle
 under which every member of the pattern `T` survives every active wheel, as a
 share of the cycle length, equal the product over the active wheels of one
 minus `w T q` over `q`. -/
@@ -75,6 +87,13 @@ def random_rotation_survival : Prop :=
 **Rests on:** [`SurvivorCount.general_survivor_count`](SurvivorCount.md#general_survivor_count)
 
 **Proof:** `RNS.RandomRotation.random_rotation_survival_step` in [`RNSSolutions/RandomRotation.lean`](../../RNSSolutions/RandomRotation.lean)
+
+## History
+
+How this node was found and built, including changes of approach that the final proof does not show.
+
+- 2026-11-08: Plan 11 nodes from Ford Ch. 5-9 and other sieve lecture notes
+- 2026-11-08: RandomRotation: wheel settings are cycle shifts; random-rotation survival share (draft)
 
 ## Files
 

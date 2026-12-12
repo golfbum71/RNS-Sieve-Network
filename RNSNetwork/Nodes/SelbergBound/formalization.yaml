@@ -17,10 +17,12 @@ node:
     the wheel product up to the level, 3 to the number of prime factors of d times the size of the error
     at d. The proof is Arend Mellendijk's from PrimeNumberTheoremAnd, ported here and checked by this
     repository's build.
+  key_step: "Both claims are PrimeNumberTheoremAnd's Selberg sieve results; the only work is showing the node's bounding sum is the same as theirs (bounding_sum_eq)."
 conclusions:
 - id: bounding_sum_pos
   declaration: RNS.SelbergBound.bounding_sum_pos
   summary: Selberg's bounding sum is positive.
+  plain: "For any sieve set up in Selberg's way, his bounding sum is a positive number."
   imports: []
   imports_status: none
   justifications:
@@ -37,6 +39,7 @@ conclusions:
   declaration: RNS.SelbergBound.selberg_bound
   summary: The sifted sum is at most X over Selberg's bounding sum plus the sum over divisors d up to
     the level of 3 to the number of prime factors of d times the error at d.
+  plain: "For any sieve set up in Selberg's way, the number of survivors is at most the total size divided by Selberg's bounding sum, plus an error collected from the divisors up to the level you set."
   imports: []
   imports_status: none
   justifications:
@@ -67,3 +70,17 @@ related:
   note: applies this bound to the twin columns with the wheels from 5 up
 - node: BrunTitchmarshPNT
   note: PrimeNumberTheoremAnd's Brun-Titchmarsh bound rests on the same Selberg sieve
+
+# How the node was found and built (seeded from the commit log, 2026-12-12;
+# add changes of approach and dead ends by hand).
+history:
+  - date: "2026-11-09"
+    note: "SelbergBound: port Mellendijk's Selberg bound from PNT+; claims and bridge (draft)"
+  - date: "2026-11-09"
+    note: "SelbergBound: bridge step closes by rewriting"
+  - date: "2026-11-09"
+    note: "SelbergBound: bridge step by simp"
+  - date: "2026-11-09"
+    note: "SelbergBound: bridge closes after the rewrite"
+  - date: "2026-11-09"
+    note: "SelbergBound: built clean (standard axioms); node list and graph"

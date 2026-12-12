@@ -13,11 +13,13 @@ node:
     of it contains that wheel''s prime, so it occurs only finitely often. Corollary: the prime-gap
     block 2, 4, 2, 4, 2 occurs only at 5, 7, 11, 13, 17, 19. Proved directly from the definition
     of w; Admissibility''s claims are not needed.'
+  key_step: "inadmissible_occurrence_contains_prime_holds: when the pattern fills the wheel, one member lands on the position that is a multiple of the prime, and a prime that is a multiple of p is p itself."
 conclusions:
 - id: inadmissible_occurrence_contains_prime
   declaration: RNS.InadmissibleOccurrences.inadmissible_occurrence_contains_prime
   summary: If a pattern covers every position on a prime's wheel, every all-prime occurrence has
     that prime as a member.
+  plain: "If a pattern fills every position of some prime's wheel, then any place where the whole pattern is prime must have that prime itself as one of its members."
   imports: []
   imports_status: none
   justifications:
@@ -31,6 +33,7 @@ conclusions:
 - id: gap_block_24242_unique
   declaration: RNS.InadmissibleOccurrences.gap_block_24242_unique
   summary: The numbers at offsets 0, 2, 6, 8, 12, 14 are all prime only from the start 5.
+  plain: "The only place where six numbers spaced by gaps 2, 4, 2, 4, 2 are all prime is starting from 5 (5, 7, 11, 13, 17, 19)."
   imports: []
   imports_status: none
   justifications:
@@ -48,3 +51,9 @@ sources:
 related:
 - node: Admissibility
   note: "the other side of the same definition: there the patterns that pass every wheel, here the ones that fail one; proved directly from w, so Admissibility's claims are not needed"
+
+# How the node was found and built (seeded from the commit log, 2026-12-12;
+# add changes of approach and dead ends by hand).
+history:
+  - date: "2026-11-05"
+    note: "Fix casts and a deprecated name; add column imbalance, LehmerExcess, InadmissibleOccurrences, ShareBounds"

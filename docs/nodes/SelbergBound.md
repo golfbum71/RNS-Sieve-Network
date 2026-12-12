@@ -8,6 +8,8 @@ For a sieve problem in Mathlib's form (weighted finite set, wheel product, multi
 
 **What it adds:** Mathlib sets up the Selberg sieve and diagonalises its main term but stops before the bound; this node completes it, so the twin columns can be bounded with the conjectured order.
 
+**Key step:** Both claims are PrimeNumberTheoremAnd's Selberg sieve results; the only work is showing the node's bounding sum is the same as theirs (bounding_sum_eq).
+
 ## Published sources
 
 Published work this node rests on or relates to; each entry says how.
@@ -29,10 +31,14 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="bounding_sum_pos"></a>
 ### `bounding_sum_pos`
 
+**In plain words:** For any sieve set up in Selberg's way, his bounding sum is a positive number.
+
 Selberg's bounding sum is positive.
 
 ```lean
-/-- **The bounding sum is positive** (the term `l = 1` is there). -/
+/-- In plain words: For any sieve set up in Selberg's way, his bounding sum is a positive number.
+
+**The bounding sum is positive** (the term `l = 1` is there). -/
 def bounding_sum_pos : Prop :=
   ∀ s : SelbergSieve, 0 < bounding_sum s
 ```
@@ -48,10 +54,16 @@ def bounding_sum_pos : Prop :=
 <a id="selberg_bound"></a>
 ### `selberg_bound`
 
+**In plain words:** For any sieve set up in Selberg's way, the number of survivors is at most the total size divided by Selberg's bounding sum, plus an error collected from the divisors up to the level you set.
+
 The sifted sum is at most X over Selberg's bounding sum plus the sum over divisors d up to the level of 3 to the number of prime factors of d times the error at d.
 
 ```lean
-/-- **Selberg's upper bound sieve.** The sifted sum is at most the total mass
+/-- In plain words: For any sieve set up in Selberg's way, the number of survivors is at most the
+total size divided by Selberg's bounding sum, plus an error collected from the divisors up to
+the level you set.
+
+**Selberg's upper bound sieve.** The sifted sum is at most the total mass
 over the bounding sum, plus, over the divisors `d` of the wheel product up to
 the level, 3 to the number of prime factors of `d` times the size of the error
 at `d`. -/
@@ -73,6 +85,16 @@ def selberg_bound : Prop :=
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.SelbergBound.selberg_bound_holds` in [`RNSSolutions/SelbergBound.lean`](../../RNSSolutions/SelbergBound.lean)
+
+## History
+
+How this node was found and built, including changes of approach that the final proof does not show.
+
+- 2026-11-09: SelbergBound: port Mellendijk's Selberg bound from PNT+; claims and bridge (draft)
+- 2026-11-09: SelbergBound: bridge step closes by rewriting
+- 2026-11-09: SelbergBound: bridge step by simp
+- 2026-11-09: SelbergBound: bridge closes after the rewrite
+- 2026-11-09: SelbergBound: built clean (standard axioms); node list and graph
 
 ## Used by
 

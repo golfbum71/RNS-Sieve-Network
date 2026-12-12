@@ -17,11 +17,13 @@ node:
     twice e to the minus Euler's constant, about 1.1229. The classical demonstration that sieve error
     terms do not vanish once the wheels reach the square root. Numerically the ratio climbs slowly (0.91
     at a thousand, 1.05 at ten million).
+  key_step: "Mertens' third theorem gives the survivor share at the square root as about e^(−γ) over log √x = 2e^(−γ)/log x, and the prime number theorem gives the prime count as about x/log x; dividing, the logs cancel."
 conclusions:
 - id: ceiling_overshoot
   declaration: RNS.CeilingOvershoot.ceiling_overshoot
   summary: With the wheels up to the square root, x times the survivor share over the prime count
     tends to twice e to the minus Euler's constant.
+  plain: "Sieving with all the primes up to the square root of a point leaves about 12% more survivors than there are primes: the ratio tends to twice e to the minus Euler's constant, about 1.123."
   imports:
   - MertensThird.v1.mertens_third
   - PrimeNumberTheorem.v1.prime_number_theorem
@@ -50,3 +52,11 @@ related:
   note: "the parity obstruction, the other reason the wheels alone cannot count primes"
 - node: ShieldCertificates
   note: "below the ceiling the survivors are exactly the primes"
+
+# How the node was found and built (seeded from the commit log, 2026-12-12;
+# add changes of approach and dead ends by hand).
+history:
+  - date: "2026-11-06"
+    note: "MertensThird, PrimeNumberTheorem stated; CeilingOvershoot step (draft)"
+  - date: "2026-11-06"
+    note: "MertensThird, CeilingOvershoot: built clean; docs and graph"
