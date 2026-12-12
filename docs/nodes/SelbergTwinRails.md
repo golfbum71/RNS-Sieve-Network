@@ -8,6 +8,8 @@ The wheels from 5 up form a Selberg sieve problem for the twin columns, with eac
 
 **What it adds:** The Brun nodes lose a power of log log N or of log N; this has the right order with an explicit constant.
 
+**Key step:** selberg_twin_bound_step: sieve at level t² with t the eighth root of N; the twin sum is then at least (log N)²/36864 (36864 = 64 × 576), so the main term is at most 36864 N/(log N)², and the error terms add up to a small power of N, leaving room up to 40000.
+
 ## Published sources
 
 Published work this node rests on or relates to; each entry says how.
@@ -29,10 +31,16 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="selberg_twin_columns_bound"></a>
 ### `selberg_twin_columns_bound`
 
+**In plain words:** For any level y ≥ 1, the positions 1 to N that survive every twin wheel from 5 up to the cut-off number at most N over Selberg's twin sum, plus the sum over the divisors d of the wheel product up to y of 6 to the number of prime factors of d.
+
 For any level y at least 1, the survivors of the twin columns (wheels from 5 up) among the positions 1 to N number at most N over Selberg's twin sum plus the sum, over divisors d of the wheel product up to y, of 6 to the number of prime factors of d.
 
 ```lean
-/-- **Selberg's bound for the twin columns.** For any level `y` at least 1, the
+/-- In plain words: For any level y ≥ 1, the positions 1 to N that survive every twin wheel from 5
+up to the cut-off number at most N over Selberg's twin sum, plus the sum over the divisors d of
+the wheel product up to y of 6 to the number of prime factors of d.
+
+**Selberg's bound for the twin columns.** For any level `y` at least 1, the
 survivors of the twin columns among the positions 1 to `N` number at most `N`
 over Selberg's twin sum, plus, over the divisors `d` of the wheel product up to
 the level, 6 to the number of prime factors of `d`. -/
@@ -56,10 +64,16 @@ def selberg_twin_columns_bound : Prop :=
 <a id="twin_selberg_sum_lower"></a>
 ### `twin_selberg_sum_lower`
 
+**In plain words:** When the level y is at least 6⁴ and below the square of the cut-off, Selberg's twin sum is at least (log y − 4 log 6)²/576: it grows like (log y)², as in Ford's Theorem 4.4, with a crude constant.
+
 When the level y is at least 6^4 and below the square of the cut-off, Selberg's twin sum is at least (log y - 4 log 6)^2 / 576, the order log^2 y of Ford's Theorem 4.4 with a crude constant.
 
 ```lean
-/-- **The twin sum grows like log² of the level.** When the level `y` is at
+/-- In plain words: When the level y is at least 6⁴ and below the square of the cut-off, Selberg's
+twin sum is at least (log y − 4 log 6)²/576: it grows like (log y)², as in Ford's Theorem 4.4,
+with a crude constant.
+
+**The twin sum grows like log² of the level.** When the level `y` is at
 least 6⁴ and below the square of the cut-off `z`, Selberg's twin sum is at
 least (log y − 4 log 6)² / 576. -/
 def twin_selberg_sum_lower : Prop :=
@@ -78,10 +92,15 @@ def twin_selberg_sum_lower : Prop :=
 <a id="selberg_twin_bound"></a>
 ### `selberg_twin_bound`
 
+**In plain words:** From N = 5184⁸ on, the twin prime pairs up to N number at most 40000 × N/(log N)²: the right order (Brun's method gives only N/(log N)^(3/2)), with a crude constant.
+
 From N at least 5184^8 on, the twin prime pairs up to N number at most 40000 N / log^2 N (level t^2, cut-off t^2 + 1, t the eighth root of N rounded down). The right order, against Brun's N / log^(3/2) N; the constant is crude.
 
 ```lean
-/-- **Selberg's bound for twin primes.** From `N` at least 5184⁸ on, the twin
+/-- In plain words: From N = 5184⁸ on, the twin prime pairs up to N number at most 40000 × N/(log
+N)²: the right order (Brun's method gives only N/(log N)^(3/2)), with a crude constant.
+
+**Selberg's bound for twin primes.** From `N` at least 5184⁸ on, the twin
 prime pairs whose smaller member is at most `N` number at most
 40000 N / log² N. -/
 def selberg_twin_bound : Prop :=
@@ -100,10 +119,16 @@ def selberg_twin_bound : Prop :=
 <a id="selberg_gap_bound"></a>
 ### `selberg_gap_bound`
 
+**In plain words:** For any gap h above 0 and N from 5184⁸ on, the prime pairs up to N with difference h number at most 40000 × (the product over primes p ≥ 5 dividing h of p/(p − 2)) × N/(log N)².
+
 For a gap h > 0 and N at least 5184^8, the prime pairs up to N at gap h number at most 40000 times the product, over the primes p from 5 up dividing h, of p/(p - 2), times N / log^2 N.
 
 ```lean
-/-- **Selberg's bound at any gap.** For a gap `h > 0` and `N` at least 5184⁸,
+/-- In plain words: For any gap h above 0 and N from 5184⁸ on, the prime pairs up to N with
+difference h number at most 40000 × (the product over primes p ≥ 5 dividing h of p/(p − 2)) ×
+N/(log N)².
+
+**Selberg's bound at any gap.** For a gap `h > 0` and `N` at least 5184⁸,
 the prime pairs up to `N` at gap `h` number at most
 40000 · `pair_factor h` · N / log² N. -/
 def selberg_gap_bound : Prop :=
@@ -123,10 +148,15 @@ def selberg_gap_bound : Prop :=
 <a id="selberg_goldbach_bound"></a>
 ### `selberg_goldbach_bound`
 
+**In plain words:** For N from 5184⁸ on, the ways of writing N as a sum of two primes number at most 40000 × (the product over primes p ≥ 5 dividing N of p/(p − 2)) × N/(log N)².
+
 For N at least 5184^8, the ways of writing N as a sum of two primes number at most 40000 times the product, over the primes p from 5 up dividing N, of p/(p - 2), times N / log^2 N.
 
 ```lean
-/-- **Selberg's bound for Goldbach pairs.** For `N` at least 5184⁸, the ways of
+/-- In plain words: For N from 5184⁸ on, the ways of writing N as a sum of two primes number at most
+40000 × (the product over primes p ≥ 5 dividing N of p/(p − 2)) × N/(log N)².
+
+**Selberg's bound for Goldbach pairs.** For `N` at least 5184⁸, the ways of
 writing `N` as a sum of two primes number at most
 40000 · `pair_factor N` · N / log² N. -/
 def selberg_goldbach_bound : Prop :=
@@ -142,6 +172,19 @@ def selberg_goldbach_bound : Prop :=
 **Rests on:** [`SelbergBound.selberg_bound`](SelbergBound.md#selberg_bound), [`BrunTwinCount.shift_multiples_count`](BrunTwinCount.md#shift_multiples_count), [`SelbergTwinRails.twin_selberg_sum_lower`](SelbergTwinRails.md#twin_selberg_sum_lower)
 
 **Proof:** `RNS.SelbergTwinRails.selberg_goldbach_bound_step` in [`RNSSolutions/SelbergTwinRails.lean`](../../RNSSolutions/SelbergTwinRails.lean)
+
+## History
+
+How this node was found and built, including changes of approach that the final proof does not show.
+
+- 2026-11-08: Plan 19 nodes from Ford's sieve notes, Ch. 1-4
+- 2026-11-08: Plan 11 nodes from Ford Ch. 5-9 and other sieve lecture notes
+- 2026-11-09: SelbergTwinRails: the twin columns as a Selberg sieve problem (draft)
+- 2026-11-09: SelbergTwinRails: twin primes at most 40000 N / log² N, built clean (standard axioms)
+- 2026-11-09: SelbergTwinRails: prime pairs at any gap and Goldbach pairs (draft); BrunTwinCount: multiples count at any shift
+- 2026-11-09: SelbergTwinRails: gap and Goldbach bounds, fixes from the first build
+- 2026-11-09: SelbergTwinRails: Goldbach halving fix
+- 2026-11-09: SelbergTwinRails: prime pairs at any gap and Goldbach pairs, built clean (standard axioms); BrunTwinCount: multiples count at any shift
 
 ## Used by
 

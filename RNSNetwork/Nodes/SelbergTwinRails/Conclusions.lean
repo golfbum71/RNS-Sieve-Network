@@ -67,7 +67,11 @@ noncomputable def twin_selberg_sum (z : ℕ) (y : ℝ) : ℝ :=
   ∑ l ∈ Nat.divisors (twin_wheel_product z),
     if (l : ℝ) ^ 2 ≤ y then ∏ p ∈ l.primeFactors, (2 : ℝ) / ((p : ℝ) - 2) else 0
 
-/-- **Selberg's bound for the twin columns.** For any level `y` at least 1, the
+/-- In plain words: For any level y ≥ 1, the positions 1 to N that survive every twin wheel from 5
+up to the cut-off number at most N over Selberg's twin sum, plus the sum over the divisors d of
+the wheel product up to y of 6 to the number of prime factors of d.
+
+**Selberg's bound for the twin columns.** For any level `y` at least 1, the
 survivors of the twin columns among the positions 1 to `N` number at most `N`
 over Selberg's twin sum, plus, over the divisors `d` of the wheel product up to
 the level, 6 to the number of prime factors of `d`. -/
@@ -77,14 +81,21 @@ def selberg_twin_columns_bound : Prop :=
       ∑ d ∈ Nat.divisors (twin_wheel_product z),
         if (d : ℝ) ≤ y then (6 : ℝ) ^ ArithmeticFunction.cardDistinctFactors d else 0
 
-/-- **The twin sum grows like log² of the level.** When the level `y` is at
+/-- In plain words: When the level y is at least 6⁴ and below the square of the cut-off, Selberg's
+twin sum is at least (log y − 4 log 6)²/576: it grows like (log y)², as in Ford's Theorem 4.4,
+with a crude constant.
+
+**The twin sum grows like log² of the level.** When the level `y` is at
 least 6⁴ and below the square of the cut-off `z`, Selberg's twin sum is at
 least (log y − 4 log 6)² / 576. -/
 def twin_selberg_sum_lower : Prop :=
   ∀ (z : ℕ) (y : ℝ), (6 : ℝ) ^ 4 ≤ y → y < (z : ℝ) ^ 2 →
     (Real.log y - 4 * Real.log 6) ^ 2 / 576 ≤ twin_selberg_sum z y
 
-/-- **Selberg's bound for twin primes.** From `N` at least 5184⁸ on, the twin
+/-- In plain words: From N = 5184⁸ on, the twin prime pairs up to N number at most 40000 × N/(log
+N)²: the right order (Brun's method gives only N/(log N)^(3/2)), with a crude constant.
+
+**Selberg's bound for twin primes.** From `N` at least 5184⁸ on, the twin
 prime pairs whose smaller member is at most `N` number at most
 40000 N / log² N. -/
 def selberg_twin_bound : Prop :=
@@ -106,14 +117,21 @@ up dividing `h`, of p over (p − 2). -/
 noncomputable def pair_factor (h : ℕ) : ℝ :=
   ∏ p ∈ h.primeFactors.filter (fun p => 5 ≤ p), (p : ℝ) / ((p : ℝ) - 2)
 
-/-- **Selberg's bound at any gap.** For a gap `h > 0` and `N` at least 5184⁸,
+/-- In plain words: For any gap h above 0 and N from 5184⁸ on, the prime pairs up to N with
+difference h number at most 40000 × (the product over primes p ≥ 5 dividing h of p/(p − 2)) ×
+N/(log N)².
+
+**Selberg's bound at any gap.** For a gap `h > 0` and `N` at least 5184⁸,
 the prime pairs up to `N` at gap `h` number at most
 40000 · `pair_factor h` · N / log² N. -/
 def selberg_gap_bound : Prop :=
   ∀ h N : ℕ, 0 < h → (5184 : ℝ) ^ 8 ≤ N →
     (gap_pair_count h N : ℝ) ≤ 40000 * pair_factor h * N / Real.log N ^ 2
 
-/-- **Selberg's bound for Goldbach pairs.** For `N` at least 5184⁸, the ways of
+/-- In plain words: For N from 5184⁸ on, the ways of writing N as a sum of two primes number at most
+40000 × (the product over primes p ≥ 5 dividing N of p/(p − 2)) × N/(log N)².
+
+**Selberg's bound for Goldbach pairs.** For `N` at least 5184⁸, the ways of
 writing `N` as a sum of two primes number at most
 40000 · `pair_factor N` · N / log² N. -/
 def selberg_goldbach_bound : Prop :=

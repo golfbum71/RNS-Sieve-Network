@@ -15,6 +15,7 @@ node:
     four times the twin-prime constant times N over log N squared twin pairs, four times the conjectured
     count. Ford Theorems 4.1 and 4.5. The same argument bounds pairs at any even gap and Goldbach pairs
     by four times their conjectured counts.
+  key_step: "selberg_twin_bound_step: sieve at level t² with t the eighth root of N; the twin sum is then at least (log N)²/36864 (36864 = 64 × 576), so the main term is at most 36864 N/(log N)², and the error terms add up to a small power of N, leaving room up to 40000."
   improves: The Brun nodes lose a power of log log N or of log N; this has the right order with an explicit
     constant.
 conclusions:
@@ -23,6 +24,7 @@ conclusions:
   summary: For any level y at least 1, the survivors of the twin columns (wheels from 5 up) among the
     positions 1 to N number at most N over Selberg's twin sum plus the sum, over divisors d of the wheel
     product up to y, of 6 to the number of prime factors of d.
+  plain: "For any level y ≥ 1, the positions 1 to N that survive every twin wheel from 5 up to the cut-off number at most N over Selberg's twin sum, plus the sum over the divisors d of the wheel product up to y of 6 to the number of prime factors of d."
   imports:
   - SelbergBound.v1.selberg_bound
   - BrunTwinCount.v1.twin_multiples_count
@@ -40,6 +42,7 @@ conclusions:
   declaration: RNS.SelbergTwinRails.twin_selberg_sum_lower
   summary: When the level y is at least 6^4 and below the square of the cut-off, Selberg's twin sum
     is at least (log y - 4 log 6)^2 / 576, the order log^2 y of Ford's Theorem 4.4 with a crude constant.
+  plain: "When the level y is at least 6⁴ and below the square of the cut-off, Selberg's twin sum is at least (log y − 4 log 6)²/576: it grows like (log y)², as in Ford's Theorem 4.4, with a crude constant."
   imports: []           # rests on no other node
   imports_status: none  # basis: Mathlib only
   justifications:
@@ -55,6 +58,7 @@ conclusions:
   summary: From N at least 5184^8 on, the twin prime pairs up to N number at most 40000 N / log^2 N
     (level t^2, cut-off t^2 + 1, t the eighth root of N rounded down). The right order, against
     Brun's N / log^(3/2) N; the constant is crude.
+  plain: "From N = 5184⁸ on, the twin prime pairs up to N number at most 40000 × N/(log N)²: the right order (Brun's method gives only N/(log N)^(3/2)), with a crude constant."
   imports:
   - SelbergTwinRails.v1.selberg_twin_columns_bound
   - SelbergTwinRails.v1.twin_selberg_sum_lower
@@ -72,6 +76,7 @@ conclusions:
   declaration: RNS.SelbergTwinRails.selberg_gap_bound
   summary: For a gap h > 0 and N at least 5184^8, the prime pairs up to N at gap h number at most
     40000 times the product, over the primes p from 5 up dividing h, of p/(p - 2), times N / log^2 N.
+  plain: "For any gap h above 0 and N from 5184⁸ on, the prime pairs up to N with difference h number at most 40000 × (the product over primes p ≥ 5 dividing h of p/(p − 2)) × N/(log N)²."
   imports:
   - SelbergBound.v1.selberg_bound
   - BrunTwinCount.v1.shift_multiples_count
@@ -90,6 +95,7 @@ conclusions:
   declaration: RNS.SelbergTwinRails.selberg_goldbach_bound
   summary: For N at least 5184^8, the ways of writing N as a sum of two primes number at most 40000
     times the product, over the primes p from 5 up dividing N, of p/(p - 2), times N / log^2 N.
+  plain: "For N from 5184⁸ on, the ways of writing N as a sum of two primes number at most 40000 × (the product over primes p ≥ 5 dividing N of p/(p − 2)) × N/(log N)²."
   imports:
   - SelbergBound.v1.selberg_bound
   - BrunTwinCount.v1.shift_multiples_count
@@ -139,3 +145,23 @@ related:
   note: the conjectured count, one quarter of this bound
 - node: BrunSharp
   note: the combinatorial route, weaker by log log N squared
+
+# How the node was found and built (seeded from the commit log, 2026-12-12;
+# add changes of approach and dead ends by hand).
+history:
+  - date: "2026-11-08"
+    note: "Plan 19 nodes from Ford's sieve notes, Ch. 1-4"
+  - date: "2026-11-08"
+    note: "Plan 11 nodes from Ford Ch. 5-9 and other sieve lecture notes"
+  - date: "2026-11-09"
+    note: "SelbergTwinRails: the twin columns as a Selberg sieve problem (draft)"
+  - date: "2026-11-09"
+    note: "SelbergTwinRails: twin primes at most 40000 N / log² N, built clean (standard axioms)"
+  - date: "2026-11-09"
+    note: "SelbergTwinRails: prime pairs at any gap and Goldbach pairs (draft); BrunTwinCount: multiples count at any shift"
+  - date: "2026-11-09"
+    note: "SelbergTwinRails: gap and Goldbach bounds, fixes from the first build"
+  - date: "2026-11-09"
+    note: "SelbergTwinRails: Goldbach halving fix"
+  - date: "2026-11-09"
+    note: "SelbergTwinRails: prime pairs at any gap and Goldbach pairs, built clean (standard axioms); BrunTwinCount: multiples count at any shift"
