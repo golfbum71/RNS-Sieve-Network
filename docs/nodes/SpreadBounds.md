@@ -31,6 +31,10 @@ def interval_spread_bound : Prop :=
       ≤ ((survivors_upto W (y + L)).card : Int) - (survivors_upto W y).card + 2 ^ W.card
 ```
 
+**Terms used:**
+
+- `survivors_upto` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The numbers from 1 to `N` that survive every wheel in `W`: none of the wheel sizes divides them.
+
 **Rests on:** [`Sawtooth.legendre_count`](Sawtooth.md#legendre_count)
 
 **Proof:** `RNS.SpreadBounds.interval_spread_bound_step` in [`RNSSolutions/SpreadBounds.lean`](../../RNSSolutions/SpreadBounds.lean); joined to its inputs in [`RNSSolutions/Assemble.lean`](../../RNSSolutions/Assemble.lean)
@@ -52,6 +56,10 @@ def column_imbalance_bound : Prop :=
       ((column_survivors_upto W 1 x).card : Int)
         ≤ (column_survivors_upto W 5 x).card + 2 ^ (W.card - 2)
 ```
+
+**Terms used:**
+
+- `column_survivors_upto` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The survivors from 1 to `N` in one column: those leaving remainder `r` on division by 6 (5 for the 6n-1 column, 1 for the 6n+1 column).
 
 **Rests on:** [`Sawtooth.column_legendre_count`](Sawtooth.md#column_legendre_count)
 

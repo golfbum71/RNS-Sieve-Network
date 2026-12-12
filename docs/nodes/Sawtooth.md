@@ -30,6 +30,10 @@ def legendre_count : Prop :=
       = ∑ S ∈ W.powerset, (-1 : Int) ^ S.card * ((x / S.prod id : Nat) : Int)
 ```
 
+**Terms used:**
+
+- `survivors_upto` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The numbers from 1 to `N` that survive every wheel in `W`: none of the wheel sizes divides them.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.Sawtooth.legendre_count_holds` in [`RNSSolutions/Sawtooth.lean`](../../RNSSolutions/Sawtooth.lean)
@@ -53,6 +57,10 @@ def sawtooth_identity : Prop :=
       = - ∑ S ∈ W.powerset, (-1 : Int) ^ S.card * ((a * (W \ S).prod id % k : Nat) : Int)
 ```
 
+**Terms used:**
+
+- `survivors_upto` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The numbers from 1 to `N` that survive every wheel in `W`: none of the wheel sizes divides them.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.Sawtooth.sawtooth_identity_holds` in [`RNSSolutions/Sawtooth.lean`](../../RNSSolutions/Sawtooth.lean)
@@ -73,6 +81,10 @@ def even_split_iff_remainders_cancel : Prop :=
         = a * (survivors_upto W (W.prod id)).card
       ↔ ∑ S ∈ W.powerset, (-1 : Int) ^ S.card * ((a * (W \ S).prod id % k : Nat) : Int) = 0)
 ```
+
+**Terms used:**
+
+- `survivors_upto` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The numbers from 1 to `N` that survive every wheel in `W`: none of the wheel sizes divides them.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
@@ -96,6 +108,10 @@ def column_legendre_count : Prop :=
       = ∑ S ∈ ((W.erase 2).erase 3).powerset, (-1 : Int) ^ S.card *
           (((Finset.Icc 1 (x / S.prod id)).filter (fun m => (S.prod id * m) % 6 = r)).card : Int)
 ```
+
+**Terms used:**
+
+- `column_survivors_upto` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The survivors from 1 to `N` in one column: those leaving remainder `r` on division by 6 (5 for the 6n-1 column, 1 for the 6n+1 column).
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 

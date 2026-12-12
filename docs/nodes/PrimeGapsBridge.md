@@ -36,6 +36,11 @@ def admissible_iff_primegaps : Prop :=
   ∀ T : Finset Nat, is_admissible T ↔ primegaps_admissible T
 ```
 
+**Terms used:**
+
+- `is_admissible` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — An offset pattern is admissible when no wheel is completely covered by it: at every prime, at least one position is left open.
+- `primegaps_admissible` (this node) — PrimeGapsLib's `Finset.Admissible`, copied word for word: for every prime `p` there is a residue class `a` that no member of `H` lands in.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.PrimeGapsBridge.admissible_iff_primegaps_holds` in [`RNSSolutions/PrimeGapsBridge.lean`](../../RNSSolutions/PrimeGapsBridge.lean)

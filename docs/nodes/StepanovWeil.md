@@ -39,6 +39,10 @@ def weil_pattern_bound : Prop :=
       ((T.card : ℤ) - 1) ^ 2 * p
 ```
 
+**Terms used:**
+
+- `w` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — How many distinct positions on the wheel of size `p` the offset pattern `T` occupies.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Justification:** cited — A. Weil, Sur les courbes algébriques et les variétés qui s'en déduisent (1948); elementary proof by S. A. Stepanov (1969), in the form of W. M. Schmidt, Equations over Finite Fields (1976), the bound on the character sum of a polynomial with distinct roots, by the degree minus 1 times the square root of the field size. Not proved in Lean.

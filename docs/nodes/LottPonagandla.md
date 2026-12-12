@@ -39,6 +39,10 @@ def lott_ponagandla_statement : Prop :=
         isPrimeInt ((x : Int) + (P j).eval (y : Int) + b)
 ```
 
+**Terms used:**
+
+- `isPrimeInt` (this node) — An integer is prime in the ordinary sense: positive, and its absolute value is a prime number.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Justification:** cited — A. Lott and N. R. Ponagandla, Polynomial progressions in the generalized twin primes, arXiv:2505.17375 (2025, revised 2026), Corollary 1.2. Not proved in Lean.

@@ -29,6 +29,10 @@ def auxiliary_prime_theorem : Prop :=
     x ^ p + y ^ p + z ^ p = 0 → (p : Int) ∣ x * y * z
 ```
 
+**Terms used:**
+
+- `auxiliary_prime` (this node) — An auxiliary prime `q` for the exponent `p`.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.GermainAuxiliary.auxiliary_prime_theorem_holds` in [`RNSSolutions/GermainAuxiliary.lean`](../../RNSSolutions/GermainAuxiliary.lean)
@@ -45,6 +49,10 @@ def sophie_germain_wheel_auxiliary : Prop :=
   ∀ p : Nat, p.Prime → p ≠ 2 → (2 * p + 1).Prime → auxiliary_prime p (2 * p + 1)
 ```
 
+**Terms used:**
+
+- `auxiliary_prime` (this node) — An auxiliary prime `q` for the exponent `p`.
+
 **Rests on:** [`SophieGermainPowers.pth_power_positions`](SophieGermainPowers.md#pth_power_positions)
 
 **Proof:** `RNS.GermainAuxiliary.sophie_germain_wheel_auxiliary_step` in [`RNSSolutions/GermainAuxiliary.lean`](../../RNSSolutions/GermainAuxiliary.lean); joined to its inputs in [`RNSSolutions/Assemble.lean`](../../RNSSolutions/Assemble.lean)
@@ -59,6 +67,10 @@ The wheel of size 29 is auxiliary for 7 (checked position by position).
 def auxiliary_seven : Prop := auxiliary_prime 7 29
 ```
 
+**Terms used:**
+
+- `auxiliary_prime` (this node) — An auxiliary prime `q` for the exponent `p`.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.GermainAuxiliary.auxiliary_seven_holds` in [`RNSSolutions/GermainAuxiliary.lean`](../../RNSSolutions/GermainAuxiliary.lean)
@@ -72,6 +84,10 @@ The wheel of size 53 is auxiliary for 13 (checked position by position).
 /-- **The wheel of size 53 is auxiliary for 13.** -/
 def auxiliary_thirteen : Prop := auxiliary_prime 13 53
 ```
+
+**Terms used:**
+
+- `auxiliary_prime` (this node) — An auxiliary prime `q` for the exponent `p`.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 

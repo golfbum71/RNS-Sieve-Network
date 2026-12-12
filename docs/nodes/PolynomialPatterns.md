@@ -39,6 +39,12 @@ def poly_admissible_iff : Prop :=
       ∀ p : ℕ, p.Prime → p ≤ ∑ f ∈ F, f.natDegree → (poly_blocked F p).card < p)
 ```
 
+**Terms used:**
+
+- `coeffs_coprime` (this node) — No prime divides every coefficient of `f`.
+- `poly_admissible` (this node) — A polynomial pattern is admissible when no prime wheel is fully blocked.
+- `poly_blocked` (this node) — The positions on the wheel of size `p` blocked by the polynomial pattern `F`: the remainders where some polynomial of `F` is divisible by `p`.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.PolynomialPatterns.poly_admissible_iff_holds` in [`RNSSolutions/PolynomialPatterns.lean`](../../RNSSolutions/PolynomialPatterns.lean)
@@ -53,6 +59,10 @@ The square plus one leaves a free position on every prime wheel.
 def sq_add_one_admissible : Prop :=
   poly_admissible {X ^ 2 + 1}
 ```
+
+**Terms used:**
+
+- `poly_admissible` (this node) — A polynomial pattern is admissible when no prime wheel is fully blocked.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
@@ -71,6 +81,11 @@ def landau_of_bateman_horn : Prop :=
   sq_add_one_constant_converges → bateman_horn_sq_add_one →
     Set.Infinite {n : ℕ | (n ^ 2 + 1).Prime}
 ```
+
+**Terms used:**
+
+- `sq_add_one_constant_converges` (this node) — The constant exists and is positive (a theorem, not proved here; a named hypothesis).
+- `bateman_horn_sq_add_one` (this node) — The Bateman–Horn conjecture for the square plus one (open; a named hypothesis).
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 

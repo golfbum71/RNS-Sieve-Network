@@ -36,6 +36,10 @@ def team_shift : Prop :=
     has_lonely_time T → has_lonely_time (insert u T)
 ```
 
+**Terms used:**
+
+- `has_lonely_time` ([`PileUpLock`](PileUpLock.md)) — The runner standing still has some lonely moment at a time that is a fraction.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.TeamShift.team_shift_holds` in [`RNSSolutions/TeamShift.lean`](../../RNSSolutions/TeamShift.lean)
@@ -55,6 +59,11 @@ def team_shift_step : Prop :=
     ∀ (T : Finset ℤ) (u q : ℤ), 0 ∉ T → 2 ≤ T.card → T.card ≤ c → u ∉ T →
       (∀ v ∈ T, q ∣ v) → ¬ q ∣ u → has_lonely_time (insert u T)
 ```
+
+**Terms used:**
+
+- `lonely_runner_upto` ([`PileUpLock`](PileUpLock.md)) — The Lonely Runner Conjecture for fields of up to `c + 1` runners, at times that are fractions: every set of at most `c` distinct nonzero speeds has a lonely moment for the runner standing still.
+- `has_lonely_time` ([`PileUpLock`](PileUpLock.md)) — The runner standing still has some lonely moment at a time that is a fraction.
 
 **Rests on:** [`TeamShift.team_shift`](TeamShift.md#team_shift)
 

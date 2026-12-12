@@ -37,6 +37,12 @@ def pair_factor_le_correction : Prop :=
   ∀ h : ℕ, 0 < h → pair_factor h ≤ odd_divisor_correction h * totient_ratio h
 ```
 
+**Terms used:**
+
+- `pair_factor` ([`SelbergTwinRails`](SelbergTwinRails.md)) — The factor for the wheels dividing `h`: the product, over the primes from 5 up dividing `h`, of p over (p − 2).
+- `odd_divisor_correction` ([`GapConstant`](GapConstant.md)) — The correction for the odd primes dividing `g`: the product of the prime minus one over the prime minus two.
+- `totient_ratio` (this node) — A number over its totient (Euler's phi).
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.GapPairs.pair_factor_le_correction_holds` in [`RNSSolutions/GapPairs.lean`](../../RNSSolutions/GapPairs.lean)
@@ -52,6 +58,11 @@ For a positive number, the correction of GapConstant is at most the square of th
 def correction_le_totient_ratio_sq : Prop :=
   ∀ h : ℕ, 0 < h → odd_divisor_correction h ≤ totient_ratio h ^ 2
 ```
+
+**Terms used:**
+
+- `odd_divisor_correction` ([`GapConstant`](GapConstant.md)) — The correction for the odd primes dividing `g`: the product of the prime minus one over the prime minus two.
+- `totient_ratio` (this node) — A number over its totient (Euler's phi).
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
@@ -72,6 +83,12 @@ def gap_pair_bound : Prop :=
       40000 * (odd_divisor_correction h * totient_ratio h) * N / Real.log N ^ 2
 ```
 
+**Terms used:**
+
+- `gap_pair_count` ([`SelbergTwinRails`](SelbergTwinRails.md)) — The prime pairs up to `N` at gap `h`: the `n` from 1 to `N` with `n` and `n + h` both prime.
+- `odd_divisor_correction` ([`GapConstant`](GapConstant.md)) — The correction for the odd primes dividing `g`: the product of the prime minus one over the prime minus two.
+- `totient_ratio` (this node) — A number over its totient (Euler's phi).
+
 **Rests on:** [`SelbergTwinRails.selberg_gap_bound`](SelbergTwinRails.md#selberg_gap_bound), [`GapPairs.pair_factor_le_correction`](GapPairs.md#pair_factor_le_correction)
 
 **Proof:** `RNS.GapPairs.gap_pair_bound_step` in [`RNSSolutions/GapPairs.lean`](../../RNSSolutions/GapPairs.lean)
@@ -91,6 +108,12 @@ def goldbach_pair_bound : Prop :=
       40000 * (odd_divisor_correction N * totient_ratio N) * N / Real.log N ^ 2
 ```
 
+**Terms used:**
+
+- `goldbach_count` ([`SelbergTwinRails`](SelbergTwinRails.md)) — The Goldbach pairs of `N`: the `n` between 0 and `N` with `n` and `N − n` both prime (each pair counted in both orders).
+- `odd_divisor_correction` ([`GapConstant`](GapConstant.md)) — The correction for the odd primes dividing `g`: the product of the prime minus one over the prime minus two.
+- `totient_ratio` (this node) — A number over its totient (Euler's phi).
+
 **Rests on:** [`SelbergTwinRails.selberg_goldbach_bound`](SelbergTwinRails.md#selberg_goldbach_bound), [`GapPairs.pair_factor_le_correction`](GapPairs.md#pair_factor_le_correction)
 
 **Proof:** `RNS.GapPairs.goldbach_pair_bound_step` in [`RNSSolutions/GapPairs.lean`](../../RNSSolutions/GapPairs.lean)
@@ -108,6 +131,11 @@ def gap_pair_bound_totient : Prop :=
     (gap_pair_count h N : ℝ) ≤ 40000 * totient_ratio h ^ 3 * N / Real.log N ^ 2
 ```
 
+**Terms used:**
+
+- `gap_pair_count` ([`SelbergTwinRails`](SelbergTwinRails.md)) — The prime pairs up to `N` at gap `h`: the `n` from 1 to `N` with `n` and `n + h` both prime.
+- `totient_ratio` (this node) — A number over its totient (Euler's phi).
+
 **Rests on:** [`SelbergTwinRails.selberg_gap_bound`](SelbergTwinRails.md#selberg_gap_bound), [`GapPairs.pair_factor_le_correction`](GapPairs.md#pair_factor_le_correction), [`GapPairs.correction_le_totient_ratio_sq`](GapPairs.md#correction_le_totient_ratio_sq)
 
 **Proof:** `RNS.GapPairs.gap_pair_bound_totient_step` in [`RNSSolutions/GapPairs.lean`](../../RNSSolutions/GapPairs.lean)
@@ -123,6 +151,11 @@ def goldbach_pair_bound_totient : Prop :=
   ∀ N : ℕ, (5184 : ℝ) ^ 8 ≤ N →
     (goldbach_count N : ℝ) ≤ 40000 * totient_ratio N ^ 3 * N / Real.log N ^ 2
 ```
+
+**Terms used:**
+
+- `goldbach_count` ([`SelbergTwinRails`](SelbergTwinRails.md)) — The Goldbach pairs of `N`: the `n` between 0 and `N` with `n` and `N − n` both prime (each pair counted in both orders).
+- `totient_ratio` (this node) — A number over its totient (Euler's phi).
 
 **Rests on:** [`SelbergTwinRails.selberg_goldbach_bound`](SelbergTwinRails.md#selberg_goldbach_bound), [`GapPairs.pair_factor_le_correction`](GapPairs.md#pair_factor_le_correction), [`GapPairs.correction_le_totient_ratio_sq`](GapPairs.md#correction_le_totient_ratio_sq)
 
@@ -143,6 +176,11 @@ def gap_pair_bound_ford : Prop :=
     (gap_pair_count h N : ℝ) ≤ C * odd_divisor_correction h * N / Real.log N ^ 2
 ```
 
+**Terms used:**
+
+- `gap_pair_count` ([`SelbergTwinRails`](SelbergTwinRails.md)) — The prime pairs up to `N` at gap `h`: the `n` from 1 to `N` with `n` and `n + h` both prime.
+- `odd_divisor_correction` ([`GapConstant`](GapConstant.md)) — The correction for the odd primes dividing `g`: the product of the prime minus one over the prime minus two.
+
 **Rests on:** [`PatternUpperBound.pattern_count_le`](PatternUpperBound.md#pattern_count_le), [`BadWheels.blocked_le_card`](BadWheels.md#blocked_le_card), [`BadWheels.blocked_eq_card_iff`](BadWheels.md#blocked_eq_card_iff)
 
 **Proof:** `RNS.GapPairs.gap_pair_bound_ford_step` in [`RNSSolutions/GapPairs.lean`](../../RNSSolutions/GapPairs.lean)
@@ -158,6 +196,11 @@ correction of `GapConstant` is at most twice `h` over its totient. -/
 def correction_le_two_totient_ratio : Prop :=
   ∀ h : ℕ, 0 < h → odd_divisor_correction h ≤ 2 * totient_ratio h
 ```
+
+**Terms used:**
+
+- `odd_divisor_correction` ([`GapConstant`](GapConstant.md)) — The correction for the odd primes dividing `g`: the product of the prime minus one over the prime minus two.
+- `totient_ratio` (this node) — A number over its totient (Euler's phi).
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
@@ -177,6 +220,11 @@ def gap_pair_bound_ford_totient : Prop :=
   ∃ C N₀ : ℝ, ∀ h N : ℕ, 0 < h → N₀ ≤ (N : ℝ) →
     (gap_pair_count h N : ℝ) ≤ C * totient_ratio h * N / Real.log N ^ 2
 ```
+
+**Terms used:**
+
+- `gap_pair_count` ([`SelbergTwinRails`](SelbergTwinRails.md)) — The prime pairs up to `N` at gap `h`: the `n` from 1 to `N` with `n` and `n + h` both prime.
+- `totient_ratio` (this node) — A number over its totient (Euler's phi).
 
 **Rests on:** [`GapPairs.gap_pair_bound_ford`](GapPairs.md#gap_pair_bound_ford), [`GapPairs.correction_le_two_totient_ratio`](GapPairs.md#correction_le_two_totient_ratio)
 

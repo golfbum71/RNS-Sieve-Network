@@ -36,6 +36,10 @@ def shape_realized : Prop :=
     ∀ i : Nat, i < n → (syr^[i] r % 2 = 1 ↔ s i = true)
 ```
 
+**Terms used:**
+
+- `syr` ([`CollatzHub`](CollatzHub.md)) — The step that reads one binary digit: odd `x` to `(3x + 1)/2`, even `x` to `x/2`.
+
 **Rests on:** [`CollatzHub.ending_decides`](CollatzHub.md#ending_decides), [`CollatzHub.fork_rules`](CollatzHub.md#fork_rules)
 
 **Proof:** `RNS.TerrasStoppingTime.shape_realized_step` in [`RNSSolutions/TerrasStoppingTime.lean`](../../RNSSolutions/TerrasStoppingTime.lean); joined to its inputs in [`RNSSolutions/Assemble.lean`](../../RNSSolutions/Assemble.lean)
@@ -54,6 +58,11 @@ def terras_values : Prop :=
   ∀ k : Nat, (∃ x : Nat, IsCoeffStop x k) ↔ TerrasTest k
 ```
 
+**Terms used:**
+
+- `IsCoeffStop` (this node) — `k` is the coefficient stopping time of `x`: after `k` one-digit steps the growth factor `3^(odd steps) / 2^k` is below 1 for the first time (from step 1 on).
+- `TerrasTest` (this node) — Terras's test for a step count `k` (his Theorem 2.1(c)): `k = 1`, or the largest power of 3 not above `2^k` is above `2^(k-1)`.
+
 **Rests on:** [`CollatzHub.ending_decides`](CollatzHub.md#ending_decides), [`CollatzHub.fork_rules`](CollatzHub.md#fork_rules)
 
 **Proof:** `RNS.TerrasStoppingTime.terras_values_step` in [`RNSSolutions/TerrasStoppingTime.lean`](../../RNSSolutions/TerrasStoppingTime.lean); joined to its inputs in [`RNSSolutions/Assemble.lean`](../../RNSSolutions/Assemble.lean)
@@ -71,6 +80,10 @@ def coeff_stop_coset : Prop :=
   ∀ x k q : Nat, IsCoeffStop x k → IsCoeffStop (x + 2 ^ k * q) k
 ```
 
+**Terms used:**
+
+- `IsCoeffStop` (this node) — `k` is the coefficient stopping time of `x`: after `k` one-digit steps the growth factor `3^(odd steps) / 2^k` is below 1 for the first time (from step 1 on).
+
 **Rests on:** [`CollatzHub.ending_decides`](CollatzHub.md#ending_decides)
 
 **Proof:** `RNS.TerrasStoppingTime.coeff_stop_coset_step` in [`RNSSolutions/TerrasStoppingTime.lean`](../../RNSSolutions/TerrasStoppingTime.lean); joined to its inputs in [`RNSSolutions/Assemble.lean`](../../RNSSolutions/Assemble.lean)
@@ -85,6 +98,11 @@ The coefficient stopping time never comes after the stopping time (Terras, Propo
 def coeff_stop_le_stop : Prop :=
   ∀ x j k : Nat, IsCoeffStop x j → IsStop x k → j ≤ k
 ```
+
+**Terms used:**
+
+- `IsCoeffStop` (this node) — `k` is the coefficient stopping time of `x`: after `k` one-digit steps the growth factor `3^(odd steps) / 2^k` is below 1 for the first time (from step 1 on).
+- `IsStop` (this node) — `k` is the stopping time of `x`: after `k` one-digit steps the number is below its start for the first time.
 
 **Rests on:** [`CollatzHub.syr_landing`](CollatzHub.md#syr_landing)
 
@@ -107,6 +125,11 @@ def paradox_block : Prop :=
   ∀ j r t : Nat, 3 ^ tOdd r j < 2 ^ j →
     (r + 2 ^ j * t ≤ syr^[j] (r + 2 ^ j * t) ↔ r + (2 ^ j - 3 ^ tOdd r j) * t ≤ syr^[j] r)
 ```
+
+**Terms used:**
+
+- `tOdd` ([`CollatzHub`](CollatzHub.md)) — Odd steps among the first `n` one-digit steps from `x`.
+- `syr` ([`CollatzHub`](CollatzHub.md)) — The step that reads one binary digit: odd `x` to `(3x + 1)/2`, even `x` to `x/2`.
 
 **Rests on:** [`CollatzHub.syr_carry`](CollatzHub.md#syr_carry)
 

@@ -41,6 +41,10 @@ def gap_moment_bound : Prop :=
           * (((survivors_upto W (W.prod id)).card : ℝ) / ((W.prod id : Nat) : ℝ)) ^ (1 - e)
 ```
 
+**Terms used:**
+
+- `survivors_upto` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The numbers from 1 to `N` that survive every wheel in `W`: none of the wheel sizes divides them.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Justification:** cited — H. L. Montgomery and R. C. Vaughan, On the distribution of reduced residues, Ann. of Math. 123 (1986), 311-333, the bound for all positive powers, as stated in arXiv:1502.05062, inequality (1.2). Not proved in Lean.

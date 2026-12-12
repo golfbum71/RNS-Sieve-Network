@@ -244,6 +244,7 @@ def claim_data(n, c):
     return {
         "id": c["id"],
         "summary": " ".join(str(c.get("summary", "")).split()),
+        "plain": " ".join(str(c.get("plain", "") or "").split()),
         "status": g.claim_word(c),
         "statement": n["statements"].get(c["id"], ""),
         "line": line_of(f"RNSNetwork/Nodes/{n['name']}/Conclusions.lean", c["id"], ["def"]),
@@ -274,6 +275,8 @@ def node_data(n, nodes, edges, par, depth, angle, vocab_used):
         "status": g.status_word(n),
         "description": n["description"],
         "improves": n["improves"],
+        "key_step": n["key_step"],
+        "picture": n["picture"],
         "depth": depth[name],
         "angle": angle[name],
         "rests_on": sorted(par[name], key=lambda u: nodes[u]["order"]),

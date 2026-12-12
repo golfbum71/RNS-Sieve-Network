@@ -39,6 +39,11 @@ def survivor_share_asymptotic : Prop :=
     atTop (𝓝 (Real.exp (-Real.eulerMascheroniConstant)))
 ```
 
+**Terms used:**
+
+- `wheel_survivors_gen` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The positions of the combined cycle left open by the offset pattern `T` on every active wheel.
+- `primorial_modulus` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The length of the combined cycle of all active wheels: the product of every prime below `limit` (the primorial).
+
 **Rests on:** [`SurvivorCount.general_survivor_count`](SurvivorCount.md#general_survivor_count), [`MertensThird.mertens_third`](MertensThird.md#mertens_third)
 
 **Proof:** `RNS.ShareAsymptotics.survivor_share_asymptotic_step` in [`RNSSolutions/ShareAsymptotics.lean`](../../RNSSolutions/ShareAsymptotics.lean)
@@ -58,6 +63,12 @@ def twin_share_asymptotic : Prop :=
     atTop (𝓝 (2 * odd_twin_product * Real.exp (-Real.eulerMascheroniConstant) ^ 2))
 ```
 
+**Terms used:**
+
+- `wheel_survivors` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The positions of the combined cycle left open by the twin pattern on every active wheel.
+- `primorial_modulus` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The length of the combined cycle of all active wheels: the product of every prime below `limit` (the primorial).
+- `odd_twin_product` (this node) — The odd twin product, over the odd primes, of one minus one over (the prime minus 1) squared (about 0.6602; half the classical twin-prime constant).
+
 **Rests on:** [`SurvivorCount.general_survivor_count`](SurvivorCount.md#general_survivor_count), [`TwinShare.twin_share_eq_prod`](TwinShare.md#twin_share_eq_prod), [`TwinShare.twin_share_split`](TwinShare.md#twin_share_split), [`MertensThird.mertens_third`](MertensThird.md#mertens_third)
 
 **Proof:** `RNS.ShareAsymptotics.twin_share_asymptotic_step` in [`RNSSolutions/ShareAsymptotics.lean`](../../RNSSolutions/ShareAsymptotics.lean)
@@ -74,6 +85,11 @@ proves equal to the Hardy–Littlewood constant of the twin pattern. -/
 def odd_twin_product_eq_classical : Prop :=
   2 * odd_twin_product = RNS.TwinConstant.twin_prime_classical_constant
 ```
+
+**Terms used:**
+
+- `odd_twin_product` (this node) — The odd twin product, over the odd primes, of one minus one over (the prime minus 1) squared (about 0.6602; half the classical twin-prime constant).
+- `twin_prime_classical_constant` ([`TwinConstant`](TwinConstant.md)) — The classical closed form of the twin-prime constant, about 1.3203: 2 times the product over the odd primes of one minus one over (the prime minus one) squared.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
@@ -94,6 +110,12 @@ def twin_share_asymptotic_classical : Prop :=
     atTop (𝓝 (RNS.TwinConstant.twin_prime_classical_constant *
       Real.exp (-Real.eulerMascheroniConstant) ^ 2))
 ```
+
+**Terms used:**
+
+- `wheel_survivors` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The positions of the combined cycle left open by the twin pattern on every active wheel.
+- `primorial_modulus` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The length of the combined cycle of all active wheels: the product of every prime below `limit` (the primorial).
+- `twin_prime_classical_constant` ([`TwinConstant`](TwinConstant.md)) — The classical closed form of the twin-prime constant, about 1.3203: 2 times the product over the odd primes of one minus one over (the prime minus one) squared.
 
 **Rests on:** [`SurvivorCount.general_survivor_count`](SurvivorCount.md#general_survivor_count), [`TwinShare.twin_share_eq_prod`](TwinShare.md#twin_share_eq_prod), [`TwinShare.twin_share_split`](TwinShare.md#twin_share_split), [`MertensThird.mertens_third`](MertensThird.md#mertens_third)
 
@@ -117,6 +139,13 @@ def pattern_share_asymptotic : Prop :=
       atTop (𝓝 (hardy_littlewood_constant T *
         Real.exp (-Real.eulerMascheroniConstant) ^ T.card))
 ```
+
+**Terms used:**
+
+- `is_admissible` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — An offset pattern is admissible when no wheel is completely covered by it: at every prime, at least one position is left open.
+- `wheel_survivors_gen` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The positions of the combined cycle left open by the offset pattern `T` on every active wheel.
+- `primorial_modulus` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The length of the combined cycle of all active wheels: the product of every prime below `limit` (the primorial).
+- `hardy_littlewood_constant` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The Hardy–Littlewood constant of an offset pattern: the product of every wheel's correction factor, over all primes.
 
 **Rests on:** [`SingularSeries.local_density_factorization`](SingularSeries.md#local_density_factorization), [`SingularSeries.factor_multipliable`](SingularSeries.md#factor_multipliable), [`MertensThird.mertens_third`](MertensThird.md#mertens_third)
 

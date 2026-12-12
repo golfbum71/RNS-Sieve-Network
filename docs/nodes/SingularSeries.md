@@ -30,6 +30,10 @@ def delta_bound : Prop :=
       |singular_series_factor T p - 1| ≤ C / (p : Real) ^ 2
 ```
 
+**Terms used:**
+
+- `singular_series_factor` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The correction factor contributed by the wheel of size `p`: how far the true surviving fraction differs from the naive guess that each offset is blocked independently.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.SingularSeries.delta_bound_holds` in [`RNSSolutions/SingularSeries.lean`](../../RNSSolutions/SingularSeries.lean)
@@ -47,6 +51,10 @@ def factor_multipliable : Prop :=
     Multipliable (fun p : Nat.Primes => singular_series_factor T p)
 ```
 
+**Terms used:**
+
+- `singular_series_factor` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The correction factor contributed by the wheel of size `p`: how far the true surviving fraction differs from the naive guess that each offset is blocked independently.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.SingularSeries.factor_multipliable_holds` in [`RNSSolutions/SingularSeries.lean`](../../RNSSolutions/SingularSeries.lean)
@@ -62,6 +70,11 @@ pattern, the product of all the correction factors is strictly positive. -/
 def hardy_littlewood_constant_pos : Prop :=
   ∀ T : Finset Nat, is_admissible T → 1 ≤ T.card → 0 < hardy_littlewood_constant T
 ```
+
+**Terms used:**
+
+- `is_admissible` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — An offset pattern is admissible when no wheel is completely covered by it: at every prime, at least one position is left open.
+- `hardy_littlewood_constant` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The Hardy–Littlewood constant of an offset pattern: the product of every wheel's correction factor, over all primes.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
@@ -83,6 +96,14 @@ def local_density_factorization : Prop :=
       = (∏ q ∈ active_primes limit, singular_series_factor T q)
         * ∏ q ∈ active_primes limit, (1 - 1 / (q : Real)) ^ T.card
 ```
+
+**Terms used:**
+
+- `is_admissible` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — An offset pattern is admissible when no wheel is completely covered by it: at every prime, at least one position is left open.
+- `wheel_survivors_gen` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The positions of the combined cycle left open by the offset pattern `T` on every active wheel.
+- `primorial_modulus` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The length of the combined cycle of all active wheels: the product of every prime below `limit` (the primorial).
+- `active_primes` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The wheels in use: every prime below `limit`.
+- `singular_series_factor` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The correction factor contributed by the wheel of size `p`: how far the true surviving fraction differs from the naive guess that each offset is blocked independently.
 
 **Rests on:** [`SurvivorCount.general_survivor_count`](SurvivorCount.md#general_survivor_count)
 

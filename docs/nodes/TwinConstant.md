@@ -28,6 +28,11 @@ def twin_prime_constant_eq_classical : Prop :=
   hardy_littlewood_constant ({0, 2} : Finset Nat) = twin_prime_classical_constant
 ```
 
+**Terms used:**
+
+- `hardy_littlewood_constant` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The Hardy–Littlewood constant of an offset pattern: the product of every wheel's correction factor, over all primes.
+- `twin_prime_classical_constant` (this node) — The classical closed form of the twin-prime constant, about 1.3203: 2 times the product over the odd primes of one minus one over (the prime minus one) squared.
+
 **Rests on:** [`SingularSeries.factor_multipliable`](SingularSeries.md#factor_multipliable)
 
 **Proof:** `RNS.TwinConstant.twin_prime_constant_eq_classical_step` in [`RNSSolutions/TwinConstant.lean`](../../RNSSolutions/TwinConstant.lean); joined to its inputs in [`RNSSolutions/Assemble.lean`](../../RNSSolutions/Assemble.lean)

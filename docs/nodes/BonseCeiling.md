@@ -28,6 +28,10 @@ def ceiling_inside_cycle : Prop :=
   ∀ p : Nat, p.Prime → 11 ≤ p → p ^ 2 < primorial_modulus p
 ```
 
+**Terms used:**
+
+- `primorial_modulus` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The length of the combined cycle of all active wheels: the product of every prime below `limit` (the primorial).
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.BonseCeiling.ceiling_inside_cycle_holds` in [`RNSSolutions/BonseCeiling.lean`](../../RNSSolutions/BonseCeiling.lean)

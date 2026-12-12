@@ -34,6 +34,10 @@ def consecutive_covered : Prop :=
   ∀ n : ℕ, 2 ≤ n → never_strictly_lonely n (Finset.Icc (1 : ℤ) ((n : ℤ) - 1))
 ```
 
+**Terms used:**
+
+- `never_strictly_lonely` (this node) — Never strictly lonely: at every time that is a fraction, some speed in `V` is at most `1 / n` of a lap from the start.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.TightFromBlockedRun.consecutive_covered_holds` in [`RNSSolutions/TightFromBlockedRun.lean`](../../RNSSolutions/TightFromBlockedRun.lean)
@@ -58,6 +62,10 @@ def one_step_replacement : Prop :=
     never_strictly_lonely n (insert (m * r) (X.erase r))
 ```
 
+**Terms used:**
+
+- `never_strictly_lonely` (this node) — Never strictly lonely: at every time that is a fraction, some speed in `V` is at most `1 / n` of a lap from the start.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.TightFromBlockedRun.one_step_replacement_holds` in [`RNSSolutions/TightFromBlockedRun.lean`](../../RNSSolutions/TightFromBlockedRun.lean)
@@ -73,6 +81,10 @@ numbers include one leaving remainder 1 for `r`. -/
 def blocked_run_short : Prop :=
   ∀ r lo hi : ℤ, 1 ≤ r → blocked_run r lo hi → hi - lo + 1 ≤ r - 1
 ```
+
+**Terms used:**
+
+- `blocked_run` (this node) — A blocked run: every number from `lo` to `hi` shares a factor with `r` (is blocked by one of the wheels of `r`).
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
@@ -95,6 +107,13 @@ def single_acceleration_tight : Prop :=
       never_strictly_lonely n (accelerated n r m)
 ```
 
+**Terms used:**
+
+- `blocked_run` (this node) — A blocked run: every number from `lo` to `hi` shares a factor with `r` (is blocked by one of the wheels of `r`).
+- `accelerated` (this node) — The consecutive speeds `1, …, n - 1` with the speed `r` replaced by `m * r`.
+- `lonely_at` ([`PileUpLock`](PileUpLock.md)) — A lonely moment for the runner standing still.
+- `never_strictly_lonely` (this node) — Never strictly lonely: at every time that is a fraction, some speed in `V` is at most `1 / n` of a lap from the start.
+
 **Rests on:** [`TightFromBlockedRun.consecutive_covered`](TightFromBlockedRun.md#consecutive_covered), [`TightFromBlockedRun.one_step_replacement`](TightFromBlockedRun.md#one_step_replacement), [`TightFromBlockedRun.blocked_run_short`](TightFromBlockedRun.md#blocked_run_short), [`FieldSizeTimes.field_size_far_iff`](FieldSizeTimes.md#field_size_far_iff)
 
 **Proof:** `RNS.TightFromBlockedRun.single_acceleration_tight_step` in [`RNSSolutions/TightFromBlockedRun.lean`](../../RNSSolutions/TightFromBlockedRun.lean)
@@ -115,6 +134,10 @@ def accelerated_large : Prop :=
     (n : ℤ) + 1 ≤ 2 * r ∧ m * ((n : ℤ) - r) ≤ (n : ℤ) - 1
 ```
 
+**Terms used:**
+
+- `blocked_run` (this node) — A blocked run: every number from `lo` to `hi` shares a factor with `r` (is blocked by one of the wheels of `r`).
+
 **Rests on:** [`TightFromBlockedRun.blocked_run_short`](TightFromBlockedRun.md#blocked_run_short)
 
 **Proof:** `RNS.TightFromBlockedRun.accelerated_large_step` in [`RNSSolutions/TightFromBlockedRun.lean`](../../RNSSolutions/TightFromBlockedRun.lean)
@@ -130,6 +153,10 @@ def accelerated_even : Prop :=
   ∀ (n : ℕ) (r m : ℤ), 1 ≤ r → r ≤ (n : ℤ) - 1 → 2 ≤ m →
     blocked_run r ((n : ℤ) - r) (m * ((n : ℤ) - r) - 1) → 2 ∣ r
 ```
+
+**Terms used:**
+
+- `blocked_run` (this node) — A blocked run: every number from `lo` to `hi` shares a factor with `r` (is blocked by one of the wheels of `r`).
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
@@ -153,6 +180,13 @@ def several_acceleration_tight : Prop :=
     (multi_accelerated n mult).card = n - 1 ∧ lonely_at (multi_accelerated n mult) n 1 ∧
       never_strictly_lonely n (multi_accelerated n mult)
 ```
+
+**Terms used:**
+
+- `blocked_run` (this node) — A blocked run: every number from `lo` to `hi` shares a factor with `r` (is blocked by one of the wheels of `r`).
+- `multi_accelerated` (this node) — The consecutive speeds `1, …, n - 1` with each speed `j` multiplied by `mult j`.
+- `lonely_at` ([`PileUpLock`](PileUpLock.md)) — A lonely moment for the runner standing still.
+- `never_strictly_lonely` (this node) — Never strictly lonely: at every time that is a fraction, some speed in `V` is at most `1 / n` of a lap from the start.
 
 **Rests on:** [`TightFromBlockedRun.consecutive_covered`](TightFromBlockedRun.md#consecutive_covered), [`TightFromBlockedRun.one_step_replacement`](TightFromBlockedRun.md#one_step_replacement), [`TightFromBlockedRun.accelerated_large`](TightFromBlockedRun.md#accelerated_large), [`TightFromBlockedRun.accelerated_even`](TightFromBlockedRun.md#accelerated_even), [`FieldSizeTimes.field_size_far_iff`](FieldSizeTimes.md#field_size_far_iff)
 

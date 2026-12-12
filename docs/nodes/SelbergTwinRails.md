@@ -43,6 +43,12 @@ def selberg_twin_columns_bound : Prop :=
         if (d : ℝ) ≤ y then (6 : ℝ) ^ ArithmeticFunction.cardDistinctFactors d else 0
 ```
 
+**Terms used:**
+
+- `twin_columns_sifted` (this node) — The positions from 1 to `N` that survive the twin columns: neither the position nor the position plus 2 has a wheel from 5 up to `z` as a factor.
+- `twin_selberg_sum` (this node) — Selberg's twin sum: over the divisors `l` of the wheel product with `l²` at most the level `y`, the product over the prime factors of `l` of 2 over (the prime − 2).
+- `twin_wheel_product` (this node) — The product of the wheels from 5 up to (not including) `z`.
+
 **Rests on:** [`SelbergBound.selberg_bound`](SelbergBound.md#selberg_bound), [`BrunTwinCount.twin_multiples_count`](BrunTwinCount.md#twin_multiples_count)
 
 **Proof:** `RNS.SelbergTwinRails.selberg_twin_columns_bound_step` in [`RNSSolutions/SelbergTwinRails.lean`](../../RNSSolutions/SelbergTwinRails.lean)
@@ -60,6 +66,10 @@ def twin_selberg_sum_lower : Prop :=
   ∀ (z : ℕ) (y : ℝ), (6 : ℝ) ^ 4 ≤ y → y < (z : ℝ) ^ 2 →
     (Real.log y - 4 * Real.log 6) ^ 2 / 576 ≤ twin_selberg_sum z y
 ```
+
+**Terms used:**
+
+- `twin_selberg_sum` (this node) — Selberg's twin sum: over the divisors `l` of the wheel product with `l²` at most the level `y`, the product over the prime factors of `l` of 2 over (the prime − 2).
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
@@ -79,6 +89,10 @@ def selberg_twin_bound : Prop :=
     (RNS.BrunTwinBound.twin_prime_count N : ℝ) ≤ 40000 * N / Real.log N ^ 2
 ```
 
+**Terms used:**
+
+- `twin_prime_count` ([`BrunTwinBound`](BrunTwinBound.md)) — The twin prime pairs whose smaller member is at most `N`.
+
 **Rests on:** [`SelbergTwinRails.selberg_twin_columns_bound`](SelbergTwinRails.md#selberg_twin_columns_bound), [`SelbergTwinRails.twin_selberg_sum_lower`](SelbergTwinRails.md#twin_selberg_sum_lower)
 
 **Proof:** `RNS.SelbergTwinRails.selberg_twin_bound_step` in [`RNSSolutions/SelbergTwinRails.lean`](../../RNSSolutions/SelbergTwinRails.lean)
@@ -97,6 +111,11 @@ def selberg_gap_bound : Prop :=
     (gap_pair_count h N : ℝ) ≤ 40000 * pair_factor h * N / Real.log N ^ 2
 ```
 
+**Terms used:**
+
+- `gap_pair_count` (this node) — The prime pairs up to `N` at gap `h`: the `n` from 1 to `N` with `n` and `n + h` both prime.
+- `pair_factor` (this node) — The factor for the wheels dividing `h`: the product, over the primes from 5 up dividing `h`, of p over (p − 2).
+
 **Rests on:** [`SelbergBound.selberg_bound`](SelbergBound.md#selberg_bound), [`BrunTwinCount.shift_multiples_count`](BrunTwinCount.md#shift_multiples_count), [`SelbergTwinRails.twin_selberg_sum_lower`](SelbergTwinRails.md#twin_selberg_sum_lower)
 
 **Proof:** `RNS.SelbergTwinRails.selberg_gap_bound_step` in [`RNSSolutions/SelbergTwinRails.lean`](../../RNSSolutions/SelbergTwinRails.lean)
@@ -114,6 +133,11 @@ def selberg_goldbach_bound : Prop :=
   ∀ N : ℕ, (5184 : ℝ) ^ 8 ≤ N →
     (goldbach_count N : ℝ) ≤ 40000 * pair_factor N * N / Real.log N ^ 2
 ```
+
+**Terms used:**
+
+- `goldbach_count` (this node) — The Goldbach pairs of `N`: the `n` between 0 and `N` with `n` and `N − n` both prime (each pair counted in both orders).
+- `pair_factor` (this node) — The factor for the wheels dividing `h`: the product, over the primes from 5 up dividing `h`, of p over (p − 2).
 
 **Rests on:** [`SelbergBound.selberg_bound`](SelbergBound.md#selberg_bound), [`BrunTwinCount.shift_multiples_count`](BrunTwinCount.md#shift_multiples_count), [`SelbergTwinRails.twin_selberg_sum_lower`](SelbergTwinRails.md#twin_selberg_sum_lower)
 

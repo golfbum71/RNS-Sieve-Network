@@ -50,6 +50,10 @@ def survivor_count_reflection : Prop :=
       = (survivors_upto W (W.prod id)).card
 ```
 
+**Terms used:**
+
+- `survivors_upto` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The numbers from 1 to `N` that survive every wheel in `W`: none of the wheel sizes divides them.
+
 **Rests on:** [`SurvivorSymmetry.survivor_reflection`](SurvivorSymmetry.md#survivor_reflection)
 
 **Proof:** `RNS.SurvivorSymmetry.survivor_count_reflection_step` in [`RNSSolutions/SurvivorSymmetry.lean`](../../RNSSolutions/SurvivorSymmetry.lean); joined to its inputs in [`RNSSolutions/Assemble.lean`](../../RNSSolutions/Assemble.lean)

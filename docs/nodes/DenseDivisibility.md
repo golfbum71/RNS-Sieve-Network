@@ -37,6 +37,10 @@ def smooth_densely_divisible : Prop :=
     densely_divisible y (∏ p ∈ s, p)
 ```
 
+**Terms used:**
+
+- `densely_divisible` (this node) — Dense divisibility at bound `y`.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.DenseDivisibility.smooth_densely_divisible_holds` in [`RNSSolutions/DenseDivisibility.lean`](../../RNSSolutions/DenseDivisibility.lean)

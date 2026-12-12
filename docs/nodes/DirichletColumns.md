@@ -34,6 +34,10 @@ def col_minus_primes_infinite : Prop :=
   {n : ℕ | (col_minus n).Prime}.Infinite
 ```
 
+**Terms used:**
+
+- `col_minus` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The "6n-1" column, counted from position 0: 5, 11, 17, 23, ...
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.DirichletColumns.col_minus_primes_infinite_holds` in [`RNSSolutions/DirichletColumns.lean`](../../RNSSolutions/DirichletColumns.lean)
@@ -48,6 +52,10 @@ Infinitely many 6n+1 entries are prime.
 def col_plus_primes_infinite : Prop :=
   {n : ℕ | (col_plus n).Prime}.Infinite
 ```
+
+**Terms used:**
+
+- `col_plus` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The "6n+1" column, counted from position 0: 1, 7, 13, 19, ...
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
@@ -64,6 +72,10 @@ def col_minus_primes_unbounded : Prop :=
   ∀ N : ℕ, ∃ n > N, (col_minus n).Prime
 ```
 
+**Terms used:**
+
+- `col_minus` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The "6n-1" column, counted from position 0: 5, 11, 17, 23, ...
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.DirichletColumns.col_minus_primes_unbounded_holds` in [`RNSSolutions/DirichletColumns.lean`](../../RNSSolutions/DirichletColumns.lean)
@@ -78,6 +90,10 @@ Past any position, a later 6n+1 entry is prime.
 def col_plus_primes_unbounded : Prop :=
   ∀ N : ℕ, ∃ n > N, (col_plus n).Prime
 ```
+
+**Terms used:**
+
+- `col_plus` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The "6n+1" column, counted from position 0: 1, 7, 13, 19, ...
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 

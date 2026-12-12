@@ -32,6 +32,11 @@ def sophieGermainSystem_admissible : Prop :=
   is_admissible_lin sophieGermainSystem
 ```
 
+**Terms used:**
+
+- `is_admissible_lin` (this node) — A finite system of linear forms is admissible when, at every prime, some remainder leaves every form unblocked.
+- `sophieGermainSystem` (this node) — The Sophie Germain system: the forms `n` (as `1·n + 0`) and `2n + 1`.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.LinearForms.sophieGermainSystem_admissible_holds` in [`RNSSolutions/LinearForms.lean`](../../RNSSolutions/LinearForms.lean)
@@ -47,6 +52,11 @@ primes.** -/
 def sophie_germain_of_LinearForms_conjecture : Prop :=
   LinearForms_conjecture → sophie_germain_conjecture
 ```
+
+**Terms used:**
+
+- `LinearForms_conjecture` (this node) — Dickson's conjecture (open, never claimed): an admissible finite system of linear forms with positive leading coefficients is simultaneously prime infinitely often.
+- `sophie_germain_conjecture` (this node) — The Sophie Germain conjecture (open): infinitely many Sophie Germain primes.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 

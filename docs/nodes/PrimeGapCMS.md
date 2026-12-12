@@ -37,6 +37,10 @@ def cms_prime_gap : Prop :=
     ∃ q : ℕ, q.Prime ∧ x ≤ q ∧ (q : ℝ) ≤ x + 22 / 25 * Real.sqrt x * Real.log x
 ```
 
+**Terms used:**
+
+- `riemann_hypothesis` ([`AlpogeRH`](AlpogeRH.md)) — The Riemann hypothesis, as stated in Mathlib (outside proof: Alpöge, 2026).
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Justification:** cited — E. Carneiro, M. B. Milinovich, K. Soundararajan, Fourier optimization and prime gaps, Comment. Math. Helv. 94 (2019), 533-568, Theorem 5. Not proved in Lean.

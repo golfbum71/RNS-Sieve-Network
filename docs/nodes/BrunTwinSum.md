@@ -36,6 +36,10 @@ def brun_sum_finite : Prop :=
   Summable twin_reciprocal
 ```
 
+**Terms used:**
+
+- `twin_reciprocal` (this node) — The contribution of `p` to Brun's sum: `1/p + 1/(p+2)` when `p` and `p + 2` are both prime, and 0 otherwise.
+
 **Rests on:** [`BrunTheorem.brun_theorem`](BrunTheorem.md#brun_theorem)
 
 **Proof:** `RNS.BrunTwinSum.brun_sum_finite_step` in [`RNSSolutions/BrunTwinSum.lean`](../../RNSSolutions/BrunTwinSum.lean)

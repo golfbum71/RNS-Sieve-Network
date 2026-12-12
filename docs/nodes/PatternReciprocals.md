@@ -39,6 +39,11 @@ def summable_of_count_bound : Prop :=
     Summable (reciprocal_of P)
 ```
 
+**Terms used:**
+
+- `position_count` (this node) — The positions from 1 to `N` with the property `P`.
+- `reciprocal_of` (this node) — One over the position when it has the property `P`, and zero otherwise (also zero at position 0).
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.PatternReciprocals.summable_of_count_bound_holds` in [`RNSSolutions/PatternReciprocals.lean`](../../RNSSolutions/PatternReciprocals.lean)
@@ -58,6 +63,11 @@ def pattern_count_bound : Prop :=
       (position_count (fits H) N : ℝ) ≤ C * N / Real.log N ^ 2
 ```
 
+**Terms used:**
+
+- `position_count` (this node) — The positions from 1 to `N` with the property `P`.
+- `fits` (this node) — A position fits the pattern of offsets `H` when the position plus every offset is prime.
+
 **Rests on:** [`GapPairs.gap_pair_bound_totient`](GapPairs.md#gap_pair_bound_totient)
 
 **Proof:** `RNS.PatternReciprocals.pattern_count_bound_step` in [`RNSSolutions/PatternReciprocals.lean`](../../RNSSolutions/PatternReciprocals.lean)
@@ -74,6 +84,11 @@ add up to a finite total. -/
 def pattern_reciprocal_summable : Prop :=
   ∀ H : Finset ℕ, 2 ≤ H.card → Summable (reciprocal_of (fits H))
 ```
+
+**Terms used:**
+
+- `reciprocal_of` (this node) — One over the position when it has the property `P`, and zero otherwise (also zero at position 0).
+- `fits` (this node) — A position fits the pattern of offsets `H` when the position plus every offset is prime.
 
 **Rests on:** [`PatternReciprocals.summable_of_count_bound`](PatternReciprocals.md#summable_of_count_bound), [`PatternReciprocals.pattern_count_bound`](PatternReciprocals.md#pattern_count_bound)
 

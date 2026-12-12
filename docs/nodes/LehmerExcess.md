@@ -35,6 +35,10 @@ def lehmer_excess_closed_form : Prop :=
       = -((-1 : Int) ^ W.card * 2 ^ W.card * (2 * (a : Int) - k))
 ```
 
+**Terms used:**
+
+- `survivors_upto` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The numbers from 1 to `N` that survive every wheel in `W`: none of the wheel sizes divides them.
+
 **Rests on:** [`Sawtooth.sawtooth_identity`](Sawtooth.md#sawtooth_identity)
 
 **Proof:** `RNS.LehmerExcess.lehmer_excess_closed_form_step` in [`RNSSolutions/LehmerExcess.lean`](../../RNSSolutions/LehmerExcess.lean); joined to its inputs in [`RNSSolutions/Assemble.lean`](../../RNSSolutions/Assemble.lean)

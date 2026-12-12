@@ -43,6 +43,11 @@ def legendre_of_jacobsthal : Prop :=
   (∀ n, 1 ≤ n → jacobsthal_bound_holds n) → legendre_conjecture
 ```
 
+**Terms used:**
+
+- `jacobsthal_bound_holds` (this node) — The survivor bound behind Legendre (open): no run of twice-n consecutive numbers is entirely blocked by the primes up to n.
+- `legendre_conjecture` (this node) — Legendre's conjecture (open): a prime lies strictly between every two consecutive squares from 1 on.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Open conjectures in its hypotheses (assumed, never claimed):** `jacobsthal_bound_holds`
@@ -59,6 +64,11 @@ The four-survivor bound gives Brocard's conjecture.
 def brocard_of_four_survivors : Prop :=
   (∀ p, p.Prime → 3 ≤ p → four_survivors_bound_holds p) → brocard_conjecture
 ```
+
+**Terms used:**
+
+- `four_survivors_bound_holds` (this node) — The survivor bound behind Brocard (open): every window of length 4p + 4 holds at least 4 numbers that no prime up to p divides.
+- `brocard_conjecture` (this node) — Brocard's conjecture (open): between the squares of two consecutive primes from 3 on there are at least 4 primes.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
@@ -77,6 +87,11 @@ def oppermann_of_bound : Prop :=
   (∀ n, 2 ≤ n → oppermann_bound_holds n) → oppermann_conjecture
 ```
 
+**Terms used:**
+
+- `oppermann_bound_holds` (this node) — The survivor bound behind Oppermann (open), on both sides of n squared.
+- `oppermann_conjecture` (this node) — Oppermann's conjecture (open): for every n from 2 on, a prime lies strictly between n² − n and n², and another strictly between n² and n² + n.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Open conjectures in its hypotheses (assumed, never claimed):** `oppermann_bound_holds`
@@ -94,6 +109,11 @@ def andrica_of_oppermann : Prop :=
   oppermann_conjecture → andrica_conjecture
 ```
 
+**Terms used:**
+
+- `oppermann_conjecture` (this node) — Oppermann's conjecture (open): for every n from 2 on, a prime lies strictly between n² − n and n², and another strictly between n² and n² + n.
+- `andrica_conjecture` (this node) — Andrica's conjecture (open), squared twice to stay in whole numbers: for consecutive primes from 3 on, (gap − 1)² is less than 4 times the smaller prime — equivalent to the square roots differing by less than 1.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Open conjectures in its hypotheses (assumed, never claimed):** `oppermann_conjecture`
@@ -110,6 +130,11 @@ Oppermann's conjecture gives Legendre's.
 def legendre_of_oppermann : Prop :=
   oppermann_conjecture → legendre_conjecture
 ```
+
+**Terms used:**
+
+- `oppermann_conjecture` (this node) — Oppermann's conjecture (open): for every n from 2 on, a prime lies strictly between n² − n and n², and another strictly between n² and n² + n.
+- `legendre_conjecture` (this node) — Legendre's conjecture (open): a prime lies strictly between every two consecutive squares from 1 on.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
@@ -129,6 +154,11 @@ around the next square, one below the square after) each hold a prime. -/
 def brocard_of_oppermann : Prop :=
   oppermann_conjecture → brocard_conjecture
 ```
+
+**Terms used:**
+
+- `oppermann_conjecture` (this node) — Oppermann's conjecture (open): for every n from 2 on, a prime lies strictly between n² − n and n², and another strictly between n² and n² + n.
+- `brocard_conjecture` (this node) — Brocard's conjecture (open): between the squares of two consecutive primes from 3 on there are at least 4 primes.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 

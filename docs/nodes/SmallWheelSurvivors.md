@@ -35,6 +35,10 @@ def legendre_error : Prop :=
     |((survivors_upto W N).card : ℝ) - (N : ℝ) * ∏ p ∈ W, (1 - 1 / (p : ℝ))| ≤ 2 ^ W.card
 ```
 
+**Terms used:**
+
+- `survivors_upto` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The numbers from 1 to `N` that survive every wheel in `W`: none of the wheel sizes divides them.
+
 **Rests on:** [`BrunPureSieve.legendre_exact`](BrunPureSieve.md#legendre_exact)
 
 **Proof:** `RNS.SmallWheelSurvivors.legendre_error_step` in [`RNSSolutions/SmallWheelSurvivors.lean`](../../RNSSolutions/SmallWheelSurvivors.lean)
@@ -54,6 +58,11 @@ def small_wheel_survivors : Prop :=
         Real.log (Real.log x) / x)
     atTop (𝓝 (Real.exp (-Real.eulerMascheroniConstant)))
 ```
+
+**Terms used:**
+
+- `survivors_upto` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The numbers from 1 to `N` that survive every wheel in `W`: none of the wheel sizes divides them.
+- `active_primes` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The wheels in use: every prime below `limit`.
 
 **Rests on:** [`SmallWheelSurvivors.legendre_error`](SmallWheelSurvivors.md#legendre_error), [`MertensThird.mertens_third`](MertensThird.md#mertens_third)
 

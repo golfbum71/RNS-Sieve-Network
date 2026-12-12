@@ -37,6 +37,11 @@ def bonferroni_even : Prop :=
     ((survivors_upto W N).card : ℤ) ≤ truncated_count W N t
 ```
 
+**Terms used:**
+
+- `survivors_upto` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The numbers from 1 to `N` that survive every wheel in `W`: none of the wheel sizes divides them.
+- `truncated_count` (this node) — Inclusion–exclusion stopped after the sets of at most `t` wheels: over the sets `D` of at most `t` wheels, plus or minus (by the parity of the size of `D`) the number of multiples of the product of `D` among 1 to `N`.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.BrunPureSieve.bonferroni_even_holds` in [`RNSSolutions/BrunPureSieve.lean`](../../RNSSolutions/BrunPureSieve.lean)
@@ -52,6 +57,11 @@ def bonferroni_odd : Prop :=
   ∀ (W : Finset Nat) (N t : Nat), (∀ q ∈ W, q.Prime) → Odd t →
     truncated_count W N t ≤ ((survivors_upto W N).card : ℤ)
 ```
+
+**Terms used:**
+
+- `truncated_count` (this node) — Inclusion–exclusion stopped after the sets of at most `t` wheels: over the sets `D` of at most `t` wheels, plus or minus (by the parity of the size of `D`) the number of multiples of the product of `D` among 1 to `N`.
+- `survivors_upto` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The numbers from 1 to `N` that survive every wheel in `W`: none of the wheel sizes divides them.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
@@ -69,6 +79,11 @@ def legendre_exact : Prop :=
     ((survivors_upto W N).card : ℤ) = truncated_count W N t
 ```
 
+**Terms used:**
+
+- `survivors_upto` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The numbers from 1 to `N` that survive every wheel in `W`: none of the wheel sizes divides them.
+- `truncated_count` (this node) — Inclusion–exclusion stopped after the sets of at most `t` wheels: over the sets `D` of at most `t` wheels, plus or minus (by the parity of the size of `D`) the number of multiples of the product of `D` among 1 to `N`.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.BrunPureSieve.legendre_exact_holds` in [`RNSSolutions/BrunPureSieve.lean`](../../RNSSolutions/BrunPureSieve.lean)
@@ -85,6 +100,11 @@ def bonferroni_even_fn : Prop :=
     ((sifted W g N).card : ℤ) ≤ truncated_count_fn W g N t
 ```
 
+**Terms used:**
+
+- `sifted` (this node) — The positions from 1 to `N` at which no wheel in `W` divides `g m`.
+- `truncated_count_fn` (this node) — Inclusion–exclusion for `g`, stopped after the sets of at most `t` wheels: over the sets `D` of at most `t` wheels, plus or minus the number of positions from 1 to `N` at which the product of `D` divides `g m`.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.BrunPureSieve.bonferroni_even_fn_holds` in [`RNSSolutions/BrunPureSieve.lean`](../../RNSSolutions/BrunPureSieve.lean)
@@ -100,6 +120,11 @@ def bonferroni_odd_fn : Prop :=
   ∀ (W : Finset Nat) (g : Nat → Nat) (N t : Nat), (∀ q ∈ W, q.Prime) → Odd t →
     truncated_count_fn W g N t ≤ ((sifted W g N).card : ℤ)
 ```
+
+**Terms used:**
+
+- `truncated_count_fn` (this node) — Inclusion–exclusion for `g`, stopped after the sets of at most `t` wheels: over the sets `D` of at most `t` wheels, plus or minus the number of positions from 1 to `N` at which the product of `D` divides `g m`.
+- `sifted` (this node) — The positions from 1 to `N` at which no wheel in `W` divides `g m`.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
@@ -119,6 +144,11 @@ def twin_bonferroni_upper : Prop :=
     ((sifted W (fun n => n * (n + 2)) N).card : ℤ) ≤
       truncated_count_fn W (fun n => n * (n + 2)) N t
 ```
+
+**Terms used:**
+
+- `sifted` (this node) — The positions from 1 to `N` at which no wheel in `W` divides `g m`.
+- `truncated_count_fn` (this node) — Inclusion–exclusion for `g`, stopped after the sets of at most `t` wheels: over the sets `D` of at most `t` wheels, plus or minus the number of positions from 1 to `N` at which the product of `D` divides `g m`.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 

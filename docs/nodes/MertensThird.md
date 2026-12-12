@@ -36,6 +36,10 @@ def mertens_third_remainder : Prop :=
   ∃ C, ∀ x : ℝ, 2 ≤ x → |E₃ x| ≤ C / Real.log x
 ```
 
+**Terms used:**
+
+- `E₃` (this node) — The remainder in Mertens' third theorem, copied from PNT+ (`Mertens.E₃`): the sum, over the primes up to `x`, of the logarithm of one minus one over the prime, plus the logarithm of the logarithm of `x`, plus Euler's constant.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `None` in [`None`](../../None)
@@ -56,6 +60,11 @@ def product_identity : Prop :=
       Real.exp (-Real.eulerMascheroniConstant) * Real.exp (E₃ x) / Real.log x
 ```
 
+**Terms used:**
+
+- `survivor_share` (this node) — The survivor share after the wheels up to `y`: the product, over the primes up to `y`, of one minus one over the prime.
+- `E₃` (this node) — The remainder in Mertens' third theorem, copied from PNT+ (`Mertens.E₃`): the sum, over the primes up to `x`, of the logarithm of one minus one over the prime, plus the logarithm of the logarithm of `x`, plus Euler's constant.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.MertensThird.product_identity_holds` in [`RNSSolutions/MertensThird.lean`](../../RNSSolutions/MertensThird.lean)
@@ -72,6 +81,10 @@ def mertens_third : Prop :=
   Tendsto (fun x : ℝ => survivor_share x * Real.log x) atTop
     (𝓝 (Real.exp (-Real.eulerMascheroniConstant)))
 ```
+
+**Terms used:**
+
+- `survivor_share` (this node) — The survivor share after the wheels up to `y`: the product, over the primes up to `y`, of one minus one over the prime.
 
 **Rests on:** [`MertensThird.mertens_third_remainder`](MertensThird.md#mertens_third_remainder), [`MertensThird.product_identity`](MertensThird.md#product_identity)
 

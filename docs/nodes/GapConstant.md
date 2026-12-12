@@ -40,6 +40,11 @@ def gap_constant_eq_twin_mul : Prop :=
     hardy_littlewood_constant {0, g} = hardy_littlewood_constant {0, 2} * odd_divisor_correction g
 ```
 
+**Terms used:**
+
+- `hardy_littlewood_constant` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The Hardy–Littlewood constant of an offset pattern: the product of every wheel's correction factor, over all primes.
+- `odd_divisor_correction` (this node) — The correction for the odd primes dividing `g`: the product of the prime minus one over the prime minus two.
+
 **Rests on:** [`SingularSeries.factor_multipliable`](SingularSeries.md#factor_multipliable)
 
 **Proof:** `RNS.GapConstant.gap_constant_eq_twin_mul_step` in [`RNSSolutions/GapConstant.lean`](../../RNSSolutions/GapConstant.lean)
@@ -57,6 +62,12 @@ def gap_constant_classical : Prop :=
       RNS.TwinConstant.twin_prime_classical_constant * odd_divisor_correction g
 ```
 
+**Terms used:**
+
+- `hardy_littlewood_constant` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The Hardy–Littlewood constant of an offset pattern: the product of every wheel's correction factor, over all primes.
+- `twin_prime_classical_constant` ([`TwinConstant`](TwinConstant.md)) — The classical closed form of the twin-prime constant, about 1.3203: 2 times the product over the odd primes of one minus one over (the prime minus one) squared.
+- `odd_divisor_correction` (this node) — The correction for the odd primes dividing `g`: the product of the prime minus one over the prime minus two.
+
 **Rests on:** [`SingularSeries.factor_multipliable`](SingularSeries.md#factor_multipliable), [`TwinConstant.twin_prime_constant_eq_classical`](TwinConstant.md#twin_prime_constant_eq_classical)
 
 **Proof:** `RNS.GapConstant.gap_constant_classical_step` in [`RNSSolutions/GapConstant.lean`](../../RNSSolutions/GapConstant.lean)
@@ -71,6 +82,10 @@ The gap of six has exactly twice the twin constant.
 def sexy_constant_eq_two_twin : Prop :=
   hardy_littlewood_constant {0, 6} = 2 * hardy_littlewood_constant {0, 2}
 ```
+
+**Terms used:**
+
+- `hardy_littlewood_constant` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The Hardy–Littlewood constant of an offset pattern: the product of every wheel's correction factor, over all primes.
 
 **Rests on:** [`SingularSeries.factor_multipliable`](SingularSeries.md#factor_multipliable)
 
@@ -89,6 +104,12 @@ def goldbach_constant : Prop :=
   ∀ N : Nat, N ≠ 0 → Even N →
     goldbach_constant_of N = hardy_littlewood_constant {0, 2} * odd_divisor_correction N
 ```
+
+**Terms used:**
+
+- `goldbach_constant_of` (this node) — The wheel-built constant for the pair `n` and `N − n`: on the wheel of size `p` the pair blocks the positions 0 and `N` modulo `p`.
+- `hardy_littlewood_constant` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The Hardy–Littlewood constant of an offset pattern: the product of every wheel's correction factor, over all primes.
+- `odd_divisor_correction` (this node) — The correction for the odd primes dividing `g`: the product of the prime minus one over the prime minus two.
 
 **Rests on:** [`SingularSeries.factor_multipliable`](SingularSeries.md#factor_multipliable)
 

@@ -35,6 +35,10 @@ def survivor_gaps_even : Prop :=
   ∀ limit g : Nat, 3 ≤ limit → survivor_gap limit g → 2 ∣ g
 ```
 
+**Terms used:**
+
+- `survivor_gap` (this node) — `survivor_gap limit g`: the distance `g` occurs between two consecutive survivors of the wheels below `limit`.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.GapCertificate.survivor_gaps_even_holds` in [`RNSSolutions/GapCertificate.lean`](../../RNSSolutions/GapCertificate.lean)
@@ -50,6 +54,10 @@ def survivor_gaps_30030_miss_20 : Prop :=
   ¬ survivor_gap 14 20
 ```
 
+**Terms used:**
+
+- `survivor_gap` (this node) — `survivor_gap limit g`: the distance `g` occurs between two consecutive survivors of the wheels below `limit`.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.GapCertificate.survivor_gaps_30030_miss_20_holds` in [`RNSSolutions/GapCertificate.lean`](../../RNSSolutions/GapCertificate.lean)
@@ -64,6 +72,10 @@ For the wheels up to 13, every other even gap up to 22 occurs, each with an expl
 def survivor_gaps_30030_present : Prop :=
   ∀ g ∈ ({2, 4, 6, 8, 10, 12, 14, 16, 18, 22} : Finset Nat), survivor_gap 14 g
 ```
+
+**Terms used:**
+
+- `survivor_gap` (this node) — `survivor_gap limit g`: the distance `g` occurs between two consecutive survivors of the wheels below `limit`.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
@@ -81,6 +93,10 @@ def de_polignac_gap_guess_false : Prop :=
   ¬ de_polignac_gap_guess
 ```
 
+**Terms used:**
+
+- `de_polignac_gap_guess` (this node) — de Polignac's guess (1849), as recorded by Ziller (2020): for neighbouring wheels, the smaller `r` and the larger `q`, every positive even number up to twice `r` is a survivor gap of the wheels up to `q` (bound `q + 1`).
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.GapCertificate.de_polignac_gap_guess_false_holds` in [`RNSSolutions/GapCertificate.lean`](../../RNSSolutions/GapCertificate.lean)
@@ -96,6 +112,10 @@ the smaller even number 20 does not. -/
 def erdos_first_guess_fails_at_13 : Prop :=
   survivor_gap 14 22 ∧ ¬ survivor_gap 14 20
 ```
+
+**Terms used:**
+
+- `survivor_gap` (this node) — `survivor_gap limit g`: the distance `g` occurs between two consecutive survivors of the wheels below `limit`.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 

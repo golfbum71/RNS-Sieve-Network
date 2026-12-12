@@ -74,6 +74,10 @@ def sexy_middle_not_always_blocked : Prop :=
   ¬ (∀ p : Nat, p.Prime → (p + 6).Prime → 3 < p → ¬ (sexy_middle p).Prime)
 ```
 
+**Terms used:**
+
+- `sexy_middle` (this node) — The one wheel number strictly between a number and that number plus 6, in the other column.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.GapTracks.sexy_middle_not_always_blocked_holds` in [`RNSSolutions/GapTracks.lean`](../../RNSSolutions/GapTracks.lean)

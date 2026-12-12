@@ -40,6 +40,11 @@ def corrected_share_limit : Prop :=
     (nhds (RNS.TwinConstant.twin_prime_classical_constant / 2))
 ```
 
+**Terms used:**
+
+- `twin_share` (this node) — The twin share for the wheels up to `q`, with 2 left out: the product of (wheel − 2)/(wheel − 1).
+- `twin_prime_classical_constant` ([`TwinConstant`](TwinConstant.md)) — The classical closed form of the twin-prime constant, about 1.3203: 2 times the product over the odd primes of one minus one over (the prime minus one) squared.
+
 **Rests on:** [`TwinShare.twin_share_eq_prod`](TwinShare.md#twin_share_eq_prod), [`ShareAsymptotics.survivor_share_asymptotic`](ShareAsymptotics.md#survivor_share_asymptotic), [`ShareAsymptotics.twin_share_asymptotic_classical`](ShareAsymptotics.md#twin_share_asymptotic_classical)
 
 **Proof:** `RNS.BirdseySchay.corrected_share_limit_step` in [`RNSSolutions/BirdseySchay.lean`](../../RNSSolutions/BirdseySchay.lean)
@@ -76,6 +81,12 @@ def twin_count_at_squares : Prop :=
       (fun n => hardy_littlewood_main_term {0, 2} (Nat.nth Nat.Prime n ^ 2))
 ```
 
+**Terms used:**
+
+- `birdsey_schay_heuristic` (this node) — Birdsey and Schay's heuristic (open, never claimed): along the primes, the twin pairs below a prime's square are asymptotically e^γ/2 times the twin share for the wheels up to that prime times the number of primes up to the square.
+- `twin_pairs_below` (this node) — Twin pairs below a bound: the starting numbers below it where the number and the number plus 2 are both prime.
+- `hardy_littlewood_main_term` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The Hardy–Littlewood prediction for `actual_tuple_count`: the constant times `N / (log N)^k`, where `k` is the number of offsets.
+
 **Rests on:** [`BirdseySchay.corrected_share_limit`](BirdseySchay.md#corrected_share_limit), [`PrimeNumberTheorem.prime_number_theorem`](PrimeNumberTheorem.md#prime_number_theorem), [`TwinConstant.twin_prime_constant_eq_classical`](TwinConstant.md#twin_prime_constant_eq_classical), [`SingularSeries.hardy_littlewood_constant_pos`](SingularSeries.md#hardy_littlewood_constant_pos), [`Admissibility.zero_two_admissible`](Admissibility.md#zero_two_admissible)
 
 **Open conjectures in its hypotheses (assumed, never claimed):** `birdsey_schay_heuristic`
@@ -93,6 +104,11 @@ holds, the Hardy–Littlewood conjecture holds for the twin pattern {0, 2}. -/
 def birdsey_schay_implies_twin_asymptotic : Prop :=
   birdsey_schay_heuristic → RNS.HardyLittlewood.hardy_littlewood_conjecture {0, 2}
 ```
+
+**Terms used:**
+
+- `birdsey_schay_heuristic` (this node) — Birdsey and Schay's heuristic (open, never claimed): along the primes, the twin pairs below a prime's square are asymptotically e^γ/2 times the twin share for the wheels up to that prime times the number of primes up to the square.
+- `hardy_littlewood_conjecture` ([`HardyLittlewood`](HardyLittlewood.md)) — The Hardy–Littlewood conjecture for an offset pattern (open, never claimed): the actual count of prime patterns below the bound is asymptotically equivalent to the predicted main term.
 
 **Rests on:** [`BirdseySchay.twin_count_at_squares`](BirdseySchay.md#twin_count_at_squares), [`BirdseySchay.next_prime_ratio`](BirdseySchay.md#next_prime_ratio), [`SingularSeries.hardy_littlewood_constant_pos`](SingularSeries.md#hardy_littlewood_constant_pos), [`Admissibility.zero_two_admissible`](Admissibility.md#zero_two_admissible)
 

@@ -34,6 +34,11 @@ def same_quotient : Prop :=
   ∀ x k : Nat, syr^[k] x / 3 ^ tOdd x k = x / 2 ^ k
 ```
 
+**Terms used:**
+
+- `syr` ([`CollatzHub`](CollatzHub.md)) — The step that reads one binary digit: odd `x` to `(3x + 1)/2`, even `x` to `x/2`.
+- `tOdd` ([`CollatzHub`](CollatzHub.md)) — Odd steps among the first `n` one-digit steps from `x`.
+
 **Rests on:** [`CollatzHub.syr_carry`](CollatzHub.md#syr_carry), [`CollatzHub.ending_decides`](CollatzHub.md#ending_decides)
 
 **Proof:** `RNS.CollatzLaws.same_quotient_step` in [`RNSSolutions/CollatzLaws.lean`](../../RNSSolutions/CollatzLaws.lean); joined to its inputs in [`RNSSolutions/Assemble.lean`](../../RNSSolutions/Assemble.lean)
@@ -51,6 +56,11 @@ def pioneer_peaks : Prop :=
     (∃ s i, s ≤ i ∧ syr^[s] a = v ∧ syr^[i] a = Pa) →
     (∃ t j, t ≤ j ∧ syr^[t] b = v ∧ syr^[j] b = Pb) → a = b
 ```
+
+**Terms used:**
+
+- `IsPioneer` (this node) — `x` is the pioneer of the peak `P`: the smallest number whose peak is `P`.
+- `syr` ([`CollatzHub`](CollatzHub.md)) — The step that reads one binary digit: odd `x` to `(3x + 1)/2`, even `x` to `x/2`.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
@@ -85,6 +95,10 @@ def run_periodic : Prop :=
   ∀ m d j i : Nat, i < j + 3 →
     syr^[i] (3 ^ (d + 2 ^ (j + 1)) * m - 1) % 2 = syr^[i] (3 ^ d * m - 1) % 2
 ```
+
+**Terms used:**
+
+- `syr` ([`CollatzHub`](CollatzHub.md)) — The step that reads one binary digit: odd `x` to `(3x + 1)/2`, even `x` to `x/2`.
 
 **Rests on:** [`CollatzHub.syr_carry`](CollatzHub.md#syr_carry)
 

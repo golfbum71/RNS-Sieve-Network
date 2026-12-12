@@ -27,6 +27,10 @@ def prime_gt_three_is_candidate : Prop :=
   ∀ p : Nat, p.Prime → p > 3 → is_candidate p = true
 ```
 
+**Terms used:**
+
+- `is_candidate` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — A number passes the mod-6 wheel when its remainder on division by 6 is 1 or 5.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.Wheel6.prime_gt_three_is_candidate_holds` in [`RNSSolutions/Wheel6.lean`](../../RNSSolutions/Wheel6.lean)

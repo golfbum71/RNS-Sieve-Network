@@ -43,6 +43,13 @@ def polya_cutoff_share : Prop :=
       atTop (𝓝 (hardy_littlewood_constant T))
 ```
 
+**Terms used:**
+
+- `is_admissible` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — An offset pattern is admissible when no wheel is completely covered by it: at every prime, at least one position is left open.
+- `wheel_survivors_gen` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The positions of the combined cycle left open by the offset pattern `T` on every active wheel.
+- `primorial_modulus` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The length of the combined cycle of all active wheels: the product of every prime below `limit` (the primorial).
+- `hardy_littlewood_constant` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The Hardy–Littlewood constant of an offset pattern: the product of every wheel's correction factor, over all primes.
+
 **Rests on:** [`ShareAsymptotics.pattern_share_asymptotic`](ShareAsymptotics.md#pattern_share_asymptotic)
 
 **Proof:** `RNS.PolyaCutoff.polya_cutoff_share_step` in [`RNSSolutions/PolyaCutoff.lean`](../../RNSSolutions/PolyaCutoff.lean)

@@ -38,6 +38,10 @@ def shift_avoids_wheels : Prop :=
   ∀ L m q : Nat, 1 < m → (primorial_modulus L + m).Prime → q.Prime → q < L → ¬ q ∣ m
 ```
 
+**Terms used:**
+
+- `primorial_modulus` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The length of the combined cycle of all active wheels: the product of every prime below `limit` (the primorial).
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.FortunateCeiling.shift_avoids_wheels_holds` in [`RNSSolutions/FortunateCeiling.lean`](../../RNSSolutions/FortunateCeiling.lean)
@@ -55,6 +59,10 @@ def shift_prime_below_ceiling : Prop :=
   ∀ L m : Nat, 1 < m → (primorial_modulus L + m).Prime → m < L * L → m.Prime
 ```
 
+**Terms used:**
+
+- `primorial_modulus` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The length of the combined cycle of all active wheels: the product of every prime below `limit` (the primorial).
+
 **Rests on:** [`ShieldCertificates.window_prime_iff`](ShieldCertificates.md#window_prime_iff)
 
 **Proof:** `RNS.FortunateCeiling.shift_prime_below_ceiling_step` in [`RNSSolutions/FortunateCeiling.lean`](../../RNSSolutions/FortunateCeiling.lean); joined to its inputs in [`RNSSolutions/Assemble.lean`](../../RNSSolutions/Assemble.lean)
@@ -70,6 +78,10 @@ to the cycle of the wheels below `L`, gives a prime is at least `L` squared. -/
 def composite_shift_at_least_ceiling : Prop :=
   ∀ L m : Nat, 1 < m → ¬ m.Prime → (primorial_modulus L + m).Prime → L * L ≤ m
 ```
+
+**Terms used:**
+
+- `primorial_modulus` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The length of the combined cycle of all active wheels: the product of every prime below `limit` (the primorial).
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
@@ -89,6 +101,10 @@ def composite_shift_semiprime_below_cube : Prop :=
     m < L * L * L → m.IsSemiprime
 ```
 
+**Terms used:**
+
+- `primorial_modulus` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The length of the combined cycle of all active wheels: the product of every prime below `limit` (the primorial).
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.FortunateCeiling.composite_shift_semiprime_below_cube_holds` in [`RNSSolutions/FortunateCeiling.lean`](../../RNSSolutions/FortunateCeiling.lean)
@@ -105,6 +121,10 @@ the first `k` primes is the cycle of the wheels below the `(k+1)`-st prime
 def first_primes_eq_cycle : Prop :=
   ∀ k : Nat, (∏ i ∈ Finset.range k, Nat.nth Nat.Prime i) = primorial_modulus (Nat.nth Nat.Prime k)
 ```
+
+**Terms used:**
+
+- `primorial_modulus` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The length of the combined cycle of all active wheels: the product of every prime below `limit` (the primorial).
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
@@ -123,6 +143,10 @@ def primorial_eq_cycle : Prop :=
   ∀ n : Nat, primorial (Nat.nth Nat.Prime n) = primorial_modulus (Nat.nth Nat.Prime (n + 1))
 ```
 
+**Terms used:**
+
+- `primorial_modulus` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The length of the combined cycle of all active wheels: the product of every prime below `limit` (the primorial).
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.FortunateCeiling.primorial_eq_cycle_holds` in [`RNSSolutions/FortunateCeiling.lean`](../../RNSSolutions/FortunateCeiling.lean)
@@ -138,6 +162,10 @@ prime. -/
 def fortunate_spec : Prop :=
   ∀ n : Nat, 1 < fortunate n ∧ (primorial (Nat.nth Nat.Prime n) + fortunate n).Prime
 ```
+
+**Terms used:**
+
+- `fortunate` (this node) — The Fortunate number (0-indexed, as in `formal-conjectures`): the smallest number above 1 that, added to the product of the primes up to the `(n+1)`-st prime, gives a prime.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
@@ -155,6 +183,10 @@ def fortunate_at_least_next_prime : Prop :=
   ∀ n : Nat, Nat.nth Nat.Prime (n + 1) ≤ fortunate n
 ```
 
+**Terms used:**
+
+- `fortunate` (this node) — The Fortunate number (0-indexed, as in `formal-conjectures`): the smallest number above 1 that, added to the product of the primes up to the `(n+1)`-st prime, gives a prime.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.FortunateCeiling.fortunate_at_least_next_prime_holds` in [`RNSSolutions/FortunateCeiling.lean`](../../RNSSolutions/FortunateCeiling.lean)
@@ -170,6 +202,10 @@ def fortunate_prime_below_ceiling : Prop :=
   ∀ n : Nat, fortunate n < Nat.nth Nat.Prime (n + 1) * Nat.nth Nat.Prime (n + 1) →
     (fortunate n).Prime
 ```
+
+**Terms used:**
+
+- `fortunate` (this node) — The Fortunate number (0-indexed, as in `formal-conjectures`): the smallest number above 1 that, added to the product of the primes up to the `(n+1)`-st prime, gives a prime.
 
 **Rests on:** [`ShieldCertificates.window_prime_iff`](ShieldCertificates.md#window_prime_iff)
 
@@ -188,6 +224,10 @@ def fortune_of_ceiling : Prop :=
     ∀ n : Nat, (fortunate n).Prime
 ```
 
+**Terms used:**
+
+- `fortunate` (this node) — The Fortunate number (0-indexed, as in `formal-conjectures`): the smallest number above 1 that, added to the product of the primes up to the `(n+1)`-st prime, gives a prime.
+
 **Rests on:** [`ShieldCertificates.window_prime_iff`](ShieldCertificates.md#window_prime_iff)
 
 **Proof:** `RNS.FortunateCeiling.fortune_of_ceiling_step` in [`RNSSolutions/FortunateCeiling.lean`](../../RNSSolutions/FortunateCeiling.lean); joined to its inputs in [`RNSSolutions/Assemble.lean`](../../RNSSolutions/Assemble.lean)
@@ -204,6 +244,10 @@ def smallest_composite_shift_spec : Prop :=
   ∀ n : Nat, (1 < smallest_composite_shift n ∧ ¬ (smallest_composite_shift n).Prime) ∧
     ((∏ i ∈ Finset.range n, Nat.nth Nat.Prime i) + smallest_composite_shift n).Prime
 ```
+
+**Terms used:**
+
+- `smallest_composite_shift` (this node) — OEIS A038771 (as in `formal-conjectures`): the smallest composite number that, added to the product of the first `n` primes, gives a prime.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
@@ -222,6 +266,10 @@ def smallest_composite_shift_floor : Prop :=
   ∀ n : Nat, Nat.nth Nat.Prime n * Nat.nth Nat.Prime n ≤ smallest_composite_shift n
 ```
 
+**Terms used:**
+
+- `smallest_composite_shift` (this node) — OEIS A038771 (as in `formal-conjectures`): the smallest composite number that, added to the product of the first `n` primes, gives a prime.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.FortunateCeiling.smallest_composite_shift_floor_holds` in [`RNSSolutions/FortunateCeiling.lean`](../../RNSSolutions/FortunateCeiling.lean)
@@ -238,6 +286,10 @@ def smallest_composite_shift_semiprime_below_cube : Prop :=
   ∀ n : Nat, smallest_composite_shift n < Nat.nth Nat.Prime n * Nat.nth Nat.Prime n * Nat.nth Nat.Prime n →
     (smallest_composite_shift n).IsSemiprime
 ```
+
+**Terms used:**
+
+- `smallest_composite_shift` (this node) — OEIS A038771 (as in `formal-conjectures`): the smallest composite number that, added to the product of the first `n` primes, gives a prime.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
@@ -256,6 +308,10 @@ def semiprime_conjecture_of_cube : Prop :=
       Nat.nth Nat.Prime n * Nat.nth Nat.Prime n * Nat.nth Nat.Prime n) →
     ∀ n : Nat, (smallest_composite_shift n).IsSemiprime
 ```
+
+**Terms used:**
+
+- `smallest_composite_shift` (this node) — OEIS A038771 (as in `formal-conjectures`): the smallest composite number that, added to the product of the first `n` primes, gives a prime.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 

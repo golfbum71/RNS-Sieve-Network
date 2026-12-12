@@ -39,6 +39,10 @@ def singular_series_average_one : Prop :=
       Filter.atTop (nhds 1)
 ```
 
+**Terms used:**
+
+- `hardy_littlewood_constant` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The Hardy–Littlewood constant of an offset pattern: the product of every wheel's correction factor, over all primes.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Justification:** cited — P. X. Gallagher, On the distribution of primes in short intervals, Mathematika 23 (1976), 4-9, the singular-series average, as restated by Kowalski, equation (1.5). Not proved in Lean.

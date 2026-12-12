@@ -39,6 +39,10 @@ def maier_column_identity : Prop :=
       ∑ c ∈ survivors_upto W U, (rows.filter (fun r => (r * W.prod id + c).Prime)).card
 ```
 
+**Terms used:**
+
+- `survivors_upto` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The numbers from 1 to `N` that survive every wheel in `W`: none of the wheel sizes divides them.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.MaierMatrix.maier_column_identity_holds` in [`RNSSolutions/MaierMatrix.lean`](../../RNSSolutions/MaierMatrix.lean)
@@ -57,6 +61,10 @@ def maier_row_count : Prop :=
     ((survivors_upto W U).filter (fun c => (r * W.prod id + c).Prime)).card =
       ((Finset.Ioc (r * W.prod id) (r * W.prod id + U)).filter Nat.Prime).card
 ```
+
+**Terms used:**
+
+- `survivors_upto` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The numbers from 1 to `N` that survive every wheel in `W`: none of the wheel sizes divides them.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
@@ -77,6 +85,10 @@ def maier_irregularity : Prop :=
     (∃ x ≥ X, (1 + δ) * Real.log x ^ (A - 1) ≤ (primes_in_window x A : ℝ)) ∧
     (∃ x ≥ X, (primes_in_window x A : ℝ) ≤ (1 - δ) * Real.log x ^ (A - 1))
 ```
+
+**Terms used:**
+
+- `primes_in_window` (this node) — The primes above `x` up to `x` plus the integer part of `(log x) ^ A`.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 

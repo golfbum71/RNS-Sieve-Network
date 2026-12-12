@@ -42,6 +42,10 @@ def two_wheel_split_of_remainders : Prop :=
       = a * (survivors_upto {p, q} (({p, q} : Finset Nat).prod id)).card
 ```
 
+**Terms used:**
+
+- `survivors_upto` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The numbers from 1 to `N` that survive every wheel in `W`: none of the wheel sizes divides them.
+
 **Rests on:** [`Sawtooth.even_split_iff_remainders_cancel`](Sawtooth.md#even_split_iff_remainders_cancel)
 
 **Proof:** `RNS.GermainCriterion.two_wheel_split_of_remainders_step` in [`RNSSolutions/GermainCriterion.lean`](../../RNSSolutions/GermainCriterion.lean); joined to its inputs in [`RNSSolutions/Assemble.lean`](../../RNSSolutions/Assemble.lean)
@@ -208,6 +212,10 @@ def split_add_wheel : Prop :=
   ∀ (W : Finset Nat) (k q : Nat), q ∉ W → remainders_cancel W k → remainders_cancel (insert q W) k
 ```
 
+**Terms used:**
+
+- `remainders_cancel` (this node) — The survivors of the wheels `W` split evenly into `k` parts, in remainder form: `Sawtooth`'s signed remainder sum vanishes at every starting residue `a`.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.GermainCriterion.split_add_wheel_holds` in [`RNSSolutions/GermainCriterion.lean`](../../RNSSolutions/GermainCriterion.lean)
@@ -223,6 +231,10 @@ parts gives an even split into `h` parts for every `h` dividing `k`. -/
 def split_fewer_parts : Prop :=
   ∀ (W : Finset Nat) (k h : Nat), 0 < k → h ∣ k → remainders_cancel W k → remainders_cancel W h
 ```
+
+**Terms used:**
+
+- `remainders_cancel` (this node) — The survivors of the wheels `W` split evenly into `k` parts, in remainder form: `Sawtooth`'s signed remainder sum vanishes at every starting residue `a`.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
@@ -242,6 +254,10 @@ def split_remove_dividing_wheel : Prop :=
   ∀ (W : Finset Nat) (k p : Nat), (∀ q ∈ W, q.Prime) → p.Prime → p ∉ W → W.Nonempty → 0 < k →
     p ∣ k → remainders_cancel (insert p W) k → remainders_cancel W k
 ```
+
+**Terms used:**
+
+- `remainders_cancel` (this node) — The survivors of the wheels `W` split evenly into `k` parts, in remainder form: `Sawtooth`'s signed remainder sum vanishes at every starting residue `a`.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
@@ -263,6 +279,10 @@ def two_parts_exception : Prop :=
   ¬ remainders_cancel {2} 2 ∧ ∀ χ : DirichletCharacter ℂ 2, ¬ χ.Odd
 ```
 
+**Terms used:**
+
+- `remainders_cancel` (this node) — The survivors of the wheels `W` split evenly into `k` parts, in remainder form: `Sawtooth`'s signed remainder sum vanishes at every starting residue `a`.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.GermainCriterion.two_parts_exception_holds` in [`RNSSolutions/GermainCriterion.lean`](../../RNSSolutions/GermainCriterion.lean)
@@ -282,6 +302,10 @@ def split_iff_nondividing_wheels : Prop :=
   ∀ (W : Finset Nat) (k : Nat), 0 < k → (∀ p ∈ W, p.Prime) → (∃ p ∈ W, ¬ p ∣ k) →
     (remainders_cancel W k ↔ remainders_cancel (W.filter (fun p => ¬ p ∣ k)) k)
 ```
+
+**Terms used:**
+
+- `remainders_cancel` (this node) — The survivors of the wheels `W` split evenly into `k` parts, in remainder form: `Sawtooth`'s signed remainder sum vanishes at every starting residue `a`.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
@@ -305,6 +329,10 @@ def germain_theorem : Prop :=
         = a * (survivors_upto W (W.prod id)).card) ↔
       ∀ χ : DirichletCharacter ℂ k, χ.Odd → ∃ p ∈ W, χ (p : ZMod k) = 1)
 ```
+
+**Terms used:**
+
+- `survivors_upto` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The numbers from 1 to `N` that survive every wheel in `W`: none of the wheel sizes divides them.
 
 **Rests on:** [`Sawtooth.even_split_iff_remainders_cancel`](Sawtooth.md#even_split_iff_remainders_cancel), [`HurwitzZetaZero.hurwitz_zeta_at_zero`](HurwitzZetaZero.md#hurwitz_zeta_at_zero)
 
@@ -348,6 +376,10 @@ def two_wheel_remainders_of_split : Prop :=
     (p % k = 1 % k ∨ q % k = 1 % k ∨ ((p * p) % k = 1 % k ∧ (p + q) % k = 0))
 ```
 
+**Terms used:**
+
+- `survivors_upto` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The numbers from 1 to `N` that survive every wheel in `W`: none of the wheel sizes divides them.
+
 **Rests on:** [`Sawtooth.even_split_iff_remainders_cancel`](Sawtooth.md#even_split_iff_remainders_cancel), [`HurwitzZetaZero.hurwitz_zeta_at_zero`](HurwitzZetaZero.md#hurwitz_zeta_at_zero)
 
 **Proof:** `RNS.GermainCriterion.two_wheel_remainders_of_split_step` in [`RNSSolutions/GermainCriterion.lean`](../../RNSSolutions/GermainCriterion.lean); joined to its inputs in [`RNSSolutions/Assemble.lean`](../../RNSSolutions/Assemble.lean)
@@ -369,6 +401,10 @@ def two_wheel_split_iff : Prop :=
       = a * (survivors_upto {p, q} (({p, q} : Finset Nat).prod id)).card) ↔
     (p % k = 1 % k ∨ q % k = 1 % k ∨ ((p * p) % k = 1 % k ∧ (p + q) % k = 0)))
 ```
+
+**Terms used:**
+
+- `survivors_upto` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The numbers from 1 to `N` that survive every wheel in `W`: none of the wheel sizes divides them.
 
 **Rests on:** [`Sawtooth.even_split_iff_remainders_cancel`](Sawtooth.md#even_split_iff_remainders_cancel), [`HurwitzZetaZero.hurwitz_zeta_at_zero`](HurwitzZetaZero.md#hurwitz_zeta_at_zero)
 

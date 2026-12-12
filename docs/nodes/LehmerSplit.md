@@ -30,6 +30,10 @@ def lehmer_even_split : Prop :=
       = a * (survivors_upto (insert p W) (W.prod id * p)).card
 ```
 
+**Terms used:**
+
+- `survivors_upto` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The numbers from 1 to `N` that survive every wheel in `W`: none of the wheel sizes divides them.
+
 **Rests on:** [`UniformSubdivision.frozen_wheels_repeat`](UniformSubdivision.md#frozen_wheels_repeat), [`UniformSubdivision.one_wheel_removed`](UniformSubdivision.md#one_wheel_removed)
 
 **Proof:** `RNS.LehmerSplit.lehmer_even_split_step` in [`RNSSolutions/LehmerSplit.lean`](../../RNSSolutions/LehmerSplit.lean); joined to its inputs in [`RNSSolutions/Assemble.lean`](../../RNSSolutions/Assemble.lean)
@@ -49,6 +53,10 @@ def lehmer_even_split_column : Prop :=
     k * (column_survivors_upto (insert p W) r (a * (W.prod id * p) / k)).card
       = a * (column_survivors_upto (insert p W) r (W.prod id * p)).card
 ```
+
+**Terms used:**
+
+- `column_survivors_upto` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The survivors from 1 to `N` in one column: those leaving remainder `r` on division by 6 (5 for the 6n-1 column, 1 for the 6n+1 column).
 
 **Rests on:** [`UniformSubdivision.column_frozen_repeat`](UniformSubdivision.md#column_frozen_repeat), [`UniformSubdivision.column_one_wheel_removed`](UniformSubdivision.md#column_one_wheel_removed)
 

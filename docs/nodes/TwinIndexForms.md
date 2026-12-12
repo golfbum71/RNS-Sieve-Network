@@ -57,6 +57,10 @@ def twin_index_iff : Prop :=
   ∀ m : Nat, 1 ≤ m → (((6 * m - 1).Prime ∧ (6 * m + 1).Prime) ↔ ¬ in_forms m)
 ```
 
+**Terms used:**
+
+- `in_forms` (this node) — `m` is of one of the three forms `6xy + x + y`, `6xy - x - y`, `6xy + x - y` with `x, y` at least 1.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.TwinIndexForms.twin_index_iff_holds` in [`RNSSolutions/TwinIndexForms.lean`](../../RNSSolutions/TwinIndexForms.lean)
@@ -72,6 +76,11 @@ infinitely many indices avoid all three forms. -/
 def twin_conjecture_iff : Prop :=
   twin_prime_conjecture ↔ infinitely_many_free_indices
 ```
+
+**Terms used:**
+
+- `twin_prime_conjecture` (this node) — The twin prime conjecture: twin pairs beyond every bound.
+- `infinitely_many_free_indices` (this node) — Infinitely many indices avoid all three forms.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 

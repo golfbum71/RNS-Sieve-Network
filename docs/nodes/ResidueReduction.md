@@ -34,6 +34,10 @@ def far_mod : Prop :=
   ∀ (n m : ℕ) (y : ℤ), far n m (y % (m : ℤ)) ↔ far n m y
 ```
 
+**Terms used:**
+
+- `far` ([`PileUpLock`](PileUpLock.md)) — At least one `n`-th of a lap from the start.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.ResidueReduction.far_mod_holds` in [`RNSSolutions/ResidueReduction.lean`](../../RNSSolutions/ResidueReduction.lean)
@@ -55,6 +59,12 @@ def residue_check_forces_divisor : Prop :=
       ∃ v ∈ S, (p : ℤ) ∣ v
 ```
 
+**Terms used:**
+
+- `lonely_runner_upto` ([`PileUpLock`](PileUpLock.md)) — The Lonely Runner Conjecture for fields of up to `c + 1` runners, at times that are fractions: every set of at most `c` distinct nonzero speeds has a lonely moment for the runner standing still.
+- `residue_check` (this node) — The residue check for `k` moving runners and the wheel `p`.
+- `has_lonely_time` ([`PileUpLock`](PileUpLock.md)) — The runner standing still has some lonely moment at a time that is a fraction.
+
 **Rests on:** [`TeamShift.team_shift`](TeamShift.md#team_shift)
 
 **Open conjectures in its hypotheses (assumed, never claimed):** `lonely_runner_upto`
@@ -75,6 +85,10 @@ def small_field_checks : Prop :=
   residue_check 3 2 ∧ residue_check 3 3 ∧ residue_check 3 7 ∧ residue_check 3 11 ∧
     residue_check 3 13 ∧ residue_check 4 5
 ```
+
+**Terms used:**
+
+- `residue_check` (this node) — The residue check for `k` moving runners and the wheel `p`.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 

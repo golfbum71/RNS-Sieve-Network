@@ -30,6 +30,12 @@ def twin_share_eq_prod : Prop :=
       = ∏ q ∈ (active_primes limit).erase 2, ((q : Real) - 2) / ((q : Real) - 1)
 ```
 
+**Terms used:**
+
+- `wheel_survivors` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The positions of the combined cycle left open by the twin pattern on every active wheel.
+- `wheel_survivors_gen` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The positions of the combined cycle left open by the offset pattern `T` on every active wheel.
+- `active_primes` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The wheels in use: every prime below `limit`.
+
 **Rests on:** [`SurvivorCount.twin_survivor_count`](SurvivorCount.md#twin_survivor_count), [`SurvivorCount.general_survivor_count`](SurvivorCount.md#general_survivor_count)
 
 **Proof:** `RNS.TwinShare.twin_share_eq_prod_step` in [`RNSSolutions/TwinShare.lean`](../../RNSSolutions/TwinShare.lean); joined to its inputs in [`RNSSolutions/Assemble.lean`](../../RNSSolutions/Assemble.lean)
@@ -50,6 +56,10 @@ def twin_share_split : Prop :=
       = (∏ q ∈ (active_primes limit).erase 2, (1 - 1 / ((q : Real) - 1) ^ 2))
         * ∏ q ∈ (active_primes limit).erase 2, ((q : Real) - 1) / (q : Real)
 ```
+
+**Terms used:**
+
+- `active_primes` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The wheels in use: every prime below `limit`.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 

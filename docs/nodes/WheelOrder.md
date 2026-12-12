@@ -48,6 +48,10 @@ def prime_gt_five_digit_ok : Prop :=
   ∀ p : Nat, p.Prime → p > 5 → digit_ok p = true
 ```
 
+**Terms used:**
+
+- `digit_ok` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — A number passes the last-digit wheel when its last decimal digit is 1, 3, 7 or 9.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.WheelOrder.prime_gt_five_digit_ok_holds` in [`RNSSolutions/WheelOrder.lean`](../../RNSSolutions/WheelOrder.lean)
@@ -66,6 +70,11 @@ def wheel_gap_floor : Prop :=
     is_candidate (n + digit_gap (n % 10) b) = true ∨
       is_candidate (n + digit_gap (n % 10) b + 10) = true
 ```
+
+**Terms used:**
+
+- `is_candidate` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — A number passes the mod-6 wheel when its remainder on division by 6 is 1 or 5.
+- `digit_gap` (this node) — The forward distance, from 1 to 10, from a number ending in digit `a` to the next number ending in digit `b` (a full lap of 10 when `a = b`).
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 

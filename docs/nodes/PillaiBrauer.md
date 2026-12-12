@@ -51,6 +51,10 @@ def pillai_witness_17 : Prop :=
   ∀ i < 17, ∃ j < 17, j ≠ i ∧ ∃ p ∈ small_wheels, p ∣ 2184 + i ∧ p ∣ 2184 + j
 ```
 
+**Terms used:**
+
+- `small_wheels` (this node) — The six wheels up to 13.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.PillaiBrauer.pillai_witness_17_holds` in [`RNSSolutions/PillaiBrauer.lean`](../../RNSSolutions/PillaiBrauer.lean)

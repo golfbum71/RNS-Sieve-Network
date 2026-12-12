@@ -33,6 +33,10 @@ def dudek_johnston_statement : Prop :=
   ∀ n : Nat, 1 ≤ n → ∃ a, n ^ 2 < a ∧ a < (n + 1) ^ 2 ∧ primeOmega a ≤ 4
 ```
 
+**Terms used:**
+
+- `primeOmega` (this node) — The number of prime factors of a number, counted with repetition.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Justification:** cited — Dudek and Johnston, Almost primes between all squares, arXiv:2501.18048 (2025), Theorem 1.2. Not proved in Lean.

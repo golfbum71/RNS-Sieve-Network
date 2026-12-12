@@ -34,6 +34,11 @@ def admissible_of_large_primes : Prop :=
   ∀ T : Finset Nat, (∀ p, p.Prime → p ≤ T.card → w T p < p) → is_admissible T
 ```
 
+**Terms used:**
+
+- `w` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — How many distinct positions on the wheel of size `p` the offset pattern `T` occupies.
+- `is_admissible` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — An offset pattern is admissible when no wheel is completely covered by it: at every prime, at least one position is left open.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.Admissibility.admissible_of_large_primes_holds` in [`RNSSolutions/Admissibility.lean`](../../RNSSolutions/Admissibility.lean)
@@ -49,6 +54,10 @@ position of any wheel. -/
 def zero_two_admissible : Prop :=
   is_admissible ({0, 2} : Finset Nat)
 ```
+
+**Terms used:**
+
+- `is_admissible` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — An offset pattern is admissible when no wheel is completely covered by it: at every prime, at least one position is left open.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
@@ -67,6 +76,10 @@ def zero_two_four_not_admissible : Prop :=
   ¬ is_admissible ({0, 2, 4} : Finset Nat)
 ```
 
+**Terms used:**
+
+- `is_admissible` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — An offset pattern is admissible when no wheel is completely covered by it: at every prime, at least one position is left open.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.Admissibility.zero_two_four_not_admissible_holds` in [`RNSSolutions/Admissibility.lean`](../../RNSSolutions/Admissibility.lean)
@@ -84,6 +97,11 @@ def ap_offsets_admissible_iff : Prop :=
   ∀ d k : Nat, d ≠ 0 →
     (is_admissible (ap_offsets d k) ↔ ∀ p, p.Prime → p ≤ k → p ∣ d)
 ```
+
+**Terms used:**
+
+- `is_admissible` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — An offset pattern is admissible when no wheel is completely covered by it: at every prime, at least one position is left open.
+- `ap_offsets` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The offset pattern of an evenly spaced run of `k` numbers with spacing `d`: `{0, d, 2d, ..., (k-1)d}`.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 

@@ -30,6 +30,13 @@ def twin_sifted_bound : Prop :=
         + ∑ D ∈ W.powerset.filter (fun D => D.card ≤ t), ((twin_rho D : ℕ) : ℝ)
 ```
 
+**Terms used:**
+
+- `sifted` ([`BrunPureSieve`](BrunPureSieve.md)) — The positions from 1 to `N` at which no wheel in `W` divides `g m`.
+- `twin_g` (this node) — The twin share of a wheel: one half for the wheel at 2, two over the wheel for every other wheel.
+- `esymm_k` ([`BrunTruncation`](BrunTruncation.md)) — The sum, over the sets of exactly `k` wheels, of the product of their shares.
+- `twin_rho` ([`BrunTwinCount`](BrunTwinCount.md)) — The number of twin roots in one cycle of the product of `D`: one for the wheel at 2, two for every other wheel, multiplied together.
+
 **Rests on:** [`BrunPureSieve.twin_bonferroni_upper`](BrunPureSieve.md#twin_bonferroni_upper), [`BrunTwinCount.twin_multiples_count`](BrunTwinCount.md#twin_multiples_count), [`BrunTruncation.truncation_error`](BrunTruncation.md#truncation_error)
 
 **Proof:** `RNS.BrunTwinBound.twin_sifted_bound_step` in [`RNSSolutions/BrunTwinBound.lean`](../../RNSSolutions/BrunTwinBound.lean)
@@ -44,6 +51,12 @@ The twin prime pairs up to N are at most L plus the twin survivors of the wheels
 def twin_count_le_sifted : Prop :=
   ∀ (L N : Nat), twin_prime_count N ≤ L + (sifted (active_primes L) (fun n => n * (n + 2)) N).card
 ```
+
+**Terms used:**
+
+- `twin_prime_count` (this node) — The twin prime pairs whose smaller member is at most `N`.
+- `sifted` ([`BrunPureSieve`](BrunPureSieve.md)) — The positions from 1 to `N` at which no wheel in `W` divides `g m`.
+- `active_primes` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The wheels in use: every prime below `limit`.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 

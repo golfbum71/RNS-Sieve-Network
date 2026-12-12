@@ -40,6 +40,11 @@ def open_below_next_square : Prop :=
     open_upto p n → n.Prime
 ```
 
+**Terms used:**
+
+- `next_prime_after` (this node) — `q` is the next prime after `p`: prime, above `p`, with no prime between.
+- `open_upto` (this node) — `n` is open on every wheel up to `p`: no prime up to `p` divides it.
+
 **Rests on:** [`SquareRootShield.square_root_shield`](SquareRootShield.md#square_root_shield)
 
 **Proof:** `RNS.TwinSquareWindow.open_below_next_square_step` in [`RNSSolutions/TwinSquareWindow.lean`](../../RNSSolutions/TwinSquareWindow.lean); joined to its inputs in [`RNSSolutions/Assemble.lean`](../../RNSSolutions/Assemble.lean)
@@ -56,6 +61,11 @@ between `p` and the next prime's square. -/
 def twin_window_iff : Prop :=
   twin_prime_conjecture ↔ ∀ N : Nat, ∃ p : Nat, N ≤ p ∧ p.Prime ∧ twin_in_window p
 ```
+
+**Terms used:**
+
+- `twin_prime_conjecture` (this node) — The twin prime conjecture: twin pairs beyond every bound.
+- `twin_in_window` (this node) — A pair `n, n + 2` above `p` and below the next prime's square, both open on every wheel up to `p`.
 
 **Rests on:** [`SquareRootShield.square_root_shield`](SquareRootShield.md#square_root_shield)
 

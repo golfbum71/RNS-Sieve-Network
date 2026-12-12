@@ -43,6 +43,11 @@ def pattern_multiples_count : Prop :=
       ≤ ((pattern_rho L D : ℕ) : ℝ)
 ```
 
+**Terms used:**
+
+- `pattern_value` (this node) — The product of the forms of `L` at the position `m`.
+- `pattern_rho` (this node) — The product of the blocked counts of the wheels in `D`.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.PatternUpperBound.pattern_multiples_count_holds` in [`RNSSolutions/PatternUpperBound.lean`](../../RNSSolutions/PatternUpperBound.lean)
@@ -68,6 +73,13 @@ def pattern_sieve_bound : Prop :=
           else 0
 ```
 
+**Terms used:**
+
+- `primitive_forms` (this node) — Primitive forms: every leading coefficient is at least 1 and the two coefficients of each form share no factor.
+- `pattern_sifted` (this node) — The survivors among the positions 1 to `N`: those where no sieve wheel divides the product of the forms.
+- `pattern_selberg_sum` (this node) — Selberg's pattern sum: over the divisors `l` of the wheel product with `l²` at most the level `y`, the product over the prime factors `p` of `l` of the blocked count over (`p` − the blocked count).
+- `pattern_wheel_product` (this node) — The product of the sieve wheels.
+
 **Rests on:** [`SelbergBound.selberg_bound`](SelbergBound.md#selberg_bound), [`PatternUpperBound.pattern_multiples_count`](PatternUpperBound.md#pattern_multiples_count), [`BadWheels.blocked_le_card`](BadWheels.md#blocked_le_card)
 
 **Proof:** `RNS.PatternUpperBound.pattern_sieve_bound_step` in [`RNSSolutions/PatternUpperBound.lean`](../../RNSSolutions/PatternUpperBound.lean)
@@ -90,6 +102,12 @@ def pattern_selberg_sum_lower : Prop :=
         c * Real.log y ^ k ≤ bad_factor L * pattern_selberg_sum L z y
 ```
 
+**Terms used:**
+
+- `primitive_forms` (this node) — Primitive forms: every leading coefficient is at least 1 and the two coefficients of each form share no factor.
+- `bad_factor` (this node) — The bad factor: over the wheels larger than the number of forms dividing the bad product, (the wheel − its blocked count) over (the wheel − the number of forms).
+- `pattern_selberg_sum` (this node) — Selberg's pattern sum: over the divisors `l` of the wheel product with `l²` at most the level `y`, the product over the prime factors `p` of `l` of the blocked count over (`p` − the blocked count).
+
 **Rests on:** [`BadWheels.blocked_le_card`](BadWheels.md#blocked_le_card), [`BadWheels.blocked_eq_card_iff`](BadWheels.md#blocked_eq_card_iff)
 
 **Proof:** `RNS.PatternUpperBound.pattern_selberg_sum_lower_step` in [`RNSSolutions/PatternUpperBound.lean`](../../RNSSolutions/PatternUpperBound.lean)
@@ -111,6 +129,12 @@ def pattern_count_le : Prop :=
       ∀ N : ℕ, N₀ ≤ (N : ℝ) →
         (pattern_count L N : ℝ) ≤ C * bad_factor L * N / Real.log N ^ k
 ```
+
+**Terms used:**
+
+- `primitive_forms` (this node) — Primitive forms: every leading coefficient is at least 1 and the two coefficients of each form share no factor.
+- `pattern_count` (this node) — The positions from 1 to `N` where every form is prime.
+- `bad_factor` (this node) — The bad factor: over the wheels larger than the number of forms dividing the bad product, (the wheel − its blocked count) over (the wheel − the number of forms).
 
 **Rests on:** [`PatternUpperBound.pattern_sieve_bound`](PatternUpperBound.md#pattern_sieve_bound), [`PatternUpperBound.pattern_selberg_sum_lower`](PatternUpperBound.md#pattern_selberg_sum_lower), [`BadWheels.blocked_le_card`](BadWheels.md#blocked_le_card)
 

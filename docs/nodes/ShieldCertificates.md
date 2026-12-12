@@ -53,6 +53,10 @@ def active_primes_cover : Prop :=
   ∀ X L : Nat, X < L * L → ∀ q, q.Prime → q * q ≤ X → q ∈ active_primes L
 ```
 
+**Terms used:**
+
+- `active_primes` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The wheels in use: every prime below `limit`.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.ShieldCertificates.active_primes_cover_holds` in [`RNSSolutions/ShieldCertificates.lean`](../../RNSSolutions/ShieldCertificates.lean)
@@ -89,6 +93,10 @@ def forward_ap_prime_of_active_shield : Prop :=
     ∀ i ∈ Finset.range k, (a + i * d).Prime
 ```
 
+**Terms used:**
+
+- `active_primes` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The wheels in use: every prime below `limit`.
+
 **Rests on:** [`SquareRootShield.square_root_shield`](SquareRootShield.md#square_root_shield)
 
 **Proof:** `RNS.ShieldCertificates.forward_ap_prime_of_active_shield_step` in [`RNSSolutions/ShieldCertificates.lean`](../../RNSSolutions/ShieldCertificates.lean); joined to its inputs in [`RNSSolutions/Assemble.lean`](../../RNSSolutions/Assemble.lean)
@@ -108,6 +116,10 @@ def backward_ap_prime_of_active_shield : Prop :=
     ∀ i ∈ Finset.range k, (a - i * d).Prime
 ```
 
+**Terms used:**
+
+- `active_primes` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The wheels in use: every prime below `limit`.
+
 **Rests on:** [`SquareRootShield.square_root_shield`](SquareRootShield.md#square_root_shield)
 
 **Proof:** `RNS.ShieldCertificates.backward_ap_prime_of_active_shield_step` in [`RNSSolutions/ShieldCertificates.lean`](../../RNSSolutions/ShieldCertificates.lean); joined to its inputs in [`RNSSolutions/Assemble.lean`](../../RNSSolutions/Assemble.lean)
@@ -125,6 +137,10 @@ def tuple_prime_of_active_shield : Prop :=
     (∀ t ∈ T, ∀ q ∈ active_primes L, q < n + t → ¬ q ∣ n + t) →
     ∀ t ∈ T, (n + t).Prime
 ```
+
+**Terms used:**
+
+- `active_primes` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The wheels in use: every prime below `limit`.
 
 **Rests on:** [`SquareRootShield.square_root_shield`](SquareRootShield.md#square_root_shield)
 
@@ -194,6 +210,10 @@ def window_prime_iff : Prop :=
     (n.Prime ↔ ∀ q ∈ active_primes cutoff, ¬ q ∣ n)
 ```
 
+**Terms used:**
+
+- `active_primes` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The wheels in use: every prime below `limit`.
+
 **Rests on:** [`SquareRootShield.square_root_shield`](SquareRootShield.md#square_root_shield)
 
 **Proof:** `RNS.ShieldCertificates.window_prime_iff_step` in [`RNSSolutions/ShieldCertificates.lean`](../../RNSSolutions/ShieldCertificates.lean); joined to its inputs in [`RNSSolutions/Assemble.lean`](../../RNSSolutions/Assemble.lean)
@@ -210,6 +230,10 @@ def window_twin_iff : Prop :=
     ((n.Prime ∧ (n + 2).Prime) ↔
       ((∀ q ∈ active_primes cutoff, ¬ q ∣ n) ∧ (∀ q ∈ active_primes cutoff, ¬ q ∣ n + 2)))
 ```
+
+**Terms used:**
+
+- `active_primes` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The wheels in use: every prime below `limit`.
 
 **Rests on:** [`SquareRootShield.square_root_shield`](SquareRootShield.md#square_root_shield)
 

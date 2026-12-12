@@ -38,6 +38,11 @@ def von_koch_bound : Prop :=
     |(Nat.primeCounting ⌊x⌋₊ : ℝ) - log_integral x| ≤ C * Real.sqrt x * Real.log x
 ```
 
+**Terms used:**
+
+- `riemann_hypothesis` (this node) — The Riemann hypothesis, as stated in Mathlib (proved in Lean by Alpöge, 2026; see node `AlpogeRH`).
+- `log_integral` (this node) — The logarithmic integral from 2 (offset form).
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Justification:** cited — H. von Koch, Sur la distribution des nombres premiers, Acta Math. 24 (1901), 159-182, the error term of the prime count under the Riemann hypothesis. Not proved in Lean.

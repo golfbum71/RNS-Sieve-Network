@@ -38,6 +38,12 @@ def valid_starting_residues_card_formula : Prop :=
       ∏ q ∈ active_primes L, (if q ∣ d then q - 1 else q - k)
 ```
 
+**Terms used:**
+
+- `wheel_survivors_gen` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The positions of the combined cycle left open by the offset pattern `T` on every active wheel.
+- `ap_offsets` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The offset pattern of an evenly spaced run of `k` numbers with spacing `d`: `{0, d, 2d, ..., (k-1)d}`.
+- `active_primes` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The wheels in use: every prime below `limit`.
+
 **Rests on:** [`SurvivorCount.general_survivor_count`](SurvivorCount.md#general_survivor_count)
 
 **Proof:** `RNS.Pruning.valid_starting_residues_card_formula_step` in [`RNSSolutions/Pruning.lean`](../../RNSSolutions/Pruning.lean); joined to its inputs in [`RNSSolutions/Assemble.lean`](../../RNSSolutions/Assemble.lean)

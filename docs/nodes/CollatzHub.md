@@ -42,6 +42,11 @@ def hub_step_tracks_collatz : Prop :=
     (n % 4 = 3 → col (col (6 * n - 2)) = 6 * hubStep n - 2)
 ```
 
+**Terms used:**
+
+- `col` (this node) — One step of the Collatz map: halve an even number, send an odd number `x` to `3x + 1`.
+- `hubStep` (this node) — The hub map on the index `n` of the hub value `6n - 2`: the index after one loop from the hub back to the hub.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.CollatzHub.hub_step_tracks_collatz_holds` in [`RNSSolutions/CollatzHub.lean`](../../RNSSolutions/CollatzHub.lean)
@@ -57,6 +62,10 @@ Starting from 2^k·m, k steps of the hub map end at 3^k·m.
 def run_formula : Prop :=
   ∀ k m : Nat, hubIter k (2 ^ k * m) = 3 ^ k * m
 ```
+
+**Terms used:**
+
+- `hubIter` (this node) — The hub map applied `k` times.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
@@ -75,6 +84,10 @@ def exit_pairing : Prop :=
   ∀ k m : Nat, (3 ^ k * m) % 4 = 1 →
     hubIter (k + 2) (2 ^ (k + 1) * m) = hubIter (k + 1) (2 ^ k * m)
 ```
+
+**Terms used:**
+
+- `hubIter` (this node) — The hub map applied `k` times.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
@@ -95,6 +108,10 @@ def predecessors_complete : Prop :=
     u = 4 * v - 1 ∨ (v % 3 = 0 ∧ 3 * u = 2 * v) ∨ (v % 3 = 1 ∧ 3 * u = 4 * v - 1)
 ```
 
+**Terms used:**
+
+- `hubStep` (this node) — The hub map on the index `n` of the hub value `6n - 2`: the index after one loop from the hub back to the hub.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.CollatzHub.predecessors_complete_holds` in [`RNSSolutions/CollatzHub.lean`](../../RNSSolutions/CollatzHub.lean)
@@ -111,6 +128,10 @@ into `v` in one loop, and its hub value is exactly 4 times the hub value of
 def ladder_entry : Prop :=
   ∀ v : Nat, 1 ≤ v → hubStep (4 * v - 1) = v ∧ 6 * (4 * v - 1) - 2 = 4 * (6 * v - 2)
 ```
+
+**Terms used:**
+
+- `hubStep` (this node) — The hub map on the index `n` of the hub value `6n - 2`: the index after one loop from the hub back to the hub.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
@@ -144,6 +165,10 @@ def run_entry : Prop :=
   ∀ j : Nat, hubStep (2 * j) = 3 * j
 ```
 
+**Terms used:**
+
+- `hubStep` (this node) — The hub map on the index `n` of the hub value `6n - 2`: the index after one loop from the hub back to the hub.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.CollatzHub.run_entry_holds` in [`RNSSolutions/CollatzHub.lean`](../../RNSSolutions/CollatzHub.lean)
@@ -161,6 +186,11 @@ def pairing_is_ladder : Prop :=
   ∀ j : Nat, hubStep (4 * j + 1) = 3 * j + 1 ∧ hubIter 2 (8 * j + 2) = 3 * j + 1
 ```
 
+**Terms used:**
+
+- `hubStep` (this node) — The hub map on the index `n` of the hub value `6n - 2`: the index after one loop from the hub back to the hub.
+- `hubIter` (this node) — The hub map applied `k` times.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.CollatzHub.pairing_is_ladder_holds` in [`RNSSolutions/CollatzHub.lean`](../../RNSSolutions/CollatzHub.lean)
@@ -176,6 +206,10 @@ larger, the index was even: every peak is the end of a run. -/
 def up_only_on_bad_loop : Prop :=
   ∀ n : Nat, n < hubStep n → n % 2 = 0
 ```
+
+**Terms used:**
+
+- `hubStep` (this node) — The hub map on the index `n` of the hub value `6n - 2`: the index after one loop from the hub back to the hub.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
@@ -193,6 +227,10 @@ that climbs to `P` without passing it goes through `2P/3`. -/
 def funnel_trunk : Prop :=
   ∀ u P : Nat, 1 ≤ P → P % 3 = 0 → hubStep u = P → u < P → 3 * u = 2 * P
 ```
+
+**Terms used:**
+
+- `hubStep` (this node) — The hub map on the index `n` of the hub value `6n - 2`: the index after one loop from the hub back to the hub.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
@@ -212,6 +250,10 @@ def fair_block : Prop :=
     hubStep (4 * k) + hubStep (4 * k + 1) + hubStep (4 * k + 2) + hubStep (4 * k + 3) + 1 =
       4 * k + (4 * k + 1) + (4 * k + 2) + (4 * k + 3)
 ```
+
+**Terms used:**
+
+- `hubStep` (this node) — The hub map on the index `n` of the hub value `6n - 2`: the index after one loop from the hub back to the hub.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
@@ -237,6 +279,11 @@ def counting_step : Prop :=
         + (if v % 3 = 1 then (ancBelow B ((4 * v - 1) / 3)).card else 0)
 ```
 
+**Terms used:**
+
+- `hubIter` (this node) — The hub map applied `k` times.
+- `ancBelow` (this node) — The tree of `v` below the ceiling `B`: every index that reaches `v` without ever reaching `B`.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.CollatzHub.counting_step_holds` in [`RNSSolutions/CollatzHub.lean`](../../RNSSolutions/CollatzHub.lean)
@@ -253,6 +300,10 @@ def count_zero_at_ceiling : Prop :=
   ∀ B v : Nat, B ≤ v → (ancBelow B v).card = 0
 ```
 
+**Terms used:**
+
+- `ancBelow` (this node) — The tree of `v` below the ceiling `B`: every index that reaches `v` without ever reaching `B`.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.CollatzHub.count_zero_at_ceiling_holds` in [`RNSSolutions/CollatzHub.lean`](../../RNSSolutions/CollatzHub.lean)
@@ -268,6 +319,10 @@ the hub value of rung `i` is `4^i` times the hub value of `v`. -/
 def rung_hub_value : Prop :=
   ∀ v i : Nat, 1 ≤ v → 6 * rung v i - 2 = 4 ^ i * (6 * v - 2)
 ```
+
+**Terms used:**
+
+- `rung` (this node) — Rung `i` of the ladder above `v`: `v`, then `4v - 1`, then `4(4v - 1) - 1`, and so on.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
@@ -287,6 +342,13 @@ def ladder_sum : Prop :=
     (∀ k, hubIter (k + 1) v ≠ v) →
     (ancBelow B v).card = (Finset.range L).sum (fun i => rungCount B (rung v i))
 ```
+
+**Terms used:**
+
+- `rung` (this node) — Rung `i` of the ladder above `v`: `v`, then `4v - 1`, then `4(4v - 1) - 1`, and so on.
+- `hubIter` (this node) — The hub map applied `k` times.
+- `ancBelow` (this node) — The tree of `v` below the ceiling `B`: every index that reaches `v` without ever reaching `B`.
+- `rungCount` (this node) — What one ladder rung `r` adds to the count below the ceiling `B`: the rung itself, plus the tree of its run entry `2r/3` if `r` is divisible by 3, plus the tree of its branch entry `(4r - 1)/3` if `r` leaves remainder 1 on division by 3.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
@@ -308,6 +370,11 @@ def sub_peak_rule : Prop :=
     (q % 6 = 3 ↔ (q % 2 = 1 ∧ ∃ u ∈ ancBelow B v, u % 2 = 0 ∧ hubStep u = q))
 ```
 
+**Terms used:**
+
+- `ancBelow` (this node) — The tree of `v` below the ceiling `B`: every index that reaches `v` without ever reaching `B`.
+- `hubStep` (this node) — The hub map on the index `n` of the hub value `6n - 2`: the index after one loop from the hub back to the hub.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.CollatzHub.sub_peak_rule_holds` in [`RNSSolutions/CollatzHub.lean`](../../RNSSolutions/CollatzHub.lean)
@@ -328,6 +395,10 @@ def free_step : Prop :=
   ∀ j : Nat, hubIter 3 (16 * j + 5) = 27 * j + 9 ∧ hubIter 2 (16 * j + 13) = 18 * j + 15
 ```
 
+**Terms used:**
+
+- `hubIter` (this node) — The hub map applied `k` times.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.CollatzHub.free_step_holds` in [`RNSSolutions/CollatzHub.lean`](../../RNSSolutions/CollatzHub.lean)
@@ -346,6 +417,10 @@ def block_handoff : Prop :=
   ∀ A : Nat, 0 < A → col^[5] (48 * A - 5) = 54 * A - 5
 ```
 
+**Terms used:**
+
+- `col` (this node) — One step of the Collatz map: halve an even number, send an odd number `x` to `3x + 1`.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.CollatzHub.block_handoff_holds` in [`RNSSolutions/CollatzHub.lean`](../../RNSSolutions/CollatzHub.lean)
@@ -363,6 +438,10 @@ def block_chain : Prop :=
   ∀ t L m : Nat, 0 < m →
     col^[5 * t] (6 * (2 ^ (3 * t + L) * m) - 5) = 6 * (9 ^ t * (2 ^ L * m)) - 5
 ```
+
+**Terms used:**
+
+- `col` (this node) — One step of the Collatz map: halve an even number, send an odd number `x` to `3x + 1`.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
@@ -385,6 +464,10 @@ def block_of_ones_drops : Prop :=
     (1 ≤ t → t ≤ 2 → col^[5 * t + 3] (6 * (2 ^ (3 * t) * m) - 5) < 6 * (2 ^ (3 * t) * m) - 5)
 ```
 
+**Terms used:**
+
+- `col` (this node) — One step of the Collatz map: halve an even number, send an odd number `x` to `3x + 1`.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.CollatzHub.block_of_ones_drops_holds` in [`RNSSolutions/CollatzHub.lean`](../../RNSSolutions/CollatzHub.lean)
@@ -402,6 +485,10 @@ def climb_formula : Prop :=
   ∀ j a : Nat, col^[2 * j] (2 ^ j * a - 1) = 3 ^ j * a - 1
 ```
 
+**Terms used:**
+
+- `col` (this node) — One step of the Collatz map: halve an even number, send an odd number `x` to `3x + 1`.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.CollatzHub.climb_formula_holds` in [`RNSSolutions/CollatzHub.lean`](../../RNSSolutions/CollatzHub.lean)
@@ -416,6 +503,10 @@ h halvings take 2^h times c to c.
 def halving_formula : Prop :=
   ∀ h c : Nat, col^[h] (2 ^ h * c) = c
 ```
+
+**Terms used:**
+
+- `col` (this node) — One step of the Collatz map: halve an even number, send an odd number `x` to `3x + 1`.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
@@ -438,6 +529,10 @@ def one_drop_tide : Prop :=
     col^[2 * j + h] (2 ^ j * m - 1) = c ∧ c < 2 ^ j * m - 1
 ```
 
+**Terms used:**
+
+- `col` (this node) — One step of the Collatz map: halve an even number, send an odd number `x` to `3x + 1`.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.CollatzHub.one_drop_tide_holds` in [`RNSSolutions/CollatzHub.lean`](../../RNSSolutions/CollatzHub.lean)
@@ -453,6 +548,10 @@ landing on `c`, whenever its top `3^j · m − 1` is `2^d · c`: `2j + d` steps.
 def block_step : Prop :=
   ∀ j d m c : Nat, 3 ^ j * m = 2 ^ d * c + 1 → col^[2 * j + d] (2 ^ j * m - 1) = c
 ```
+
+**Terms used:**
+
+- `col` (this node) — One step of the Collatz map: halve an even number, send an odd number `x` to `3x + 1`.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
@@ -471,6 +570,10 @@ def block_landing : Prop :=
   ∀ j d j₂ m m₂ : Nat, 0 < m₂ → 3 ^ j * m + 2 ^ d = 2 ^ (d + j₂) * m₂ + 1 →
     col^[2 * j + d] (2 ^ j * m - 1) = 2 ^ j₂ * m₂ - 1
 ```
+
+**Terms used:**
+
+- `col` (this node) — One step of the Collatz map: halve an even number, send an odd number `x` to `3x + 1`.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
@@ -513,6 +616,10 @@ def two_blocks : Prop :=
     col^[(2 * j₂ + d₂) + (2 * j + d)] (2 ^ j * m - 1) = c
 ```
 
+**Terms used:**
+
+- `col` (this node) — One step of the Collatz map: halve an even number, send an odd number `x` to `3x + 1`.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.CollatzHub.two_blocks_holds` in [`RNSSolutions/CollatzHub.lean`](../../RNSSolutions/CollatzHub.lean)
@@ -530,6 +637,14 @@ def shape_landing : Prop :=
   ∀ n x : Nat, 2 ^ halvingCount (parityWord x n) * col^[n] x =
     3 ^ oddCount (parityWord x n) * x + shapeOffset (parityWord x n)
 ```
+
+**Terms used:**
+
+- `halvingCount` (this node) — Number of halvings in a shape.
+- `parityWord` (this node) — The shape of the first `n` steps from `x`: `true` for an odd step (up), `false` for a halving.
+- `col` (this node) — One step of the Collatz map: halve an even number, send an odd number `x` to `3x + 1`.
+- `oddCount` (this node) — Number of odd steps in a shape.
+- `shapeOffset` (this node) — The offset of a shape: what the +1s of its odd steps add, built from the order of its steps alone (each odd step adds a power of 2, tripled by every later odd step).
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
@@ -551,6 +666,14 @@ def cycle_equation : Prop :=
       shapeOffset (parityWord x n)
 ```
 
+**Terms used:**
+
+- `col` (this node) — One step of the Collatz map: halve an even number, send an odd number `x` to `3x + 1`.
+- `halvingCount` (this node) — Number of halvings in a shape.
+- `parityWord` (this node) — The shape of the first `n` steps from `x`: `true` for an odd step (up), `false` for a halving.
+- `oddCount` (this node) — Number of odd steps in a shape.
+- `shapeOffset` (this node) — The offset of a shape: what the +1s of its odd steps add, built from the order of its steps alone (each odd step adds a power of 2, tripled by every later odd step).
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.CollatzHub.cycle_equation_holds` in [`RNSSolutions/CollatzHub.lean`](../../RNSSolutions/CollatzHub.lean)
@@ -570,6 +693,12 @@ def cycle_shape_tests : Prop :=
   shapeOffset [true, false, true, false, false, false] = 5 ∧
   ∀ x : Nat, parityWord x 6 = [true, false, true, false, false, false] → col^[6] x ≠ x
 ```
+
+**Terms used:**
+
+- `shapeOffset` (this node) — The offset of a shape: what the +1s of its odd steps add, built from the order of its steps alone (each odd step adds a power of 2, tripled by every later odd step).
+- `parityWord` (this node) — The shape of the first `n` steps from `x`: `true` for an odd step (up), `false` for a halving.
+- `col` (this node) — One step of the Collatz map: halve an even number, send an odd number `x` to `3x + 1`.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
@@ -591,6 +720,10 @@ def neg17_handoff : Prop :=
   ∀ y : Nat, 0 < y → col^[18] (2048 * y - 17) = 2187 * y - 17
 ```
 
+**Terms used:**
+
+- `col` (this node) — One step of the Collatz map: halve an even number, send an odd number `x` to `3x + 1`.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.CollatzHub.neg17_handoff_holds` in [`RNSSolutions/CollatzHub.lean`](../../RNSSolutions/CollatzHub.lean)
@@ -606,6 +739,10 @@ after `18 t` steps. -/
 def neg17_chain : Prop :=
   ∀ t y : Nat, 0 < y → col^[18 * t] (2048 ^ t * y - 17) = 2187 ^ t * y - 17
 ```
+
+**Terms used:**
+
+- `col` (this node) — One step of the Collatz map: halve an even number, send an odd number `x` to `3x + 1`.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
@@ -629,6 +766,13 @@ def digit_carry : Prop :=
     col^[n] r + 2 * 3 ^ oddCount (parityWord r n) * q
 ```
 
+**Terms used:**
+
+- `col` (this node) — One step of the Collatz map: halve an even number, send an odd number `x` to `3x + 1`.
+- `halvingCount` (this node) — Number of halvings in a shape.
+- `parityWord` (this node) — The shape of the first `n` steps from `x`: `true` for an odd step (up), `false` for a halving.
+- `oddCount` (this node) — Number of odd steps in a shape.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.CollatzHub.digit_carry_holds` in [`RNSSolutions/CollatzHub.lean`](../../RNSSolutions/CollatzHub.lean)
@@ -648,6 +792,14 @@ def base3_law : Prop :=
   ∀ n x : Nat, (2 ^ halvingCount (parityWord x n) * col^[n] x) % 3 ^ oddCount (parityWord x n) =
     shapeOffset (parityWord x n) % 3 ^ oddCount (parityWord x n)
 ```
+
+**Terms used:**
+
+- `halvingCount` (this node) — Number of halvings in a shape.
+- `parityWord` (this node) — The shape of the first `n` steps from `x`: `true` for an odd step (up), `false` for a halving.
+- `col` (this node) — One step of the Collatz map: halve an even number, send an odd number `x` to `3x + 1`.
+- `oddCount` (this node) — Number of odd steps in a shape.
+- `shapeOffset` (this node) — The offset of a shape: what the +1s of its odd steps add, built from the order of its steps alone (each odd step adds a power of 2, tripled by every later odd step).
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
@@ -686,6 +838,10 @@ def short_descents : Prop :=
     col^[8] (32 * a + 23) = 27 * a + 20
 ```
 
+**Terms used:**
+
+- `col` (this node) — One step of the Collatz map: halve an even number, send an odd number `x` to `3x + 1`.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.CollatzHub.short_descents_holds` in [`RNSSolutions/CollatzHub.lean`](../../RNSSolutions/CollatzHub.lean)
@@ -703,6 +859,10 @@ def climbs_never_merge : Prop :=
   ∀ a b : Nat, col a = col b → a < b → b % 2 = 0 ∧ a % 2 = 1 ∧ b = 2 * col b
 ```
 
+**Terms used:**
+
+- `col` (this node) — One step of the Collatz map: halve an even number, send an odd number `x` to `3x + 1`.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.CollatzHub.climbs_never_merge_holds` in [`RNSSolutions/CollatzHub.lean`](../../RNSSolutions/CollatzHub.lean)
@@ -719,6 +879,10 @@ An odd q with 3q + 1 = 2^h times v reaches v after h + 1 steps; this is how a cl
 def drop_onto : Prop :=
   ∀ q v h : Nat, 3 * q + 1 = 2 ^ h * v → q % 2 = 1 → col^[h + 1] q = v
 ```
+
+**Terms used:**
+
+- `col` (this node) — One step of the Collatz map: halve an even number, send an odd number `x` to `3x + 1`.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
@@ -770,6 +934,10 @@ def hub_base6 : Prop :=
     (n % 4 = 3 → hubStep n = (9 * n + 9) / 36)
 ```
 
+**Terms used:**
+
+- `hubStep` (this node) — The hub map on the index `n` of the hub value `6n - 2`: the index after one loop from the hub back to the hub.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.CollatzHub.hub_base6_holds` in [`RNSSolutions/CollatzHub.lean`](../../RNSSolutions/CollatzHub.lean)
@@ -795,6 +963,10 @@ def n_register : Prop :=
     (n % 2 = 1 → col (6 * n) = 6 * ((n - 1) / 2) + 3)
 ```
 
+**Terms used:**
+
+- `col` (this node) — One step of the Collatz map: halve an even number, send an odd number `x` to `3x + 1`.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.CollatzHub.n_register_holds` in [`RNSSolutions/CollatzHub.lean`](../../RNSSolutions/CollatzHub.lean)
@@ -811,6 +983,11 @@ same place plus `3^u · q`, where `u` is the odd steps. -/
 def syr_carry : Prop :=
   ∀ n r q : Nat, syr^[n] (r + 2 ^ n * q) = syr^[n] r + 3 ^ tOdd r n * q
 ```
+
+**Terms used:**
+
+- `syr` (this node) — The step that reads one binary digit: odd `x` to `(3x + 1)/2`, even `x` to `x/2`.
+- `tOdd` (this node) — Odd steps among the first `n` one-digit steps from `x`.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
@@ -831,6 +1008,10 @@ def ending_decides : Prop :=
   ∀ i r k q : Nat, i ≤ k → tOdd (r + 2 ^ k * q) i = tOdd r i
 ```
 
+**Terms used:**
+
+- `tOdd` (this node) — Odd steps among the first `n` one-digit steps from `x`.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.CollatzHub.ending_decides_holds` in [`RNSSolutions/CollatzHub.lean`](../../RNSSolutions/CollatzHub.lean)
@@ -850,6 +1031,10 @@ def fork_rules : Prop :=
   (∀ n u : Nat, 2 ^ n < 3 ^ u → 2 ^ (n + 1) < 3 ^ (u + 1))
 ```
 
+**Terms used:**
+
+- `syr` (this node) — The step that reads one binary digit: odd `x` to `(3x + 1)/2`, even `x` to `x/2`.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.CollatzHub.fork_rules_holds` in [`RNSSolutions/CollatzHub.lean`](../../RNSSolutions/CollatzHub.lean)
@@ -865,6 +1050,12 @@ is `3^u · x + offset`, with `u` the odd steps. -/
 def syr_landing : Prop :=
   ∀ n x : Nat, 2 ^ n * syr^[n] x = 3 ^ tOdd x n * x + syrOffset x n
 ```
+
+**Terms used:**
+
+- `syr` (this node) — The step that reads one binary digit: odd `x` to `(3x + 1)/2`, even `x` to `x/2`.
+- `tOdd` (this node) — Odd steps among the first `n` one-digit steps from `x`.
+- `syrOffset` (this node) — The offset of the first `n` one-digit steps from `x`: what the +1s add.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
@@ -885,6 +1076,11 @@ def offset_third : Prop :=
   ∀ n x A B : Nat, (∀ i, i < n → 2 ^ (B + i) ≤ 3 ^ (A + tOdd x i)) →
     3 * 2 ^ B * syrOffset x n ≤ tOdd x n * 3 ^ (A + tOdd x n)
 ```
+
+**Terms used:**
+
+- `tOdd` (this node) — Odd steps among the first `n` one-digit steps from `x`.
+- `syrOffset` (this node) — The offset of the first `n` one-digit steps from `x`: what the +1s add.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
@@ -907,6 +1103,11 @@ def terras_certificate : Prop :=
     tOdd x n * 3 ^ tOdd x n < 3 * x * (2 ^ n - 3 ^ tOdd x n) → syr^[n] x < x
 ```
 
+**Terms used:**
+
+- `tOdd` (this node) — Odd steps among the first `n` one-digit steps from `x`.
+- `syr` (this node) — The step that reads one binary digit: odd `x` to `(3x + 1)/2`, even `x` to `x/2`.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.CollatzHub.terras_certificate_holds` in [`RNSSolutions/CollatzHub.lean`](../../RNSSolutions/CollatzHub.lean)
@@ -928,6 +1129,12 @@ def terras_needs_long_trip : Prop :=
     ∀ n x : Nat, (∀ i, i < n → 2 ^ i ≤ 3 ^ tOdd x i) → 3 ^ tOdd x n < 2 ^ n →
       C * tOdd x n ^ (μ + 1) < 3 * x → syr^[n] x < x
 ```
+
+**Terms used:**
+
+- `PowerGap` (this node) — A power gap between 2 and 3 (an outside result, taken as a hypothesis): with constants `C` and `μ`, whenever `3^u < 2^n` (with `u ≥ 1`), the gap `2^n − 3^u` is at least `3^u / (C · u^μ)`.
+- `tOdd` (this node) — Odd steps among the first `n` one-digit steps from `x`.
+- `syr` (this node) — The step that reads one binary digit: odd `x` to `(3x + 1)/2`, even `x` to `x/2`.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 

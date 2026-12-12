@@ -40,6 +40,10 @@ def legendre_phi_recurrence : Prop :=
       (survivors_upto W N).card
 ```
 
+**Terms used:**
+
+- `survivors_upto` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The numbers from 1 to `N` that survive every wheel in `W`: none of the wheel sizes divides them.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.BuchstabIdentity.legendre_phi_recurrence_holds` in [`RNSSolutions/BuchstabIdentity.lean`](../../RNSSolutions/BuchstabIdentity.lean)
@@ -61,6 +65,10 @@ def buchstab_identity : Prop :=
       ((survivors_upto W N).card : ℤ) -
         ∑ q ∈ E, ((survivors_upto (W ∪ E.filter (fun r => r < q)) (N / q)).card : ℤ)
 ```
+
+**Terms used:**
+
+- `survivors_upto` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The numbers from 1 to `N` that survive every wheel in `W`: none of the wheel sizes divides them.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 

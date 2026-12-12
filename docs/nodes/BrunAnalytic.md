@@ -27,6 +27,11 @@ def twin_product_bound : Prop :=
   ∀ L : Nat, 2 ≤ L → ∏ p ∈ active_primes L, (1 - twin_g p) ≤ 2 * (1 / Real.log L) ^ 2
 ```
 
+**Terms used:**
+
+- `active_primes` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The wheels in use: every prime below `limit`.
+- `twin_g` ([`BrunTwinBound`](BrunTwinBound.md)) — The twin share of a wheel: one half for the wheel at 2, two over the wheel for every other wheel.
+
 **Rests on:** [`SurvivorCount.twin_survivor_count`](SurvivorCount.md#twin_survivor_count), [`ShareBounds.twin_share_le_two_inv_log_sq`](ShareBounds.md#twin_share_le_two_inv_log_sq)
 
 **Proof:** `RNS.BrunAnalytic.twin_product_bound_step` in [`RNSSolutions/BrunAnalytic.lean`](../../RNSSolutions/BrunAnalytic.lean)
@@ -42,6 +47,10 @@ def twin_prime_count_bound : Prop :=
   ∃ C N₀ : ℝ, ∀ N : Nat, N₀ ≤ (N : ℝ) →
     (twin_prime_count N : ℝ) ≤ C * N / Real.log N ^ ((3 : ℝ) / 2)
 ```
+
+**Terms used:**
+
+- `twin_prime_count` ([`BrunTwinBound`](BrunTwinBound.md)) — The twin prime pairs whose smaller member is at most `N`.
 
 **Rests on:** [`BrunTwinBound.twin_sifted_bound`](BrunTwinBound.md#twin_sifted_bound), [`BrunTwinBound.twin_count_le_sifted`](BrunTwinBound.md#twin_count_le_sifted), [`BrunTruncation.esymm_power_bound`](BrunTruncation.md#esymm_power_bound), [`BrunAnalytic.twin_product_bound`](BrunAnalytic.md#twin_product_bound), [`MertensSecond.prime_reciprocal_upper`](MertensSecond.md#prime_reciprocal_upper)
 

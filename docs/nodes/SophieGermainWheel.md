@@ -26,6 +26,10 @@ def sophie_germain_mod_six : Prop :=
   ∀ p : Nat, sophie_germain p → 3 < p → p % 6 = 5
 ```
 
+**Terms used:**
+
+- `sophie_germain` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — A Sophie Germain prime: a prime whose double plus one is also prime.
+
 **Rests on:** [`Wheel6.prime_gt_three_is_candidate`](Wheel6.md#prime_gt_three_is_candidate)
 
 **Proof:** `RNS.SophieGermainWheel.sophie_germain_mod_six_step` in [`RNSSolutions/SophieGermainWheel.lean`](../../RNSSolutions/SophieGermainWheel.lean); joined to its inputs in [`RNSSolutions/Assemble.lean`](../../RNSSolutions/Assemble.lean)
@@ -42,6 +46,10 @@ def sophie_germain_not_ends_in_seven : Prop :=
   ∀ p : Nat, sophie_germain p → p % 10 ≠ 7
 ```
 
+**Terms used:**
+
+- `sophie_germain` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — A Sophie Germain prime: a prime whose double plus one is also prime.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.SophieGermainWheel.sophie_germain_not_ends_in_seven_holds` in [`RNSSolutions/SophieGermainWheel.lean`](../../RNSSolutions/SophieGermainWheel.lean)
@@ -56,6 +64,10 @@ A Sophie Germain prime above 5 ends in 1, 3 or 9.
 def sophie_germain_last_digit : Prop :=
   ∀ p : Nat, sophie_germain p → 5 < p → p % 10 = 1 ∨ p % 10 = 3 ∨ p % 10 = 9
 ```
+
+**Terms used:**
+
+- `sophie_germain` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — A Sophie Germain prime: a prime whose double plus one is also prime.
 
 **Rests on:** [`WheelOrder.prime_gt_five_digit_ok`](WheelOrder.md#prime_gt_five_digit_ok)
 

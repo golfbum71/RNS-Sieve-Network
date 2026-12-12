@@ -76,6 +76,10 @@ def pile_up_frees_iff : Prop :=
       ¬ P.gcd sp ∣ u
 ```
 
+**Terms used:**
+
+- `far` (this node) — At least one `n`-th of a lap from the start.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.PileUpLock.pile_up_frees_iff_holds` in [`RNSSolutions/PileUpLock.lean`](../../RNSSolutions/PileUpLock.lean)
@@ -96,6 +100,10 @@ def shared_point_pile_up : Prop :=
         far 3 m ((u - a) * k)) ↔
       ¬ P.gcd (fun i => sp i - a) ∣ (u - a)
 ```
+
+**Terms used:**
+
+- `far` (this node) — At least one `n`-th of a lap from the start.
 
 **Rests on:** [`PileUpLock.pile_up_frees_iff`](PileUpLock.md#pile_up_frees_iff)
 

@@ -39,6 +39,10 @@ def larger_sieve : Prop :=
       (∑ q ∈ S, ArithmeticFunction.vonMangoldt q / (classes A q : ℝ) - Real.log N)
 ```
 
+**Terms used:**
+
+- `classes` (this node) — The number of positions the set `A` occupies on the wheel of size `q`.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.LargerSieve.larger_sieve_holds` in [`RNSSolutions/LargerSieve.lean`](../../RNSSolutions/LargerSieve.lean)
@@ -60,6 +64,10 @@ def larger_sieve_few : Prop :=
     (A.card : ℝ) ≤ (∑ q ∈ S, ArithmeticFunction.vonMangoldt q - Real.log N) /
       ((∑ q ∈ S, ArithmeticFunction.vonMangoldt q) / G - Real.log N)
 ```
+
+**Terms used:**
+
+- `classes` (this node) — The number of positions the set `A` occupies on the wheel of size `q`.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 

@@ -35,6 +35,10 @@ def field_size_far_iff : Prop :=
   ∀ (N : ℕ) (y : ℤ), 0 < N → (far N N y ↔ ¬ (N : ℤ) ∣ y)
 ```
 
+**Terms used:**
+
+- `far` ([`PileUpLock`](PileUpLock.md)) — At least one `n`-th of a lap from the start.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.FieldSizeTimes.field_size_far_iff_holds` in [`RNSSolutions/FieldSizeTimes.lean`](../../RNSSolutions/FieldSizeTimes.lean)
@@ -53,6 +57,10 @@ def field_size_lonely_iff : Prop :=
     lonely_at S (S.card + 1) s ↔ ∀ v ∈ S, ¬ ((S.card + 1 : ℕ) : ℤ) ∣ v * s
 ```
 
+**Terms used:**
+
+- `lonely_at` ([`PileUpLock`](PileUpLock.md)) — A lonely moment for the runner standing still.
+
 **Rests on:** [`FieldSizeTimes.field_size_far_iff`](FieldSizeTimes.md#field_size_far_iff)
 
 **Proof:** `RNS.FieldSizeTimes.field_size_lonely_iff_step` in [`RNSSolutions/FieldSizeTimes.lean`](../../RNSSolutions/FieldSizeTimes.lean)
@@ -70,6 +78,10 @@ def consecutive_prime_field : Prop :=
   ∀ (k : ℕ), (k + 1).Prime → ∀ s : ℤ,
     lonely_at (Finset.Icc (1 : ℤ) k) (k + 1) s ↔ ¬ ((k + 1 : ℕ) : ℤ) ∣ s
 ```
+
+**Terms used:**
+
+- `lonely_at` ([`PileUpLock`](PileUpLock.md)) — A lonely moment for the runner standing still.
 
 **Rests on:** [`FieldSizeTimes.field_size_lonely_iff`](FieldSizeTimes.md#field_size_lonely_iff)
 

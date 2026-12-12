@@ -76,6 +76,10 @@ def jacobsthal_twist : Prop :=
     jacobsthal_sum p (n * t ^ 2) = quadraticChar (ZMod p) t * jacobsthal_sum p n
 ```
 
+**Terms used:**
+
+- `jacobsthal_sum` (this node) — Jacobsthal's sum for the twisted curve y² = x³ − n·x: the quadratic character of the cube of a position minus `n` times the position, added around the wheel.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.HasseCurve.jacobsthal_twist_holds` in [`RNSSolutions/HasseCurve.lean`](../../RNSSolutions/HasseCurve.lean)
@@ -94,6 +98,10 @@ def jacobsthal_second_moment : Prop :=
     ∑ n : ZMod p, jacobsthal_sum p n ^ 2 =
       (p : ℤ) * ((p : ℤ) - 1) * (1 + quadraticChar (ZMod p) (-1))
 ```
+
+**Terms used:**
+
+- `jacobsthal_sum` (this node) — Jacobsthal's sum for the twisted curve y² = x³ − n·x: the quadratic character of the cube of a position minus `n` times the position, added around the wheel.
 
 **Rests on:** [`QuadraticCharSum.pair_char_sum_distinct`](QuadraticCharSum.md#pair_char_sum_distinct), [`QuadraticCharSum.pair_char_sum_equal`](QuadraticCharSum.md#pair_char_sum_equal)
 

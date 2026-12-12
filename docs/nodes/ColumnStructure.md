@@ -31,6 +31,11 @@ def columns_multiply : Prop :=
     (∃ n, col_plus a * col_plus b = col_plus n)
 ```
 
+**Terms used:**
+
+- `col_minus` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The "6n-1" column, counted from position 0: 5, 11, 17, 23, ...
+- `col_plus` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The "6n+1" column, counted from position 0: 1, 7, 13, 19, ...
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.ColumnStructure.columns_multiply_holds` in [`RNSSolutions/ColumnStructure.lean`](../../RNSSolutions/ColumnStructure.lean)
@@ -50,6 +55,10 @@ def col_minus_periodicity : Prop :=
     ∃ n_p : Nat, n_p < p ∧ ∀ n : Nat, p ∣ col_minus n ↔ n % p = n_p
 ```
 
+**Terms used:**
+
+- `col_minus` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The "6n-1" column, counted from position 0: 5, 11, 17, 23, ...
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.ColumnStructure.col_minus_periodicity_holds` in [`RNSSolutions/ColumnStructure.lean`](../../RNSSolutions/ColumnStructure.lean)
@@ -64,6 +73,10 @@ Every 6n-1 number has a 6n-1 prime factor.
 def col_minus_has_minus_prime_factor : Prop :=
   ∀ n : Nat, ∃ p, p.Prime ∧ p ∣ col_minus n ∧ p % 6 = 5
 ```
+
+**Terms used:**
+
+- `col_minus` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The "6n-1" column, counted from position 0: 5, 11, 17, 23, ...
 
 **Rests on:** [`Wheel6.prime_gt_three_is_candidate`](Wheel6.md#prime_gt_three_is_candidate)
 
@@ -80,6 +93,10 @@ def col_minus_composite_has_proper_minus_factor : Prop :=
   ∀ n : Nat, ¬ (col_minus n).Prime →
     ∃ p, p.Prime ∧ p ∣ col_minus n ∧ p % 6 = 5 ∧ p < col_minus n
 ```
+
+**Terms used:**
+
+- `col_minus` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The "6n-1" column, counted from position 0: 5, 11, 17, 23, ...
 
 **Rests on:** [`Wheel6.prime_gt_three_is_candidate`](Wheel6.md#prime_gt_three_is_candidate)
 

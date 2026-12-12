@@ -46,6 +46,12 @@ def window_exact_count : Prop :=
         (-1 : ℤ) ^ D.card * (shared_slots A B (q * ∏ r ∈ D, r) : ℤ)
 ```
 
+**Terms used:**
+
+- `first_blocked` (this node) — The slots the wheel `q` is the first to block: the slots strictly between `A` and `B` that `q` divides and no smaller wheel divides.
+- `wheels_below` (this node) — The wheels from 5 up to (not including) `z`.
+- `shared_slots` (this node) — The shared slots of a product `n` of wheels: the numbers `t` on the 6n±1 tracks with `n * t` strictly between `A` and `B`.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.BrocardPrediction.window_exact_count_holds` in [`RNSSolutions/BrocardPrediction.lean`](../../RNSSolutions/BrocardPrediction.lean)
@@ -67,6 +73,12 @@ def window_prime_count : Prop :=
       = shared_slots (p ^ 2) (P ^ 2) 1
 ```
 
+**Terms used:**
+
+- `wheels_below` (this node) — The wheels from 5 up to (not including) `z`.
+- `first_blocked` (this node) — The slots the wheel `q` is the first to block: the slots strictly between `A` and `B` that `q` divides and no smaller wheel divides.
+- `shared_slots` (this node) — The shared slots of a product `n` of wheels: the numbers `t` on the 6n±1 tracks with `n * t` strictly between `A` and `B`.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.BrocardPrediction.window_prime_count_holds` in [`RNSSolutions/BrocardPrediction.lean`](../../RNSSolutions/BrocardPrediction.lean)
@@ -85,6 +97,12 @@ def cycling_blocked_closed_form : Prop :=
   ∀ p L : ℕ, 3 ≤ p → p ≤ L → L < 5 * (p + 1) →
     cycling_blocked p L = (L : ℝ) / 3 * (1 - prime_reciprocals p L - moebius_sum L)
 ```
+
+**Terms used:**
+
+- `cycling_blocked` (this node) — The cycling-only count of blocked slots, for base prime `p` and window length `L`: over the wheels `q` up to `p` and the sets `D` of smaller wheels whose product with `q` is at most `L`, plus or minus `L` over three times that product.
+- `prime_reciprocals` (this node) — The sum of the reciprocals of the primes above `p` up to `L`.
+- `moebius_sum` (this node) — The Möbius sum over the 6n±1 tracks: over the numbers `n` from 1 to `L` not divisible by 2 or 3, the Möbius function of `n` over `n`.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
@@ -106,6 +124,12 @@ def twin_prediction_closed_form : Prop :=
       ((4 * p + 4 : ℕ) : ℝ) / 3
           * (prime_reciprocals p (4 * p + 4) + moebius_sum (4 * p + 4)) - 1
 ```
+
+**Terms used:**
+
+- `twin_prediction` (this node) — The cycling-only prediction for a twin window with base prime `p`: a third of the window length `4 * p + 4`, minus one, minus the cycling-only count of blocked slots.
+- `prime_reciprocals` (this node) — The sum of the reciprocals of the primes above `p` up to `L`.
+- `moebius_sum` (this node) — The Möbius sum over the 6n±1 tracks: over the numbers `n` from 1 to `L` not divisible by 2 or 3, the Möbius function of `n` over `n`.
 
 **Rests on:** [`BrocardPrediction.cycling_blocked_closed_form`](BrocardPrediction.md#cycling_blocked_closed_form)
 

@@ -32,6 +32,10 @@ def twin_multiples_count : Prop :=
       ≤ ((twin_rho D : ℕ) : ℝ)
 ```
 
+**Terms used:**
+
+- `twin_rho` (this node) — The number of twin roots in one cycle of the product of `D`: one for the wheel at 2, two for every other wheel, multiplied together.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.BrunTwinCount.twin_multiples_count_holds` in [`RNSSolutions/BrunTwinCount.lean`](../../RNSSolutions/BrunTwinCount.lean)
@@ -51,6 +55,10 @@ def shift_multiples_count : Prop :=
         - (N : ℝ) * ((shift_rho c D : ℕ) : ℝ) / ((D.prod id : ℕ) : ℝ)|
       ≤ ((shift_rho c D : ℕ) : ℝ)
 ```
+
+**Terms used:**
+
+- `shift_rho` (this node) — The number of roots of `x (x + c)` in one cycle of the product of `D`: one for a wheel dividing `c`, two for every other wheel, multiplied together.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 

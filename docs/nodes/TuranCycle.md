@@ -36,6 +36,10 @@ def hits_sum : Prop :=
   ∀ (W : Finset Nat) (N : Nat), ∑ m ∈ Finset.Ioc 0 N, hits W m = ∑ q ∈ W, N / q
 ```
 
+**Terms used:**
+
+- `hits` (this node) — The number of wheels in `W` dividing the position `m`.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.TuranCycle.hits_sum_holds` in [`RNSSolutions/TuranCycle.lean`](../../RNSSolutions/TuranCycle.lean)
@@ -53,6 +57,10 @@ def hits_sq_sum : Prop :=
   ∀ (W : Finset Nat) (N : Nat),
     ∑ m ∈ Finset.Ioc 0 N, (hits W m) ^ 2 = ∑ q ∈ W, ∑ r ∈ W, N / Nat.lcm q r
 ```
+
+**Terms used:**
+
+- `hits` (this node) — The number of wheels in `W` dividing the position `m`.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
@@ -94,6 +102,10 @@ def turan_wheels : Prop :=
       (N : ℤ) * ((N : ℤ) * (∑ q ∈ W, ∑ r ∈ W, ((N / Nat.lcm q r : Nat) : ℤ)) -
         (∑ q ∈ W, ((N / q : Nat) : ℤ)) ^ 2)
 ```
+
+**Terms used:**
+
+- `survivors_upto` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The numbers from 1 to `N` that survive every wheel in `W`: none of the wheel sizes divides them.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 

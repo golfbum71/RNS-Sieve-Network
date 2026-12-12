@@ -37,6 +37,11 @@ def germain_count_le : Prop :=
     (RNS.PatternReciprocals.position_count germain N : ℝ) ≤ C * N / Real.log N ^ 2
 ```
 
+**Terms used:**
+
+- `position_count` ([`PatternReciprocals`](PatternReciprocals.md)) — The positions from 1 to `N` with the property `P`.
+- `germain` (this node) — The Sophie Germain condition at a position: the position and twice it plus one are both prime.
+
 **Rests on:** [`PatternUpperBound.pattern_count_le`](PatternUpperBound.md#pattern_count_le), [`BadWheels.blocked_le_card`](BadWheels.md#blocked_le_card), [`BadWheels.blocked_eq_card_iff`](BadWheels.md#blocked_eq_card_iff)
 
 **Proof:** `RNS.GermainReciprocals.germain_count_le_step` in [`RNSSolutions/GermainReciprocals.lean`](../../RNSSolutions/GermainReciprocals.lean)
@@ -51,6 +56,11 @@ The reciprocals of the Sophie Germain primes add up to a finite total.
 def germain_reciprocal_summable : Prop :=
   Summable (RNS.PatternReciprocals.reciprocal_of germain)
 ```
+
+**Terms used:**
+
+- `reciprocal_of` ([`PatternReciprocals`](PatternReciprocals.md)) — One over the position when it has the property `P`, and zero otherwise (also zero at position 0).
+- `germain` (this node) — The Sophie Germain condition at a position: the position and twice it plus one are both prime.
 
 **Rests on:** [`PatternReciprocals.summable_of_count_bound`](PatternReciprocals.md#summable_of_count_bound), [`GermainReciprocals.germain_count_le`](GermainReciprocals.md#germain_count_le)
 

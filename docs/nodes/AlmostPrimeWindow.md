@@ -39,6 +39,10 @@ def window_almost_prime : Prop :=
     wheel_free cutoff n → n.Prime ∨ n.IsSemiprime
 ```
 
+**Terms used:**
+
+- `wheel_free` (this node) — No wheel below the cutoff divides the number.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.AlmostPrimeWindow.window_almost_prime_holds` in [`RNSSolutions/AlmostPrimeWindow.lean`](../../RNSSolutions/AlmostPrimeWindow.lean)
@@ -58,6 +62,10 @@ def window_composite_iff : Prop :=
       ∃ p r : Nat, p.Prime ∧ r.Prime ∧ cutoff ≤ p ∧ cutoff ≤ r ∧ n = p * r)
 ```
 
+**Terms used:**
+
+- `wheel_free` (this node) — No wheel below the cutoff divides the number.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.AlmostPrimeWindow.window_composite_iff_holds` in [`RNSSolutions/AlmostPrimeWindow.lean`](../../RNSSolutions/AlmostPrimeWindow.lean)
@@ -75,6 +83,10 @@ def window_prime_iff_odd_factors : Prop :=
   ∀ cutoff n : Nat, 2 ≤ cutoff → cutoff ≤ n → n < cutoff * cutoff * cutoff →
     wheel_free cutoff n → (n.Prime ↔ Odd (ArithmeticFunction.cardFactors n))
 ```
+
+**Terms used:**
+
+- `wheel_free` (this node) — No wheel below the cutoff divides the number.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 

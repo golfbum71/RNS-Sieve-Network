@@ -37,6 +37,10 @@ def blocked_run_is_shift : Prop :=
     ∃ s', 1 ≤ s' ∧ ∀ i < L, ∃ q ∈ active_primes limit, q ∣ s' + i
 ```
 
+**Terms used:**
+
+- `active_primes` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The wheels in use: every prime below `limit`.
+
 **Rests on:** [`CRT.crt_map_bijective`](CRT.md#crt_map_bijective)
 
 **Proof:** `RNS.BlockingRuns.blocked_run_is_shift_step` in [`RNSSolutions/BlockingRuns.lean`](../../RNSSolutions/BlockingRuns.lean); joined to its inputs in [`RNSSolutions/Assemble.lean`](../../RNSSolutions/Assemble.lean)
@@ -59,6 +63,10 @@ def longest_blocked_run_eq_max_gap_sub_one : Prop :=
     (∃ a c : Nat, (∀ q ∈ active_primes limit, ¬ q ∣ a) ∧ (∀ q ∈ active_primes limit, ¬ q ∣ c) ∧
         a < c ∧ (∀ m, a < m → m < c → ∃ q ∈ active_primes limit, q ∣ m) ∧ L + 1 ≤ c - a)
 ```
+
+**Terms used:**
+
+- `active_primes` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The wheels in use: every prime below `limit`.
 
 **Rests on:** [`BlockingRuns.blocked_run_is_shift`](BlockingRuns.md#blocked_run_is_shift)
 

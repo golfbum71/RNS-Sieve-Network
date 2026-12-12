@@ -33,6 +33,10 @@ def far_scale : Prop :=
   ∀ (n d c : ℕ) (y : ℤ), 0 < c → (far n (c * d) ((c : ℤ) * y) ↔ far n d y)
 ```
 
+**Terms used:**
+
+- `far` ([`PileUpLock`](PileUpLock.md)) — At least one `n`-th of a lap from the start.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.ModulusLift.far_scale_holds` in [`RNSSolutions/ModulusLift.lean`](../../RNSSolutions/ModulusLift.lean)
@@ -48,6 +52,10 @@ def good_lifts : Prop :=
   ∀ (n d d' : ℕ) (R : Multiset ℤ), 0 < d' → d ∣ d' → good_at n d R → good_at n d' R
 ```
 
+**Terms used:**
+
+- `good_at` (this node) — A list (multiset) of speeds is good at the denominator `d` for a field of `n` runners when some time with denominator `d` puts every speed at least `1 / n` of a lap from the start.
+
 **Rests on:** [`ModulusLift.far_scale`](ModulusLift.md#far_scale)
 
 **Proof:** `RNS.ModulusLift.good_lifts_step` in [`RNSSolutions/ModulusLift.lean`](../../RNSSolutions/ModulusLift.lean)
@@ -62,6 +70,10 @@ Whether a list is good at a denominator depends only on the speeds' remainders f
 def good_residues : Prop :=
   ∀ (n d : ℕ) (R : Multiset ℤ), good_at n d (R.map (fun r => r % (d : ℤ))) ↔ good_at n d R
 ```
+
+**Terms used:**
+
+- `good_at` (this node) — A list (multiset) of speeds is good at the denominator `d` for a field of `n` runners when some time with denominator `d` puts every speed at least `1 / n` of a lap from the start.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
@@ -80,6 +92,10 @@ def bad_lists_lift : Prop :=
   ∀ (n d d' : ℕ) (R : Multiset ℤ), 0 < d' → d ∣ d' →
     good_at n d (R.map (fun r => r % (d : ℤ))) → good_at n d' (R.map (fun r => r % (d' : ℤ)))
 ```
+
+**Terms used:**
+
+- `good_at` (this node) — A list (multiset) of speeds is good at the denominator `d` for a field of `n` runners when some time with denominator `d` puts every speed at least `1 / n` of a lap from the start.
 
 **Rests on:** [`ModulusLift.good_lifts`](ModulusLift.md#good_lifts), [`ModulusLift.good_residues`](ModulusLift.md#good_residues)
 

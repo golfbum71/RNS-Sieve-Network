@@ -38,6 +38,10 @@ def two_three_bounds : Prop :=
     30 ≤ (survive_two_three A).card ∧ (survive_two_three A).card ≤ 40
 ```
 
+**Terms used:**
+
+- `survive_two_three` (this node) — The members of `A` that survive the wheels 2 and 3.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.SieveDataLimits.two_three_bounds_holds` in [`RNSSolutions/SieveDataLimits.lean`](../../RNSSolutions/SieveDataLimits.lean)
@@ -56,6 +60,10 @@ def two_three_ends : Prop :=
     (∃ A : Finset Nat, A.card = 100 ∧ (A.filter (fun a => 2 ∣ a)).card = 60 ∧
       (A.filter (fun a => 3 ∣ a)).card = 10 ∧ (survive_two_three A).card = 40)
 ```
+
+**Terms used:**
+
+- `survive_two_three` (this node) — The members of `A` that survive the wheels 2 and 3.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
@@ -80,6 +88,11 @@ def upper_sieve_bound : Prop :=
     ((survivors_in W A).card : ℝ) ≤ ∑ D ∈ Ds, wt D * (multiple_count A D : ℝ)
 ```
 
+**Terms used:**
+
+- `survivors_in` (this node) — The members of `A` that no wheel of `W` divides.
+- `multiple_count` (this node) — The multiple count of the set of wheels `D`: the members of `A` that every wheel of `D` divides.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.SieveDataLimits.upper_sieve_bound_holds` in [`RNSSolutions/SieveDataLimits.lean`](../../RNSSolutions/SieveDataLimits.lean)
@@ -98,6 +111,11 @@ def lower_sieve_bound : Prop :=
     (∀ S ⊆ W, ∑ D ∈ Ds.filter (fun D => D ⊆ S), wt D ≤ (if S = ∅ then (1 : ℝ) else 0)) →
     ∑ D ∈ Ds, wt D * (multiple_count A D : ℝ) ≤ ((survivors_in W A).card : ℝ)
 ```
+
+**Terms used:**
+
+- `multiple_count` (this node) — The multiple count of the set of wheels `D`: the members of `A` that every wheel of `D` divides.
+- `survivors_in` (this node) — The members of `A` that no wheel of `W` divides.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 

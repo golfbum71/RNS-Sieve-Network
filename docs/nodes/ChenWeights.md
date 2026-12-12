@@ -42,6 +42,12 @@ def chen_weight_le : Prop :=
       ≤ if ArithmeticFunction.cardFactors n ≤ 2 then (1 : ℝ) else 0
 ```
 
+**Terms used:**
+
+- `small_factors` (this node) — The wheels (primes below `y`) dividing `n`.
+- `chen_triples` (this node) — The ways of writing `n` as a wheel (a prime below `y`) times two primes at least `y`, the smaller of the two first.
+- `small_square_factors` (this node) — The wheels (primes below `y`) whose square divides `n`.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.ChenWeights.chen_weight_le_holds` in [`RNSSolutions/ChenWeights.lean`](../../RNSSolutions/ChenWeights.lean)

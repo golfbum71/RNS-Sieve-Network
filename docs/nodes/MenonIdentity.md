@@ -38,6 +38,10 @@ def menon_wheel_sum : Prop :=
       = (survivors_upto W (W.prod id)).card * 2 ^ W.card
 ```
 
+**Terms used:**
+
+- `survivors_upto` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The numbers from 1 to `N` that survive every wheel in `W`: none of the wheel sizes divides them.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.MenonIdentity.menon_wheel_sum_holds` in [`RNSSolutions/MenonIdentity.lean`](../../RNSSolutions/MenonIdentity.lean)

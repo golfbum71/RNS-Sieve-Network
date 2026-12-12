@@ -58,6 +58,11 @@ def load_nodes():
             "open_statements": data.get("open_statements") or [],
             # Family diagram on GRAPH.md (optional; otherwise GROUPS below).
             "group": meta.get("group"),
+            # Readability (NODE_STANDARDS section 6): the step the argument turns
+            # on, how the node was found and built, and a figure (all optional).
+            "key_step": " ".join(str(meta.get("key_step", "") or "").split()),
+            "history": data.get("history") or [],
+            "picture": meta.get("picture") or "",
         }
         node["statements"] = read_statements(name) if node["built"] else {}
         nodes[name] = node
@@ -74,6 +79,74 @@ def read_statements(name):
     for match in pattern.finditer(text):
         out[match.group(2)] = match.group(1).strip()
     return out
+
+
+# ---------------------------------------------------------------- glossary
+
+def _first_sentence(doc):
+    """First sentence of a docstring, with bold markers and line breaks removed."""
+    text = " ".join(doc.replace("**", "").split())
+    m = re.match(r"(.+?[.!?])(\s|$)", text)
+    return m.group(1) if m else text
+
+
+def load_terms():
+    """Every documented `def`/`abbrev` in Vocabulary.lean and the Conclusions
+    files: name -> list of {node, doc, path}. Used to list, under each claim,
+    the terms its Lean statement uses (NODE_STANDARDS 6.2)."""
+    terms = {}
+    files = [("Vocabulary", os.path.join(ROOT, "RNSNetwork", "Vocabulary.lean"))]
+    files += [(os.path.basename(os.path.dirname(f)), f)
+              for f in sorted(glob.glob(os.path.join(NODES, "*", "Conclusions.lean")))]
+    pat = re.compile(r"/--(.*?)-/\s*(?:@\[[^\]]*\]\s*)?(?:noncomputable\s+|private\s+|protected\s+)*"
+                     r"(?:def|abbrev)\s+([\w.]+)", re.S)
+    for node, path in files:
+        text = open(path, encoding="utf-8").read()
+        for m in pat.finditer(text):
+            name = m.group(2).split(".")[-1]
+            terms.setdefault(name, []).append(
+                {"node": node, "doc": _first_sentence(m.group(1)),
+                 "path": os.path.relpath(path, ROOT).replace(os.sep, "/")})
+    return terms
+
+
+def terms_used(n, claim_id, statement, terms):
+    """Terms from the Vocabulary or other nodes' claims that a statement uses:
+    list of (name, node, first sentence of its docstring)."""
+    body = statement.split("-/", 1)[-1] if statement.lstrip().startswith("/--") else statement
+    body = re.sub(r"--.*", "", body)
+    seen, out = set(), []
+    for ident in re.findall(r"[A-Za-z_][\w.']*", body):
+        name = ident.split(".")[-1]
+        if name == claim_id or name in seen or name not in terms:
+            continue
+        cands = terms[name]
+        qual = ident.split(".")[-2] if "." in ident else None
+        pick = (next((t for t in cands if qual and t["node"] == qual), None)
+                or next((t for t in cands if t["node"] == n["name"]), None)
+                or next((t for t in cands if t["node"] == "Vocabulary"), None)
+                or (cands[0] if len(cands) == 1 else None))
+        if pick is None:
+            continue
+        seen.add(name)
+        out.append((name, pick["node"], pick["doc"]))
+    return out
+
+
+def glossary_md(n, claim_id, statement, terms):
+    used = terms_used(n, claim_id, statement, terms)
+    if not used:
+        return ""
+    md = "**Terms used:**\n\n"
+    for name, node, doc in used:
+        if node == "Vocabulary":
+            where = "[Vocabulary](../../RNSNetwork/Vocabulary.lean)"
+        elif node == n["name"]:
+            where = "this node"
+        else:
+            where = f"[`{node}`]({node}.md)"
+        md += f"- `{name}` ({where}) — {doc}\n"
+    return md + "\n"
 
 
 def node_of(ref):
@@ -744,6 +817,20 @@ def open_statements_section(n):
     return md
 
 
+def history_section(n):
+    """How the node was found and built (NODE_STANDARDS 6.8)."""
+    if not n["history"]:
+        return ""
+    md = ("## History\n\nHow this node was found and built, including changes of "
+          "approach that the final proof does not show.\n\n")
+    for h in n["history"]:
+        if isinstance(h, dict):
+            md += f"- {h.get('date', '')}: {' '.join(str(h.get('note', '')).split())}\n"
+        else:
+            md += f"- {' '.join(str(h).split())}\n"
+    return md + "\n"
+
+
 def write_node_page(n, nodes, edges):
     name = n["name"]
     md = f"# {name} — {n['title']}\n\n{GENERATED}\n\n"
@@ -752,15 +839,23 @@ def write_node_page(n, nodes, edges):
            f"{n['description']}\n\n")
     if n["improves"]:
         md += f"**What it adds:** {n['improves']}\n\n"
+    if n["key_step"]:
+        md += f"**Key step:** {n['key_step']}\n\n"
+    if n["picture"]:
+        md += f"**Picture:** [{n['picture']}]({n['picture']})\n\n"
     md += sources_section(n)
     md += related_section(n, nodes)
     if n["built"]:
         md += "## Claims\n\n"
         for c in n["conclusions"]:
-            md += f'<a id="{c["id"].lower()}"></a>\n### `{c["id"]}`\n\n{c.get("summary", "")}\n\n'
+            md += f'<a id="{c["id"].lower()}"></a>\n### `{c["id"]}`\n\n'
+            if c.get("plain"):
+                md += f'**In plain words:** {" ".join(str(c["plain"]).split())}\n\n'
+            md += f'{c.get("summary", "")}\n\n'
             stmt = n["statements"].get(c["id"])
             if stmt:
                 md += "```lean\n" + stmt + "\n```\n\n"
+                md += glossary_md(n, c["id"], stmt, TERMS)
             imports = c.get("imports") or []
             if imports:
                 md += "**Rests on:** " + ", ".join(
@@ -782,6 +877,7 @@ def write_node_page(n, nodes, edges):
                            "[`RNSSolutions/Assemble.lean`](../../RNSSolutions/Assemble.lean)")
                 md += "\n\n"
         md += open_statements_section(n)
+        md += history_section(n)
         users = sorted({dst for (src, dst) in edges if src == name},
                        key=lambda u: nodes[u]["order"])
         users += [m["name"] for m in nodes.values()
@@ -840,7 +936,12 @@ def write_index(nodes):
     open(os.path.join(ROOT, "docs", "nodes", "README.md"), "w", encoding="utf-8").write(md)
 
 
+TERMS = {}
+
+
 def main():
+    global TERMS
+    TERMS = load_terms()
     nodes = load_nodes()
     edges = edges_built(nodes)
     for (src, dst) in edges:

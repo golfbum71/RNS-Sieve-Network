@@ -36,6 +36,11 @@ def combined_eq_product : Prop :=
     combined_sieve_sum I P wt n = ∏ i ∈ I, sieve_sum (P i) (wt i) n
 ```
 
+**Terms used:**
+
+- `combined_sieve_sum` (this node) — The combined sieve sum at `n` for the ranges `P i` (`i` in `I`) with weights `wt i`: over every choice `c` of one set of wheels `c i` from each range, the product of the weights of the chosen sets, each counted when all its wheels divide `n`.
+- `sieve_sum` (this node) — The sieve sum at `n` of the weights `wt` on the sets of wheels of `P`: the weights of the sets all of whose wheels divide `n`.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.BrunHooley.combined_eq_product_holds` in [`RNSSolutions/BrunHooley.lean`](../../RNSSolutions/BrunHooley.lean)
@@ -54,6 +59,11 @@ def product_upper_sieve : Prop :=
     (∀ i ∈ I, is_upper_sieve (P i) (wt i)) →
     ∀ n : ℕ, (if ∀ i ∈ I, ∀ q ∈ P i, ¬ q ∣ n then (1 : ℝ) else 0) ≤ combined_sieve_sum I P wt n
 ```
+
+**Terms used:**
+
+- `is_upper_sieve` (this node) — `wt` is an upper sieve for the wheels `P`: its sieve sum is at least 1 at every number no wheel of `P` divides, and at least 0 at every other number.
+- `combined_sieve_sum` (this node) — The combined sieve sum at `n` for the ranges `P i` (`i` in `I`) with weights `wt i`: over every choice `c` of one set of wheels `c i` from each range, the product of the weights of the chosen sets, each counted when all its wheels divide `n`.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
@@ -81,6 +91,12 @@ def brun_hooley_bound : Prop :=
         (∑ q ∈ P i, g q) ^ (b i + 1) / ((b i + 1).factorial : ℝ)) +
       ∑ c ∈ I.pi (fun i => small_sets (P i) (b i)), |choice_remainder I S val X g c|
 ```
+
+**Terms used:**
+
+- `sifted_positions` (this node) — The positions of `S` whose values no wheel of any range divides.
+- `small_sets` (this node) — The sets of at most `b` wheels of `P`.
+- `choice_remainder` (this node) — The remainder of a choice: its multiple count minus `X` times the product of the shares of the chosen wheels.
 
 **Rests on:** [`BrunPureSieve.bonferroni_even_fn`](BrunPureSieve.md#bonferroni_even_fn), [`BrunTruncation.truncation_error`](BrunTruncation.md#truncation_error), [`BrunTruncation.esymm_power_bound`](BrunTruncation.md#esymm_power_bound)
 
@@ -127,6 +143,12 @@ def brun_hooley_bound_exp : Prop :=
       ∑ c ∈ I.pi (fun i => small_sets (P i) (b i)), |choice_remainder I S val X g c|
 ```
 
+**Terms used:**
+
+- `sifted_positions` (this node) — The positions of `S` whose values no wheel of any range divides.
+- `small_sets` (this node) — The sets of at most `b` wheels of `P`.
+- `choice_remainder` (this node) — The remainder of a choice: its multiple count minus `X` times the product of the shares of the chosen wheels.
+
 **Rests on:** [`BrunHooley.brun_hooley_bound`](BrunHooley.md#brun_hooley_bound)
 
 **Proof:** `RNS.BrunHooley.brun_hooley_bound_exp_step` in [`RNSSolutions/BrunHooley.lean`](../../RNSSolutions/BrunHooley.lean)
@@ -154,6 +176,12 @@ def brun_hooley_order : Prop :=
       ∑ c ∈ I.pi (fun i => small_sets (P i) (b i)), |choice_remainder I S val X g c|
 ```
 
+**Terms used:**
+
+- `sifted_positions` (this node) — The positions of `S` whose values no wheel of any range divides.
+- `small_sets` (this node) — The sets of at most `b` wheels of `P`.
+- `choice_remainder` (this node) — The remainder of a choice: its multiple count minus `X` times the product of the shares of the chosen wheels.
+
 **Rests on:** [`BrunHooley.brun_hooley_bound_exp`](BrunHooley.md#brun_hooley_bound_exp)
 
 **Proof:** `RNS.BrunHooley.brun_hooley_order_step` in [`RNSSolutions/BrunHooley.lean`](../../RNSSolutions/BrunHooley.lean)
@@ -174,6 +202,10 @@ def choice_product_le : Prop :=
     ∀ c ∈ I.pi (fun i => small_sets (P i) (b i)),
       ∏ x ∈ I.attach, ∏ q ∈ c x.1 x.2, q ≤ ∏ i ∈ I, y i ^ b i
 ```
+
+**Terms used:**
+
+- `small_sets` (this node) — The sets of at most `b` wheels of `P`.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 

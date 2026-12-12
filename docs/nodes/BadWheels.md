@@ -37,6 +37,10 @@ def blocked_le_card : Prop :=
     (blocked L p).card ≤ L.card
 ```
 
+**Terms used:**
+
+- `blocked` (this node) — The positions on the wheel of size `p` blocked by some form of `L`.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.BadWheels.blocked_le_card_holds` in [`RNSSolutions/BadWheels.lean`](../../RNSSolutions/BadWheels.lean)
@@ -52,6 +56,11 @@ def blocked_eq_card_iff : Prop :=
   ∀ (L : Finset (Nat × Nat)) (p : Nat), p.Prime → (∀ ℓ ∈ L, Nat.Coprime ℓ.1 ℓ.2) →
     ((blocked L p).card = L.card ↔ ¬ (p : ℤ) ∣ bad_product L)
 ```
+
+**Terms used:**
+
+- `blocked` (this node) — The positions on the wheel of size `p` blocked by some form of `L`.
+- `bad_product` (this node) — The bad product: the leading coefficients times the cross differences of all ordered pairs of distinct forms.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
@@ -69,6 +78,10 @@ wheel is 2 or 3. -/
 def twin_columns_bad_wheels : Prop :=
   ∀ p : Nat, p.Prime → ((blocked {(6, 5), (6, 7)} p).card < 2 ↔ p = 2 ∨ p = 3)
 ```
+
+**Terms used:**
+
+- `blocked` (this node) — The positions on the wheel of size `p` blocked by some form of `L`.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
@@ -88,6 +101,10 @@ def divisors_pairwise_coprime : Prop :=
     (∀ ℓ ∈ L, d ℓ ∣ ℓ.1 * n + ℓ.2) → (∀ ℓ ∈ L, Nat.Coprime (d ℓ) (bad_product L).natAbs) →
     ∀ ℓ ∈ L, ∀ ℓ' ∈ L, ℓ ≠ ℓ' → Nat.Coprime (d ℓ) (d ℓ')
 ```
+
+**Terms used:**
+
+- `bad_product` (this node) — The bad product: the leading coefficients times the cross differences of all ordered pairs of distinct forms.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 

@@ -40,6 +40,10 @@ def goldbach_first_moment : Prop :=
   ∀ N : ℕ, Nat.primeCounting N ^ 2 ≤ ∑ n ∈ Finset.range (2 * N + 1), goldbach_count n
 ```
 
+**Terms used:**
+
+- `goldbach_count` ([`SelbergTwinRails`](SelbergTwinRails.md)) — The Goldbach pairs of `N`: the `n` between 0 and `N` with `n` and `N − n` both prime (each pair counted in both orders).
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.Schnirelmann.goldbach_first_moment_holds` in [`RNSSolutions/Schnirelmann.lean`](../../RNSSolutions/Schnirelmann.lean)
@@ -56,6 +60,10 @@ squares of the Selberg factor of the numbers from 1 to `N` total at most
 def pair_factor_second_moment : Prop :=
   ∃ C : ℝ, 0 < C ∧ ∀ N : ℕ, ∑ n ∈ Finset.Ioc 0 N, pair_factor n ^ 2 ≤ C * N
 ```
+
+**Terms used:**
+
+- `pair_factor` ([`SelbergTwinRails`](SelbergTwinRails.md)) — The factor for the wheels dividing `h`: the product, over the primes from 5 up dividing `h`, of p over (p − 2).
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
@@ -77,6 +85,10 @@ def goldbach_second_moment : Prop :=
       ≤ C * (N : ℝ) ^ 3
 ```
 
+**Terms used:**
+
+- `goldbach_count` ([`SelbergTwinRails`](SelbergTwinRails.md)) — The Goldbach pairs of `N`: the `n` between 0 and `N` with `n` and `N − n` both prime (each pair counted in both orders).
+
 **Rests on:** [`SelbergTwinRails.selberg_goldbach_bound`](SelbergTwinRails.md#selberg_goldbach_bound), [`Schnirelmann.pair_factor_second_moment`](Schnirelmann.md#pair_factor_second_moment)
 
 **Proof:** `RNS.Schnirelmann.goldbach_second_moment_step` in [`RNSSolutions/Schnirelmann.lean`](../../RNSSolutions/Schnirelmann.lean)
@@ -92,6 +104,10 @@ that are 0, 1 or a sum of two primes has positive Schnirelmann density. -/
 def prime_pair_sums_density : Prop :=
   0 < schnirelmannDensity prime_pair_sums
 ```
+
+**Terms used:**
+
+- `prime_pair_sums` (this node) — The numbers that are 0, 1, or a sum of two primes.
 
 **Rests on:** [`Schnirelmann.goldbach_first_moment`](Schnirelmann.md#goldbach_first_moment), [`Schnirelmann.goldbach_second_moment`](Schnirelmann.md#goldbach_second_moment)
 
@@ -127,6 +143,10 @@ reaches every number with some fixed number `h` of summands. -/
 def schnirelmann_basis : Prop :=
   ∀ A : Set ℕ, 0 ∈ A → 0 < schnirelmannDensity A → ∃ h : ℕ, fold_sum A h = Set.univ
 ```
+
+**Terms used:**
+
+- `fold_sum` (this node) — The sums of `h` members of `A`.
 
 **Rests on:** [`Schnirelmann.schnirelmann_inequality`](Schnirelmann.md#schnirelmann_inequality)
 

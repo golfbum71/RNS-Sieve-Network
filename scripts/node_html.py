@@ -106,6 +106,10 @@ def write_page(n, data, nodes):
             f'<p>{esc(n["description"])}</p>')
     if n["improves"]:
         body += f'<p><b>What it adds:</b> {esc(n["improves"])}</p>'
+    if n.get("key_step"):
+        body += f'<p><b>Key step:</b> {esc(n["key_step"])}</p>'
+    if n.get("picture"):
+        body += f'<p><b>Picture:</b> <a href="{esc(n["picture"])}">{esc(n["picture"])}</a></p>'
     if n["open"]:
         body += ('<p><b>Open conjectures it assumes</b> (never claimed): '
                  + " ".join(f'<code class="openc">{esc(o)}</code>' for o in n["open"]) + "</p>")
@@ -139,7 +143,9 @@ def write_page(n, data, nodes):
         body += f'<h2>Claims ({len(n["claims"])})</h2>'
         for c in n["claims"]:
             body += (f'<div class="claim" id="{esc(c["id"].lower())}"><div class="cid">{esc(c["id"])}</div>'
-                     f'<div class="cst">{esc(c["status"])}</div><div>{esc(c["summary"])}</div>')
+                     f'<div class="cst">{esc(c["status"])}</div>'
+                     + (f'<div><b>In plain words:</b> {esc(c["plain"])}</div>' if c.get("plain") else "")
+                     + f'<div>{esc(c["summary"])}</div>')
             if c["statement"]:
                 body += f'<pre><code>{esc(c["statement"])}</code></pre>'
             body += ('<div class="row"><span class="lbl">Rests on:</span> '

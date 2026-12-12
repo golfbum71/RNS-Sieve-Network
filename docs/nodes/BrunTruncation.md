@@ -32,6 +32,11 @@ def truncation_error : Prop :=
     (-1 : ℝ) ^ t * (trunc_prod W x t - ∏ p ∈ W, (1 - x p)) ≤ esymm_k W x (t + 1)
 ```
 
+**Terms used:**
+
+- `trunc_prod` (this node) — Inclusion–exclusion for the product of one minus each share, stopped after the sets of at most `t` wheels.
+- `esymm_k` (this node) — The sum, over the sets of exactly `k` wheels, of the product of their shares.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.BrunTruncation.truncation_error_holds` in [`RNSSolutions/BrunTruncation.lean`](../../RNSSolutions/BrunTruncation.lean)
@@ -49,6 +54,10 @@ def esymm_power_bound : Prop :=
   ∀ (W : Finset Nat) (x : Nat → ℝ) (k : Nat), (∀ p ∈ W, 0 ≤ x p) →
     esymm_k W x k ≤ (∑ p ∈ W, x p) ^ k / (k.factorial : ℝ)
 ```
+
+**Terms used:**
+
+- `esymm_k` (this node) — The sum, over the sets of exactly `k` wheels, of the product of their shares.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 

@@ -35,6 +35,10 @@ def inadmissible_occurrence_contains_prime : Prop :=
     (∀ t ∈ T, (n + t).Prime) → ∃ t ∈ T, n + t = p
 ```
 
+**Terms used:**
+
+- `w` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — How many distinct positions on the wheel of size `p` the offset pattern `T` occupies.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.InadmissibleOccurrences.inadmissible_occurrence_contains_prime_holds` in [`RNSSolutions/InadmissibleOccurrences.lean`](../../RNSSolutions/InadmissibleOccurrences.lean)

@@ -35,6 +35,10 @@ def rankin_upper : Prop :=
     ((smooth_upto W x).card : ℝ) ≤ (x : ℝ) ^ α * ∏ p ∈ W, (1 - (p : ℝ) ^ (-α))⁻¹
 ```
 
+**Terms used:**
+
+- `smooth_upto` (this node) — The numbers from 1 to `x` all of whose prime factors are in `W`.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.SmoothNumbers.rankin_upper_holds` in [`RNSSolutions/SmoothNumbers.lean`](../../RNSSolutions/SmoothNumbers.lean)
@@ -52,6 +56,10 @@ def smooth_count_lower : Prop :=
   ∀ (W : Finset Nat) (y u x : Nat), (∀ p ∈ W, p.Prime) → (∀ p ∈ W, p ≤ y) → 1 ≤ y →
     y ^ u ≤ x → ∑ j ∈ Finset.range (u + 1), W.card.choose j ≤ (smooth_upto W x).card
 ```
+
+**Terms used:**
+
+- `smooth_upto` (this node) — The numbers from 1 to `x` all of whose prime factors are in `W`.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
@@ -71,6 +79,10 @@ def smooth_buchstab : Prop :=
     (smooth_upto (insert p W) x).card =
       (smooth_upto W x).card + (smooth_upto (insert p W) (x / p)).card
 ```
+
+**Terms used:**
+
+- `smooth_upto` (this node) — The numbers from 1 to `x` all of whose prime factors are in `W`.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 

@@ -29,6 +29,10 @@ def primes_between_le : Prop :=
     primesBetween x (x + y) ≤ 2 * y / Real.log z + 6 * z * (1 + Real.log z) ^ 3
 ```
 
+**Terms used:**
+
+- `primesBetween` (this node) — The number of primes in the interval from `a` to `b` (both ends included), copied from PNT+ (`BrunTitchmarsh.primesBetween`).
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `None` in [`None`](../../None)

@@ -36,6 +36,10 @@ def largest_gap_add_wheel : Prop :=
     gap_bound W D → gap_bound (insert p W) (2 * D - 1 / (p : ℚ))
 ```
 
+**Terms used:**
+
+- `gap_bound` (this node) — The gap between the survivor count and its share stays within `D`.
+
 **Rests on:** [`UniformSubdivision.frozen_wheels_repeat`](UniformSubdivision.md#frozen_wheels_repeat), [`UniformSubdivision.one_wheel_removed`](UniformSubdivision.md#one_wheel_removed)
 
 **Proof:** `RNS.LargestGap.largest_gap_add_wheel_step` in [`RNSSolutions/LargestGap.lean`](../../RNSSolutions/LargestGap.lean)

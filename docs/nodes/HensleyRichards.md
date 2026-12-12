@@ -37,6 +37,12 @@ def HL_A_and_B_incompatible : Prop :=
       ¬ (HL_conjecture_A ∧ HL_conjecture_B)
 ```
 
+**Terms used:**
+
+- `is_admissible` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — An offset pattern is admissible when no wheel is completely covered by it: at every prime, at least one position is left open.
+- `HL_conjecture_A` (this node) — Hardy–Littlewood Conjecture A (open, never claimed): every nonempty admissible offset pattern is realized as simultaneous primes infinitely often.
+- `HL_conjecture_B` (this node) — Hardy–Littlewood Conjecture B (open, never claimed): the number of primes up to a sum of two numbers, each at least 2, is at most the sum of the counts up to each.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Open conjectures in its hypotheses (assumed, never claimed):** `HL_conjecture_A`, `HL_conjecture_B`

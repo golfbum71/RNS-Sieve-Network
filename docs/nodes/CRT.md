@@ -29,6 +29,10 @@ def crt_map_bijective : Prop :=
   ∀ limit : Nat, Function.Bijective (crt_map limit)
 ```
 
+**Terms used:**
+
+- `crt_map` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — Reading one position of the combined cycle as one position on each individual wheel: a remainder modulo the primorial is sent to its remainder modulo each active prime.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.CRT.crt_map_bijective_holds` in [`RNSSolutions/CRT.lean`](../../RNSSolutions/CRT.lean)

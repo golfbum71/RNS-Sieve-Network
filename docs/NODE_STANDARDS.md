@@ -86,7 +86,104 @@ the node's files. Keep the metadata complete enough that this page answers
       hypothesis are `related:` entries.
 - [ ] Sources with links for anything not original; original work says so.
 - [ ] `python scripts/graph.py` rerun; the node page reads correctly.
+- [ ] Every claim has a `plain:` line, repeated as `In plain words:` in its
+      docstring, saying which quantities are chosen and which are fixed.
+- [ ] Every `def` has a docstring; helper names say what they are.
+- [ ] `key_step:` names the lemma the argument turns on; `history:` filled.
+- [ ] No main proof over about 60 lines; each opens with a roadmap comment.
+- [ ] Constants and `maxHeartbeats` lines say why; routine lemmas say
+      **Routine**.
+- [ ] Nearly every proof step has a comment in words.
 - [ ] Built clean on GitHub with only the standard three axioms.
+
+## 6. Readable by a person, not only by Lean
+
+Lean checks that a proof is right; it does not make the proof understandable.
+When Terry Tao and Thomas Bloom recorded themselves reading AI-written papers
+(December 2026), neither read the Lean. What slowed them down was the
+mathematics as written: notation they lost track of, related objects with
+unrelated names, constants with no stated origin, quantities they mistook for
+free choices, and no record of how the argument was found. What helped was a
+key step named up front, a picture, and knowing which steps were routine.
+These rules carry those lessons into the network.
+
+### 6.1 Plain-words statement of every claim
+
+- Each claim has a `plain:` line in `formalization.yaml`: what the claim says
+  in everyday language, as you would say it to someone who has never seen the
+  network. No Lean names, no algebra letters; say "the wheel", "the cycle",
+  "the number of offsets", not `p`, `M`, `T.card`.
+- The same sentence opens the claim's docstring in `Conclusions.lean` as a
+  line starting `In plain words:`. The node page shows it first, above the
+  `summary:` and the Lean.
+- The plain statement says which quantities the reader is free to pick and
+  which are fixed by the construction ("for any pattern you choose", "a
+  constant that depends only on the number of forms"). A defined quantity is
+  never written as if it were a free choice.
+
+### 6.2 Every term the claim uses is one click away
+
+- `graph.py` lists, under each claim on its node page, the terms from
+  `Vocabulary.lean` and from other nodes' `Conclusions.lean` that the Lean
+  statement uses, each with its docstring's first sentence and a link. Nothing
+  needs to be done by hand except giving every `def` a docstring.
+- Every `def` in `Vocabulary.lean` and in any `Conclusions.lean` has a
+  docstring whose first sentence says what the object is in words.
+
+### 6.3 Related objects have related names
+
+- Objects that play the same role get names that show it: a term and the
+  larger term that replaces it are `selberg_term` and `selberg_term_bound`,
+  not `gw` and `kw`.
+- Two- and three-letter names are allowed only for bound variables inside a
+  proof. A helper `def` or `lemma` name says what it is.
+- Claim names in `Conclusions.lean` are never renamed (other nodes and
+  Assemble refer to them); this rule applies to helpers and to new work.
+
+### 6.4 Main proofs are short and say where they end up
+
+- A proof longer than about 60 lines is split: the steps become named lemmas
+  with docstrings, and the main theorem is a short chain of them.
+- The first comment inside a main proof says where the proof ends up and in
+  what order it gets there ("Roadmap: ..."), so a reader can start from the
+  last step and work backward, which is how experienced readers read.
+- Every node names its key step under `key_step:` in `formalization.yaml`:
+  the lemma the argument turns on and one sentence on why it matters. Once
+  that step is understood, the rest should read as routine.
+
+### 6.5 Every constant says where it comes from
+
+- When a proof picks a constant, a starting point or a cut-off, a comment at
+  that line says which later step needs it ("chosen so that the error from the
+  last step is at most half the main term").
+- `set_option maxHeartbeats` carries a comment saying which step is slow and
+  why.
+
+### 6.6 Routine steps are marked as routine
+
+- Lemmas that are pure bookkeeping (casts between whole numbers and reals,
+  rearranging a sum, an algebraic identity) say so in their docstring with
+  the word **Routine**, so a reader can skip them knowing Lean has checked
+  them. The lemmas that carry the argument say **Key** or **Step**.
+
+### 6.7 Comments on nearly every step
+
+- Inside every proof, a short comment in words sits above each step that does
+  real work: what is being shown and why it is needed. A reader who skips all
+  the Lean and reads only the comments should be able to follow the argument.
+- Comments describe quantities in words. If a Lean letter is unavoidable, the
+  comment says what it stands for.
+- Comments say what the step does, not how the tactic works; "close the
+  inequality with the two bounds above" rather than "nlinarith".
+
+### 6.8 Pictures and history
+
+- `picture:` in `formalization.yaml` (optional) links a figure on the wheel
+  site that shows the key step. Leave it empty rather than linking a figure
+  that does not show the argument.
+- `history:` in `formalization.yaml` records how the node was found and built:
+  the first build, changes of approach, dead ends, and fixes that taught
+  something. Final write-ups hide the backtracking; this keeps it.
 
 ## Where the network stands
 

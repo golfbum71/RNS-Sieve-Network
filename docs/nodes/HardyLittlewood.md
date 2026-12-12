@@ -28,6 +28,10 @@ def twin_prime_conjecture_implies_infinite_twin_primes : Prop :=
     {n : ℕ | n.Prime ∧ (n + 2).Prime}.Infinite
 ```
 
+**Terms used:**
+
+- `hardy_littlewood_conjecture` (this node) — The Hardy–Littlewood conjecture for an offset pattern (open, never claimed): the actual count of prime patterns below the bound is asymptotically equivalent to the predicted main term.
+
 **Rests on:** [`SingularSeries.hardy_littlewood_constant_pos`](SingularSeries.md#hardy_littlewood_constant_pos), [`Admissibility.zero_two_admissible`](Admissibility.md#zero_two_admissible)
 
 **Open conjectures in its hypotheses (assumed, never claimed):** `hardy_littlewood_conjecture`

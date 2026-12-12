@@ -38,6 +38,11 @@ def no_small_cycles : Prop :=
   EllisonWeak → ∀ x m : Nat, 0 < m → m ≤ Nat.clog 2 x → syr^[m] x ≠ x
 ```
 
+**Terms used:**
+
+- `EllisonWeak` (this node) — Ellison's bound, weakened to whole numbers (an outside result, taken as a hypothesis).
+- `syr` ([`CollatzHub`](CollatzHub.md)) — The step that reads one binary digit: odd `x` to `(3x + 1)/2`, even `x` to `x/2`.
+
 **Rests on:** [`CollatzHub.syr_landing`](CollatzHub.md#syr_landing)
 
 **Proof:** `RNS.SmallCycles.no_small_cycles_step` in [`RNSSolutions/SmallCycles.lean`](../../RNSSolutions/SmallCycles.lean); joined to its inputs in [`RNSSolutions/Assemble.lean`](../../RNSSolutions/Assemble.lean)

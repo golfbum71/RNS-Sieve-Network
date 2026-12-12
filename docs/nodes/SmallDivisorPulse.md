@@ -34,6 +34,10 @@ def small_divisor_time_works : Prop :=
     lonely_at S j 1
 ```
 
+**Terms used:**
+
+- `lonely_at` ([`PileUpLock`](PileUpLock.md)) — A lonely moment for the runner standing still.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.SmallDivisorPulse.small_divisor_time_works_holds` in [`RNSSolutions/SmallDivisorPulse.lean`](../../RNSSolutions/SmallDivisorPulse.lean)
@@ -51,6 +55,10 @@ def counterexample_lcm_dvd_product : Prop :=
   ∀ S : Finset ℤ, ¬ has_lonely_time S →
     (Finset.Icc 2 (S.card + 1)).lcm (fun j : ℕ => (j : ℤ)) ∣ ∏ v ∈ S, v
 ```
+
+**Terms used:**
+
+- `has_lonely_time` ([`PileUpLock`](PileUpLock.md)) — The runner standing still has some lonely moment at a time that is a fraction.
 
 **Rests on:** [`SmallDivisorPulse.small_divisor_time_works`](SmallDivisorPulse.md#small_divisor_time_works)
 

@@ -35,6 +35,11 @@ def column_window_le_all : Prop :=
   ∀ (r : ℕ) (a b : ℝ), column_primes_between r a b ≤ RNS.BrunTitchmarshPNT.primesBetween a b
 ```
 
+**Terms used:**
+
+- `column_primes_between` (this node) — The primes from `a` to `b` (both ends included) in the column leaving remainder `r` on division by 6.
+- `primesBetween` ([`BrunTitchmarshPNT`](BrunTitchmarshPNT.md)) — The number of primes in the interval from `a` to `b` (both ends included), copied from PNT+ (`BrunTitchmarsh.primesBetween`).
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.RailBrunTitchmarsh.column_window_le_all_holds` in [`RNSSolutions/RailBrunTitchmarsh.lean`](../../RNSSolutions/RailBrunTitchmarsh.lean)
@@ -53,6 +58,10 @@ def column_window_weak : Prop :=
   ∀ (r : ℕ) (x y z : ℝ), 0 < x → 0 < y → 1 < z →
     (column_primes_between r x (x + y) : ℝ) ≤ 2 * y / Real.log z + 6 * z * (1 + Real.log z) ^ 3
 ```
+
+**Terms used:**
+
+- `column_primes_between` (this node) — The primes from `a` to `b` (both ends included) in the column leaving remainder `r` on division by 6.
 
 **Rests on:** [`BrunTitchmarshPNT.primes_between_le`](BrunTitchmarshPNT.md#primes_between_le)
 

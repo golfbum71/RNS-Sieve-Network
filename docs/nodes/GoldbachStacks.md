@@ -36,6 +36,11 @@ when every even number from 6 on is a sum of two odd primes. -/
 def goldbach_iff_odd_goldbach : Prop := goldbach ↔ odd_goldbach
 ```
 
+**Terms used:**
+
+- `goldbach` (this node) — Goldbach's conjecture, the usual form: every even number above 2 is a sum of two primes.
+- `odd_goldbach` (this node) — Goldbach's conjecture with odd primes: every even number from 6 on is a sum of two odd primes.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.GoldbachStacks.goldbach_iff_odd_goldbach_holds` in [`RNSSolutions/GoldbachStacks.lean`](../../RNSSolutions/GoldbachStacks.lean)
@@ -52,6 +57,11 @@ of two odd primes. -/
 def no_gap_iff_odd_goldbach : Prop := no_gap ↔ odd_goldbach
 ```
 
+**Terms used:**
+
+- `no_gap` (this node) — The stacks never leave a gap: every target height from 2 on is built from two stacks.
+- `odd_goldbach` (this node) — Goldbach's conjecture with odd primes: every even number from 6 on is a sum of two odd primes.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.GoldbachStacks.no_gap_iff_odd_goldbach_holds` in [`RNSSolutions/GoldbachStacks.lean`](../../RNSSolutions/GoldbachStacks.lean)
@@ -66,6 +76,11 @@ The frontier stays ahead of every new stack exactly when the stacks never leave 
 the same as the stacks never leaving a gap. -/
 def frontier_ahead_iff_no_gap : Prop := frontier_ahead ↔ no_gap
 ```
+
+**Terms used:**
+
+- `frontier_ahead` (this node) — The frontier stays ahead: for any two stacks in a row (no stack between them), every target from 2 up to the height of the later one is built from stacks no taller than the earlier one.
+- `no_gap` (this node) — The stacks never leave a gap: every target height from 2 on is built from two stacks.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
@@ -83,6 +98,11 @@ sum of two primes. -/
 def frontier_ahead_iff_goldbach : Prop := frontier_ahead ↔ goldbach
 ```
 
+**Terms used:**
+
+- `frontier_ahead` (this node) — The frontier stays ahead: for any two stacks in a row (no stack between them), every target from 2 up to the height of the later one is built from stacks no taller than the earlier one.
+- `goldbach` (this node) — Goldbach's conjecture, the usual form: every even number above 2 is a sum of two primes.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.GoldbachStacks.frontier_ahead_iff_goldbach_holds` in [`RNSSolutions/GoldbachStacks.lean`](../../RNSSolutions/GoldbachStacks.lean)
@@ -99,6 +119,10 @@ multiple of 3). -/
 def stack_mod_three : Prop :=
   ∀ h : ℕ, is_stack h → 2 ≤ h → h % 3 ≠ 1
 ```
+
+**Terms used:**
+
+- `is_stack` (this node) — A stack height: a number `h` from 1 on with `2h + 1` prime (the stack of the odd prime `2h + 1`).
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
@@ -142,6 +166,12 @@ def wheels_no_gap : Prop :=
       a + b = r
 ```
 
+**Terms used:**
+
+- `primorial_modulus` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The length of the combined cycle of all active wheels: the product of every prime below `limit` (the primorial).
+- `active_primes` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The wheels in use: every prime below `limit`.
+- `crt_map` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — Reading one position of the combined cycle as one position on each individual wheel: a remainder modulo the primorial is sent to its remainder modulo each active prime.
+
 **Rests on:** [`CRT.crt_map_bijective`](CRT.md#crt_map_bijective)
 
 **Proof:** `RNS.GoldbachStacks.wheels_no_gap_step` in [`RNSSolutions/GoldbachStacks.lean`](../../RNSSolutions/GoldbachStacks.lean); joined to its inputs in [`RNSSolutions/Assemble.lean`](../../RNSSolutions/Assemble.lean)
@@ -156,6 +186,11 @@ The window statement (open: every target is two heights whose stacks survive eve
 exactly when the stacks never leave a gap. -/
 def window_no_gap_iff_no_gap : Prop := window_no_gap ↔ no_gap
 ```
+
+**Terms used:**
+
+- `window_no_gap` (this node) — The window statement (open, never claimed; it is Goldbach's conjecture).
+- `no_gap` (this node) — The stacks never leave a gap: every target height from 2 on is built from two stacks.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
@@ -172,6 +207,11 @@ holds exactly when every even number above 2 is a sum of two primes. -/
 def window_no_gap_iff_goldbach : Prop := window_no_gap ↔ goldbach
 ```
 
+**Terms used:**
+
+- `window_no_gap` (this node) — The window statement (open, never claimed; it is Goldbach's conjecture).
+- `goldbach` (this node) — Goldbach's conjecture, the usual form: every even number above 2 is a sum of two primes.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.GoldbachStacks.window_no_gap_iff_goldbach_holds` in [`RNSSolutions/GoldbachStacks.lean`](../../RNSSolutions/GoldbachStacks.lean)
@@ -186,6 +226,10 @@ The layer of the stack of height h (h plus every stack no taller than it) runs f
 one above `h` up to twice `h`. -/
 def layer_span : Prop := ∀ h T : ℕ, layer h T → h + 1 ≤ T ∧ T ≤ 2 * h
 ```
+
+**Terms used:**
+
+- `layer` (this node) — The layer of the stack of height `h`: the target `T` is in it when `T` is `h` plus the height of a stack no taller than `h`.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
@@ -204,6 +248,10 @@ def window_has_stack : Prop :=
   ∀ T : ℕ, 2 ≤ T → ∃ h, is_stack h ∧ h + 1 ≤ T ∧ T ≤ 2 * h
 ```
 
+**Terms used:**
+
+- `is_stack` (this node) — A stack height: a number `h` from 1 on with `2h + 1` prime (the stack of the odd prime `2h + 1`).
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.GoldbachStacks.window_has_stack_holds` in [`RNSSolutions/GoldbachStacks.lean`](../../RNSSolutions/GoldbachStacks.lean)
@@ -220,6 +268,10 @@ inside every later layer: if `T` is in the layer of `h` and `h'` is at least
 def layer_shift : Prop :=
   ∀ h h' T : ℕ, h ≤ h' → layer h T → layer h' (T + (h' - h))
 ```
+
+**Terms used:**
+
+- `layer` (this node) — The layer of the stack of height `h`: the target `T` is in it when `T` is `h` plus the height of a stack no taller than `h`.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
@@ -242,6 +294,11 @@ def layer_next : Prop :=
     ∀ T, layer h' T → T = 2 * h' ∨ (h' - h ≤ T ∧ layer h (T - (h' - h)))
 ```
 
+**Terms used:**
+
+- `is_stack` (this node) — A stack height: a number `h` from 1 on with `2h + 1` prime (the stack of the odd prime `2h + 1`).
+- `layer` (this node) — The layer of the stack of height `h`: the target `T` is in it when `T` is `h` plus the height of a stack no taller than `h`.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.GoldbachStacks.layer_next_holds` in [`RNSSolutions/GoldbachStacks.lean`](../../RNSSolutions/GoldbachStacks.lean)
@@ -257,6 +314,11 @@ when the stacks never leave a gap. -/
 def layers_cover_iff_no_gap : Prop := layers_cover ↔ no_gap
 ```
 
+**Terms used:**
+
+- `layers_cover` (this node) — The layers cover every target (open, never claimed; it is Goldbach's conjecture).
+- `no_gap` (this node) — The stacks never leave a gap: every target height from 2 on is built from two stacks.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.GoldbachStacks.layers_cover_iff_no_gap_holds` in [`RNSSolutions/GoldbachStacks.lean`](../../RNSSolutions/GoldbachStacks.lean)
@@ -271,6 +333,11 @@ The layers cover every target from 2 on exactly when every even number above 2 i
 exactly when every even number above 2 is a sum of two primes. -/
 def layers_cover_iff_goldbach : Prop := layers_cover ↔ goldbach
 ```
+
+**Terms used:**
+
+- `layers_cover` (this node) — The layers cover every target (open, never claimed; it is Goldbach's conjecture).
+- `goldbach` (this node) — Goldbach's conjecture, the usual form: every even number above 2 is a sum of two primes.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
@@ -331,6 +398,12 @@ def reach_is_gap_sum : Prop :=
   ∀ (a : ℕ) (l : List ℕ), risingFrom a l → a + gapsFrom a l = lastFrom a l
 ```
 
+**Terms used:**
+
+- `risingFrom` (this node) — The list rises from `a`: each entry is at least the one before it.
+- `gapsFrom` (this node) — The gaps along a list of numbers that starts from `a`: the first gap is from `a` to the first entry, then from each entry to the next.
+- `lastFrom` (this node) — The last number reached: `a` itself when the list is empty.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.GoldbachStacks.reach_is_gap_sum_holds` in [`RNSSolutions/GoldbachStacks.lean`](../../RNSSolutions/GoldbachStacks.lean)
@@ -349,6 +422,10 @@ def combs_coincide_iff : Prop :=
   ∀ w T : ℕ, (∀ x, x ≤ T → (w ∣ x ↔ w ∣ T - x)) ↔ w ∣ T
 ```
 
+**Terms used:**
+
+- `w` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — How many distinct positions on the wheel of size `p` the offset pattern `T` occupies.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.GoldbachStacks.combs_coincide_iff_holds` in [`RNSSolutions/GoldbachStacks.lean`](../../RNSSolutions/GoldbachStacks.lean)
@@ -365,6 +442,10 @@ from `T`. -/
 def combs_apart : Prop :=
   ∀ w T x : ℕ, ¬ w ∣ T → x ≤ T → w ∣ x → ¬ w ∣ T - x
 ```
+
+**Terms used:**
+
+- `w` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — How many distinct positions on the wheel of size `p` the offset pattern `T` occupies.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 

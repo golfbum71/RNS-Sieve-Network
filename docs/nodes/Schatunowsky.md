@@ -30,6 +30,10 @@ def ceiling_forces_wheels : Prop :=
   ∀ N p : Nat, survivors_all_prime N → p.Prime → p * p < N → p ∣ N
 ```
 
+**Terms used:**
+
+- `survivors_all_prime` (this node) — Every survivor of the number `N` other than 1 is prime: each number from 2 up to `N - 1` that shares no factor with `N` is prime.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.Schatunowsky.ceiling_forces_wheels_holds` in [`RNSSolutions/Schatunowsky.lean`](../../RNSSolutions/Schatunowsky.lean)
@@ -44,6 +48,10 @@ Every survivor of 30 other than 1 is prime.
 def thirty_survivors_all_prime : Prop :=
   survivors_all_prime 30
 ```
+
+**Terms used:**
+
+- `survivors_all_prime` (this node) — Every survivor of the number `N` other than 1 is prime: each number from 2 up to `N - 1` that shares no factor with `N` is prime.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
@@ -60,6 +68,10 @@ at most 30. -/
 def schatunowsky_bound : Prop :=
   ∀ N : Nat, survivors_all_prime N → N ≤ 30
 ```
+
+**Terms used:**
+
+- `survivors_all_prime` (this node) — Every survivor of the number `N` other than 1 is prime: each number from 2 up to `N - 1` that shares no factor with `N` is prime.
 
 **Rests on:** [`BonseCeiling.ceiling_inside_cycle`](BonseCeiling.md#ceiling_inside_cycle)
 

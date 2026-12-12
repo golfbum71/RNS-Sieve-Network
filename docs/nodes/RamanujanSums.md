@@ -35,6 +35,10 @@ def ramanujan_wheel_product : Prop :=
     ramanujan_sum W n = ∏ q ∈ W, (if q ∣ n then (q : ℂ) - 1 else -1)
 ```
 
+**Terms used:**
+
+- `ramanujan_sum` (this node) — Ramanujan's sum for the cycle of the wheels `W`, at frequency `n`: the survivors of one cycle, each turned by the basic turn to the power of the survivor times the frequency, added up.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.RamanujanSums.ramanujan_wheel_product_holds` in [`RNSSolutions/RamanujanSums.lean`](../../RNSSolutions/RamanujanSums.lean)

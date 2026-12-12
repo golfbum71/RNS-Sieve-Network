@@ -37,6 +37,10 @@ def bounding_sum_pos : Prop :=
   ∀ s : SelbergSieve, 0 < bounding_sum s
 ```
 
+**Terms used:**
+
+- `bounding_sum` (this node) — Selberg's bounding sum: the Selberg terms `g(l)` summed over the divisors `l` of the wheel product with `l²` at most the level.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.SelbergBound.bounding_sum_pos_holds` in [`RNSSolutions/SelbergBound.lean`](../../RNSSolutions/SelbergBound.lean)
@@ -61,6 +65,10 @@ def selberg_bound : Prop :=
               |BoundingSieve.rem (s := s.toBoundingSieve) d|
           else 0
 ```
+
+**Terms used:**
+
+- `bounding_sum` (this node) — Selberg's bounding sum: the Selberg terms `g(l)` summed over the divisors `l` of the wheel product with `l²` at most the level.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 

@@ -165,6 +165,12 @@ def step_c_identity : Prop :=
     (window_primes p P : ℚ) = main_term p P - phase_error p P
 ```
 
+**Terms used:**
+
+- `window_primes` (this node) — The number of primes strictly between `p` squared and `P` squared.
+- `main_term` (this node) — The main term: the window length less one (`P` squared minus 1 minus `p` squared) times the product, over the primes up to `p`, of one minus the reciprocal.
+- `phase_error` (this node) — The phase error: over every set `S` of the primes up to `p`, with sign `(-1)` to the size of `S`, the remainder of `P` squared minus 1, less the remainder of `p` squared, both on division by the product of `S`, over that product.
+
 **Rests on:** [`Sawtooth.legendre_count`](Sawtooth.md#legendre_count)
 
 **Proof:** `RNS.BrocardPhases.step_c_identity_step` in [`RNSSolutions/BrocardPhases.lean`](../../RNSSolutions/BrocardPhases.lean)
@@ -182,6 +188,12 @@ def brocard_at_iff : Prop :=
   ∀ p P : ℕ, p.Prime → p < P → (∀ r : ℕ, r.Prime → r < P → r ≤ p) →
     (4 ≤ window_primes p P ↔ phase_error p P ≤ main_term p P - 4)
 ```
+
+**Terms used:**
+
+- `window_primes` (this node) — The number of primes strictly between `p` squared and `P` squared.
+- `phase_error` (this node) — The phase error: over every set `S` of the primes up to `p`, with sign `(-1)` to the size of `S`, the remainder of `P` squared minus 1, less the remainder of `p` squared, both on division by the product of `S`, over that product.
+- `main_term` (this node) — The main term: the window length less one (`P` squared minus 1 minus `p` squared) times the product, over the primes up to `p`, of one minus the reciprocal.
 
 **Rests on:** [`Sawtooth.legendre_count`](Sawtooth.md#legendre_count)
 
@@ -202,6 +214,10 @@ def large_gap_windows : Prop :=
     4 ≤ window_primes p P
 ```
 
+**Terms used:**
+
+- `window_primes` (this node) — The number of primes strictly between `p` squared and `P` squared.
+
 **Rests on:** [`PrimeGapCMS.cms_prime_gap`](PrimeGapCMS.md#cms_prime_gap), [`AlpogeRH.riemann_hypothesis`](AlpogeRH.md#riemann_hypothesis)
 
 **Proof:** `RNS.BrocardPhases.large_gap_windows_step` in [`RNSSolutions/BrocardPhases.lean`](../../RNSSolutions/BrocardPhases.lean)
@@ -220,6 +236,10 @@ def column_slot_count : Prop :=
     column_slots p P 5 = (P ^ 2 - p ^ 2) / 6 ∧ column_slots p P 1 = (P ^ 2 - p ^ 2) / 6 - 1
 ```
 
+**Terms used:**
+
+- `column_slots` (this node) — The slots of track `r` in the window (`r` = 5 for 6n−1, 1 for 6n+1): the numbers strictly between `p` squared and `P` squared leaving `r` on division by 6.
+
 **Rests on:** [`UnitSquares24.prime_sq_mod_24`](UnitSquares24.md#prime_sq_mod_24)
 
 **Proof:** `RNS.BrocardPhases.column_slot_count_step` in [`RNSSolutions/BrocardPhases.lean`](../../RNSSolutions/BrocardPhases.lean)
@@ -234,6 +254,11 @@ Every track slot in the window is covered by 1, so the empty set's term in the t
 def empty_set_hits : Prop :=
   ∀ p P r : ℕ, p < P → column_hits p P r 1 = column_slots p P r
 ```
+
+**Terms used:**
+
+- `column_hits` (this node) — The track-`r` slots in the window that `n` covers, counted by multiplier: the `m` with `n * m` above `p` squared, at most `P` squared minus 1, and on track `r`.
+- `column_slots` (this node) — The slots of track `r` in the window (`r` = 5 for 6n−1, 1 for 6n+1): the numbers strictly between `p` squared and `P` squared leaving `r` on division by 6.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
@@ -250,6 +275,11 @@ primes plus its 6n−1 primes. -/
 def window_two_columns : Prop :=
   ∀ p P : ℕ, p.Prime → window_primes p P = column_primes p P 1 + column_primes p P 5
 ```
+
+**Terms used:**
+
+- `window_primes` (this node) — The number of primes strictly between `p` squared and `P` squared.
+- `column_primes` (this node) — The primes of track `r` in the window.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
@@ -270,6 +300,12 @@ def column_step_c : Prop :=
     (column_primes p P r : ℚ) = column_main p P r - column_error p P r
 ```
 
+**Terms used:**
+
+- `column_primes` (this node) — The primes of track `r` in the window.
+- `column_main` (this node) — The track's main term: its slots times the product, over the wheels from 5 to `p`, of one minus the reciprocal.
+- `column_error` (this node) — The track error: over every set `S` of the wheels from 5 to `p`, with sign `(-1)` to the size of `S`, the track's slots over the product of `S`, less the track slots that product covers.
+
 **Rests on:** [`Sawtooth.column_legendre_count`](Sawtooth.md#column_legendre_count)
 
 **Proof:** `RNS.BrocardPhases.column_step_c_step` in [`RNSSolutions/BrocardPhases.lean`](../../RNSSolutions/BrocardPhases.lean)
@@ -288,6 +324,12 @@ def brocard_at_iff_columns : Prop :=
     (4 ≤ window_primes p P ↔
       column_error p P 1 + column_error p P 5 ≤ column_main p P 1 + column_main p P 5 - 4)
 ```
+
+**Terms used:**
+
+- `window_primes` (this node) — The number of primes strictly between `p` squared and `P` squared.
+- `column_error` (this node) — The track error: over every set `S` of the wheels from 5 to `p`, with sign `(-1)` to the size of `S`, the track's slots over the product of `S`, less the track slots that product covers.
+- `column_main` (this node) — The track's main term: its slots times the product, over the wheels from 5 to `p`, of one minus the reciprocal.
 
 **Rests on:** [`Sawtooth.column_legendre_count`](Sawtooth.md#column_legendre_count)
 

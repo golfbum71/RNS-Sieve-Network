@@ -30,6 +30,11 @@ def survivor_share_le_inv_log : Prop :=
       ≤ 1 / Real.log limit
 ```
 
+**Terms used:**
+
+- `wheel_survivors_gen` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The positions of the combined cycle left open by the offset pattern `T` on every active wheel.
+- `primorial_modulus` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The length of the combined cycle of all active wheels: the product of every prime below `limit` (the primorial).
+
 **Rests on:** [`SurvivorCount.general_survivor_count`](SurvivorCount.md#general_survivor_count)
 
 **Proof:** `RNS.ShareBounds.survivor_share_le_inv_log_step` in [`RNSSolutions/ShareBounds.lean`](../../RNSSolutions/ShareBounds.lean); joined to its inputs in [`RNSSolutions/Assemble.lean`](../../RNSSolutions/Assemble.lean)
@@ -49,6 +54,11 @@ def twin_share_le_two_inv_log_sq : Prop :=
     ((wheel_survivors limit).card : Real) / (primorial_modulus limit : Real)
       ≤ 2 * (1 / Real.log limit) ^ 2
 ```
+
+**Terms used:**
+
+- `wheel_survivors` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The positions of the combined cycle left open by the twin pattern on every active wheel.
+- `primorial_modulus` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The length of the combined cycle of all active wheels: the product of every prime below `limit` (the primorial).
 
 **Rests on:** [`SurvivorCount.twin_survivor_count`](SurvivorCount.md#twin_survivor_count), [`SurvivorCount.general_survivor_count`](SurvivorCount.md#general_survivor_count)
 

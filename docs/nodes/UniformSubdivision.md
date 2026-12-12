@@ -31,6 +31,10 @@ def frozen_wheels_repeat : Prop :=
       = m * (survivors_upto W (W.prod id)).card + (survivors_upto W r).card
 ```
 
+**Terms used:**
+
+- `survivors_upto` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The numbers from 1 to `N` that survive every wheel in `W`: none of the wheel sizes divides them.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.UniformSubdivision.frozen_wheels_repeat_holds` in [`RNSSolutions/UniformSubdivision.lean`](../../RNSSolutions/UniformSubdivision.lean)
@@ -49,6 +53,10 @@ def one_wheel_removed : Prop :=
     (survivors_upto (insert p W) N).card
       = (survivors_upto W N).card - (survivors_upto W (N / p)).card
 ```
+
+**Terms used:**
+
+- `survivors_upto` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The numbers from 1 to `N` that survive every wheel in `W`: none of the wheel sizes divides them.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
@@ -70,6 +78,10 @@ def uniform_subdivision : Prop :=
       = K * (survivors_upto W (W.prod id)).card
 ```
 
+**Terms used:**
+
+- `survivors_upto` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The numbers from 1 to `N` that survive every wheel in `W`: none of the wheel sizes divides them.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.UniformSubdivision.uniform_subdivision_holds` in [`RNSSolutions/UniformSubdivision.lean`](../../RNSSolutions/UniformSubdivision.lean)
@@ -90,6 +102,10 @@ def uniform_subdivision_plus_side : Prop :=
     (column_survivors_upto (insert p W) r (K * (W.prod id * p) / (p - 1))).card
       = K * (column_survivors_upto W r (W.prod id)).card
 ```
+
+**Terms used:**
+
+- `column_survivors_upto` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The survivors from 1 to `N` in one column: those leaving remainder `r` on division by 6 (5 for the 6n-1 column, 1 for the 6n+1 column).
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
@@ -116,6 +132,10 @@ def uniform_subdivision_minus_side : Prop :=
         + (column_survivors_upto W r (K * W.prod id / (p - 1))).card
 ```
 
+**Terms used:**
+
+- `column_survivors_upto` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The survivors from 1 to `N` in one column: those leaving remainder `r` on division by 6 (5 for the 6n-1 column, 1 for the 6n+1 column).
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.UniformSubdivision.uniform_subdivision_minus_side_holds` in [`RNSSolutions/UniformSubdivision.lean`](../../RNSSolutions/UniformSubdivision.lean)
@@ -135,6 +155,10 @@ def column_frozen_repeat : Prop :=
       = K * (column_survivors_upto W r (W.prod id)).card
         + (column_survivors_upto W r N).card
 ```
+
+**Terms used:**
+
+- `column_survivors_upto` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The survivors from 1 to `N` in one column: those leaving remainder `r` on division by 6 (5 for the 6n-1 column, 1 for the 6n+1 column).
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
@@ -156,6 +180,10 @@ def column_one_wheel_removed : Prop :=
     (column_survivors_upto (insert p W) r N).card + (column_survivors_upto W r' (N / p)).card
       = (column_survivors_upto W r N).card
 ```
+
+**Terms used:**
+
+- `column_survivors_upto` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The survivors from 1 to `N` in one column: those leaving remainder `r` on division by 6 (5 for the 6n-1 column, 1 for the 6n+1 column).
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 

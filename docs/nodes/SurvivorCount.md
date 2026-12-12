@@ -29,6 +29,11 @@ def twin_survivor_count : Prop :=
     (wheel_survivors limit).card = ∏ q ∈ active_primes limit, (if q = 2 then 1 else q - 2)
 ```
 
+**Terms used:**
+
+- `wheel_survivors` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The positions of the combined cycle left open by the twin pattern on every active wheel.
+- `active_primes` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The wheels in use: every prime below `limit`.
+
 **Rests on:** [`CRT.crt_map_bijective`](CRT.md#crt_map_bijective)
 
 **Proof:** `RNS.SurvivorCount.twin_survivor_count_step` in [`RNSSolutions/SurvivorCount.lean`](../../RNSSolutions/SurvivorCount.lean); joined to its inputs in [`RNSSolutions/Assemble.lean`](../../RNSSolutions/Assemble.lean)
@@ -45,6 +50,11 @@ occupies blocks one position. -/
 def local_survivor_count : Prop :=
   ∀ (T : Finset Nat) (p : Nat) (hp : p.Prime), (local_survivors_gen T p hp).card = p - w T p
 ```
+
+**Terms used:**
+
+- `local_survivors_gen` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The positions on the wheel of size `p` left open by a general offset pattern `T`: no offset lands on the blocked position.
+- `w` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — How many distinct positions on the wheel of size `p` the offset pattern `T` occupies.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
@@ -63,6 +73,12 @@ def general_survivor_count : Prop :=
   ∀ (T : Finset Nat) (limit : Nat),
     (wheel_survivors_gen T limit).card = ∏ q ∈ active_primes limit, (q - w T q)
 ```
+
+**Terms used:**
+
+- `wheel_survivors_gen` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The positions of the combined cycle left open by the offset pattern `T` on every active wheel.
+- `active_primes` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The wheels in use: every prime below `limit`.
+- `w` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — How many distinct positions on the wheel of size `p` the offset pattern `T` occupies.
 
 **Rests on:** [`CRT.crt_map_bijective`](CRT.md#crt_map_bijective)
 

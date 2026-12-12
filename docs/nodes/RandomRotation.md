@@ -39,6 +39,12 @@ def rotation_is_shift : Prop :=
     ∃! n : ZMod (primorial_modulus limit), crt_map limit n = s
 ```
 
+**Terms used:**
+
+- `active_primes` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The wheels in use: every prime below `limit`.
+- `primorial_modulus` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The length of the combined cycle of all active wheels: the product of every prime below `limit` (the primorial).
+- `crt_map` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — Reading one position of the combined cycle as one position on each individual wheel: a remainder modulo the primorial is sent to its remainder modulo each active prime.
+
 **Rests on:** [`CRT.crt_map_bijective`](CRT.md#crt_map_bijective)
 
 **Proof:** `RNS.RandomRotation.rotation_is_shift_step` in [`RNSSolutions/RandomRotation.lean`](../../RNSSolutions/RandomRotation.lean)
@@ -58,6 +64,13 @@ def random_rotation_survival : Prop :=
     ((wheel_survivors_gen T limit).card : ℝ) / (primorial_modulus limit : ℝ) =
       ∏ q ∈ active_primes limit, (1 - (w T q : ℝ) / (q : ℝ))
 ```
+
+**Terms used:**
+
+- `wheel_survivors_gen` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The positions of the combined cycle left open by the offset pattern `T` on every active wheel.
+- `primorial_modulus` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The length of the combined cycle of all active wheels: the product of every prime below `limit` (the primorial).
+- `active_primes` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The wheels in use: every prime below `limit`.
+- `w` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — How many distinct positions on the wheel of size `p` the offset pattern `T` occupies.
 
 **Rests on:** [`SurvivorCount.general_survivor_count`](SurvivorCount.md#general_survivor_count)
 

@@ -40,6 +40,10 @@ def one_closed_copy : Prop :=
   ∀ q M start : Nat, q.Prime → ¬ q ∣ M → ∃! i : Fin q, lift_slot q M start i = 0
 ```
 
+**Terms used:**
+
+- `lift_slot` (this node) — The slot of the wheel of size `q` on which copy number `i` of the position `start` lands, when `M` is the product of the earlier wheels: the copy is `start + i * M`.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.PigeonholeWheel.one_closed_copy_holds` in [`RNSSolutions/PigeonholeWheel.lean`](../../RNSSolutions/PigeonholeWheel.lean)
@@ -56,6 +60,10 @@ def open_copies : Prop :=
   ∀ q M start : Nat, q.Prime → ¬ q ∣ M →
     (Finset.univ.filter (fun i : Fin q => lift_slot q M start i ≠ 0)).card = q - 1
 ```
+
+**Terms used:**
+
+- `lift_slot` (this node) — The slot of the wheel of size `q` on which copy number `i` of the position `start` lands, when `M` is the product of the earlier wheels: the copy is `start + i * M`.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
@@ -75,6 +83,10 @@ def two_survivors_persist : Prop :=
     ∃ x y, x < 6 * ∏ p ∈ W, p ∧ y < 6 * ∏ p ∈ W, p ∧ x ≠ y ∧
       survives W x ∧ survives W y
 ```
+
+**Terms used:**
+
+- `survives` (this node) — A position survives the wheels 2 and 3 and every wheel in `W`: none of them divides it.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 

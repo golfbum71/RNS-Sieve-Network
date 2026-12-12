@@ -36,6 +36,10 @@ def one_wheel_average : Prop :=
       atTop (𝓝 1)
 ```
 
+**Terms used:**
+
+- `one_wheel_factor` (this node) — The correction factor of the wheel of size `p` for the pattern `T`.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.GallagherLocal.one_wheel_average_holds` in [`RNSSolutions/GallagherLocal.lean`](../../RNSSolutions/GallagherLocal.lean)
