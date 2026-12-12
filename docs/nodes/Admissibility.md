@@ -6,6 +6,8 @@
 
 An offset pattern only has to be checked at the wheels no larger than the number of offsets; the pattern {0, 2, 4} fails at the wheel of size 3; an evenly spaced run passes exactly when every wheel up to its length divides the spacing (the Lagrange–Waring condition).
 
+**Key step:** w_le_card: a pattern can cover at most as many positions of a wheel as it has offsets, so a wheel larger than the pattern always keeps a free position. Every claim here reduces to checking the few small wheels.
+
 ## Published sources
 
 Published work this node rests on or relates to; each entry says how.
@@ -23,10 +25,16 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="admissible_of_large_primes"></a>
 ### `admissible_of_large_primes`
 
+**In plain words:** To decide whether a pattern of offsets you pick can repeat forever, you only need to look at the wheels no bigger than the number of offsets; any bigger wheel always has a free position left over.
+
 Admissibility only needs checking at wheels no larger than the number of offsets.
 
 ```lean
-/-- **Only the small wheels need checking.** If no wheel no larger than the
+/-- In plain words: To decide whether a pattern of offsets you pick can repeat forever, you only
+need to look at the wheels no bigger than the number of offsets; any bigger wheel always has a
+free position left over.
+
+**Only the small wheels need checking.** If no wheel no larger than the
 number of offsets is completely covered, the pattern is admissible: a larger
 wheel has more positions than the pattern has offsets, so it can never be
 covered. -/
@@ -46,10 +54,15 @@ def admissible_of_large_primes : Prop :=
 <a id="zero_two_admissible"></a>
 ### `zero_two_admissible`
 
+**In plain words:** The twin pattern (a number and the number two above it) never fills up every position of any wheel, so nothing stops it from repeating forever.
+
 The twin pattern {0, 2} is admissible.
 
 ```lean
-/-- **The twin pattern is admissible.** The offsets {0, 2} never cover every
+/-- In plain words: The twin pattern (a number and the number two above it) never fills up every
+position of any wheel, so nothing stops it from repeating forever.
+
+**The twin pattern is admissible.** The offsets {0, 2} never cover every
 position of any wheel. -/
 def zero_two_admissible : Prop :=
   is_admissible ({0, 2} : Finset Nat)
@@ -66,10 +79,16 @@ def zero_two_admissible : Prop :=
 <a id="zero_two_four_not_admissible"></a>
 ### `zero_two_four_not_admissible`
 
+**In plain words:** The pattern of three numbers each two apart fills all three positions of the wheel of size 3, so one of the three is always a multiple of 3 and the pattern cannot repeat forever among primes.
+
 The pattern {0, 2, 4} covers every position of the wheel of size 3.
 
 ```lean
-/-- **The pattern {0, 2, 4} is not admissible.** It covers all three
+/-- In plain words: The pattern of three numbers each two apart fills all three positions of the
+wheel of size 3, so one of the three is always a multiple of 3 and the pattern cannot repeat
+forever among primes.
+
+**The pattern {0, 2, 4} is not admissible.** It covers all three
 positions of the wheel of size 3, so one of any three such numbers is always
 a multiple of 3. -/
 def zero_two_four_not_admissible : Prop :=
@@ -87,10 +106,15 @@ def zero_two_four_not_admissible : Prop :=
 <a id="ap_offsets_admissible_iff"></a>
 ### `ap_offsets_admissible_iff`
 
+**In plain words:** An evenly spaced run of numbers, with the spacing and length you choose, can repeat forever exactly when every prime up to the run's length divides the spacing.
+
 An evenly spaced run is admissible exactly when every prime up to its length divides the spacing (Lagrange-Waring).
 
 ```lean
-/-- **The Lagrange–Waring condition.** For a nonzero spacing, the pattern of
+/-- In plain words: An evenly spaced run of numbers, with the spacing and length you choose, can
+repeat forever exactly when every prime up to the run's length divides the spacing.
+
+**The Lagrange–Waring condition.** For a nonzero spacing, the pattern of
 an evenly spaced run passes the admissibility test exactly when every prime
 no larger than the run length divides the spacing. -/
 def ap_offsets_admissible_iff : Prop :=
@@ -106,6 +130,14 @@ def ap_offsets_admissible_iff : Prop :=
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.Admissibility.ap_offsets_admissible_iff_holds` in [`RNSSolutions/Admissibility.lean`](../../RNSSolutions/Admissibility.lean)
+
+## History
+
+How this node was found and built, including changes of approach that the final proof does not show.
+
+- 2026-11-03: Foundation nodes: CRT, SquareRootShield, Admissibility
+- 2026-11-04: Targeted Mathlib imports; Admissibility field instance
+- 2026-12-07: Tie the progression nodes together: Admissibility -> ShieldCertificates (re-applied on current main from progression-arrows)
 
 ## Used by
 
