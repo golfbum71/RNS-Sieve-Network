@@ -53,6 +53,9 @@ private theorem tOdd_last (x n : Nat) :
     rw [Nat.add_zero, Nat.zero_add]
   -- n + 1: split off the first step and use the claim for the next number.
   | succ n ih =>
+    -- n + 1 steps from x are n steps from the next number (a lemma, not an unfolding, since
+    -- Lean v4.38).
+    rw [show syr^[n + 1] x = syr^[n] (syr x) from Function.iterate_succ_apply syr n x]
     show (if x % 2 = 1 then 1 else 0) + tOdd (syr x) (n + 1)
         = ((if x % 2 = 1 then 1 else 0) + tOdd (syr x) n)
           + (if syr^[n] (syr x) % 2 = 1 then 1 else 0)

@@ -37,7 +37,9 @@ private theorem tOdd_succ' (x n : Nat) :
     tOdd x (n + 1) = (if x % 2 = 1 then 1 else 0) + tOdd (syr x) n := rfl
 
 /-- **Routine.** n + 1 steps from x are n steps from the next number. -/
-private theorem iter_succ (x n : Nat) : syr^[n + 1] x = syr^[n] (syr x) := rfl
+private theorem iter_succ (x n : Nat) : syr^[n + 1] x = syr^[n] (syr x) :=
+  -- Not a definitional unfolding since Lean v4.38 (iterates now unfold from the outside).
+  Function.iterate_succ_apply syr n x
 
 /-- **Key.**
 
