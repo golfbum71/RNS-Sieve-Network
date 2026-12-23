@@ -4,20 +4,7 @@
 
 **Status:** proved in Lean · **Diagram:** [Survivor shares and analytic inputs](../../GRAPH.md#survivor-shares-and-analytic-inputs)
 
-## Explanation
-
-The sum of one over each prime up to x is log log x plus a constant plus a remainder at most a constant over log x (outside claim, from PNT+); so it is at most log log x plus a constant.
-
-**What it adds:** Supplies the upper bound on the sum of prime reciprocals that Brun's choice of stopping point needs.
-
-**Key step:** The remainder in Mertens' theorem is at most a constant over log x, and log x is at least log 2, so the remainder is at most a constant; fold it into the constant.
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- [Mertens' theorems (Wikipedia)](https://en.wikipedia.org/wiki/Mertens%27_theorems)
-- [PrimeNumberTheoremAnd, Mertens.lean](https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/blob/main/PrimeNumberTheoremAnd/IEANTN/Mertens.lean)
+[Explanation](#explanation)
 
 ## Notation
 
@@ -87,6 +74,21 @@ def prime_reciprocal_upper : Prop :=
 **Rests on:** [`MertensSecond.mertens_second_remainder`](MertensSecond.md#mertens_second_remainder)
 
 **Proof:** `RNS.MertensSecond.prime_reciprocal_upper_step` in [`RNSSolutions/MertensSecond.lean`](../../RNSSolutions/MertensSecond.lean)
+
+## Explanation
+
+The sum of one over each prime up to x is log log x plus a constant plus a remainder at most a constant over log x (outside claim, from PNT+); so it is at most log log x plus a constant.
+
+**What it adds:** Supplies the upper bound on the sum of prime reciprocals that Brun's choice of stopping point needs.
+
+**Key step:** The remainder in Mertens' theorem is at most a constant over log x, and log x is at least log 2, so the remainder is at most a constant; fold it into the constant.
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- [Mertens' theorems (Wikipedia)](https://en.wikipedia.org/wiki/Mertens%27_theorems)
+- [PrimeNumberTheoremAnd, Mertens.lean](https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/blob/main/PrimeNumberTheoremAnd/IEANTN/Mertens.lean)
 
 ## History
 

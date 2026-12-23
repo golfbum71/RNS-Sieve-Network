@@ -4,27 +4,7 @@
 
 **Status:** proved in Lean · **Diagram:** [Sieve methods: Brun, Hooley, Selberg](../../GRAPH.md#sieve-methods-brun-hooley-selberg)
 
-## Explanation
-
-For every pattern of two or more offsets, the reciprocals of the positions where the position plus every offset is prime add up to a finite total. Brun's theorem for twins is the case of the pattern 0, 2; triples such as 0, 2, 6, quadruples such as 0, 2, 6, 8 and pairs at any gap are covered too. The node first proves a general fact: if the positions with some property, up to any point past a start, number at most a constant times that point over the square of its logarithm, then their reciprocals add up to a finite total (the stretch from one power of 2 to the next adds at most a constant over the square of the exponent). A position fitting a pattern with two different offsets puts a prime pair at the gap between them, so GapPairs gives the count. As proved, differs from the plan: the node rests on GapPairs, not on PatternUpperBound, since the pair bound already has the square of the logarithm that convergence needs; and the pattern need not be admissible (an inadmissible pattern has only finitely many positions, and the statement holds for it too).
-
-**What it adds:** BrunTheorem covers twins only, from BrunAnalytic's bound with the logarithm to the power 3/2. This node covers every pattern of two or more, and its general fact can be reused for any count bound of the same shape (GermainReciprocals uses it).
-
-**Key step:** block_le_tail: split the positions into stretches from 2^k to 2^(k+1); each adds at most (count up to 2^(k+1)) / 2^k, which the count bound makes at most a constant over (k + 1)², and those add up to a finite total.
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- [K. Ford, Sieve Methods Lecture Notes, Spring 2023](https://mail.ford126.web.illinois.edu/sieve2023.pdf) — Corollary 1.8 (Brun's theorem) and Theorem 2.5, whose consequence for patterns this node proves by Brun's stretch argument
-
-## Related nodes
-
-Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
-
-- [`BrunTheorem`](BrunTheorem.md) — the twin case, by the same stretch argument
-- [`PatternUpperBound`](PatternUpperBound.md) — the bound for every pattern at its full conjectured order; not needed here
-- [`GermainReciprocals`](GermainReciprocals.md) — reuses the general fact for the Sophie Germain pairs
+[Explanation](#explanation)
 
 ## Notation
 
@@ -155,6 +135,28 @@ def pattern_reciprocal_summable : Prop :=
 **Rests on:** [`PatternReciprocals.summable_of_count_bound`](PatternReciprocals.md#summable_of_count_bound), [`PatternReciprocals.pattern_count_bound`](PatternReciprocals.md#pattern_count_bound)
 
 **Proof:** `RNS.PatternReciprocals.pattern_reciprocal_summable_step` in [`RNSSolutions/PatternReciprocals.lean`](../../RNSSolutions/PatternReciprocals.lean)
+
+## Explanation
+
+For every pattern of two or more offsets, the reciprocals of the positions where the position plus every offset is prime add up to a finite total. Brun's theorem for twins is the case of the pattern 0, 2; triples such as 0, 2, 6, quadruples such as 0, 2, 6, 8 and pairs at any gap are covered too. The node first proves a general fact: if the positions with some property, up to any point past a start, number at most a constant times that point over the square of its logarithm, then their reciprocals add up to a finite total (the stretch from one power of 2 to the next adds at most a constant over the square of the exponent). A position fitting a pattern with two different offsets puts a prime pair at the gap between them, so GapPairs gives the count. As proved, differs from the plan: the node rests on GapPairs, not on PatternUpperBound, since the pair bound already has the square of the logarithm that convergence needs; and the pattern need not be admissible (an inadmissible pattern has only finitely many positions, and the statement holds for it too).
+
+**What it adds:** BrunTheorem covers twins only, from BrunAnalytic's bound with the logarithm to the power 3/2. This node covers every pattern of two or more, and its general fact can be reused for any count bound of the same shape (GermainReciprocals uses it).
+
+**Key step:** block_le_tail: split the positions into stretches from 2^k to 2^(k+1); each adds at most (count up to 2^(k+1)) / 2^k, which the count bound makes at most a constant over (k + 1)², and those add up to a finite total.
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- [K. Ford, Sieve Methods Lecture Notes, Spring 2023](https://mail.ford126.web.illinois.edu/sieve2023.pdf) — Corollary 1.8 (Brun's theorem) and Theorem 2.5, whose consequence for patterns this node proves by Brun's stretch argument
+
+## Related nodes
+
+Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
+
+- [`BrunTheorem`](BrunTheorem.md) — the twin case, by the same stretch argument
+- [`PatternUpperBound`](PatternUpperBound.md) — the bound for every pattern at its full conjectured order; not needed here
+- [`GermainReciprocals`](GermainReciprocals.md) — reuses the general fact for the Sophie Germain pairs
 
 ## History
 

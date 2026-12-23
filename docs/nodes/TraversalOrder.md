@@ -4,25 +4,7 @@
 
 **Status:** proved in Lean · **Diagram:** [How survivors spread across the cycle](../../GRAPH.md#how-survivors-spread-across-the-cycle)
 
-## Explanation
-
-With every wheel frozen but one, the surviving positions are evenly spaced, a fixed step apart, where the step is the product of the frozen wheels (UniformSubdivision counts this set). Numbering survivors by size, rung j at base plus j times step, the rotating wheel's reading advances by a fixed step-mod-the-wheel per rung, while the rungs climb by a fixed step in size, so one fixed backward rotation walks the survivors from largest to smallest. When the step shares no factor with the wheel (it is a product of other wheels, so it never does), one full turn lands on every reading exactly once, a single closed cycle, the star polygon on the wheel, whose winding number is the inverse of the stride. The visiting-order sawtooth, distinct from this network's Sawtooth node (Legendre's survivor-count-minus-share). Original to this network; the three-gap structure of the run lengths is noted as motivation but not formalized here.
-
-**Key step:** traversal_covers_holds: on a prime wheel the positions form a field, so "start plus spacing times step number" never repeats itself, and a map from a finite set to itself that never repeats hits everything.
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- [Three-gap theorem (Wikipedia)](https://en.wikipedia.org/wiki/Three-gap_theorem) — the run lengths of the visiting order follow the three-gap (three-distance) theorem; cited as motivation, not formalized in this node
-
-## Related nodes
-
-Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
-
-- [`UniformSubdivision`](UniformSubdivision.md) — counts the survivor set this node orders (the rungs, one step apart); this node adds the order the single wheel visits them in
-- [`Sawtooth`](Sawtooth.md) — name clash only: Sawtooth is Legendre's survivor-count-minus-share; this is the single-wheel visiting-order sawtooth
-- [`WheelOrder`](WheelOrder.md) — WheelOrder is the order wheels are brought in one at a time; this is the order one rotating wheel visits positions
+[Explanation](#explanation)
 
 ## Notation
 
@@ -160,6 +142,26 @@ def traversal_winding : Prop :=
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.TraversalOrder.traversal_winding_holds` in [`RNSSolutions/TraversalOrder.lean`](../../RNSSolutions/TraversalOrder.lean)
+
+## Explanation
+
+With every wheel frozen but one, the surviving positions are evenly spaced, a fixed step apart, where the step is the product of the frozen wheels (UniformSubdivision counts this set). Numbering survivors by size, rung j at base plus j times step, the rotating wheel's reading advances by a fixed step-mod-the-wheel per rung, while the rungs climb by a fixed step in size, so one fixed backward rotation walks the survivors from largest to smallest. When the step shares no factor with the wheel (it is a product of other wheels, so it never does), one full turn lands on every reading exactly once, a single closed cycle, the star polygon on the wheel, whose winding number is the inverse of the stride. The visiting-order sawtooth, distinct from this network's Sawtooth node (Legendre's survivor-count-minus-share). Original to this network; the three-gap structure of the run lengths is noted as motivation but not formalized here.
+
+**Key step:** traversal_covers_holds: on a prime wheel the positions form a field, so "start plus spacing times step number" never repeats itself, and a map from a finite set to itself that never repeats hits everything.
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- [Three-gap theorem (Wikipedia)](https://en.wikipedia.org/wiki/Three-gap_theorem) — the run lengths of the visiting order follow the three-gap (three-distance) theorem; cited as motivation, not formalized in this node
+
+## Related nodes
+
+Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
+
+- [`UniformSubdivision`](UniformSubdivision.md) — counts the survivor set this node orders (the rungs, one step apart); this node adds the order the single wheel visits them in
+- [`Sawtooth`](Sawtooth.md) — name clash only: Sawtooth is Legendre's survivor-count-minus-share; this is the single-wheel visiting-order sawtooth
+- [`WheelOrder`](WheelOrder.md) — WheelOrder is the order wheels are brought in one at a time; this is the order one rotating wheel visits positions
 
 ## History
 

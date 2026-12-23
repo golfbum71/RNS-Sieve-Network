@@ -4,26 +4,7 @@
 
 **Status:** proved in Lean · **Diagram:** [Sieve methods: Brun, Hooley, Selberg](../../GRAPH.md#sieve-methods-brun-hooley-selberg)
 
-## Explanation
-
-Knowing only how many numbers each product of wheels divides pins the survivor count to an interval, not a value; the best upper and lower bounds are linear programs whose duals are the upper and lower sieves. Worked case: if 100 numbers have 60 even and 10 divisible by 3, the numbers coprime to 6 are between 30 and 40, and both ends occur. Tao, 254A Notes 4 (Theorem 5, Exercises 4 and 8). As proved, differs from the plan: the worked case is proved in full (both bounds for every set with that data, and two explicit sets of 100 numbers reaching 30 and 40). Of the duality, only the weak half is proved: every upper sieve bounds the survivors from above and every lower sieve from below, for any wheels (not only primes) and any family of known multiple counts. The strong half, that the best sieve reaches the best possible bound (linear-programming duality), is not proved and stays planned.
-
-**What it adds:** BrunPureSieve gives particular upper and lower sieves (inclusion-exclusion stopped early); this node shows that every upper or lower sieve is a valid bound, and on a worked case that the multiple counts alone leave a whole interval of survivor counts.
-
-**Key step:** swap: both sides of a sieve bound can be rewritten as a sum over the numbers themselves; then the sieve condition on weights, applied number by number, gives the bound term by term.
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- [T. Tao, 254A Notes 4: Some sieve theory](https://terrytao.wordpress.com/2015/01/21/254a-notes-4-some-sieve-theory/) — Theorem 5 (dual sieve problem) and Exercises 4 and 8
-
-## Related nodes
-
-Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
-
-- [`ParityBarrier`](ParityBarrier.md) — another limit on what sieve data can decide
-- [`BrunPureSieve`](BrunPureSieve.md) — the Bonferroni bounds, particular feasible sieves
+[Explanation](#explanation)
 
 ## Notation
 
@@ -207,6 +188,27 @@ def lower_sieve_bound : Prop :=
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.SieveDataLimits.lower_sieve_bound_holds` in [`RNSSolutions/SieveDataLimits.lean`](../../RNSSolutions/SieveDataLimits.lean)
+
+## Explanation
+
+Knowing only how many numbers each product of wheels divides pins the survivor count to an interval, not a value; the best upper and lower bounds are linear programs whose duals are the upper and lower sieves. Worked case: if 100 numbers have 60 even and 10 divisible by 3, the numbers coprime to 6 are between 30 and 40, and both ends occur. Tao, 254A Notes 4 (Theorem 5, Exercises 4 and 8). As proved, differs from the plan: the worked case is proved in full (both bounds for every set with that data, and two explicit sets of 100 numbers reaching 30 and 40). Of the duality, only the weak half is proved: every upper sieve bounds the survivors from above and every lower sieve from below, for any wheels (not only primes) and any family of known multiple counts. The strong half, that the best sieve reaches the best possible bound (linear-programming duality), is not proved and stays planned.
+
+**What it adds:** BrunPureSieve gives particular upper and lower sieves (inclusion-exclusion stopped early); this node shows that every upper or lower sieve is a valid bound, and on a worked case that the multiple counts alone leave a whole interval of survivor counts.
+
+**Key step:** swap: both sides of a sieve bound can be rewritten as a sum over the numbers themselves; then the sieve condition on weights, applied number by number, gives the bound term by term.
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- [T. Tao, 254A Notes 4: Some sieve theory](https://terrytao.wordpress.com/2015/01/21/254a-notes-4-some-sieve-theory/) — Theorem 5 (dual sieve problem) and Exercises 4 and 8
+
+## Related nodes
+
+Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
+
+- [`ParityBarrier`](ParityBarrier.md) — another limit on what sieve data can decide
+- [`BrunPureSieve`](BrunPureSieve.md) — the Bonferroni bounds, particular feasible sieves
 
 ## History
 

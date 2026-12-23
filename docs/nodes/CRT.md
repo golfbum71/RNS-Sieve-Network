@@ -4,17 +4,7 @@
 
 **Status:** proved in Lean · **Diagram:** [Foundations: wheels, cycles and columns](../../GRAPH.md#foundations-wheels-cycles-and-columns)
 
-## Explanation
-
-A position in the combined cycle of all the wheels carries exactly the same information as one position on each individual wheel.
-
-**Key step:** Mathlib's Chinese Remainder Theorem (ZMod.prodEquivPi) applies because different primes share no common factor; the rest is checking that the network's map is the same as Mathlib's.
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- [Chinese remainder theorem (Wikipedia)](https://en.wikipedia.org/wiki/Chinese_remainder_theorem) — the classical theorem this node restates for the wheels: one position in the combined cycle is the same as one position on each wheel
+[Explanation](#explanation)
 
 ## Notation
 
@@ -70,6 +60,18 @@ def crt_map_bijective : Prop :=
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.CRT.crt_map_bijective_holds` in [`RNSSolutions/CRT.lean`](../../RNSSolutions/CRT.lean)
+
+## Explanation
+
+A position in the combined cycle of all the wheels carries exactly the same information as one position on each individual wheel.
+
+**Key step:** Mathlib's Chinese Remainder Theorem (ZMod.prodEquivPi) applies because different primes share no common factor; the rest is checking that the network's map is the same as Mathlib's.
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- [Chinese remainder theorem (Wikipedia)](https://en.wikipedia.org/wiki/Chinese_remainder_theorem) — the classical theorem this node restates for the wheels: one position in the combined cycle is the same as one position on each wheel
 
 ## History
 

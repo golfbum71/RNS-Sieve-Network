@@ -4,24 +4,7 @@
 
 **Status:** proved in Lean · **Diagram:** [How survivors spread across the cycle](../../GRAPH.md#how-survivors-spread-across-the-cycle)
 
-## Explanation
-
-Ramanujan's sum for the combined cycle, the survivors of one cycle turned by a chosen frequency and added up, is a product over the wheels. A wheel contributes its size minus 1 if it divides the frequency, and minus 1 if not. So each wheel acts on the frequencies independently. Mathlib does not define Ramanujan sums; the sum is defined here.
-
-**Key step:** multiples_root_sum: the multiples of d in one cycle, turned by a frequency, go round a smaller circle and add up to the circle's size if the frequency is a multiple of it and 0 otherwise; inclusion-exclusion over the wheels then gives the product.
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- [Ramanujan's sum (Wikipedia), with Kluyver's 1906 formula and von Sterneck's function](https://en.wikipedia.org/wiki/Ramanujan%27s_sum) — the classical evaluation; this node proves its squarefree case
-
-## Related nodes
-
-Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
-
-- [`CRT`](CRT.md) — the wheel-by-wheel product is the Chinese Remainder Theorem acting on frequencies
-- [`MenonIdentity`](MenonIdentity.md) — another sum over the survivors of one cycle that splits wheel by wheel
+[Explanation](#explanation)
 
 ## Notation
 
@@ -65,6 +48,25 @@ def ramanujan_wheel_product : Prop :=
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.RamanujanSums.ramanujan_wheel_product_holds` in [`RNSSolutions/RamanujanSums.lean`](../../RNSSolutions/RamanujanSums.lean)
+
+## Explanation
+
+Ramanujan's sum for the combined cycle, the survivors of one cycle turned by a chosen frequency and added up, is a product over the wheels. A wheel contributes its size minus 1 if it divides the frequency, and minus 1 if not. So each wheel acts on the frequencies independently. Mathlib does not define Ramanujan sums; the sum is defined here.
+
+**Key step:** multiples_root_sum: the multiples of d in one cycle, turned by a frequency, go round a smaller circle and add up to the circle's size if the frequency is a multiple of it and 0 otherwise; inclusion-exclusion over the wheels then gives the product.
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- [Ramanujan's sum (Wikipedia), with Kluyver's 1906 formula and von Sterneck's function](https://en.wikipedia.org/wiki/Ramanujan%27s_sum) — the classical evaluation; this node proves its squarefree case
+
+## Related nodes
+
+Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
+
+- [`CRT`](CRT.md) — the wheel-by-wheel product is the Chinese Remainder Theorem acting on frequencies
+- [`MenonIdentity`](MenonIdentity.md) — another sum over the survivors of one cycle that splits wheel by wheel
 
 ## History
 

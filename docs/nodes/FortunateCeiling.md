@@ -4,29 +4,7 @@
 
 **Status:** proved in Lean · **Diagram:** [Foundations: wheels, cycles and columns](../../GRAPH.md#foundations-wheels-cycles-and-columns)
 
-## Explanation
-
-Add a number above 1 to the combined cycle of the wheels. If the sum is prime, no wheel divides the number added, so it is prime below the next prime's square, a composite one is at least that square, and below the next prime's cube a composite one has exactly two prime factors. Applied to the Fortunate numbers this proves each is at least the next prime and prime below the ceiling, so Fortune's conjecture follows from the ceiling bound; applied to OEIS A038771 it proves the ceiling floor for every wheel count and Kamenetsky's two-factor conjecture below the cube.
-
-**What it adds:** ShieldCertificates gives the window (from a cutoff up to its square, prime means no wheel divides); this node shows that every number which, added to the cycle, lands on a prime is already wheel-free, so the window applies to it. That settles the RNS half of two open statements in DeepMind's formal-conjectures (Fortune's conjecture and OEIS A038771).
-
-**Key step:** shift_avoids_wheels_holds: a wheel dividing m also divides the cycle, so it would divide the prime cycle + m, which is bigger than the wheel. So every prime factor of m is at least L, and the square and cube bounds follow.
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- [Fortune's conjecture, formal-conjectures (Google DeepMind), Wikipedia/FortuneConjecture.lean](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/FortuneConjecture.lean) — the open statement this node reduces to the ceiling bound; same definition and indexing
-- [OEIS A005235, Fortunate numbers](https://oeis.org/A005235) — the sequence and the remark that a Fortunate number has no prime factor among the wheels
-- [OEIS A038771, formal-conjectures (Google DeepMind), OEIS/38771.lean](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/OEIS/38771.lean) — the two open conjectures (Greathouse and Ordowski 2015, Kamenetsky 2019) addressed here; the Dirichlet existence proof is adapted from its a_n_exists
-- [OEIS A038771](https://oeis.org/A038771) — the sequence, its values and the two conjectures
-
-## Related nodes
-
-Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
-
-- [`Schatunowsky`](Schatunowsky.md) — the same ceiling argument, used there to force the wheels of a number whose survivors are all prime
-- [`SquareRootShield`](SquareRootShield.md) — trial division by the small wheels; the window claim used here is built on it
+[Explanation](#explanation)
 
 ## Notation
 
@@ -521,6 +499,30 @@ def semiprime_conjecture_of_cube : Prop :=
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.FortunateCeiling.semiprime_conjecture_of_cube_holds` in [`RNSSolutions/FortunateCeiling.lean`](../../RNSSolutions/FortunateCeiling.lean)
+
+## Explanation
+
+Add a number above 1 to the combined cycle of the wheels. If the sum is prime, no wheel divides the number added, so it is prime below the next prime's square, a composite one is at least that square, and below the next prime's cube a composite one has exactly two prime factors. Applied to the Fortunate numbers this proves each is at least the next prime and prime below the ceiling, so Fortune's conjecture follows from the ceiling bound; applied to OEIS A038771 it proves the ceiling floor for every wheel count and Kamenetsky's two-factor conjecture below the cube.
+
+**What it adds:** ShieldCertificates gives the window (from a cutoff up to its square, prime means no wheel divides); this node shows that every number which, added to the cycle, lands on a prime is already wheel-free, so the window applies to it. That settles the RNS half of two open statements in DeepMind's formal-conjectures (Fortune's conjecture and OEIS A038771).
+
+**Key step:** shift_avoids_wheels_holds: a wheel dividing m also divides the cycle, so it would divide the prime cycle + m, which is bigger than the wheel. So every prime factor of m is at least L, and the square and cube bounds follow.
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- [Fortune's conjecture, formal-conjectures (Google DeepMind), Wikipedia/FortuneConjecture.lean](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/FortuneConjecture.lean) — the open statement this node reduces to the ceiling bound; same definition and indexing
+- [OEIS A005235, Fortunate numbers](https://oeis.org/A005235) — the sequence and the remark that a Fortunate number has no prime factor among the wheels
+- [OEIS A038771, formal-conjectures (Google DeepMind), OEIS/38771.lean](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/OEIS/38771.lean) — the two open conjectures (Greathouse and Ordowski 2015, Kamenetsky 2019) addressed here; the Dirichlet existence proof is adapted from its a_n_exists
+- [OEIS A038771](https://oeis.org/A038771) — the sequence, its values and the two conjectures
+
+## Related nodes
+
+Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
+
+- [`Schatunowsky`](Schatunowsky.md) — the same ceiling argument, used there to force the wheels of a number whose survivors are all prime
+- [`SquareRootShield`](SquareRootShield.md) — trial division by the small wheels; the window claim used here is built on it
 
 ## History
 

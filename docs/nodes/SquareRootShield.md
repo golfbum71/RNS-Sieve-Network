@@ -4,18 +4,7 @@
 
 **Status:** proved in Lean · **Diagram:** [Foundations: wheels, cycles and columns](../../GRAPH.md#foundations-wheels-cycles-and-columns)
 
-## Explanation
-
-A number is prime exactly when no prime at or below the square root of the ceiling divides it.
-
-**Key step:** A number that is not prime has a factor no bigger than its own square root, and the smallest factor of that factor is a prime that is just as small (Nat.prime_def_le_sqrt and Nat.minFac).
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- [Primality test (Wikipedia), simple methods](https://en.wikipedia.org/wiki/Primality_test) — trial division up to the square root suffices, the fact this node proves
-- [Trial division (Wikipedia)](https://en.wikipedia.org/wiki/Trial_division) — the method, classical
+[Explanation](#explanation)
 
 ## Claims
 
@@ -51,6 +40,19 @@ def square_root_shield : Prop :=
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.SquareRootShield.square_root_shield_holds` in [`RNSSolutions/SquareRootShield.lean`](../../RNSSolutions/SquareRootShield.lean)
+
+## Explanation
+
+A number is prime exactly when no prime at or below the square root of the ceiling divides it.
+
+**Key step:** A number that is not prime has a factor no bigger than its own square root, and the smallest factor of that factor is a prime that is just as small (Nat.prime_def_le_sqrt and Nat.minFac).
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- [Primality test (Wikipedia), simple methods](https://en.wikipedia.org/wiki/Primality_test) — trial division up to the square root suffices, the fact this node proves
+- [Trial division (Wikipedia)](https://en.wikipedia.org/wiki/Trial_division) — the method, classical
 
 ## History
 

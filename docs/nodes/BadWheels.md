@@ -4,28 +4,7 @@
 
 **Status:** proved in Lean · **Diagram:** [Patterns, admissibility and the Hardy-Littlewood constants](../../GRAPH.md#patterns-admissibility-and-the-hardy-littlewood-constants)
 
-## Explanation
-
-For a pattern of linear forms whose two coefficients share no factor, a wheel blocks at most one position per form, and it blocks fewer exactly when it divides the bad product: the leading coefficients times the cross differences over ordered pairs of distinct forms. For the two columns 6n-1 and 6n+1 (forms 6n+5 and 6n+7) that product is -5184 = -2^6 3^4, so the wheels 2 and 3 are the only exceptions: the 6n±1 wheel is exactly the removal of the bad wheels. Ford, Theorem 2.5 (first part) and Lemma 7.7. As proved, differs from the plan: each form's two coefficients must share no factor (an added hypothesis); the bad product of the two columns is -5184, not 432 as first planned (the conclusion, wheels 2 and 3 only, is unchanged); and no claim of LinearForms is imported, only its encoding of a form as a pair of numbers, so the planned arrow from LinearForms is not drawn.
-
-**What it adds:** Admissibility asks only that every wheel block fewer positions than its size; this node counts exactly how many a pattern of linear forms blocks, and names the wheels that block fewer than one per form.
-
-**Key step:** roots_subsingleton and root_transfer: a primitive form a·n + b has at most one root on a prime wheel (exactly one when the wheel does not divide a), and two forms can share a root only when the wheel divides their cross difference.
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- [K. Ford, Sieve Methods Lecture Notes, Spring 2023](https://mail.ford126.web.illinois.edu/sieve2023.pdf) — Theorem 2.5, first part
-- [K. Ford, Sieve Methods Lecture Notes, Spring 2023](https://mail.ford126.web.illinois.edu/sieve2023.pdf) — Lemma 7.7
-
-## Related nodes
-
-Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
-
-- [`Admissibility`](Admissibility.md) — admissibility asks that every wheel block fewer than its size; this counts how many it blocks
-- [`Wheel6`](Wheel6.md) — the bad wheels of the two columns are exactly 2 and 3
-- [`LinearForms`](LinearForms.md) — uses its encoding of a linear form as a pair (a, b); the blocked positions are those where form_blocked_at holds
+[Explanation](#explanation)
 
 ## Notation
 
@@ -183,6 +162,29 @@ def divisors_pairwise_coprime : Prop :=
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.BadWheels.divisors_pairwise_coprime_holds` in [`RNSSolutions/BadWheels.lean`](../../RNSSolutions/BadWheels.lean)
+
+## Explanation
+
+For a pattern of linear forms whose two coefficients share no factor, a wheel blocks at most one position per form, and it blocks fewer exactly when it divides the bad product: the leading coefficients times the cross differences over ordered pairs of distinct forms. For the two columns 6n-1 and 6n+1 (forms 6n+5 and 6n+7) that product is -5184 = -2^6 3^4, so the wheels 2 and 3 are the only exceptions: the 6n±1 wheel is exactly the removal of the bad wheels. Ford, Theorem 2.5 (first part) and Lemma 7.7. As proved, differs from the plan: each form's two coefficients must share no factor (an added hypothesis); the bad product of the two columns is -5184, not 432 as first planned (the conclusion, wheels 2 and 3 only, is unchanged); and no claim of LinearForms is imported, only its encoding of a form as a pair of numbers, so the planned arrow from LinearForms is not drawn.
+
+**What it adds:** Admissibility asks only that every wheel block fewer positions than its size; this node counts exactly how many a pattern of linear forms blocks, and names the wheels that block fewer than one per form.
+
+**Key step:** roots_subsingleton and root_transfer: a primitive form a·n + b has at most one root on a prime wheel (exactly one when the wheel does not divide a), and two forms can share a root only when the wheel divides their cross difference.
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- [K. Ford, Sieve Methods Lecture Notes, Spring 2023](https://mail.ford126.web.illinois.edu/sieve2023.pdf) — Theorem 2.5, first part
+- [K. Ford, Sieve Methods Lecture Notes, Spring 2023](https://mail.ford126.web.illinois.edu/sieve2023.pdf) — Lemma 7.7
+
+## Related nodes
+
+Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
+
+- [`Admissibility`](Admissibility.md) — admissibility asks that every wheel block fewer than its size; this counts how many it blocks
+- [`Wheel6`](Wheel6.md) — the bad wheels of the two columns are exactly 2 and 3
+- [`LinearForms`](LinearForms.md) — uses its encoding of a linear form as a pair (a, b); the blocked positions are those where form_blocked_at holds
 
 ## History
 

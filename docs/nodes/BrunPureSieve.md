@@ -4,28 +4,7 @@
 
 **Status:** proved in Lean · **Diagram:** [Sieve methods: Brun, Hooley, Selberg](../../GRAPH.md#sieve-methods-brun-hooley-selberg)
 
-## Explanation
-
-Count the survivors of prime wheels among 1 to N by inclusion-exclusion over sets of wheels. Stopping after the sets of at most an even number of wheels overcounts, stopping after an odd number undercounts (the Bonferroni inequalities), and going all the way is exact (Legendre's identity). Exact and finite; the starting point of Brun's sieve.
-
-**What it adds:** SurvivorCount and Sawtooth count survivors exactly; this node shows how inclusion-exclusion stopped early brackets that count from above and below, the step Brun's sieve and the fundamental lemma are built on.
-
-**Key step:** point_even and point_odd: for one position hit by k wheels, the truncated signed count is the alternating binomial sum, which equals ±(k − 1 choose t); so it is at least 1-or-0 when t is even and at most it when t is odd. Summing over positions gives the bounds.
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- [Brun sieve (Wikipedia)](https://en.wikipedia.org/wiki/Brun_sieve) — Brun's pure sieve, whose truncation inequalities this node proves for the wheels
-- [V. Brun, Le crible d'Eratosthène et le théorème de Goldbach, C. R. Acad. Sci. Paris 168 (1919)](https://en.wikipedia.org/wiki/Viggo_Brun) — the origin of the truncated inclusion-exclusion method
-
-## Related nodes
-
-Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
-
-- [`SurvivorCount`](SurvivorCount.md) — the exact count that the truncations bracket
-- [`TuranCycle`](TuranCycle.md) — the other elementary sieve bound on the same positions
-- [`BrunTwinSum`](BrunTwinSum.md) — Brun's theorem, the first application of his sieve (cited)
+[Explanation](#explanation)
 
 ## Notation
 
@@ -262,6 +241,29 @@ def twin_bonferroni_upper : Prop :=
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.BrunPureSieve.twin_bonferroni_upper_holds` in [`RNSSolutions/BrunPureSieve.lean`](../../RNSSolutions/BrunPureSieve.lean)
+
+## Explanation
+
+Count the survivors of prime wheels among 1 to N by inclusion-exclusion over sets of wheels. Stopping after the sets of at most an even number of wheels overcounts, stopping after an odd number undercounts (the Bonferroni inequalities), and going all the way is exact (Legendre's identity). Exact and finite; the starting point of Brun's sieve.
+
+**What it adds:** SurvivorCount and Sawtooth count survivors exactly; this node shows how inclusion-exclusion stopped early brackets that count from above and below, the step Brun's sieve and the fundamental lemma are built on.
+
+**Key step:** point_even and point_odd: for one position hit by k wheels, the truncated signed count is the alternating binomial sum, which equals ±(k − 1 choose t); so it is at least 1-or-0 when t is even and at most it when t is odd. Summing over positions gives the bounds.
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- [Brun sieve (Wikipedia)](https://en.wikipedia.org/wiki/Brun_sieve) — Brun's pure sieve, whose truncation inequalities this node proves for the wheels
+- [V. Brun, Le crible d'Eratosthène et le théorème de Goldbach, C. R. Acad. Sci. Paris 168 (1919)](https://en.wikipedia.org/wiki/Viggo_Brun) — the origin of the truncated inclusion-exclusion method
+
+## Related nodes
+
+Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
+
+- [`SurvivorCount`](SurvivorCount.md) — the exact count that the truncations bracket
+- [`TuranCycle`](TuranCycle.md) — the other elementary sieve bound on the same positions
+- [`BrunTwinSum`](BrunTwinSum.md) — Brun's theorem, the first application of his sieve (cited)
 
 ## History
 

@@ -4,27 +4,7 @@
 
 **Status:** proved in Lean; rests on open conjectures as hypotheses · **Diagram:** [Patterns, admissibility and the Hardy-Littlewood constants](../../GRAPH.md#patterns-admissibility-and-the-hardy-littlewood-constants)
 
-## Explanation
-
-For polynomial patterns such as n^2 + 1, a wheel blocks the roots of the polynomials on that wheel, and admissibility asks that no wheel be fully blocked. Stated: the Bateman-Horn conjecture as a named hypothesis, with the step that it gives infinitely many primes of the form n^2 + 1 (Landau's fourth problem). The constant's convergence for n^2 + 1 depends on how primes split between remainders 1 and 3 on division by 4, so it also enters as a hypothesis. As proved, differs from the plan: the Bateman-Horn conjecture is stated for the single polynomial n^2 + 1 (bateman_horn_sq_add_one), not for general polynomial patterns; the general statement stays planned. The convergence of its constant (sq_add_one_constant_converges, with the limit positive) is a known theorem, not an open conjecture, but it is not proved here, so it is taken as a hypothesis as planned. The finite check needs that no prime divides every coefficient of any polynomial, and checks the wheels up to the total degree. The step does not use the Admissibility node, so the planned arrow from it is not drawn. The counts of blocked positions for n^2 + 1 on every wheel (1, none, or 2) are not stated; only the wheel 2 is needed for admissibility.
-
-**What it adds:** Admissibility treats patterns of offsets; this node extends the blocked count to polynomial patterns, reduces admissibility to the wheels up to the total degree, and shows how Bateman-Horn for n^2 + 1 would give Landau's fourth problem.
-
-**Key step:** blocked_one_le: on a prime wheel a nonzero polynomial has at most as many roots as its degree, so it blocks at most that many positions; larger wheels always have a position left over.
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- [P. T. Bateman and R. A. Horn, A heuristic asymptotic formula concerning the distribution of prime numbers, Math. Comp. 16 (1962), 363-367](https://www.ams.org/journals/mcom/1962-16-079/S0025-5718-1962-0148632-7/home.html) — states the conjecture
-- [K. Ford, Sieve Methods Lecture Notes, Spring 2023](https://mail.ford126.web.illinois.edu/sieve2023.pdf) — Conjecture 1.1 and Theorem 3.5
-
-## Related nodes
-
-Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
-
-- [`HardyLittlewood`](HardyLittlewood.md) — the linear case
-- [`LinearForms`](LinearForms.md) — the linear-forms case of admissibility
+[Explanation](#explanation)
 
 ## Notation
 
@@ -160,6 +140,28 @@ def landau_of_bateman_horn : Prop :=
 **Open conjectures in its hypotheses (assumed, never claimed):** `sq_add_one_constant_converges`, `bateman_horn_sq_add_one`
 
 **Proof:** `RNS.PolynomialPatterns.landau_of_bateman_horn_holds` in [`RNSSolutions/PolynomialPatterns.lean`](../../RNSSolutions/PolynomialPatterns.lean)
+
+## Explanation
+
+For polynomial patterns such as n^2 + 1, a wheel blocks the roots of the polynomials on that wheel, and admissibility asks that no wheel be fully blocked. Stated: the Bateman-Horn conjecture as a named hypothesis, with the step that it gives infinitely many primes of the form n^2 + 1 (Landau's fourth problem). The constant's convergence for n^2 + 1 depends on how primes split between remainders 1 and 3 on division by 4, so it also enters as a hypothesis. As proved, differs from the plan: the Bateman-Horn conjecture is stated for the single polynomial n^2 + 1 (bateman_horn_sq_add_one), not for general polynomial patterns; the general statement stays planned. The convergence of its constant (sq_add_one_constant_converges, with the limit positive) is a known theorem, not an open conjecture, but it is not proved here, so it is taken as a hypothesis as planned. The finite check needs that no prime divides every coefficient of any polynomial, and checks the wheels up to the total degree. The step does not use the Admissibility node, so the planned arrow from it is not drawn. The counts of blocked positions for n^2 + 1 on every wheel (1, none, or 2) are not stated; only the wheel 2 is needed for admissibility.
+
+**What it adds:** Admissibility treats patterns of offsets; this node extends the blocked count to polynomial patterns, reduces admissibility to the wheels up to the total degree, and shows how Bateman-Horn for n^2 + 1 would give Landau's fourth problem.
+
+**Key step:** blocked_one_le: on a prime wheel a nonzero polynomial has at most as many roots as its degree, so it blocks at most that many positions; larger wheels always have a position left over.
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- [P. T. Bateman and R. A. Horn, A heuristic asymptotic formula concerning the distribution of prime numbers, Math. Comp. 16 (1962), 363-367](https://www.ams.org/journals/mcom/1962-16-079/S0025-5718-1962-0148632-7/home.html) — states the conjecture
+- [K. Ford, Sieve Methods Lecture Notes, Spring 2023](https://mail.ford126.web.illinois.edu/sieve2023.pdf) — Conjecture 1.1 and Theorem 3.5
+
+## Related nodes
+
+Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
+
+- [`HardyLittlewood`](HardyLittlewood.md) — the linear case
+- [`LinearForms`](LinearForms.md) — the linear-forms case of admissibility
 
 ## History
 

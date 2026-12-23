@@ -4,18 +4,7 @@
 
 **Status:** proved in Lean · **Diagram:** [Foundations: wheels, cycles and columns](../../GRAPH.md#foundations-wheels-cycles-and-columns)
 
-## Explanation
-
-For every prime from 11 on, its square (the ceiling of the wheels below it) is smaller than the product of the wheels below it (their combined cycle). With wheels 2, 3, 5 the ceiling 49 lies outside the cycle 30; once 7 is in, the ceiling 121 lies inside the cycle 210, and it stays inside from then on. This is Bonse's inequality.
-
-**Key step:** cycle_step with Bertrand's postulate: there is a prime q between p/2 and p, and the product below p is at least q times the product below q, which by induction beats q³ ≥ (p/2)² × 4.
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- [Bonse's inequality (Wikipedia), after H. Bonse, Archiv der Mathematik und Physik 3 (12) (1907), 292-295](https://en.wikipedia.org/wiki/Bonse%27s_inequality) — the inequality this node proves, in the network's ceiling language
-- [Bonse's Inequality along Subsequences of Primes, Integers 26 (2026)](https://math.colgate.edu/~integers/aa99/aa99.pdf) — survey of extensions (higher powers, Panaitopol, Zhang)
+[Explanation](#explanation)
 
 ## Claims
 
@@ -53,6 +42,19 @@ def ceiling_inside_cycle : Prop :=
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.BonseCeiling.ceiling_inside_cycle_holds` in [`RNSSolutions/BonseCeiling.lean`](../../RNSSolutions/BonseCeiling.lean)
+
+## Explanation
+
+For every prime from 11 on, its square (the ceiling of the wheels below it) is smaller than the product of the wheels below it (their combined cycle). With wheels 2, 3, 5 the ceiling 49 lies outside the cycle 30; once 7 is in, the ceiling 121 lies inside the cycle 210, and it stays inside from then on. This is Bonse's inequality.
+
+**Key step:** cycle_step with Bertrand's postulate: there is a prime q between p/2 and p, and the product below p is at least q times the product below q, which by induction beats q³ ≥ (p/2)² × 4.
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- [Bonse's inequality (Wikipedia), after H. Bonse, Archiv der Mathematik und Physik 3 (12) (1907), 292-295](https://en.wikipedia.org/wiki/Bonse%27s_inequality) — the inequality this node proves, in the network's ceiling language
+- [Bonse's Inequality along Subsequences of Primes, Integers 26 (2026)](https://math.colgate.edu/~integers/aa99/aa99.pdf) — survey of extensions (higher powers, Panaitopol, Zhang)
 
 ## History
 

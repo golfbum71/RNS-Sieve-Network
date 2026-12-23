@@ -126,44 +126,13 @@ def write_page(n, data, nodes):
     fam = {f["key"]: f.get("full", f["title"]) for f in data["families"]}
     body = (f'<h1>{esc(n["label"])}</h1><div class="title">{esc(n["title"])}</div>'
             f'{chip(n["kind"])}<span class="chip">ring {n["depth"]}</span>'
-            f'<span class="chip">{esc(fam.get(n["family"], n["family"]))}</span>'
-            f'<h2>Explanation</h2><p>{esc(n["description"])}</p>')
-    if n["improves"]:
-        body += f'<p><b>What it adds:</b> {esc(n["improves"])}</p>'
-    if n.get("key_step"):
-        body += f'<p><b>Key step:</b> {esc(n["key_step"])}</p>'
-    if n.get("picture"):
-        body += f'<p><b>Picture:</b> <a href="{esc(n["picture"])}">{esc(n["picture"])}</a></p>'
+            f'<span class="chip">{esc(fam.get(n["family"], n["family"]))}</span>')
     if n["open"]:
         body += ('<p><b>Open conjectures it assumes</b> (never claimed): '
                  + " ".join(f'<code class="openc">{esc(o)}</code>' for o in n["open"]) + "</p>")
 
-    body += "<h2>Rests on</h2>"
-    if n["rests_on"]:
-        body += "".join(node_link(r, data) for r in n["rests_on"])
-    elif n["vocab"]:
-        body += ('<p class="muted">No other node. Uses the shared vocabulary: '
-                 + ", ".join(f"<code>{esc(v)}</code>" for v in n["vocab"]) + "</p>")
-    else:
-        body += '<p class="muted">No other node: Mathlib and the shared vocabulary only.</p>'
-    body += "<h2>Used by</h2>" + ("".join(node_link(u, data) for u in n["used_by"])
-                                   or '<p class="muted">No node yet.</p>')
-
-    if n["sources"]:
-        body += "<h2>Published sources</h2><ul>"
-        for s in n["sources"]:
-            title = f'<a href="{esc(s["url"])}">{esc(s["title"])}</a>' if s["url"] else esc(s["title"])
-            body += (f'<li>{esc(s["text"]) + ", " if s["text"] else ""}{title}'
-                     f'{" <span class=muted>— " + esc(s["how"]) + "</span>" if s["how"] else ""}</li>')
-        body += "</ul>"
-
-    if n["related"]:
-        body += ('<h2>Related nodes</h2><p class="muted">Connected in content but not by an arrow; '
-                 'each entry says how.</p><ul>')
-        body += "".join(f'<li>{node_link(r["node"], data)} {esc(r["note"])}</li>' for r in n["related"])
-        body += "</ul>"
-
     if n["claims"]:
+        body += '<p><a href="#explanation">Explanation ↓</a></p>'
         if n["notation"]:
             body += f'<h2>Notation</h2><div class="math">{math_html(n["notation"])}</div>'
         body += f'<h2>Claims ({len(n["claims"])})</h2>'
@@ -210,7 +179,41 @@ def write_page(n, data, nodes):
                 stmt_path = f"RNSNetwork/Nodes/{name}/Conclusions.lean"
                 body += (f'<div class="row"><a href="{gh(data, stmt_path, o["line"])}">'
                          f'Statement in Conclusions.lean ↗</a></div></div>')
-    elif n["planned"]:
+
+    # The mathematics comes first; the explanation and the links follow it.
+    body += f'<h2 id="explanation">Explanation</h2><p>{esc(n["description"])}</p>'
+    if n["improves"]:
+        body += f'<p><b>What it adds:</b> {esc(n["improves"])}</p>'
+    if n.get("key_step"):
+        body += f'<p><b>Key step:</b> {esc(n["key_step"])}</p>'
+    if n.get("picture"):
+        body += f'<p><b>Picture:</b> <a href="{esc(n["picture"])}">{esc(n["picture"])}</a></p>'
+    body += "<h2>Rests on</h2>"
+    if n["rests_on"]:
+        body += "".join(node_link(r, data) for r in n["rests_on"])
+    elif n["vocab"]:
+        body += ('<p class="muted">No other node. Uses the shared vocabulary: '
+                 + ", ".join(f"<code>{esc(v)}</code>" for v in n["vocab"]) + "</p>")
+    else:
+        body += '<p class="muted">No other node: Mathlib and the shared vocabulary only.</p>'
+    body += "<h2>Used by</h2>" + ("".join(node_link(u, data) for u in n["used_by"])
+                                   or '<p class="muted">No node yet.</p>')
+
+    if n["sources"]:
+        body += "<h2>Published sources</h2><ul>"
+        for s in n["sources"]:
+            title = f'<a href="{esc(s["url"])}">{esc(s["title"])}</a>' if s["url"] else esc(s["title"])
+            body += (f'<li>{esc(s["text"]) + ", " if s["text"] else ""}{title}'
+                     f'{" <span class=muted>— " + esc(s["how"]) + "</span>" if s["how"] else ""}</li>')
+        body += "</ul>"
+
+    if n["related"]:
+        body += ('<h2>Related nodes</h2><p class="muted">Connected in content but not by an arrow; '
+                 'each entry says how.</p><ul>')
+        body += "".join(f'<li>{node_link(r["node"], data)} {esc(r["note"])}</li>' for r in n["related"])
+        body += "</ul>"
+
+    if not n["claims"] and n["planned"]:
         p = n["planned"]
         if p["external"]:
             e = p["external"]

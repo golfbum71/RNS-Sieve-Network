@@ -4,18 +4,7 @@
 
 **Status:** proved in Lean · **Diagram:** [Sophie Germain primes](../../GRAPH.md#sophie-germain-primes)
 
-## Explanation
-
-For a prime p with 2p+1 prime, any integer solution of x^p + y^p + z^p = 0 has p dividing x y z; so for odd p, x^p + y^p = z^p has no solution with p dividing none of x, y, z. The proof runs on the wheel of size 2p+1, using SophieGermainPowers twice.
-
-**Key step:** core: the wheel 2p + 1 sees p-th powers only at 0, ±1 (SophieGermainPowers), so it must divide one of x, y, z; the pairwise sums are then p-th powers, and reading the cofactor on that wheel puts p itself at 0 or ±1, which is impossible.
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- [B. Ballenghien, Sophie Germain's Theorem (Isabelle Archive of Formal Proofs, 2025)](https://www.isa-afp.org/entries/Sophie_Germain.html) — the same theorem formalized in Isabelle; no Lean formalization was found
-- [Sophie Germain's theorem, worked case p = 5 (MathPages)](https://mathpages.com/home/kmath367/kmath367.htm) — the classical argument followed here
+[Explanation](#explanation)
 
 ## Notation
 
@@ -83,6 +72,19 @@ def fermat_first_case : Prop :=
 **Rests on:** [`SophieGermainTheorem.sophie_germain_theorem`](SophieGermainTheorem.md#sophie_germain_theorem)
 
 **Proof:** `RNS.SophieGermainTheorem.fermat_first_case_step` in [`RNSSolutions/SophieGermainTheorem.lean`](../../RNSSolutions/SophieGermainTheorem.lean); joined to its inputs in [`RNSSolutions/Assemble.lean`](../../RNSSolutions/Assemble.lean)
+
+## Explanation
+
+For a prime p with 2p+1 prime, any integer solution of x^p + y^p + z^p = 0 has p dividing x y z; so for odd p, x^p + y^p = z^p has no solution with p dividing none of x, y, z. The proof runs on the wheel of size 2p+1, using SophieGermainPowers twice.
+
+**Key step:** core: the wheel 2p + 1 sees p-th powers only at 0, ±1 (SophieGermainPowers), so it must divide one of x, y, z; the pairwise sums are then p-th powers, and reading the cofactor on that wheel puts p itself at 0 or ±1, which is impossible.
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- [B. Ballenghien, Sophie Germain's Theorem (Isabelle Archive of Formal Proofs, 2025)](https://www.isa-afp.org/entries/Sophie_Germain.html) — the same theorem formalized in Isabelle; no Lean formalization was found
+- [Sophie Germain's theorem, worked case p = 5 (MathPages)](https://mathpages.com/home/kmath367/kmath367.htm) — the classical argument followed here
 
 ## History
 

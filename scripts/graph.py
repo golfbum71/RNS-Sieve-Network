@@ -852,15 +852,18 @@ def write_node_page(n, nodes, edges):
     md = f"# {name} — {n['title']}\n\n{GENERATED}\n\n"
     md += (f"**Status:** {status_word(n)} · **Diagram:** "
            f"[{GROUP_TITLE[group_of(n)]}](../../GRAPH.md#{group_anchor(group_of(n))})\n\n"
-           f"## Explanation\n\n{n['description']}\n\n")
+           + ("[Explanation](#explanation)\n\n" if n["built"] else ""))
+    expl = f"## Explanation\n\n{n['description']}\n\n"
     if n["improves"]:
-        md += f"**What it adds:** {n['improves']}\n\n"
+        expl += f"**What it adds:** {n['improves']}\n\n"
     if n["key_step"]:
-        md += f"**Key step:** {n['key_step']}\n\n"
+        expl += f"**Key step:** {n['key_step']}\n\n"
     if n["picture"]:
-        md += f"**Picture:** [{n['picture']}]({n['picture']})\n\n"
-    md += sources_section(n)
-    md += related_section(n, nodes)
+        expl += f"**Picture:** [{n['picture']}]({n['picture']})\n\n"
+    expl += sources_section(n)
+    expl += related_section(n, nodes)
+    if not n["built"]:
+        md += expl
     if n["built"]:
         if n["notation"]:
             md += "## Notation\n\n" + math_md(n["notation"])
@@ -897,6 +900,7 @@ def write_node_page(n, nodes, edges):
                            "[`RNSSolutions/Assemble.lean`](../../RNSSolutions/Assemble.lean)")
                 md += "\n\n"
         md += open_statements_section(n)
+        md += expl
         md += history_section(n)
         users = sorted({dst for (src, dst) in edges if src == name},
                        key=lambda u: nodes[u]["order"])

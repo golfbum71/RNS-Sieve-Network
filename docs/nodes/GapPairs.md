@@ -4,27 +4,7 @@
 
 **Status:** proved in Lean · **Diagram:** [Gaps between survivors and between primes](../../GRAPH.md#gaps-between-survivors-and-between-primes)
 
-## Explanation
-
-Prime pairs up to N a fixed gap apart, and the ways of writing a number as a sum of two primes, number at most 40000 N over log N squared, times the gap's own correction from GapConstant (the product, over the odd wheels dividing the gap, of the wheel minus 1 over the wheel minus 2), times one extra factor: the gap over Euler's phi of the gap. In terms of the totient alone the bound is 40000 N over log N squared times the cube of the gap over its totient. These first claims rest on SelbergTwinRails, which leaves the wheels dividing the gap out of the sieve. Added 2026-11-15 from PatternUpperBound, which keeps those wheels in at their smaller share: the pairs at gap h number at most a fixed constant times the gap's correction alone times N over log N squared, and since the correction is at most twice the gap over its totient (a product that telescopes below 2), at most a fixed constant times the gap over its totient times N over log N squared: Ford's Corollary 2.6. The Goldbach pairs keep the earlier form (their forms n and N minus n have a negative coefficient, outside the encoding of PatternUpperBound).
-
-**What it adds:** SelbergTwinRails states its bound with its own factor (the wheels from 5 up dividing the gap, each as the wheel over the wheel minus 2). This node compares that factor with the conjectured correction of GapConstant and with the gap over its totient, the forms used in the literature and by the nodes downstream (Schnirelmann, RomanoffTheorem).
-
-**Key step:** Every prime factor's piece (p − 1)/(p − 2) of the gap correction is p/(p − 1) times the telescoping factor (p − 1)²/(p(p − 2)), and the telescoping factors over all numbers from 3 to h multiply to 2(h − 1)/h, below 2.
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- [K. Ford, Sieve Methods Lecture Notes, Spring 2023](https://mail.ford126.web.illinois.edu/sieve2023.pdf) — Corollary 2.6, the first power of the gap over its totient (gap_pair_bound_ford_totient); the earlier claims prove weaker forms with fixed constants
-
-## Related nodes
-
-Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
-
-- [`GapConstant`](GapConstant.md) — uses its correction for the odd wheels dividing the gap (the definition only; no claim of GapConstant is taken as a hypothesis)
-- [`GapTracks`](GapTracks.md) — which gaps each column allows
-- [`GapConjectures`](GapConjectures.md) — the gap conjectures these upper bounds sit under
+[Explanation](#explanation)
 
 ## Notation
 
@@ -373,6 +353,28 @@ def gap_pair_bound_ford_totient : Prop :=
 **Rests on:** [`GapPairs.gap_pair_bound_ford`](GapPairs.md#gap_pair_bound_ford), [`GapPairs.correction_le_two_totient_ratio`](GapPairs.md#correction_le_two_totient_ratio)
 
 **Proof:** `RNS.GapPairs.gap_pair_bound_ford_totient_step` in [`RNSSolutions/GapPairs.lean`](../../RNSSolutions/GapPairs.lean)
+
+## Explanation
+
+Prime pairs up to N a fixed gap apart, and the ways of writing a number as a sum of two primes, number at most 40000 N over log N squared, times the gap's own correction from GapConstant (the product, over the odd wheels dividing the gap, of the wheel minus 1 over the wheel minus 2), times one extra factor: the gap over Euler's phi of the gap. In terms of the totient alone the bound is 40000 N over log N squared times the cube of the gap over its totient. These first claims rest on SelbergTwinRails, which leaves the wheels dividing the gap out of the sieve. Added 2026-11-15 from PatternUpperBound, which keeps those wheels in at their smaller share: the pairs at gap h number at most a fixed constant times the gap's correction alone times N over log N squared, and since the correction is at most twice the gap over its totient (a product that telescopes below 2), at most a fixed constant times the gap over its totient times N over log N squared: Ford's Corollary 2.6. The Goldbach pairs keep the earlier form (their forms n and N minus n have a negative coefficient, outside the encoding of PatternUpperBound).
+
+**What it adds:** SelbergTwinRails states its bound with its own factor (the wheels from 5 up dividing the gap, each as the wheel over the wheel minus 2). This node compares that factor with the conjectured correction of GapConstant and with the gap over its totient, the forms used in the literature and by the nodes downstream (Schnirelmann, RomanoffTheorem).
+
+**Key step:** Every prime factor's piece (p − 1)/(p − 2) of the gap correction is p/(p − 1) times the telescoping factor (p − 1)²/(p(p − 2)), and the telescoping factors over all numbers from 3 to h multiply to 2(h − 1)/h, below 2.
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- [K. Ford, Sieve Methods Lecture Notes, Spring 2023](https://mail.ford126.web.illinois.edu/sieve2023.pdf) — Corollary 2.6, the first power of the gap over its totient (gap_pair_bound_ford_totient); the earlier claims prove weaker forms with fixed constants
+
+## Related nodes
+
+Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
+
+- [`GapConstant`](GapConstant.md) — uses its correction for the odd wheels dividing the gap (the definition only; no claim of GapConstant is taken as a hypothesis)
+- [`GapTracks`](GapTracks.md) — which gaps each column allows
+- [`GapConjectures`](GapConjectures.md) — the gap conjectures these upper bounds sit under
 
 ## History
 

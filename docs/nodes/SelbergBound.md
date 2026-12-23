@@ -4,29 +4,7 @@
 
 **Status:** proved in Lean · **Diagram:** [Sieve methods: Brun, Hooley, Selberg](../../GRAPH.md#sieve-methods-brun-hooley-selberg)
 
-## Explanation
-
-For a sieve problem in Mathlib's form (weighted finite set, wheel product, multiplicative density strictly between 0 and 1 at each wheel, total mass X, level), Selberg's Lambda-squared weights give - the sifted sum is at most X over Selberg's bounding sum, plus, over the divisors d of the wheel product up to the level, 3 to the number of prime factors of d times the size of the error at d. The proof is Arend Mellendijk's from PrimeNumberTheoremAnd, ported here and checked by this repository's build.
-
-**What it adds:** Mathlib sets up the Selberg sieve and diagonalises its main term but stops before the bound; this node completes it, so the twin columns can be bounded with the conjectured order.
-
-**Key step:** Both claims are PrimeNumberTheoremAnd's Selberg sieve results; the only work is showing the node's bounding sum is the same as theirs (bounding_sum_eq).
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- [PrimeNumberTheoremAnd, Mathlib/NumberTheory/Sieve/Selberg.lean (A. Mellendijk), selberg_bound_simple](https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/blob/127b50e33f6033e2147921167a117af96d9ba4ea/PrimeNumberTheoremAnd/Mathlib/NumberTheory/Sieve/Selberg.lean) — the Lean proof, ported here (with AuxResults.lean and Basic.lean) with only imports and one namespace name changed
-- [K. Ford, Sieve Methods Lecture Notes, Spring 2023](https://mail.ford126.web.illinois.edu/sieve2023.pdf) — Theorem 4.1, Selberg's sieve
-- [D. R. Heath-Brown, Lectures on sieves (Bonn 2002), arXiv:math/0209360](https://arxiv.org/abs/math/0209360) — the treatment Mellendijk's formalization follows
-- [Mathlib, Mathlib.NumberTheory.SelbergSieve](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/SelbergSieve.html) — the sieve set-up, upper bound sieves, and the diagonalised main term this node builds on
-
-## Related nodes
-
-Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
-
-- [`SelbergTwinRails`](SelbergTwinRails.md) — applies this bound to the twin columns with the wheels from 5 up
-- [`BrunTitchmarshPNT`](BrunTitchmarshPNT.md) — PrimeNumberTheoremAnd's Brun-Titchmarsh bound rests on the same Selberg sieve
+[Explanation](#explanation)
 
 ## Notation
 
@@ -113,6 +91,30 @@ def selberg_bound : Prop :=
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.SelbergBound.selberg_bound_holds` in [`RNSSolutions/SelbergBound.lean`](../../RNSSolutions/SelbergBound.lean)
+
+## Explanation
+
+For a sieve problem in Mathlib's form (weighted finite set, wheel product, multiplicative density strictly between 0 and 1 at each wheel, total mass X, level), Selberg's Lambda-squared weights give - the sifted sum is at most X over Selberg's bounding sum, plus, over the divisors d of the wheel product up to the level, 3 to the number of prime factors of d times the size of the error at d. The proof is Arend Mellendijk's from PrimeNumberTheoremAnd, ported here and checked by this repository's build.
+
+**What it adds:** Mathlib sets up the Selberg sieve and diagonalises its main term but stops before the bound; this node completes it, so the twin columns can be bounded with the conjectured order.
+
+**Key step:** Both claims are PrimeNumberTheoremAnd's Selberg sieve results; the only work is showing the node's bounding sum is the same as theirs (bounding_sum_eq).
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- [PrimeNumberTheoremAnd, Mathlib/NumberTheory/Sieve/Selberg.lean (A. Mellendijk), selberg_bound_simple](https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/blob/127b50e33f6033e2147921167a117af96d9ba4ea/PrimeNumberTheoremAnd/Mathlib/NumberTheory/Sieve/Selberg.lean) — the Lean proof, ported here (with AuxResults.lean and Basic.lean) with only imports and one namespace name changed
+- [K. Ford, Sieve Methods Lecture Notes, Spring 2023](https://mail.ford126.web.illinois.edu/sieve2023.pdf) — Theorem 4.1, Selberg's sieve
+- [D. R. Heath-Brown, Lectures on sieves (Bonn 2002), arXiv:math/0209360](https://arxiv.org/abs/math/0209360) — the treatment Mellendijk's formalization follows
+- [Mathlib, Mathlib.NumberTheory.SelbergSieve](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/SelbergSieve.html) — the sieve set-up, upper bound sieves, and the diagonalised main term this node builds on
+
+## Related nodes
+
+Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
+
+- [`SelbergTwinRails`](SelbergTwinRails.md) — applies this bound to the twin columns with the wheels from 5 up
+- [`BrunTitchmarshPNT`](BrunTitchmarshPNT.md) — PrimeNumberTheoremAnd's Brun-Titchmarsh bound rests on the same Selberg sieve
 
 ## History
 

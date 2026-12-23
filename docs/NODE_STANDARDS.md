@@ -31,8 +31,8 @@ below is met by filling in the metadata, never by editing a generated page.
 
 - `node: description:` — two to five plain sentences: what the node proves,
   in the network's words (wheels, survivors, cycle, ceiling), and the standard
-  name of the result where there is one. This is the first thing on the node
-  page.
+  name of the result where there is one. It heads the "Explanation"
+  section, below the formulas.
 - Each claim's `summary:` — one sentence saying what that claim states, so the
   reader knows what the Lean `def` beside it means before reading it.
 - **What is new over the node it builds on.** When a node rests on, sharpens
@@ -69,10 +69,10 @@ below is met by filling in the metadata, never by editing a generated page.
 
 ## 4. The reader's path to the Lean
 
-Each generated node page already gives, in order: status, description,
-published sources, each claim with its summary and Lean statement, what each
-claim rests on (with links), where its proof lives, which nodes use it, and
-the node's files. Keep the metadata complete enough that this page answers
+Each generated node page already gives, mathematics first: status, notation,
+each claim with its summary, formula and Lean statement, what each claim rests
+on (with links) and where its proof lives; then the explanation, published
+sources, which nodes use it, and the node's files. Keep the metadata complete enough that this page answers
 "what will I find in the Lean code?" without opening it.
 
 ## 5. Checklist before marking a node built

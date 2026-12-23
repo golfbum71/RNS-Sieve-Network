@@ -4,24 +4,7 @@
 
 **Status:** proved in Lean · **Diagram:** [The Lonely Runner: pile-ups, shifts and residue sieves](../../GRAPH.md#the-lonely-runner-pile-ups-shifts-and-residue-sieves)
 
-## Explanation
-
-A list of speeds is good at a denominator when some time with that denominator is lonely. A good time with one denominator is also good with any multiple of it (stretch the numerator by the same factor), and whether a list is good depends only on the speeds' remainders. So a list whose remainders were good at a smaller cycle never needs checking at a larger cycle built on it (bad_lists_lift); a list whose all-but-one share a factor with the smaller cycle still shares it with the larger one (proper_lifts). This is the same climb as rotating one more wheel into the combined cycle. Trakulthongchai 2026, Definition 6 and Lemma 7: the sieve on the modulus that took the record to nine and ten runners. Uses only the vocabulary of PileUpLock.
-
-**Key step:** far_scale_holds: multiplying both the number of parts and the position by the same positive number multiplies every distance by it, so "far" is unchanged; everything else is bookkeeping on top.
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- [T. Trakulthongchai, Nine and ten lonely runners, Electron. J. Combin. 33(2) (2026) P2.46, arXiv 2511.22427](https://arxiv.org/abs/2511.22427) — Definition 6 and Lemma 7, the modulus sieve this node proves
-
-## Related nodes
-
-Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
-
-- [`ResidueReduction`](ResidueReduction.md) — the check this sieve speeds up; Trakulthongchai climbs the modulus up to the number of runners
-- [`CRT`](CRT.md) — a larger cycle built on a smaller one, as when one more wheel rotates in
+[Explanation](#explanation)
 
 ## Notation
 
@@ -201,6 +184,25 @@ def proper_lifts : Prop :=
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.ModulusLift.proper_lifts_holds` in [`RNSSolutions/ModulusLift.lean`](../../RNSSolutions/ModulusLift.lean)
+
+## Explanation
+
+A list of speeds is good at a denominator when some time with that denominator is lonely. A good time with one denominator is also good with any multiple of it (stretch the numerator by the same factor), and whether a list is good depends only on the speeds' remainders. So a list whose remainders were good at a smaller cycle never needs checking at a larger cycle built on it (bad_lists_lift); a list whose all-but-one share a factor with the smaller cycle still shares it with the larger one (proper_lifts). This is the same climb as rotating one more wheel into the combined cycle. Trakulthongchai 2026, Definition 6 and Lemma 7: the sieve on the modulus that took the record to nine and ten runners. Uses only the vocabulary of PileUpLock.
+
+**Key step:** far_scale_holds: multiplying both the number of parts and the position by the same positive number multiplies every distance by it, so "far" is unchanged; everything else is bookkeeping on top.
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- [T. Trakulthongchai, Nine and ten lonely runners, Electron. J. Combin. 33(2) (2026) P2.46, arXiv 2511.22427](https://arxiv.org/abs/2511.22427) — Definition 6 and Lemma 7, the modulus sieve this node proves
+
+## Related nodes
+
+Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
+
+- [`ResidueReduction`](ResidueReduction.md) — the check this sieve speeds up; Trakulthongchai climbs the modulus up to the number of runners
+- [`CRT`](CRT.md) — a larger cycle built on a smaller one, as when one more wheel rotates in
 
 ## History
 

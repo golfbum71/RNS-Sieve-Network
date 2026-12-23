@@ -4,25 +4,7 @@
 
 **Status:** proved in Lean · **Diagram:** [Survivor shares and analytic inputs](../../GRAPH.md#survivor-shares-and-analytic-inputs)
 
-## Explanation
-
-With the wheels up to about log x, the numbers up to x surviving every wheel number e to minus Euler's constant times x over the logarithm of the largest wheel, asymptotically. The proof is Legendre's exact identity, whose 2 to the number of wheels error terms are small in this range, plus Mertens' third theorem. Heath-Brown, Corollary 1.2. As proved, differs from the plan: the wheels are the primes up to the integer part of log x, and the limit is stated with log log x in place of the logarithm of the largest wheel (the same limit, since that wheel is about log x). Legendre's error bound (at most 2 to the number of wheels) is added as its own claim, legendre_error.
-
-**Key step:** two_pow_card_le: with wheels only up to log x there are at most log x + 1 of them, so Legendre's error 2^(number of wheels) is at most 2·x^(log 2), much smaller than x; then Mertens' third theorem gives the main term.
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- [D. R. Heath-Brown, Lectures on sieves (Bonn 2002), arXiv:math/0209360](https://arxiv.org/abs/math/0209360) — Corollary 1.2 and Example 1
-- [K. Ford, Sieve Methods Lecture Notes, Spring 2023](https://mail.ford126.web.illinois.edu/sieve2023.pdf) — Section 1.3, Legendre's sieve for primes
-
-## Related nodes
-
-Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
-
-- [`FundamentalLemma`](FundamentalLemma.md) — the same conclusion for wheels up to a small power of x
-- [`CeilingOvershoot`](CeilingOvershoot.md) — the failure when the wheels reach the square root
+[Explanation](#explanation)
 
 ## Notation
 
@@ -107,6 +89,26 @@ def small_wheel_survivors : Prop :=
 **Rests on:** [`SmallWheelSurvivors.legendre_error`](SmallWheelSurvivors.md#legendre_error), [`MertensThird.mertens_third`](MertensThird.md#mertens_third)
 
 **Proof:** `RNS.SmallWheelSurvivors.small_wheel_survivors_step` in [`RNSSolutions/SmallWheelSurvivors.lean`](../../RNSSolutions/SmallWheelSurvivors.lean)
+
+## Explanation
+
+With the wheels up to about log x, the numbers up to x surviving every wheel number e to minus Euler's constant times x over the logarithm of the largest wheel, asymptotically. The proof is Legendre's exact identity, whose 2 to the number of wheels error terms are small in this range, plus Mertens' third theorem. Heath-Brown, Corollary 1.2. As proved, differs from the plan: the wheels are the primes up to the integer part of log x, and the limit is stated with log log x in place of the logarithm of the largest wheel (the same limit, since that wheel is about log x). Legendre's error bound (at most 2 to the number of wheels) is added as its own claim, legendre_error.
+
+**Key step:** two_pow_card_le: with wheels only up to log x there are at most log x + 1 of them, so Legendre's error 2^(number of wheels) is at most 2·x^(log 2), much smaller than x; then Mertens' third theorem gives the main term.
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- [D. R. Heath-Brown, Lectures on sieves (Bonn 2002), arXiv:math/0209360](https://arxiv.org/abs/math/0209360) — Corollary 1.2 and Example 1
+- [K. Ford, Sieve Methods Lecture Notes, Spring 2023](https://mail.ford126.web.illinois.edu/sieve2023.pdf) — Section 1.3, Legendre's sieve for primes
+
+## Related nodes
+
+Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
+
+- [`FundamentalLemma`](FundamentalLemma.md) — the same conclusion for wheels up to a small power of x
+- [`CeilingOvershoot`](CeilingOvershoot.md) — the failure when the wheels reach the square root
 
 ## History
 

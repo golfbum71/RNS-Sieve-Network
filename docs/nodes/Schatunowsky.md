@@ -4,21 +4,7 @@
 
 **Status:** proved in Lean · **Diagram:** [Foundations: wheels, cycles and columns](../../GRAPH.md#foundations-wheels-cycles-and-columns)
 
-## Explanation
-
-Treat a number as a cycle; its survivors are the numbers below it sharing no factor with it. For 30 every survivor other than 1 is prime, and no larger number has this property (Schatunowsky, 1893). The ceiling forces the wheels; Bonse's inequality then caps the number.
-
-**What it adds:** BonseCeiling shows the ceiling sits inside one cycle from four wheels on; this node turns that into a classification, using the ceiling to force the wheels and Bonse to cap the number.
-
-**Key step:** ceiling_forces_wheels_holds: if a small prime p did not divide N, then p × p would be below N, share no factor with N, and not be prime. So N must be a multiple of all those primes, and Bonse's inequality makes that product too big past 30.
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- [Schatunowsky's Theorem (ProofWiki), after S. O. Shatunovsky (1893)](https://proofwiki.org/wiki/Schatunowsky's_Theorem) — the theorem this node proves; the classical proof uses the same ceiling argument
-- [V. Pambuccian, Schatunowsky's theorem, Bonse's inequality, and Chebyshev's theorem in weak fragments of Peano arithmetic, Math. Log. Quart. 61 (2015)](https://doi.org/10.1002/malq.201400064) — shows Schatunowsky follows from Bonse's inequality, the route taken here
-- [H. King and V. Pambuccian, Generalized Schatunowsky theorem in a weak arithmetic (2025)](https://arxiv.org/abs/2506.08256) — the generalization (Kaneko–Nakai) for survivors of the wheels above a fixed prime
+[Explanation](#explanation)
 
 ## Notation
 
@@ -119,6 +105,22 @@ def schatunowsky_bound : Prop :=
 **Rests on:** [`BonseCeiling.ceiling_inside_cycle`](BonseCeiling.md#ceiling_inside_cycle)
 
 **Proof:** `RNS.Schatunowsky.schatunowsky_bound_step` in [`RNSSolutions/Schatunowsky.lean`](../../RNSSolutions/Schatunowsky.lean); joined to its inputs in [`RNSSolutions/Assemble.lean`](../../RNSSolutions/Assemble.lean)
+
+## Explanation
+
+Treat a number as a cycle; its survivors are the numbers below it sharing no factor with it. For 30 every survivor other than 1 is prime, and no larger number has this property (Schatunowsky, 1893). The ceiling forces the wheels; Bonse's inequality then caps the number.
+
+**What it adds:** BonseCeiling shows the ceiling sits inside one cycle from four wheels on; this node turns that into a classification, using the ceiling to force the wheels and Bonse to cap the number.
+
+**Key step:** ceiling_forces_wheels_holds: if a small prime p did not divide N, then p × p would be below N, share no factor with N, and not be prime. So N must be a multiple of all those primes, and Bonse's inequality makes that product too big past 30.
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- [Schatunowsky's Theorem (ProofWiki), after S. O. Shatunovsky (1893)](https://proofwiki.org/wiki/Schatunowsky's_Theorem) — the theorem this node proves; the classical proof uses the same ceiling argument
+- [V. Pambuccian, Schatunowsky's theorem, Bonse's inequality, and Chebyshev's theorem in weak fragments of Peano arithmetic, Math. Log. Quart. 61 (2015)](https://doi.org/10.1002/malq.201400064) — shows Schatunowsky follows from Bonse's inequality, the route taken here
+- [H. King and V. Pambuccian, Generalized Schatunowsky theorem in a weak arithmetic (2025)](https://arxiv.org/abs/2506.08256) — the generalization (Kaneko–Nakai) for survivors of the wheels above a fixed prime
 
 ## History
 

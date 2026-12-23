@@ -4,26 +4,7 @@
 
 **Status:** proved in Lean · **Diagram:** [The Lonely Runner: pile-ups, shifts and residue sieves](../../GRAPH.md#the-lonely-runner-pile-ups-shifts-and-residue-sieves)
 
-## Explanation
-
-Runners go round a track of length one, each with its own lap time. Pick one runner as the target and call the rest the pack. The pack is together at the start exactly at the multiples of its combined cycle (the least common multiple of the pack's lap times), the same way the wheels' combined cycle works. At those moments the target stands only on a set of evenly spaced spots, as many as the target's lap time divided by its greatest common factor with the combined cycle. The target is freed by the pile-up if and only if its lap time does not divide the combined cycle; then it stands at least a third of a lap from the pack, enough for any field of three or more runners. When the lap time does divide the cycle (the target is locked), no moment with the whole pack at the start separates it. The same holds with the pack together at any shared point, using the greatest common factor of the pack's speed differences. Original to this project (Geo's pile-up idea, 2026). Settled limit, recorded so it is not re-argued: locked targets are the usual case (about 70 percent of small sets with three runners, about 99 percent with six, and every runner of the consecutive-speed sets from four runners on), so this node frees only some runners and is not a route to the whole conjecture by itself. Times are fractions; the usual statement with real times is equivalent (a classical fact, not proved here). This node also holds the shared vocabulary of the Lonely Runner family (far, lonely_at, has_lonely_time, and lonely_runner_upto as a named hypothesis). As proved, differs from the plan: the count of the target's spots (target_spots_count) is not stated, and freed_third_lap is part of pile_up_frees_iff; the pack is any finite family of speeds, so the same claims cover the empty pack and packs with repeated speeds.
-
-**Key step:** pile_up_frees_iff_holds: if the target's speed u is not a multiple of the pack's factor g, write d = gcd(u, g) and g = d × e with e ≥ 2; Bézout's identity gives a time when the pack is at the start and the target sits at c/e of a lap with c = e/2 rounded down, which is at least a third from the start.
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- [Google DeepMind formal-conjectures, LonelyRunnerConjecture (Lean statement of the conjecture)](https://google-deepmind.github.io/formal-conjectures/doc/FormalConjectures/Wikipedia/LonelyRunnerConjecture.html) — the Lean statement of loneliness this node's conclusion is matched to
-- [M. Rosenfeld, The lonely runner conjecture holds for eight runners, Math. Comp. (2026), doi 10.1090/mcom/4243, arXiv 2509.14111](https://arxiv.org/abs/2509.14111) — its Lemmas 4 and 5 are close relatives (see SmallDivisorPulse and TeamShift); this node's exact freed/locked dividing line is stated here as original work
-
-## Related nodes
-
-Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
-
-- [`CRT`](CRT.md) — the pack's combined cycle is a least common multiple of lap times, like the wheels' combined cycle
-- [`SmallDivisorPulse`](SmallDivisorPulse.md) — the even/odd pulse in general form: times one over a small number
-- [`TeamShift`](TeamShift.md) — the working form of the team idea: shift by steps of one over a shared factor
+[Explanation](#explanation)
 
 ## Notation
 
@@ -179,6 +160,27 @@ def shared_point_pile_up : Prop :=
 **Rests on:** [`PileUpLock.pile_up_frees_iff`](PileUpLock.md#pile_up_frees_iff)
 
 **Proof:** `RNS.PileUpLock.shared_point_pile_up_step` in [`RNSSolutions/PileUpLock.lean`](../../RNSSolutions/PileUpLock.lean)
+
+## Explanation
+
+Runners go round a track of length one, each with its own lap time. Pick one runner as the target and call the rest the pack. The pack is together at the start exactly at the multiples of its combined cycle (the least common multiple of the pack's lap times), the same way the wheels' combined cycle works. At those moments the target stands only on a set of evenly spaced spots, as many as the target's lap time divided by its greatest common factor with the combined cycle. The target is freed by the pile-up if and only if its lap time does not divide the combined cycle; then it stands at least a third of a lap from the pack, enough for any field of three or more runners. When the lap time does divide the cycle (the target is locked), no moment with the whole pack at the start separates it. The same holds with the pack together at any shared point, using the greatest common factor of the pack's speed differences. Original to this project (Geo's pile-up idea, 2026). Settled limit, recorded so it is not re-argued: locked targets are the usual case (about 70 percent of small sets with three runners, about 99 percent with six, and every runner of the consecutive-speed sets from four runners on), so this node frees only some runners and is not a route to the whole conjecture by itself. Times are fractions; the usual statement with real times is equivalent (a classical fact, not proved here). This node also holds the shared vocabulary of the Lonely Runner family (far, lonely_at, has_lonely_time, and lonely_runner_upto as a named hypothesis). As proved, differs from the plan: the count of the target's spots (target_spots_count) is not stated, and freed_third_lap is part of pile_up_frees_iff; the pack is any finite family of speeds, so the same claims cover the empty pack and packs with repeated speeds.
+
+**Key step:** pile_up_frees_iff_holds: if the target's speed u is not a multiple of the pack's factor g, write d = gcd(u, g) and g = d × e with e ≥ 2; Bézout's identity gives a time when the pack is at the start and the target sits at c/e of a lap with c = e/2 rounded down, which is at least a third from the start.
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- [Google DeepMind formal-conjectures, LonelyRunnerConjecture (Lean statement of the conjecture)](https://google-deepmind.github.io/formal-conjectures/doc/FormalConjectures/Wikipedia/LonelyRunnerConjecture.html) — the Lean statement of loneliness this node's conclusion is matched to
+- [M. Rosenfeld, The lonely runner conjecture holds for eight runners, Math. Comp. (2026), doi 10.1090/mcom/4243, arXiv 2509.14111](https://arxiv.org/abs/2509.14111) — its Lemmas 4 and 5 are close relatives (see SmallDivisorPulse and TeamShift); this node's exact freed/locked dividing line is stated here as original work
+
+## Related nodes
+
+Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
+
+- [`CRT`](CRT.md) — the pack's combined cycle is a least common multiple of lap times, like the wheels' combined cycle
+- [`SmallDivisorPulse`](SmallDivisorPulse.md) — the even/odd pulse in general form: times one over a small number
+- [`TeamShift`](TeamShift.md) — the working form of the team idea: shift by steps of one over a shared factor
 
 ## History
 

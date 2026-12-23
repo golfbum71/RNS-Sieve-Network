@@ -4,34 +4,7 @@
 
 **Status:** proved in Lean · **Diagram:** [Gaps between survivors and between primes](../../GRAPH.md#gaps-between-survivors-and-between-primes)
 
-## Explanation
-
-The window is the numbers strictly between a base prime's square and the next prime's square, and a slot is the base prime's square plus an offset. Proved here: a wheel hits a slot exactly when it divides its distance below the base prime, squared, plus the offset; a wheel that hits a slot makes minus the offset a square on the wheel (the Legendre symbol is 1), so a wheel leaving 3 on division by 4 never hits a slot whose offset is a square; the slot is on the 6n±1 tracks exactly when the offset leaves 0 or 4 on division by 6; and two wheels sharing a slot as its two smallest prime factors have the smaller squared times the larger below the window's top. The Step C identity writes the number of primes in the window as an exact main term minus an exact phase error, a signed sum over every set of primes up to the base prime of the remainders of the window's two ends on the set's product (Legendre's formula with each rounded-down quotient written as the number minus its remainder), and Brocard's conjecture at one base prime is then the single inequality phase error at most main term minus 4. The phase error is a sum over two to the number of primes up to the base prime terms; nothing here bounds it. With the Riemann hypothesis (AlpogeRH) and the Carneiro-Milinovich- Soundararajan bound (PrimeGapCMS), every window with an unusually large gap holds four primes, so only the windows with ordinary or small gaps remain. The same identity is also stated one 6n±1 track at a time, with wheels from 5 up: each track's slot count is exact (2 and 3 cause no rounding, since both squares leave 1 on division by 24), and each track's error has one term per set of wheels from 5 to the base prime. The arrangement is original to this project (Geoffrey Fischer, 2026-12-02); the facts are classical.
-
-**What it adds:** BrocardWindow places each mark and BrocardPrediction counts with the rounding dropped; this node keeps the rounding, so the count of primes in the window is an identity and Step C becomes one stated inequality, and it records the exact constraints the square start puts on which wheels can hit which slots.
-
-**Key step:** step_c_identity: Legendre's exact count (Sawtooth) at P² − 1 minus the same count at p² gives the window's primes; writing each rounded-down quotient as the exact quotient minus its remainder splits it into the main term and the phase error.
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- [Brocard's conjecture (Wikipedia)](https://en.wikipedia.org/wiki/Brocard%27s_conjecture) — the open conjecture whose single-window form this node states as one inequality; nothing here proves it
-- [Legendre sieve (Wikipedia)](https://en.wikipedia.org/wiki/Legendre_sieve) — Legendre's formula, which the Step C identity rewrites with each rounded quotient split into the number minus its remainder
-- [Legendre symbol (Wikipedia)](https://en.wikipedia.org/wiki/Legendre_symbol) — the residue condition and the rule for wheels leaving 3 on division by 4
-- [Fermat's theorem on sums of two squares (Wikipedia)](https://en.wikipedia.org/wiki/Fermat%27s_theorem_on_sums_of_two_squares) — a prime leaving 3 on division by 4 divides a sum of two squares only by dividing both
-- [Mertens' theorems (Wikipedia)](https://en.wikipedia.org/wiki/Mertens%27_theorems) — why the main term runs about 12 percent above the true count, so the phase error is never small (numbers in docs/BROCARD_NOTES.md, not a Lean claim)
-
-## Related nodes
-
-Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
-
-- [`BrocardWindow`](BrocardWindow.md) — the mark positions and collision rules this node sharpens
-- [`BrocardPrediction`](BrocardPrediction.md) — the cycling-only count; this node keeps the rounding that one drops
-- [`BrocardWindowLength`](BrocardWindowLength.md) — the window length the main term multiplies
-- [`GapConjectures`](GapConjectures.md) — Brocard's conjecture itself
-- [`QuadraticCharSum`](QuadraticCharSum.md) — character sums of the kind the residue condition leads to
-- [`ParityBarrier`](ParityBarrier.md) — why bounding the phase error with wheel counting alone is expected to stall
+[Explanation](#explanation)
 
 ## Notation
 
@@ -570,6 +543,35 @@ def brocard_at_iff_columns : Prop :=
 **Rests on:** [`Sawtooth.column_legendre_count`](Sawtooth.md#column_legendre_count)
 
 **Proof:** `RNS.BrocardPhases.brocard_at_iff_columns_step` in [`RNSSolutions/BrocardPhases.lean`](../../RNSSolutions/BrocardPhases.lean)
+
+## Explanation
+
+The window is the numbers strictly between a base prime's square and the next prime's square, and a slot is the base prime's square plus an offset. Proved here: a wheel hits a slot exactly when it divides its distance below the base prime, squared, plus the offset; a wheel that hits a slot makes minus the offset a square on the wheel (the Legendre symbol is 1), so a wheel leaving 3 on division by 4 never hits a slot whose offset is a square; the slot is on the 6n±1 tracks exactly when the offset leaves 0 or 4 on division by 6; and two wheels sharing a slot as its two smallest prime factors have the smaller squared times the larger below the window's top. The Step C identity writes the number of primes in the window as an exact main term minus an exact phase error, a signed sum over every set of primes up to the base prime of the remainders of the window's two ends on the set's product (Legendre's formula with each rounded-down quotient written as the number minus its remainder), and Brocard's conjecture at one base prime is then the single inequality phase error at most main term minus 4. The phase error is a sum over two to the number of primes up to the base prime terms; nothing here bounds it. With the Riemann hypothesis (AlpogeRH) and the Carneiro-Milinovich- Soundararajan bound (PrimeGapCMS), every window with an unusually large gap holds four primes, so only the windows with ordinary or small gaps remain. The same identity is also stated one 6n±1 track at a time, with wheels from 5 up: each track's slot count is exact (2 and 3 cause no rounding, since both squares leave 1 on division by 24), and each track's error has one term per set of wheels from 5 to the base prime. The arrangement is original to this project (Geoffrey Fischer, 2026-12-02); the facts are classical.
+
+**What it adds:** BrocardWindow places each mark and BrocardPrediction counts with the rounding dropped; this node keeps the rounding, so the count of primes in the window is an identity and Step C becomes one stated inequality, and it records the exact constraints the square start puts on which wheels can hit which slots.
+
+**Key step:** step_c_identity: Legendre's exact count (Sawtooth) at P² − 1 minus the same count at p² gives the window's primes; writing each rounded-down quotient as the exact quotient minus its remainder splits it into the main term and the phase error.
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- [Brocard's conjecture (Wikipedia)](https://en.wikipedia.org/wiki/Brocard%27s_conjecture) — the open conjecture whose single-window form this node states as one inequality; nothing here proves it
+- [Legendre sieve (Wikipedia)](https://en.wikipedia.org/wiki/Legendre_sieve) — Legendre's formula, which the Step C identity rewrites with each rounded quotient split into the number minus its remainder
+- [Legendre symbol (Wikipedia)](https://en.wikipedia.org/wiki/Legendre_symbol) — the residue condition and the rule for wheels leaving 3 on division by 4
+- [Fermat's theorem on sums of two squares (Wikipedia)](https://en.wikipedia.org/wiki/Fermat%27s_theorem_on_sums_of_two_squares) — a prime leaving 3 on division by 4 divides a sum of two squares only by dividing both
+- [Mertens' theorems (Wikipedia)](https://en.wikipedia.org/wiki/Mertens%27_theorems) — why the main term runs about 12 percent above the true count, so the phase error is never small (numbers in docs/BROCARD_NOTES.md, not a Lean claim)
+
+## Related nodes
+
+Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
+
+- [`BrocardWindow`](BrocardWindow.md) — the mark positions and collision rules this node sharpens
+- [`BrocardPrediction`](BrocardPrediction.md) — the cycling-only count; this node keeps the rounding that one drops
+- [`BrocardWindowLength`](BrocardWindowLength.md) — the window length the main term multiplies
+- [`GapConjectures`](GapConjectures.md) — Brocard's conjecture itself
+- [`QuadraticCharSum`](QuadraticCharSum.md) — character sums of the kind the residue condition leads to
+- [`ParityBarrier`](ParityBarrier.md) — why bounding the phase error with wheel counting alone is expected to stall
 
 ## History
 

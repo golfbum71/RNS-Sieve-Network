@@ -4,26 +4,7 @@
 
 **Status:** cited from a published paper; not proved in Lean · **Diagram:** [Survivor shares and analytic inputs](../../GRAPH.md#survivor-shares-and-analytic-inputs)
 
-## Explanation
-
-Carneiro, Milinovich and Soundararajan (2019): if the Riemann hypothesis holds, then for every x from 4 on there is a prime between x and x plus 22/25 times the square root of x times the logarithm of x. Their proof is Fourier analysis on the zeros of the zeta function, not wheel counting. Cited, not reproduced in Lean; with the Riemann hypothesis now proved (AlpogeRH) the bound holds outright, but the step from the hypothesis to the bound is not formalized here.
-
-**Key step:** Cited; recorded as a statement with its source, with the Riemann hypothesis as a named hypothesis, not proved in Lean here.
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- [Carneiro, Milinovich, Soundararajan, Fourier optimization and prime gaps (2019)](https://doi.org/10.4171/CMH/467) — the theorem this node cites
-- [arXiv version (1708.04122)](https://arxiv.org/abs/1708.04122) — open-access version of the same paper
-
-## Related nodes
-
-Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
-
-- [`AlpogeRH`](AlpogeRH.md) — the Riemann hypothesis this bound assumes
-- [`VonKochBound`](VonKochBound.md) — the coarser error term from the same hypothesis
-- [`BrocardPhases`](BrocardPhases.md) — uses this bound for the windows with a large gap
+[Explanation](#explanation)
 
 ## Claims
 
@@ -62,6 +43,27 @@ def cms_prime_gap : Prop :=
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Justification:** cited — E. Carneiro, M. B. Milinovich, K. Soundararajan, Fourier optimization and prime gaps, Comment. Math. Helv. 94 (2019), 533-568, Theorem 5. Not proved in Lean.
+
+## Explanation
+
+Carneiro, Milinovich and Soundararajan (2019): if the Riemann hypothesis holds, then for every x from 4 on there is a prime between x and x plus 22/25 times the square root of x times the logarithm of x. Their proof is Fourier analysis on the zeros of the zeta function, not wheel counting. Cited, not reproduced in Lean; with the Riemann hypothesis now proved (AlpogeRH) the bound holds outright, but the step from the hypothesis to the bound is not formalized here.
+
+**Key step:** Cited; recorded as a statement with its source, with the Riemann hypothesis as a named hypothesis, not proved in Lean here.
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- [Carneiro, Milinovich, Soundararajan, Fourier optimization and prime gaps (2019)](https://doi.org/10.4171/CMH/467) — the theorem this node cites
+- [arXiv version (1708.04122)](https://arxiv.org/abs/1708.04122) — open-access version of the same paper
+
+## Related nodes
+
+Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
+
+- [`AlpogeRH`](AlpogeRH.md) — the Riemann hypothesis this bound assumes
+- [`VonKochBound`](VonKochBound.md) — the coarser error term from the same hypothesis
+- [`BrocardPhases`](BrocardPhases.md) — uses this bound for the windows with a large gap
 
 ## History
 

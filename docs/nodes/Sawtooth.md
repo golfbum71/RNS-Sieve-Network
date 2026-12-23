@@ -4,17 +4,7 @@
 
 **Status:** proved in Lean · **Diagram:** [How survivors spread across the cycle](../../GRAPH.md#how-survivors-spread-across-the-cycle)
 
-## Explanation
-
-The survivors up to any point are a signed count over choices of wheels (Legendre). At a fraction of the cycle, the survivors minus their proportional share, times the fraction's denominator, are minus a signed sum of remainders, one for each choice of wheels; so an even split is exactly the vanishing of that sum. The identity behind Germain's criterion.
-
-**Key step:** survives_expand: "survives every wheel" as 1 or 0 is the product over the wheels of (1 − divides), and multiplying that product out gives the alternating sum over choices of wheels (inclusion-exclusion).
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- [J. Germain, The distribution of totatives, Canad. Math. Bull. 48 (2005), 211-220](https://doi.org/10.4153/CMB-2005-019-9) — The identity behind Theorem 1.1, stated over choices of wheels rather than divisors and remainders rather than fractional parts
+[Explanation](#explanation)
 
 ## Notation
 
@@ -193,6 +183,18 @@ def column_legendre_count : Prop :=
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.Sawtooth.column_legendre_count_holds` in [`RNSSolutions/Sawtooth.lean`](../../RNSSolutions/Sawtooth.lean)
+
+## Explanation
+
+The survivors up to any point are a signed count over choices of wheels (Legendre). At a fraction of the cycle, the survivors minus their proportional share, times the fraction's denominator, are minus a signed sum of remainders, one for each choice of wheels; so an even split is exactly the vanishing of that sum. The identity behind Germain's criterion.
+
+**Key step:** survives_expand: "survives every wheel" as 1 or 0 is the product over the wheels of (1 − divides), and multiplying that product out gives the alternating sum over choices of wheels (inclusion-exclusion).
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- [J. Germain, The distribution of totatives, Canad. Math. Bull. 48 (2005), 211-220](https://doi.org/10.4153/CMB-2005-019-9) — The identity behind Theorem 1.1, stated over choices of wheels rather than divisors and remainders rather than fractional parts
 
 ## History
 

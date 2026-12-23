@@ -4,27 +4,7 @@
 
 **Status:** proved in Lean · **Diagram:** [Sieve methods: Brun, Hooley, Selberg](../../GRAPH.md#sieve-methods-brun-hooley-selberg)
 
-## Explanation
-
-Each column, 6n-1 or 6n+1, holds at most about the window's length over the logarithm of five sixths of that length primes in any window, uniformly in where the window sits (Brun-Titchmarsh with modulus 6, constant 2 of Montgomery and Vaughan). A first, weaker form follows at once from the window bound for all primes. As proved, differs from the plan: only the first, weaker form is proved: the primes of one column in a window are among the window's primes, so PNT+'s window bound (twice the length over the logarithm of the sieve level, plus an error) bounds each column. The sharper bound for one column (about the length over the logarithm of five sixths of it, a Selberg sieve for the modulus 6) is not proved and stays planned. The column is any remainder on division by 6, not only 5 and 1; Wheel6 is not used, so the planned arrow from it is not drawn.
-
-**What it adds:** The window bound counts both columns together; this halves it per column.
-
-**Key step:** A column's primes are some of the window's primes, so the window bound from BrunTitchmarshPNT applies to them directly.
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- [K. Ford, Sieve Methods Lecture Notes, Spring 2023](https://mail.ford126.web.illinois.edu/sieve2023.pdf) — Theorems 2.7 and 4.2
-- [Mathlib, Mathlib.NumberTheory.SelbergSieve](https://imperialcollegelondon.github.io/FLT/docs/Mathlib/NumberTheory/SelbergSieve.html) — the sieve structure and the Lambda-squared upper bound sieve to instantiate
-
-## Related nodes
-
-Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
-
-- [`GapTracks`](GapTracks.md) — which gaps each column allows
-- [`DirichletColumns`](DirichletColumns.md) — the same two progressions modulo 6: each column holds infinitely many primes, the lower-bound side of this node's upper bound
+[Explanation](#explanation)
 
 ## Notation
 
@@ -102,6 +82,28 @@ def column_window_weak : Prop :=
 **Rests on:** [`BrunTitchmarshPNT.primes_between_le`](BrunTitchmarshPNT.md#primes_between_le)
 
 **Proof:** `RNS.RailBrunTitchmarsh.column_window_weak_step` in [`RNSSolutions/RailBrunTitchmarsh.lean`](../../RNSSolutions/RailBrunTitchmarsh.lean)
+
+## Explanation
+
+Each column, 6n-1 or 6n+1, holds at most about the window's length over the logarithm of five sixths of that length primes in any window, uniformly in where the window sits (Brun-Titchmarsh with modulus 6, constant 2 of Montgomery and Vaughan). A first, weaker form follows at once from the window bound for all primes. As proved, differs from the plan: only the first, weaker form is proved: the primes of one column in a window are among the window's primes, so PNT+'s window bound (twice the length over the logarithm of the sieve level, plus an error) bounds each column. The sharper bound for one column (about the length over the logarithm of five sixths of it, a Selberg sieve for the modulus 6) is not proved and stays planned. The column is any remainder on division by 6, not only 5 and 1; Wheel6 is not used, so the planned arrow from it is not drawn.
+
+**What it adds:** The window bound counts both columns together; this halves it per column.
+
+**Key step:** A column's primes are some of the window's primes, so the window bound from BrunTitchmarshPNT applies to them directly.
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- [K. Ford, Sieve Methods Lecture Notes, Spring 2023](https://mail.ford126.web.illinois.edu/sieve2023.pdf) — Theorems 2.7 and 4.2
+- [Mathlib, Mathlib.NumberTheory.SelbergSieve](https://imperialcollegelondon.github.io/FLT/docs/Mathlib/NumberTheory/SelbergSieve.html) — the sieve structure and the Lambda-squared upper bound sieve to instantiate
+
+## Related nodes
+
+Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
+
+- [`GapTracks`](GapTracks.md) — which gaps each column allows
+- [`DirichletColumns`](DirichletColumns.md) — the same two progressions modulo 6: each column holds infinitely many primes, the lower-bound side of this node's upper bound
 
 ## History
 

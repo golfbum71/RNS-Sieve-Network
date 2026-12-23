@@ -4,17 +4,7 @@
 
 **Status:** proved in Lean; rests on open conjectures as hypotheses · **Diagram:** [Patterns, admissibility and the Hardy-Littlewood constants](../../GRAPH.md#patterns-admissibility-and-the-hardy-littlewood-constants)
 
-## Explanation
-
-The prime-pattern count is stated to grow like the constant times the number divided by its logarithm raised to the number of offsets. Proved: if that holds for the twin pattern, there are infinitely many twin primes.
-
-**Key step:** main_term_tendsto_atTop: the predicted count, a positive constant times N over (log N) squared, grows without bound; a count that matches it cannot stay below a fixed finite number.
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- G. H. Hardy, J. E. Littlewood, [Some problems of 'Partitio numerorum'; III: On the expression of a number as a sum of primes, Acta Math. 44 (1923), 1-70](https://archive.ymsc.tsinghua.edu.cn/pacm_paperurl/20170108203038474495327) — the prime k-tuple conjecture and its constant, stated here
+[Explanation](#explanation)
 
 ## Notation
 
@@ -64,6 +54,18 @@ def twin_prime_conjecture_implies_infinite_twin_primes : Prop :=
 **Open conjectures in its hypotheses (assumed, never claimed):** `hardy_littlewood_conjecture`
 
 **Proof:** `RNS.HardyLittlewood.twin_prime_conjecture_implies_infinite_twin_primes_step` in [`RNSSolutions/HardyLittlewood.lean`](../../RNSSolutions/HardyLittlewood.lean); joined to its inputs in [`RNSSolutions/Assemble.lean`](../../RNSSolutions/Assemble.lean)
+
+## Explanation
+
+The prime-pattern count is stated to grow like the constant times the number divided by its logarithm raised to the number of offsets. Proved: if that holds for the twin pattern, there are infinitely many twin primes.
+
+**Key step:** main_term_tendsto_atTop: the predicted count, a positive constant times N over (log N) squared, grows without bound; a count that matches it cannot stay below a fixed finite number.
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- G. H. Hardy, J. E. Littlewood, [Some problems of 'Partitio numerorum'; III: On the expression of a number as a sum of primes, Acta Math. 44 (1923), 1-70](https://archive.ymsc.tsinghua.edu.cn/pacm_paperurl/20170108203038474495327) — the prime k-tuple conjecture and its constant, stated here
 
 ## Files
 

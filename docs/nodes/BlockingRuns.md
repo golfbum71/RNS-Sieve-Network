@@ -4,23 +4,7 @@
 
 **Status:** proved in Lean · **Diagram:** [Gaps between survivors and between primes](../../GRAPH.md#gaps-between-survivors-and-between-primes)
 
-## Explanation
-
-A setting of the wheels (one blocked position per wheel) is a shift of the ordinary sieve, by the Chinese Remainder Theorem; so a run of consecutive numbers can be blocked by some setting exactly when some gap between consecutive survivors is at least one longer. The longest blocked run is one less than the largest survivor gap (Jacobsthal's function of the cycle length). With JacobsthalQuadratic, such runs are at most a constant times the square of the number of wheels. Checked numerically beforehand for the wheels below 14 over every setting.
-
-**Key step:** blocked_run_is_shift_step: by the Chinese Remainder Theorem there is a single shift x that moves every wheel's chosen position to 0, so the blocked stretch, shifted by x, is a stretch of multiples of the wheels.
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- [DeepMind formal-conjectures, Erdős Problem 687 / Green's Open Problem 46](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/687.lean) — states the problem
-
-## Related nodes
-
-Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
-
-- [`JacobsthalTightness`](JacobsthalTightness.md) — Jacobsthal's problem decides which lonely-runner speed sets are tight
+[Explanation](#explanation)
 
 ## Notation
 
@@ -114,6 +98,24 @@ def longest_blocked_run_eq_max_gap_sub_one : Prop :=
 **Rests on:** [`BlockingRuns.blocked_run_is_shift`](BlockingRuns.md#blocked_run_is_shift)
 
 **Proof:** `RNS.BlockingRuns.longest_blocked_run_eq_max_gap_sub_one_step` in [`RNSSolutions/BlockingRuns.lean`](../../RNSSolutions/BlockingRuns.lean); joined to its inputs in [`RNSSolutions/Assemble.lean`](../../RNSSolutions/Assemble.lean)
+
+## Explanation
+
+A setting of the wheels (one blocked position per wheel) is a shift of the ordinary sieve, by the Chinese Remainder Theorem; so a run of consecutive numbers can be blocked by some setting exactly when some gap between consecutive survivors is at least one longer. The longest blocked run is one less than the largest survivor gap (Jacobsthal's function of the cycle length). With JacobsthalQuadratic, such runs are at most a constant times the square of the number of wheels. Checked numerically beforehand for the wheels below 14 over every setting.
+
+**Key step:** blocked_run_is_shift_step: by the Chinese Remainder Theorem there is a single shift x that moves every wheel's chosen position to 0, so the blocked stretch, shifted by x, is a stretch of multiples of the wheels.
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- [DeepMind formal-conjectures, Erdős Problem 687 / Green's Open Problem 46](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/687.lean) — states the problem
+
+## Related nodes
+
+Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
+
+- [`JacobsthalTightness`](JacobsthalTightness.md) — Jacobsthal's problem decides which lonely-runner speed sets are tight
 
 ## History
 

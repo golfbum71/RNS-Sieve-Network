@@ -4,26 +4,7 @@
 
 **Status:** proved in Lean · **Diagram:** [One wheel at a time: squares, characters and the number 24](../../GRAPH.md#one-wheel-at-a-time-squares-characters-and-the-number-24)
 
-## Explanation
-
-The Riemann zeta function at −1 is −1/12 (from Mathlib's Bernoulli values). The largest cycle on which every open position squares to 1 is 24 (UnitSquares24), and 24 times ζ(−1) is −2. This is the numerical side of the Birch–Tate formula for the rational numbers: the order of K₂ of the integers, 2, equals the size of w₂ times ζ(−1). K₂ is not in Mathlib, so only the numbers are stated. Deligne and Ribet (1980) proved that w₂ times ζ(−1) is a whole number for every totally real field; this node is the rational case of that, in numbers. Classical; the link from the wheel side (open positions squaring to 1) is the point here.
-
-**What it adds:** UnitSquares24 finds the 24 on the wheels; this node shows it is the same 24 that clears the denominator of ζ(−1).
-
-**Key step:** Mathlib gives zeta at negative whole numbers through Bernoulli numbers; at −1 that is −B₂/2 = −1/12, and UnitSquares24 supplies the 24.
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- [J. Hurrelbrink, Birch–Tate conjecture, Encyclopedia of Mathematics](https://encyclopediaofmath.org/wiki/Birch–Tate_conjecture) — states the formula and its numerical example for the rationals: w₂ = 24, ζ(−1) = −1/12, K₂ of the integers of order 2
-- [P. Deligne and K. Ribet, Values of abelian L-functions at negative integers over totally real fields, Invent. Math. 59 (1980), 227-286](https://doi.org/10.1007/BF01453237) — the integrality of w₂ times ζ(−1) for totally real fields, of which this is the rational case in numbers
-
-## Related nodes
-
-Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
-
-- [`HurwitzZetaZero`](HurwitzZetaZero.md) — another special value of a zeta function on the network
+[Explanation](#explanation)
 
 ## Notation
 
@@ -86,6 +67,27 @@ def w2_times_zeta : Prop :=
 **Rests on:** [`UnitSquares24.units_square_one_iff`](UnitSquares24.md#units_square_one_iff), [`BirchTateRational.zeta_neg_one`](BirchTateRational.md#zeta_neg_one)
 
 **Proof:** `RNS.BirchTateRational.w2_times_zeta_step` in [`RNSSolutions/BirchTateRational.lean`](../../RNSSolutions/BirchTateRational.lean)
+
+## Explanation
+
+The Riemann zeta function at −1 is −1/12 (from Mathlib's Bernoulli values). The largest cycle on which every open position squares to 1 is 24 (UnitSquares24), and 24 times ζ(−1) is −2. This is the numerical side of the Birch–Tate formula for the rational numbers: the order of K₂ of the integers, 2, equals the size of w₂ times ζ(−1). K₂ is not in Mathlib, so only the numbers are stated. Deligne and Ribet (1980) proved that w₂ times ζ(−1) is a whole number for every totally real field; this node is the rational case of that, in numbers. Classical; the link from the wheel side (open positions squaring to 1) is the point here.
+
+**What it adds:** UnitSquares24 finds the 24 on the wheels; this node shows it is the same 24 that clears the denominator of ζ(−1).
+
+**Key step:** Mathlib gives zeta at negative whole numbers through Bernoulli numbers; at −1 that is −B₂/2 = −1/12, and UnitSquares24 supplies the 24.
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- [J. Hurrelbrink, Birch–Tate conjecture, Encyclopedia of Mathematics](https://encyclopediaofmath.org/wiki/Birch–Tate_conjecture) — states the formula and its numerical example for the rationals: w₂ = 24, ζ(−1) = −1/12, K₂ of the integers of order 2
+- [P. Deligne and K. Ribet, Values of abelian L-functions at negative integers over totally real fields, Invent. Math. 59 (1980), 227-286](https://doi.org/10.1007/BF01453237) — the integrality of w₂ times ζ(−1) for totally real fields, of which this is the rational case in numbers
+
+## Related nodes
+
+Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
+
+- [`HurwitzZetaZero`](HurwitzZetaZero.md) — another special value of a zeta function on the network
 
 ## History
 

@@ -4,30 +4,7 @@
 
 **Status:** proved in Lean · **Diagram:** [Foundations: wheels, cycles and columns](../../GRAPH.md#foundations-wheels-cycles-and-columns)
 
-## Explanation
-
-When a new wheel joins, each position that survived the earlier wheels has one copy in the longer cycle for every slot of the new wheel. No two copies share a slot, so by the pigeonhole principle every slot receives exactly one copy: one copy is closed and the others, one fewer than the wheel size, stay open. Starting from the two open positions of wheels 2 and 3 (the 6n+1 and 6n-1 positions), two survivors are carried through every further wheel; if every prime were a wheel, only position 1 would be open, so the primes never run out. The per-wheel statement is the Chinese Remainder Theorem seen one wheel at a time; the infinitude proof is a known variant of Euclid's, related to the proofs through Euler's totient function.
-
-**What it adds:** A third proof that the primes never run out, next to the two in Infinitude: it builds no special number (Euclid) and counts no square-free parts, but follows the wheels one at a time, showing by pigeonhole that each new wheel closes exactly one copy of every survivor and leaves the rest open.
-
-**Key step:** lift_slot_injective: the q copies of a position, spaced by the old cycle length M, land on q different slots of the new wheel because q does not divide M; so every slot, including the blocked one, gets exactly one copy (pigeonhole).
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- [Euclid, Elements, Book IX, Proposition 20 (D. E. Joyce's edition)](https://mathcs.clarku.edu/~djoyce/elements/bookIX/propIX20.html) — the theorem proved; this node's argument is a counting variant of Euclid's
-- [R. Meštrović, Euclid's theorem on the infinitude of primes: a historical survey of its proofs (300 B.C.-2022)](https://arxiv.org/abs/1202.3670) — surveys the published proofs, including those through Euler's totient function, to which this survivor-counting proof is related
-- [Chinese remainder theorem (Wikipedia)](https://en.wikipedia.org/wiki/Chinese_remainder_theorem) — the per-wheel statement is the Chinese Remainder Theorem for one new modulus, proved here by pigeonhole
-
-## Related nodes
-
-Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
-
-- [`Infinitude`](Infinitude.md) — the same theorem, by Euclid's argument and by square-free counting
-- [`CRT`](CRT.md) — one_closed_copy is the CRT bijection seen one wheel at a time
-- [`WheelOrder`](WheelOrder.md) — with no later wheels, its marginal count says each new wheel closes as many positions as there were earlier survivors: one pigeon per survivor, counted in bulk
-- [`SurvivorCount`](SurvivorCount.md) — the exact survivor count (the product of each wheel size minus one) that the open copies build up wheel by wheel
+[Explanation](#explanation)
 
 ## Claims
 
@@ -164,6 +141,31 @@ def pigeonhole_primes_unbounded : Prop :=
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.PigeonholeWheel.pigeonhole_primes_unbounded_holds` in [`RNSSolutions/PigeonholeWheel.lean`](../../RNSSolutions/PigeonholeWheel.lean)
+
+## Explanation
+
+When a new wheel joins, each position that survived the earlier wheels has one copy in the longer cycle for every slot of the new wheel. No two copies share a slot, so by the pigeonhole principle every slot receives exactly one copy: one copy is closed and the others, one fewer than the wheel size, stay open. Starting from the two open positions of wheels 2 and 3 (the 6n+1 and 6n-1 positions), two survivors are carried through every further wheel; if every prime were a wheel, only position 1 would be open, so the primes never run out. The per-wheel statement is the Chinese Remainder Theorem seen one wheel at a time; the infinitude proof is a known variant of Euclid's, related to the proofs through Euler's totient function.
+
+**What it adds:** A third proof that the primes never run out, next to the two in Infinitude: it builds no special number (Euclid) and counts no square-free parts, but follows the wheels one at a time, showing by pigeonhole that each new wheel closes exactly one copy of every survivor and leaves the rest open.
+
+**Key step:** lift_slot_injective: the q copies of a position, spaced by the old cycle length M, land on q different slots of the new wheel because q does not divide M; so every slot, including the blocked one, gets exactly one copy (pigeonhole).
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- [Euclid, Elements, Book IX, Proposition 20 (D. E. Joyce's edition)](https://mathcs.clarku.edu/~djoyce/elements/bookIX/propIX20.html) — the theorem proved; this node's argument is a counting variant of Euclid's
+- [R. Meštrović, Euclid's theorem on the infinitude of primes: a historical survey of its proofs (300 B.C.-2022)](https://arxiv.org/abs/1202.3670) — surveys the published proofs, including those through Euler's totient function, to which this survivor-counting proof is related
+- [Chinese remainder theorem (Wikipedia)](https://en.wikipedia.org/wiki/Chinese_remainder_theorem) — the per-wheel statement is the Chinese Remainder Theorem for one new modulus, proved here by pigeonhole
+
+## Related nodes
+
+Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
+
+- [`Infinitude`](Infinitude.md) — the same theorem, by Euclid's argument and by square-free counting
+- [`CRT`](CRT.md) — one_closed_copy is the CRT bijection seen one wheel at a time
+- [`WheelOrder`](WheelOrder.md) — with no later wheels, its marginal count says each new wheel closes as many positions as there were earlier survivors: one pigeon per survivor, counted in bulk
+- [`SurvivorCount`](SurvivorCount.md) — the exact survivor count (the product of each wheel size minus one) that the open copies build up wheel by wheel
 
 ## History
 

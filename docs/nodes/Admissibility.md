@@ -4,23 +4,7 @@
 
 **Status:** proved in Lean · **Diagram:** [Patterns, admissibility and the Hardy-Littlewood constants](../../GRAPH.md#patterns-admissibility-and-the-hardy-littlewood-constants)
 
-## Explanation
-
-An offset pattern only has to be checked at the wheels no larger than the number of offsets; the pattern {0, 2, 4} fails at the wheel of size 3; an evenly spaced run passes exactly when every wheel up to its length divides the spacing (the Lagrange–Waring condition).
-
-**Key step:** w_le_card: a pattern can cover at most as many positions of a wheel as it has offsets, so a wheel larger than the pattern always keeps a free position. Every claim here reduces to checking the few small wheels.
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- [Divisibility of Common Difference of Arithmetic Sequence of Primes (ProofWiki)](https://www.proofwiki.org/wiki/Divisibility_of_Common_Difference_of_Arithmetic_Sequence_of_Primes) — the evenly spaced case (the Lagrange-Waring condition), classical
-
-## Related nodes
-
-Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
-
-- [`Pruning`](Pruning.md) — counts the starting positions for an evenly spaced run once the Lagrange–Waring condition (ap_offsets_admissible_iff) holds
+[Explanation](#explanation)
 
 ## Notation
 
@@ -176,6 +160,24 @@ def ap_offsets_admissible_iff : Prop :=
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.Admissibility.ap_offsets_admissible_iff_holds` in [`RNSSolutions/Admissibility.lean`](../../RNSSolutions/Admissibility.lean)
+
+## Explanation
+
+An offset pattern only has to be checked at the wheels no larger than the number of offsets; the pattern {0, 2, 4} fails at the wheel of size 3; an evenly spaced run passes exactly when every wheel up to its length divides the spacing (the Lagrange–Waring condition).
+
+**Key step:** w_le_card: a pattern can cover at most as many positions of a wheel as it has offsets, so a wheel larger than the pattern always keeps a free position. Every claim here reduces to checking the few small wheels.
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- [Divisibility of Common Difference of Arithmetic Sequence of Primes (ProofWiki)](https://www.proofwiki.org/wiki/Divisibility_of_Common_Difference_of_Arithmetic_Sequence_of_Primes) — the evenly spaced case (the Lagrange-Waring condition), classical
+
+## Related nodes
+
+Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
+
+- [`Pruning`](Pruning.md) — counts the starting positions for an evenly spaced run once the Lagrange–Waring condition (ap_offsets_admissible_iff) holds
 
 ## History
 

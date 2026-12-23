@@ -4,18 +4,7 @@
 
 **Status:** proved in Lean · **Diagram:** [Sophie Germain primes](../../GRAPH.md#sophie-germain-primes)
 
-## Explanation
-
-For a Sophie Germain prime p, every p-th power sits at position 0, 1 or -1 on the wheel of size 2p+1 (Fermat's little theorem). So if the wheel blocks a sum of three p-th powers, it blocks one of the three numbers. The two wheel facts behind Sophie Germain's theorem.
-
-**Key step:** pow_cases: by Fermat's little theorem a nonzero position raised to the 2p-th power is 1, so its p-th power squares to 1 and is 1 or −1. Three numbers each 1 or −1 never add to 0 on a wheel bigger than 3.
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- [B. Ballenghien, Sophie Germain's Theorem (Isabelle Archive of Formal Proofs, 2025)](https://www.isa-afp.org/entries/Sophie_Germain.html) — the same two lemmas, formalized in Isabelle
-- [Sophie Germain's theorem, worked case p = 5 (MathPages)](https://mathpages.com/home/kmath367/kmath367.htm) — the fifth powers modulo 11 are 0, 1, -1, and the three-term argument
+[Explanation](#explanation)
 
 ## Notation
 
@@ -89,6 +78,19 @@ def three_powers_blocked : Prop :=
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.SophieGermainPowers.three_powers_blocked_holds` in [`RNSSolutions/SophieGermainPowers.lean`](../../RNSSolutions/SophieGermainPowers.lean)
+
+## Explanation
+
+For a Sophie Germain prime p, every p-th power sits at position 0, 1 or -1 on the wheel of size 2p+1 (Fermat's little theorem). So if the wheel blocks a sum of three p-th powers, it blocks one of the three numbers. The two wheel facts behind Sophie Germain's theorem.
+
+**Key step:** pow_cases: by Fermat's little theorem a nonzero position raised to the 2p-th power is 1, so its p-th power squares to 1 and is 1 or −1. Three numbers each 1 or −1 never add to 0 on a wheel bigger than 3.
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- [B. Ballenghien, Sophie Germain's Theorem (Isabelle Archive of Formal Proofs, 2025)](https://www.isa-afp.org/entries/Sophie_Germain.html) — the same two lemmas, formalized in Isabelle
+- [Sophie Germain's theorem, worked case p = 5 (MathPages)](https://mathpages.com/home/kmath367/kmath367.htm) — the fifth powers modulo 11 are 0, 1, -1, and the three-term argument
 
 ## Used by
 

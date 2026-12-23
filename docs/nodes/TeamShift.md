@@ -4,24 +4,7 @@
 
 **Status:** proved in Lean; rests on open conjectures as hypotheses · **Diagram:** [The Lonely Runner: pile-ups, shifts and residue sieves](../../GRAPH.md#the-lonely-runner-pile-ups-shifts-and-residue-sieves)
 
-## Explanation
-
-Normalize so the runner to be lonely stands still. Suppose all moving runners but one share a common factor, while all speeds together share none. Take a good time for the team (from the conjecture for one runner fewer) and step the clock forward by multiples of one over the shared factor: every team runner returns to the same place, and the last runner moves among evenly spaced spots, one of which is good. So the set is lonely. Rosenfeld 2025, Lemma 5. The working form of Geo's team (co-dependent) idea: the team need not be at the start, only already well spread. Conditional: the conjecture for one runner fewer is a named hypothesis. As proved, differs from the plan: stronger than Rosenfeld's Lemma 5, since the team's factor need only fail to divide the extra speed (the PileUpLock condition), not all speeds sharing no factor; the team must have at least two runners (Rosenfeld uses the lemma for at least three moving runners). The good spot is at least a quarter of a lap away, enough for the enlarged field of at least four runners. Uses only the vocabulary of PileUpLock (no claim of it).
-
-**Key step:** team_shift_holds: shifting the team's lonely time by whole multiples of 1/q (scaled) leaves every team runner in the same place, while the extra runner, whose speed q does not divide, steps through evenly spaced spots, one of which lies between a quarter and three quarters of the lap (spaced_quarter).
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- [M. Rosenfeld, The lonely runner conjecture holds for eight runners, Math. Comp. (2026), doi 10.1090/mcom/4243, arXiv 2509.14111](https://arxiv.org/abs/2509.14111) — Lemma 5 is the statement this node proves
-- [Google DeepMind formal-conjectures, LonelyRunnerConjecture (Lean statement of the conjecture)](https://google-deepmind.github.io/formal-conjectures/doc/FormalConjectures/Wikipedia/LonelyRunnerConjecture.html) — the statement used for the hypothesis
-
-## Related nodes
-
-Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
-
-- [`PileUpLock`](PileUpLock.md) — the pile-up holds the pack at one point; this shift only needs the team at a good spread
+[Explanation](#explanation)
 
 ## Notation
 
@@ -112,6 +95,25 @@ def team_shift_step : Prop :=
 **Open conjectures in its hypotheses (assumed, never claimed):** `lonely_runner_upto`
 
 **Proof:** `RNS.TeamShift.team_shift_step_holds_from` in [`RNSSolutions/TeamShift.lean`](../../RNSSolutions/TeamShift.lean)
+
+## Explanation
+
+Normalize so the runner to be lonely stands still. Suppose all moving runners but one share a common factor, while all speeds together share none. Take a good time for the team (from the conjecture for one runner fewer) and step the clock forward by multiples of one over the shared factor: every team runner returns to the same place, and the last runner moves among evenly spaced spots, one of which is good. So the set is lonely. Rosenfeld 2025, Lemma 5. The working form of Geo's team (co-dependent) idea: the team need not be at the start, only already well spread. Conditional: the conjecture for one runner fewer is a named hypothesis. As proved, differs from the plan: stronger than Rosenfeld's Lemma 5, since the team's factor need only fail to divide the extra speed (the PileUpLock condition), not all speeds sharing no factor; the team must have at least two runners (Rosenfeld uses the lemma for at least three moving runners). The good spot is at least a quarter of a lap away, enough for the enlarged field of at least four runners. Uses only the vocabulary of PileUpLock (no claim of it).
+
+**Key step:** team_shift_holds: shifting the team's lonely time by whole multiples of 1/q (scaled) leaves every team runner in the same place, while the extra runner, whose speed q does not divide, steps through evenly spaced spots, one of which lies between a quarter and three quarters of the lap (spaced_quarter).
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- [M. Rosenfeld, The lonely runner conjecture holds for eight runners, Math. Comp. (2026), doi 10.1090/mcom/4243, arXiv 2509.14111](https://arxiv.org/abs/2509.14111) — Lemma 5 is the statement this node proves
+- [Google DeepMind formal-conjectures, LonelyRunnerConjecture (Lean statement of the conjecture)](https://google-deepmind.github.io/formal-conjectures/doc/FormalConjectures/Wikipedia/LonelyRunnerConjecture.html) — the statement used for the hypothesis
+
+## Related nodes
+
+Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
+
+- [`PileUpLock`](PileUpLock.md) — the pile-up holds the pack at one point; this shift only needs the team at a good spread
 
 ## History
 

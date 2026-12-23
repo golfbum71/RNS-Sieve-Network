@@ -4,28 +4,7 @@
 
 **Status:** proved in Lean · **Diagram:** [Foundations: wheels, cycles and columns](../../GRAPH.md#foundations-wheels-cycles-and-columns)
 
-## Explanation
-
-Stérin and Woods's Open Problem 3.2 (arXiv 2007.06979): no number returns to itself after m one-digit Collatz steps with 0 < m at most the ceiling of log2 of the number. Proved here, with the ceiling read literally, from the cycle equation (CollatzHub's syr_landing), the bound on the offset (the +1s count most when the odd steps come last), a finite check, and Ellison's 1971 lower bound on the gap between powers of 2 and 3, taken as a named hypothesis in a weakened whole-number form. The statement also follows from Belaga's 2003 bound on the largest element of a cycle; this is an explicit, elementary proof of it. Notes section 50 has the proof on paper and the independent reviewer's checks.
-
-**Key step:** no_small_cycles_step: a cycle forces (2^m − 3^u) × x to equal the offset, which is at most about 2^m × (3/2)^u; with x above 2^(m−1) that squeezes 3^u between 2^m/2 and 2^m. For large m Ellison's bound breaks the squeeze, and for m below 28 a finite kernel check leaves only m = 8, u = 5, x = 129, which is not a cycle.
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- [Sterin and Woods, The Collatz process embeds a base conversion algorithm (arXiv 2007.06979)](https://arxiv.org/abs/2007.06979) — states the problem (Definition 29, Open Problem 3.2); the explicit proof here is original, the statement follows from Belaga (2003)
-- [Ellison, On a theorem of S. Sivasankaranarayana Pillai, Seminaire de theorie des nombres de Bordeaux (1970-1971)](http://www.numdam.org/item/STNB_1970-1971____A10_0/) — the lower bound on |2^x - 3^y|, taken as the named hypothesis EllisonWeak (weakened to whole numbers)
-- [Waldschmidt, Perfect powers: Pillai's works and their developments (arXiv 0908.4031)](https://arxiv.org/abs/0908.4031) — states Ellison's bound with its exceptional values
-- [Belaga, Effective polynomial upper bounds to perigees and numbers of (3x+d)-cycles of a given oddlength, Acta Arithmetica 106 (2003), 197-206](https://arxiv.org/abs/math/0608208) — (link is Lagarias's annotated bibliography, which summarizes the paper) bounds the largest element of any cycle with k odd steps by d k^32 (3/2)^k, from which the statement here follows with a finite check; credited as earlier work
-- [Rozier and Terracol, Paradoxical behavior in Collatz sequences (arXiv 2502.00948)](https://arxiv.org/abs/2502.00948) — the same upper bound on the offset (their Theorem 2.4), proved here directly
-
-## Related nodes
-
-Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
-
-- [`TerrasStoppingTime`](TerrasStoppingTime.md) — the paradox and finite-block laws use the same gap between powers of 2 and 3
-- [`CollatzHub`](CollatzHub.md) — its PowerGap hypothesis is the same kind of outside bound on 2 against 3
+[Explanation](#explanation)
 
 ## Notation
 
@@ -76,6 +55,29 @@ def no_small_cycles : Prop :=
 **Rests on:** [`CollatzHub.syr_landing`](CollatzHub.md#syr_landing)
 
 **Proof:** `RNS.SmallCycles.no_small_cycles_step` in [`RNSSolutions/SmallCycles.lean`](../../RNSSolutions/SmallCycles.lean); joined to its inputs in [`RNSSolutions/Assemble.lean`](../../RNSSolutions/Assemble.lean)
+
+## Explanation
+
+Stérin and Woods's Open Problem 3.2 (arXiv 2007.06979): no number returns to itself after m one-digit Collatz steps with 0 < m at most the ceiling of log2 of the number. Proved here, with the ceiling read literally, from the cycle equation (CollatzHub's syr_landing), the bound on the offset (the +1s count most when the odd steps come last), a finite check, and Ellison's 1971 lower bound on the gap between powers of 2 and 3, taken as a named hypothesis in a weakened whole-number form. The statement also follows from Belaga's 2003 bound on the largest element of a cycle; this is an explicit, elementary proof of it. Notes section 50 has the proof on paper and the independent reviewer's checks.
+
+**Key step:** no_small_cycles_step: a cycle forces (2^m − 3^u) × x to equal the offset, which is at most about 2^m × (3/2)^u; with x above 2^(m−1) that squeezes 3^u between 2^m/2 and 2^m. For large m Ellison's bound breaks the squeeze, and for m below 28 a finite kernel check leaves only m = 8, u = 5, x = 129, which is not a cycle.
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- [Sterin and Woods, The Collatz process embeds a base conversion algorithm (arXiv 2007.06979)](https://arxiv.org/abs/2007.06979) — states the problem (Definition 29, Open Problem 3.2); the explicit proof here is original, the statement follows from Belaga (2003)
+- [Ellison, On a theorem of S. Sivasankaranarayana Pillai, Seminaire de theorie des nombres de Bordeaux (1970-1971)](http://www.numdam.org/item/STNB_1970-1971____A10_0/) — the lower bound on |2^x - 3^y|, taken as the named hypothesis EllisonWeak (weakened to whole numbers)
+- [Waldschmidt, Perfect powers: Pillai's works and their developments (arXiv 0908.4031)](https://arxiv.org/abs/0908.4031) — states Ellison's bound with its exceptional values
+- [Belaga, Effective polynomial upper bounds to perigees and numbers of (3x+d)-cycles of a given oddlength, Acta Arithmetica 106 (2003), 197-206](https://arxiv.org/abs/math/0608208) — (link is Lagarias's annotated bibliography, which summarizes the paper) bounds the largest element of any cycle with k odd steps by d k^32 (3/2)^k, from which the statement here follows with a finite check; credited as earlier work
+- [Rozier and Terracol, Paradoxical behavior in Collatz sequences (arXiv 2502.00948)](https://arxiv.org/abs/2502.00948) — the same upper bound on the offset (their Theorem 2.4), proved here directly
+
+## Related nodes
+
+Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
+
+- [`TerrasStoppingTime`](TerrasStoppingTime.md) — the paradox and finite-block laws use the same gap between powers of 2 and 3
+- [`CollatzHub`](CollatzHub.md) — its PowerGap hypothesis is the same kind of outside bound on 2 against 3
 
 ## History
 

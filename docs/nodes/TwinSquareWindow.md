@@ -4,29 +4,7 @@
 
 **Status:** proved in Lean · **Diagram:** [Patterns, admissibility and the Hardy-Littlewood constants](../../GRAPH.md#patterns-admissibility-and-the-hardy-littlewood-constants)
 
-## Explanation
-
-Freeze the wheels up to a prime p and let q be the next prime. Between p and q² the frozen wheels are every wheel a number carries, so a number there that no frozen wheel blocks is prime. Hence the twin prime conjecture says exactly that, for infinitely many p, some pair n, n + 2 lies between p and q² with both numbers open on every wheel up to p; each twin pair picks its own p, the largest prime whose square is at most the pair's top. An elementary consequence of the square-root test for primality (the sieve of Eratosthenes); no published source for the equivalence in this form was found. The wheel wording was introduced by Claude in a discussion with Geoffrey Fischer on 2026-12-09. It restates the conjecture; it does not prove it.
-
-**What it adds:** SquareRootShield certifies one number at a time; this node turns it into the window where the frozen wheels alone decide primality, and states the twin prime conjecture as a statement about that window.
-
-**Key step:** open_below_next_square_step: below the next prime's square, any composite number would have a prime factor below that next prime, so at most the current prime; a number avoiding all of those must be prime (SquareRootShield).
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- [Sieve of Eratosthenes (Wikipedia)](https://en.wikipedia.org/wiki/Sieve_of_Eratosthenes) — numbers below the next prime's square left by the primes up to p are prime; the equivalence with the twin prime conjecture is an elementary consequence, stated here (no published source found)
-- [Bertrand's postulate (Wikipedia)](https://en.wikipedia.org/wiki/Bertrand%27s_postulate) — used to show the chosen p grows past every bound (Mathlib's Nat.exists_prime_lt_and_le_two_mul)
-
-## Related nodes
-
-Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
-
-- [`BirdseySchay`](BirdseySchay.md) — counts twin pairs below the prime squares (a heuristic); this node is the qualitative equivalence with no counting
-- [`TwinLift`](TwinLift.md) — viable twin positions survive every wheel; this node says which ones are twin primes: those landing below the next prime's square
-- [`TwinIndexForms`](TwinIndexForms.md) — a second exact restatement of the twin prime conjecture, in index form
-- [`HardyLittlewood`](HardyLittlewood.md) — the twin prime conjecture and its quantitative form
+[Explanation](#explanation)
 
 ## Notation
 
@@ -130,6 +108,30 @@ claimed. -/
 def twin_prime_conjecture : Prop :=
   ∀ N : Nat, ∃ t : Nat, N ≤ t ∧ t.Prime ∧ (t + 2).Prime
 ```
+
+## Explanation
+
+Freeze the wheels up to a prime p and let q be the next prime. Between p and q² the frozen wheels are every wheel a number carries, so a number there that no frozen wheel blocks is prime. Hence the twin prime conjecture says exactly that, for infinitely many p, some pair n, n + 2 lies between p and q² with both numbers open on every wheel up to p; each twin pair picks its own p, the largest prime whose square is at most the pair's top. An elementary consequence of the square-root test for primality (the sieve of Eratosthenes); no published source for the equivalence in this form was found. The wheel wording was introduced by Claude in a discussion with Geoffrey Fischer on 2026-12-09. It restates the conjecture; it does not prove it.
+
+**What it adds:** SquareRootShield certifies one number at a time; this node turns it into the window where the frozen wheels alone decide primality, and states the twin prime conjecture as a statement about that window.
+
+**Key step:** open_below_next_square_step: below the next prime's square, any composite number would have a prime factor below that next prime, so at most the current prime; a number avoiding all of those must be prime (SquareRootShield).
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- [Sieve of Eratosthenes (Wikipedia)](https://en.wikipedia.org/wiki/Sieve_of_Eratosthenes) — numbers below the next prime's square left by the primes up to p are prime; the equivalence with the twin prime conjecture is an elementary consequence, stated here (no published source found)
+- [Bertrand's postulate (Wikipedia)](https://en.wikipedia.org/wiki/Bertrand%27s_postulate) — used to show the chosen p grows past every bound (Mathlib's Nat.exists_prime_lt_and_le_two_mul)
+
+## Related nodes
+
+Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
+
+- [`BirdseySchay`](BirdseySchay.md) — counts twin pairs below the prime squares (a heuristic); this node is the qualitative equivalence with no counting
+- [`TwinLift`](TwinLift.md) — viable twin positions survive every wheel; this node says which ones are twin primes: those landing below the next prime's square
+- [`TwinIndexForms`](TwinIndexForms.md) — a second exact restatement of the twin prime conjecture, in index form
+- [`HardyLittlewood`](HardyLittlewood.md) — the twin prime conjecture and its quantitative form
 
 ## History
 

@@ -4,19 +4,7 @@
 
 **Status:** proved in Lean · **Diagram:** [Gaps between survivors and between primes](../../GRAPH.md#gaps-between-survivors-and-between-primes)
 
-## Explanation
-
-The smaller of two twin primes above 3 always lies in the 6n-1 column, and the smaller of two cousin primes in the 6n+1 column. In general, a gap starting from the 6n-1 column never leaves remainder 4 on division by 6, and a gap starting from the 6n+1 column never leaves remainder 2; a gap that is a multiple of 6 keeps both primes in the same column. One claim is refuted rather than proved: the number between two primes six apart is not always composite (5, 7, 11 is a counterexample).
-
-**Key step:** Wheel6 puts every prime above 3 at remainder 1 or 5 on division by 6; each claim is that fact applied to both primes, plus the arithmetic of remainders.
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- [Twin prime (Wikipedia)](https://en.wikipedia.org/wiki/Twin_prime) — every twin pair above (3, 5) has the form (6n-1, 6n+1)
-- [Cousin prime (Wikipedia)](https://en.wikipedia.org/wiki/Cousin_prime) — cousin primes, the gap-4 case
-- [Sexy prime (Wikipedia)](https://en.wikipedia.org/wiki/Sexy_prime) — sexy primes, the gap-6 case
+[Explanation](#explanation)
 
 ## Claims
 
@@ -225,6 +213,20 @@ def prime_gap_same_track_of_six_dvd : Prop :=
 **Rests on:** [`Wheel6.prime_gt_three_is_candidate`](Wheel6.md#prime_gt_three_is_candidate)
 
 **Proof:** `RNS.GapTracks.prime_gap_same_track_of_six_dvd_step` in [`RNSSolutions/GapTracks.lean`](../../RNSSolutions/GapTracks.lean); joined to its inputs in [`RNSSolutions/Assemble.lean`](../../RNSSolutions/Assemble.lean)
+
+## Explanation
+
+The smaller of two twin primes above 3 always lies in the 6n-1 column, and the smaller of two cousin primes in the 6n+1 column. In general, a gap starting from the 6n-1 column never leaves remainder 4 on division by 6, and a gap starting from the 6n+1 column never leaves remainder 2; a gap that is a multiple of 6 keeps both primes in the same column. One claim is refuted rather than proved: the number between two primes six apart is not always composite (5, 7, 11 is a counterexample).
+
+**Key step:** Wheel6 puts every prime above 3 at remainder 1 or 5 on division by 6; each claim is that fact applied to both primes, plus the arithmetic of remainders.
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- [Twin prime (Wikipedia)](https://en.wikipedia.org/wiki/Twin_prime) — every twin pair above (3, 5) has the form (6n-1, 6n+1)
+- [Cousin prime (Wikipedia)](https://en.wikipedia.org/wiki/Cousin_prime) — cousin primes, the gap-4 case
+- [Sexy prime (Wikipedia)](https://en.wikipedia.org/wiki/Sexy_prime) — sexy primes, the gap-6 case
 
 ## Files
 

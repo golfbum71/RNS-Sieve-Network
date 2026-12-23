@@ -4,24 +4,7 @@
 
 **Status:** cited from a published paper; not proved in Lean · **Diagram:** [Patterns, admissibility and the Hardy-Littlewood constants](../../GRAPH.md#patterns-admissibility-and-the-hardy-littlewood-constants)
 
-## Explanation
-
-Averaged over all patterns of k distinct offsets from 1 to h, the Hardy-Littlewood constant (the product of every wheel's correction factor) tends to 1 as h grows, so on average the wheels block as if independently. Gallagher's theorem, cited.
-
-**Key step:** Cited from Gallagher; recorded as a statement with its source, not proved in Lean here.
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- [E. Kowalski, Averages of Euler products, distribution of singular series and the ubiquity of Poisson distribution (arXiv:0805.4682)](https://arxiv.org/abs/0805.4682) — restates Gallagher's theorem as equation (1.5) and reproves it by averaging Euler products
-- [J. Pintz, On the singular series in the prime k-tuple conjecture (arXiv:1004.1084)](https://arxiv.org/abs/1004.1084) — a simpler proof, uniform in the number of offsets
-
-## Related nodes
-
-Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
-
-- [`SingularSeries`](SingularSeries.md) — defines the Hardy-Littlewood constant whose average over patterns this node says is 1
+[Explanation](#explanation)
 
 ## Notation
 
@@ -68,6 +51,25 @@ def singular_series_average_one : Prop :=
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Justification:** cited — P. X. Gallagher, On the distribution of primes in short intervals, Mathematika 23 (1976), 4-9, the singular-series average, as restated by Kowalski, equation (1.5). Not proved in Lean.
+
+## Explanation
+
+Averaged over all patterns of k distinct offsets from 1 to h, the Hardy-Littlewood constant (the product of every wheel's correction factor) tends to 1 as h grows, so on average the wheels block as if independently. Gallagher's theorem, cited.
+
+**Key step:** Cited from Gallagher; recorded as a statement with its source, not proved in Lean here.
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- [E. Kowalski, Averages of Euler products, distribution of singular series and the ubiquity of Poisson distribution (arXiv:0805.4682)](https://arxiv.org/abs/0805.4682) — restates Gallagher's theorem as equation (1.5) and reproves it by averaging Euler products
+- [J. Pintz, On the singular series in the prime k-tuple conjecture (arXiv:1004.1084)](https://arxiv.org/abs/1004.1084) — a simpler proof, uniform in the number of offsets
+
+## Related nodes
+
+Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
+
+- [`SingularSeries`](SingularSeries.md) — defines the Hardy-Littlewood constant whose average over patterns this node says is 1
 
 ## History
 

@@ -4,26 +4,7 @@
 
 **Status:** proved in Lean · **Diagram:** [Survivor shares and analytic inputs](../../GRAPH.md#survivor-shares-and-analytic-inputs)
 
-## Explanation
-
-Every nontrivial zero of the Riemann zeta function has real part one half, in Mathlib's wording (RiemannHypothesis). Levent Alpöge released a Lean proof on 2026-11-20, about 17 million lines depending only on Mathlib, found working with Anthropic's Claude; on 2026-11-21 the Lean FRO and the Mathlib Initiative certified in a joint statement that both the statement and the proof are correct. A human-readable account is still being worked out. The proof is not rebuilt in this repository, so nodes that use the Riemann hypothesis take this claim as a named hypothesis; the arrow from here records which nodes those are.
-
-**Key step:** Outside source: the claim is Mathlib's RiemannHypothesis word for word, proved in Lean outside this repository; nothing is proved here.
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- [Scientific American, The AI Riemann hypothesis proof is true, independent mathematicians confirm (2026)](https://www.scientificamerican.com/article/the-ai-riemann-hypothesis-proof-is-almost-certainly-true-independent-mathematicians-attest/) — reports the release, the independent builds and the Lean FRO and Mathlib Initiative certification
-- [Nature, mathematicians shocked and excited by AI breakthroughs (2026)](https://www.nature.com/articles/d41586-026-03835-0) — reports the release and the independent verification
-- [Riemann hypothesis (Wikipedia)](https://en.wikipedia.org/wiki/Riemann_hypothesis) — the statement
-
-## Related nodes
-
-Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
-
-- [`VonKochBound`](VonKochBound.md) — von Koch's error term, which the Riemann hypothesis gives
-- [`PrimeGapCMS`](PrimeGapCMS.md) — the explicit prime-gap bound proved from the Riemann hypothesis
+[Explanation](#explanation)
 
 ## Notation
 
@@ -59,6 +40,27 @@ def riemann_hypothesis : Prop := RiemannHypothesis
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `None` in [`None`](../../None)
+
+## Explanation
+
+Every nontrivial zero of the Riemann zeta function has real part one half, in Mathlib's wording (RiemannHypothesis). Levent Alpöge released a Lean proof on 2026-11-20, about 17 million lines depending only on Mathlib, found working with Anthropic's Claude; on 2026-11-21 the Lean FRO and the Mathlib Initiative certified in a joint statement that both the statement and the proof are correct. A human-readable account is still being worked out. The proof is not rebuilt in this repository, so nodes that use the Riemann hypothesis take this claim as a named hypothesis; the arrow from here records which nodes those are.
+
+**Key step:** Outside source: the claim is Mathlib's RiemannHypothesis word for word, proved in Lean outside this repository; nothing is proved here.
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- [Scientific American, The AI Riemann hypothesis proof is true, independent mathematicians confirm (2026)](https://www.scientificamerican.com/article/the-ai-riemann-hypothesis-proof-is-almost-certainly-true-independent-mathematicians-attest/) — reports the release, the independent builds and the Lean FRO and Mathlib Initiative certification
+- [Nature, mathematicians shocked and excited by AI breakthroughs (2026)](https://www.nature.com/articles/d41586-026-03835-0) — reports the release and the independent verification
+- [Riemann hypothesis (Wikipedia)](https://en.wikipedia.org/wiki/Riemann_hypothesis) — the statement
+
+## Related nodes
+
+Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
+
+- [`VonKochBound`](VonKochBound.md) — von Koch's error term, which the Riemann hypothesis gives
+- [`PrimeGapCMS`](PrimeGapCMS.md) — the explicit prime-gap bound proved from the Riemann hypothesis
 
 ## History
 

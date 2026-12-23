@@ -4,23 +4,7 @@
 
 **Status:** proved in Lean · **Diagram:** [Patterns, admissibility and the Hardy-Littlewood constants](../../GRAPH.md#patterns-admissibility-and-the-hardy-littlewood-constants)
 
-## Explanation
-
-For a single wheel, its correction factor for a pattern of k offsets (one minus the occupied positions over the wheel, divided by one minus one over the wheel to the k), averaged over all patterns of k distinct offsets up to h, tends to 1 as h grows. This is the one-wheel step of Gallagher's theorem, which GallagherAverage currently cites. As proved, differs from the plan: the offsets run below h (0 to h - 1) rather than up to h, and at least one offset is required; the proof needs only Mathlib, so the planned arrow from SingularSeries is not drawn.
-
-**Key step:** sum_avoid: swapping the sums, the total of (free positions) over all k-sets is a sum over the positions c of the number of k-sets avoiding c; each of those is a binomial coefficient, and its ratio to all k-sets tends to (1 − 1/p)^k, which the correction factor's denominator exactly cancels.
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- [K. Soundararajan, The distribution of prime numbers (lectures), arXiv:math/0606408](https://arxiv.org/abs/math/0606408) — Lecture 1, Exercise 2 and (1.10)
-
-## Related nodes
-
-Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
-
-- [`GallagherAverage`](GallagherAverage.md) — the full theorem over all wheels, cited; this proves its first step
+[Explanation](#explanation)
 
 ## Notation
 
@@ -74,6 +58,24 @@ def one_wheel_average : Prop :=
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.GallagherLocal.one_wheel_average_holds` in [`RNSSolutions/GallagherLocal.lean`](../../RNSSolutions/GallagherLocal.lean)
+
+## Explanation
+
+For a single wheel, its correction factor for a pattern of k offsets (one minus the occupied positions over the wheel, divided by one minus one over the wheel to the k), averaged over all patterns of k distinct offsets up to h, tends to 1 as h grows. This is the one-wheel step of Gallagher's theorem, which GallagherAverage currently cites. As proved, differs from the plan: the offsets run below h (0 to h - 1) rather than up to h, and at least one offset is required; the proof needs only Mathlib, so the planned arrow from SingularSeries is not drawn.
+
+**Key step:** sum_avoid: swapping the sums, the total of (free positions) over all k-sets is a sum over the positions c of the number of k-sets avoiding c; each of those is a binomial coefficient, and its ratio to all k-sets tends to (1 − 1/p)^k, which the correction factor's denominator exactly cancels.
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- [K. Soundararajan, The distribution of prime numbers (lectures), arXiv:math/0606408](https://arxiv.org/abs/math/0606408) — Lecture 1, Exercise 2 and (1.10)
+
+## Related nodes
+
+Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
+
+- [`GallagherAverage`](GallagherAverage.md) — the full theorem over all wheels, cited; this proves its first step
 
 ## History
 

@@ -4,25 +4,7 @@
 
 **Status:** proved in Lean · **Diagram:** [Foundations: wheels, cycles and columns](../../GRAPH.md#foundations-wheels-cycles-and-columns)
 
-## Explanation
-
-Terras (1976), the first major paper on the Collatz map, read with the one-digit step of CollatzHub. The coefficient stopping time of a number is the first step where the growth factor (3 to the number of odd steps, over 2 to the number of steps) falls below 1. Stated here: every pattern of odd and even steps is taken by some ending below the matching power of 2 (the existence half of Terras's Theorem 1.2); a step count is a coefficient stopping time exactly when the largest power of 3 not above 2^k is above 2^(k-1), so the counts 3, 6, 9, 11, 14, ... never occur (Theorem 2.1 and Corollary 2.5); the coefficient stopping time is fixed on each residue class modulo 2^k (Proposition 1.6); and it never comes after the stopping time (Proposition 1.8). Also the finite-block law for paradoxical sequences (Rozier and Terracol): along a residue class modulo 2^j, a pattern whose growth factor is below 1 returns to its start only on an initial block of the class, set by the gap 2^j - 3^u. Terras's conjecture that the two stopping times agree from 2 on is stated and never claimed.
-
-**Key step:** shape_realized_step: build the starting number one bit at a time; adding 2^n does not change the first n steps (ending_decides) and flips step n (fork_rules), so any next step can be chosen.
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- [Terras, A stopping time problem on the positive integers, Acta Arithmetica 30 (1976), 241-252](https://eudml.org/doc/205476) — the source of every claim in this node (Theorem 1.2, Proposition 1.6, Proposition 1.8, Theorem 2.1, Corollary 2.5, Conjecture 2.9); the proofs here are new Lean proofs built on CollatzHub's one-digit step
-- [Collatz-Map-Basics (rwst), Lean formalization including Terras's Theorem 1.2](https://github.com/rwst/Collatz-Map-Basics) — outside Lean project that already proves Terras's periodicity theorem (terras_periodicity) in its own vocabulary; not a dependency, credited as earlier work
-- [Rozier and Terracol, Paradoxical behavior in Collatz sequences (arXiv 2502.00948), Discrete Mathematics 349 (2026)](https://arxiv.org/abs/2502.00948) — defines paradoxical sequences and lists the 593 that start at or below 4614; the finite-block law here is a direct consequence of the carry law, and the two-climbs reading of their list (COLLATZ_NOTES section 40) is original to this project
-
-## Related nodes
-
-Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
-
-- [`CollatzHub`](CollatzHub.md) — its one-digit step, carry law and certificate for Terras's conjecture; this node states Terras's own results
+[Explanation](#explanation)
 
 ## Notation
 
@@ -249,6 +231,26 @@ no coefficient stopping time there is no stopping time either. Open. -/
 def terras_coefficient_conjecture : Prop :=
   ∀ x k : Nat, 2 ≤ x → IsCoeffStop x k → syr^[k] x < x
 ```
+
+## Explanation
+
+Terras (1976), the first major paper on the Collatz map, read with the one-digit step of CollatzHub. The coefficient stopping time of a number is the first step where the growth factor (3 to the number of odd steps, over 2 to the number of steps) falls below 1. Stated here: every pattern of odd and even steps is taken by some ending below the matching power of 2 (the existence half of Terras's Theorem 1.2); a step count is a coefficient stopping time exactly when the largest power of 3 not above 2^k is above 2^(k-1), so the counts 3, 6, 9, 11, 14, ... never occur (Theorem 2.1 and Corollary 2.5); the coefficient stopping time is fixed on each residue class modulo 2^k (Proposition 1.6); and it never comes after the stopping time (Proposition 1.8). Also the finite-block law for paradoxical sequences (Rozier and Terracol): along a residue class modulo 2^j, a pattern whose growth factor is below 1 returns to its start only on an initial block of the class, set by the gap 2^j - 3^u. Terras's conjecture that the two stopping times agree from 2 on is stated and never claimed.
+
+**Key step:** shape_realized_step: build the starting number one bit at a time; adding 2^n does not change the first n steps (ending_decides) and flips step n (fork_rules), so any next step can be chosen.
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- [Terras, A stopping time problem on the positive integers, Acta Arithmetica 30 (1976), 241-252](https://eudml.org/doc/205476) — the source of every claim in this node (Theorem 1.2, Proposition 1.6, Proposition 1.8, Theorem 2.1, Corollary 2.5, Conjecture 2.9); the proofs here are new Lean proofs built on CollatzHub's one-digit step
+- [Collatz-Map-Basics (rwst), Lean formalization including Terras's Theorem 1.2](https://github.com/rwst/Collatz-Map-Basics) — outside Lean project that already proves Terras's periodicity theorem (terras_periodicity) in its own vocabulary; not a dependency, credited as earlier work
+- [Rozier and Terracol, Paradoxical behavior in Collatz sequences (arXiv 2502.00948), Discrete Mathematics 349 (2026)](https://arxiv.org/abs/2502.00948) — defines paradoxical sequences and lists the 593 that start at or below 4614; the finite-block law here is a direct consequence of the carry law, and the two-climbs reading of their list (COLLATZ_NOTES section 40) is original to this project
+
+## Related nodes
+
+Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
+
+- [`CollatzHub`](CollatzHub.md) — its one-digit step, carry law and certificate for Terras's conjecture; this node states Terras's own results
 
 ## History
 

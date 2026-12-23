@@ -4,27 +4,7 @@
 
 **Status:** proved in Lean · **Diagram:** [How survivors spread across the cycle](../../GRAPH.md#how-survivors-spread-across-the-cycle)
 
-## Explanation
-
-For a set of wheels, count at each position how many wheels divide it. Over the positions 1 to N the hits total the multiples of each wheel, and the squared hits total the multiples of the least common multiple of each ordered pair of wheels, both exactly. Turán's second-moment inequality then bounds the survivors, since a survivor has no hits. Weak (about 15,100 against the true 5760 for the wheels up to 13 on one cycle) but exact in every ingredient.
-
-**What it adds:** SurvivorCount counts survivors exactly; this node puts the classical second-moment (Turán) sieve on the same footing, with the average and spread of the wheel hits computed exactly rather than estimated, as the first step from exact counts to sieve bounds.
-
-**Key step:** turan_inequality_holds: each position with count zero contributes the full (average)² to the sum of squared distances from the average, and that whole sum is the variance expression; so the zero-count positions cannot be too many.
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- [Sieve theory (Wikipedia), the Turán sieve](https://en.wikipedia.org/wiki/Turán_sieve) — the sieve this node proves exactly for the wheels
-- [P. Turán, On a theorem of Hardy and Ramanujan, J. London Math. Soc. 9 (1934), 274-276](https://doi.org/10.1112/jlms/s1-9.4.274) — the second-moment argument (here for the number of wheels dividing a position)
-
-## Related nodes
-
-Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
-
-- [`SurvivorCount`](SurvivorCount.md) — the exact survivor count that Turán's bound is compared with
-- [`SpreadBounds`](SpreadBounds.md) — another exact bound on how survivors distribute over intervals
+[Explanation](#explanation)
 
 ## Notation
 
@@ -188,6 +168,28 @@ def turan_wheels : Prop :=
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.TuranCycle.turan_wheels_holds` in [`RNSSolutions/TuranCycle.lean`](../../RNSSolutions/TuranCycle.lean)
+
+## Explanation
+
+For a set of wheels, count at each position how many wheels divide it. Over the positions 1 to N the hits total the multiples of each wheel, and the squared hits total the multiples of the least common multiple of each ordered pair of wheels, both exactly. Turán's second-moment inequality then bounds the survivors, since a survivor has no hits. Weak (about 15,100 against the true 5760 for the wheels up to 13 on one cycle) but exact in every ingredient.
+
+**What it adds:** SurvivorCount counts survivors exactly; this node puts the classical second-moment (Turán) sieve on the same footing, with the average and spread of the wheel hits computed exactly rather than estimated, as the first step from exact counts to sieve bounds.
+
+**Key step:** turan_inequality_holds: each position with count zero contributes the full (average)² to the sum of squared distances from the average, and that whole sum is the variance expression; so the zero-count positions cannot be too many.
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- [Sieve theory (Wikipedia), the Turán sieve](https://en.wikipedia.org/wiki/Turán_sieve) — the sieve this node proves exactly for the wheels
+- [P. Turán, On a theorem of Hardy and Ramanujan, J. London Math. Soc. 9 (1934), 274-276](https://doi.org/10.1112/jlms/s1-9.4.274) — the second-moment argument (here for the number of wheels dividing a position)
+
+## Related nodes
+
+Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
+
+- [`SurvivorCount`](SurvivorCount.md) — the exact survivor count that Turán's bound is compared with
+- [`SpreadBounds`](SpreadBounds.md) — another exact bound on how survivors distribute over intervals
 
 ## History
 

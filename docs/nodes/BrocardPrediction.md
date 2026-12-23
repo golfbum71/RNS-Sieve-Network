@@ -4,33 +4,7 @@
 
 **Status:** proved in Lean · **Diagram:** [Gaps between survivors and between primes](../../GRAPH.md#gaps-between-survivors-and-between-primes)
 
-## Explanation
-
-The window is the numbers strictly between a base prime's square and the next prime's square; the slots are the window numbers on the 6n-1 and 6n+1 tracks; the wheels are the primes from 5 up. First, the exact count: the slots a wheel is the first to block number an alternating sum, over the sets of smaller wheels, of the shared slots of the wheel and the set (Legendre's formula in collision-rule form), and the primes of the window plus the first-blocked slots of every wheel up to the base prime are exactly the slots. Second, the cycling-only count: replace each shared-slot count by its forced value (the window length over three times the product of the wheels) and drop every product longer than the window. When the window length is below five times the base prime plus five, as it is for twin primes, this collapses to a third of the window length times (one, minus the sum of the reciprocals of the primes above the base prime up to the window length, minus a Möbius sum over the numbers up to the window length on the tracks). For twin primes the prediction, a third of the window length minus one minus that count, is then a third of the window length times (the reciprocal sum plus the Möbius sum), minus one. None of this bounds the true number of primes in the window; that the true count stays near the prediction in every window is open, and is Brocard's conjecture in another form. As proved, differs from the plan. The exact count and the closed form need only Mathlib, so the planned arrow from BrocardWindow is not drawn (it is a related node). The closed form holds for any window length from the base prime up to five times the base prime plus four, not only for twins. The twin prediction takes a third of the window length minus one as the number of slots; that count was checked numerically and is not a Lean claim. The size of the prediction, with explicit constants, is not proved and stays planned: it needs published explicit estimates as outside claims, and its constants have not been independently reviewed. The prediction and its closed form are original to this project (Geoffrey Fischer, 2026-11-14); the exact count is Legendre's formula.
-
-**What it adds:** BrocardWindow gives the rule for two wheels sharing a slot. This node counts with it: the exact number of slots each wheel is the first to block, the exact link from those counts to the primes of the window, and the closed form of the count that keeps only the forced shared-slot terms.
-
-**Key step:** Each slot that is not prime has a smallest prime factor, which is a wheel from 5 up to the base prime; sorting the blocked slots by that smallest factor gives the first-blocked counts, and inclusion–exclusion counts each one exactly.
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- [Legendre sieve (Wikipedia)](https://en.wikipedia.org/wiki/Legendre_sieve) — the exact count is Legendre's formula for one window
-- [J. B. Rosser and L. Schoenfeld, Approximate formulas for some functions of prime numbers, Illinois J. Math. 6 (1962)](https://projecteuclid.org/download/pdf_1/euclid.ijm/1255631807) — Theorem 5, the sum of prime reciprocals with an explicit error, used for the size
-- [H. A. Helfgott, The ternary Goldbach problem (arXiv 1501.05438)](https://arxiv.org/abs/1501.05438) — equation (2.21) records Ramaré's explicit bound on the sum of mu(n)/n, used for the size
-- [O. Ramaré and S. Zuniga-Alterman, From explicit estimates for the primes to explicit estimates for the Möbius function II (arXiv 2408.05969)](https://arxiv.org/abs/2408.05969) — a sharper bound on the same Möbius sum, which would narrow the size statement
-- [R. C. Baker, G. Harman, J. Pintz, The difference between consecutive primes, II](https://doi.org/10.1112/plms/83.3.532) — the published floor for primes in slightly longer windows; the open side of this node is the same kind of floor for a Brocard window
-
-## Related nodes
-
-Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
-
-- [`BrocardWindow`](BrocardWindow.md) — the collision rule (two wheels share a slot only at a multiple of their product) that the shared-slot count applies to every set of wheels; no claim of BrocardWindow is taken as a hypothesis
-- [`BrunPureSieve`](BrunPureSieve.md) — the alternating count and its early-stopping inequalities; the prediction is a different truncation (by cycle length, not by number of wheels)
-- [`MertensSecond`](MertensSecond.md) — the sum of prime reciprocals that the closed form reduces to
-- [`GapConjectures`](GapConjectures.md) — states Brocard's conjecture, which this prediction estimates but does not prove
-- [`ParityBarrier`](ParityBarrier.md) — why wheel counting alone cannot turn the prediction into a guaranteed floor
+[Explanation](#explanation)
 
 ## Notation
 
@@ -212,6 +186,34 @@ def twin_prediction_closed_form : Prop :=
 **Rests on:** [`BrocardPrediction.cycling_blocked_closed_form`](BrocardPrediction.md#cycling_blocked_closed_form)
 
 **Proof:** `RNS.BrocardPrediction.twin_prediction_closed_form_step` in [`RNSSolutions/BrocardPrediction.lean`](../../RNSSolutions/BrocardPrediction.lean)
+
+## Explanation
+
+The window is the numbers strictly between a base prime's square and the next prime's square; the slots are the window numbers on the 6n-1 and 6n+1 tracks; the wheels are the primes from 5 up. First, the exact count: the slots a wheel is the first to block number an alternating sum, over the sets of smaller wheels, of the shared slots of the wheel and the set (Legendre's formula in collision-rule form), and the primes of the window plus the first-blocked slots of every wheel up to the base prime are exactly the slots. Second, the cycling-only count: replace each shared-slot count by its forced value (the window length over three times the product of the wheels) and drop every product longer than the window. When the window length is below five times the base prime plus five, as it is for twin primes, this collapses to a third of the window length times (one, minus the sum of the reciprocals of the primes above the base prime up to the window length, minus a Möbius sum over the numbers up to the window length on the tracks). For twin primes the prediction, a third of the window length minus one minus that count, is then a third of the window length times (the reciprocal sum plus the Möbius sum), minus one. None of this bounds the true number of primes in the window; that the true count stays near the prediction in every window is open, and is Brocard's conjecture in another form. As proved, differs from the plan. The exact count and the closed form need only Mathlib, so the planned arrow from BrocardWindow is not drawn (it is a related node). The closed form holds for any window length from the base prime up to five times the base prime plus four, not only for twins. The twin prediction takes a third of the window length minus one as the number of slots; that count was checked numerically and is not a Lean claim. The size of the prediction, with explicit constants, is not proved and stays planned: it needs published explicit estimates as outside claims, and its constants have not been independently reviewed. The prediction and its closed form are original to this project (Geoffrey Fischer, 2026-11-14); the exact count is Legendre's formula.
+
+**What it adds:** BrocardWindow gives the rule for two wheels sharing a slot. This node counts with it: the exact number of slots each wheel is the first to block, the exact link from those counts to the primes of the window, and the closed form of the count that keeps only the forced shared-slot terms.
+
+**Key step:** Each slot that is not prime has a smallest prime factor, which is a wheel from 5 up to the base prime; sorting the blocked slots by that smallest factor gives the first-blocked counts, and inclusion–exclusion counts each one exactly.
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- [Legendre sieve (Wikipedia)](https://en.wikipedia.org/wiki/Legendre_sieve) — the exact count is Legendre's formula for one window
+- [J. B. Rosser and L. Schoenfeld, Approximate formulas for some functions of prime numbers, Illinois J. Math. 6 (1962)](https://projecteuclid.org/download/pdf_1/euclid.ijm/1255631807) — Theorem 5, the sum of prime reciprocals with an explicit error, used for the size
+- [H. A. Helfgott, The ternary Goldbach problem (arXiv 1501.05438)](https://arxiv.org/abs/1501.05438) — equation (2.21) records Ramaré's explicit bound on the sum of mu(n)/n, used for the size
+- [O. Ramaré and S. Zuniga-Alterman, From explicit estimates for the primes to explicit estimates for the Möbius function II (arXiv 2408.05969)](https://arxiv.org/abs/2408.05969) — a sharper bound on the same Möbius sum, which would narrow the size statement
+- [R. C. Baker, G. Harman, J. Pintz, The difference between consecutive primes, II](https://doi.org/10.1112/plms/83.3.532) — the published floor for primes in slightly longer windows; the open side of this node is the same kind of floor for a Brocard window
+
+## Related nodes
+
+Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
+
+- [`BrocardWindow`](BrocardWindow.md) — the collision rule (two wheels share a slot only at a multiple of their product) that the shared-slot count applies to every set of wheels; no claim of BrocardWindow is taken as a hypothesis
+- [`BrunPureSieve`](BrunPureSieve.md) — the alternating count and its early-stopping inequalities; the prediction is a different truncation (by cycle length, not by number of wheels)
+- [`MertensSecond`](MertensSecond.md) — the sum of prime reciprocals that the closed form reduces to
+- [`GapConjectures`](GapConjectures.md) — states Brocard's conjecture, which this prediction estimates but does not prove
+- [`ParityBarrier`](ParityBarrier.md) — why wheel counting alone cannot turn the prediction into a guaranteed floor
 
 ## History
 

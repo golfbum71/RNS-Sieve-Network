@@ -4,24 +4,7 @@
 
 **Status:** proved in Lean; rests on open conjectures as hypotheses · **Diagram:** [Patterns, admissibility and the Hardy-Littlewood constants](../../GRAPH.md#patterns-admissibility-and-the-hardy-littlewood-constants)
 
-## Explanation
-
-The pair "a number and twice it plus one" passes the linear-forms version of admissibility; so Dickson's conjecture would give infinitely many Sophie Germain primes.
-
-**Key step:** sophieGermainSystem_admissible_holds: on the wheel of 3 the position 2 is free (2 and 5 are not multiples of 3); on any other wheel the position 1 is free (1 and 3 are not multiples of it).
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- [Dickson's conjecture (Wikipedia), after L. E. Dickson, Messenger of Math. 33 (1904)](https://en.wikipedia.org/wiki/Dickson%27s_conjecture) — the open conjecture taken as a named hypothesis
-
-## Related nodes
-
-Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
-
-- [`SophieGermainWheel`](SophieGermainWheel.md) — the wheel-by-wheel narrowing of Sophie Germain candidates; this node gives the conditional infinitude
-- [`Admissibility`](Admissibility.md) — the single-pattern admissibility that the linear-forms version extends
+[Explanation](#explanation)
 
 ## Notation
 
@@ -95,6 +78,25 @@ def sophie_germain_of_LinearForms_conjecture : Prop :=
 **Open conjectures in its hypotheses (assumed, never claimed):** `LinearForms_conjecture`
 
 **Proof:** `RNS.LinearForms.sophie_germain_of_LinearForms_conjecture_holds` in [`RNSSolutions/LinearForms.lean`](../../RNSSolutions/LinearForms.lean)
+
+## Explanation
+
+The pair "a number and twice it plus one" passes the linear-forms version of admissibility; so Dickson's conjecture would give infinitely many Sophie Germain primes.
+
+**Key step:** sophieGermainSystem_admissible_holds: on the wheel of 3 the position 2 is free (2 and 5 are not multiples of 3); on any other wheel the position 1 is free (1 and 3 are not multiples of it).
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- [Dickson's conjecture (Wikipedia), after L. E. Dickson, Messenger of Math. 33 (1904)](https://en.wikipedia.org/wiki/Dickson%27s_conjecture) — the open conjecture taken as a named hypothesis
+
+## Related nodes
+
+Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
+
+- [`SophieGermainWheel`](SophieGermainWheel.md) — the wheel-by-wheel narrowing of Sophie Germain candidates; this node gives the conditional infinitude
+- [`Admissibility`](Admissibility.md) — the single-pattern admissibility that the linear-forms version extends
 
 ## Files
 

@@ -4,25 +4,7 @@
 
 **Status:** proved in Lean · **Diagram:** [How survivors spread across the cycle](../../GRAPH.md#how-survivors-spread-across-the-cycle)
 
-## Explanation
-
-For prime wheels, add up over the survivors of one cycle the greatest common divisor of (the survivor minus one) with the cycle length; the total is the number of survivors times two to the number of wheels. Menon's identity for a squarefree modulus, proved.
-
-**Key step:** count_one_mod: for each divisor d of the cycle, the survivors leaving remainder 1 on division by d number φ(cycle/d); writing gcd(k − 1, cycle) as the sum of φ(d) over the divisors d of it and swapping the sums, every one of the 2^(number of wheels) divisors contributes the same total φ(cycle).
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- [L. Tóth, Menon's identity and arithmetical sums representing functions of several variables (arXiv:1103.5861)](https://arxiv.org/abs/1103.5861) — states Menon's identity and its generalisations, citing Menon (1965)
-- [OEIS A062355, d(n) times phi(n)](https://oeis.org/A062355) — the values, noted there as Menon's identity
-
-## Related nodes
-
-Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
-
-- [`SurvivorCount`](SurvivorCount.md) — counts the survivors of one cycle, the factor in front of Menon's total
-- [`RamanujanSums`](RamanujanSums.md) — another sum over the survivors of one cycle that splits wheel by wheel
+[Explanation](#explanation)
 
 ## Notation
 
@@ -70,6 +52,26 @@ def menon_wheel_sum : Prop :=
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.MenonIdentity.menon_wheel_sum_holds` in [`RNSSolutions/MenonIdentity.lean`](../../RNSSolutions/MenonIdentity.lean)
+
+## Explanation
+
+For prime wheels, add up over the survivors of one cycle the greatest common divisor of (the survivor minus one) with the cycle length; the total is the number of survivors times two to the number of wheels. Menon's identity for a squarefree modulus, proved.
+
+**Key step:** count_one_mod: for each divisor d of the cycle, the survivors leaving remainder 1 on division by d number φ(cycle/d); writing gcd(k − 1, cycle) as the sum of φ(d) over the divisors d of it and swapping the sums, every one of the 2^(number of wheels) divisors contributes the same total φ(cycle).
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- [L. Tóth, Menon's identity and arithmetical sums representing functions of several variables (arXiv:1103.5861)](https://arxiv.org/abs/1103.5861) — states Menon's identity and its generalisations, citing Menon (1965)
+- [OEIS A062355, d(n) times phi(n)](https://oeis.org/A062355) — the values, noted there as Menon's identity
+
+## Related nodes
+
+Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
+
+- [`SurvivorCount`](SurvivorCount.md) — counts the survivors of one cycle, the factor in front of Menon's total
+- [`RamanujanSums`](RamanujanSums.md) — another sum over the survivors of one cycle that splits wheel by wheel
 
 ## History
 

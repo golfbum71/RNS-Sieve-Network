@@ -4,19 +4,7 @@
 
 **Status:** proved in Lean · **Diagram:** [Sieve methods: Brun, Hooley, Selberg](../../GRAPH.md#sieve-methods-brun-hooley-selberg)
 
-## Explanation
-
-With shares between zero and one, inclusion-exclusion for the product of one minus each share, stopped after the sets of at most some number of wheels, overestimates at an even stopping point and underestimates at an odd one, by at most the sum over sets of one more wheel of the product of their shares; that sum is at most the total share to that power over its factorial.
-
-**What it adds:** BrunPureSieve stops inclusion-exclusion early for counts; this node does the same for the product of one minus each wheel's share, with the size of the error, stage 3 of Brun's theorem.
-
-**Key step:** trunc_prod_insert: adding one wheel a changes the truncated sum by −(share of a) × (the truncated sum one level shorter), which matches how the full product changes, so the error bounds pass from s to s ∪ {a} by induction.
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- [Brun sieve (Wikipedia)](https://en.wikipedia.org/wiki/Brun_sieve)
+[Explanation](#explanation)
 
 ## Notation
 
@@ -104,6 +92,20 @@ def esymm_power_bound : Prop :=
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.BrunTruncation.esymm_power_bound_holds` in [`RNSSolutions/BrunTruncation.lean`](../../RNSSolutions/BrunTruncation.lean)
+
+## Explanation
+
+With shares between zero and one, inclusion-exclusion for the product of one minus each share, stopped after the sets of at most some number of wheels, overestimates at an even stopping point and underestimates at an odd one, by at most the sum over sets of one more wheel of the product of their shares; that sum is at most the total share to that power over its factorial.
+
+**What it adds:** BrunPureSieve stops inclusion-exclusion early for counts; this node does the same for the product of one minus each wheel's share, with the size of the error, stage 3 of Brun's theorem.
+
+**Key step:** trunc_prod_insert: adding one wheel a changes the truncated sum by −(share of a) × (the truncated sum one level shorter), which matches how the full product changes, so the error bounds pass from s to s ∪ {a} by induction.
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- [Brun sieve (Wikipedia)](https://en.wikipedia.org/wiki/Brun_sieve)
 
 ## History
 

@@ -4,27 +4,7 @@
 
 **Status:** proved in Lean · **Diagram:** [Sophie Germain primes](../../GRAPH.md#sophie-germain-primes)
 
-## Explanation
-
-Primes p with 2p + 1 also prime number at most a constant times N over log N squared from some start on, so the sum of their reciprocals is finite. The Sophie Germain pair is the pattern of the two linear forms n and 2n + 1; on every wheel from 3 up they block two different positions (0, and half of the wheel minus one), so no odd wheel is bad and the bad factor of PatternUpperBound is 1. The reciprocal sum then follows from the general fact of PatternReciprocals. As proved, differs from the plan: no arrow from LinearForms is drawn (the pattern is written directly in the encoding of BadWheels, which LinearForms shares).
-
-**What it adds:** SophieGermainWheel says where Sophie Germain primes can sit on the wheel; this node bounds how many there are and shows their reciprocals add up to a finite total.
-
-**Key step:** germain_bad_factor: for the pair n and 2n + 1 every odd wheel blocks two different positions (0 and (q − 1)/2), so no wheel is bad and the bad factor in PatternUpperBound's count is exactly 1.
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- [K. Ford, Sieve Methods Lecture Notes, Spring 2023](https://mail.ford126.web.illinois.edu/sieve2023.pdf) — Corollary 2.6, the Sophie Germain bound
-
-## Related nodes
-
-Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
-
-- [`SophieGermainWheel`](SophieGermainWheel.md) — where Sophie Germain primes can sit on the wheel
-- [`SophieGermainTheorem`](SophieGermainTheorem.md) — Sophie Germain primes in the conditional Hardy-Littlewood setting
-- [`LinearForms`](LinearForms.md) — the same encoding of a form as a pair of numbers
+[Explanation](#explanation)
 
 ## Notation
 
@@ -97,6 +77,28 @@ def germain_reciprocal_summable : Prop :=
 **Rests on:** [`PatternReciprocals.summable_of_count_bound`](PatternReciprocals.md#summable_of_count_bound), [`GermainReciprocals.germain_count_le`](GermainReciprocals.md#germain_count_le)
 
 **Proof:** `RNS.GermainReciprocals.germain_reciprocal_summable_step` in [`RNSSolutions/GermainReciprocals.lean`](../../RNSSolutions/GermainReciprocals.lean)
+
+## Explanation
+
+Primes p with 2p + 1 also prime number at most a constant times N over log N squared from some start on, so the sum of their reciprocals is finite. The Sophie Germain pair is the pattern of the two linear forms n and 2n + 1; on every wheel from 3 up they block two different positions (0, and half of the wheel minus one), so no odd wheel is bad and the bad factor of PatternUpperBound is 1. The reciprocal sum then follows from the general fact of PatternReciprocals. As proved, differs from the plan: no arrow from LinearForms is drawn (the pattern is written directly in the encoding of BadWheels, which LinearForms shares).
+
+**What it adds:** SophieGermainWheel says where Sophie Germain primes can sit on the wheel; this node bounds how many there are and shows their reciprocals add up to a finite total.
+
+**Key step:** germain_bad_factor: for the pair n and 2n + 1 every odd wheel blocks two different positions (0 and (q − 1)/2), so no wheel is bad and the bad factor in PatternUpperBound's count is exactly 1.
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- [K. Ford, Sieve Methods Lecture Notes, Spring 2023](https://mail.ford126.web.illinois.edu/sieve2023.pdf) — Corollary 2.6, the Sophie Germain bound
+
+## Related nodes
+
+Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
+
+- [`SophieGermainWheel`](SophieGermainWheel.md) — where Sophie Germain primes can sit on the wheel
+- [`SophieGermainTheorem`](SophieGermainTheorem.md) — Sophie Germain primes in the conditional Hardy-Littlewood setting
+- [`LinearForms`](LinearForms.md) — the same encoding of a form as a pair of numbers
 
 ## History
 

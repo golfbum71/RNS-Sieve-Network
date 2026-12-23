@@ -4,28 +4,7 @@
 
 **Status:** proved in Lean · **Diagram:** [Survivor shares and analytic inputs](../../GRAPH.md#survivor-shares-and-analytic-inputs)
 
-## Explanation
-
-Each prime wheel has an Euler factor, one minus the prime to the power minus s. Its zeros are evenly spaced up the imaginary axis, one every 2π over the logarithm of the prime: the wheel's own period on the logarithmic scale. The periods of two different prime wheels never line up (no whole multiple of the logarithm of one prime equals a whole multiple of the logarithm of another, except zero), which is unique factorization, the same fact that makes the wheels independent in the Chinese Remainder Theorem. So the Euler factors of two different wheels share exactly one zero, at s = 0. This is the case of the rational numbers of Theorem 1.7.1.1 (1) and (3) in Masullo's preprint, where it is used to choose the topologies for his trace formula; it is a classical fact, not new here.
-
-**What it adds:** CRT says the wheels are independent as remainders; this node gives the same independence on the analytic side, as the zeros of the wheels' Euler factors.
-
-**Key step:** log_periods_independent_holds: a log p = b log q would make p^|a| = q^|b|, and by unique factorization two different primes have no common power except 1.
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- [Fundamental theorem of arithmetic (Wikipedia)](https://en.wikipedia.org/wiki/Fundamental_theorem_of_arithmetic) — unique factorization, which makes a power of one prime never a power of another
-- [Euler product (Wikipedia)](https://en.wikipedia.org/wiki/Euler_product) — the Euler factors 1 - p^(-s) whose zeros this node describes
-- A. M. Masullo, The Music of the Primes (preprint, 2026) — Theorem 1.7.1.1 (1) and (3) in the case of the rationals; this node proves that case
-
-## Related nodes
-
-Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
-
-- [`CRT`](CRT.md) — the same independence of the wheels, on the remainder side; here it appears as the incommensurable periods log p and log q
-- [`OrbitalTrace`](OrbitalTrace.md) — the zeros of one wheel's Euler factor are the eigenvalue points of the trace on that wheel's loop
+[Explanation](#explanation)
 
 ## Notation
 
@@ -124,6 +103,29 @@ def euler_factor_common_zero : Prop :=
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.EulerFactorZeros.euler_factor_common_zero_step` in [`RNSSolutions/EulerFactorZeros.lean`](../../RNSSolutions/EulerFactorZeros.lean); joined to its inputs in [`RNSSolutions/Assemble.lean`](../../RNSSolutions/Assemble.lean)
+
+## Explanation
+
+Each prime wheel has an Euler factor, one minus the prime to the power minus s. Its zeros are evenly spaced up the imaginary axis, one every 2π over the logarithm of the prime: the wheel's own period on the logarithmic scale. The periods of two different prime wheels never line up (no whole multiple of the logarithm of one prime equals a whole multiple of the logarithm of another, except zero), which is unique factorization, the same fact that makes the wheels independent in the Chinese Remainder Theorem. So the Euler factors of two different wheels share exactly one zero, at s = 0. This is the case of the rational numbers of Theorem 1.7.1.1 (1) and (3) in Masullo's preprint, where it is used to choose the topologies for his trace formula; it is a classical fact, not new here.
+
+**What it adds:** CRT says the wheels are independent as remainders; this node gives the same independence on the analytic side, as the zeros of the wheels' Euler factors.
+
+**Key step:** log_periods_independent_holds: a log p = b log q would make p^|a| = q^|b|, and by unique factorization two different primes have no common power except 1.
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- [Fundamental theorem of arithmetic (Wikipedia)](https://en.wikipedia.org/wiki/Fundamental_theorem_of_arithmetic) — unique factorization, which makes a power of one prime never a power of another
+- [Euler product (Wikipedia)](https://en.wikipedia.org/wiki/Euler_product) — the Euler factors 1 - p^(-s) whose zeros this node describes
+- A. M. Masullo, The Music of the Primes (preprint, 2026) — Theorem 1.7.1.1 (1) and (3) in the case of the rationals; this node proves that case
+
+## Related nodes
+
+Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
+
+- [`CRT`](CRT.md) — the same independence of the wheels, on the remainder side; here it appears as the incommensurable periods log p and log q
+- [`OrbitalTrace`](OrbitalTrace.md) — the zeros of one wheel's Euler factor are the eigenvalue points of the trace on that wheel's loop
 
 ## History
 

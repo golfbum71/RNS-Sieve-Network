@@ -4,28 +4,7 @@
 
 **Status:** proved in Lean; rests on open conjectures as hypotheses · **Diagram:** [Patterns, admissibility and the Hardy-Littlewood constants](../../GRAPH.md#patterns-admissibility-and-the-hardy-littlewood-constants)
 
-## Explanation
-
-Birdsey and Schay's heuristic says the twin pairs below a prime's square are about e to the Euler constant over 2, times the twin share for the wheels up to that prime (the product of (wheel - 2)/(wheel - 1)), times the number of primes below the square. The heuristic is open and never claimed. Proved without it - the corrected share times the log tends to half the twin-prime constant, and neighbouring primes have ratio tending to 1. Proved from it - the twin count is the Hardy-Littlewood prediction at the prime squares and then at every bound, so the heuristic implies the Hardy-Littlewood conjecture for twins. Numerically, below the square of 9973 there are 438,192 twin pairs against the heuristic's 410,353 (ratio 1.068).
-
-**What it adds:** ShareAsymptotics gives the twin share of the whole cycle; this node shows that carrying it to the primes below the next prime's square with Birdsey and Schay's single Mertens correction, e to the Euler constant over 2, lands exactly on the Hardy-Littlewood count for twins.
-
-**Key step:** The squeeze lemma `sandwich`: a growing count whose ratio to the prediction tends to 1 along the prime squares also does so at every bound, because neighbouring prime squares have ratio tending to 1 and every bound sits between two of them.
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- [J. S. Birdsey and G. Schay, A Sieve for Twin Primes, arXiv:1906.09220 (2019)](https://arxiv.org/abs/1906.09220) — the heuristic (their second method, Eq. 14) and its agreement with Hardy-Littlewood (Eq. 16)
-- [OEIS A005597, decimal expansion of the twin prime constant](https://oeis.org/A005597) — the twin-prime constant and Cohen's form of the conjectured twin count
-
-## Related nodes
-
-Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
-
-- [`HardyLittlewood`](HardyLittlewood.md) — the conjecture the heuristic implies, for the twin pattern
-- [`ShareAsymptotics`](ShareAsymptotics.md) — the twin share of the whole cycle, which the heuristic carries below the ceiling
-- [`CeilingOvershoot`](CeilingOvershoot.md) — the same Mertens factor for plain survivors below the ceiling
+[Explanation](#explanation)
 
 ## Notation
 
@@ -188,6 +167,29 @@ def birdsey_schay_implies_twin_asymptotic : Prop :=
 **Open conjectures in its hypotheses (assumed, never claimed):** `birdsey_schay_heuristic`
 
 **Proof:** `RNS.BirdseySchay.birdsey_schay_implies_twin_asymptotic_step` in [`RNSSolutions/BirdseySchay.lean`](../../RNSSolutions/BirdseySchay.lean)
+
+## Explanation
+
+Birdsey and Schay's heuristic says the twin pairs below a prime's square are about e to the Euler constant over 2, times the twin share for the wheels up to that prime (the product of (wheel - 2)/(wheel - 1)), times the number of primes below the square. The heuristic is open and never claimed. Proved without it - the corrected share times the log tends to half the twin-prime constant, and neighbouring primes have ratio tending to 1. Proved from it - the twin count is the Hardy-Littlewood prediction at the prime squares and then at every bound, so the heuristic implies the Hardy-Littlewood conjecture for twins. Numerically, below the square of 9973 there are 438,192 twin pairs against the heuristic's 410,353 (ratio 1.068).
+
+**What it adds:** ShareAsymptotics gives the twin share of the whole cycle; this node shows that carrying it to the primes below the next prime's square with Birdsey and Schay's single Mertens correction, e to the Euler constant over 2, lands exactly on the Hardy-Littlewood count for twins.
+
+**Key step:** The squeeze lemma `sandwich`: a growing count whose ratio to the prediction tends to 1 along the prime squares also does so at every bound, because neighbouring prime squares have ratio tending to 1 and every bound sits between two of them.
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- [J. S. Birdsey and G. Schay, A Sieve for Twin Primes, arXiv:1906.09220 (2019)](https://arxiv.org/abs/1906.09220) — the heuristic (their second method, Eq. 14) and its agreement with Hardy-Littlewood (Eq. 16)
+- [OEIS A005597, decimal expansion of the twin prime constant](https://oeis.org/A005597) — the twin-prime constant and Cohen's form of the conjectured twin count
+
+## Related nodes
+
+Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
+
+- [`HardyLittlewood`](HardyLittlewood.md) — the conjecture the heuristic implies, for the twin pattern
+- [`ShareAsymptotics`](ShareAsymptotics.md) — the twin share of the whole cycle, which the heuristic carries below the ceiling
+- [`CeilingOvershoot`](CeilingOvershoot.md) — the same Mertens factor for plain survivors below the ceiling
 
 ## History
 

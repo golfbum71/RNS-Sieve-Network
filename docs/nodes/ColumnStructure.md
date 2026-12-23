@@ -4,18 +4,7 @@
 
 **Status:** proved in Lean · **Diagram:** [Foundations: wheels, cycles and columns](../../GRAPH.md#foundations-wheels-cycles-and-columns)
 
-## Explanation
-
-A product of two numbers from the 6n-1 column lands in the 6n+1 column, and so on for all four combinations; each prime above 3 hits the 6n-1 column at exactly one position per cycle; every number in the 6n-1 column has a prime factor from that same column.
-
-**Key step:** minus_factor_aux: if all prime factors of a 6n−1 number were 6n+1 primes, their product would leave remainder 1 on division by 6, not 5.
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- [Modular arithmetic (Wikipedia)](https://en.wikipedia.org/wiki/Modular_arithmetic) — remainders multiply, which gives the four column products; the column form and the per-cycle hit position are the network's own
-- [Primality test (Wikipedia), simple methods](https://en.wikipedia.org/wiki/Primality_test) — the 6n-1 and 6n+1 columns as the only places primes above 3 can sit
+[Explanation](#explanation)
 
 ## Notation
 
@@ -165,6 +154,19 @@ def col_minus_composite_has_proper_minus_factor : Prop :=
 **Rests on:** [`Wheel6.prime_gt_three_is_candidate`](Wheel6.md#prime_gt_three_is_candidate)
 
 **Proof:** `RNS.ColumnStructure.col_minus_composite_has_proper_minus_factor_step` in [`RNSSolutions/ColumnStructure.lean`](../../RNSSolutions/ColumnStructure.lean); joined to its inputs in [`RNSSolutions/Assemble.lean`](../../RNSSolutions/Assemble.lean)
+
+## Explanation
+
+A product of two numbers from the 6n-1 column lands in the 6n+1 column, and so on for all four combinations; each prime above 3 hits the 6n-1 column at exactly one position per cycle; every number in the 6n-1 column has a prime factor from that same column.
+
+**Key step:** minus_factor_aux: if all prime factors of a 6n−1 number were 6n+1 primes, their product would leave remainder 1 on division by 6, not 5.
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- [Modular arithmetic (Wikipedia)](https://en.wikipedia.org/wiki/Modular_arithmetic) — remainders multiply, which gives the four column products; the column form and the per-cycle hit position are the network's own
+- [Primality test (Wikipedia), simple methods](https://en.wikipedia.org/wiki/Primality_test) — the 6n-1 and 6n+1 columns as the only places primes above 3 can sit
 
 ## Files
 

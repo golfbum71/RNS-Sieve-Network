@@ -4,26 +4,7 @@
 
 **Status:** proved in Lean · **Diagram:** [Survivor shares and analytic inputs](../../GRAPH.md#survivor-shares-and-analytic-inputs)
 
-## Explanation
-
-The numbers up to x whose prime factors are all wheels up to y. Rankin's bound: their count is at most x to a power alpha times the product over the wheels of one over one minus the wheel to the minus alpha, for any alpha between 0 and 1; at alpha = 1 that product is the reciprocal of the survivor share. A lower bound counts the products of the wheels directly, and a Buchstab-type identity removes the largest wheel. Ford Chapter 5. As proved, differs from the plan: the wheels may be any finite set of primes, not only all primes up to y. Rankin's bound holds for every positive alpha, not only alpha between 0 and 1. The lower bound is weaker than Ford's: it counts only products of distinct wheels, at most u of them where y to the u is at most x, whereas Ford counts products with repetition.
-
-**What it adds:** ShareBounds expands the reciprocal of the survivor share over the numbers built from the wheels (the alpha = 1 case); this node bounds how many such numbers lie below x, from above (Rankin) and below, and gives their recurrence.
-
-**Key step:** sum_le_prod: every number built from the wheels splits uniquely into a power of the new wheel times a number built from the old ones, so the sum of n^(−α) is at most the geometric series in p^(−α) times the old sum; that is the product formula.
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- [K. Ford, Sieve Methods Lecture Notes, Spring 2023](https://mail.ford126.web.illinois.edu/sieve2023.pdf) — Chapter 5, Theorem 5.1 (upper bound (5.4)) and its lower-bound argument
-
-## Related nodes
-
-Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
-
-- [`ShareBounds`](ShareBounds.md) — expands the reciprocal of the survivor share as a sum over the numbers built from the wheels, the alpha = 1 case
-- [`BuchstabIdentity`](BuchstabIdentity.md) — the same identity for survivors instead of smooth numbers
+[Explanation](#explanation)
 
 ## Notation
 
@@ -140,6 +121,27 @@ def smooth_buchstab : Prop :=
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.SmoothNumbers.smooth_buchstab_holds` in [`RNSSolutions/SmoothNumbers.lean`](../../RNSSolutions/SmoothNumbers.lean)
+
+## Explanation
+
+The numbers up to x whose prime factors are all wheels up to y. Rankin's bound: their count is at most x to a power alpha times the product over the wheels of one over one minus the wheel to the minus alpha, for any alpha between 0 and 1; at alpha = 1 that product is the reciprocal of the survivor share. A lower bound counts the products of the wheels directly, and a Buchstab-type identity removes the largest wheel. Ford Chapter 5. As proved, differs from the plan: the wheels may be any finite set of primes, not only all primes up to y. Rankin's bound holds for every positive alpha, not only alpha between 0 and 1. The lower bound is weaker than Ford's: it counts only products of distinct wheels, at most u of them where y to the u is at most x, whereas Ford counts products with repetition.
+
+**What it adds:** ShareBounds expands the reciprocal of the survivor share over the numbers built from the wheels (the alpha = 1 case); this node bounds how many such numbers lie below x, from above (Rankin) and below, and gives their recurrence.
+
+**Key step:** sum_le_prod: every number built from the wheels splits uniquely into a power of the new wheel times a number built from the old ones, so the sum of n^(−α) is at most the geometric series in p^(−α) times the old sum; that is the product formula.
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- [K. Ford, Sieve Methods Lecture Notes, Spring 2023](https://mail.ford126.web.illinois.edu/sieve2023.pdf) — Chapter 5, Theorem 5.1 (upper bound (5.4)) and its lower-bound argument
+
+## Related nodes
+
+Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
+
+- [`ShareBounds`](ShareBounds.md) — expands the reciprocal of the survivor share as a sum over the numbers built from the wheels, the alpha = 1 case
+- [`BuchstabIdentity`](BuchstabIdentity.md) — the same identity for survivors instead of smooth numbers
 
 ## History
 

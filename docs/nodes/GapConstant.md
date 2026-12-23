@@ -4,29 +4,7 @@
 
 **Status:** proved in Lean · **Diagram:** [Patterns, admissibility and the Hardy-Littlewood constants](../../GRAPH.md#patterns-admissibility-and-the-hardy-littlewood-constants)
 
-## Explanation
-
-For prime pairs a fixed even gap apart, the wheel-built correction constant equals the twin-prime constant times, for each odd prime dividing the gap, that prime minus one over that prime minus two. So a gap of six has exactly twice the twin constant: the wheel of size 3 blocks one position instead of two, because a gap divisible by 6 keeps both numbers in the same column. Classical (Hardy and Littlewood 1923); not yet in the network. As proved: matches the plan, plus one added claim, gap_constant_classical, giving the same result in terms of the classical twin constant.
-
-**What it adds:** TwinConstant covers the gap of two only; this gives every even gap.
-
-**Key step:** factor_gap: wheel by wheel, the factor for the gap equals the twin factor times the correction, because an odd wheel dividing the gap blocks one position instead of two; only finitely many wheels have a correction, so the infinite product splits.
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- [G. H. Hardy and J. E. Littlewood, Some problems of 'Partitio numerorum' III, Acta Math. 44 (1923), 1-70](https://doi.org/10.1007/BF02403921) — the singular series for prime pairs at a fixed gap
-- [K. Ford, Sieve Methods Lecture Notes, Spring 2023](https://mail.ford126.web.illinois.edu/sieve2023.pdf) — Section 1.8: the gap-six constant is twice the twin constant
-- [T. Tao, 254A Supplement 4: Probabilistic models and heuristics for the primes](https://terrytao.wordpress.com/2015/01/04/254a-supplement-4-probabilistic-models-and-heuristics-for-the-primes-optional/) — Exercise 12, the Goldbach constant
-- [OEIS A005597, decimal expansion of the twin prime constant](https://oeis.org/A005597) — comment giving the constant for prime pairs at any even gap as twice the twin prime constant times (p - 1)/(p - 2) for each odd prime p dividing the gap
-
-## Related nodes
-
-Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
-
-- [`GapTracks`](GapTracks.md) — the column fact behind the factor 2 at the wheel 3: a gap divisible by 6 stays in one column
-- [`ShareAsymptotics`](ShareAsymptotics.md) — the same constants appear as the limits of the pattern shares
+[Explanation](#explanation)
 
 ## Notation
 
@@ -183,6 +161,30 @@ def goldbach_constant : Prop :=
 **Rests on:** [`SingularSeries.factor_multipliable`](SingularSeries.md#factor_multipliable)
 
 **Proof:** `RNS.GapConstant.goldbach_constant_step` in [`RNSSolutions/GapConstant.lean`](../../RNSSolutions/GapConstant.lean)
+
+## Explanation
+
+For prime pairs a fixed even gap apart, the wheel-built correction constant equals the twin-prime constant times, for each odd prime dividing the gap, that prime minus one over that prime minus two. So a gap of six has exactly twice the twin constant: the wheel of size 3 blocks one position instead of two, because a gap divisible by 6 keeps both numbers in the same column. Classical (Hardy and Littlewood 1923); not yet in the network. As proved: matches the plan, plus one added claim, gap_constant_classical, giving the same result in terms of the classical twin constant.
+
+**What it adds:** TwinConstant covers the gap of two only; this gives every even gap.
+
+**Key step:** factor_gap: wheel by wheel, the factor for the gap equals the twin factor times the correction, because an odd wheel dividing the gap blocks one position instead of two; only finitely many wheels have a correction, so the infinite product splits.
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- [G. H. Hardy and J. E. Littlewood, Some problems of 'Partitio numerorum' III, Acta Math. 44 (1923), 1-70](https://doi.org/10.1007/BF02403921) — the singular series for prime pairs at a fixed gap
+- [K. Ford, Sieve Methods Lecture Notes, Spring 2023](https://mail.ford126.web.illinois.edu/sieve2023.pdf) — Section 1.8: the gap-six constant is twice the twin constant
+- [T. Tao, 254A Supplement 4: Probabilistic models and heuristics for the primes](https://terrytao.wordpress.com/2015/01/04/254a-supplement-4-probabilistic-models-and-heuristics-for-the-primes-optional/) — Exercise 12, the Goldbach constant
+- [OEIS A005597, decimal expansion of the twin prime constant](https://oeis.org/A005597) — comment giving the constant for prime pairs at any even gap as twice the twin prime constant times (p - 1)/(p - 2) for each odd prime p dividing the gap
+
+## Related nodes
+
+Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
+
+- [`GapTracks`](GapTracks.md) — the column fact behind the factor 2 at the wheel 3: a gap divisible by 6 stays in one column
+- [`ShareAsymptotics`](ShareAsymptotics.md) — the same constants appear as the limits of the pattern shares
 
 ## History
 

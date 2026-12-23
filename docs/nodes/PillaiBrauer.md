@@ -4,25 +4,7 @@
 
 **Status:** proved in Lean · **Diagram:** [Gaps between survivors and between primes](../../GRAPH.md#gaps-between-survivors-and-between-primes)
 
-## Explanation
-
-Among any 16 or fewer consecutive positive integers one is coprime to all the others (Pillai). From 17 on this fails, through the wheels up to 13. The run 2184 to 2200 has every member sharing one of the wheels 2, 3, 5, 7, 11, 13 with another member, and shifting it by any multiple of their combined cycle 30030 keeps that, so there are infinitely many such runs.
-
-**Key step:** coprime_of_good: two members of a run of at most 16 differ by at most 15, so any common prime is one of the wheels up to 13; a member is therefore free of the others when each of those wheels dividing it has no other multiple in the run, and that depends only on the start modulo 30030, which the kernel checks block by block.
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- [M. Waldschmidt, S. S. Pillai's work on consecutive integers (lecture notes, 2006)](https://webusers.imj-prg.fr/%7Emichel.waldschmidt/articles/pdf/Kumbakonam21122006.pdf) — states both halves and the run from 2184 with shifts by multiples of 30030
-- [Arithmetic Progressions in a Unique Factorization Domain (arXiv:1108.1267)](https://ar5iv.labs.arxiv.org/html/1108.1267) — history of Pillai's and Brauer's results and the arithmetic-progression form
-
-## Related nodes
-
-Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
-
-- [`CRT`](CRT.md) — shifting the run 2184-2200 by multiples of 30030 keeps every wheel position, which is what makes the runs repeat
-- [`GapCertificate`](GapCertificate.md) — works on the same cycle, the wheels up to 13
+[Explanation](#explanation)
 
 ## Claims
 
@@ -122,6 +104,26 @@ def pillai_witness_17_repeats : Prop :=
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.PillaiBrauer.pillai_witness_17_repeats_holds` in [`RNSSolutions/PillaiBrauer.lean`](../../RNSSolutions/PillaiBrauer.lean)
+
+## Explanation
+
+Among any 16 or fewer consecutive positive integers one is coprime to all the others (Pillai). From 17 on this fails, through the wheels up to 13. The run 2184 to 2200 has every member sharing one of the wheels 2, 3, 5, 7, 11, 13 with another member, and shifting it by any multiple of their combined cycle 30030 keeps that, so there are infinitely many such runs.
+
+**Key step:** coprime_of_good: two members of a run of at most 16 differ by at most 15, so any common prime is one of the wheels up to 13; a member is therefore free of the others when each of those wheels dividing it has no other multiple in the run, and that depends only on the start modulo 30030, which the kernel checks block by block.
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- [M. Waldschmidt, S. S. Pillai's work on consecutive integers (lecture notes, 2006)](https://webusers.imj-prg.fr/%7Emichel.waldschmidt/articles/pdf/Kumbakonam21122006.pdf) — states both halves and the run from 2184 with shifts by multiples of 30030
+- [Arithmetic Progressions in a Unique Factorization Domain (arXiv:1108.1267)](https://ar5iv.labs.arxiv.org/html/1108.1267) — history of Pillai's and Brauer's results and the arithmetic-progression form
+
+## Related nodes
+
+Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
+
+- [`CRT`](CRT.md) — shifting the run 2184-2200 by multiples of 30030 keeps every wheel position, which is what makes the runs repeat
+- [`GapCertificate`](GapCertificate.md) — works on the same cycle, the wheels up to 13
 
 ## History
 

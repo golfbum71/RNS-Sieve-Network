@@ -4,18 +4,7 @@
 
 **Status:** proved in Lean · **Diagram:** [Survivor shares and analytic inputs](../../GRAPH.md#survivor-shares-and-analytic-inputs)
 
-## Explanation
-
-The number of primes up to x is asymptotically x over log x. Proved in Lean in PrimeNumberTheoremAnd and copied here word for word as a named hypothesis (PNT+ builds on a different toolchain); the limit form used by other nodes is proved here from it.
-
-**Key step:** "Asymptotically equivalent" means the ratio tends to 1 (Mathlib's isEquivalent_iff_tendsto_one); the ratio is the claimed expression after one rearrangement of fractions.
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- [PrimeNumberTheoremAnd, the prime number theorem (Lean)](https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/blob/127b50e33f6033e2147921167a117af96d9ba4ea/PrimeNumberTheoremAnd/Consequences.lean#L900) — the outside Lean proof this node cites
-- [Prime number theorem (Wikipedia)](https://en.wikipedia.org/wiki/Prime_number_theorem) — the classical statement
+[Explanation](#explanation)
 
 ## Notation
 
@@ -77,6 +66,19 @@ def prime_number_theorem : Prop :=
 **Rests on:** [`PrimeNumberTheorem.pnt_equivalent`](PrimeNumberTheorem.md#pnt_equivalent)
 
 **Proof:** `RNS.PrimeNumberTheorem.prime_number_theorem_step` in [`RNSSolutions/PrimeNumberTheorem.lean`](../../RNSSolutions/PrimeNumberTheorem.lean)
+
+## Explanation
+
+The number of primes up to x is asymptotically x over log x. Proved in Lean in PrimeNumberTheoremAnd and copied here word for word as a named hypothesis (PNT+ builds on a different toolchain); the limit form used by other nodes is proved here from it.
+
+**Key step:** "Asymptotically equivalent" means the ratio tends to 1 (Mathlib's isEquivalent_iff_tendsto_one); the ratio is the claimed expression after one rearrangement of fractions.
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- [PrimeNumberTheoremAnd, the prime number theorem (Lean)](https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/blob/127b50e33f6033e2147921167a117af96d9ba4ea/PrimeNumberTheoremAnd/Consequences.lean#L900) — the outside Lean proof this node cites
+- [Prime number theorem (Wikipedia)](https://en.wikipedia.org/wiki/Prime_number_theorem) — the classical statement
 
 ## History
 

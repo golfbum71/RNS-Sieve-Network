@@ -4,23 +4,7 @@
 
 **Status:** cited from a published paper; not proved in Lean · **Diagram:** [Gaps between survivors and between primes](../../GRAPH.md#gaps-between-survivors-and-between-primes)
 
-## Explanation
-
-Between every two consecutive squares there is a number with at most four prime factors, counted with repetition. This is a proven, published weakening of Legendre's conjecture, which asks for a prime there.
-
-**Key step:** Cited from Dudek and Johnston; recorded as a statement with its source, not proved in Lean here.
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- Adrian W. Dudek, Daniel R. Johnston, [Almost primes between all squares](https://arxiv.org/abs/2501.18048) — Theorem 1.2, cited (not proved in Lean)
-
-## Related nodes
-
-Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
-
-- [`GapConjectures`](GapConjectures.md) — states Legendre's conjecture (a prime between consecutive squares); this node is its proven near-prime weakening
+[Explanation](#explanation)
 
 ## Notation
 
@@ -62,6 +46,24 @@ def dudek_johnston_statement : Prop :=
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Justification:** cited — Dudek and Johnston, Almost primes between all squares, arXiv:2501.18048 (2025), Theorem 1.2. Not proved in Lean.
+
+## Explanation
+
+Between every two consecutive squares there is a number with at most four prime factors, counted with repetition. This is a proven, published weakening of Legendre's conjecture, which asks for a prime there.
+
+**Key step:** Cited from Dudek and Johnston; recorded as a statement with its source, not proved in Lean here.
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- Adrian W. Dudek, Daniel R. Johnston, [Almost primes between all squares](https://arxiv.org/abs/2501.18048) — Theorem 1.2, cited (not proved in Lean)
+
+## Related nodes
+
+Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
+
+- [`GapConjectures`](GapConjectures.md) — states Legendre's conjecture (a prime between consecutive squares); this node is its proven near-prime weakening
 
 ## Files
 

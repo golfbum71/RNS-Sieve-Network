@@ -4,19 +4,7 @@
 
 **Status:** proved in Lean · **Diagram:** [Sieve methods: Brun, Hooley, Selberg](../../GRAPH.md#sieve-methods-brun-hooley-selberg)
 
-## Explanation
-
-The twin survivors of prime wheels up to N are at most N times (the product of one minus each wheel's twin share, plus the sum over the sets of one more wheel than the stopping point of the products of their twin shares), plus the total number of twin roots over the sets used. Twin prime pairs up to N are at most L plus the twin survivors of the wheels below L.
-
-**What it adds:** Joins Brun stages 1 to 3 into one upper bound for the twin survivors with every error term explicit, and links twin primes to twin survivors; stage 4 of Brun's theorem.
-
-**Key step:** twin_sifted_bound_step: Brun's truncated count (stopping at an even number of wheels) is an upper bound; each of its terms is N times the twin share plus an error of at most the number of twin roots, and the truncated product differs from the full product by the truncation error.
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- [Brun sieve (Wikipedia)](https://en.wikipedia.org/wiki/Brun_sieve)
+[Explanation](#explanation)
 
 ## Notation
 
@@ -108,6 +96,20 @@ def twin_count_le_sifted : Prop :=
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.BrunTwinBound.twin_count_le_sifted_holds` in [`RNSSolutions/BrunTwinBound.lean`](../../RNSSolutions/BrunTwinBound.lean)
+
+## Explanation
+
+The twin survivors of prime wheels up to N are at most N times (the product of one minus each wheel's twin share, plus the sum over the sets of one more wheel than the stopping point of the products of their twin shares), plus the total number of twin roots over the sets used. Twin prime pairs up to N are at most L plus the twin survivors of the wheels below L.
+
+**What it adds:** Joins Brun stages 1 to 3 into one upper bound for the twin survivors with every error term explicit, and links twin primes to twin survivors; stage 4 of Brun's theorem.
+
+**Key step:** twin_sifted_bound_step: Brun's truncated count (stopping at an even number of wheels) is an upper bound; each of its terms is N times the twin share plus an error of at most the number of twin roots, and the truncated product differs from the full product by the truncation error.
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- [Brun sieve (Wikipedia)](https://en.wikipedia.org/wiki/Brun_sieve)
 
 ## History
 

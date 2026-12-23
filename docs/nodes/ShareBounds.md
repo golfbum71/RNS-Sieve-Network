@@ -4,18 +4,7 @@
 
 **Status:** proved in Lean · **Diagram:** [Survivor shares and analytic inputs](../../GRAPH.md#survivor-shares-and-analytic-inputs)
 
-## Explanation
-
-With the wheels below a bound, the surviving share of the cycle is at most one over the logarithm of the bound, and the twin share is at most twice the square of that. Checked numerically beforehand for wheels up to 200,000; the share times the logarithm approaches 0.5615, the constant in MertensThird.
-
-**Key step:** harmonic_le_prod: every number up to N factors into primes up to N, so 1 + 1/2 + ... + 1/N is at most the product over those primes of (1 + 1/q + 1/q² + ...) = q/(q − 1); and the harmonic sum is at least log N.
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- [Mertens' theorems (Wikipedia)](https://en.wikipedia.org/wiki/Mertens%27_theorems) — Mertens' third theorem gives the limit 0.5615 that the survivor share times the logarithm approaches
-- [J. B. Rosser and L. Schoenfeld, Approximate formulas for some functions of prime numbers, Illinois J. Math. 6 (1962), 64-94](https://projecteuclid.org/download/pdf_1/euclid.ijm/1255631807) — a sharper explicit bound of the same kind, proved analytically; this node's bound is weaker and proved directly
+[Explanation](#explanation)
 
 ## Notation
 
@@ -103,6 +92,19 @@ def twin_share_le_two_inv_log_sq : Prop :=
 **Rests on:** [`SurvivorCount.twin_survivor_count`](SurvivorCount.md#twin_survivor_count), [`SurvivorCount.general_survivor_count`](SurvivorCount.md#general_survivor_count)
 
 **Proof:** `RNS.ShareBounds.twin_share_le_two_inv_log_sq_step` in [`RNSSolutions/ShareBounds.lean`](../../RNSSolutions/ShareBounds.lean); joined to its inputs in [`RNSSolutions/Assemble.lean`](../../RNSSolutions/Assemble.lean)
+
+## Explanation
+
+With the wheels below a bound, the surviving share of the cycle is at most one over the logarithm of the bound, and the twin share is at most twice the square of that. Checked numerically beforehand for wheels up to 200,000; the share times the logarithm approaches 0.5615, the constant in MertensThird.
+
+**Key step:** harmonic_le_prod: every number up to N factors into primes up to N, so 1 + 1/2 + ... + 1/N is at most the product over those primes of (1 + 1/q + 1/q² + ...) = q/(q − 1); and the harmonic sum is at least log N.
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- [Mertens' theorems (Wikipedia)](https://en.wikipedia.org/wiki/Mertens%27_theorems) — Mertens' third theorem gives the limit 0.5615 that the survivor share times the logarithm approaches
+- [J. B. Rosser and L. Schoenfeld, Approximate formulas for some functions of prime numbers, Illinois J. Math. 6 (1962), 64-94](https://projecteuclid.org/download/pdf_1/euclid.ijm/1255631807) — a sharper explicit bound of the same kind, proved analytically; this node's bound is weaker and proved directly
 
 ## History
 

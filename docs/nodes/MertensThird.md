@@ -4,25 +4,7 @@
 
 **Status:** proved in Lean · **Diagram:** [Survivor shares and analytic inputs](../../GRAPH.md#survivor-shares-and-analytic-inputs)
 
-## Explanation
-
-The survivor share after the wheels up to x (the product over the primes up to x of one minus one over the prime) is e to the minus Euler's constant over log x, times e to a remainder that is at most a constant over log x. The remainder bound is proved in Lean in PrimeNumberTheoremAnd (no sorry) and copied here word for word as a named hypothesis; the identity and the limit form used by other nodes are proved here.
-
-**Key step:** product_identity_holds: the survivor share is a product of (1 − 1/p), which is e to the sum of log(1 − 1/p); PNT+ defines the leftover term so that this exponential is exactly the claimed expression.
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- [PrimeNumberTheoremAnd, Mertens' third theorem (Lean)](https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/blob/127b50e33f6033e2147921167a117af96d9ba4ea/PrimeNumberTheoremAnd/IEANTN/Mertens.lean#L2379) — the outside Lean proof this node cites
-- [PNT+ blueprint, explicit chapter (Mertens' theorems, after Goldmakher)](https://alexkontorovich.github.io/PrimeNumberTheoremAnd/blueprint/explicit-chapter.html) — Theorems 7.1.6 to 7.1.8, the definition, identity and bound used here
-- [Mertens' theorems (Wikipedia)](https://en.wikipedia.org/wiki/Mertens%27_theorems) — the classical statement
-
-## Related nodes
-
-Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
-
-- [`ShareBounds`](ShareBounds.md) — the elementary bound on the same share (at most one over the logarithm), proved here
+[Explanation](#explanation)
 
 ## Notation
 
@@ -144,6 +126,26 @@ def mertens_third : Prop :=
 **Rests on:** [`MertensThird.mertens_third_remainder`](MertensThird.md#mertens_third_remainder), [`MertensThird.product_identity`](MertensThird.md#product_identity)
 
 **Proof:** `RNS.MertensThird.mertens_third_step` in [`RNSSolutions/MertensThird.lean`](../../RNSSolutions/MertensThird.lean)
+
+## Explanation
+
+The survivor share after the wheels up to x (the product over the primes up to x of one minus one over the prime) is e to the minus Euler's constant over log x, times e to a remainder that is at most a constant over log x. The remainder bound is proved in Lean in PrimeNumberTheoremAnd (no sorry) and copied here word for word as a named hypothesis; the identity and the limit form used by other nodes are proved here.
+
+**Key step:** product_identity_holds: the survivor share is a product of (1 − 1/p), which is e to the sum of log(1 − 1/p); PNT+ defines the leftover term so that this exponential is exactly the claimed expression.
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- [PrimeNumberTheoremAnd, Mertens' third theorem (Lean)](https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/blob/127b50e33f6033e2147921167a117af96d9ba4ea/PrimeNumberTheoremAnd/IEANTN/Mertens.lean#L2379) — the outside Lean proof this node cites
+- [PNT+ blueprint, explicit chapter (Mertens' theorems, after Goldmakher)](https://alexkontorovich.github.io/PrimeNumberTheoremAnd/blueprint/explicit-chapter.html) — Theorems 7.1.6 to 7.1.8, the definition, identity and bound used here
+- [Mertens' theorems (Wikipedia)](https://en.wikipedia.org/wiki/Mertens%27_theorems) — the classical statement
+
+## Related nodes
+
+Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
+
+- [`ShareBounds`](ShareBounds.md) — the elementary bound on the same share (at most one over the logarithm), proved here
 
 ## History
 

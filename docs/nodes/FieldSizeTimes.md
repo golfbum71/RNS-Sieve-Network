@@ -4,25 +4,7 @@
 
 **Status:** proved in Lean · **Diagram:** [The Lonely Runner: pile-ups, shifts and residue sieves](../../GRAPH.md#the-lonely-runner-pile-ups-shifts-and-residue-sieves)
 
-## Explanation
-
-With the number of runners as the denominator, the track is cut into that many equal parts, and one part is exactly the loneliness distance. So at such a time a runner is far enough exactly when it is not at the start (field_size_far_iff), and the runner standing still is lonely exactly when no speed times the numerator is a multiple of the number of runners (field_size_lonely_iff). When the number of runners is prime, the consecutive speeds 1 up to one less than it are lonely at such a time exactly when the numerator is not a multiple of the number of runners (consecutive_prime_field): the tight cases, one runner per fence post. The easy half of Sungkawichai and Trakulthongchai's Remark 3.2, the reason their method needs a prime number of runners. Not proved here: that these are the only lonely times of the consecutive speeds, and their polynomial method over the remainders for a prime (Proposition 4.1).
-
-**Key step:** field_size_far_iff_holds: with N parts, "far" means at least one part away on both sides, and any point other than the start is at least one whole part away from it.
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- [T. Sungkawichai and T. Trakulthongchai, Eleven, twelve, and thirteen lonely runners, arXiv 2604.23906](https://arxiv.org/abs/2604.23906) — Remark 3.2 (easy half proved here); Proposition 4.1 not proved
-- [L. Goddyn and E. B. Wong, Tight instances of the lonely runner, Integers 6 (2006) A38](https://www.sfu.ca/~goddyn/Papers/063tight_lonely_runner.tex.txt) — the consecutive speeds are the basic tight instance
-
-## Related nodes
-
-Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
-
-- [`SmallDivisorPulse`](SmallDivisorPulse.md) — the same kind of time, one over a number; here the number is the number of runners
-- [`JacobsthalTightness`](JacobsthalTightness.md) — which speed sets are tight, and why that waits on Jacobsthal's problem
+[Explanation](#explanation)
 
 ## Notation
 
@@ -140,6 +122,26 @@ def consecutive_prime_field : Prop :=
 **Rests on:** [`FieldSizeTimes.field_size_lonely_iff`](FieldSizeTimes.md#field_size_lonely_iff)
 
 **Proof:** `RNS.FieldSizeTimes.consecutive_prime_field_step` in [`RNSSolutions/FieldSizeTimes.lean`](../../RNSSolutions/FieldSizeTimes.lean)
+
+## Explanation
+
+With the number of runners as the denominator, the track is cut into that many equal parts, and one part is exactly the loneliness distance. So at such a time a runner is far enough exactly when it is not at the start (field_size_far_iff), and the runner standing still is lonely exactly when no speed times the numerator is a multiple of the number of runners (field_size_lonely_iff). When the number of runners is prime, the consecutive speeds 1 up to one less than it are lonely at such a time exactly when the numerator is not a multiple of the number of runners (consecutive_prime_field): the tight cases, one runner per fence post. The easy half of Sungkawichai and Trakulthongchai's Remark 3.2, the reason their method needs a prime number of runners. Not proved here: that these are the only lonely times of the consecutive speeds, and their polynomial method over the remainders for a prime (Proposition 4.1).
+
+**Key step:** field_size_far_iff_holds: with N parts, "far" means at least one part away on both sides, and any point other than the start is at least one whole part away from it.
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- [T. Sungkawichai and T. Trakulthongchai, Eleven, twelve, and thirteen lonely runners, arXiv 2604.23906](https://arxiv.org/abs/2604.23906) — Remark 3.2 (easy half proved here); Proposition 4.1 not proved
+- [L. Goddyn and E. B. Wong, Tight instances of the lonely runner, Integers 6 (2006) A38](https://www.sfu.ca/~goddyn/Papers/063tight_lonely_runner.tex.txt) — the consecutive speeds are the basic tight instance
+
+## Related nodes
+
+Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
+
+- [`SmallDivisorPulse`](SmallDivisorPulse.md) — the same kind of time, one over a number; here the number is the number of runners
+- [`JacobsthalTightness`](JacobsthalTightness.md) — which speed sets are tight, and why that waits on Jacobsthal's problem
 
 ## History
 

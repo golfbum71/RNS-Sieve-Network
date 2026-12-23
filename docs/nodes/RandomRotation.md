@@ -4,28 +4,7 @@
 
 **Status:** proved in Lean · **Diagram:** [Foundations: wheels, cycles and columns](../../GRAPH.md#foundations-wheels-cycles-and-columns)
 
-## Explanation
-
-Turn each wheel to a position chosen uniformly at random, independently. The chance that every member of a given finite set of positions survives equals the product over the wheels of one minus the number of distinct positions the set occupies on that wheel over the wheel size: exactly the pattern's survivor share. By the Chinese Remainder Theorem each choice of rotations is a shift of the whole cycle, so this is a count of shifts. The random-sieve model of Banks, Ford and Tao and the starting point of the large-gap construction (Ford Lemma 8.4). As proved: matches the plan; the survival share is stated for the wheels below the limit, as the share of the cycle surviving the pattern.
-
-**What it adds:** SurvivorCount counts the surviving positions of the cycle; this node reads that count as a probability: each setting of the wheels is one shift of the cycle (CRT), so the survival chance under random rotations is the pattern's survivor share.
-
-**Key step:** The survivor count multiplies over the wheels (SurvivorCount), so dividing by the cycle length, which also multiplies, gives a product of per-wheel shares.
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- [K. Ford, Sieve Methods Lecture Notes, Spring 2023](https://mail.ford126.web.illinois.edu/sieve2023.pdf) — Lemma 8.4
-- [W. Banks, K. Ford and T. Tao, Large prime gaps and probabilistic models, Invent. Math. 233 (2023)](https://arxiv.org/abs/1908.08613) — the model: survivors of a random residue class per prime
-- [T. Tao, 254A Supplement 4: Probabilistic models and heuristics for the primes](https://terrytao.wordpress.com/2015/01/04/254a-supplement-4-probabilistic-models-and-heuristics-for-the-primes-optional/) — Model 10, the modified Cramér model with the small primes sieved
-
-## Related nodes
-
-Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
-
-- [`BlockingRuns`](BlockingRuns.md) — a setting of the wheels is a shift of the cycle; blocked runs are the worst rotations
-- [`PolyaCutoff`](PolyaCutoff.md) — the Banks-Ford-Tao model sifts at Polya's cutoff
+[Explanation](#explanation)
 
 ## Notation
 
@@ -117,6 +96,29 @@ def random_rotation_survival : Prop :=
 **Rests on:** [`SurvivorCount.general_survivor_count`](SurvivorCount.md#general_survivor_count)
 
 **Proof:** `RNS.RandomRotation.random_rotation_survival_step` in [`RNSSolutions/RandomRotation.lean`](../../RNSSolutions/RandomRotation.lean)
+
+## Explanation
+
+Turn each wheel to a position chosen uniformly at random, independently. The chance that every member of a given finite set of positions survives equals the product over the wheels of one minus the number of distinct positions the set occupies on that wheel over the wheel size: exactly the pattern's survivor share. By the Chinese Remainder Theorem each choice of rotations is a shift of the whole cycle, so this is a count of shifts. The random-sieve model of Banks, Ford and Tao and the starting point of the large-gap construction (Ford Lemma 8.4). As proved: matches the plan; the survival share is stated for the wheels below the limit, as the share of the cycle surviving the pattern.
+
+**What it adds:** SurvivorCount counts the surviving positions of the cycle; this node reads that count as a probability: each setting of the wheels is one shift of the cycle (CRT), so the survival chance under random rotations is the pattern's survivor share.
+
+**Key step:** The survivor count multiplies over the wheels (SurvivorCount), so dividing by the cycle length, which also multiplies, gives a product of per-wheel shares.
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- [K. Ford, Sieve Methods Lecture Notes, Spring 2023](https://mail.ford126.web.illinois.edu/sieve2023.pdf) — Lemma 8.4
+- [W. Banks, K. Ford and T. Tao, Large prime gaps and probabilistic models, Invent. Math. 233 (2023)](https://arxiv.org/abs/1908.08613) — the model: survivors of a random residue class per prime
+- [T. Tao, 254A Supplement 4: Probabilistic models and heuristics for the primes](https://terrytao.wordpress.com/2015/01/04/254a-supplement-4-probabilistic-models-and-heuristics-for-the-primes-optional/) — Model 10, the modified Cramér model with the small primes sieved
+
+## Related nodes
+
+Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
+
+- [`BlockingRuns`](BlockingRuns.md) — a setting of the wheels is a shift of the cycle; blocked runs are the worst rotations
+- [`PolyaCutoff`](PolyaCutoff.md) — the Banks-Ford-Tao model sifts at Polya's cutoff
 
 ## History
 

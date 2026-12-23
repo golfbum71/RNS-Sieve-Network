@@ -4,30 +4,7 @@
 
 **Status:** cited from a published paper; not proved in Lean · **Diagram:** [Gaps between survivors and between primes](../../GRAPH.md#gaps-between-survivors-and-between-primes)
 
-## Explanation
-
-For any k prime wheels, every stretch of two to the k consecutive numbers contains a survivor; so the largest survivor gap is at most two to the number of wheels. Kanold's explicit bound on Jacobsthal's function, cited. Weaker than JacobsthalQuadratic for many wheels, but with no hidden constant, so it can be evaluated for any concrete set of frozen wheels. Kanold's proof splits into cases by the size of the wheels and uses Rosser's explicit prime estimates for the large ones; its one wheel-native step is proved here: a progression whose step no wheel divides behaves like a stretch of consecutive numbers, and adding a prime wheel to a set whose survivors come at least once in every stretch of a given length makes them come at least once in every stretch of the new wheel times (that length minus 1), plus 2.
-
-**What it adds:** Adds the proved add-a-wheel step (Kanold's Lemma 4, prime case) beside the cited bound; with the wheel 2 it says adding 2 to odd wheels at most doubles the largest survivor gap plus one.
-
-**Key step:** progression_holds_survivor_holds: multiplying by the inverse of the spacing on the cycle turns an evenly spaced run into an ordinary run of consecutive numbers without changing which terms the wheels divide.
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- [H.-J. Kanold, An upper bound for Jacobsthal's function (attempted English translation of the 1967 paper)](https://allaboutprimes.blogspot.com) — Lemma 4 (product bound), whose prime case add_wheel_stretch proves; the case split of Theorem 4 that the cited bound rests on
-- [H.-J. Kanold, Über eine zahlentheoretische Funktion von Jacobsthal, Math. Ann. 170 (1967), 314-326](https://doi.org/10.1007/BF01350607) — the bound, cited
-- [F. Costello and P. Watts, A short note on Jacobsthal's function (arXiv:1306.1064)](https://arxiv.org/abs/1306.1064) — quotes Kanold's bound and compares it with Stevens' and Iwaniec's
-
-## Related nodes
-
-Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
-
-- [`BlockingRuns`](BlockingRuns.md) — the largest survivor gap that this node bounds by two to the number of wheels
-- [`JacobsthalQuadratic`](JacobsthalQuadratic.md) — a much sharper bound for many wheels, but with a constant that cannot be evaluated
-- [`GapCertificate`](GapCertificate.md) — the exact gaps for the wheels up to 13 (largest 22, against Kanold's 64)
-- [`JacobsthalTightness`](JacobsthalTightness.md) — Jacobsthal's problem decides which lonely-runner speed sets are tight
+[Explanation](#explanation)
 
 ## Notation
 
@@ -135,6 +112,31 @@ def add_wheel_stretch : Prop :=
 **Rests on:** [`KanoldBound.progression_holds_survivor`](KanoldBound.md#progression_holds_survivor)
 
 **Proof:** `RNS.KanoldBound.add_wheel_stretch_step` in [`RNSSolutions/KanoldBound.lean`](../../RNSSolutions/KanoldBound.lean)
+
+## Explanation
+
+For any k prime wheels, every stretch of two to the k consecutive numbers contains a survivor; so the largest survivor gap is at most two to the number of wheels. Kanold's explicit bound on Jacobsthal's function, cited. Weaker than JacobsthalQuadratic for many wheels, but with no hidden constant, so it can be evaluated for any concrete set of frozen wheels. Kanold's proof splits into cases by the size of the wheels and uses Rosser's explicit prime estimates for the large ones; its one wheel-native step is proved here: a progression whose step no wheel divides behaves like a stretch of consecutive numbers, and adding a prime wheel to a set whose survivors come at least once in every stretch of a given length makes them come at least once in every stretch of the new wheel times (that length minus 1), plus 2.
+
+**What it adds:** Adds the proved add-a-wheel step (Kanold's Lemma 4, prime case) beside the cited bound; with the wheel 2 it says adding 2 to odd wheels at most doubles the largest survivor gap plus one.
+
+**Key step:** progression_holds_survivor_holds: multiplying by the inverse of the spacing on the cycle turns an evenly spaced run into an ordinary run of consecutive numbers without changing which terms the wheels divide.
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- [H.-J. Kanold, An upper bound for Jacobsthal's function (attempted English translation of the 1967 paper)](https://allaboutprimes.blogspot.com) — Lemma 4 (product bound), whose prime case add_wheel_stretch proves; the case split of Theorem 4 that the cited bound rests on
+- [H.-J. Kanold, Über eine zahlentheoretische Funktion von Jacobsthal, Math. Ann. 170 (1967), 314-326](https://doi.org/10.1007/BF01350607) — the bound, cited
+- [F. Costello and P. Watts, A short note on Jacobsthal's function (arXiv:1306.1064)](https://arxiv.org/abs/1306.1064) — quotes Kanold's bound and compares it with Stevens' and Iwaniec's
+
+## Related nodes
+
+Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
+
+- [`BlockingRuns`](BlockingRuns.md) — the largest survivor gap that this node bounds by two to the number of wheels
+- [`JacobsthalQuadratic`](JacobsthalQuadratic.md) — a much sharper bound for many wheels, but with a constant that cannot be evaluated
+- [`GapCertificate`](GapCertificate.md) — the exact gaps for the wheels up to 13 (largest 22, against Kanold's 64)
+- [`JacobsthalTightness`](JacobsthalTightness.md) — Jacobsthal's problem decides which lonely-runner speed sets are tight
 
 ## History
 

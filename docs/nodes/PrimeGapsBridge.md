@@ -4,25 +4,7 @@
 
 **Status:** proved in Lean · **Diagram:** [Patterns, admissibility and the Hardy-Littlewood constants](../../GRAPH.md#patterns-admissibility-and-the-hardy-littlewood-constants)
 
-## Explanation
-
-The network's admissibility (fewer occupied positions than the wheel size, at every wheel) is the same as PrimeGapsLib's (some residue class missed, at every prime). So PrimeGapsLib's Lean results on admissible sets, including infinitely many prime gaps of at most 246 assuming Bombieri-Vinogradov, apply to the network's admissible patterns unchanged.
-
-**Key step:** w_lt_iff: covering fewer than all of a wheel's positions is the same as missing some position below the wheel size.
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- [Axiom Math, PrimeGapsLib, Finset.Admissible (PrimeGapsTheory/NumberTheory/Admissible.lean, line 40)](https://github.com/AxiomMath/PrimeGapsLib/blob/1faa7b1/PrimeGapsTheory/NumberTheory/Admissible.lean#L40) — the definition, copied word for word and shown equal to is_admissible
-- [Lean formalization of bounded gaps between primes (Chen, Hariharan, Lau, Mehta, Swaminathan, Thorner, Xie; blueprint)](https://primegaps.axiommath.ai/blueprint.pdf) — the results this bridge makes available to the network
-
-## Related nodes
-
-Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
-
-- [`Admissibility`](Admissibility.md) — the network's admissibility, here shown equal to PrimeGapsLib's
-- [`HardyLittlewood`](HardyLittlewood.md) — the conjecture whose admissible patterns PrimeGapsLib's conditional gap results address
+[Explanation](#explanation)
 
 ## Notation
 
@@ -68,6 +50,26 @@ def admissible_iff_primegaps : Prop :=
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.PrimeGapsBridge.admissible_iff_primegaps_holds` in [`RNSSolutions/PrimeGapsBridge.lean`](../../RNSSolutions/PrimeGapsBridge.lean)
+
+## Explanation
+
+The network's admissibility (fewer occupied positions than the wheel size, at every wheel) is the same as PrimeGapsLib's (some residue class missed, at every prime). So PrimeGapsLib's Lean results on admissible sets, including infinitely many prime gaps of at most 246 assuming Bombieri-Vinogradov, apply to the network's admissible patterns unchanged.
+
+**Key step:** w_lt_iff: covering fewer than all of a wheel's positions is the same as missing some position below the wheel size.
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- [Axiom Math, PrimeGapsLib, Finset.Admissible (PrimeGapsTheory/NumberTheory/Admissible.lean, line 40)](https://github.com/AxiomMath/PrimeGapsLib/blob/1faa7b1/PrimeGapsTheory/NumberTheory/Admissible.lean#L40) — the definition, copied word for word and shown equal to is_admissible
+- [Lean formalization of bounded gaps between primes (Chen, Hariharan, Lau, Mehta, Swaminathan, Thorner, Xie; blueprint)](https://primegaps.axiommath.ai/blueprint.pdf) — the results this bridge makes available to the network
+
+## Related nodes
+
+Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
+
+- [`Admissibility`](Admissibility.md) — the network's admissibility, here shown equal to PrimeGapsLib's
+- [`HardyLittlewood`](HardyLittlewood.md) — the conjecture whose admissible patterns PrimeGapsLib's conditional gap results address
 
 ## History
 

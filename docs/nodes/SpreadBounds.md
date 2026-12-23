@@ -4,17 +4,7 @@
 
 **Status:** proved in Lean · **Diagram:** [How survivors spread across the cycle](../../GRAPH.md#how-survivors-spread-across-the-cycle)
 
-## Explanation
-
-Any two stretches of the same length hold survivor counts differing by at most two to the number of wheels. With wheels 2 and 3 frozen, the two columns' survivor counts up to any point differ by at most two to the number of remaining wheels. Both checked numerically beforehand (4,761 cases; the column imbalance reaches 18 at the wheels up to 23, against a bound of 128).
-
-**Key step:** window_bounds: a stretch of fixed length holds either the rounded-down share of multiples of a number or one more, so each term of Legendre's alternating sum moves by at most 1, and there are 2^(number of wheels) terms.
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- [D. H. Lehmer, The distribution of totatives, Canad. J. Math. 7 (1955), 347-357](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/A1B6054448396406512E4ECE51DC6ADD/S0008414X00030467a.pdf/distribution_of_totatives.pdf) — Theorems 9 and 10, the interval form
+[Explanation](#explanation)
 
 ## Notation
 
@@ -104,6 +94,18 @@ def column_imbalance_bound : Prop :=
 **Rests on:** [`Sawtooth.column_legendre_count`](Sawtooth.md#column_legendre_count)
 
 **Proof:** `RNS.SpreadBounds.column_imbalance_bound_step` in [`RNSSolutions/SpreadBounds.lean`](../../RNSSolutions/SpreadBounds.lean); joined to its inputs in [`RNSSolutions/Assemble.lean`](../../RNSSolutions/Assemble.lean)
+
+## Explanation
+
+Any two stretches of the same length hold survivor counts differing by at most two to the number of wheels. With wheels 2 and 3 frozen, the two columns' survivor counts up to any point differ by at most two to the number of remaining wheels. Both checked numerically beforehand (4,761 cases; the column imbalance reaches 18 at the wheels up to 23, against a bound of 128).
+
+**Key step:** window_bounds: a stretch of fixed length holds either the rounded-down share of multiples of a number or one more, so each term of Legendre's alternating sum moves by at most 1, and there are 2^(number of wheels) terms.
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- [D. H. Lehmer, The distribution of totatives, Canad. J. Math. 7 (1955), 347-357](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/A1B6054448396406512E4ECE51DC6ADD/S0008414X00030467a.pdf/distribution_of_totatives.pdf) — Theorems 9 and 10, the interval form
 
 ## History
 

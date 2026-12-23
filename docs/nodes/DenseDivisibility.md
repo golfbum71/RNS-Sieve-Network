@@ -4,27 +4,7 @@
 
 **Status:** proved in Lean · **Diagram:** [Primes in the columns of large cycles: level of distribution and Elliott-Halberstam](../../GRAPH.md#primes-in-the-columns-of-large-cycles-level-of-distribution-and-elliott-halberstam)
 
-## Explanation
-
-Take a cycle that is a product of distinct wheels, all at most a bound. For any target size from 1 up to the cycle, the cycle has a factor between the target divided by the bound and the target itself, so it can be split into two factors of almost any sizes wanted. Polymath named this property dense divisibility; it is why cycles built only from small wheels (smooth widths) get past the square-root level of distribution in Zhang's method when general widths do not. Proof: bring the wheels in one at a time; each one grows the product by at most the bound, so some partial product lands in every such range, whatever order the wheels come in. Pure wheel arithmetic, no analytic input.
-
-**What it adds:** First node of the distribution family with Lean: the wheel-arithmetic fact that SmoothLevel's cited results (Zhang, Polymath, Stadlmann) rely on.
-
-**Key step:** densely_divisible_of_le: add the wheels one at a time; when the target is above the old product, the old product itself is a factor within a factor of the bound, since the new wheel is at most the bound.
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- [D. H. J. Polymath, New equidistribution estimates of Zhang type, Algebra & Number Theory 8 (2014), arXiv 1402.0811](https://arxiv.org/abs/1402.0811) — defines dense divisibility and proves that smooth squarefree cycles have it; the statement this node proves
-- [Y. Zhang, Bounded gaps between primes, Ann. of Math. 179 (2014), 1121-1174](https://doi.org/10.4007/annals.2014.179.3.7) — the original use of smooth widths and their factorisations to pass the square-root level
-
-## Related nodes
-
-Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
-
-- [`SmoothNumbers`](SmoothNumbers.md) — numbers built only from the wheels; this node is about how a squarefree one factors
-- [`CRT`](CRT.md) — a factorisation of the cycle is a splitting of the wheels, and the Chinese Remainder Theorem splits each column the same way
+[Explanation](#explanation)
 
 ## Notation
 
@@ -107,6 +87,28 @@ def densely_divisible_factor : Prop :=
 **Rests on:** [`DenseDivisibility.smooth_densely_divisible`](DenseDivisibility.md#smooth_densely_divisible)
 
 **Proof:** `RNS.DenseDivisibility.densely_divisible_factor_step` in [`RNSSolutions/DenseDivisibility.lean`](../../RNSSolutions/DenseDivisibility.lean)
+
+## Explanation
+
+Take a cycle that is a product of distinct wheels, all at most a bound. For any target size from 1 up to the cycle, the cycle has a factor between the target divided by the bound and the target itself, so it can be split into two factors of almost any sizes wanted. Polymath named this property dense divisibility; it is why cycles built only from small wheels (smooth widths) get past the square-root level of distribution in Zhang's method when general widths do not. Proof: bring the wheels in one at a time; each one grows the product by at most the bound, so some partial product lands in every such range, whatever order the wheels come in. Pure wheel arithmetic, no analytic input.
+
+**What it adds:** First node of the distribution family with Lean: the wheel-arithmetic fact that SmoothLevel's cited results (Zhang, Polymath, Stadlmann) rely on.
+
+**Key step:** densely_divisible_of_le: add the wheels one at a time; when the target is above the old product, the old product itself is a factor within a factor of the bound, since the new wheel is at most the bound.
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- [D. H. J. Polymath, New equidistribution estimates of Zhang type, Algebra & Number Theory 8 (2014), arXiv 1402.0811](https://arxiv.org/abs/1402.0811) — defines dense divisibility and proves that smooth squarefree cycles have it; the statement this node proves
+- [Y. Zhang, Bounded gaps between primes, Ann. of Math. 179 (2014), 1121-1174](https://doi.org/10.4007/annals.2014.179.3.7) — the original use of smooth widths and their factorisations to pass the square-root level
+
+## Related nodes
+
+Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
+
+- [`SmoothNumbers`](SmoothNumbers.md) — numbers built only from the wheels; this node is about how a squarefree one factors
+- [`CRT`](CRT.md) — a factorisation of the cycle is a splitting of the wheels, and the Chinese Remainder Theorem splits each column the same way
 
 ## History
 

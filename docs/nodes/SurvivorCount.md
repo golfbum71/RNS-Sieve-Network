@@ -4,18 +4,7 @@
 
 **Status:** proved in Lean · **Diagram:** [Foundations: wheels, cycles and columns](../../GRAPH.md#foundations-wheels-cycles-and-columns)
 
-## Explanation
-
-The number of positions in the combined cycle that survive every wheel is the product, over the wheels, of the open positions on each one: one at the wheel of size 2 and two fewer than the wheel size elsewhere for twin primes, and the wheel size minus `w` for a general pattern.
-
-**Key step:** wheel_survivors_gen_card_eq_prod: by the Chinese Remainder Theorem a place in the combined cycle is the same as a choice of one position on each wheel, so the surviving places match the choices of one free position per wheel, and those multiply.
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- [Euler's totient function (Wikipedia)](https://en.wikipedia.org/wiki/Euler%27s_totient_function) — the product formula over the primes, the single-number case of this node's counts
-- [First Hardy-Littlewood conjecture (Wikipedia)](https://en.wikipedia.org/wiki/First_Hardy%E2%80%93Littlewood_conjecture) — the local factors of the singular series, which are this node's per-wheel open-position counts divided by the wheel size
+[Explanation](#explanation)
 
 ## Notation
 
@@ -140,6 +129,19 @@ def general_survivor_count : Prop :=
 **Rests on:** [`CRT.crt_map_bijective`](CRT.md#crt_map_bijective)
 
 **Proof:** `RNS.SurvivorCount.general_survivor_count_step` in [`RNSSolutions/SurvivorCount.lean`](../../RNSSolutions/SurvivorCount.lean); joined to its inputs in [`RNSSolutions/Assemble.lean`](../../RNSSolutions/Assemble.lean)
+
+## Explanation
+
+The number of positions in the combined cycle that survive every wheel is the product, over the wheels, of the open positions on each one: one at the wheel of size 2 and two fewer than the wheel size elsewhere for twin primes, and the wheel size minus `w` for a general pattern.
+
+**Key step:** wheel_survivors_gen_card_eq_prod: by the Chinese Remainder Theorem a place in the combined cycle is the same as a choice of one position on each wheel, so the surviving places match the choices of one free position per wheel, and those multiply.
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- [Euler's totient function (Wikipedia)](https://en.wikipedia.org/wiki/Euler%27s_totient_function) — the product formula over the primes, the single-number case of this node's counts
+- [First Hardy-Littlewood conjecture (Wikipedia)](https://en.wikipedia.org/wiki/First_Hardy%E2%80%93Littlewood_conjecture) — the local factors of the singular series, which are this node's per-wheel open-position counts divided by the wheel size
 
 ## History
 

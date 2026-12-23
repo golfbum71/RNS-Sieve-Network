@@ -4,25 +4,7 @@
 
 **Status:** proved in Lean · **Diagram:** [One wheel at a time: squares, characters and the number 24](../../GRAPH.md#one-wheel-at-a-time-squares-characters-and-the-number-24)
 
-## Explanation
-
-On the cycle of a given length, call a position open when it shares no factor with the length. Every open position squares to 1 on the cycle exactly when the length divides 24. So every prime from 5 on squares to one more than a multiple of 24. In number-field language this says the number w₂ of the rational numbers is 24 (the largest cycle whose units all have order dividing 2, the Carmichael function dividing 2); it is the same 24 that appears in the Birch–Tate formula (node BirchTateRational). A classical fact, not new here.
-
-**Key step:** units_square_one_iff_holds: if 5 divides the length, the position 2 (seen on the wheel of 5) squares to 4, not 1; if not, 5 itself is open and 25 = 1 forces the length to divide 24. The reverse is a finite check on the cycle of 24.
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- [Carmichael function (Wikipedia)](https://en.wikipedia.org/wiki/Carmichael_function) — the exponent of the group of open positions; it divides 2 exactly for the divisors of 24
-- [J. Hurrelbrink, Birch–Tate conjecture, Encyclopedia of Mathematics](https://encyclopediaofmath.org/wiki/Birch–Tate_conjecture) — states w₂ of the rationals is 24
-
-## Related nodes
-
-Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
-
-- [`CRT`](CRT.md) — the units of a divisor all come from units of the larger cycle, the same reduction the combined cycle uses
-- [`BrocardWindowLength`](BrocardWindowLength.md) — uses the prime-square fact to show every Brocard window is a multiple of 24
+[Explanation](#explanation)
 
 ## Claims
 
@@ -85,6 +67,26 @@ def prime_sq_mod_24 : Prop :=
 **Rests on:** [`UnitSquares24.units_square_one_iff`](UnitSquares24.md#units_square_one_iff)
 
 **Proof:** `RNS.UnitSquares24.prime_sq_mod_24_step` in [`RNSSolutions/UnitSquares24.lean`](../../RNSSolutions/UnitSquares24.lean)
+
+## Explanation
+
+On the cycle of a given length, call a position open when it shares no factor with the length. Every open position squares to 1 on the cycle exactly when the length divides 24. So every prime from 5 on squares to one more than a multiple of 24. In number-field language this says the number w₂ of the rational numbers is 24 (the largest cycle whose units all have order dividing 2, the Carmichael function dividing 2); it is the same 24 that appears in the Birch–Tate formula (node BirchTateRational). A classical fact, not new here.
+
+**Key step:** units_square_one_iff_holds: if 5 divides the length, the position 2 (seen on the wheel of 5) squares to 4, not 1; if not, 5 itself is open and 25 = 1 forces the length to divide 24. The reverse is a finite check on the cycle of 24.
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- [Carmichael function (Wikipedia)](https://en.wikipedia.org/wiki/Carmichael_function) — the exponent of the group of open positions; it divides 2 exactly for the divisors of 24
+- [J. Hurrelbrink, Birch–Tate conjecture, Encyclopedia of Mathematics](https://encyclopediaofmath.org/wiki/Birch–Tate_conjecture) — states w₂ of the rationals is 24
+
+## Related nodes
+
+Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
+
+- [`CRT`](CRT.md) — the units of a divisor all come from units of the larger cycle, the same reduction the combined cycle uses
+- [`BrocardWindowLength`](BrocardWindowLength.md) — uses the prime-square fact to show every Brocard window is a multiple of 24
 
 ## History
 

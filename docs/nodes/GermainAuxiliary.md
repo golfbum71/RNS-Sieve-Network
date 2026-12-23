@@ -4,18 +4,7 @@
 
 **Status:** proved in Lean · **Diagram:** [Sophie Germain primes](../../GRAPH.md#sophie-germain-primes)
 
-## Explanation
-
-If some prime wheel q has no two p-th power positions next to each other and does not have p at a p-th power position (an auxiliary prime), then x^p + y^p + z^p = 0 forces p to divide x y z. The wheel 2p+1 is auxiliary for Sophie Germain primes; the wheels 29 and 53, checked position by position, are auxiliary for 7 and 13, giving the first case of Fermat's Last Theorem for those exponents, which are not Sophie Germain primes.
-
-**Key step:** blocked: on an auxiliary wheel, three nonzero p-th powers cannot add to 0 (dividing by one of them would make two p-th powers neighbours), so the wheel divides one of x, y, z; then, as in SophieGermainTheorem, p would sit at a p-th power on that wheel, which the second condition forbids.
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- [B. Ballenghien, Sophie Germain's Theorem (Isabelle Archive of Formal Proofs, 2025), section 5, auxiliary primes](https://www.isa-afp.org/browser_info/current/AFP/Sophie_Germain/document.pdf) — the definitions (NC, PPP, aux-prime) and the generalized theorem, formalized in Isabelle
-- [R. Laubenbacher and D. Pengelley, "Voici ce que j'ai trouvé" Sophie Germain's grand plan to prove Fermat's Last Theorem (arXiv:0801.1809)](https://arxiv.org/abs/0801.1809) — history of Germain's auxiliary primes and her result for every odd prime below 100
+[Explanation](#explanation)
 
 ## Notation
 
@@ -206,6 +195,19 @@ def fermat_first_case_thirteen : Prop :=
 **Rests on:** [`GermainAuxiliary.auxiliary_prime_theorem`](GermainAuxiliary.md#auxiliary_prime_theorem), [`GermainAuxiliary.auxiliary_thirteen`](GermainAuxiliary.md#auxiliary_thirteen)
 
 **Proof:** `RNS.GermainAuxiliary.fermat_first_case_thirteen_step` in [`RNSSolutions/GermainAuxiliary.lean`](../../RNSSolutions/GermainAuxiliary.lean); joined to its inputs in [`RNSSolutions/Assemble.lean`](../../RNSSolutions/Assemble.lean)
+
+## Explanation
+
+If some prime wheel q has no two p-th power positions next to each other and does not have p at a p-th power position (an auxiliary prime), then x^p + y^p + z^p = 0 forces p to divide x y z. The wheel 2p+1 is auxiliary for Sophie Germain primes; the wheels 29 and 53, checked position by position, are auxiliary for 7 and 13, giving the first case of Fermat's Last Theorem for those exponents, which are not Sophie Germain primes.
+
+**Key step:** blocked: on an auxiliary wheel, three nonzero p-th powers cannot add to 0 (dividing by one of them would make two p-th powers neighbours), so the wheel divides one of x, y, z; then, as in SophieGermainTheorem, p would sit at a p-th power on that wheel, which the second condition forbids.
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- [B. Ballenghien, Sophie Germain's Theorem (Isabelle Archive of Formal Proofs, 2025), section 5, auxiliary primes](https://www.isa-afp.org/browser_info/current/AFP/Sophie_Germain/document.pdf) — the definitions (NC, PPP, aux-prime) and the generalized theorem, formalized in Isabelle
+- [R. Laubenbacher and D. Pengelley, "Voici ce que j'ai trouvé" Sophie Germain's grand plan to prove Fermat's Last Theorem (arXiv:0801.1809)](https://arxiv.org/abs/0801.1809) — history of Germain's auxiliary primes and her result for every odd prime below 100
 
 ## History
 

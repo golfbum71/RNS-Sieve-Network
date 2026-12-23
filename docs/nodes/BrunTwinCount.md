@@ -4,19 +4,7 @@
 
 **Status:** proved in Lean · **Diagram:** [Sieve methods: Brun, Hooley, Selberg](../../GRAPH.md#sieve-methods-brun-hooley-selberg)
 
-## Explanation
-
-For distinct prime wheels with product d, the positions m from 1 to N where d divides m times m plus 2 number N times twin_rho divided by d, off by at most twin_rho, where twin_rho is one for the wheel at 2 and two for each other wheel, multiplied together. One cycle at a time, with the Chinese Remainder Theorem splitting a cycle into the wheels.
-
-**What it adds:** BrunPureSieve bounds the twin survivors by inclusion-exclusion whose terms count twin multiples of products of wheels; this node counts those multiples, stage 2 of Brun's theorem.
-
-**Key step:** count_bound_real: a condition that repeats with the cycle d holds N/d full cycles' worth of times plus at most one partial cycle; one cycle's count is the number of roots of x(x + 2) on the cycle, which multiplies over the prime wheels by the Chinese Remainder Theorem (1 at 2, 2 elsewhere).
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- [Brun sieve (Wikipedia)](https://en.wikipedia.org/wiki/Brun_sieve)
+[Explanation](#explanation)
 
 ## Notation
 
@@ -105,6 +93,20 @@ def shift_multiples_count : Prop :=
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.BrunTwinCount.shift_multiples_count_holds` in [`RNSSolutions/BrunTwinCount.lean`](../../RNSSolutions/BrunTwinCount.lean)
+
+## Explanation
+
+For distinct prime wheels with product d, the positions m from 1 to N where d divides m times m plus 2 number N times twin_rho divided by d, off by at most twin_rho, where twin_rho is one for the wheel at 2 and two for each other wheel, multiplied together. One cycle at a time, with the Chinese Remainder Theorem splitting a cycle into the wheels.
+
+**What it adds:** BrunPureSieve bounds the twin survivors by inclusion-exclusion whose terms count twin multiples of products of wheels; this node counts those multiples, stage 2 of Brun's theorem.
+
+**Key step:** count_bound_real: a condition that repeats with the cycle d holds N/d full cycles' worth of times plus at most one partial cycle; one cycle's count is the number of roots of x(x + 2) on the cycle, which multiplies over the prime wheels by the Chinese Remainder Theorem (1 at 2, 2 elsewhere).
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- [Brun sieve (Wikipedia)](https://en.wikipedia.org/wiki/Brun_sieve)
 
 ## History
 

@@ -4,27 +4,7 @@
 
 **Status:** proved in Lean · **Diagram:** [Patterns, admissibility and the Hardy-Littlewood constants](../../GRAPH.md#patterns-admissibility-and-the-hardy-littlewood-constants)
 
-## Explanation
-
-If the wheels run only up to the power one over e to Euler's constant (about 0.56) of the range, the share of the cycle surviving an admissible pattern, times the logarithm of the range to the number of offsets, tends to the pattern's Hardy-Littlewood constant. So the conjectured constant comes out of the wheels alone, with no correction. For a single offset this matches the prime number theorem, in contrast to CeilingOvershoot, where wheels up to the square root overshoot by twice e to minus Euler's constant. Pólya's observation, made rigorous by Banks, Ford and Tao. As proved: matches the plan, for every nonempty admissible pattern, with the wheels up to the integer part of x to the power e to minus Euler's constant; joined to the PNT+ outside claim for Mertens' third theorem in Assemble.
-
-**What it adds:** ShareAsymptotics leaves a factor e to minus Euler's constant per offset; at this cutoff it disappears.
-
-**Key step:** ShareAsymptotics gives the share times (log of the cut-off) to the number of offsets tending to the constant times e^(γ·k); with the cut-off at x^c, log of the cut-off is c times log x, and the choice c = e^(−γ) cancels the extra factor.
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- [W. Banks, K. Ford and T. Tao, Large prime gaps and probabilistic models, Invent. Math. 233 (2023), 1471-1518](https://arxiv.org/abs/1908.08613) — the Polya cutoff and the identity for the sifted share
-- [K. Ford, Sieve Methods Lecture Notes, Spring 2023](https://mail.ford126.web.illinois.edu/sieve2023.pdf) — Section 1.8, the identity for V(z) at z = x^(1/e^gamma)
-
-## Related nodes
-
-Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
-
-- [`CeilingOvershoot`](CeilingOvershoot.md) — the same share with the wheels up to the square root, where it overshoots by about 12%
-- [`HardyLittlewood`](HardyLittlewood.md) — the constant the cutoff recovers
+[Explanation](#explanation)
 
 ## Notation
 
@@ -88,6 +68,28 @@ def polya_cutoff_share : Prop :=
 **Rests on:** [`ShareAsymptotics.pattern_share_asymptotic`](ShareAsymptotics.md#pattern_share_asymptotic)
 
 **Proof:** `RNS.PolyaCutoff.polya_cutoff_share_step` in [`RNSSolutions/PolyaCutoff.lean`](../../RNSSolutions/PolyaCutoff.lean)
+
+## Explanation
+
+If the wheels run only up to the power one over e to Euler's constant (about 0.56) of the range, the share of the cycle surviving an admissible pattern, times the logarithm of the range to the number of offsets, tends to the pattern's Hardy-Littlewood constant. So the conjectured constant comes out of the wheels alone, with no correction. For a single offset this matches the prime number theorem, in contrast to CeilingOvershoot, where wheels up to the square root overshoot by twice e to minus Euler's constant. Pólya's observation, made rigorous by Banks, Ford and Tao. As proved: matches the plan, for every nonempty admissible pattern, with the wheels up to the integer part of x to the power e to minus Euler's constant; joined to the PNT+ outside claim for Mertens' third theorem in Assemble.
+
+**What it adds:** ShareAsymptotics leaves a factor e to minus Euler's constant per offset; at this cutoff it disappears.
+
+**Key step:** ShareAsymptotics gives the share times (log of the cut-off) to the number of offsets tending to the constant times e^(γ·k); with the cut-off at x^c, log of the cut-off is c times log x, and the choice c = e^(−γ) cancels the extra factor.
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- [W. Banks, K. Ford and T. Tao, Large prime gaps and probabilistic models, Invent. Math. 233 (2023), 1471-1518](https://arxiv.org/abs/1908.08613) — the Polya cutoff and the identity for the sifted share
+- [K. Ford, Sieve Methods Lecture Notes, Spring 2023](https://mail.ford126.web.illinois.edu/sieve2023.pdf) — Section 1.8, the identity for V(z) at z = x^(1/e^gamma)
+
+## Related nodes
+
+Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
+
+- [`CeilingOvershoot`](CeilingOvershoot.md) — the same share with the wheels up to the square root, where it overshoots by about 12%
+- [`HardyLittlewood`](HardyLittlewood.md) — the constant the cutoff recovers
 
 ## History
 

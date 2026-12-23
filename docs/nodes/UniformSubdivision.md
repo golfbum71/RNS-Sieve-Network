@@ -4,18 +4,7 @@
 
 **Status:** proved in Lean · **Diagram:** [How survivors spread across the cycle](../../GRAPH.md#how-survivors-spread-across-the-cycle)
 
-## Explanation
-
-With one wheel rotating and the rest frozen, the full cycle splits into as many equal intervals as the rotating wheel's size minus one, each holding one frozen cycle's worth of survivors. By column, a rotating wheel on the 6n+1 side keeps every column's share exact; one on the 6n-1 side swaps columns, so each interval is off by the two columns' difference in the overhang.
-
-**Key step:** floor_facts: with the new wheel p = (p − 1) + 1, the end of the K-th piece is exactly K old cycles plus an overhang whose survivors, after removing p's multiples (Meissel), come out to exactly 0 extra, so each piece holds one old cycle's survivors.
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- D. H. Lehmer, [The distribution of totatives, Canad. J. Math. 7 (1955), 347-357, Theorem 4](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/A1B6054448396406512E4ECE51DC6ADD/S0008414X00030467a.pdf/distribution_of_totatives.pdf) — whole-count form is a special case
-- George F. Grob, Matthias Schmitt, [Cycles and Patterns in the Sieve of Eratosthenes (arXiv:1905.03117), Theorems 6-9](https://arxiv.org/abs/1905.03117) — restates the whole-count form
+[Explanation](#explanation)
 
 ## Notation
 
@@ -303,6 +292,19 @@ def column_one_wheel_removed : Prop :=
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.UniformSubdivision.column_one_wheel_removed_holds` in [`RNSSolutions/UniformSubdivision.lean`](../../RNSSolutions/UniformSubdivision.lean)
+
+## Explanation
+
+With one wheel rotating and the rest frozen, the full cycle splits into as many equal intervals as the rotating wheel's size minus one, each holding one frozen cycle's worth of survivors. By column, a rotating wheel on the 6n+1 side keeps every column's share exact; one on the 6n-1 side swaps columns, so each interval is off by the two columns' difference in the overhang.
+
+**Key step:** floor_facts: with the new wheel p = (p − 1) + 1, the end of the K-th piece is exactly K old cycles plus an overhang whose survivors, after removing p's multiples (Meissel), come out to exactly 0 extra, so each piece holds one old cycle's survivors.
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- D. H. Lehmer, [The distribution of totatives, Canad. J. Math. 7 (1955), 347-357, Theorem 4](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/A1B6054448396406512E4ECE51DC6ADD/S0008414X00030467a.pdf/distribution_of_totatives.pdf) — whole-count form is a special case
+- George F. Grob, Matthias Schmitt, [Cycles and Patterns in the Sieve of Eratosthenes (arXiv:1905.03117), Theorems 6-9](https://arxiv.org/abs/1905.03117) — restates the whole-count form
 
 ## History
 

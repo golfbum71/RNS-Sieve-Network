@@ -4,28 +4,7 @@
 
 **Status:** proved in Lean · **Diagram:** [Survivor shares and analytic inputs](../../GRAPH.md#survivor-shares-and-analytic-inputs)
 
-## Explanation
-
-With the wheels up to the square root of x, the survivors below x are 1 and the primes above the wheels, but x times the survivor share, divided by the number of primes up to x, tends to twice e to the minus Euler's constant, about 1.1229. The classical demonstration that sieve error terms do not vanish once the wheels reach the square root. Numerically the ratio climbs slowly (0.91 at a thousand, 1.05 at ten million).
-
-**What it adds:** ShieldCertificates shows that below the ceiling the survivors are exactly the primes; this node shows that the wheel product does not count them correctly, overshooting by the factor twice e to the minus Euler's constant.
-
-**Key step:** Mertens' third theorem gives the survivor share at the square root as about e^(−γ) over log √x = 2e^(−γ)/log x, and the prime number theorem gives the prime count as about x/log x; dividing, the logs cancel.
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- [Mertens' theorems (Wikipedia)](https://en.wikipedia.org/wiki/Mertens%27_theorems) — Mertens' third theorem, one of the two limits this node combines
-- [Prime number theorem (Wikipedia)](https://en.wikipedia.org/wiki/Prime_number_theorem) — the other limit; with the wheels up to the square root, their ratio gives twice e to the minus Euler's constant
-- [Sieve theory (Wikipedia), accumulation of error terms](https://en.wikipedia.org/wiki/Sieve_theory) — the phenomenon this node makes exact for the wheels
-
-## Related nodes
-
-Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
-
-- [`AlmostPrimeWindow`](AlmostPrimeWindow.md) — the parity obstruction, the other reason the wheels alone cannot count primes
-- [`ShieldCertificates`](ShieldCertificates.md) — below the ceiling the survivors are exactly the primes
+[Explanation](#explanation)
 
 ## Notation
 
@@ -69,6 +48,29 @@ def ceiling_overshoot : Prop :=
 **Rests on:** [`MertensThird.mertens_third`](MertensThird.md#mertens_third), [`PrimeNumberTheorem.prime_number_theorem`](PrimeNumberTheorem.md#prime_number_theorem)
 
 **Proof:** `RNS.CeilingOvershoot.ceiling_overshoot_step` in [`RNSSolutions/CeilingOvershoot.lean`](../../RNSSolutions/CeilingOvershoot.lean)
+
+## Explanation
+
+With the wheels up to the square root of x, the survivors below x are 1 and the primes above the wheels, but x times the survivor share, divided by the number of primes up to x, tends to twice e to the minus Euler's constant, about 1.1229. The classical demonstration that sieve error terms do not vanish once the wheels reach the square root. Numerically the ratio climbs slowly (0.91 at a thousand, 1.05 at ten million).
+
+**What it adds:** ShieldCertificates shows that below the ceiling the survivors are exactly the primes; this node shows that the wheel product does not count them correctly, overshooting by the factor twice e to the minus Euler's constant.
+
+**Key step:** Mertens' third theorem gives the survivor share at the square root as about e^(−γ) over log √x = 2e^(−γ)/log x, and the prime number theorem gives the prime count as about x/log x; dividing, the logs cancel.
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- [Mertens' theorems (Wikipedia)](https://en.wikipedia.org/wiki/Mertens%27_theorems) — Mertens' third theorem, one of the two limits this node combines
+- [Prime number theorem (Wikipedia)](https://en.wikipedia.org/wiki/Prime_number_theorem) — the other limit; with the wheels up to the square root, their ratio gives twice e to the minus Euler's constant
+- [Sieve theory (Wikipedia), accumulation of error terms](https://en.wikipedia.org/wiki/Sieve_theory) — the phenomenon this node makes exact for the wheels
+
+## Related nodes
+
+Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
+
+- [`AlmostPrimeWindow`](AlmostPrimeWindow.md) — the parity obstruction, the other reason the wheels alone cannot count primes
+- [`ShieldCertificates`](ShieldCertificates.md) — below the ceiling the survivors are exactly the primes
 
 ## History
 

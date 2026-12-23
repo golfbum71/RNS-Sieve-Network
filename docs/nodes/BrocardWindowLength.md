@@ -4,28 +4,7 @@
 
 **Status:** proved in Lean · **Diagram:** [Gaps between survivors and between primes](../../GRAPH.md#gaps-between-survivors-and-between-primes)
 
-## Explanation
-
-For primes from 5 on, the distance from the smaller prime's square to the larger prime's square is a multiple of 24, because each square is one more than a multiple of 24 (UnitSquares24). For primes from 3 on, that distance is at least four times the smaller prime plus 4, because the larger prime is at least the smaller plus 2. For consecutive primes this is the length of the window of Brocard's conjecture. Elementary; the 24 is the point of Geo's mod-24 thread on Brocard windows. It says nothing yet about how the wheels block the window.
-
-**What it adds:** BrocardWindow gives where each wheel's marks fall inside the window; this node gives the window's own length: a multiple of 24 and at least four times the base prime plus 4.
-
-**Key step:** Every prime square from 5 on leaves remainder 1 on division by 24 (UnitSquares24), so two of them differ by a multiple of 24; and the next odd number is at least two above.
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- [Brocard's conjecture (Wikipedia)](https://en.wikipedia.org/wiki/Brocard%27s_conjecture) — the window between consecutive prime squares that this node measures
-
-## Related nodes
-
-Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
-
-- [`BrocardWindow`](BrocardWindow.md) — where every wheel's marks fall inside the same window
-- [`BrocardPrediction`](BrocardPrediction.md) — the predicted number of primes in the window
-- [`GapConjectures`](GapConjectures.md) — Brocard's conjecture itself, and the four-survivor bound on windows of length four times the prime plus 4
-- [`VonKochBound`](VonKochBound.md) — compares the window length with the error term the Riemann hypothesis would give
+[Explanation](#explanation)
 
 ## Claims
 
@@ -88,6 +67,29 @@ def window_length_lower : Prop :=
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.BrocardWindowLength.window_length_lower_holds` in [`RNSSolutions/BrocardWindowLength.lean`](../../RNSSolutions/BrocardWindowLength.lean)
+
+## Explanation
+
+For primes from 5 on, the distance from the smaller prime's square to the larger prime's square is a multiple of 24, because each square is one more than a multiple of 24 (UnitSquares24). For primes from 3 on, that distance is at least four times the smaller prime plus 4, because the larger prime is at least the smaller plus 2. For consecutive primes this is the length of the window of Brocard's conjecture. Elementary; the 24 is the point of Geo's mod-24 thread on Brocard windows. It says nothing yet about how the wheels block the window.
+
+**What it adds:** BrocardWindow gives where each wheel's marks fall inside the window; this node gives the window's own length: a multiple of 24 and at least four times the base prime plus 4.
+
+**Key step:** Every prime square from 5 on leaves remainder 1 on division by 24 (UnitSquares24), so two of them differ by a multiple of 24; and the next odd number is at least two above.
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- [Brocard's conjecture (Wikipedia)](https://en.wikipedia.org/wiki/Brocard%27s_conjecture) — the window between consecutive prime squares that this node measures
+
+## Related nodes
+
+Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
+
+- [`BrocardWindow`](BrocardWindow.md) — where every wheel's marks fall inside the same window
+- [`BrocardPrediction`](BrocardPrediction.md) — the predicted number of primes in the window
+- [`GapConjectures`](GapConjectures.md) — Brocard's conjecture itself, and the four-survivor bound on windows of length four times the prime plus 4
+- [`VonKochBound`](VonKochBound.md) — compares the window length with the error term the Riemann hypothesis would give
 
 ## History
 

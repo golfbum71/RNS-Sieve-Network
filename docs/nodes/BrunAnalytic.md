@@ -4,19 +4,7 @@
 
 **Status:** proved in Lean · **Diagram:** [Sieve methods: Brun, Hooley, Selberg](../../GRAPH.md#sieve-methods-brun-hooley-selberg)
 
-## Explanation
-
-For the wheels below L, the product of one minus each twin share is the twin share of the cycle, at most twice one over log L squared. With u the eighth root of log N, the wheels below about e to the u to the sixth and the stopping point about 46 u, the twin prime pairs up to N are at most 5 N over log N to the three halves, for all N from some point on.
-
-**What it adds:** Turns BrunTwinBound into a bound on the number of twin primes by choosing the wheels and the stopping point; stage 5 of Brun's theorem.
-
-**Key step:** twin_core: choose the largest wheel L near e^(u⁶) and the stopping point 2m near 46u, where u is the eighth root of log N; then the product term, the truncation error and the sieve's error term are each at most N/u¹², and u¹² = (log N)^(3/2).
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- [Brun's theorem (Wikipedia)](https://en.wikipedia.org/wiki/Brun%27s_theorem)
+[Explanation](#explanation)
 
 ## Notation
 
@@ -94,6 +82,20 @@ def twin_prime_count_bound : Prop :=
 **Rests on:** [`BrunTwinBound.twin_sifted_bound`](BrunTwinBound.md#twin_sifted_bound), [`BrunTwinBound.twin_count_le_sifted`](BrunTwinBound.md#twin_count_le_sifted), [`BrunTruncation.esymm_power_bound`](BrunTruncation.md#esymm_power_bound), [`BrunAnalytic.twin_product_bound`](BrunAnalytic.md#twin_product_bound), [`MertensSecond.prime_reciprocal_upper`](MertensSecond.md#prime_reciprocal_upper)
 
 **Proof:** `RNS.BrunAnalytic.twin_prime_count_bound_step` in [`RNSSolutions/BrunAnalytic.lean`](../../RNSSolutions/BrunAnalytic.lean)
+
+## Explanation
+
+For the wheels below L, the product of one minus each twin share is the twin share of the cycle, at most twice one over log L squared. With u the eighth root of log N, the wheels below about e to the u to the sixth and the stopping point about 46 u, the twin prime pairs up to N are at most 5 N over log N to the three halves, for all N from some point on.
+
+**What it adds:** Turns BrunTwinBound into a bound on the number of twin primes by choosing the wheels and the stopping point; stage 5 of Brun's theorem.
+
+**Key step:** twin_core: choose the largest wheel L near e^(u⁶) and the stopping point 2m near 46u, where u is the eighth root of log N; then the product term, the truncation error and the sieve's error term are each at most N/u¹², and u¹² = (log N)^(3/2).
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- [Brun's theorem (Wikipedia)](https://en.wikipedia.org/wiki/Brun%27s_theorem)
 
 ## History
 

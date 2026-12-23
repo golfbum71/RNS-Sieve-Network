@@ -4,29 +4,7 @@
 
 **Status:** proved in Lean · **Diagram:** [Sieve methods: Brun, Hooley, Selberg](../../GRAPH.md#sieve-methods-brun-hooley-selberg)
 
-## Explanation
-
-The wheels from 5 up form a Selberg sieve problem for the twin columns, with each wheel's share two over the wheel; the wheels 2 and 3 must be left out, since Mathlib's sieve needs every share positive and the columns have share zero there. Selberg's Lambda-squared weights then give at most four times the twin-prime constant times N over log N squared twin pairs, four times the conjectured count. Ford Theorems 4.1 and 4.5. The same argument bounds pairs at any even gap and Goldbach pairs by four times their conjectured counts.
-
-**What it adds:** The Brun nodes lose a power of log log N or of log N; this has the right order with an explicit constant.
-
-**Key step:** selberg_twin_bound_step: sieve at level t² with t the eighth root of N; the twin sum is then at least (log N)²/36864 (36864 = 64 × 576), so the main term is at most 36864 N/(log N)², and the error terms add up to a small power of N, leaving room up to 40000.
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- [K. Ford, Sieve Methods Lecture Notes, Spring 2023](https://mail.ford126.web.illinois.edu/sieve2023.pdf) — Theorems 4.1, 4.4, 4.5
-- [Mathlib, Mathlib.NumberTheory.SelbergSieve](https://imperialcollegelondon.github.io/FLT/docs/Mathlib/NumberTheory/SelbergSieve.html) — the sieve structure and the Lambda-squared upper bound sieve to instantiate
-- [D. R. Heath-Brown, Lectures on sieves (Bonn 2002), arXiv:math/0209360](https://arxiv.org/abs/math/0209360) — Theorems 3.1 and 3.2 and Corollary 3.2
-- [A. M. Odlyzko, Sieve Methods, senior thesis, Caltech (1971)](https://thesis.library.caltech.edu/8060/1/Odlyzko_am_1971.pdf) — Lemma 3.3
-
-## Related nodes
-
-Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
-
-- [`HardyLittlewood`](HardyLittlewood.md) — the conjectured count, one quarter of this bound
-- [`BrunSharp`](BrunSharp.md) — the combinatorial route, weaker by log log N squared
+[Explanation](#explanation)
 
 ## Notation
 
@@ -232,6 +210,30 @@ def selberg_goldbach_bound : Prop :=
 **Rests on:** [`SelbergBound.selberg_bound`](SelbergBound.md#selberg_bound), [`BrunTwinCount.shift_multiples_count`](BrunTwinCount.md#shift_multiples_count), [`SelbergTwinRails.twin_selberg_sum_lower`](SelbergTwinRails.md#twin_selberg_sum_lower)
 
 **Proof:** `RNS.SelbergTwinRails.selberg_goldbach_bound_step` in [`RNSSolutions/SelbergTwinRails.lean`](../../RNSSolutions/SelbergTwinRails.lean)
+
+## Explanation
+
+The wheels from 5 up form a Selberg sieve problem for the twin columns, with each wheel's share two over the wheel; the wheels 2 and 3 must be left out, since Mathlib's sieve needs every share positive and the columns have share zero there. Selberg's Lambda-squared weights then give at most four times the twin-prime constant times N over log N squared twin pairs, four times the conjectured count. Ford Theorems 4.1 and 4.5. The same argument bounds pairs at any even gap and Goldbach pairs by four times their conjectured counts.
+
+**What it adds:** The Brun nodes lose a power of log log N or of log N; this has the right order with an explicit constant.
+
+**Key step:** selberg_twin_bound_step: sieve at level t² with t the eighth root of N; the twin sum is then at least (log N)²/36864 (36864 = 64 × 576), so the main term is at most 36864 N/(log N)², and the error terms add up to a small power of N, leaving room up to 40000.
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- [K. Ford, Sieve Methods Lecture Notes, Spring 2023](https://mail.ford126.web.illinois.edu/sieve2023.pdf) — Theorems 4.1, 4.4, 4.5
+- [Mathlib, Mathlib.NumberTheory.SelbergSieve](https://imperialcollegelondon.github.io/FLT/docs/Mathlib/NumberTheory/SelbergSieve.html) — the sieve structure and the Lambda-squared upper bound sieve to instantiate
+- [D. R. Heath-Brown, Lectures on sieves (Bonn 2002), arXiv:math/0209360](https://arxiv.org/abs/math/0209360) — Theorems 3.1 and 3.2 and Corollary 3.2
+- [A. M. Odlyzko, Sieve Methods, senior thesis, Caltech (1971)](https://thesis.library.caltech.edu/8060/1/Odlyzko_am_1971.pdf) — Lemma 3.3
+
+## Related nodes
+
+Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
+
+- [`HardyLittlewood`](HardyLittlewood.md) — the conjectured count, one quarter of this bound
+- [`BrunSharp`](BrunSharp.md) — the combinatorial route, weaker by log log N squared
 
 ## History
 

@@ -4,29 +4,7 @@
 
 **Status:** proved in Lean · **Diagram:** [Sieve methods: Brun, Hooley, Selberg](../../GRAPH.md#sieve-methods-brun-hooley-selberg)
 
-## Explanation
-
-For a pattern of primitive linear forms (each form a times the position plus b, with a at least 1 and a, b sharing no factor), the positions up to N where every form is prime number at most a constant depending only on the number of forms, times the bad factor, times N over the logarithm of N to the power of the number of forms. The bad factor is the product, over the wheels larger than the number of forms that divide the bad product of BadWheels, of (the wheel minus the positions it blocks) over (the wheel minus the number of forms); for a prime pair at gap h it is the gap's own correction (the product over the odd wheels dividing h of the wheel minus 1 over the wheel minus 2), and for the Sophie Germain pair (n and 2n + 1) it is 1. The proof is Selberg's sieve with every wheel above the number of forms kept in, each at its own share (positions blocked over the wheel), the bad wheels included at their smaller share. The node proves the four stages: the count of positions where a product of wheels divides the product of the forms (Chinese Remainder Theorem), Selberg's bound for the pattern, the lower bound for Selberg's pattern sum (of the order of log of the level to the power of the number of forms, divided by the bad factor), and the count. Ford, Theorem 2.5. As proved, differs from the plan: Selberg's sieve (SelbergBound) in place of the Brun-Hooley sieve; the singular series is replaced by the product of its bad-wheel factors (enough for every use downstream); the constant is not given as a number in the statement; and admissibility is not assumed (an inadmissible pattern has finitely many fitting positions and satisfies the bound anyway).
-
-**What it adds:** BrunAnalytic bounds the twins by N over log N to the 3/2, and SelbergTwinRails bounds pairs at a gap by leaving the wheels dividing the gap out of the sieve, which costs a factor of up to the gap over its totient. This node covers every pattern of linear forms at the full conjectured power of the logarithm, and keeps the wheels dividing the gap in the sieve, so a pair at gap h carries only the gap's own correction.
-
-**Key step:** pattern_selberg_sum_lower_step: the numbers leaving remainder 1 on division by k! avoid every wheel up to k, so Selberg's sum over the larger wheels is at least the sum of k^(number of prime factors)/n over those numbers, which is at least (log y/(4k·k!))^k; the bad factor absorbs the wheels whose blocked count is below k.
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- [K. Ford, Sieve Methods Lecture Notes, Spring 2023](https://mail.ford126.web.illinois.edu/sieve2023.pdf) — Theorem 2.5 (the statement; proved here by Selberg's sieve) and Theorem 4.4 (the lower bound for Selberg's sum, here for any number of forms)
-
-## Related nodes
-
-Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
-
-- [`HardyLittlewood`](HardyLittlewood.md) — the conjectured asymptotic this bounds from above
-- [`BrunAnalytic`](BrunAnalytic.md) — the twin case with a weaker power of the logarithm
-- [`SelbergTwinRails`](SelbergTwinRails.md) — the same sieve for the two twin columns, with the wheels dividing a gap left out
-- [`LinearForms`](LinearForms.md) — the encoding of a form as a pair of numbers
-- [`GapConstant`](GapConstant.md) — the bad factor of a pair at gap h is its correction
+[Explanation](#explanation)
 
 ## Notation
 
@@ -230,6 +208,30 @@ def pattern_count_le : Prop :=
 **Rests on:** [`PatternUpperBound.pattern_sieve_bound`](PatternUpperBound.md#pattern_sieve_bound), [`PatternUpperBound.pattern_selberg_sum_lower`](PatternUpperBound.md#pattern_selberg_sum_lower), [`BadWheels.blocked_le_card`](BadWheels.md#blocked_le_card)
 
 **Proof:** `RNS.PatternUpperBound.pattern_count_le_step` in [`RNSSolutions/PatternUpperBound.lean`](../../RNSSolutions/PatternUpperBound.lean)
+
+## Explanation
+
+For a pattern of primitive linear forms (each form a times the position plus b, with a at least 1 and a, b sharing no factor), the positions up to N where every form is prime number at most a constant depending only on the number of forms, times the bad factor, times N over the logarithm of N to the power of the number of forms. The bad factor is the product, over the wheels larger than the number of forms that divide the bad product of BadWheels, of (the wheel minus the positions it blocks) over (the wheel minus the number of forms); for a prime pair at gap h it is the gap's own correction (the product over the odd wheels dividing h of the wheel minus 1 over the wheel minus 2), and for the Sophie Germain pair (n and 2n + 1) it is 1. The proof is Selberg's sieve with every wheel above the number of forms kept in, each at its own share (positions blocked over the wheel), the bad wheels included at their smaller share. The node proves the four stages: the count of positions where a product of wheels divides the product of the forms (Chinese Remainder Theorem), Selberg's bound for the pattern, the lower bound for Selberg's pattern sum (of the order of log of the level to the power of the number of forms, divided by the bad factor), and the count. Ford, Theorem 2.5. As proved, differs from the plan: Selberg's sieve (SelbergBound) in place of the Brun-Hooley sieve; the singular series is replaced by the product of its bad-wheel factors (enough for every use downstream); the constant is not given as a number in the statement; and admissibility is not assumed (an inadmissible pattern has finitely many fitting positions and satisfies the bound anyway).
+
+**What it adds:** BrunAnalytic bounds the twins by N over log N to the 3/2, and SelbergTwinRails bounds pairs at a gap by leaving the wheels dividing the gap out of the sieve, which costs a factor of up to the gap over its totient. This node covers every pattern of linear forms at the full conjectured power of the logarithm, and keeps the wheels dividing the gap in the sieve, so a pair at gap h carries only the gap's own correction.
+
+**Key step:** pattern_selberg_sum_lower_step: the numbers leaving remainder 1 on division by k! avoid every wheel up to k, so Selberg's sum over the larger wheels is at least the sum of k^(number of prime factors)/n over those numbers, which is at least (log y/(4k·k!))^k; the bad factor absorbs the wheels whose blocked count is below k.
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- [K. Ford, Sieve Methods Lecture Notes, Spring 2023](https://mail.ford126.web.illinois.edu/sieve2023.pdf) — Theorem 2.5 (the statement; proved here by Selberg's sieve) and Theorem 4.4 (the lower bound for Selberg's sum, here for any number of forms)
+
+## Related nodes
+
+Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
+
+- [`HardyLittlewood`](HardyLittlewood.md) — the conjectured asymptotic this bounds from above
+- [`BrunAnalytic`](BrunAnalytic.md) — the twin case with a weaker power of the logarithm
+- [`SelbergTwinRails`](SelbergTwinRails.md) — the same sieve for the two twin columns, with the wheels dividing a gap left out
+- [`LinearForms`](LinearForms.md) — the encoding of a form as a pair of numbers
+- [`GapConstant`](GapConstant.md) — the bad factor of a pair at gap h is its correction
 
 ## History
 

@@ -4,25 +4,7 @@
 
 **Status:** cited from a published paper; not proved in Lean · **Diagram:** [Gaps between survivors and between primes](../../GRAPH.md#gaps-between-survivors-and-between-primes)
 
-## Explanation
-
-The gaps between consecutive survivors of one cycle, raised to any fixed power and added up, are at most a constant times what they would total if every gap were the average gap (the cycle length times the survivor share to one minus the power). Erdős's conjecture, proved by Montgomery and Vaughan; cited.
-
-**Key step:** Cited; recorded as a statement with its source, not proved in Lean here.
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- [Distribution of squares modulo a composite number (arXiv:1502.05062), introduction](https://arxiv.org/abs/1502.05062) — states Erdős's conjecture (1.2), Hooley's partial result and Montgomery and Vaughan's proof
-- [T. F. Bloom and V. Kuperberg, Odd moments and adding fractions (arXiv:2312.09021)](https://arxiv.org/abs/2312.09021) — the related moments of survivor counts in short intervals, recent progress
-
-## Related nodes
-
-Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
-
-- [`BlockingRuns`](BlockingRuns.md) — the largest survivor gap, the extreme case of the gaps whose powers this node sums
-- [`GapCertificate`](GapCertificate.md) — which gap sizes occur at all for the wheels up to 13
+[Explanation](#explanation)
 
 ## Notation
 
@@ -72,6 +54,26 @@ def gap_moment_bound : Prop :=
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Justification:** cited — H. L. Montgomery and R. C. Vaughan, On the distribution of reduced residues, Ann. of Math. 123 (1986), 311-333, the bound for all positive powers, as stated in arXiv:1502.05062, inequality (1.2). Not proved in Lean.
+
+## Explanation
+
+The gaps between consecutive survivors of one cycle, raised to any fixed power and added up, are at most a constant times what they would total if every gap were the average gap (the cycle length times the survivor share to one minus the power). Erdős's conjecture, proved by Montgomery and Vaughan; cited.
+
+**Key step:** Cited; recorded as a statement with its source, not proved in Lean here.
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- [Distribution of squares modulo a composite number (arXiv:1502.05062), introduction](https://arxiv.org/abs/1502.05062) — states Erdős's conjecture (1.2), Hooley's partial result and Montgomery and Vaughan's proof
+- [T. F. Bloom and V. Kuperberg, Odd moments and adding fractions (arXiv:2312.09021)](https://arxiv.org/abs/2312.09021) — the related moments of survivor counts in short intervals, recent progress
+
+## Related nodes
+
+Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
+
+- [`BlockingRuns`](BlockingRuns.md) — the largest survivor gap, the extreme case of the gaps whose powers this node sums
+- [`GapCertificate`](GapCertificate.md) — which gap sizes occur at all for the wheels up to 13
 
 ## History
 

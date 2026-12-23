@@ -4,17 +4,7 @@
 
 **Status:** proved in Lean · **Diagram:** [Foundations: wheels, cycles and columns](../../GRAPH.md#foundations-wheels-cycles-and-columns)
 
-## Explanation
-
-Bringing wheels in one at a time, the positions a wheel blocks for the first time equal the open positions left by every earlier wheel times the full size of every later wheel. Separately, from any 6n±1 position, the next number with a chosen last digit is reached in the raw digit distance or at most one further step of 10.
-
-**Key step:** card_filter_mod_mul and avoid_count_eq_prod: a condition that depends only on the position within a smaller cycle M repeats A times in the cycle M × A; so the open positions multiply as (wheel − 1) per wheel, and the first-time blocks of a wheel are (earlier open positions) × (later sizes).
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- [Wheel factorization (Wikipedia)](https://en.wikipedia.org/wiki/Wheel_factorization) — the computing method of skipping blocked positions; this node's first-blocking count is the network's own form of it, and the digit-distance claims are original here
+[Explanation](#explanation)
 
 ## Notation
 
@@ -130,6 +120,18 @@ def wheel_gap_floor : Prop :=
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.WheelOrder.wheel_gap_floor_holds` in [`RNSSolutions/WheelOrder.lean`](../../RNSSolutions/WheelOrder.lean)
+
+## Explanation
+
+Bringing wheels in one at a time, the positions a wheel blocks for the first time equal the open positions left by every earlier wheel times the full size of every later wheel. Separately, from any 6n±1 position, the next number with a chosen last digit is reached in the raw digit distance or at most one further step of 10.
+
+**Key step:** card_filter_mod_mul and avoid_count_eq_prod: a condition that depends only on the position within a smaller cycle M repeats A times in the cycle M × A; so the open positions multiply as (wheel − 1) per wheel, and the first-time blocks of a wheel are (earlier open positions) × (later sizes).
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- [Wheel factorization (Wikipedia)](https://en.wikipedia.org/wiki/Wheel_factorization) — the computing method of skipping blocked positions; this node's first-blocking count is the network's own form of it, and the digit-distance claims are original here
 
 ## Used by
 

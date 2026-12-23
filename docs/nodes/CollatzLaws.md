@@ -4,24 +4,7 @@
 
 **Status:** proved in Lean · **Diagram:** [Foundations: wheels, cycles and columns](../../GRAPH.md#foundations-wheels-cycles-and-columns)
 
-## Explanation
-
-Exact results from COLLATZ_NOTES sections 42, 44 and 49, with CollatzHub's one-digit step. The same-quotient law: after any number of steps, the number reached divided by 3 to the number of odd steps, rounded down, equals the start divided by 2 to the number of steps, rounded down. Pioneer climbs never share a value: two pioneers whose climbs to their peaks meet are the same number. Powers of 3 repeat modulo powers of 2 (3^(2^(j+1)) leaves remainder 1 on division by 2^(j+3)), so what follows a run is periodic in the run length.
-
-**Key step:** below_window: a start below 2^k ends below 3^(number of odd steps) after k steps; combined with CollatzHub's carry law (the top part of a number just gets multiplied by 3 per odd step), the top part survives as the whole quotient.
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- [Collatz notes, sections 42, 44 and 49 (docs/COLLATZ_NOTES.md)](https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/COLLATZ_NOTES.md) — original to this project; the periodicity of 3 modulo powers of 2 is classical
-
-## Related nodes
-
-Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
-
-- [`CollatzHub`](CollatzHub.md) — its one-digit step, carry law and ending law are the inputs
-- [`TerrasStoppingTime`](TerrasStoppingTime.md) — the coefficient stopping time and the finite-block law use the same carry law
+[Explanation](#explanation)
 
 ## Notation
 
@@ -172,6 +155,25 @@ def run_periodic : Prop :=
 **Rests on:** [`CollatzHub.syr_carry`](CollatzHub.md#syr_carry)
 
 **Proof:** `RNS.CollatzLaws.run_periodic_step` in [`RNSSolutions/CollatzLaws.lean`](../../RNSSolutions/CollatzLaws.lean); joined to its inputs in [`RNSSolutions/Assemble.lean`](../../RNSSolutions/Assemble.lean)
+
+## Explanation
+
+Exact results from COLLATZ_NOTES sections 42, 44 and 49, with CollatzHub's one-digit step. The same-quotient law: after any number of steps, the number reached divided by 3 to the number of odd steps, rounded down, equals the start divided by 2 to the number of steps, rounded down. Pioneer climbs never share a value: two pioneers whose climbs to their peaks meet are the same number. Powers of 3 repeat modulo powers of 2 (3^(2^(j+1)) leaves remainder 1 on division by 2^(j+3)), so what follows a run is periodic in the run length.
+
+**Key step:** below_window: a start below 2^k ends below 3^(number of odd steps) after k steps; combined with CollatzHub's carry law (the top part of a number just gets multiplied by 3 per odd step), the top part survives as the whole quotient.
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- [Collatz notes, sections 42, 44 and 49 (docs/COLLATZ_NOTES.md)](https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/COLLATZ_NOTES.md) — original to this project; the periodicity of 3 modulo powers of 2 is classical
+
+## Related nodes
+
+Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
+
+- [`CollatzHub`](CollatzHub.md) — its one-digit step, carry law and ending law are the inputs
+- [`TerrasStoppingTime`](TerrasStoppingTime.md) — the coefficient stopping time and the finite-block law use the same carry law
 
 ## History
 

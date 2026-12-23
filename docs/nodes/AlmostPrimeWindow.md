@@ -4,28 +4,7 @@
 
 **Status:** proved in Lean · **Diagram:** [Gaps between survivors and between primes](../../GRAPH.md#gaps-between-survivors-and-between-primes)
 
-## Explanation
-
-Take the wheels below a cutoff. From the cutoff up to its cube, a number that no wheel divides is a prime or a product of exactly two primes, and the composite ones are exactly the products of two primes each at least the cutoff. This is the almost-prime mechanism behind Chen's theorem. In the window, a survivor is prime exactly when its number of prime factors is odd, which is where the parity problem sits for the wheels.
-
-**What it adds:** ShieldCertificates shows that from the cutoff up to its square a survivor of the wheels is prime; this node goes one step further, up to the cube, where a survivor is a prime or a product of two primes. It generalises FortunateCeiling's cube claim from numbers added to the cycle to every number, and states the parity obstruction for the wheels exactly.
-
-**Key step:** composite_split: every prime factor of a survivor is at least the cut-off, so three of them would already reach the cube; a composite survivor below the cube therefore has exactly two.
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- [Sieve theory (Wikipedia), almost primes, Chen's theorem and the parity problem](https://en.wikipedia.org/wiki/Sieve_theory) — the setting; the window is the elementary step behind sifting at the cube root
-- [Chen's theorem (Wikipedia)](https://en.wikipedia.org/wiki/Chen%27s_theorem) — the theorem whose almost-prime conclusion this window supplies the finite half of
-- [T. Tao, Open question - the parity problem in sieve theory (2007)](https://terrytao.wordpress.com/2007/06/05/open-question-the-parity-problem-in-sieve-theory/) — the parity problem that the third claim locates for the wheels
-
-## Related nodes
-
-Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
-
-- [`ShieldCertificates`](ShieldCertificates.md) — the square window; this node is the cube window
-- [`FortunateCeiling`](FortunateCeiling.md) — its cube claim is the special case of a number added to the cycle
+[Explanation](#explanation)
 
 ## Notation
 
@@ -139,6 +118,29 @@ def window_prime_iff_odd_factors : Prop :=
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.AlmostPrimeWindow.window_prime_iff_odd_factors_holds` in [`RNSSolutions/AlmostPrimeWindow.lean`](../../RNSSolutions/AlmostPrimeWindow.lean)
+
+## Explanation
+
+Take the wheels below a cutoff. From the cutoff up to its cube, a number that no wheel divides is a prime or a product of exactly two primes, and the composite ones are exactly the products of two primes each at least the cutoff. This is the almost-prime mechanism behind Chen's theorem. In the window, a survivor is prime exactly when its number of prime factors is odd, which is where the parity problem sits for the wheels.
+
+**What it adds:** ShieldCertificates shows that from the cutoff up to its square a survivor of the wheels is prime; this node goes one step further, up to the cube, where a survivor is a prime or a product of two primes. It generalises FortunateCeiling's cube claim from numbers added to the cycle to every number, and states the parity obstruction for the wheels exactly.
+
+**Key step:** composite_split: every prime factor of a survivor is at least the cut-off, so three of them would already reach the cube; a composite survivor below the cube therefore has exactly two.
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- [Sieve theory (Wikipedia), almost primes, Chen's theorem and the parity problem](https://en.wikipedia.org/wiki/Sieve_theory) — the setting; the window is the elementary step behind sifting at the cube root
+- [Chen's theorem (Wikipedia)](https://en.wikipedia.org/wiki/Chen%27s_theorem) — the theorem whose almost-prime conclusion this window supplies the finite half of
+- [T. Tao, Open question - the parity problem in sieve theory (2007)](https://terrytao.wordpress.com/2007/06/05/open-question-the-parity-problem-in-sieve-theory/) — the parity problem that the third claim locates for the wheels
+
+## Related nodes
+
+Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
+
+- [`ShieldCertificates`](ShieldCertificates.md) — the square window; this node is the cube window
+- [`FortunateCeiling`](FortunateCeiling.md) — its cube claim is the special case of a number added to the cycle
 
 ## History
 

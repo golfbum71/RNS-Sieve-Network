@@ -4,28 +4,7 @@
 
 **Status:** proved in Lean · **Diagram:** [Foundations: wheels, cycles and columns](../../GRAPH.md#foundations-wheels-cycles-and-columns)
 
-## Explanation
-
-Original to this project (Geo's hub picture of the Collatz 3x+1 map on the 6n±1 columns). Every odd Collatz step lands on a number 6n-2, the hub; from the hub the map takes one of three loops back to the hub, chosen by the index n (the bad loop through the 6n-1 column when n is even, the loop through 6n+2 and 6n+1 when n leaves remainder 1 on division by 4, the loop through 6n+2 straight back when it leaves remainder 3), so the Collatz map becomes a map on the index. Proved here, for every index: the three loops are the Collatz map; a run of bad loops from 2^k·m ends at 3^k·m; exit pairing (the runs from 2^(k+1)·m and 2^k·m meet one loop after they end whenever 3^k·m leaves remainder 1 on division by 4); the three backward links (ladder, run entry, branch entry) are the only ways into a value, the ladder is times 4 in hub values and cycles through the remainders on division by 3, and the exit pair is built into the ladder; only the bad loop raises the index, so every peak ends a run, and every climb to a peak divisible by 3 passes through two thirds of it; and in every block of four consecutive indices the next indices add up to exactly one less (the exact fair-game average). Added the same day, the counting formula for mountains: the tree of a value below a ceiling (every index reaching it without reaching the ceiling) is the value itself plus the trees of its ladder rung, run entry and branch entry, for any value not on a cycle, and is empty at or above the ceiling; unrolled along the ladder (whose rungs are 4, 16, 64, ... times the hub value) this gives the ladder sum, also proved. Also proved: the smaller peaks inside a mountain (members ending a run) are exactly its members leaving remainder 3 on division by 6, and a peak leaving remainder 5 or 13 on division by 16 is always beaten within three loops (the free steps of a climb's staircase). Also proved: after a climb's first step, the nearest ladder number into each climb point (4v + 1) is a multiple of 3, so smaller numbers can only join a climb through 16v + 5 or a later ladder number (notes section 53). The Collatz conjecture itself is stated in hub form and never claimed.
-
-**What it adds:** Restates the Collatz map exactly in the network's 6n±1 columns and proves the structure (runs, exits, ladders, funnels) that the numerical studies of this project rest on; no new case of the conjecture is settled.
-
-**Key step:** counting_step: every index entering v is its ladder rung, its run entry or its branch entry (`predecessors_complete`), and these three trees do not overlap because v is not on a cycle; so a tree's size is 1 plus the three smaller trees.
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- [Collatz conjecture (Wikipedia)](https://en.wikipedia.org/wiki/Collatz_conjecture) — states the conjecture this node restates in hub form; the hub picture, the three loops and exit pairing are original
-- [Lagarias, The 3x+1 problem: an overview (2021)](https://arxiv.org/abs/2111.02635) — survey of the standard tools this node's structure matches (accelerated maps, residue classes, inverse trees); the fair-block identity is the exact form of the average-ratio-one fact used there
-- [Lagarias and Weiss, The 3x+1 problem: two stochastic models (Ann. Appl. Probab. 1992)](https://doi.org/10.1214/aoap/1177005779) — models the backward tree modulo powers of 3; the ladder cycle and pairing_is_ladder are exact facts about that tree
-- [The Collatz map from the 6n-2 hub, session notes (docs/COLLATZ_NOTES.md)](https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/COLLATZ_NOTES.md) — project notes recording everything the session found, each item marked proved (a claim of this node), measured (with the script in scripts/collatz/ that reproduces it) or heuristic, and where each idea meets the literature
-
-## Related nodes
-
-Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
-
-- [`Wheel6`](Wheel6.md) — the hub and its three loops live in the 6n-1 and 6n+1 columns this node defines; no claim of Wheel6 is used
+[Explanation](#explanation)
 
 ## Notation
 
@@ -1961,6 +1940,29 @@ index at least 1 reaches the fixed point 1 under the hub map. -/
 def collatz_hub_form : Prop :=
   ∀ n : Nat, 1 ≤ n → ∃ k : Nat, hubIter k n = 1
 ```
+
+## Explanation
+
+Original to this project (Geo's hub picture of the Collatz 3x+1 map on the 6n±1 columns). Every odd Collatz step lands on a number 6n-2, the hub; from the hub the map takes one of three loops back to the hub, chosen by the index n (the bad loop through the 6n-1 column when n is even, the loop through 6n+2 and 6n+1 when n leaves remainder 1 on division by 4, the loop through 6n+2 straight back when it leaves remainder 3), so the Collatz map becomes a map on the index. Proved here, for every index: the three loops are the Collatz map; a run of bad loops from 2^k·m ends at 3^k·m; exit pairing (the runs from 2^(k+1)·m and 2^k·m meet one loop after they end whenever 3^k·m leaves remainder 1 on division by 4); the three backward links (ladder, run entry, branch entry) are the only ways into a value, the ladder is times 4 in hub values and cycles through the remainders on division by 3, and the exit pair is built into the ladder; only the bad loop raises the index, so every peak ends a run, and every climb to a peak divisible by 3 passes through two thirds of it; and in every block of four consecutive indices the next indices add up to exactly one less (the exact fair-game average). Added the same day, the counting formula for mountains: the tree of a value below a ceiling (every index reaching it without reaching the ceiling) is the value itself plus the trees of its ladder rung, run entry and branch entry, for any value not on a cycle, and is empty at or above the ceiling; unrolled along the ladder (whose rungs are 4, 16, 64, ... times the hub value) this gives the ladder sum, also proved. Also proved: the smaller peaks inside a mountain (members ending a run) are exactly its members leaving remainder 3 on division by 6, and a peak leaving remainder 5 or 13 on division by 16 is always beaten within three loops (the free steps of a climb's staircase). Also proved: after a climb's first step, the nearest ladder number into each climb point (4v + 1) is a multiple of 3, so smaller numbers can only join a climb through 16v + 5 or a later ladder number (notes section 53). The Collatz conjecture itself is stated in hub form and never claimed.
+
+**What it adds:** Restates the Collatz map exactly in the network's 6n±1 columns and proves the structure (runs, exits, ladders, funnels) that the numerical studies of this project rest on; no new case of the conjecture is settled.
+
+**Key step:** counting_step: every index entering v is its ladder rung, its run entry or its branch entry (`predecessors_complete`), and these three trees do not overlap because v is not on a cycle; so a tree's size is 1 plus the three smaller trees.
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- [Collatz conjecture (Wikipedia)](https://en.wikipedia.org/wiki/Collatz_conjecture) — states the conjecture this node restates in hub form; the hub picture, the three loops and exit pairing are original
+- [Lagarias, The 3x+1 problem: an overview (2021)](https://arxiv.org/abs/2111.02635) — survey of the standard tools this node's structure matches (accelerated maps, residue classes, inverse trees); the fair-block identity is the exact form of the average-ratio-one fact used there
+- [Lagarias and Weiss, The 3x+1 problem: two stochastic models (Ann. Appl. Probab. 1992)](https://doi.org/10.1214/aoap/1177005779) — models the backward tree modulo powers of 3; the ladder cycle and pairing_is_ladder are exact facts about that tree
+- [The Collatz map from the 6n-2 hub, session notes (docs/COLLATZ_NOTES.md)](https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/COLLATZ_NOTES.md) — project notes recording everything the session found, each item marked proved (a claim of this node), measured (with the script in scripts/collatz/ that reproduces it) or heuristic, and where each idea meets the literature
+
+## Related nodes
+
+Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
+
+- [`Wheel6`](Wheel6.md) — the hub and its three loops live in the 6n-1 and 6n+1 columns this node defines; no claim of Wheel6 is used
 
 ## History
 

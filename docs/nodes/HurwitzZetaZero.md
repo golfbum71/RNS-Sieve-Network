@@ -4,18 +4,7 @@
 
 **Status:** proved in Lean · **Diagram:** [How survivors spread across the cycle](../../GRAPH.md#how-survivors-spread-across-the-cycle)
 
-## Explanation
-
-For a point x with 0 < x ≤ 1, the Hurwitz zeta function at 0 equals one half minus x. Proved here from Mathlib alone, filling the case s = 0 that Mathlib's hurwitzZeta_neg_nat leaves as a TODO. Mathlib's even part at 0 and its functional equation reduce it to Mathlib's sinZeta x at 1. That is the sum of the sawtooth's Fourier series, a conditionally convergent series. Abel summation and dominated convergence show sinZeta x at 1 is the sum of its series, and Abel's limit theorem sums the series to π(1/2 - x). It is the analytic input GermainCriterion needs beyond Mathlib.
-
-**Key step:** sawtooth_partial_sums_holds: the series is the imaginary part of −log(1 − e^(2πix)); Dirichlet's test makes it converge, Abel's limit theorem identifies the limit with −log(1 − w), and the argument of 1 − w is πx − π/2.
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- [Hurwitz zeta function (Wikipedia), values at nonpositive integers](https://en.wikipedia.org/wiki/Hurwitz_zeta_function) — states the value at 0 through the Bernoulli polynomial B1
-- [Mathlib, Hurwitz zeta values (hurwitzZeta_neg_nat)](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/LSeries/HurwitzZetaValues.html) — the Lean result for the negative integers, which this node extends to 0 (the TODO in hurwitzZeta_neg_nat)
+[Explanation](#explanation)
 
 ## Notation
 
@@ -155,6 +144,19 @@ def sin_zeta_at_one_eq_series : Prop :=
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.HurwitzZetaZero.sin_zeta_at_one_eq_series_holds` in [`RNSSolutions/HurwitzZetaZero.lean`](../../RNSSolutions/HurwitzZetaZero.lean)
+
+## Explanation
+
+For a point x with 0 < x ≤ 1, the Hurwitz zeta function at 0 equals one half minus x. Proved here from Mathlib alone, filling the case s = 0 that Mathlib's hurwitzZeta_neg_nat leaves as a TODO. Mathlib's even part at 0 and its functional equation reduce it to Mathlib's sinZeta x at 1. That is the sum of the sawtooth's Fourier series, a conditionally convergent series. Abel summation and dominated convergence show sinZeta x at 1 is the sum of its series, and Abel's limit theorem sums the series to π(1/2 - x). It is the analytic input GermainCriterion needs beyond Mathlib.
+
+**Key step:** sawtooth_partial_sums_holds: the series is the imaginary part of −log(1 − e^(2πix)); Dirichlet's test makes it converge, Abel's limit theorem identifies the limit with −log(1 − w), and the argument of 1 − w is πx − π/2.
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- [Hurwitz zeta function (Wikipedia), values at nonpositive integers](https://en.wikipedia.org/wiki/Hurwitz_zeta_function) — states the value at 0 through the Bernoulli polynomial B1
+- [Mathlib, Hurwitz zeta values (hurwitzZeta_neg_nat)](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/LSeries/HurwitzZetaValues.html) — the Lean result for the negative integers, which this node extends to 0 (the TODO in hurwitzZeta_neg_nat)
 
 ## History
 

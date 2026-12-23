@@ -4,30 +4,7 @@
 
 **Status:** proved in Lean · **Diagram:** [Gaps between survivors and between primes](../../GRAPH.md#gaps-between-survivors-and-between-primes)
 
-## Explanation
-
-There is a number c such that every number from 2 on is a sum of at most c primes (Schnirelmann 1930). The wheels enter through one input: Selberg's upper bound for the Goldbach pairs of a number, which carries a factor for the wheels from 5 up that divide the number. That factor does not pile up on average: its square, added over the numbers up to N, is at most a constant times N. So the squares of the Goldbach pair counts up to N total at most a constant times N cubed over the fourth power of log N, while the counts themselves total at least the square of the number of primes up to half of N. By the Cauchy-Schwarz inequality and Chebyshev's lower bound for the number of primes, a positive share of numbers are sums of two primes. Schnirelmann's inequality (the density of a sumset is at least the sum of the densities minus their product) and his basis theorem then give a fixed number of summands. As proved, differs from the plan. The node rests on SelbergTwinRails, not on GapPairs: the factor of SelbergTwinRails is the one averaged, which avoids the totient. The constant c is not made explicit (it comes from an existence statement). Chebyshev's bound is taken from Mathlib. Schnirelmann's inequality and basis theorem are proved here because Mathlib has the density and the case of total density at least one but not the inequality.
-
-**What it adds:** SelbergTwinRails bounds the Goldbach pairs of one number. This node adds that bound up over all numbers and turns it into a statement about every number: a fixed number of primes is enough to reach each one.
-
-**Key step:** prime_pair_sums_density: by Cauchy–Schwarz, (the sum of Goldbach counts)² ≤ (the number of n with a Goldbach pair) × (the sum of squared counts); the first moment makes the left side about N²/(log N)², and the second moment makes the sum of squares at most C N³/(log N)⁴, so a positive share of numbers have a Goldbach pair.
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- [A. M. Odlyzko, Sieve Methods, senior thesis, Caltech (1971)](https://thesis.library.caltech.edu/8060/1/Odlyzko_am_1971.pdf) — Theorem 3.21; this node follows the same route (sieve upper bound for Goldbach pairs, second moment, Schnirelmann density)
-- [Schnirelmann density (Wikipedia)](https://en.wikipedia.org/wiki/Schnirelmann_density) — states Schnirelmann's inequality, the basis theorem and Schnirelmann's theorem, which this node proves
-- [Mathlib, Combinatorics/Schnirelmann.lean](https://github.com/leanprover-community/mathlib4/blob/master/Mathlib/Combinatorics/Schnirelmann.lean) — the definition of Schnirelmann density and the case of total density at least one, used here
-- [Mathlib, NumberTheory/Chebyshev.lean](https://github.com/leanprover-community/mathlib4/blob/master/Mathlib/NumberTheory/Chebyshev.lean) — Chebyshev's lower bound for the number of primes, used here
-
-## Related nodes
-
-Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
-
-- [`GapPairs`](GapPairs.md) — the same Selberg bound for Goldbach pairs compared with the totient; not used here, because the factor of SelbergTwinRails is averaged directly
-- [`RomanoffTheorem`](RomanoffTheorem.md) — the same second-moment argument
-- [`GapConjectures`](GapConjectures.md) — Goldbach's conjecture would give three summands; this node gives a fixed number without it
+[Explanation](#explanation)
 
 ## Notation
 
@@ -285,6 +262,31 @@ def schnirelmann_bounded_sum : Prop :=
 **Rests on:** [`Schnirelmann.prime_pair_sums_density`](Schnirelmann.md#prime_pair_sums_density), [`Schnirelmann.schnirelmann_basis`](Schnirelmann.md#schnirelmann_basis)
 
 **Proof:** `RNS.Schnirelmann.schnirelmann_bounded_sum_step` in [`RNSSolutions/Schnirelmann.lean`](../../RNSSolutions/Schnirelmann.lean)
+
+## Explanation
+
+There is a number c such that every number from 2 on is a sum of at most c primes (Schnirelmann 1930). The wheels enter through one input: Selberg's upper bound for the Goldbach pairs of a number, which carries a factor for the wheels from 5 up that divide the number. That factor does not pile up on average: its square, added over the numbers up to N, is at most a constant times N. So the squares of the Goldbach pair counts up to N total at most a constant times N cubed over the fourth power of log N, while the counts themselves total at least the square of the number of primes up to half of N. By the Cauchy-Schwarz inequality and Chebyshev's lower bound for the number of primes, a positive share of numbers are sums of two primes. Schnirelmann's inequality (the density of a sumset is at least the sum of the densities minus their product) and his basis theorem then give a fixed number of summands. As proved, differs from the plan. The node rests on SelbergTwinRails, not on GapPairs: the factor of SelbergTwinRails is the one averaged, which avoids the totient. The constant c is not made explicit (it comes from an existence statement). Chebyshev's bound is taken from Mathlib. Schnirelmann's inequality and basis theorem are proved here because Mathlib has the density and the case of total density at least one but not the inequality.
+
+**What it adds:** SelbergTwinRails bounds the Goldbach pairs of one number. This node adds that bound up over all numbers and turns it into a statement about every number: a fixed number of primes is enough to reach each one.
+
+**Key step:** prime_pair_sums_density: by Cauchy–Schwarz, (the sum of Goldbach counts)² ≤ (the number of n with a Goldbach pair) × (the sum of squared counts); the first moment makes the left side about N²/(log N)², and the second moment makes the sum of squares at most C N³/(log N)⁴, so a positive share of numbers have a Goldbach pair.
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- [A. M. Odlyzko, Sieve Methods, senior thesis, Caltech (1971)](https://thesis.library.caltech.edu/8060/1/Odlyzko_am_1971.pdf) — Theorem 3.21; this node follows the same route (sieve upper bound for Goldbach pairs, second moment, Schnirelmann density)
+- [Schnirelmann density (Wikipedia)](https://en.wikipedia.org/wiki/Schnirelmann_density) — states Schnirelmann's inequality, the basis theorem and Schnirelmann's theorem, which this node proves
+- [Mathlib, Combinatorics/Schnirelmann.lean](https://github.com/leanprover-community/mathlib4/blob/master/Mathlib/Combinatorics/Schnirelmann.lean) — the definition of Schnirelmann density and the case of total density at least one, used here
+- [Mathlib, NumberTheory/Chebyshev.lean](https://github.com/leanprover-community/mathlib4/blob/master/Mathlib/NumberTheory/Chebyshev.lean) — Chebyshev's lower bound for the number of primes, used here
+
+## Related nodes
+
+Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
+
+- [`GapPairs`](GapPairs.md) — the same Selberg bound for Goldbach pairs compared with the totient; not used here, because the factor of SelbergTwinRails is averaged directly
+- [`RomanoffTheorem`](RomanoffTheorem.md) — the same second-moment argument
+- [`GapConjectures`](GapConjectures.md) — Goldbach's conjecture would give three summands; this node gives a fixed number without it
 
 ## History
 

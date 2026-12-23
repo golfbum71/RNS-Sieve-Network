@@ -4,17 +4,7 @@
 
 **Status:** proved in Lean · **Diagram:** [Patterns, admissibility and the Hardy-Littlewood constants](../../GRAPH.md#patterns-admissibility-and-the-hardy-littlewood-constants)
 
-## Explanation
-
-Each wheel's correction factor differs from 1 by an amount that shrinks like one over the wheel size squared, so the product over all wheels converges, and for an admissible pattern the result is strictly positive. The exact surviving fraction equals the correction product times the naive independent-blocking guess.
-
-**Key step:** delta_bound_aux: once the wheel exceeds every offset the pattern covers exactly k positions, and the factor's distance from 1 is a polynomial gap ((p − 1)^k − p^(k−1)(p − k)) over (p − 1)^k, which is of size k²/p²; summable over primes, so the product converges, and with no factor 0 its value is positive.
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- G. H. Hardy, J. E. Littlewood, [Some problems of 'Partitio numerorum'; III: On the expression of a number as a sum of primes, Acta Math. 44 (1923), 1-70](https://archive.ymsc.tsinghua.edu.cn/pacm_paperurl/20170108203038474495327) — defines the singular series whose convergence and positivity this node proves
+[Explanation](#explanation)
 
 ## Notation
 
@@ -182,6 +172,18 @@ def local_density_factorization : Prop :=
 **Rests on:** [`SurvivorCount.general_survivor_count`](SurvivorCount.md#general_survivor_count)
 
 **Proof:** `RNS.SingularSeries.local_density_factorization_step` in [`RNSSolutions/SingularSeries.lean`](../../RNSSolutions/SingularSeries.lean); joined to its inputs in [`RNSSolutions/Assemble.lean`](../../RNSSolutions/Assemble.lean)
+
+## Explanation
+
+Each wheel's correction factor differs from 1 by an amount that shrinks like one over the wheel size squared, so the product over all wheels converges, and for an admissible pattern the result is strictly positive. The exact surviving fraction equals the correction product times the naive independent-blocking guess.
+
+**Key step:** delta_bound_aux: once the wheel exceeds every offset the pattern covers exactly k positions, and the factor's distance from 1 is a polynomial gap ((p − 1)^k − p^(k−1)(p − k)) over (p − 1)^k, which is of size k²/p²; summable over primes, so the product converges, and with no factor 0 its value is positive.
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- G. H. Hardy, J. E. Littlewood, [Some problems of 'Partitio numerorum'; III: On the expression of a number as a sum of primes, Acta Math. 44 (1923), 1-70](https://archive.ymsc.tsinghua.edu.cn/pacm_paperurl/20170108203038474495327) — defines the singular series whose convergence and positivity this node proves
 
 ## History
 

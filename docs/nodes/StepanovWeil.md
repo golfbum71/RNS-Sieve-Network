@@ -4,26 +4,7 @@
 
 **Status:** cited from a published paper; not proved in Lean · **Diagram:** [One wheel at a time: squares, characters and the number 24](../../GRAPH.md#one-wheel-at-a-time-squares-characters-and-the-number-24)
 
-## Explanation
-
-On an odd prime wheel, take an offset pattern whose members sit on different positions of the wheel and multiply a position's distances from all of them. The quadratic character of that product, added around the wheel, has square at most (the number of offsets minus 1) squared times the wheel size: a sum of wheel-size many terms of size 1 cancels down to about the square root of the wheel size. This is Weil's bound (1948) for the curve y² = the product; Stepanov (1969) found an elementary proof with an auxiliary polynomial that vanishes to high order. Cited, not proved in Lean; Stepanov's method is the route to a Lean proof, since it needs no algebraic geometry.
-
-**Key step:** Cited (Weil's bound, with Stepanov's elementary method); recorded as a statement with its source, not proved in Lean here.
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- [S. Kopparty, The Weil bounds, Topics in Finite Fields (Rutgers, 2013)](https://sites.math.rutgers.edu/~sk1233/courses/finitefields-F13/weil.pdf) — states the bound and proves special cases by Stepanov's method
-- [Finite Fields: Root Sets, Frobenius, and Algebraic Structure, §18.23 (arXiv:2610.36727)](https://arxiv.org/abs/2610.36727) — Weil bounds for polynomial character sums by Stepanov's method; a possible blueprint for a Lean proof
-
-## Related nodes
-
-Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
-
-- [`QuadraticCharSum`](QuadraticCharSum.md) — the exact two-offset case, where the sum is −1
-- [`HasseCurve`](HasseCurve.md) — Hasse's bound for three consecutive offsets, the three-offset case; proved there by Jacobsthal's method without this citation
-- [`Admissibility`](Admissibility.md) — the same offset patterns; the condition that no two offsets share a position is the pattern having its full count of blocked positions on the wheel
+[Explanation](#explanation)
 
 ## Notation
 
@@ -71,6 +52,27 @@ def weil_pattern_bound : Prop :=
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Justification:** cited — A. Weil, Sur les courbes algébriques et les variétés qui s'en déduisent (1948); elementary proof by S. A. Stepanov (1969), in the form of W. M. Schmidt, Equations over Finite Fields (1976), the bound on the character sum of a polynomial with distinct roots, by the degree minus 1 times the square root of the field size. Not proved in Lean.
+
+## Explanation
+
+On an odd prime wheel, take an offset pattern whose members sit on different positions of the wheel and multiply a position's distances from all of them. The quadratic character of that product, added around the wheel, has square at most (the number of offsets minus 1) squared times the wheel size: a sum of wheel-size many terms of size 1 cancels down to about the square root of the wheel size. This is Weil's bound (1948) for the curve y² = the product; Stepanov (1969) found an elementary proof with an auxiliary polynomial that vanishes to high order. Cited, not proved in Lean; Stepanov's method is the route to a Lean proof, since it needs no algebraic geometry.
+
+**Key step:** Cited (Weil's bound, with Stepanov's elementary method); recorded as a statement with its source, not proved in Lean here.
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- [S. Kopparty, The Weil bounds, Topics in Finite Fields (Rutgers, 2013)](https://sites.math.rutgers.edu/~sk1233/courses/finitefields-F13/weil.pdf) — states the bound and proves special cases by Stepanov's method
+- [Finite Fields: Root Sets, Frobenius, and Algebraic Structure, §18.23 (arXiv:2610.36727)](https://arxiv.org/abs/2610.36727) — Weil bounds for polynomial character sums by Stepanov's method; a possible blueprint for a Lean proof
+
+## Related nodes
+
+Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
+
+- [`QuadraticCharSum`](QuadraticCharSum.md) — the exact two-offset case, where the sum is −1
+- [`HasseCurve`](HasseCurve.md) — Hasse's bound for three consecutive offsets, the three-offset case; proved there by Jacobsthal's method without this citation
+- [`Admissibility`](Admissibility.md) — the same offset patterns; the condition that no two offsets share a position is the pattern having its full count of blocked positions on the wheel
 
 ## History
 

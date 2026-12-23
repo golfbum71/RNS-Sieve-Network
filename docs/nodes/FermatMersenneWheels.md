@@ -4,29 +4,7 @@
 
 **Status:** proved in Lean · **Diagram:** [One wheel at a time: squares, characters and the number 24](../../GRAPH.md#one-wheel-at-a-time-squares-characters-and-the-number-24)
 
-## Explanation
-
-Where the Fermat numbers 2^(2^j) + 1 and the Mersenne numbers 2^p - 1 sit in the 6n±1 framework, and which wheels can block them. From j = 1 on every Fermat number is at 6n - 1 and its index n steps to 6n² - 4n + 1 at the next one; for odd exponents every Mersenne number is at 6n + 1 and raising the exponent by 2 steps n to 4n + 1. Each wheel gets one chance: it blocks at most one Fermat number (Goldbach) and at most one Mersenne number with a prime exponent. A wheel blocking the j-th Fermat number (j at least 2) is k·2^(j+2) + 1 (Euler, sharpened by Lucas); a wheel blocking 2^p - 1 leaves 1 on division by 2p (Fermat); and when p leaves 3 on division by 4 and 2p + 1 is prime, wheel 2p + 1 always blocks 2^p - 1 (stated by Euler 1750, proved by Lagrange 1775). The wheel facts are classical; the columns, the index steps and reading the facts as wheel positions in the 6n±1 framework are this network's. Nothing here decides whether there are finitely or infinitely many Fermat or Mersenne primes.
-
-**Key step:** mersenne_wheel_form_holds: if q divides 2^p − 1 then 2 has order exactly p on the wheel q, and an order always divides q − 1; since q − 1 is also even, 2p divides q − 1.
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- [Fermat number (Wikipedia)](https://en.wikipedia.org/wiki/Fermat_number) — Goldbach's coprimality (1730) and the divisor form k·2^(j+2) + 1 (Euler 1747, Lucas 1878)
-- [Mathlib, Mathlib/NumberTheory/Fermat.lean](https://github.com/leanprover-community/mathlib4/blob/master/Mathlib/NumberTheory/Fermat.lean) — Lean proofs of Goldbach's coprimality and the Fermat divisor form, used here
-- [Factor of Mersenne Number Mp is of form 2kp + 1 (ProofWiki)](https://proofwiki.org/wiki/Factor_of_Mersenne_Number_Mp_is_of_form_2kp_%2B_1) — the Mersenne divisor form (Fermat), proved here
-- [Euler and Lagrange on Mersenne Divisors (Chris Caldwell, PrimePages)](https://t5k.org/notes/proofs/MerDiv2.html) — the 2p + 1 theorem, stated by Euler 1750 and proved by Lagrange 1775; proved here by the same route
-- [Mersenne prime (Wikipedia)](https://en.wikipedia.org/wiki/Mersenne_prime) — background; examples 23 | 2^11 - 1 and 47 | 2^23 - 1
-
-## Related nodes
-
-Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
-
-- [`ColumnStructure`](ColumnStructure.md) — the 6n - 1 and 6n + 1 columns these numbers sit in
-- [`SophieGermainWheel`](SophieGermainWheel.md) — the Euler–Lagrange block is a statement about Sophie Germain pairs p, 2p + 1
-- [`Infinitude`](Infinitude.md) — Goldbach's coprimality of Fermat numbers is a second proof that primes are infinite
+[Explanation](#explanation)
 
 ## Notation
 
@@ -305,6 +283,30 @@ def euler_lagrange_block : Prop :=
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.FermatMersenneWheels.euler_lagrange_block_holds` in [`RNSSolutions/FermatMersenneWheels.lean`](../../RNSSolutions/FermatMersenneWheels.lean)
+
+## Explanation
+
+Where the Fermat numbers 2^(2^j) + 1 and the Mersenne numbers 2^p - 1 sit in the 6n±1 framework, and which wheels can block them. From j = 1 on every Fermat number is at 6n - 1 and its index n steps to 6n² - 4n + 1 at the next one; for odd exponents every Mersenne number is at 6n + 1 and raising the exponent by 2 steps n to 4n + 1. Each wheel gets one chance: it blocks at most one Fermat number (Goldbach) and at most one Mersenne number with a prime exponent. A wheel blocking the j-th Fermat number (j at least 2) is k·2^(j+2) + 1 (Euler, sharpened by Lucas); a wheel blocking 2^p - 1 leaves 1 on division by 2p (Fermat); and when p leaves 3 on division by 4 and 2p + 1 is prime, wheel 2p + 1 always blocks 2^p - 1 (stated by Euler 1750, proved by Lagrange 1775). The wheel facts are classical; the columns, the index steps and reading the facts as wheel positions in the 6n±1 framework are this network's. Nothing here decides whether there are finitely or infinitely many Fermat or Mersenne primes.
+
+**Key step:** mersenne_wheel_form_holds: if q divides 2^p − 1 then 2 has order exactly p on the wheel q, and an order always divides q − 1; since q − 1 is also even, 2p divides q − 1.
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- [Fermat number (Wikipedia)](https://en.wikipedia.org/wiki/Fermat_number) — Goldbach's coprimality (1730) and the divisor form k·2^(j+2) + 1 (Euler 1747, Lucas 1878)
+- [Mathlib, Mathlib/NumberTheory/Fermat.lean](https://github.com/leanprover-community/mathlib4/blob/master/Mathlib/NumberTheory/Fermat.lean) — Lean proofs of Goldbach's coprimality and the Fermat divisor form, used here
+- [Factor of Mersenne Number Mp is of form 2kp + 1 (ProofWiki)](https://proofwiki.org/wiki/Factor_of_Mersenne_Number_Mp_is_of_form_2kp_%2B_1) — the Mersenne divisor form (Fermat), proved here
+- [Euler and Lagrange on Mersenne Divisors (Chris Caldwell, PrimePages)](https://t5k.org/notes/proofs/MerDiv2.html) — the 2p + 1 theorem, stated by Euler 1750 and proved by Lagrange 1775; proved here by the same route
+- [Mersenne prime (Wikipedia)](https://en.wikipedia.org/wiki/Mersenne_prime) — background; examples 23 | 2^11 - 1 and 47 | 2^23 - 1
+
+## Related nodes
+
+Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
+
+- [`ColumnStructure`](ColumnStructure.md) — the 6n - 1 and 6n + 1 columns these numbers sit in
+- [`SophieGermainWheel`](SophieGermainWheel.md) — the Euler–Lagrange block is a statement about Sophie Germain pairs p, 2p + 1
+- [`Infinitude`](Infinitude.md) — Goldbach's coprimality of Fermat numbers is a second proof that primes are infinite
 
 ## History
 

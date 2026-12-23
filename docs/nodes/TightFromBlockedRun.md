@@ -4,26 +4,7 @@
 
 **Status:** proved in Lean · **Diagram:** [The Lonely Runner: pile-ups, shifts and residue sieves](../../GRAPH.md#the-lonely-runner-pile-ups-shifts-and-residue-sieves)
 
-## Explanation
-
-The consecutive speeds 1 up to one less than the number of runners are tight: the time one over the number of runners gives every runner one part of a lap of room, and no time gives more (Dirichlet's pigeonhole). Speed up the runner of speed r to m times its speed. If every number from the number of runners minus r up to m times that, minus one, shares a factor with r (a run of positions blocked by the wheels of r), the new set is still tight. The proof replaces one runner at a time (Goddyn and Wong's Lemma 3.2): at a time when only the sped-up runner could have been close, either a smaller wheel of r takes its place, or an unchanged runner whose speed is the inverse remainder for r does, and the blocked run is exactly what keeps that runner unchanged. A blocked run is shorter than the speed that blocks it, which keeps the sped-up runner off the fence post at the time one over the number of runners. This is the wheel-native part of the link between tight lonely runners and Jacobsthal's problem (JacobsthalTightness): the longer the blocked runs of a wheel cycle, the more a runner can be sped up. Goddyn and Wong 2006, Theorem 2.1 (sufficiency direction) and Lemma 3.2, at times that are fractions; never strictly lonely means every fractional time has a runner at most one part from the start. Several runners at once (Theorem 3.1): speed them up one at a time in increasing order; each sped-up speed is even (its blocked run contains a power of 2) and more than half the field (a blocked run is shorter than its speed), so no unchanged runner the replacement needs has been sped up, and the sped-up speeds never collide. Goddyn and Wong use Bertrand's postulate for a sharper run bound; it is not needed here. Not proved: the necessity direction, and real times.
-
-**Key step:** one_step_replacement: if the old runner r is near at the time k/M but m × r is not, write r × k as a whole number of laps a plus a small signed remainder e; either a prime of r divides a, and r / p is near, or a is invertible for r and the inverse picks an unchanged speed b that is near.
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- [L. Goddyn and E. B. Wong, Tight instances of the lonely runner, Integers 6 (2006) A38](https://www.sfu.ca/~goddyn/Papers/063tight_lonely_runner.tex.txt) — Theorem 2.1 (sufficiency) and Lemma 3.2, proved here at fractional times
-- [Tight instances of the Lonely Runner Conjecture, one-entry modifications and the growth of speeds, arXiv 2608.13599](https://arxiv.org/abs/2608.13599) — restates the one-entry theorem with the blocked-run condition (Theorem 1.1)
-
-## Related nodes
-
-Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
-
-- [`JacobsthalTightness`](JacobsthalTightness.md) — the cited picture this node starts to prove
-- [`BlockingRuns`](BlockingRuns.md) — the blocked run here is a run of positions blocked by the wheels of r
-- [`FieldSizeTimes`](FieldSizeTimes.md) — the lonely time one over the number of runners
+[Explanation](#explanation)
 
 ## Notation
 
@@ -313,6 +294,27 @@ def several_acceleration_tight : Prop :=
 **Rests on:** [`TightFromBlockedRun.consecutive_covered`](TightFromBlockedRun.md#consecutive_covered), [`TightFromBlockedRun.one_step_replacement`](TightFromBlockedRun.md#one_step_replacement), [`TightFromBlockedRun.accelerated_large`](TightFromBlockedRun.md#accelerated_large), [`TightFromBlockedRun.accelerated_even`](TightFromBlockedRun.md#accelerated_even), [`FieldSizeTimes.field_size_far_iff`](FieldSizeTimes.md#field_size_far_iff)
 
 **Proof:** `RNS.TightFromBlockedRun.several_acceleration_tight_step` in [`RNSSolutions/TightFromBlockedRun.lean`](../../RNSSolutions/TightFromBlockedRun.lean)
+
+## Explanation
+
+The consecutive speeds 1 up to one less than the number of runners are tight: the time one over the number of runners gives every runner one part of a lap of room, and no time gives more (Dirichlet's pigeonhole). Speed up the runner of speed r to m times its speed. If every number from the number of runners minus r up to m times that, minus one, shares a factor with r (a run of positions blocked by the wheels of r), the new set is still tight. The proof replaces one runner at a time (Goddyn and Wong's Lemma 3.2): at a time when only the sped-up runner could have been close, either a smaller wheel of r takes its place, or an unchanged runner whose speed is the inverse remainder for r does, and the blocked run is exactly what keeps that runner unchanged. A blocked run is shorter than the speed that blocks it, which keeps the sped-up runner off the fence post at the time one over the number of runners. This is the wheel-native part of the link between tight lonely runners and Jacobsthal's problem (JacobsthalTightness): the longer the blocked runs of a wheel cycle, the more a runner can be sped up. Goddyn and Wong 2006, Theorem 2.1 (sufficiency direction) and Lemma 3.2, at times that are fractions; never strictly lonely means every fractional time has a runner at most one part from the start. Several runners at once (Theorem 3.1): speed them up one at a time in increasing order; each sped-up speed is even (its blocked run contains a power of 2) and more than half the field (a blocked run is shorter than its speed), so no unchanged runner the replacement needs has been sped up, and the sped-up speeds never collide. Goddyn and Wong use Bertrand's postulate for a sharper run bound; it is not needed here. Not proved: the necessity direction, and real times.
+
+**Key step:** one_step_replacement: if the old runner r is near at the time k/M but m × r is not, write r × k as a whole number of laps a plus a small signed remainder e; either a prime of r divides a, and r / p is near, or a is invertible for r and the inverse picks an unchanged speed b that is near.
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- [L. Goddyn and E. B. Wong, Tight instances of the lonely runner, Integers 6 (2006) A38](https://www.sfu.ca/~goddyn/Papers/063tight_lonely_runner.tex.txt) — Theorem 2.1 (sufficiency) and Lemma 3.2, proved here at fractional times
+- [Tight instances of the Lonely Runner Conjecture, one-entry modifications and the growth of speeds, arXiv 2608.13599](https://arxiv.org/abs/2608.13599) — restates the one-entry theorem with the blocked-run condition (Theorem 1.1)
+
+## Related nodes
+
+Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
+
+- [`JacobsthalTightness`](JacobsthalTightness.md) — the cited picture this node starts to prove
+- [`BlockingRuns`](BlockingRuns.md) — the blocked run here is a run of positions blocked by the wheels of r
+- [`FieldSizeTimes`](FieldSizeTimes.md) — the lonely time one over the number of runners
 
 ## History
 

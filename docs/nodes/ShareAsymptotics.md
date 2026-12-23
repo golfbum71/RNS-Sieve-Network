@@ -4,27 +4,7 @@
 
 **Status:** proved in Lean · **Diagram:** [Survivor shares and analytic inputs](../../GRAPH.md#survivor-shares-and-analytic-inputs)
 
-## Explanation
-
-With the wheels up to n, the share of the cycle that survives, times log n, tends to e to the minus Euler's constant (about 0.5615); the twin share times log n squared tends to twice the odd twin product times e to the minus twice Euler's constant (about 0.4162); and in general a nonempty admissible pattern's share times log n to the number of offsets tends to its Hardy-Littlewood constant times e to the minus Euler's constant to that power. Numerically 0.56144, 0.41618, and 0.50583 for the pattern 0, 2, 6 (limit 0.50589), at n a million.
-
-**What it adds:** ShareBounds bounds the survivor share by one over the logarithm and the twin share by twice its square; this node gives the true rates, showing the first bound is sharp up to the factor e to the minus Euler's constant.
-
-**Key step:** The share for any pattern factors as (the partial product of its correction factors) × (the plain survivor share) raised to the number of offsets (local_density_factorization); the first tends to the Hardy-Littlewood constant and the second, by Mertens' third theorem, to e^(−γ)/log n.
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- [Mertens' theorems (Wikipedia)](https://en.wikipedia.org/wiki/Mertens%27_theorems) — Mertens' third theorem, which gives both rates
-- [Twin prime constant (Wikipedia, Twin prime)](https://en.wikipedia.org/wiki/Twin_prime#First_Hardy%E2%80%93Littlewood_conjecture) — the odd twin product (twin-prime constant), about 0.6602
-
-## Related nodes
-
-Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
-
-- [`ShareBounds`](ShareBounds.md) — the elementary upper bounds these rates sharpen
-- [`TwinConstant`](TwinConstant.md) — the classical twin-prime constant, twice the odd twin product (odd_twin_product_eq_classical)
+[Explanation](#explanation)
 
 ## Notation
 
@@ -246,6 +226,28 @@ def pattern_share_asymptotic : Prop :=
 **Rests on:** [`SingularSeries.local_density_factorization`](SingularSeries.md#local_density_factorization), [`SingularSeries.factor_multipliable`](SingularSeries.md#factor_multipliable), [`MertensThird.mertens_third`](MertensThird.md#mertens_third)
 
 **Proof:** `RNS.ShareAsymptotics.pattern_share_asymptotic_step` in [`RNSSolutions/ShareAsymptotics.lean`](../../RNSSolutions/ShareAsymptotics.lean)
+
+## Explanation
+
+With the wheels up to n, the share of the cycle that survives, times log n, tends to e to the minus Euler's constant (about 0.5615); the twin share times log n squared tends to twice the odd twin product times e to the minus twice Euler's constant (about 0.4162); and in general a nonempty admissible pattern's share times log n to the number of offsets tends to its Hardy-Littlewood constant times e to the minus Euler's constant to that power. Numerically 0.56144, 0.41618, and 0.50583 for the pattern 0, 2, 6 (limit 0.50589), at n a million.
+
+**What it adds:** ShareBounds bounds the survivor share by one over the logarithm and the twin share by twice its square; this node gives the true rates, showing the first bound is sharp up to the factor e to the minus Euler's constant.
+
+**Key step:** The share for any pattern factors as (the partial product of its correction factors) × (the plain survivor share) raised to the number of offsets (local_density_factorization); the first tends to the Hardy-Littlewood constant and the second, by Mertens' third theorem, to e^(−γ)/log n.
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- [Mertens' theorems (Wikipedia)](https://en.wikipedia.org/wiki/Mertens%27_theorems) — Mertens' third theorem, which gives both rates
+- [Twin prime constant (Wikipedia, Twin prime)](https://en.wikipedia.org/wiki/Twin_prime#First_Hardy%E2%80%93Littlewood_conjecture) — the odd twin product (twin-prime constant), about 0.6602
+
+## Related nodes
+
+Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
+
+- [`ShareBounds`](ShareBounds.md) — the elementary upper bounds these rates sharpen
+- [`TwinConstant`](TwinConstant.md) — the classical twin-prime constant, twice the odd twin product (odd_twin_product_eq_classical)
 
 ## History
 

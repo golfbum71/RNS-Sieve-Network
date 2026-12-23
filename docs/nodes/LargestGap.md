@@ -4,25 +4,7 @@
 
 **Status:** proved in Lean · **Diagram:** [How survivors spread across the cycle](../../GRAPH.md#how-survivors-spread-across-the-cycle)
 
-## Explanation
-
-For prime wheels, the survivors up to a point and their proportional share (the point times the share of survivors in one cycle) drift apart and back: between whole numbers the gap falls at the share's rate, and at a survivor it jumps up by one. Adding one new prime wheel at most doubles the largest gap, minus one over the new prime (Codecà and Nair 1998, Theorem 1(i)). The gap bound is stated at the whole numbers, at the top of each jump and just before the next whole number, which is the same as a bound at every real point. Proof: by Meissel's identity the new gap at a point is the old gap there minus the old gap at the point divided by the new prime; comparing with the first survivor above, or the last one below, that point divided by the new prime gives two bounds, and one of them always reaches the claimed one. As proved, differs from the plan: the bound is proved in this discrete form directly, with no supremum over real fractions; the exact mean-square formula (mean_square_gap, their Theorem 3(i)) needs integration of sawtooth products and stays planned.
-
-**What it adds:** Turns UniformSubdivision's one-wheel-removed count into a bound on how far the survivor count can stray from its share as wheels are added.
-
-**Key step:** Meissel's identity (the new count is the old count minus the old count at n/p) turns the new gap at n into the old gap at n minus the old gap near n/p; comparing with the first old survivor past n/p (or the last one before it) bounds each side by 2D − 1/p.
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- [P. Codecà and M. Nair, Extremal values of Delta(x,N), Canad. Math. Bull. 41 (1998), 335-347](https://doi.org/10.4153/CMB-1998-046-3) — Theorem 1(i); Theorem 3(i) for the mean square (read from the paper)
-
-## Related nodes
-
-Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
-
-- [`JacobsthalTightness`](JacobsthalTightness.md) — Jacobsthal's problem decides which lonely-runner speed sets are tight
+[Explanation](#explanation)
 
 ## Notation
 
@@ -77,6 +59,26 @@ def largest_gap_add_wheel : Prop :=
 **Rests on:** [`UniformSubdivision.frozen_wheels_repeat`](UniformSubdivision.md#frozen_wheels_repeat), [`UniformSubdivision.one_wheel_removed`](UniformSubdivision.md#one_wheel_removed)
 
 **Proof:** `RNS.LargestGap.largest_gap_add_wheel_step` in [`RNSSolutions/LargestGap.lean`](../../RNSSolutions/LargestGap.lean)
+
+## Explanation
+
+For prime wheels, the survivors up to a point and their proportional share (the point times the share of survivors in one cycle) drift apart and back: between whole numbers the gap falls at the share's rate, and at a survivor it jumps up by one. Adding one new prime wheel at most doubles the largest gap, minus one over the new prime (Codecà and Nair 1998, Theorem 1(i)). The gap bound is stated at the whole numbers, at the top of each jump and just before the next whole number, which is the same as a bound at every real point. Proof: by Meissel's identity the new gap at a point is the old gap there minus the old gap at the point divided by the new prime; comparing with the first survivor above, or the last one below, that point divided by the new prime gives two bounds, and one of them always reaches the claimed one. As proved, differs from the plan: the bound is proved in this discrete form directly, with no supremum over real fractions; the exact mean-square formula (mean_square_gap, their Theorem 3(i)) needs integration of sawtooth products and stays planned.
+
+**What it adds:** Turns UniformSubdivision's one-wheel-removed count into a bound on how far the survivor count can stray from its share as wheels are added.
+
+**Key step:** Meissel's identity (the new count is the old count minus the old count at n/p) turns the new gap at n into the old gap at n minus the old gap near n/p; comparing with the first old survivor past n/p (or the last one before it) bounds each side by 2D − 1/p.
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- [P. Codecà and M. Nair, Extremal values of Delta(x,N), Canad. Math. Bull. 41 (1998), 335-347](https://doi.org/10.4153/CMB-1998-046-3) — Theorem 1(i); Theorem 3(i) for the mean square (read from the paper)
+
+## Related nodes
+
+Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
+
+- [`JacobsthalTightness`](JacobsthalTightness.md) — Jacobsthal's problem decides which lonely-runner speed sets are tight
 
 ## History
 

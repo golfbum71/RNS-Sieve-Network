@@ -4,26 +4,7 @@
 
 **Status:** proved in Lean · **Diagram:** [One wheel at a time: squares, characters and the number 24](../../GRAPH.md#one-wheel-at-a-time-squares-characters-and-the-number-24)
 
-## Explanation
-
-On a prime wheel, give each position +1 if it is a nonzero square, −1 if it is not a square, and 0 at 0 (the quadratic character). For two offsets, multiply a position's distances from them and add the character of the product around the wheel: the total is −1 when the offsets sit on different positions of the wheel, and the wheel size minus 1 when they coincide. The same −1 holds for any quadratic whose discriminant is not 0, split or not. This is the exact degree-two case of the square-root bounds of Hasse and Weil (nodes HasseCurve, StepanovWeil); the proof goes through Mathlib's Jacobi sums. A classical fact, not new here.
-
-**Key step:** sum_mul_add_eq: rescaling turns the sum for x(x + d) into the sum for t(t + 1), which is a Jacobi sum of the quadratic character with itself; Mathlib evaluates that as minus the character of −1, and the two factors of the character of −1 multiply to 1.
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- [S. Kopparty, The Weil bounds, Topics in Finite Fields (Rutgers, 2013)](https://sites.math.rutgers.edu/~sk1233/courses/finitefields-F13/weil.pdf) — the quadratic-character sums and their bounds; this node is the exact degree-two case
-- [Jacobi sum (Wikipedia)](https://en.wikipedia.org/wiki/Jacobi_sum) — the Jacobi sum of the quadratic character with itself, used in the proof
-
-## Related nodes
-
-Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
-
-- [`StepanovWeil`](StepanovWeil.md) — the square-root bound for any number of offsets; this node is the exact two-offset case
-- [`SurvivorCount`](SurvivorCount.md) — the same wheel and the same offset pattern, counted by blocked positions instead of by the character
-- [`PolynomialPatterns`](PolynomialPatterns.md) — quadratic patterns such as the square plus one, counted wheel by wheel
+[Explanation](#explanation)
 
 ## Notation
 
@@ -125,6 +106,27 @@ def quadratic_char_sum : Prop :=
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.QuadraticCharSum.quadratic_char_sum_holds` in [`RNSSolutions/QuadraticCharSum.lean`](../../RNSSolutions/QuadraticCharSum.lean)
+
+## Explanation
+
+On a prime wheel, give each position +1 if it is a nonzero square, −1 if it is not a square, and 0 at 0 (the quadratic character). For two offsets, multiply a position's distances from them and add the character of the product around the wheel: the total is −1 when the offsets sit on different positions of the wheel, and the wheel size minus 1 when they coincide. The same −1 holds for any quadratic whose discriminant is not 0, split or not. This is the exact degree-two case of the square-root bounds of Hasse and Weil (nodes HasseCurve, StepanovWeil); the proof goes through Mathlib's Jacobi sums. A classical fact, not new here.
+
+**Key step:** sum_mul_add_eq: rescaling turns the sum for x(x + d) into the sum for t(t + 1), which is a Jacobi sum of the quadratic character with itself; Mathlib evaluates that as minus the character of −1, and the two factors of the character of −1 multiply to 1.
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- [S. Kopparty, The Weil bounds, Topics in Finite Fields (Rutgers, 2013)](https://sites.math.rutgers.edu/~sk1233/courses/finitefields-F13/weil.pdf) — the quadratic-character sums and their bounds; this node is the exact degree-two case
+- [Jacobi sum (Wikipedia)](https://en.wikipedia.org/wiki/Jacobi_sum) — the Jacobi sum of the quadratic character with itself, used in the proof
+
+## Related nodes
+
+Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
+
+- [`StepanovWeil`](StepanovWeil.md) — the square-root bound for any number of offsets; this node is the exact two-offset case
+- [`SurvivorCount`](SurvivorCount.md) — the same wheel and the same offset pattern, counted by blocked positions instead of by the character
+- [`PolynomialPatterns`](PolynomialPatterns.md) — quadratic patterns such as the square plus one, counted wheel by wheel
 
 ## History
 

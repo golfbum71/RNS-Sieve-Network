@@ -4,24 +4,7 @@
 
 **Status:** proved in Lean · **Diagram:** [Foundations: wheels, cycles and columns](../../GRAPH.md#foundations-wheels-cycles-and-columns)
 
-## Explanation
-
-Once the Lagrange–Waring condition is met, the number of starting positions left to test for an evenly spaced prime run is an exact product over the wheels: one fewer than the wheel size where the wheel divides the spacing, and the run length fewer elsewhere.
-
-**Key step:** w_ap_offsets_of_gt_not_dvd: on a wheel bigger than the run that does not divide the spacing, the run's terms all land on different positions, so it covers exactly as many positions as it has terms.
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- [Divisibility of Common Difference of Arithmetic Sequence of Primes (ProofWiki)](https://www.proofwiki.org/wiki/Divisibility_of_Common_Difference_of_Arithmetic_Sequence_of_Primes) — the condition this node starts from, classical
-
-## Related nodes
-
-Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
-
-- [`Admissibility`](Admissibility.md) — the Lagrange–Waring condition this node assumes is exactly admissibility of the run's offset pattern (ap_offsets_admissible_iff)
-- [`ShieldCertificates`](ShieldCertificates.md) — ShieldCertificates forces the Lagrange–Waring condition on real prime runs, and its forward and backward certificates prove that a run found among these starting positions is prime
+[Explanation](#explanation)
 
 ## Notation
 
@@ -74,6 +57,25 @@ def valid_starting_residues_card_formula : Prop :=
 **Rests on:** [`SurvivorCount.general_survivor_count`](SurvivorCount.md#general_survivor_count)
 
 **Proof:** `RNS.Pruning.valid_starting_residues_card_formula_step` in [`RNSSolutions/Pruning.lean`](../../RNSSolutions/Pruning.lean); joined to its inputs in [`RNSSolutions/Assemble.lean`](../../RNSSolutions/Assemble.lean)
+
+## Explanation
+
+Once the Lagrange–Waring condition is met, the number of starting positions left to test for an evenly spaced prime run is an exact product over the wheels: one fewer than the wheel size where the wheel divides the spacing, and the run length fewer elsewhere.
+
+**Key step:** w_ap_offsets_of_gt_not_dvd: on a wheel bigger than the run that does not divide the spacing, the run's terms all land on different positions, so it covers exactly as many positions as it has terms.
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- [Divisibility of Common Difference of Arithmetic Sequence of Primes (ProofWiki)](https://www.proofwiki.org/wiki/Divisibility_of_Common_Difference_of_Arithmetic_Sequence_of_Primes) — the condition this node starts from, classical
+
+## Related nodes
+
+Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
+
+- [`Admissibility`](Admissibility.md) — the Lagrange–Waring condition this node assumes is exactly admissibility of the run's offset pattern (ap_offsets_admissible_iff)
+- [`ShieldCertificates`](ShieldCertificates.md) — ShieldCertificates forces the Lagrange–Waring condition on real prime runs, and its forward and backward certificates prove that a run found among these starting positions is prime
 
 ## Files
 

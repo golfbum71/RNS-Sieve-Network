@@ -4,25 +4,7 @@
 
 **Status:** proved in Lean; rests on open conjectures as hypotheses · **Diagram:** [Patterns, admissibility and the Hardy-Littlewood constants](../../GRAPH.md#patterns-admissibility-and-the-hardy-littlewood-constants)
 
-## Explanation
-
-If an admissible pattern packs more offsets into a window than there are primes in a window of that length, Conjecture A (every admissible pattern repeats forever) and Conjecture B (prime counts are subadditive) cannot both hold.
-
-**Key step:** Conjecture A puts the whole pattern on primes somewhere far out, which packs more primes into one window than Conjecture B allows (B says no window of length y beats the first y numbers).
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- D. Hensley, I. Richards, [Primes in intervals, Acta Arith. 25 (1974), 375-391](https://eudml.org/doc/205282) — the incompatibility theorem this node proves
-- I. Richards, [On the incompatibility of two conjectures concerning primes, Bull. Amer. Math. Soc. 80 (1974), 419-438](https://www.ams.org/journals/bull/1974-80-03/S0002-9904-1974-13434-8) — survey of the same result
-
-## Related nodes
-
-Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
-
-- [`HardyLittlewood`](HardyLittlewood.md) — states Conjecture A for one pattern at a time; this node shows the full Conjecture A clashes with Conjecture B
-- [`Admissibility`](Admissibility.md) — defines the admissible patterns whose dense packing causes the clash
+[Explanation](#explanation)
 
 ## Notation
 
@@ -87,6 +69,26 @@ def HL_A_and_B_incompatible : Prop :=
 **Open conjectures in its hypotheses (assumed, never claimed):** `HL_conjecture_A`, `HL_conjecture_B`
 
 **Proof:** `RNS.HensleyRichards.HL_A_and_B_incompatible_holds` in [`RNSSolutions/HensleyRichards.lean`](../../RNSSolutions/HensleyRichards.lean)
+
+## Explanation
+
+If an admissible pattern packs more offsets into a window than there are primes in a window of that length, Conjecture A (every admissible pattern repeats forever) and Conjecture B (prime counts are subadditive) cannot both hold.
+
+**Key step:** Conjecture A puts the whole pattern on primes somewhere far out, which packs more primes into one window than Conjecture B allows (B says no window of length y beats the first y numbers).
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- D. Hensley, I. Richards, [Primes in intervals, Acta Arith. 25 (1974), 375-391](https://eudml.org/doc/205282) — the incompatibility theorem this node proves
+- I. Richards, [On the incompatibility of two conjectures concerning primes, Bull. Amer. Math. Soc. 80 (1974), 419-438](https://www.ams.org/journals/bull/1974-80-03/S0002-9904-1974-13434-8) — survey of the same result
+
+## Related nodes
+
+Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
+
+- [`HardyLittlewood`](HardyLittlewood.md) — states Conjecture A for one pattern at a time; this node shows the full Conjecture A clashes with Conjecture B
+- [`Admissibility`](Admissibility.md) — defines the admissible patterns whose dense packing causes the clash
 
 ## Files
 

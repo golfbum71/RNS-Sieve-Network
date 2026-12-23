@@ -4,26 +4,7 @@
 
 **Status:** proved in Lean · **Diagram:** [Foundations: wheels, cycles and columns](../../GRAPH.md#foundations-wheels-cycles-and-columns)
 
-## Explanation
-
-Each of the two columns 6n-1 and 6n+1 holds infinitely many primes, and past any position there is a later prime in each column. This is Dirichlet's theorem on primes in arithmetic progressions, which Mathlib proves, applied to the two columns.
-
-**Key step:** Mathlib's Dirichlet theorem gives infinitely many primes with remainder 5 (and with remainder 1) on division by 6; each such prime is the column entry at position p/6.
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- [Mathlib, Mathlib.NumberTheory.LSeries.PrimesInAP (Nat.infinite_setOfPred_prime_and_modEq)](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/LSeries/PrimesInAP.html) — Dirichlet's theorem, imported from Mathlib
-- D. Loeffler, M. Stoll, [Formalizing zeta and L-functions in Lean, Annals of Formalized Mathematics 1 (2025)](https://arxiv.org/abs/2503.00959) — the formalization of Dirichlet's theorem used
-
-## Related nodes
-
-Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
-
-- [`Wheel6`](Wheel6.md) — defines the two columns 6n-1 and 6n+1 that this node fills with infinitely many primes
-- [`Infinitude`](Infinitude.md) — the weaker statement that primes never run out, without saying which column
-- [`RailBrunTitchmarsh`](RailBrunTitchmarsh.md) — the other side for the same two progressions modulo 6: an upper bound on a column's primes in a short window, where this node says each column holds infinitely many
+[Explanation](#explanation)
 
 ## Notation
 
@@ -146,6 +127,27 @@ def col_plus_primes_unbounded : Prop :=
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.DirichletColumns.col_plus_primes_unbounded_holds` in [`RNSSolutions/DirichletColumns.lean`](../../RNSSolutions/DirichletColumns.lean)
+
+## Explanation
+
+Each of the two columns 6n-1 and 6n+1 holds infinitely many primes, and past any position there is a later prime in each column. This is Dirichlet's theorem on primes in arithmetic progressions, which Mathlib proves, applied to the two columns.
+
+**Key step:** Mathlib's Dirichlet theorem gives infinitely many primes with remainder 5 (and with remainder 1) on division by 6; each such prime is the column entry at position p/6.
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- [Mathlib, Mathlib.NumberTheory.LSeries.PrimesInAP (Nat.infinite_setOfPred_prime_and_modEq)](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/LSeries/PrimesInAP.html) — Dirichlet's theorem, imported from Mathlib
+- D. Loeffler, M. Stoll, [Formalizing zeta and L-functions in Lean, Annals of Formalized Mathematics 1 (2025)](https://arxiv.org/abs/2503.00959) — the formalization of Dirichlet's theorem used
+
+## Related nodes
+
+Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
+
+- [`Wheel6`](Wheel6.md) — defines the two columns 6n-1 and 6n+1 that this node fills with infinitely many primes
+- [`Infinitude`](Infinitude.md) — the weaker statement that primes never run out, without saying which column
+- [`RailBrunTitchmarsh`](RailBrunTitchmarsh.md) — the other side for the same two progressions modulo 6: an upper bound on a column's primes in a short window, where this node says each column holds infinitely many
 
 ## Files
 

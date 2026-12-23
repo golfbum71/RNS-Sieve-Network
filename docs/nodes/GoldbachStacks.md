@@ -4,28 +4,7 @@
 
 **Status:** proved in Lean · **Diagram:** [Gaps between survivors and between primes](../../GRAPH.md#gaps-between-survivors-and-between-primes)
 
-## Explanation
-
-Original to this project. Each odd prime is a stack two wide with one point sticking up (3 is height 1, 5 height 2, 7 height 3, 11 height 5). Two stacks put together make twice their total height plus 2, so building every pair of stacks reaches the target heights. Proved here: the stacks never leave a gap exactly when Goldbach's conjecture holds, and so does the frontier form (as the stacks arrive in order, every target up to a new stack's height is already built from the stacks before it). These are equivalences only; Goldbach's conjecture itself stays open. Also proved: at the wheel of size 3 every stack above height 1 leaves remainder 0 or 2, never 1, and at any single wheel the surviving stacks, taken in pairs, reach every remainder, so no one wheel can force a gap. Resting on CRT, the same holds for the combined cycle of all the wheels below any bound at once: the good pairs chosen wheel by wheel join into one pair for the whole cycle. The open part is stated exactly as the window statement (window_no_gap, never claimed): every target is two heights, from 1 up to one less than the target, whose stacks survive every wheel up to the square root of twice the target plus 1. That range is far shorter than the combined cycle of those wheels, which is why the combined-cycle result does not reach it; the window statement is proved equivalent to the stack picture and to Goldbach's conjecture. Added 2026-12-04, the layer picture: when a stack arrives it is put together with every stack no taller than itself, and those targets form its layer, which is the whole stack pattern so far slid over by the new height. Proved: a layer runs from one above its height to twice it; every target lies in the span of some stack's layer (Bertrand's postulate); a layer slid over by the difference in height lies inside every later layer; and for two stacks in a row the later layer is exactly the earlier one slid over plus one new mark at twice the new height. The layers covering every target (layers_cover, never claimed) is proved equivalent to no gap and to Goldbach's conjecture. Added 2026-12-06, three exact facts from the layer notes: the rail rule (which 6n plus-or-minus 1 rails can pair to reach a stack count, by its remainder on division by 3) with the matching distance rule, resting on Wheel6; the reach of a fill is the prime gaps added up over the shifts; and a wheel's two combs for an even number coincide exactly when the wheel divides it, and share no split point otherwise.
-
-**Key step:** wheel_no_gap_holds: on a prime wheel only one height is removed (where 2h + 1 = 0), so for a target r at most two heights are bad for a pair (that one and r minus it), and the wheel has at least three positions; the Chinese Remainder Theorem then combines one good pair per wheel.
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- [Hardy and Littlewood, Some problems of Partitio Numerorum III (Acta Math. 44, 1923)](https://doi.org/10.1007/BF02403921) — their Goldbach constant (singular series) is positive for every even number, the counting form of the fact that no finite set of wheels blocks a sum of two primes; the single-wheel and combined-cycle claims here state that fact without counting, in the stack picture
-- [Goldbach's conjecture (Wikipedia)](https://en.wikipedia.org/wiki/Goldbach%27s_conjecture) — states the conjecture whose equivalent forms this node proves; the stack and frontier forms are original
-- [Bertrand's postulate (Mathlib, Nat.exists_prime_lt_and_le_two_mul)](https://en.wikipedia.org/wiki/Bertrand%27s_postulate) — used for window_has_stack, through Mathlib's proof; the layer picture itself is original
-- [OEIS A082467, least k with n - k and n + k both prime](https://oeis.org/A082467) — the first layer that covers a target is the centered Goldbach partition this sequence records; not used in a proof
-- [Goldbach layers, session notes (docs/GOLDBACH_NOTES.md)](https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/GOLDBACH_NOTES.md) — project notes for the layer picture, each item marked proved (a claim of this node), exact (follows from the 6n plus-or-minus 1 scaffold, not yet in Lean) or measured (with the script in scripts/goldbach/ that reproduces it); the shift test and the dodge test are original to this project
-
-## Related nodes
-
-Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
-
-- [`Schnirelmann`](Schnirelmann.md) — proves every number is a sum of boundedly many primes; this node restates the two-prime case as stacks
-- [`SelbergTwinRails`](SelbergTwinRails.md) — bounds the Goldbach pairs of one number from above; here they are the pairs of stacks building one target
+[Explanation](#explanation)
 
 ## Notation
 
@@ -773,6 +752,29 @@ The layer cover, which is Goldbach's conjecture: every target from 2 on is in th
 conjecture).** Every target from 2 on is in the layer of some stack. -/
 def layers_cover : Prop := ∀ T : ℕ, 2 ≤ T → ∃ h, is_stack h ∧ layer h T
 ```
+
+## Explanation
+
+Original to this project. Each odd prime is a stack two wide with one point sticking up (3 is height 1, 5 height 2, 7 height 3, 11 height 5). Two stacks put together make twice their total height plus 2, so building every pair of stacks reaches the target heights. Proved here: the stacks never leave a gap exactly when Goldbach's conjecture holds, and so does the frontier form (as the stacks arrive in order, every target up to a new stack's height is already built from the stacks before it). These are equivalences only; Goldbach's conjecture itself stays open. Also proved: at the wheel of size 3 every stack above height 1 leaves remainder 0 or 2, never 1, and at any single wheel the surviving stacks, taken in pairs, reach every remainder, so no one wheel can force a gap. Resting on CRT, the same holds for the combined cycle of all the wheels below any bound at once: the good pairs chosen wheel by wheel join into one pair for the whole cycle. The open part is stated exactly as the window statement (window_no_gap, never claimed): every target is two heights, from 1 up to one less than the target, whose stacks survive every wheel up to the square root of twice the target plus 1. That range is far shorter than the combined cycle of those wheels, which is why the combined-cycle result does not reach it; the window statement is proved equivalent to the stack picture and to Goldbach's conjecture. Added 2026-12-04, the layer picture: when a stack arrives it is put together with every stack no taller than itself, and those targets form its layer, which is the whole stack pattern so far slid over by the new height. Proved: a layer runs from one above its height to twice it; every target lies in the span of some stack's layer (Bertrand's postulate); a layer slid over by the difference in height lies inside every later layer; and for two stacks in a row the later layer is exactly the earlier one slid over plus one new mark at twice the new height. The layers covering every target (layers_cover, never claimed) is proved equivalent to no gap and to Goldbach's conjecture. Added 2026-12-06, three exact facts from the layer notes: the rail rule (which 6n plus-or-minus 1 rails can pair to reach a stack count, by its remainder on division by 3) with the matching distance rule, resting on Wheel6; the reach of a fill is the prime gaps added up over the shifts; and a wheel's two combs for an even number coincide exactly when the wheel divides it, and share no split point otherwise.
+
+**Key step:** wheel_no_gap_holds: on a prime wheel only one height is removed (where 2h + 1 = 0), so for a target r at most two heights are bad for a pair (that one and r minus it), and the wheel has at least three positions; the Chinese Remainder Theorem then combines one good pair per wheel.
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- [Hardy and Littlewood, Some problems of Partitio Numerorum III (Acta Math. 44, 1923)](https://doi.org/10.1007/BF02403921) — their Goldbach constant (singular series) is positive for every even number, the counting form of the fact that no finite set of wheels blocks a sum of two primes; the single-wheel and combined-cycle claims here state that fact without counting, in the stack picture
+- [Goldbach's conjecture (Wikipedia)](https://en.wikipedia.org/wiki/Goldbach%27s_conjecture) — states the conjecture whose equivalent forms this node proves; the stack and frontier forms are original
+- [Bertrand's postulate (Mathlib, Nat.exists_prime_lt_and_le_two_mul)](https://en.wikipedia.org/wiki/Bertrand%27s_postulate) — used for window_has_stack, through Mathlib's proof; the layer picture itself is original
+- [OEIS A082467, least k with n - k and n + k both prime](https://oeis.org/A082467) — the first layer that covers a target is the centered Goldbach partition this sequence records; not used in a proof
+- [Goldbach layers, session notes (docs/GOLDBACH_NOTES.md)](https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/GOLDBACH_NOTES.md) — project notes for the layer picture, each item marked proved (a claim of this node), exact (follows from the 6n plus-or-minus 1 scaffold, not yet in Lean) or measured (with the script in scripts/goldbach/ that reproduces it); the shift test and the dodge test are original to this project
+
+## Related nodes
+
+Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
+
+- [`Schnirelmann`](Schnirelmann.md) — proves every number is a sum of boundedly many primes; this node restates the two-prime case as stacks
+- [`SelbergTwinRails`](SelbergTwinRails.md) — bounds the Goldbach pairs of one number from above; here they are the pairs of stacks building one target
 
 ## History
 

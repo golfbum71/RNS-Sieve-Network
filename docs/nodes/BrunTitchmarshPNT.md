@@ -4,18 +4,7 @@
 
 **Status:** proved in Lean · **Diagram:** [Sieve methods: Brun, Hooley, Selberg](../../GRAPH.md#sieve-methods-brun-hooley-selberg)
 
-## Explanation
-
-The number of primes in any window of a given length is at most twice the length over the logarithm of the sieve level, plus an error of the level times a power of its logarithm, proved with the Selberg sieve in PrimeNumberTheoremAnd (primesBetween_le). Windows only, not arithmetic progressions. The statement and the definition primesBetween are copied here word for word as a named hypothesis.
-
-**Key step:** Outside source: word for word PNT+'s BrunTitchmarsh.primesBetween_le, proved there with Selberg's sieve; nothing is proved here.
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- [PrimeNumberTheoremAnd, BrunTitchmarsh (primesBetween_le)](https://math-inc.github.io/strongpnt/docs/PrimeNumberTheoremAnd/BrunTitchmarsh.html) — the Lean proof
-- [K. Ford, Sieve Methods Lecture Notes, Spring 2023](https://mail.ford126.web.illinois.edu/sieve2023.pdf) — Theorem 2.7
+[Explanation](#explanation)
 
 ## Claims
 
@@ -55,6 +44,19 @@ def primes_between_le : Prop :=
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `None` in [`None`](../../None)
+
+## Explanation
+
+The number of primes in any window of a given length is at most twice the length over the logarithm of the sieve level, plus an error of the level times a power of its logarithm, proved with the Selberg sieve in PrimeNumberTheoremAnd (primesBetween_le). Windows only, not arithmetic progressions. The statement and the definition primesBetween are copied here word for word as a named hypothesis.
+
+**Key step:** Outside source: word for word PNT+'s BrunTitchmarsh.primesBetween_le, proved there with Selberg's sieve; nothing is proved here.
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- [PrimeNumberTheoremAnd, BrunTitchmarsh (primesBetween_le)](https://math-inc.github.io/strongpnt/docs/PrimeNumberTheoremAnd/BrunTitchmarsh.html) — the Lean proof
+- [K. Ford, Sieve Methods Lecture Notes, Spring 2023](https://mail.ford126.web.illinois.edu/sieve2023.pdf) — Theorem 2.7
 
 ## History
 

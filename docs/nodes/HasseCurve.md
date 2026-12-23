@@ -4,28 +4,7 @@
 
 **Status:** proved in Lean · **Diagram:** [One wheel at a time: squares, characters and the number 24](../../GRAPH.md#one-wheel-at-a-time-squares-characters-and-the-number-24)
 
-## Explanation
-
-On an odd prime wheel, multiply three consecutive positions together and ask whether the product is a square. Shifted by one, that product is x³ − x, so its quadratic character counts the points of the elliptic curve y² = x³ − x on the wheel. When the wheel size leaves remainder 3 on dividing by 4, the character sum is exactly 0 and the curve has exactly the wheel size many points (the supersingular case). On every odd prime wheel the squared character sum is at most four times the wheel size: Hasse's theorem (1933) for this curve, proved unconditionally by Jacobsthal's method (1907): twist the curve by every position of the wheel, add the squares of the twisted sums using only the two-offset sums of QuadraticCharSum, and compare with the twists by squares. The same Jacobsthal also gave the Jacobsthal function of the survivor gaps.
-
-**What it adds:** QuadraticCharSum settles two offsets exactly; this node uses it to bound three consecutive offsets with Hasse's sharp constant, with no input from Weil. An earlier version took Hasse's bound from the cited Weil bound; that step is kept as a second justification.
-
-**Key step:** jacobsthal_second_moment_step: expanding the square and summing over the twist first turns each pair of positions into a two-offset character sum (QuadraticCharSum), which is −1 except when the squares agree; then the bound follows because the untwisted sum appears among the twists by squares, about (wheel − 1)/2 times each counted twice.
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- [Hasse's theorem on elliptic curves (Wikipedia)](https://en.wikipedia.org/wiki/Hasse%27s_theorem_on_elliptic_curves) — the bound, of which hasse_bound is the case of the curve y² = x³ − x
-- [A. Sutherland, 18.783 Elliptic Curves, Lecture 7: point counting (MIT, 2025)](https://math.mit.edu/classes/18.783/2025/LectureNotes7.pdf) — Hasse's theorem and the point count through the quadratic character
-- [Paley and the Paley graphs, §3 Jacobsthal and sums of squares (arXiv:1702.00285)](https://arxiv.org/abs/1702.00285) — Jacobsthal's 1907 sums for y² = x³ − n x, whose method the Hasse bound here follows
-- [Jacobsthal identity for Q(√−2) (arXiv:1110.5815)](https://arxiv.org/abs/1110.5815) — states Jacobsthal's identity and notes its elementary proofs
-
-## Related nodes
-
-Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
-
-- [`StepanovWeil`](StepanovWeil.md) — the general square-root bound; the earlier, now secondary, route to Hasse's bound here
+[Explanation](#explanation)
 
 ## Notation
 
@@ -210,6 +189,29 @@ def hasse_bound : Prop :=
 **Rests on:** [`HasseCurve.jacobsthal_twist`](HasseCurve.md#jacobsthal_twist), [`HasseCurve.jacobsthal_second_moment`](HasseCurve.md#jacobsthal_second_moment)
 
 **Proof:** `RNS.HasseCurve.hasse_bound_of_moment_step` in [`RNSSolutions/HasseCurve.lean`](../../RNSSolutions/HasseCurve.lean)
+
+## Explanation
+
+On an odd prime wheel, multiply three consecutive positions together and ask whether the product is a square. Shifted by one, that product is x³ − x, so its quadratic character counts the points of the elliptic curve y² = x³ − x on the wheel. When the wheel size leaves remainder 3 on dividing by 4, the character sum is exactly 0 and the curve has exactly the wheel size many points (the supersingular case). On every odd prime wheel the squared character sum is at most four times the wheel size: Hasse's theorem (1933) for this curve, proved unconditionally by Jacobsthal's method (1907): twist the curve by every position of the wheel, add the squares of the twisted sums using only the two-offset sums of QuadraticCharSum, and compare with the twists by squares. The same Jacobsthal also gave the Jacobsthal function of the survivor gaps.
+
+**What it adds:** QuadraticCharSum settles two offsets exactly; this node uses it to bound three consecutive offsets with Hasse's sharp constant, with no input from Weil. An earlier version took Hasse's bound from the cited Weil bound; that step is kept as a second justification.
+
+**Key step:** jacobsthal_second_moment_step: expanding the square and summing over the twist first turns each pair of positions into a two-offset character sum (QuadraticCharSum), which is −1 except when the squares agree; then the bound follows because the untwisted sum appears among the twists by squares, about (wheel − 1)/2 times each counted twice.
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- [Hasse's theorem on elliptic curves (Wikipedia)](https://en.wikipedia.org/wiki/Hasse%27s_theorem_on_elliptic_curves) — the bound, of which hasse_bound is the case of the curve y² = x³ − x
+- [A. Sutherland, 18.783 Elliptic Curves, Lecture 7: point counting (MIT, 2025)](https://math.mit.edu/classes/18.783/2025/LectureNotes7.pdf) — Hasse's theorem and the point count through the quadratic character
+- [Paley and the Paley graphs, §3 Jacobsthal and sums of squares (arXiv:1702.00285)](https://arxiv.org/abs/1702.00285) — Jacobsthal's 1907 sums for y² = x³ − n x, whose method the Hasse bound here follows
+- [Jacobsthal identity for Q(√−2) (arXiv:1110.5815)](https://arxiv.org/abs/1110.5815) — states Jacobsthal's identity and notes its elementary proofs
+
+## Related nodes
+
+Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
+
+- [`StepanovWeil`](StepanovWeil.md) — the general square-root bound; the earlier, now secondary, route to Hasse's bound here
 
 ## History
 

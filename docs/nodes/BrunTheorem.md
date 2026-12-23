@@ -4,25 +4,7 @@
 
 **Status:** proved in Lean · **Diagram:** [Sieve methods: Brun, Hooley, Selberg](../../GRAPH.md#sieve-methods-brun-hooley-selberg)
 
-## Explanation
-
-Adding one over p and one over p plus 2 for every twin prime pair gives a finite total. Proved stretch by stretch between powers of 2, each stretch adding at most a constant over k to the three halves once it is past the starting point of BrunAnalytic's bound.
-
-**What it adds:** Turns BrunAnalytic's bound on the number of twin primes into Brun's theorem.
-
-**Key step:** block_le_tail: split the numbers into stretches from 2^k to 2^(k+1); each stretch adds at most (twin count up to 2^(k+1)) × 2/2^k, and Brun's count bound N/(log N)^(3/2) makes that at most a constant over (k + 1)^(3/2), whose sum is finite.
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- [Brun's theorem (Wikipedia)](https://en.wikipedia.org/wiki/Brun%27s_theorem)
-
-## Related nodes
-
-Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
-
-- [`BrunTwinSum`](BrunTwinSum.md) — the same statement, cited earlier; now proved from this node
+[Explanation](#explanation)
 
 ## Notation
 
@@ -58,6 +40,26 @@ def brun_theorem : Prop := Summable twin_reciprocal
 **Rests on:** [`BrunAnalytic.twin_prime_count_bound`](BrunAnalytic.md#twin_prime_count_bound)
 
 **Proof:** `RNS.BrunTheorem.brun_theorem_step` in [`RNSSolutions/BrunTheorem.lean`](../../RNSSolutions/BrunTheorem.lean)
+
+## Explanation
+
+Adding one over p and one over p plus 2 for every twin prime pair gives a finite total. Proved stretch by stretch between powers of 2, each stretch adding at most a constant over k to the three halves once it is past the starting point of BrunAnalytic's bound.
+
+**What it adds:** Turns BrunAnalytic's bound on the number of twin primes into Brun's theorem.
+
+**Key step:** block_le_tail: split the numbers into stretches from 2^k to 2^(k+1); each stretch adds at most (twin count up to 2^(k+1)) × 2/2^k, and Brun's count bound N/(log N)^(3/2) makes that at most a constant over (k + 1)^(3/2), whose sum is finite.
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- [Brun's theorem (Wikipedia)](https://en.wikipedia.org/wiki/Brun%27s_theorem)
+
+## Related nodes
+
+Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
+
+- [`BrunTwinSum`](BrunTwinSum.md) — the same statement, cited earlier; now proved from this node
 
 ## History
 

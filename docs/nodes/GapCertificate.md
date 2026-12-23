@@ -4,27 +4,7 @@
 
 **Status:** proved in Lean · **Diagram:** [Gaps between survivors and between primes](../../GRAPH.md#gaps-between-survivors-and-between-primes)
 
-## Explanation
-
-For the wheels up to 13 (cycle 30030), the gaps between consecutive survivors take every even value up to the largest gap, 22, except 20. This refutes de Polignac's 1849 guess (every even gap up to twice the second-largest wheel occurs) and Erdős's first guess for this cycle (every even value up to the largest gap occurs; Erdős Problem 854). Erdős asked for large enough cycles, so that eventual form stays open. Every survivor gap is even.
-
-**Key step:** gapM_iff_exists_lt: survivorship repeats with the cycle, so a gap occurs anywhere exactly when it starts at a survivor in the first cycle; then Lean's kernel checks all 30030 starting points (in 30 blocks) for the gap 20, and one witness each for the gaps that occur.
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- [M. Ziller, On differences between consecutive numbers coprime to primorials, arXiv:2007.01808 (2020)](https://arxiv.org/abs/2007.01808) — records de Polignac's guess and tabulates the missing gaps (Table 1); this node proves the wheels-up-to-13 row
-- [T. F. Bloom, Erdős Problem 854](https://www.erdosproblems.com/854) — Erdős's guess and the Lacampagne-Selfridge computation at 2·3·5·7·11·13
-- [DeepMind formal-conjectures, Erdős Problem 854](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/854.lean) — states the problem
-
-## Related nodes
-
-Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
-
-- [`BlockingRuns`](BlockingRuns.md) — the largest survivor gap (22 for the wheels up to 13) is one more than the longest blocked run
-- [`KanoldBound`](KanoldBound.md) — bounds the largest survivor gap by two to the number of wheels; for the wheels up to 13 that is 64, against the actual 22
-- [`GapMoments`](GapMoments.md) — how the survivor gaps are spread on average; this node records which gap sizes occur at all
+[Explanation](#explanation)
 
 ## Notation
 
@@ -192,6 +172,28 @@ def erdos_first_guess_fails_at_13 : Prop :=
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.GapCertificate.erdos_first_guess_fails_at_13_holds` in [`RNSSolutions/GapCertificate.lean`](../../RNSSolutions/GapCertificate.lean)
+
+## Explanation
+
+For the wheels up to 13 (cycle 30030), the gaps between consecutive survivors take every even value up to the largest gap, 22, except 20. This refutes de Polignac's 1849 guess (every even gap up to twice the second-largest wheel occurs) and Erdős's first guess for this cycle (every even value up to the largest gap occurs; Erdős Problem 854). Erdős asked for large enough cycles, so that eventual form stays open. Every survivor gap is even.
+
+**Key step:** gapM_iff_exists_lt: survivorship repeats with the cycle, so a gap occurs anywhere exactly when it starts at a survivor in the first cycle; then Lean's kernel checks all 30030 starting points (in 30 blocks) for the gap 20, and one witness each for the gaps that occur.
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- [M. Ziller, On differences between consecutive numbers coprime to primorials, arXiv:2007.01808 (2020)](https://arxiv.org/abs/2007.01808) — records de Polignac's guess and tabulates the missing gaps (Table 1); this node proves the wheels-up-to-13 row
+- [T. F. Bloom, Erdős Problem 854](https://www.erdosproblems.com/854) — Erdős's guess and the Lacampagne-Selfridge computation at 2·3·5·7·11·13
+- [DeepMind formal-conjectures, Erdős Problem 854](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/854.lean) — states the problem
+
+## Related nodes
+
+Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
+
+- [`BlockingRuns`](BlockingRuns.md) — the largest survivor gap (22 for the wheels up to 13) is one more than the longest blocked run
+- [`KanoldBound`](KanoldBound.md) — bounds the largest survivor gap by two to the number of wheels; for the wheels up to 13 that is 64, against the actual 22
+- [`GapMoments`](GapMoments.md) — how the survivor gaps are spread on average; this node records which gap sizes occur at all
 
 ## History
 

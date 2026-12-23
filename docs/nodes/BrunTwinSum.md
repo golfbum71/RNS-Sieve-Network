@@ -4,28 +4,7 @@
 
 **Status:** proved in Lean · **Diagram:** [Sieve methods: Brun, Hooley, Selberg](../../GRAPH.md#sieve-methods-brun-hooley-selberg)
 
-## Explanation
-
-The reciprocals of the twin primes have a finite sum (Brun's constant, about 1.902), whether or not there are infinitely many twin primes. Its sieve heart is the wheel-level twin share of ShareBounds. Brun's theorem; proved in this network through BrunTheorem, resting on one outside claim (Mertens' second theorem, from PNT+).
-
-**Key step:** Nothing new is proved here: the node checks that its own definition of the twin reciprocals is the same function as BrunTheorem's, then takes Brun's theorem as its named hypothesis.
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- [Brun's theorem (lean-lang.org problem list, brun_constant_converges)](https://lean-lang.org/eval/problems/brun_constant_converges/) — the same statement in Lean; solved there by several provers from June 22 2026 on
-- [lean-eval submissions (accepted results, including brun_constant_converges)](https://github.com/leanprover/lean-eval-submissions) — where the accepted solutions are recorded, with the solver repositories
-- [Lean proof of brun_constant_converges (GPT-5.6, gist by Morgan-Griffiths)](https://gist.github.com/Morgan-Griffiths/31fe931d423ce48a65e7841a44bb3ae2) — recorded as public when accepted; no longer listed publicly on 2026-11-06, not read here
-- [BrunPureSieve (this network)](https://github.com/golfbum71/RNS-Sieve-Network/blob/main/RNSNetwork/Nodes/BrunPureSieve/Conclusions.lean) — Brun's truncated inclusion-exclusion for the wheels, proved here
-- [Brun's theorem (Wikipedia)](https://en.wikipedia.org/wiki/Brun%27s_theorem) — the theorem, the twin-prime count bound behind it, and Brun's constant
-
-## Related nodes
-
-Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
-
-- [`ShareBounds`](ShareBounds.md) — its wheel-level twin share is the sieve heart of Brun's argument; the cited proof does not use the Lean claim
-- [`TwinConstant`](TwinConstant.md) — the twin-prime constant that sets the size of the twin count Brun's sum adds up
+[Explanation](#explanation)
 
 ## Notation
 
@@ -62,6 +41,29 @@ def brun_sum_finite : Prop :=
 **Rests on:** [`BrunTheorem.brun_theorem`](BrunTheorem.md#brun_theorem)
 
 **Proof:** `RNS.BrunTwinSum.brun_sum_finite_step` in [`RNSSolutions/BrunTwinSum.lean`](../../RNSSolutions/BrunTwinSum.lean)
+
+## Explanation
+
+The reciprocals of the twin primes have a finite sum (Brun's constant, about 1.902), whether or not there are infinitely many twin primes. Its sieve heart is the wheel-level twin share of ShareBounds. Brun's theorem; proved in this network through BrunTheorem, resting on one outside claim (Mertens' second theorem, from PNT+).
+
+**Key step:** Nothing new is proved here: the node checks that its own definition of the twin reciprocals is the same function as BrunTheorem's, then takes Brun's theorem as its named hypothesis.
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- [Brun's theorem (lean-lang.org problem list, brun_constant_converges)](https://lean-lang.org/eval/problems/brun_constant_converges/) — the same statement in Lean; solved there by several provers from June 22 2026 on
+- [lean-eval submissions (accepted results, including brun_constant_converges)](https://github.com/leanprover/lean-eval-submissions) — where the accepted solutions are recorded, with the solver repositories
+- [Lean proof of brun_constant_converges (GPT-5.6, gist by Morgan-Griffiths)](https://gist.github.com/Morgan-Griffiths/31fe931d423ce48a65e7841a44bb3ae2) — recorded as public when accepted; no longer listed publicly on 2026-11-06, not read here
+- [BrunPureSieve (this network)](https://github.com/golfbum71/RNS-Sieve-Network/blob/main/RNSNetwork/Nodes/BrunPureSieve/Conclusions.lean) — Brun's truncated inclusion-exclusion for the wheels, proved here
+- [Brun's theorem (Wikipedia)](https://en.wikipedia.org/wiki/Brun%27s_theorem) — the theorem, the twin-prime count bound behind it, and Brun's constant
+
+## Related nodes
+
+Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
+
+- [`ShareBounds`](ShareBounds.md) — its wheel-level twin share is the sieve heart of Brun's argument; the cited proof does not use the Lean claim
+- [`TwinConstant`](TwinConstant.md) — the twin-prime constant that sets the size of the twin count Brun's sum adds up
 
 ## History
 

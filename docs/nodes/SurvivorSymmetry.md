@@ -4,19 +4,7 @@
 
 **Status:** proved in Lean · **Diagram:** [How survivors spread across the cycle](../../GRAPH.md#how-survivors-spread-across-the-cycle)
 
-## Explanation
-
-A position survives the wheels exactly when its reflection in the combined cycle survives. Counting form (Legendre's mirror for phi(x, a)): the survivors up to a point and up to its mirror point together number one full cycle's survivors.
-
-**Key step:** dvd_reflection_iff: every wheel divides the cycle length, so a wheel divides a position exactly when it divides the cycle length minus that position.
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- [Legendre's formula (MathWorld), the identity phi(t, k) = phi(m_k) - phi(m_k - t - 1, k)](https://mathworld.wolfram.com/LegendresFormula.html) — the counting form, as Legendre's mirror identity for phi(x, a)
-- [D. H. Lehmer, The distribution of totatives, Canad. J. Math. 7 (1955), 347-357](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/A1B6054448396406512E4ECE51DC6ADD/S0008414X00030467a.pdf/distribution_of_totatives.pdf) — Theorem 1
-- [G. F. Grob and M. Schmitt, Cycles and Patterns in the Sieve of Eratosthenes, arXiv:1905.03117, Theorem 2](https://arxiv.org/abs/1905.03117) — restates it
+[Explanation](#explanation)
 
 ## Notation
 
@@ -96,6 +84,20 @@ def survivor_count_reflection : Prop :=
 **Rests on:** [`SurvivorSymmetry.survivor_reflection`](SurvivorSymmetry.md#survivor_reflection)
 
 **Proof:** `RNS.SurvivorSymmetry.survivor_count_reflection_step` in [`RNSSolutions/SurvivorSymmetry.lean`](../../RNSSolutions/SurvivorSymmetry.lean); joined to its inputs in [`RNSSolutions/Assemble.lean`](../../RNSSolutions/Assemble.lean)
+
+## Explanation
+
+A position survives the wheels exactly when its reflection in the combined cycle survives. Counting form (Legendre's mirror for phi(x, a)): the survivors up to a point and up to its mirror point together number one full cycle's survivors.
+
+**Key step:** dvd_reflection_iff: every wheel divides the cycle length, so a wheel divides a position exactly when it divides the cycle length minus that position.
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- [Legendre's formula (MathWorld), the identity phi(t, k) = phi(m_k) - phi(m_k - t - 1, k)](https://mathworld.wolfram.com/LegendresFormula.html) — the counting form, as Legendre's mirror identity for phi(x, a)
+- [D. H. Lehmer, The distribution of totatives, Canad. J. Math. 7 (1955), 347-357](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/A1B6054448396406512E4ECE51DC6ADD/S0008414X00030467a.pdf/distribution_of_totatives.pdf) — Theorem 1
+- [G. F. Grob and M. Schmitt, Cycles and Patterns in the Sieve of Eratosthenes, arXiv:1905.03117, Theorem 2](https://arxiv.org/abs/1905.03117) — restates it
 
 ## History
 

@@ -4,27 +4,7 @@
 
 **Status:** proved in Lean · **Diagram:** [Sieve methods: Brun, Hooley, Selberg](../../GRAPH.md#sieve-methods-brun-hooley-selberg)
 
-## Explanation
-
-For numbers between x to the 2/3 and x, being prime or a product of two primes is at least one, minus half the count of primes up to the cube root dividing it, minus half the count of its factorizations into three primes with only the first below the cube root, minus half the count of small primes whose square divides it. A finite inequality on factorizations; the weight Chen's theorem sieves with. Tao, Supplement 5, Lemma 11. As proved, differs from the plan: stated with a cutoff y in place of the cube root of x (wheels are the primes below y), and for every number from 1 up to just below y cubed, a wider range than Tao's numbers between x to the 2/3 and x; the weight is at most 1 when the number has at most two prime factors and at most 0 otherwise.
-
-**What it adds:** AlmostPrimeWindow shows survivors below the cube of the cutoff have at most two prime factors; this node gives the weight that lets a sieve count them from below, including numbers with one wheel factor.
-
-**Key step:** cardFactors_le_two: a number below y³ whose prime factors are all at least y has at most two of them; so a number with three or more prime factors must have a small prime factor, and the case analysis shows the weight is then at most 0.
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- [T. Tao, 254A Supplement 5: The linear sieve and Chen's theorem](https://terrytao.wordpress.com/2015/01/29/254a-supplement-5-the-linear-sieve-and-chens-theorem-optional/) — Lemma 11
-
-## Related nodes
-
-Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
-
-- [`AlmostPrimeWindow`](AlmostPrimeWindow.md) — survivors that are primes or semiprimes
-- [`LowerBoundSieve`](LowerBoundSieve.md) — the lower sieve these weights feed
-- [`ParityBarrier`](ParityBarrier.md) — why weights cannot remove the semiprimes
+[Explanation](#explanation)
 
 ## Notation
 
@@ -81,6 +61,28 @@ def chen_weight_le : Prop :=
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.ChenWeights.chen_weight_le_holds` in [`RNSSolutions/ChenWeights.lean`](../../RNSSolutions/ChenWeights.lean)
+
+## Explanation
+
+For numbers between x to the 2/3 and x, being prime or a product of two primes is at least one, minus half the count of primes up to the cube root dividing it, minus half the count of its factorizations into three primes with only the first below the cube root, minus half the count of small primes whose square divides it. A finite inequality on factorizations; the weight Chen's theorem sieves with. Tao, Supplement 5, Lemma 11. As proved, differs from the plan: stated with a cutoff y in place of the cube root of x (wheels are the primes below y), and for every number from 1 up to just below y cubed, a wider range than Tao's numbers between x to the 2/3 and x; the weight is at most 1 when the number has at most two prime factors and at most 0 otherwise.
+
+**What it adds:** AlmostPrimeWindow shows survivors below the cube of the cutoff have at most two prime factors; this node gives the weight that lets a sieve count them from below, including numbers with one wheel factor.
+
+**Key step:** cardFactors_le_two: a number below y³ whose prime factors are all at least y has at most two of them; so a number with three or more prime factors must have a small prime factor, and the case analysis shows the weight is then at most 0.
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- [T. Tao, 254A Supplement 5: The linear sieve and Chen's theorem](https://terrytao.wordpress.com/2015/01/29/254a-supplement-5-the-linear-sieve-and-chens-theorem-optional/) — Lemma 11
+
+## Related nodes
+
+Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
+
+- [`AlmostPrimeWindow`](AlmostPrimeWindow.md) — survivors that are primes or semiprimes
+- [`LowerBoundSieve`](LowerBoundSieve.md) — the lower sieve these weights feed
+- [`ParityBarrier`](ParityBarrier.md) — why weights cannot remove the semiprimes
 
 ## History
 

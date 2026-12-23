@@ -4,26 +4,7 @@
 
 **Status:** cited from a published paper; not proved in Lean · **Diagram:** [How survivors spread across the cycle](../../GRAPH.md#how-survivors-spread-across-the-cycle)
 
-## Explanation
-
-Maier's matrix: rows are windows of length (log x) to a power A, columns are the positions coprime to a product P of wheels from a middle range. Counting primes by rows and by columns must agree, but the number of columns differs from the length times the share of P by a factor that oscillates (the Buchstab function minus e to minus Euler's constant). So some windows hold noticeably more primes than average and some fewer. The column count is finite and wheel-native; the prime counts in progressions modulo P are cited. As proved, differs from the plan: the double count is proved, plus an added claim, maier_row_count: from the first row on, a row's prime entries are exactly the primes of its window. Maier's theorem itself (maier_irregularity) is cited from Maier 1985, not proved, as planned. The oscillation of the column count (Buchstab's identity for the wheels of a middle range, Soundararajan's Exercise 11) is not stated, so the planned arrows from SpreadBounds and BuchstabIdentity are not drawn.
-
-**What it adds:** UniformSubdivision and SpreadBounds compare survivor counts with their share over whole cycles; this node sets up Maier's matrix, where that comparison in short windows decides whether windows hold too many or too few primes.
-
-**Key step:** maier_row_count_holds: each row is a shifted copy of the cycle, and a position the wheels removed is a multiple of a wheel, so it cannot be prime in a row past the first; the matching shift therefore pairs row primes with window primes one-for-one.
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- [K. Soundararajan, The distribution of prime numbers (lectures), arXiv:math/0606408](https://arxiv.org/abs/math/0606408) — Lecture 3, (3.1)-(3.4), Maier's theorem and Exercise 11
-
-## Related nodes
-
-Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
-
-- [`UniformSubdivision`](UniformSubdivision.md) — equal shares in equal intervals of the whole cycle; Maier windows are much shorter
-- [`CeilingOvershoot`](CeilingOvershoot.md) — the same e to minus Euler's constant
+[Explanation](#explanation)
 
 ## Notation
 
@@ -149,6 +130,27 @@ def maier_irregularity : Prop :=
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Justification:** cited — H. Maier, Primes in short intervals, Michigan Math. J. 32 (1985), 221-225, Theorem 1 (limsup above 1 and liminf below 1 of the ratio). Not proved in Lean.
+
+## Explanation
+
+Maier's matrix: rows are windows of length (log x) to a power A, columns are the positions coprime to a product P of wheels from a middle range. Counting primes by rows and by columns must agree, but the number of columns differs from the length times the share of P by a factor that oscillates (the Buchstab function minus e to minus Euler's constant). So some windows hold noticeably more primes than average and some fewer. The column count is finite and wheel-native; the prime counts in progressions modulo P are cited. As proved, differs from the plan: the double count is proved, plus an added claim, maier_row_count: from the first row on, a row's prime entries are exactly the primes of its window. Maier's theorem itself (maier_irregularity) is cited from Maier 1985, not proved, as planned. The oscillation of the column count (Buchstab's identity for the wheels of a middle range, Soundararajan's Exercise 11) is not stated, so the planned arrows from SpreadBounds and BuchstabIdentity are not drawn.
+
+**What it adds:** UniformSubdivision and SpreadBounds compare survivor counts with their share over whole cycles; this node sets up Maier's matrix, where that comparison in short windows decides whether windows hold too many or too few primes.
+
+**Key step:** maier_row_count_holds: each row is a shifted copy of the cycle, and a position the wheels removed is a multiple of a wheel, so it cannot be prime in a row past the first; the matching shift therefore pairs row primes with window primes one-for-one.
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- [K. Soundararajan, The distribution of prime numbers (lectures), arXiv:math/0606408](https://arxiv.org/abs/math/0606408) — Lecture 3, (3.1)-(3.4), Maier's theorem and Exercise 11
+
+## Related nodes
+
+Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
+
+- [`UniformSubdivision`](UniformSubdivision.md) — equal shares in equal intervals of the whole cycle; Maier windows are much shorter
+- [`CeilingOvershoot`](CeilingOvershoot.md) — the same e to minus Euler's constant
 
 ## History
 

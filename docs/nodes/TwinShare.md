@@ -4,17 +4,7 @@
 
 **Status:** proved in Lean · **Diagram:** [Patterns, admissibility and the Hardy-Littlewood constants](../../GRAPH.md#patterns-admissibility-and-the-hardy-littlewood-constants)
 
-## Explanation
-
-Among all survivors of a cycle, the twin survivors make up exactly the product over the wheels from 3 up of the wheel size minus 2 over the wheel size minus 1. That product splits into the partial twin-prime constant times the coprime share.
-
-**Key step:** Both survivor counts are products over the wheels (SurvivorCount); the twin pattern blocks 2 positions on an odd wheel and the single pattern blocks 1, so dividing gives (wheel − 2)/(wheel − 1) wheel by wheel.
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- [J. S. Birdsey and G. Schay, A Sieve for Twin Primes, arXiv:1906.09220](https://arxiv.org/abs/1906.09220) — the exact share their second method uses
+[Explanation](#explanation)
 
 ## Notation
 
@@ -102,6 +92,18 @@ def twin_share_split : Prop :=
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.TwinShare.twin_share_split_holds` in [`RNSSolutions/TwinShare.lean`](../../RNSSolutions/TwinShare.lean)
+
+## Explanation
+
+Among all survivors of a cycle, the twin survivors make up exactly the product over the wheels from 3 up of the wheel size minus 2 over the wheel size minus 1. That product splits into the partial twin-prime constant times the coprime share.
+
+**Key step:** Both survivor counts are products over the wheels (SurvivorCount); the twin pattern blocks 2 positions on an odd wheel and the single pattern blocks 1, so dividing gives (wheel − 2)/(wheel − 1) wheel by wheel.
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- [J. S. Birdsey and G. Schay, A Sieve for Twin Primes, arXiv:1906.09220](https://arxiv.org/abs/1906.09220) — the exact share their second method uses
 
 ## History
 

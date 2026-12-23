@@ -4,27 +4,7 @@
 
 **Status:** proved in Lean · **Diagram:** [Survivor shares and analytic inputs](../../GRAPH.md#survivor-shares-and-analytic-inputs)
 
-## Explanation
-
-Scaling by a number above 1 (for a prime wheel, the prime) turns the positive numbers into a loop whose length is that number's logarithm. A test function acts on the loop by multiplicative convolution; its trace is the sum of its eigenvalues, the Mellin transform of the test function at the evenly spaced points 2πi m over the length of the loop, the same points as the zeros of the wheel's Euler factor. Poisson summation turns that sum into the length of the loop times the sum of the test function at every power of the scaling number. So a test function that vanishes outside the open interval from 1 to the scaling number has trace zero: no power lies strictly between. For a prime wheel, a test function that lives below the prime's own scale never sees that wheel. This is the toy example of §1.2.8 of Masullo's preprint, the model for why all but finitely many of his orbital traces vanish; Poisson summation is classical and comes from Mathlib.
-
-**What it adds:** EulerFactorZeros describes the zeros of one wheel's Euler factor; this node uses them as the eigenvalue points of a trace and shows the trace sees only the powers of the wheel's prime.
-
-**Key step:** poisson_scaled: Mathlib's Poisson summation for a Schwartz function, applied after stretching the variable by the loop length L = log γ; the stretch turns the transform at whole numbers into the transform at m / L, divided by L.
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- [Poisson summation formula (Wikipedia)](https://en.wikipedia.org/wiki/Poisson_summation_formula) — the classical formula this node applies on a loop of any length
-- [Mathlib, Poisson's summation formula (SchwartzMap.tsum_eq_tsum_fourier)](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/Fourier/PoissonSummation.html) — the Lean result for the loop of length 1, which this node rescales
-- A. M. Masullo, The Music of the Primes (preprint, 2026) — the toy example of §1.2.8; this node proves it
-
-## Related nodes
-
-Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
-
-- [`EulerFactorZeros`](EulerFactorZeros.md) — the eigenvalue points of this trace, for a prime wheel, are the zeros of that wheel's Euler factor
+[Explanation](#explanation)
 
 ## Notation
 
@@ -106,6 +86,28 @@ def orbital_trace_vanishes : Prop :=
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.OrbitalTrace.orbital_trace_vanishes_step` in [`RNSSolutions/OrbitalTrace.lean`](../../RNSSolutions/OrbitalTrace.lean); joined to its inputs in [`RNSSolutions/Assemble.lean`](../../RNSSolutions/Assemble.lean)
+
+## Explanation
+
+Scaling by a number above 1 (for a prime wheel, the prime) turns the positive numbers into a loop whose length is that number's logarithm. A test function acts on the loop by multiplicative convolution; its trace is the sum of its eigenvalues, the Mellin transform of the test function at the evenly spaced points 2πi m over the length of the loop, the same points as the zeros of the wheel's Euler factor. Poisson summation turns that sum into the length of the loop times the sum of the test function at every power of the scaling number. So a test function that vanishes outside the open interval from 1 to the scaling number has trace zero: no power lies strictly between. For a prime wheel, a test function that lives below the prime's own scale never sees that wheel. This is the toy example of §1.2.8 of Masullo's preprint, the model for why all but finitely many of his orbital traces vanish; Poisson summation is classical and comes from Mathlib.
+
+**What it adds:** EulerFactorZeros describes the zeros of one wheel's Euler factor; this node uses them as the eigenvalue points of a trace and shows the trace sees only the powers of the wheel's prime.
+
+**Key step:** poisson_scaled: Mathlib's Poisson summation for a Schwartz function, applied after stretching the variable by the loop length L = log γ; the stretch turns the transform at whole numbers into the transform at m / L, divided by L.
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- [Poisson summation formula (Wikipedia)](https://en.wikipedia.org/wiki/Poisson_summation_formula) — the classical formula this node applies on a loop of any length
+- [Mathlib, Poisson's summation formula (SchwartzMap.tsum_eq_tsum_fourier)](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/Fourier/PoissonSummation.html) — the Lean result for the loop of length 1, which this node rescales
+- A. M. Masullo, The Music of the Primes (preprint, 2026) — the toy example of §1.2.8; this node proves it
+
+## Related nodes
+
+Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
+
+- [`EulerFactorZeros`](EulerFactorZeros.md) — the eigenvalue points of this trace, for a prime wheel, are the zeros of that wheel's Euler factor
 
 ## History
 

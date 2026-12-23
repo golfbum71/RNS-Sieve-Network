@@ -4,17 +4,7 @@
 
 **Status:** proved in Lean · **Diagram:** [Foundations: wheels, cycles and columns](../../GRAPH.md#foundations-wheels-cycles-and-columns)
 
-## Explanation
-
-Every prime above 3 leaves remainder 1 or 5 on division by 6.
-
-**Key step:** A prime above 3 is divisible by neither 2 nor 3, and the only remainders on division by 6 that avoid both are 1 and 5.
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- [Primality test (Wikipedia), simple methods](https://en.wikipedia.org/wiki/Primality_test) — states that a prime above 3 leaves remainder 1 or 5 on division by 6, the fact this node proves
+[Explanation](#explanation)
 
 ## Claims
 
@@ -55,6 +45,18 @@ def prime_gt_three_is_candidate : Prop :=
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.Wheel6.prime_gt_three_is_candidate_holds` in [`RNSSolutions/Wheel6.lean`](../../RNSSolutions/Wheel6.lean)
+
+## Explanation
+
+Every prime above 3 leaves remainder 1 or 5 on division by 6.
+
+**Key step:** A prime above 3 is divisible by neither 2 nor 3, and the only remainders on division by 6 that avoid both are 1 and 5.
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- [Primality test (Wikipedia), simple methods](https://en.wikipedia.org/wiki/Primality_test) — states that a prime above 3 leaves remainder 1 or 5 on division by 6, the fact this node proves
 
 ## History
 

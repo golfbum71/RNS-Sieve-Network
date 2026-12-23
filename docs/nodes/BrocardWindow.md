@@ -4,33 +4,7 @@
 
 **Status:** proved in Lean · **Diagram:** [Gaps between survivors and between primes](../../GRAPH.md#gaps-between-survivors-and-between-primes)
 
-## Explanation
-
-The window is the numbers strictly between a base prime's square and the next prime's square. A wheel at a given distance below the base prime marks the window at steps 1, 2, 3 and so on, and each mark is the square of the base prime plus the step, minus the square of the distance plus the step: a difference of two squares (Fermat's factorization identity). The mark is inside the window exactly when twice the step times the wheel lies between the distance squared and the distance squared plus the window length. Two different wheels share a slot only at a multiple of their product, with a remaining factor of at least 5, so two wheels whose product is at least a fifth of the next prime's square never share a slot. A wheel whose cube reaches the next prime's square makes a new mark only when its row is prime; one whose fourth power reaches it, only when its row is a prime or a product of two primes. These are Legendre's and Buchstab's bookkeeping in the window's own coordinates; the arrangement by distance and step is original to this project (Geoffrey Fischer, 2026-11-14), the identities are classical.
-
-**What it adds:** GapConjectures states Brocard's conjecture and docs/BROCARD_NOTES.md describes the window in words; this node gives the exact position of every mark a wheel makes in the window, the exact rule for two wheels sharing a slot, and the row rules behind the small, middle and large wheel kinds, as checked statements. It proves nothing about how many primes the window holds.
-
-**Key step:** collision_cofactor_holds: a shared mark is the product of the two wheels times a leftover that must be odd, not a multiple of 3, and bigger than 1, so at least 5; that pushes it past the window when the product is large.
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- [Brocard's conjecture (Wikipedia)](https://en.wikipedia.org/wiki/Brocard%27s_conjecture) — the open conjecture whose window this node describes; nothing here proves it
-- [Fermat's factorization method (Wikipedia)](https://en.wikipedia.org/wiki/Fermat%27s_factorization_method) — the difference-of-two-squares identity behind the mark formula
-- [Legendre sieve (Wikipedia)](https://en.wikipedia.org/wiki/Legendre_sieve) — counting each composite under its prime factors; the collision rule is one term of Legendre's formula
-- [K. Ford, Sieve Methods Lecture Notes, Spring 2023](https://mail.ford126.web.illinois.edu/sieve2023.pdf) — Lemma 3.8 (Buchstab's identity): the row rules are its factor-shape split in the window
-- [R. C. Baker, G. Harman, J. Pintz, The difference between consecutive primes, II](https://doi.org/10.1112/plms/83.3.532) — the best published result on primes in short windows; it stops short of a Brocard window
-
-## Related nodes
-
-Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
-
-- [`GapConjectures`](GapConjectures.md) — states Brocard's conjecture; this node describes its window
-- [`BuchstabIdentity`](BuchstabIdentity.md) — counting each blocked slot under its smallest wheel, which the row rules refine
-- [`AlmostPrimeWindow`](AlmostPrimeWindow.md) — the same split by number of prime factors, stated from a cutoff up to its cube
-- [`BrunPureSieve`](BrunPureSieve.md) — the alternating count over sets of wheels; the collision rule gives its terms for one window
-- [`ParityBarrier`](ParityBarrier.md) — a large wheel's new marks are products of two primes, the shape wheel counting cannot tell from a prime
+[Explanation](#explanation)
 
 ## Claims
 
@@ -249,6 +223,34 @@ def middle_wheel_row : Prop :=
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.BrocardWindow.middle_wheel_row_holds` in [`RNSSolutions/BrocardWindow.lean`](../../RNSSolutions/BrocardWindow.lean)
+
+## Explanation
+
+The window is the numbers strictly between a base prime's square and the next prime's square. A wheel at a given distance below the base prime marks the window at steps 1, 2, 3 and so on, and each mark is the square of the base prime plus the step, minus the square of the distance plus the step: a difference of two squares (Fermat's factorization identity). The mark is inside the window exactly when twice the step times the wheel lies between the distance squared and the distance squared plus the window length. Two different wheels share a slot only at a multiple of their product, with a remaining factor of at least 5, so two wheels whose product is at least a fifth of the next prime's square never share a slot. A wheel whose cube reaches the next prime's square makes a new mark only when its row is prime; one whose fourth power reaches it, only when its row is a prime or a product of two primes. These are Legendre's and Buchstab's bookkeeping in the window's own coordinates; the arrangement by distance and step is original to this project (Geoffrey Fischer, 2026-11-14), the identities are classical.
+
+**What it adds:** GapConjectures states Brocard's conjecture and docs/BROCARD_NOTES.md describes the window in words; this node gives the exact position of every mark a wheel makes in the window, the exact rule for two wheels sharing a slot, and the row rules behind the small, middle and large wheel kinds, as checked statements. It proves nothing about how many primes the window holds.
+
+**Key step:** collision_cofactor_holds: a shared mark is the product of the two wheels times a leftover that must be odd, not a multiple of 3, and bigger than 1, so at least 5; that pushes it past the window when the product is large.
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- [Brocard's conjecture (Wikipedia)](https://en.wikipedia.org/wiki/Brocard%27s_conjecture) — the open conjecture whose window this node describes; nothing here proves it
+- [Fermat's factorization method (Wikipedia)](https://en.wikipedia.org/wiki/Fermat%27s_factorization_method) — the difference-of-two-squares identity behind the mark formula
+- [Legendre sieve (Wikipedia)](https://en.wikipedia.org/wiki/Legendre_sieve) — counting each composite under its prime factors; the collision rule is one term of Legendre's formula
+- [K. Ford, Sieve Methods Lecture Notes, Spring 2023](https://mail.ford126.web.illinois.edu/sieve2023.pdf) — Lemma 3.8 (Buchstab's identity): the row rules are its factor-shape split in the window
+- [R. C. Baker, G. Harman, J. Pintz, The difference between consecutive primes, II](https://doi.org/10.1112/plms/83.3.532) — the best published result on primes in short windows; it stops short of a Brocard window
+
+## Related nodes
+
+Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
+
+- [`GapConjectures`](GapConjectures.md) — states Brocard's conjecture; this node describes its window
+- [`BuchstabIdentity`](BuchstabIdentity.md) — counting each blocked slot under its smallest wheel, which the row rules refine
+- [`AlmostPrimeWindow`](AlmostPrimeWindow.md) — the same split by number of prime factors, stated from a cutoff up to its cube
+- [`BrunPureSieve`](BrunPureSieve.md) — the alternating count over sets of wheels; the collision rule gives its terms for one window
+- [`ParityBarrier`](ParityBarrier.md) — a large wheel's new marks are products of two primes, the shape wheel counting cannot tell from a prime
 
 ## History
 

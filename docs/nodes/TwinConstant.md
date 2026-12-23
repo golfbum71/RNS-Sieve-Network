@@ -4,18 +4,7 @@
 
 **Status:** proved in Lean · **Diagram:** [Patterns, admissibility and the Hardy-Littlewood constants](../../GRAPH.md#patterns-admissibility-and-the-hardy-littlewood-constants)
 
-## Explanation
-
-For the twin pattern, the constant built from the wheels equals the textbook value: 2 times the product, over odd primes, of one minus one over (the prime minus one) squared.
-
-**Key step:** singular_series_factor_odd_eq_classical: on every odd wheel the twin pattern covers 2 positions, so the wheel's factor is exactly 1 − 1/(p − 1)²; the wheel 2 contributes the factor 2, which is pulled out of the infinite product.
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- G. H. Hardy, J. E. Littlewood, [Some problems of 'Partitio numerorum'; III: On the expression of a number as a sum of primes, Acta Math. 44 (1923), 1-70](https://archive.ymsc.tsinghua.edu.cn/pacm_paperurl/20170108203038474495327) — the twin-prime constant in its classical form
-- [OEIS A005597, decimal expansion of the twin prime constant](https://oeis.org/A005597) — the constant's value, 0.66016...
+[Explanation](#explanation)
 
 ## Notation
 
@@ -61,6 +50,19 @@ def twin_prime_constant_eq_classical : Prop :=
 **Rests on:** [`SingularSeries.factor_multipliable`](SingularSeries.md#factor_multipliable)
 
 **Proof:** `RNS.TwinConstant.twin_prime_constant_eq_classical_step` in [`RNSSolutions/TwinConstant.lean`](../../RNSSolutions/TwinConstant.lean); joined to its inputs in [`RNSSolutions/Assemble.lean`](../../RNSSolutions/Assemble.lean)
+
+## Explanation
+
+For the twin pattern, the constant built from the wheels equals the textbook value: 2 times the product, over odd primes, of one minus one over (the prime minus one) squared.
+
+**Key step:** singular_series_factor_odd_eq_classical: on every odd wheel the twin pattern covers 2 positions, so the wheel's factor is exactly 1 − 1/(p − 1)²; the wheel 2 contributes the factor 2, which is pulled out of the infinite product.
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- G. H. Hardy, J. E. Littlewood, [Some problems of 'Partitio numerorum'; III: On the expression of a number as a sum of primes, Acta Math. 44 (1923), 1-70](https://archive.ymsc.tsinghua.edu.cn/pacm_paperurl/20170108203038474495327) — the twin-prime constant in its classical form
+- [OEIS A005597, decimal expansion of the twin prime constant](https://oeis.org/A005597) — the constant's value, 0.66016...
 
 ## History
 

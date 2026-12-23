@@ -112,7 +112,7 @@ svg.focus .spoke.lit { opacity: .8; }
 pre { background: var(--code); border: 1px solid var(--line2); border-radius: 6px; padding: 8px 10px;
   overflow-x: auto; font: 12px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   white-space: pre; margin: 6px 0 0; }
-.links a { display: block; margin: 3px 0; }
+.links a { display: block; margin: 3px 0; overflow-wrap: anywhere; }
 .math p { margin: 6px 0; }
 .math.formula { background: var(--bg); border: 1px solid var(--line2); border-radius: 6px;
   padding: 4px 10px; margin: 8px 0; }
@@ -371,14 +371,11 @@ function select(name) {
   history.replaceState(null, "", "#" + name);
   let h = `<button class="close" aria-label="Close">×</button>
     <h2>${esc(n.label)}</h2><div class="title">${esc(n.title)}</div>
-    ${chip(n.kind)}<span class="chip">ring ${n.depth}</span><span class="chip">${esc(famTitle[n.family] || n.family)}</span>
-    <h3>Explanation</h3><p>${esc(n.description)}</p>`;
-  if (n.improves) h += `<p><b>What it adds:</b> ${esc(n.improves)}</p>`;
+    ${chip(n.kind)}<span class="chip">ring ${n.depth}</span><span class="chip">${esc(famTitle[n.family] || n.family)}</span>`;
   if (n.open.length) h += `<p><b>Open conjectures it assumes</b> (never claimed): ${n.open.map(o => `<span class="openc">${esc(o)}</span>`).join(" ")}</p>`;
-  h += `<h3>Rests on</h3><div>${n.rests_on.length ? nodeLinks(n.rests_on)
-        : n.vocab.length ? `<span class="muted">No other node. Uses the shared vocabulary: </span>${n.vocab.map(v => `<code>${esc(v)}</code>`).join(", ")}`
-        : `<span class="muted">No other node: Mathlib and the shared vocabulary only.</span>`}</div>`;
-  h += `<h3>Used by</h3><div>${nodeLinks(n.used_by)}</div>`;
+  // The mathematics first, then the explanation; with claims above it, the
+  // explanation gets a link at the top.
+  if (n.claims.length) h += `<p><a href="#" data-jump="explanation">Explanation ↓</a></p>`;
   if (n.claims.length) {
     if (n.notation) h += `<h3>Notation</h3><div class="math">${mathHtml(n.notation)}</div>`;
     h += `<h3>Claims (${n.claims.length})</h3>`;
@@ -395,7 +392,14 @@ function select(name) {
       if (c.cite) h += `<span class="muted">Cited: ${esc(c.cite)}. Not proved in Lean.</span>`;
       h += `</div></div>`;
     }
-  } else if (n.planned) {
+  }
+  h += `<h3 id="explanation">Explanation</h3><p>${esc(n.description)}</p>`;
+  if (n.improves) h += `<p><b>What it adds:</b> ${esc(n.improves)}</p>`;
+  h += `<h3>Rests on</h3><div>${n.rests_on.length ? nodeLinks(n.rests_on)
+        : n.vocab.length ? `<span class="muted">No other node. Uses the shared vocabulary: </span>${n.vocab.map(v => `<code>${esc(v)}</code>`).join(", ")}`
+        : `<span class="muted">No other node: Mathlib and the shared vocabulary only.</span>`}</div>`;
+  h += `<h3>Used by</h3><div>${nodeLinks(n.used_by)}</div>`;
+  if (!n.claims.length && n.planned) {
     const p = n.planned;
     if (p.external) h += `<h3>Outside source</h3><p>${p.external.declaration ? `<code>${esc(p.external.declaration)}</code> in ` : ""}<a href="${esc(p.external.url)}" target="_blank" rel="noopener">${esc(p.external.project)} ↗</a></p>${p.external.note ? `<p class="muted">${esc(p.external.note)}</p>` : ""}`;
     if (p.claims.length) h += `<h3>Planned claims</h3><div>${p.claims.map(c => `<code>${esc(c)}</code>`).join(", ")}</div>`;
@@ -435,6 +439,8 @@ function selectHub() {
   panel.classList.add("open");
 }
 panel.addEventListener("click", ev => {
+  const jump = ev.target.closest("[data-jump]");
+  if (jump) { ev.preventDefault(); document.getElementById(jump.dataset.jump).scrollIntoView(); return; }
   const t = ev.target.closest("[data-node]");
   if (t) { select(t.dataset.node); centerOn(t.dataset.node); }
   if (ev.target.closest(".close")) clearAll();

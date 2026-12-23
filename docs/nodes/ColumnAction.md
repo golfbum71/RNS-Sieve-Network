@@ -4,23 +4,7 @@
 
 **Status:** proved in Lean · **Diagram:** [Foundations: wheels, cycles and columns](../../GRAPH.md#foundations-wheels-cycles-and-columns)
 
-## Explanation
-
-Multiplying by a prime keeps the 6n-1 and 6n+1 columns in place if the prime leaves remainder 1 on division by 6, and swaps them if it leaves remainder 5. The lemma behind every column form in the network. Proved directly from remainders; ColumnStructure's columns_multiply says the same for column entries.
-
-**Key step:** The remainder of a product on division by 6 is the product of the remainders (Nat.mul_mod); then 1 × anything stays put and 5 × 1 = 5, 5 × 5 = 25, which leaves 1.
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- [Modular arithmetic (Wikipedia)](https://en.wikipedia.org/wiki/Modular_arithmetic) — remainders multiply, the standard fact behind how a wheel moves the columns; the column form is the network's own
-
-## Related nodes
-
-Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
-
-- [`ColumnStructure`](ColumnStructure.md) — columns_multiply states the same fact for explicit column entries (6n-1, 6n+1) rather than remainders; each is proved directly, in three lines
+[Explanation](#explanation)
 
 ## Claims
 
@@ -67,6 +51,24 @@ def column_action : Prop :=
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.ColumnAction.column_action_holds` in [`RNSSolutions/ColumnAction.lean`](../../RNSSolutions/ColumnAction.lean)
+
+## Explanation
+
+Multiplying by a prime keeps the 6n-1 and 6n+1 columns in place if the prime leaves remainder 1 on division by 6, and swaps them if it leaves remainder 5. The lemma behind every column form in the network. Proved directly from remainders; ColumnStructure's columns_multiply says the same for column entries.
+
+**Key step:** The remainder of a product on division by 6 is the product of the remainders (Nat.mul_mod); then 1 × anything stays put and 5 × 1 = 5, 5 × 5 = 25, which leaves 1.
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- [Modular arithmetic (Wikipedia)](https://en.wikipedia.org/wiki/Modular_arithmetic) — remainders multiply, the standard fact behind how a wheel moves the columns; the column form is the network's own
+
+## Related nodes
+
+Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
+
+- [`ColumnStructure`](ColumnStructure.md) — columns_multiply states the same fact for explicit column entries (6n-1, 6n+1) rather than remainders; each is proved directly, in three lines
 
 ## History
 

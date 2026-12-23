@@ -4,23 +4,7 @@
 
 **Status:** proved in Lean · **Diagram:** [The Lonely Runner: pile-ups, shifts and residue sieves](../../GRAPH.md#the-lonely-runner-pile-ups-shifts-and-residue-sieves)
 
-## Explanation
-
-Normalize so the runner to be lonely stands still and the others have whole-number speeds. If no speed is divisible by some number from 2 up to the field size, then at the time one over that number every moving runner is at least one over that number from the start, which is enough. So in any set of speeds that is never lonely, every number from 2 up to the field size divides some speed, and their least common multiple divides the product of the speeds. Rosenfeld 2025, Lemma 4. The general form of the even/odd pulse. Uses only the vocabulary of PileUpLock (no claim of it), so no arrow is drawn. Times are fractions, as in PileUpLock.
-
-**Key step:** small_divisor_time_works_holds: at time 1/j a runner whose speed is not a multiple of j sits at a nonzero fraction r/j of the track, which is at least 1/j from the start in both directions.
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- [M. Rosenfeld, The lonely runner conjecture holds for eight runners, Math. Comp. (2026), doi 10.1090/mcom/4243, arXiv 2509.14111](https://arxiv.org/abs/2509.14111) — Lemma 4 is the statement this node proves
-
-## Related nodes
-
-Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
-
-- [`PileUpLock`](PileUpLock.md) — the same pulse idea, with the target moving and the pack held at the start
+[Explanation](#explanation)
 
 ## Notation
 
@@ -103,6 +87,24 @@ def counterexample_lcm_dvd_product : Prop :=
 **Rests on:** [`SmallDivisorPulse.small_divisor_time_works`](SmallDivisorPulse.md#small_divisor_time_works)
 
 **Proof:** `RNS.SmallDivisorPulse.counterexample_lcm_dvd_product_step` in [`RNSSolutions/SmallDivisorPulse.lean`](../../RNSSolutions/SmallDivisorPulse.lean)
+
+## Explanation
+
+Normalize so the runner to be lonely stands still and the others have whole-number speeds. If no speed is divisible by some number from 2 up to the field size, then at the time one over that number every moving runner is at least one over that number from the start, which is enough. So in any set of speeds that is never lonely, every number from 2 up to the field size divides some speed, and their least common multiple divides the product of the speeds. Rosenfeld 2025, Lemma 4. The general form of the even/odd pulse. Uses only the vocabulary of PileUpLock (no claim of it), so no arrow is drawn. Times are fractions, as in PileUpLock.
+
+**Key step:** small_divisor_time_works_holds: at time 1/j a runner whose speed is not a multiple of j sits at a nonzero fraction r/j of the track, which is at least 1/j from the start in both directions.
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- [M. Rosenfeld, The lonely runner conjecture holds for eight runners, Math. Comp. (2026), doi 10.1090/mcom/4243, arXiv 2509.14111](https://arxiv.org/abs/2509.14111) — Lemma 4 is the statement this node proves
+
+## Related nodes
+
+Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
+
+- [`PileUpLock`](PileUpLock.md) — the same pulse idea, with the target moving and the pack held at the start
 
 ## History
 

@@ -4,26 +4,7 @@
 
 **Status:** cited from a published paper; not proved in Lean · **Diagram:** [Patterns, admissibility and the Hardy-Littlewood constants](../../GRAPH.md#patterns-admissibility-and-the-hardy-littlewood-constants)
 
-## Explanation
-
-Lott and Ponagandla (2025): there is one gap b of at most 246 such that, for every finite list of integer polynomials vanishing at 0, some x, y make every x + P(y) and every x + P(y) + b prime; the gap is chosen before the polynomials. Their proof freezes the small wheels (the W-trick): it starts on a position of the small wheels' cycle that blocks neither n nor n + b and steps by multiples of that cycle, so the frozen wheels stay put; the larger wheels are handled by averaging (Maynard's sieve weights and transference), not wheel by wheel. Cited, not proved in Lean. It extends Pintz's arithmetic-progression result and Tao and Ziegler's polynomial progressions in the primes.
-
-**Key step:** Cited from Lott and Ponagandla; recorded as a statement with its source, not proved in Lean here.
-
-## Published sources
-
-Published work this node rests on or relates to; each entry says how.
-
-- Andrew Lott, Nagendar Reddy Ponagandla, [Polynomial progressions in the generalized twin primes](https://arxiv.org/abs/2505.17375) — Corollary 1.2, cited (not proved in Lean)
-- Andrew Lott, Ákos Magyar, Giorgis Petridis, János Pintz, [Polynomial configurations in dense subsets of the prime lattice](https://arxiv.org/abs/2504.14424) — the transference theorem the paper uses
-
-## Related nodes
-
-Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
-
-- [`TwinLift`](TwinLift.md) — the frozen-wheel step their W-trick uses; the paper replaces wheel-by-wheel tracking of the larger wheels with averaging
-- [`PolynomialPatterns`](PolynomialPatterns.md) — polynomial patterns and Bateman-Horn in the network; this node is a proved polynomial-progression result
-- [`LevelOfDistribution`](LevelOfDistribution.md) — Maynard and Polymath's bounded gaps, the source of the bound 246
+[Explanation](#explanation)
 
 ## Claims
 
@@ -64,6 +45,27 @@ def lott_ponagandla_statement : Prop :=
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Justification:** cited — A. Lott and N. R. Ponagandla, Polynomial progressions in the generalized twin primes, arXiv:2505.17375 (2025, revised 2026), Corollary 1.2. Not proved in Lean.
+
+## Explanation
+
+Lott and Ponagandla (2025): there is one gap b of at most 246 such that, for every finite list of integer polynomials vanishing at 0, some x, y make every x + P(y) and every x + P(y) + b prime; the gap is chosen before the polynomials. Their proof freezes the small wheels (the W-trick): it starts on a position of the small wheels' cycle that blocks neither n nor n + b and steps by multiples of that cycle, so the frozen wheels stay put; the larger wheels are handled by averaging (Maynard's sieve weights and transference), not wheel by wheel. Cited, not proved in Lean. It extends Pintz's arithmetic-progression result and Tao and Ziegler's polynomial progressions in the primes.
+
+**Key step:** Cited from Lott and Ponagandla; recorded as a statement with its source, not proved in Lean here.
+
+## Published sources
+
+Published work this node rests on or relates to; each entry says how.
+
+- Andrew Lott, Nagendar Reddy Ponagandla, [Polynomial progressions in the generalized twin primes](https://arxiv.org/abs/2505.17375) — Corollary 1.2, cited (not proved in Lean)
+- Andrew Lott, Ákos Magyar, Giorgis Petridis, János Pintz, [Polynomial configurations in dense subsets of the prime lattice](https://arxiv.org/abs/2504.14424) — the transference theorem the paper uses
+
+## Related nodes
+
+Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
+
+- [`TwinLift`](TwinLift.md) — the frozen-wheel step their W-trick uses; the paper replaces wheel-by-wheel tracking of the larger wheels with averaging
+- [`PolynomialPatterns`](PolynomialPatterns.md) — polynomial patterns and Bateman-Horn in the network; this node is a proved polynomial-progression result
+- [`LevelOfDistribution`](LevelOfDistribution.md) — Maynard and Polymath's bounded gaps, the source of the bound 246
 
 ## History
 
