@@ -40,6 +40,15 @@ conclusions:
 sources:
 - title: Brun's theorem (Wikipedia)
   url: https://en.wikipedia.org/wiki/Brun%27s_theorem
+- title: Tau Ceti, TauCeti/NumberTheory/SelbergSieve/Prime/Pairs.lean, summable_one_div_add_one_div_add_two_prime_and_prime_add_two
+  url: https://github.com/TauCetiProject/TauCeti/blob/0670fb5269bc23cb10717fced45ebb3c279a9910/TauCeti/NumberTheory/SelbergSieve/Prime/Pairs.lean
+  relationship: >-
+    an independent formalization of Brun's theorem (checked 2026-12-23).
+    Theirs sums over the twin primes themselves (a subtype); this node sums
+    over every number, with zero off the twins. The statements are equivalent
+    but not identical, so moving one to the other needs an indicator-to-subtype
+    step. Theirs is deduced from a version for any nonzero gap.
+
 related:
 - node: BrunTwinSum
   note: "the same statement, cited earlier; now proved from this node"
