@@ -65,6 +65,12 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 
 - [`GapConjectures`](GapConjectures.md) — states Legendre's conjecture (a prime between consecutive squares); this node is its proven near-prime weakening
 
+## History
+
+How this node was found and built, including changes of approach that the final proof does not show.
+
+- 2026-11-04: First batch of 20 nodes split out of dudek_johnston_rns.lean; claims, proofs and Assemble lines written together (commit: All 20 nodes, Assemble, regenerated graph)
+
 ## Files
 
 - Claims: [`Conclusions.lean`](../../RNSNetwork/Nodes/DudekJohnston/Conclusions.lean)

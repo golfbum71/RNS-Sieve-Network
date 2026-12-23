@@ -61,7 +61,7 @@ def shift_avoids_wheels : Prop :=
 
 If adding m to the cycle gives a prime and m is below L², then m itself is prime.
 
-Such a number below the next prime's square is prime.
+Such a number below the square of the limit is prime.
 
 **In mathematical notation:**
 
@@ -96,7 +96,7 @@ def shift_prime_below_ceiling : Prop :=
 
 If adding a composite m to the cycle gives a prime, then m is at least L².
 
-Such a number that is composite is at least the next prime's square.
+Such a number that is composite is at least the square of the limit.
 
 **In mathematical notation:**
 
@@ -129,7 +129,7 @@ def composite_shift_at_least_ceiling : Prop :=
 
 If adding a composite m below L³ to the cycle gives a prime, then m is a product of exactly two primes.
 
-Such a composite number below the next prime's cube is a product of exactly two primes.
+Such a composite number below the cube of the limit is a product of exactly two primes.
 
 **In mathematical notation:**
 

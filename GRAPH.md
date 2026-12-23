@@ -2941,6 +2941,7 @@ Nodes that apply the RNS to published work: proven results, cited theorems, or s
   - [Mathlib, Mathlib.NumberTheory.LSeries.PrimesInAP (Nat.infinite_setOfPred_prime_and_modEq)](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/LSeries/PrimesInAP.html) — Dirichlet's theorem, imported from Mathlib
   - D. Loeffler, M. Stoll, [Formalizing zeta and L-functions in Lean, Annals of Formalized Mathematics 1 (2025)](https://arxiv.org/abs/2503.00959) — the formalization of Dirichlet's theorem used
 - [`HardyLittlewood`](docs/nodes/HardyLittlewood.md)
+  - Geoffrey Fischer, [golfbum71/HardyLittlewood, twinPrimeConjectureImpliesInfiniteTwinPrimes](https://github.com/golfbum71/HardyLittlewood/tree/403c0fb30dd82e37345ac207c3a802bf01688f6b) — the tactic proof, adapted here with the positivity and admissibility facts taken as named hypotheses
   - G. H. Hardy, J. E. Littlewood, [Some problems of 'Partitio numerorum'; III: On the expression of a number as a sum of primes, Acta Math. 44 (1923), 1-70](https://archive.ymsc.tsinghua.edu.cn/pacm_paperurl/20170108203038474495327) — the prime k-tuple conjecture and its constant, stated here
 - [`HensleyRichards`](docs/nodes/HensleyRichards.md)
   - D. Hensley, I. Richards, [Primes in intervals, Acta Arith. 25 (1974), 375-391](https://eudml.org/doc/205282) — the incompatibility theorem this node proves
@@ -3086,18 +3087,18 @@ Nodes that apply the RNS to published work: proven results, cited theorems, or s
   - [Mertens' theorems (Wikipedia)](https://en.wikipedia.org/wiki/Mertens%27_theorems) — Mertens' third theorem, which gives both rates
   - [Twin prime constant (Wikipedia, Twin prime)](https://en.wikipedia.org/wiki/Twin_prime#First_Hardy%E2%80%93Littlewood_conjecture) — the odd twin product (twin-prime constant), about 0.6602
 - [`BrunTwinCount`](docs/nodes/BrunTwinCount.md)
-  - [Brun sieve (Wikipedia)](https://en.wikipedia.org/wiki/Brun_sieve)
+  - [Brun sieve (Wikipedia)](https://en.wikipedia.org/wiki/Brun_sieve) — describes Brun's sieve, a careful use of inclusion-exclusion; this node counts the multiples it sums over
 - [`BrunTruncation`](docs/nodes/BrunTruncation.md)
-  - [Brun sieve (Wikipedia)](https://en.wikipedia.org/wiki/Brun_sieve)
+  - [Brun sieve (Wikipedia)](https://en.wikipedia.org/wiki/Brun_sieve) — describes Brun's sieve, a careful use of inclusion-exclusion; this node is its truncation stage
 - [`BrunTwinBound`](docs/nodes/BrunTwinBound.md)
-  - [Brun sieve (Wikipedia)](https://en.wikipedia.org/wiki/Brun_sieve)
+  - [Brun sieve (Wikipedia)](https://en.wikipedia.org/wiki/Brun_sieve) — describes Brun's sieve, a careful use of inclusion-exclusion; this node joins its stages into the twin bound
 - [`MertensSecond`](docs/nodes/MertensSecond.md)
-  - [Mertens' theorems (Wikipedia)](https://en.wikipedia.org/wiki/Mertens%27_theorems)
-  - [PrimeNumberTheoremAnd, Mertens.lean](https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/blob/main/PrimeNumberTheoremAnd/IEANTN/Mertens.lean)
+  - [Mertens' theorems (Wikipedia)](https://en.wikipedia.org/wiki/Mertens%27_theorems) — states Mertens' second theorem, which this node's claims are
+  - [PrimeNumberTheoremAnd, Mertens.lean](https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/blob/127b50e33f6033e2147921167a117af96d9ba4ea/PrimeNumberTheoremAnd/IEANTN/Mertens.lean) — the outside Lean proof the claims cite (Mertens.E₂p.abs_le), at the commit their justifications name
 - [`BrunAnalytic`](docs/nodes/BrunAnalytic.md)
-  - [Brun's theorem (Wikipedia)](https://en.wikipedia.org/wiki/Brun%27s_theorem)
+  - [Brun's theorem (Wikipedia)](https://en.wikipedia.org/wiki/Brun%27s_theorem) — states Brun's theorem, which this node's bound (N over log N to the power 3/2) is the first step toward
 - [`BrunTheorem`](docs/nodes/BrunTheorem.md)
-  - [Brun's theorem (Wikipedia)](https://en.wikipedia.org/wiki/Brun%27s_theorem)
+  - [Brun's theorem (Wikipedia)](https://en.wikipedia.org/wiki/Brun%27s_theorem) — states Brun's theorem, which this node proves
   - [Tau Ceti, TauCeti/NumberTheory/SelbergSieve/Prime/Pairs.lean, summable_one_div_add_one_div_add_two_prime_and_prime_add_two](https://github.com/TauCetiProject/TauCeti/blob/0670fb5269bc23cb10717fced45ebb3c279a9910/TauCeti/NumberTheory/SelbergSieve/Prime/Pairs.lean) — an independent formalization of Brun's theorem (checked 2026-12-23). Theirs sums over the twin primes themselves (a subtype); this node sums over every number, with zero off the twins. The statements are equivalent but not identical, so moving one to the other needs an indicator-to-subtype step. Theirs is deduced from a version for any nonzero gap.
 - [`GapConstant`](docs/nodes/GapConstant.md)
   - [G. H. Hardy and J. E. Littlewood, Some problems of 'Partitio numerorum' III, Acta Math. 44 (1923), 1-70](https://doi.org/10.1007/BF02403921) — Conjecture B, p. 42 — the singular series for prime pairs at a fixed gap

@@ -72,3 +72,9 @@ related:
   note: "states Conjecture A for one pattern at a time; this node shows the full Conjecture A clashes with Conjecture B"
 - node: Admissibility
   note: "defines the admissible patterns whose dense packing causes the clash"
+
+# How the node was found and built (seeded from the commit log, 2026-12-23;
+# add changes of approach and dead ends by hand).
+history:
+  - date: "2026-11-04"
+    note: "First batch of 20 nodes split out of rns_sieve_6_parts_J_K.lean, Part J; claims, proofs and Assemble lines written together (commit: All 20 nodes, Assemble, regenerated graph)"

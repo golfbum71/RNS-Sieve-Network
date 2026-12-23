@@ -84,6 +84,12 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 
 - [`DirichletColumns`](DirichletColumns.md) — the stronger statement that each column 6n-1 and 6n+1 holds infinitely many primes
 
+## History
+
+How this node was found and built, including changes of approach that the final proof does not show.
+
+- 2026-11-04: First batch of 20 nodes split out of rns_sieve_6.lean, infinitude sections; claims, proofs and Assemble lines written together (commit: All 20 nodes, Assemble, regenerated graph)
+
 ## Files
 
 - Claims: [`Conclusions.lean`](../../RNSNetwork/Nodes/Infinitude/Conclusions.lean)

@@ -168,6 +168,12 @@ Published work this node rests on or relates to; each entry says how.
 - [Modular arithmetic (Wikipedia)](https://en.wikipedia.org/wiki/Modular_arithmetic) — remainders multiply, which gives the four column products; the column form and the per-cycle hit position are the network's own
 - [Primality test (Wikipedia), simple methods](https://en.wikipedia.org/wiki/Primality_test) — the 6n-1 and 6n+1 columns as the only places primes above 3 can sit
 
+## History
+
+How this node was found and built, including changes of approach that the final proof does not show.
+
+- 2026-11-04: First batch of 20 nodes split out of rns_sieve_6.lean, Part C and column lemmas; claims, proofs and Assemble lines written together (commit: All 20 nodes, Assemble, regenerated graph)
+
 ## Files
 
 - Claims: [`Conclusions.lean`](../../RNSNetwork/Nodes/ColumnStructure/Conclusions.lean)

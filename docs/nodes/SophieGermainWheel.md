@@ -122,6 +122,12 @@ Published work this node rests on or relates to; each entry says how.
 
 - [Safe and Sophie Germain primes (Wikipedia)](https://en.wikipedia.org/wiki/Safe_and_Sophie_Germain_primes) — states that a Sophie Germain prime above 3 leaves remainder 2 on division by 3, and remainder 3, 9 or 11 on division by 20; this node's column and last-digit claims follow from those
 
+## History
+
+How this node was found and built, including changes of approach that the final proof does not show.
+
+- 2026-11-04: First batch of 20 nodes split out of sophie_germain_wheel.lean; claims, proofs and Assemble lines written together (commit: All 20 nodes, Assemble, regenerated graph)
+
 ## Files
 
 - Claims: [`Conclusions.lean`](../../RNSNetwork/Nodes/SophieGermainWheel/Conclusions.lean)

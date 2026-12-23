@@ -109,3 +109,9 @@ related:
   note: "the weaker statement that primes never run out, without saying which column"
 - node: RailBrunTitchmarsh
   note: "the other side for the same two progressions modulo 6: an upper bound on a column's primes in a short window, where this node says each column holds infinitely many"
+
+# How the node was found and built (seeded from the commit log, 2026-12-23;
+# add changes of approach and dead ends by hand).
+history:
+  - date: "2026-11-04"
+    note: "First batch of 20 nodes split out of rns_sieve_6.lean, Part I; claims, proofs and Assemble lines written together (commit: All 20 nodes, Assemble, regenerated graph)"

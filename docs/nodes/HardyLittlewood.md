@@ -8,13 +8,15 @@
 
 ## Notation
 
-**The Hardy–Littlewood conjecture** for a pattern $`T`$ with $`k = |T|`$ offsets says that, as $`N \to \infty`$,
+**The Hardy–Littlewood conjecture** for an admissible pattern $`T`$ with $`k = |T|`$ offsets says that, as $`N \to \infty`$,
 
 
 ```math
 \#\{\,n < N : n + t \text{ prime for all } t \in T\,\} \ \sim \ \mathfrak{S}(T)\, \frac{N}{(\log N)^k}
 ```
 
+
+The Lean statement is written for every pattern, as Hardy and Littlewood's formula is; only admissible patterns are meant. For an inadmissible pattern such as $`\{0, 2, 4\}`$ the prediction is $`0`$ while the count stays at $`1`$, so the statement is false there.
 
 where $`\mathfrak{S}(T)`$ is the product of the wheel correction factors of `SingularSeries`, and $`\sim`$ means the ratio tends to $`1`$.
 
@@ -39,7 +41,11 @@ many twin primes.
 
 **The conjecture would give infinitely many twin primes.** If the
 Hardy–Littlewood conjecture holds for the twin pattern {0, 2}, then there are
-infinitely many primes whose successor-but-one is also prime. -/
+infinitely many primes whose successor-but-one is also prime.
+
+About the name: here "twin prime conjecture" means the Hardy–Littlewood count for the twin pattern
+{0, 2}, the strong form that predicts how many twin primes there are, not the bare statement that
+there are infinitely many. The name is kept because other files refer to it. -/
 def twin_prime_conjecture_implies_infinite_twin_primes : Prop :=
   hardy_littlewood_conjecture ({0, 2} : Finset Nat) →
     {n : ℕ | n.Prime ∧ (n + 2).Prime}.Infinite
@@ -65,7 +71,14 @@ The prime-pattern count is stated to grow like the constant times the number div
 
 Published work this node rests on or relates to; each entry says how.
 
+- Geoffrey Fischer, [golfbum71/HardyLittlewood, twinPrimeConjectureImpliesInfiniteTwinPrimes](https://github.com/golfbum71/HardyLittlewood/tree/403c0fb30dd82e37345ac207c3a802bf01688f6b) — the tactic proof, adapted here with the positivity and admissibility facts taken as named hypotheses
 - G. H. Hardy, J. E. Littlewood, [Some problems of 'Partitio numerorum'; III: On the expression of a number as a sum of primes, Acta Math. 44 (1923), 1-70](https://archive.ymsc.tsinghua.edu.cn/pacm_paperurl/20170108203038474495327) — the prime k-tuple conjecture and its constant, stated here
+
+## History
+
+How this node was found and built, including changes of approach that the final proof does not show.
+
+- 2026-11-04: First batch of 20 nodes split out of rns_sieve_6.lean, Part B Step 5 and Lemma 3; claims, proofs and Assemble lines written together (commit: All 20 nodes, Assemble, regenerated graph)
 
 ## Files
 

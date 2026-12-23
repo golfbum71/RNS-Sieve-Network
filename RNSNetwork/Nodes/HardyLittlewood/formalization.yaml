@@ -15,9 +15,11 @@ node:
     if that holds for the twin pattern, there are infinitely many twin primes.
   key_step: "main_term_tendsto_atTop: the predicted count, a positive constant times N over (log N) squared, grows without bound; a count that matches it cannot stay below a fixed finite number."
   notation: |
-    **The Hardy–Littlewood conjecture** for a pattern $T$ with $k = |T|$ offsets says that, as $N \to \infty$,
+    **The Hardy–Littlewood conjecture** for an admissible pattern $T$ with $k = |T|$ offsets says that, as $N \to \infty$,
 
     $$\#\{\,n < N : n + t \text{ prime for all } t \in T\,\} \ \sim \ \mathfrak{S}(T)\, \frac{N}{(\log N)^k}$$
+
+    The Lean statement is written for every pattern, as Hardy and Littlewood's formula is; only admissible patterns are meant. For an inadmissible pattern such as $\{0, 2, 4\}$ the prediction is $0$ while the count stays at $1$, so the statement is false there.
 
     where $\mathfrak{S}(T)$ is the product of the wheel correction factors of `SingularSeries`, and $\sim$ means the ratio tends to $1$.
 
@@ -46,6 +48,11 @@ conclusions:
     designated: lean-proof
 
 sources:
+  - title: "golfbum71/HardyLittlewood, twinPrimeConjectureImpliesInfiniteTwinPrimes"
+    authors: ["Geoffrey Fischer"]
+    type: "lean-file"
+    url: "https://github.com/golfbum71/HardyLittlewood/tree/403c0fb30dd82e37345ac207c3a802bf01688f6b"
+    relationship: "the tactic proof, adapted here with the positivity and admissibility facts taken as named hypotheses"
   - title: "rns_sieve_6.lean, Part B Step 5 and Lemma 3"
     authors: ["Geoffrey Fischer"]
     type: "lean-file"
@@ -55,3 +62,9 @@ sources:
     type: "paper"
     url: "https://archive.ymsc.tsinghua.edu.cn/pacm_paperurl/20170108203038474495327"
     relationship: "the prime k-tuple conjecture and its constant, stated here"
+
+# How the node was found and built (seeded from the commit log, 2026-12-23;
+# add changes of approach and dead ends by hand).
+history:
+  - date: "2026-11-04"
+    note: "First batch of 20 nodes split out of rns_sieve_6.lean, Part B Step 5 and Lemma 3; claims, proofs and Assemble lines written together (commit: All 20 nodes, Assemble, regenerated graph)"

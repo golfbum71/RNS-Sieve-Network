@@ -219,7 +219,7 @@ conclusions:
   summary: "A window longer than four times (22/25 times the next prime times the log of its square), plus 4, holds at least four primes; given the cited Carneiro-Milinovich-Soundararajan bound and the Riemann hypothesis."
   plain: "Assuming the cited Carneiro–Milinovich–Soundararajan prime gap bound (which rests on the Riemann hypothesis): a window longer than 4 × (22/25 × P × log P²) + 4 holds at least four primes."
   math: |
-    For a prime $p$ and any $P > p$:
+    Assuming the cited Carneiro–Milinovich–Soundararajan bound and the Riemann hypothesis (both named inputs), for a prime $p$ and any $P > p$:
 
     $$\begin{aligned} & P^2 - p^2 > 4 \cdot 0.88\, P \log(P^2) + 4 \\ &\qquad \Longrightarrow \ N(p, P) \ge 4 \end{aligned}$$
   imports:

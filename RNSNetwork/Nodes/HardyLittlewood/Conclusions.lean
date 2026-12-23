@@ -43,7 +43,11 @@ many twin primes.
 
 **The conjecture would give infinitely many twin primes.** If the
 Hardy–Littlewood conjecture holds for the twin pattern {0, 2}, then there are
-infinitely many primes whose successor-but-one is also prime. -/
+infinitely many primes whose successor-but-one is also prime.
+
+About the name: here "twin prime conjecture" means the Hardy–Littlewood count for the twin pattern
+{0, 2}, the strong form that predicts how many twin primes there are, not the bare statement that
+there are infinitely many. The name is kept because other files refer to it. -/
 def twin_prime_conjecture_implies_infinite_twin_primes : Prop :=
   hardy_littlewood_conjecture ({0, 2} : Finset Nat) →
     {n : ℕ | n.Prime ∧ (n + 2).Prime}.Infinite

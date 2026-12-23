@@ -26,9 +26,9 @@ $`T`$ is **admissible** when $`w_T(p) < p`$ for every prime $`p`$.
 <a id="delta_bound"></a>
 ### `delta_bound`
 
-For any pattern you choose, once the wheel is bigger than every offset, its correction factor differs from 1 by at most a fixed constant (depending only on the number of offsets) divided by the wheel size squared.
+For any pattern with at least one offset, once the wheel is bigger than every offset, its correction factor differs from 1 by at most a constant (chosen for that pattern) divided by the wheel size squared.
 
-Each correction factor differs from 1 by at most a constant over the wheel size squared.
+For a nonempty pattern, each correction factor at a wheel larger than every offset differs from 1 by at most a constant over the wheel size squared.
 
 **In mathematical notation:**
 
@@ -40,9 +40,9 @@ For every pattern $`T`$ there is a constant $`C \ge 0`$ such that, for every pri
 ```
 
 ```lean
-/-- In plain words: For any pattern you choose, once the wheel is bigger than every offset, its
-correction factor differs from 1 by at most a fixed constant (depending only on the number of
-offsets) divided by the wheel size squared.
+/-- In plain words: For any pattern with at least one offset, once the wheel is bigger than every
+offset, its correction factor differs from 1 by at most a constant (chosen for that pattern) divided
+by the wheel size squared.
 
 **Each correction factor is close to 1.** For a nonempty pattern there is
 a constant such that, at every wheel larger than all the offsets, the
@@ -67,7 +67,7 @@ def delta_bound : Prop :=
 
 For any pattern with at least one offset, multiplying the correction factors over all the primes converges to a finite value.
 
-The product of the correction factors over all primes converges.
+For a nonempty pattern, the product of the correction factors over all primes converges.
 
 **In mathematical notation:**
 
@@ -100,9 +100,9 @@ def factor_multipliable : Prop :=
 <a id="hardy_littlewood_constant_pos"></a>
 ### `hardy_littlewood_constant_pos`
 
-For any admissible pattern, the Hardy-Littlewood constant (that infinite product) is strictly bigger than 0.
+For any admissible pattern with at least one offset, the Hardy-Littlewood constant (that infinite product) is strictly bigger than 0.
 
-For an admissible pattern the Hardy-Littlewood constant is strictly positive.
+For a nonempty admissible pattern the Hardy-Littlewood constant is strictly positive.
 
 **In mathematical notation:**
 
@@ -111,11 +111,16 @@ T \text{ admissible} \ \Longrightarrow \ \mathfrak{S}(T) > 0
 ```
 
 ```lean
-/-- In plain words: For any admissible pattern, the Hardy-Littlewood constant (that infinite
-product) is strictly bigger than 0.
+/-- In plain words: For any admissible pattern with at least one offset, the Hardy-Littlewood
+constant (that infinite product) is strictly bigger than 0.
 
 **The Hardy–Littlewood constant is positive.** For a nonempty admissible
-pattern, the product of all the correction factors is strictly positive. -/
+pattern, the product of all the correction factors is strictly positive.
+
+The pattern must be nonempty for the claim to mean anything. For the empty pattern the factor's
+exponent `T.card - 1` is a subtraction on whole numbers, which stops at 0, so each factor is the
+wheel size itself; the product then diverges, and Lean gives a divergent infinite product the value
+one. -/
 def hardy_littlewood_constant_pos : Prop :=
   ∀ T : Finset Nat, is_admissible T → 1 ≤ T.card → 0 < hardy_littlewood_constant T
 ```
@@ -132,9 +137,9 @@ def hardy_littlewood_constant_pos : Prop :=
 <a id="local_density_factorization"></a>
 ### `local_density_factorization`
 
-For an admissible pattern, the share of the cycle where it survives equals the product of its correction factors times the naive guess (each wheel blocking independently, as if the offsets were random).
+For an admissible pattern with at least one offset, the share of the cycle where it survives equals the product of its correction factors times the naive guess (each wheel blocking independently, as if the offsets were random).
 
-The surviving fraction of the cycle equals the correction product times the naive independent-blocking guess.
+For a nonempty admissible pattern, the surviving fraction of the cycle equals the correction product times the naive independent-blocking guess.
 
 **In mathematical notation:**
 
@@ -146,9 +151,9 @@ For an admissible $`T`$ and every limit $`L`$, with $`M = \prod_{q < L} q`$:
 ```
 
 ```lean
-/-- In plain words: For an admissible pattern, the share of the cycle where it survives equals the
-product of its correction factors times the naive guess (each wheel blocking independently, as
-if the offsets were random).
+/-- In plain words: For an admissible pattern with at least one offset, the share of the cycle where
+it survives equals the product of its correction factors times the naive guess (each wheel blocking
+independently, as if the offsets were random).
 
 **Exact local density.** For a nonempty admissible pattern, the fraction
 of the combined cycle that survives every active wheel equals the product of

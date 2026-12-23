@@ -30,8 +30,8 @@ node:
 conclusions:
   - id: delta_bound
     declaration: RNS.SingularSeries.delta_bound
-    summary: "Each correction factor differs from 1 by at most a constant over the wheel size squared."
-    plain: "For any pattern you choose, once the wheel is bigger than every offset, its correction factor differs from 1 by at most a fixed constant (depending only on the number of offsets) divided by the wheel size squared."
+    summary: "For a nonempty pattern, each correction factor at a wheel larger than every offset differs from 1 by at most a constant over the wheel size squared."
+    plain: "For any pattern with at least one offset, once the wheel is bigger than every offset, its correction factor differs from 1 by at most a constant (chosen for that pattern) divided by the wheel size squared."
     math: |
       For every pattern $T$ there is a constant $C \ge 0$ such that, for every prime $p$ larger than every offset in $T$:
 
@@ -49,7 +49,7 @@ conclusions:
     designated: lean-proof
   - id: factor_multipliable
     declaration: RNS.SingularSeries.factor_multipliable
-    summary: "The product of the correction factors over all primes converges."
+    summary: "For a nonempty pattern, the product of the correction factors over all primes converges."
     plain: "For any pattern with at least one offset, multiplying the correction factors over all the primes converges to a finite value."
     math: |
       For every pattern $T$, in any order of the primes:
@@ -68,8 +68,8 @@ conclusions:
     designated: lean-proof
   - id: hardy_littlewood_constant_pos
     declaration: RNS.SingularSeries.hardy_littlewood_constant_pos
-    summary: "For an admissible pattern the Hardy-Littlewood constant is strictly positive."
-    plain: "For any admissible pattern, the Hardy-Littlewood constant (that infinite product) is strictly bigger than 0."
+    summary: "For a nonempty admissible pattern the Hardy-Littlewood constant is strictly positive."
+    plain: "For any admissible pattern with at least one offset, the Hardy-Littlewood constant (that infinite product) is strictly bigger than 0."
     math: |
       $$T \text{ admissible} \ \Longrightarrow \ \mathfrak{S}(T) > 0$$
     imports: []
@@ -85,8 +85,8 @@ conclusions:
     designated: lean-proof
   - id: local_density_factorization
     declaration: RNS.SingularSeries.local_density_factorization
-    summary: "The surviving fraction of the cycle equals the correction product times the naive independent-blocking guess."
-    plain: "For an admissible pattern, the share of the cycle where it survives equals the product of its correction factors times the naive guess (each wheel blocking independently, as if the offsets were random)."
+    summary: "For a nonempty admissible pattern, the surviving fraction of the cycle equals the correction product times the naive independent-blocking guess."
+    plain: "For an admissible pattern with at least one offset, the share of the cycle where it survives equals the product of its correction factors times the naive guess (each wheel blocking independently, as if the offsets were random)."
     math: |
       For an admissible $T$ and every limit $L$, with $M = \prod_{q < L} q$:
 

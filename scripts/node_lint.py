@@ -177,7 +177,12 @@ def lint_node(name, data, ctx, rep):
             imports.append((parts[0], parts[-1]))
             imported_nodes.add(parts[0])
         opens = set(c.get("open_inputs") or [])
-        step = ctx["step_hyps"](name, cid)
+        all_imports = list(imports)
+        # The step to read is the designated justification's declaration (a node may keep an older
+        # route for the record); fall back to `<claim>_step`.
+        designated = next((j for j in c.get("justifications") or [] if j.get("id") == c.get("designated")), {})
+        step_name = str(designated.get("declaration") or "").split(".")[-1] or f"{cid}_step"
+        step = ctx["step_hyps"](name, step_name) if step_name.endswith("_step") else ctx["step_hyps"](name, f"{cid}_step")
         if step is not None:
             hyps = {ctx["resolve"](name, t, imports) for t in step}
             hyps.discard(None)
@@ -185,15 +190,21 @@ def lint_node(name, data, ctx, rep):
                 # Another node's result must be an arrow; a step from the node's own claims need not be.
                 if other == name or (other, oclaim) in imports or oclaim in opens or ctx["is_open"](other, oclaim):
                     continue
-                rep.add(name, "error", f"{where}: {cid}_step assumes {other}.{oclaim}, which is not an "
+                rep.add(name, "error", f"{where}: {step_name} assumes {other}.{oclaim}, which is not an "
                                        f"imports: entry or an open input, so the graph has no arrow for it (NODE_STANDARDS 1)")
+            own_proof = read(os.path.join(SOLUTIONS, f"{name}.lean"))
             for other, oclaim in imports:
+                # Within one node a step may call the node's own proved claim directly.
+                if other == name and re.search(rf"\b{re.escape(oclaim)}_holds\b", own_proof):
+                    hyps.add((other, oclaim))
+                    continue
                 if (other, oclaim) not in hyps:
-                    rep.add(name, "warn", f"{where}: imports {other}.{oclaim} but {cid}_step does not assume it "
+                    rep.add(name, "warn", f"{where}: imports {other}.{oclaim} but {step_name} does not assume it "
                                           f"(an arrow with no hypothesis behind it)")
-            imports = [i for i in imports if i in hyps]  # the Assemble check below uses only real arrows
-        if imports and not ctx["has_holds"](name, cid) and f"{cid}_step" not in ctx["assemble"]:
-            unproved = [f"{o}.{k}" for o, k in imports if not ctx["has_holds"](o, k)]
+            # The Assemble check below uses only arrows from other nodes that the step really assumes.
+            imports = [i for i in imports if i in hyps and i[0] != name]
+        if all_imports and not ctx["has_holds"](name, cid) and f"{cid}_step" not in ctx["assemble"]:
+            unproved = [f"{o}.{k}" for o, k in all_imports if not ctx["has_holds"](o, k)]
             if unproved:
                 rep.add(name, "info", f"{where}: not joined yet; it rests on {', '.join(unproved)}, with no "
                                       f"unconditional proof yet (an outside or open claim upstream)")
@@ -288,7 +299,8 @@ def main():
         sol = os.path.join(SOLUTIONS, f"{node}.lean")
         if not os.path.exists(sol):
             return None
-        m = re.search(rf"^theorem +{re.escape(claim)}_step\b(.*?):=", read(sol), re.M | re.S)
+        step = claim if claim.endswith("_step") else f"{claim}_step"
+        m = re.search(rf"^theorem +{re.escape(step)}\b(.*?):=", read(sol), re.M | re.S)
         if not m:
             return None
         return re.findall(r"\(\s*\w+\s*:\s*([A-Za-z_][\w.]*)\s*\)", m.group(1))

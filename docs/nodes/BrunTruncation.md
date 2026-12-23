@@ -105,7 +105,7 @@ With shares between zero and one, inclusion-exclusion for the product of one min
 
 Published work this node rests on or relates to; each entry says how.
 
-- [Brun sieve (Wikipedia)](https://en.wikipedia.org/wiki/Brun_sieve)
+- [Brun sieve (Wikipedia)](https://en.wikipedia.org/wiki/Brun_sieve) — describes Brun's sieve, a careful use of inclusion-exclusion; this node is its truncation stage
 
 ## History
 

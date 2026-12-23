@@ -73,6 +73,7 @@ conclusions:
 sources:
 - title: Brun sieve (Wikipedia)
   url: https://en.wikipedia.org/wiki/Brun_sieve
+  relationship: describes Brun's sieve, a careful use of inclusion-exclusion; this node joins its stages into the twin bound
 
 # How the node was found and built (seeded from the commit log, 2026-12-12;
 # add changes of approach and dead ends by hand).

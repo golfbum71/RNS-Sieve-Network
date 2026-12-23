@@ -95,7 +95,7 @@ For the wheels below L, the product of one minus each twin share is the twin sha
 
 Published work this node rests on or relates to; each entry says how.
 
-- [Brun's theorem (Wikipedia)](https://en.wikipedia.org/wiki/Brun%27s_theorem)
+- [Brun's theorem (Wikipedia)](https://en.wikipedia.org/wiki/Brun%27s_theorem) — states Brun's theorem, which this node's bound (N over log N to the power 3/2) is the first step toward
 
 ## History
 

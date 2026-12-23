@@ -25,9 +25,9 @@ in the `HardyLittlewood` repository.
 
 namespace RNS.SingularSeries
 
-/-- In plain words: For any pattern you choose, once the wheel is bigger than every offset, its
-correction factor differs from 1 by at most a fixed constant (depending only on the number of
-offsets) divided by the wheel size squared.
+/-- In plain words: For any pattern with at least one offset, once the wheel is bigger than every
+offset, its correction factor differs from 1 by at most a constant (chosen for that pattern) divided
+by the wheel size squared.
 
 **Each correction factor is close to 1.** For a nonempty pattern there is
 a constant such that, at every wheel larger than all the offsets, the
@@ -47,17 +47,22 @@ def factor_multipliable : Prop :=
   ∀ T : Finset Nat, 1 ≤ T.card →
     Multipliable (fun p : Nat.Primes => singular_series_factor T p)
 
-/-- In plain words: For any admissible pattern, the Hardy-Littlewood constant (that infinite
-product) is strictly bigger than 0.
+/-- In plain words: For any admissible pattern with at least one offset, the Hardy-Littlewood
+constant (that infinite product) is strictly bigger than 0.
 
 **The Hardy–Littlewood constant is positive.** For a nonempty admissible
-pattern, the product of all the correction factors is strictly positive. -/
+pattern, the product of all the correction factors is strictly positive.
+
+The pattern must be nonempty for the claim to mean anything. For the empty pattern the factor's
+exponent `T.card - 1` is a subtraction on whole numbers, which stops at 0, so each factor is the
+wheel size itself; the product then diverges, and Lean gives a divergent infinite product the value
+one. -/
 def hardy_littlewood_constant_pos : Prop :=
   ∀ T : Finset Nat, is_admissible T → 1 ≤ T.card → 0 < hardy_littlewood_constant T
 
-/-- In plain words: For an admissible pattern, the share of the cycle where it survives equals the
-product of its correction factors times the naive guess (each wheel blocking independently, as
-if the offsets were random).
+/-- In plain words: For an admissible pattern with at least one offset, the share of the cycle where
+it survives equals the product of its correction factors times the naive guess (each wheel blocking
+independently, as if the offsets were random).
 
 **Exact local density.** For a nonempty admissible pattern, the fraction
 of the combined cycle that survives every active wheel equals the product of

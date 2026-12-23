@@ -133,6 +133,12 @@ Published work this node rests on or relates to; each entry says how.
 
 - [Wheel factorization (Wikipedia)](https://en.wikipedia.org/wiki/Wheel_factorization) — the computing method of skipping blocked positions; this node's first-blocking count is the network's own form of it, and the digit-distance claims are original here
 
+## History
+
+How this node was found and built, including changes of approach that the final proof does not show.
+
+- 2026-11-04: First batch of 20 nodes split out of rns_sieve_6.lean, Parts F and G; claims, proofs and Assemble lines written together (commit: All 20 nodes, Assemble, regenerated graph)
+
 ## Used by
 
 - [`SophieGermainWheel`](SophieGermainWheel.md)

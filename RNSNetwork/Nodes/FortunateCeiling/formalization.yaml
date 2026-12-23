@@ -53,7 +53,7 @@ conclusions:
   designated: lean-proof
 - id: shift_prime_below_ceiling
   declaration: RNS.FortunateCeiling.shift_prime_below_ceiling
-  summary: Such a number below the next prime's square is prime.
+  summary: Such a number below the square of the limit is prime.
   plain: "If adding m to the cycle gives a prime and m is below L², then m itself is prime."
   math: |
     For $m > 1$ with $M_L + m$ prime:
@@ -73,7 +73,7 @@ conclusions:
   designated: lean-proof
 - id: composite_shift_at_least_ceiling
   declaration: RNS.FortunateCeiling.composite_shift_at_least_ceiling
-  summary: Such a number that is composite is at least the next prime's square.
+  summary: Such a number that is composite is at least the square of the limit.
   plain: "If adding a composite m to the cycle gives a prime, then m is at least L²."
   math: |
     For a composite $m$ with $M_L + m$ prime:
@@ -91,7 +91,7 @@ conclusions:
   designated: lean-proof
 - id: composite_shift_semiprime_below_cube
   declaration: RNS.FortunateCeiling.composite_shift_semiprime_below_cube
-  summary: Such a composite number below the next prime's cube is a product of exactly two primes.
+  summary: Such a composite number below the cube of the limit is a product of exactly two primes.
   plain: "If adding a composite m below L³ to the cycle gives a prime, then m is a product of exactly two primes."
   math: |
     For a composite $m$ with $M_L + m$ prime:

@@ -106,7 +106,7 @@ For distinct prime wheels with product d, the positions m from 1 to N where d di
 
 Published work this node rests on or relates to; each entry says how.
 
-- [Brun sieve (Wikipedia)](https://en.wikipedia.org/wiki/Brun_sieve)
+- [Brun sieve (Wikipedia)](https://en.wikipedia.org/wiki/Brun_sieve) — describes Brun's sieve, a careful use of inclusion-exclusion; this node counts the multiples it sums over
 
 ## History
 

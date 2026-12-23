@@ -109,7 +109,7 @@ The twin survivors of prime wheels up to N are at most N times (the product of o
 
 Published work this node rests on or relates to; each entry says how.
 
-- [Brun sieve (Wikipedia)](https://en.wikipedia.org/wiki/Brun_sieve)
+- [Brun sieve (Wikipedia)](https://en.wikipedia.org/wiki/Brun_sieve) — describes Brun's sieve, a careful use of inclusion-exclusion; this node joins its stages into the twin bound
 
 ## History
 

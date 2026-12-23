@@ -92,6 +92,14 @@ Published work this node rests on or relates to; each entry says how.
 - [B. Ballenghien, Sophie Germain's Theorem (Isabelle Archive of Formal Proofs, 2025)](https://www.isa-afp.org/entries/Sophie_Germain.html) — the same two lemmas, formalized in Isabelle
 - [Sophie Germain's theorem, worked case p = 5 (MathPages)](https://mathpages.com/home/kmath367/kmath367.htm) — the fifth powers modulo 11 are 0, 1, -1, and the three-term argument
 
+## History
+
+How this node was found and built, including changes of approach that the final proof does not show.
+
+- 2026-11-05: Draft Sophie Germain's theorem on the wheel of size 2p+1
+- 2026-11-05: SophieGermainTheorem: fix sign, namespace and deprecations
+- 2026-11-05: Record Sophie Germain's theorem as built clean (2026-11-05)
+
 ## Used by
 
 - [`SophieGermainTheorem`](SophieGermainTheorem.md)

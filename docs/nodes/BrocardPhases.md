@@ -335,7 +335,7 @@ A window longer than four times (22/25 times the next prime times the log of its
 
 **In mathematical notation:**
 
-For a prime $`p`$ and any $`P > p`$:
+Assuming the cited Carneiro–Milinovich–Soundararajan bound and the Riemann hypothesis (both named inputs), for a prime $`p`$ and any $`P > p`$:
 
 
 ```math

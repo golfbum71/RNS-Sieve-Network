@@ -74,6 +74,7 @@ conclusions:
 sources:
 - title: Brun's theorem (Wikipedia)
   url: https://en.wikipedia.org/wiki/Brun%27s_theorem
+  relationship: "states Brun's theorem, which this node's bound (N over log N to the power 3/2) is the first step toward"
 
 # How the node was found and built (seeded from the commit log, 2026-12-12;
 # add changes of approach and dead ends by hand).

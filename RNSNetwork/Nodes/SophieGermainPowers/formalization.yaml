@@ -61,3 +61,13 @@ sources:
 - title: Sophie Germain's theorem, worked case p = 5 (MathPages)
   url: https://mathpages.com/home/kmath367/kmath367.htm
   relationship: the fifth powers modulo 11 are 0, 1, -1, and the three-term argument
+
+# How the node was found and built (seeded from the commit log, 2026-12-23;
+# add changes of approach and dead ends by hand).
+history:
+  - date: "2026-11-05"
+    note: "Draft Sophie Germain's theorem on the wheel of size 2p+1"
+  - date: "2026-11-05"
+    note: "SophieGermainTheorem: fix sign, namespace and deprecations"
+  - date: "2026-11-05"
+    note: "Record Sophie Germain's theorem as built clean (2026-11-05)"

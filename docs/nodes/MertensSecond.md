@@ -87,8 +87,8 @@ The sum of one over each prime up to x is log log x plus a constant plus a remai
 
 Published work this node rests on or relates to; each entry says how.
 
-- [Mertens' theorems (Wikipedia)](https://en.wikipedia.org/wiki/Mertens%27_theorems)
-- [PrimeNumberTheoremAnd, Mertens.lean](https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/blob/main/PrimeNumberTheoremAnd/IEANTN/Mertens.lean)
+- [Mertens' theorems (Wikipedia)](https://en.wikipedia.org/wiki/Mertens%27_theorems) — states Mertens' second theorem, which this node's claims are
+- [PrimeNumberTheoremAnd, Mertens.lean](https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/blob/127b50e33f6033e2147921167a117af96d9ba4ea/PrimeNumberTheoremAnd/IEANTN/Mertens.lean) — the outside Lean proof the claims cite (Mertens.E₂p.abs_le), at the commit their justifications name
 
 ## History
 

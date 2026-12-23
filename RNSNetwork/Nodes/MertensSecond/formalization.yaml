@@ -64,8 +64,10 @@ conclusions:
 sources:
 - title: Mertens' theorems (Wikipedia)
   url: https://en.wikipedia.org/wiki/Mertens%27_theorems
+  relationship: "states Mertens' second theorem, which this node's claims are"
 - title: PrimeNumberTheoremAnd, Mertens.lean
-  url: https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/blob/main/PrimeNumberTheoremAnd/IEANTN/Mertens.lean
+  url: https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/blob/127b50e33f6033e2147921167a117af96d9ba4ea/PrimeNumberTheoremAnd/IEANTN/Mertens.lean
+  relationship: the outside Lean proof the claims cite (Mertens.E₂p.abs_le), at the commit their justifications name
 
 # How the node was found and built (seeded from the commit log, 2026-12-12;
 # add changes of approach and dead ends by hand).
