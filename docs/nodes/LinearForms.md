@@ -4,6 +4,8 @@
 
 **Status:** proved in Lean; rests on open conjectures as hypotheses · **Diagram:** [Patterns, admissibility and the Hardy-Littlewood constants](../../GRAPH.md#patterns-admissibility-and-the-hardy-littlewood-constants)
 
+## Explanation
+
 The pair "a number and twice it plus one" passes the linear-forms version of admissibility; so Dickson's conjecture would give infinitely many Sophie Germain primes.
 
 **Key step:** sophieGermainSystem_admissible_holds: on the wheel of 3 the position 2 is free (2 and 5 are not multiples of 3); on any other wheel the position 1 is free (1 and 3 are not multiples of it).
@@ -26,7 +28,7 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="sophiegermainsystem_admissible"></a>
 ### `sophieGermainSystem_admissible`
 
-**In plain words:** The pair "a number, and twice it plus one" never has both members blocked at every position of any prime wheel, so nothing local stops both from being prime.
+The pair "a number, and twice it plus one" never has both members blocked at every position of any prime wheel, so nothing local stops both from being prime.
 
 The pair 'a number and twice it plus one' passes linear-forms admissibility.
 
@@ -51,7 +53,7 @@ def sophieGermainSystem_admissible : Prop :=
 <a id="sophie_germain_of_linearforms_conjecture"></a>
 ### `sophie_germain_of_LinearForms_conjecture`
 
-**In plain words:** If Dickson's conjecture is true, there are infinitely many Sophie Germain primes.
+If Dickson's conjecture is true, there are infinitely many Sophie Germain primes.
 
 Dickson's conjecture would give infinitely many Sophie Germain primes.
 

@@ -4,6 +4,8 @@
 
 **Status:** cited from a published paper; not proved in Lean · **Diagram:** [Patterns, admissibility and the Hardy-Littlewood constants](../../GRAPH.md#patterns-admissibility-and-the-hardy-littlewood-constants)
 
+## Explanation
+
 Lott and Ponagandla (2025): there is one gap b of at most 246 such that, for every finite list of integer polynomials vanishing at 0, some x, y make every x + P(y) and every x + P(y) + b prime; the gap is chosen before the polynomials. Their proof freezes the small wheels (the W-trick): it starts on a position of the small wheels' cycle that blocks neither n nor n + b and steps by multiples of that cycle, so the frozen wheels stay put; the larger wheels are handled by averaging (Maynard's sieve weights and transference), not wheel by wheel. Cited, not proved in Lean. It extends Pintz's arithmetic-progression result and Tao and Ziegler's polynomial progressions in the primes.
 
 **Key step:** Cited from Lott and Ponagandla; recorded as a statement with its source, not proved in Lean here.
@@ -28,7 +30,7 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="lott_ponagandla_statement"></a>
 ### `lott_ponagandla_statement`
 
-**In plain words:** Some gap b from 1 to 246 works for every finite list of whole-number polynomials that are 0 at 0: for some positive x and y, every x + P(y) and x + P(y) + b is prime (cited).
+Some gap b from 1 to 246 works for every finite list of whole-number polynomials that are 0 at 0: for some positive x and y, every x + P(y) and x + P(y) + b is prime (cited).
 
 Some gap b from 1 to 246 works for every finite list of integer polynomials vanishing at 0: all x + P(y) and x + P(y) + b are prime for some x, y (cited).
 

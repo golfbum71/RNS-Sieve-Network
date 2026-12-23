@@ -4,6 +4,8 @@
 
 **Status:** proved in Lean · **Diagram:** [Patterns, admissibility and the Hardy-Littlewood constants](../../GRAPH.md#patterns-admissibility-and-the-hardy-littlewood-constants)
 
+## Explanation
+
 For a pattern of linear forms whose two coefficients share no factor, a wheel blocks at most one position per form, and it blocks fewer exactly when it divides the bad product: the leading coefficients times the cross differences over ordered pairs of distinct forms. For the two columns 6n-1 and 6n+1 (forms 6n+5 and 6n+7) that product is -5184 = -2^6 3^4, so the wheels 2 and 3 are the only exceptions: the 6n±1 wheel is exactly the removal of the bad wheels. Ford, Theorem 2.5 (first part) and Lemma 7.7. As proved, differs from the plan: each form's two coefficients must share no factor (an added hypothesis); the bad product of the two columns is -5184, not 432 as first planned (the conclusion, wheels 2 and 3 only, is unchanged); and no claim of LinearForms is imported, only its encoding of a form as a pair of numbers, so the planned arrow from LinearForms is not drawn.
 
 **What it adds:** Admissibility asks only that every wheel block fewer positions than its size; this node counts exactly how many a pattern of linear forms blocks, and names the wheels that block fewer than one per form.
@@ -30,7 +32,7 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="blocked_le_card"></a>
 ### `blocked_le_card`
 
-**In plain words:** For a pattern of linear forms (each a·n + b with a and b sharing no factor), a prime wheel blocks at most one position per form.
+For a pattern of linear forms (each a·n + b with a and b sharing no factor), a prime wheel blocks at most one position per form.
 
 For forms whose two coefficients share no factor, a prime wheel blocks at most one position per form.
 
@@ -55,7 +57,7 @@ def blocked_le_card : Prop :=
 <a id="blocked_eq_card_iff"></a>
 ### `blocked_eq_card_iff`
 
-**In plain words:** A prime wheel blocks exactly one position per form unless it divides the pattern's bad product (the leading coefficients times all the cross differences a·b′ − a′·b).
+A prime wheel blocks exactly one position per form unless it divides the pattern's bad product (the leading coefficients times all the cross differences a·b′ − a′·b).
 
 It blocks exactly one per form unless it divides the bad product (leading coefficients times cross differences).
 
@@ -81,7 +83,7 @@ def blocked_eq_card_iff : Prop :=
 <a id="twin_columns_bad_wheels"></a>
 ### `twin_columns_bad_wheels`
 
-**In plain words:** For the two columns 6n − 1 and 6n + 1 (written as the forms 6n + 5 and 6n + 7), the only wheels that block fewer than two positions are 2 and 3.
+For the two columns 6n − 1 and 6n + 1 (written as the forms 6n + 5 and 6n + 7), the only wheels that block fewer than two positions are 2 and 3.
 
 For the columns 6n-1 and 6n+1 (forms 6n+5 and 6n+7) the bad wheels are exactly 2 and 3.
 
@@ -107,7 +109,7 @@ def twin_columns_bad_wheels : Prop :=
 <a id="divisors_pairwise_coprime"></a>
 ### `divisors_pairwise_coprime`
 
-**In plain words:** If at one position you pick a divisor of each form, and each divisor shares no factor with the bad product, then any two of those divisors share no factor (Ford, Lemma 7.7).
+If at one position you pick a divisor of each form, and each divisor shares no factor with the bad product, then any two of those divisors share no factor (Ford, Lemma 7.7).
 
 Divisors of the forms at one position, each coprime to the bad product, are pairwise coprime (Ford Lemma 7.7).
 

@@ -4,6 +4,8 @@
 
 **Status:** proved in Lean · **Diagram:** [How survivors spread across the cycle](../../GRAPH.md#how-survivors-spread-across-the-cycle)
 
+## Explanation
+
 Ramanujan's sum for the combined cycle, the survivors of one cycle turned by a chosen frequency and added up, is a product over the wheels. A wheel contributes its size minus 1 if it divides the frequency, and minus 1 if not. So each wheel acts on the frequencies independently. Mathlib does not define Ramanujan sums; the sum is defined here.
 
 **Key step:** multiples_root_sum: the multiples of d in one cycle, turned by a frequency, go round a smaller circle and add up to the circle's size if the frequency is a multiple of it and 0 otherwise; inclusion-exclusion over the wheels then gives the product.
@@ -26,7 +28,7 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="ramanujan_wheel_product"></a>
 ### `ramanujan_wheel_product`
 
-**In plain words:** For a set of prime wheels, adding up the survivors of one full cycle turned by any frequency gives a product over the wheels: (wheel size − 1) for a wheel dividing the frequency and −1 for a wheel that does not.
+For a set of prime wheels, adding up the survivors of one full cycle turned by any frequency gives a product over the wheels: (wheel size − 1) for a wheel dividing the frequency and −1 for a wheel that does not.
 
 For prime wheels, Ramanujan's sum of the cycle at any frequency is the product over the wheels of (wheel size minus 1) when the wheel divides the frequency and minus 1 when it does not.
 

@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>InadmissibleOccurrences — inadmissible patterns sit next to their blocking wheel · RNS Sieve Network</title>
 <script>try { var t = localStorage.getItem("rns-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<link rel="stylesheet" href="../katex/katex.min.css">
 <style>
 /* Shared colours for docs/index.html and docs/nodes/*.html.
    Dark is the default; the page's switch sets data-theme="light". */
@@ -76,6 +77,10 @@ pre { background: var(--code); border: 1px solid var(--line2); border-radius: 6p
   overflow-x: auto; font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; margin: 10px 0 0; }
 code { font: 13px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 .openc { background: var(--open-f); border-radius: 4px; padding: 0 5px; }
+.math p { margin: 6px 0; }
+.math.formula { background: var(--bg); border: 1px solid var(--line2); border-radius: 6px;
+  padding: 6px 12px; margin: 10px 0; }
+.math .katex-display { margin: 10px 0; overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
 .muted { color: var(--ink2); }
 ul { padding-left: 20px; } li { margin: 5px 0; }
 
@@ -90,7 +95,7 @@ ul { padding-left: 20px; } li { margin: 5px 0; }
   <a href="https://github.com/golfbum71/RNS-Sieve-Network">Repository</a>
 </header>
 <main>
-<h1>InadmissibleOccurrences</h1><div class="title">inadmissible patterns sit next to their blocking wheel</div><span class="chip k-verified"><svg width="14" height="14"><circle cx="7" cy="7" r="5"/></svg>Proved in Lean</span><span class="chip">ring 1</span><span class="chip">Patterns, admissibility and the Hardy-Littlewood constants</span><p>If an offset pattern covers every position on some wheel, every prime occurrence of it contains that wheel&#x27;s prime, so it occurs only finitely often. Corollary: the prime-gap block 2, 4, 2, 4, 2 occurs only at 5, 7, 11, 13, 17, 19. Proved directly from the definition of w; Admissibility&#x27;s claims are not needed.</p><p><b>Key step:</b> inadmissible_occurrence_contains_prime_holds: when the pattern fills the wheel, one member lands on the position that is a multiple of the prime, and a prime that is a multiple of p is p itself.</p><h2>Rests on</h2><p class="muted">No other node. Uses the shared vocabulary: <code>w</code></p><h2>Used by</h2><p class="muted">No node yet.</p><h2>Published sources</h2><ul><li><a href="https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/OEIS/1223.lean">DeepMind formal-conjectures, OeisA1223.conjecture (statement; proof hosted by Epoch AI)</a> <span class=muted>— statement this settles</span></li></ul><h2>Related nodes</h2><p class="muted">Connected in content but not by an arrow; each entry says how.</p><ul><li><a class="nodelink" href="Admissibility.html">Admissibility</a> the other side of the same definition: there the patterns that pass every wheel, here the ones that fail one; proved directly from w, so Admissibility&#x27;s claims are not needed</li></ul><h2>Claims (2)</h2><div class="claim" id="inadmissible_occurrence_contains_prime"><div class="cid">inadmissible_occurrence_contains_prime</div><div class="cst">proved in Lean</div><div><b>In plain words:</b> If a pattern fills every position of some prime&#x27;s wheel, then any place where the whole pattern is prime must have that prime itself as one of its members.</div><div>If a pattern covers every position on a prime&#x27;s wheel, every all-prime occurrence has that prime as a member.</div><pre><code>/-- In plain words: If a pattern fills every position of some prime&#x27;s wheel, then any place where
+<h1>InadmissibleOccurrences</h1><div class="title">inadmissible patterns sit next to their blocking wheel</div><span class="chip k-verified"><svg width="14" height="14"><circle cx="7" cy="7" r="5"/></svg>Proved in Lean</span><span class="chip">ring 1</span><span class="chip">Patterns, admissibility and the Hardy-Littlewood constants</span><h2>Explanation</h2><p>If an offset pattern covers every position on some wheel, every prime occurrence of it contains that wheel&#x27;s prime, so it occurs only finitely often. Corollary: the prime-gap block 2, 4, 2, 4, 2 occurs only at 5, 7, 11, 13, 17, 19. Proved directly from the definition of w; Admissibility&#x27;s claims are not needed.</p><p><b>Key step:</b> inadmissible_occurrence_contains_prime_holds: when the pattern fills the wheel, one member lands on the position that is a multiple of the prime, and a prime that is a multiple of p is p itself.</p><h2>Rests on</h2><p class="muted">No other node. Uses the shared vocabulary: <code>w</code></p><h2>Used by</h2><p class="muted">No node yet.</p><h2>Published sources</h2><ul><li><a href="https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/OEIS/1223.lean">DeepMind formal-conjectures, OeisA1223.conjecture (statement; proof hosted by Epoch AI)</a> <span class=muted>— statement this settles</span></li></ul><h2>Related nodes</h2><p class="muted">Connected in content but not by an arrow; each entry says how.</p><ul><li><a class="nodelink" href="Admissibility.html">Admissibility</a> the other side of the same definition: there the patterns that pass every wheel, here the ones that fail one; proved directly from w, so Admissibility&#x27;s claims are not needed</li></ul><h2>Claims (2)</h2><div class="claim" id="inadmissible_occurrence_contains_prime"><div class="cid">inadmissible_occurrence_contains_prime</div><div class="cst">proved in Lean</div><p>If a pattern fills every position of some prime&#x27;s wheel, then any place where the whole pattern is prime must have that prime itself as one of its members.</p><div>If a pattern covers every position on a prime&#x27;s wheel, every all-prime occurrence has that prime as a member.</div><pre><code>/-- In plain words: If a pattern fills every position of some prime&#x27;s wheel, then any place where
 the whole pattern is prime must have that prime itself as one of its members.
 
 **A covered wheel forces its prime into every occurrence.** If the offset
@@ -99,7 +104,7 @@ every member `n + t` of the pattern starting at `n` is prime, then some member
 equals `p`. -/
 def inadmissible_occurrence_contains_prime : Prop :=
   ∀ (T : Finset Nat) (p n : Nat), p.Prime → w T p = p →
-    (∀ t ∈ T, (n + t).Prime) → ∃ t ∈ T, n + t = p</code></pre><div class="row"><span class="lbl">Rests on:</span> no other node (Mathlib and the Vocabulary only)</div><div class="row"><a href="https://github.com/golfbum71/RNS-Sieve-Network/blob/main/RNSNetwork/Nodes/InadmissibleOccurrences/Conclusions.lean#L35">Statement in Conclusions.lean ↗</a></div><div class="row"><span class="lbl">Proof:</span> <a href="https://github.com/golfbum71/RNS-Sieve-Network/blob/main/RNSSolutions/InadmissibleOccurrences.lean#L21"><code>RNS.InadmissibleOccurrences.inadmissible_occurrence_contains_prime_holds</code> ↗</a></div></div><div class="claim" id="gap_block_24242_unique"><div class="cid">gap_block_24242_unique</div><div class="cst">proved in Lean</div><div><b>In plain words:</b> The only place where six numbers spaced by gaps 2, 4, 2, 4, 2 are all prime is starting from 5 (5, 7, 11, 13, 17, 19).</div><div>The numbers at offsets 0, 2, 6, 8, 12, 14 are all prime only from the start 5.</div><pre><code>/-- In plain words: The only place where six numbers spaced by gaps 2, 4, 2, 4, 2 are all prime is
+    (∀ t ∈ T, (n + t).Prime) → ∃ t ∈ T, n + t = p</code></pre><div class="row"><span class="lbl">Rests on:</span> no other node (Mathlib and the Vocabulary only)</div><div class="row"><a href="https://github.com/golfbum71/RNS-Sieve-Network/blob/main/RNSNetwork/Nodes/InadmissibleOccurrences/Conclusions.lean#L35">Statement in Conclusions.lean ↗</a></div><div class="row"><span class="lbl">Proof:</span> <a href="https://github.com/golfbum71/RNS-Sieve-Network/blob/main/RNSSolutions/InadmissibleOccurrences.lean#L21"><code>RNS.InadmissibleOccurrences.inadmissible_occurrence_contains_prime_holds</code> ↗</a></div></div><div class="claim" id="gap_block_24242_unique"><div class="cid">gap_block_24242_unique</div><div class="cst">proved in Lean</div><p>The only place where six numbers spaced by gaps 2, 4, 2, 4, 2 are all prime is starting from 5 (5, 7, 11, 13, 17, 19).</p><div>The numbers at offsets 0, 2, 6, 8, 12, 14 are all prime only from the start 5.</div><pre><code>/-- In plain words: The only place where six numbers spaced by gaps 2, 4, 2, 4, 2 are all prime is
 starting from 5 (5, 7, 11, 13, 17, 19).
 
 **The gap block 2, 4, 2, 4, 2 occurs once.** The six numbers at offsets 0,
@@ -119,5 +124,10 @@ def gap_block_24242_unique : Prop :=
   });
   label();
 })();</script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/auto-render.min.js"></script>
+<script>if (window.renderMathInElement) document.querySelectorAll(".math").forEach(el =>
+  renderMathInElement(el, {throwOnError: false, delimiters: [
+    {left: "$$", right: "$$", display: true}, {left: "$", right: "$", display: false}]}));</script>
 </body>
 </html>

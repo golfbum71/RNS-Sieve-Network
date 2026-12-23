@@ -4,6 +4,8 @@
 
 **Status:** proved in Lean · **Diagram:** [The Lonely Runner: pile-ups, shifts and residue sieves](../../GRAPH.md#the-lonely-runner-pile-ups-shifts-and-residue-sieves)
 
+## Explanation
+
 Normalize so the runner to be lonely stands still and the others have whole-number speeds. If no speed is divisible by some number from 2 up to the field size, then at the time one over that number every moving runner is at least one over that number from the start, which is enough. So in any set of speeds that is never lonely, every number from 2 up to the field size divides some speed, and their least common multiple divides the product of the speeds. Rosenfeld 2025, Lemma 4. The general form of the even/odd pulse. Uses only the vocabulary of PileUpLock (no claim of it), so no arrow is drawn. Times are fractions, as in PileUpLock.
 
 **Key step:** small_divisor_time_works_holds: at time 1/j a runner whose speed is not a multiple of j sits at a nonzero fraction r/j of the track, which is at least 1/j from the start in both directions.
@@ -25,7 +27,7 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="small_divisor_time_works"></a>
 ### `small_divisor_time_works`
 
-**In plain words:** If some number from 2 up to the number of runners divides none of the speeds, then at the time one over that number every moving runner is far enough from the runner standing still.
+If some number from 2 up to the number of runners divides none of the speeds, then at the time one over that number every moving runner is far enough from the runner standing still.
 
 If a number from 2 up to the number of runners divides none of the speeds, the time one over that number is lonely for the runner standing still.
 
@@ -53,7 +55,7 @@ def small_divisor_time_works : Prop :=
 <a id="counterexample_lcm_dvd_product"></a>
 ### `counterexample_lcm_dvd_product`
 
-**In plain words:** If the runner standing still is never lonely, then every number from 2 up to the number of runners must divide the product of the speeds, and so does their least common multiple.
+If the runner standing still is never lonely, then every number from 2 up to the number of runners must divide the product of the speeds, and so does their least common multiple.
 
 If the runner standing still is never lonely, the least common multiple of 2 up to the number of runners divides the product of the speeds.
 

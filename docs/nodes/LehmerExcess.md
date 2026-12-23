@@ -4,6 +4,8 @@
 
 **Status:** proved in Lean · **Diagram:** [How survivors spread across the cycle](../../GRAPH.md#how-survivors-spread-across-the-cycle)
 
+## Explanation
+
 When every wheel leaves remainder one less than the number of intervals (for six intervals, every wheel on the 6n-1 side), the survivor count's excess over its proportional share at the end of each interval has an exact closed form, of size two to the number of wheels times the distance of the fraction from one half. The 6n-1 side of Lehmer's picture, and the natural partner to UniformSubdivision's 6n-1-side claim. Checked numerically beforehand on 1,479 cases.
 
 **Key step:** prod_mod: a product of wheels each one short of k leaves remainder 1 on division by k for an even number of wheels and k − 1 for an odd number; feeding that into the Sawtooth identity turns every term into the same two-valued pattern.
@@ -20,7 +22,7 @@ Published work this node rests on or relates to; each entry says how.
 <a id="lehmer_excess_closed_form"></a>
 ### `lehmer_excess_closed_form`
 
-**In plain words:** When every wheel leaves remainder (k − 1) on division by k, the count of survivors at the end of each of the k equal pieces of the cycle differs from its fair share by an exact formula: plus or minus two to the number of wheels, scaled by how far the piece is from the middle.
+When every wheel leaves remainder (k − 1) on division by k, the count of survivors at the end of each of the k equal pieces of the cycle differs from its fair share by an exact formula: plus or minus two to the number of wheels, scaled by how far the piece is from the middle.
 
 With every wheel one short of the number of intervals, twice the number of intervals times the excess at the end of each interval is minus (minus one to the number of wheels) times two to the number of wheels times (twice the count of intervals minus their number).
 

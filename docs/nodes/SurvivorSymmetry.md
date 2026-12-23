@@ -4,6 +4,8 @@
 
 **Status:** proved in Lean · **Diagram:** [How survivors spread across the cycle](../../GRAPH.md#how-survivors-spread-across-the-cycle)
 
+## Explanation
+
 A position survives the wheels exactly when its reflection in the combined cycle survives. Counting form (Legendre's mirror for phi(x, a)): the survivors up to a point and up to its mirror point together number one full cycle's survivors.
 
 **Key step:** dvd_reflection_iff: every wheel divides the cycle length, so a wheel divides a position exactly when it divides the cycle length minus that position.
@@ -21,7 +23,7 @@ Published work this node rests on or relates to; each entry says how.
 <a id="survivor_reflection"></a>
 ### `survivor_reflection`
 
-**In plain words:** Within one full cycle of the wheels, a position survives exactly when its mirror image (the cycle length minus the position) survives.
+Within one full cycle of the wheels, a position survives exactly when its mirror image (the cycle length minus the position) survives.
 
 A position at or below the cycle length survives exactly when the cycle length minus the position survives.
 
@@ -44,7 +46,7 @@ def survivor_reflection : Prop :=
 <a id="survivor_count_reflection"></a>
 ### `survivor_count_reflection`
 
-**In plain words:** For a nonempty set of wheels and any point before the end of the cycle, the survivors up to that point and the survivors up to its mirror point together make up exactly one cycle's worth of survivors.
+For a nonempty set of wheels and any point before the end of the cycle, the survivors up to that point and the survivors up to its mirror point together make up exactly one cycle's worth of survivors.
 
 For nonempty wheels and a point t before the end of the cycle, the survivors up to t and up to the cycle length minus t minus 1 together number one full cycle's survivors.
 

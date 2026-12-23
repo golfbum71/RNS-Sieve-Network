@@ -4,6 +4,8 @@
 
 **Status:** proved in Lean · **Diagram:** [Primes in the columns of large cycles: level of distribution and Elliott-Halberstam](../../GRAPH.md#primes-in-the-columns-of-large-cycles-level-of-distribution-and-elliott-halberstam)
 
+## Explanation
+
 Take a cycle that is a product of distinct wheels, all at most a bound. For any target size from 1 up to the cycle, the cycle has a factor between the target divided by the bound and the target itself, so it can be split into two factors of almost any sizes wanted. Polymath named this property dense divisibility; it is why cycles built only from small wheels (smooth widths) get past the square-root level of distribution in Zhang's method when general widths do not. Proof: bring the wheels in one at a time; each one grows the product by at most the bound, so some partial product lands in every such range, whatever order the wheels come in. Pure wheel arithmetic, no analytic input.
 
 **What it adds:** First node of the distribution family with Lean: the wheel-arithmetic fact that SmoothLevel's cited results (Zhang, Polymath, Stadlmann) rely on.
@@ -29,7 +31,7 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="smooth_densely_divisible"></a>
 ### `smooth_densely_divisible`
 
-**In plain words:** If you multiply together different primes, each at most some bound you choose, then for any target from 1 up to the product there is a factor of the product at most the target but at least the target divided by the bound.
+If you multiply together different primes, each at most some bound you choose, then for any target from 1 up to the product there is a factor of the product at most the target but at least the target divided by the bound.
 
 A product of distinct prime wheels, each at most a positive bound, has a factor between any target from 1 up to the product divided by the bound and the target itself.
 
@@ -56,7 +58,7 @@ def smooth_densely_divisible : Prop :=
 <a id="densely_divisible_factor"></a>
 ### `densely_divisible_factor`
 
-**In plain words:** Such a product of small primes can be split into two factors, one close to any target you choose (within a factor of the bound) and the other making up the rest.
+Such a product of small primes can be split into two factors, one close to any target you choose (within a factor of the bound) and the other making up the rest.
 
 Such a product splits as a factor between the target over the bound and the target, times a cofactor between the product over the target and the bound times that.
 

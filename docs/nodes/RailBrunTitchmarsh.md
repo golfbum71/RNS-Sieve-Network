@@ -4,6 +4,8 @@
 
 **Status:** proved in Lean · **Diagram:** [Sieve methods: Brun, Hooley, Selberg](../../GRAPH.md#sieve-methods-brun-hooley-selberg)
 
+## Explanation
+
 Each column, 6n-1 or 6n+1, holds at most about the window's length over the logarithm of five sixths of that length primes in any window, uniformly in where the window sits (Brun-Titchmarsh with modulus 6, constant 2 of Montgomery and Vaughan). A first, weaker form follows at once from the window bound for all primes. As proved, differs from the plan: only the first, weaker form is proved: the primes of one column in a window are among the window's primes, so PNT+'s window bound (twice the length over the logarithm of the sieve level, plus an error) bounds each column. The sharper bound for one column (about the length over the logarithm of five sixths of it, a Selberg sieve for the modulus 6) is not proved and stays planned. The column is any remainder on division by 6, not only 5 and 1; Wheel6 is not used, so the planned arrow from it is not drawn.
 
 **What it adds:** The window bound counts both columns together; this halves it per column.
@@ -29,7 +31,7 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="column_window_le_all"></a>
 ### `column_window_le_all`
 
-**In plain words:** In any window, one column holds no more primes than the whole window does.
+In any window, one column holds no more primes than the whole window does.
 
 The primes of one column in a window are at most all the primes of the window.
 
@@ -53,7 +55,7 @@ def column_window_le_all : Prop :=
 <a id="column_window_weak"></a>
 ### `column_window_weak`
 
-**In plain words:** For any window length and any cut-off above 1, the primes of one column in the window number at most twice the length over the log of the cut-off, plus an error that depends only on the cut-off.
+For any window length and any cut-off above 1, the primes of one column in the window number at most twice the length over the log of the cut-off, plus an error that depends only on the cut-off.
 
 The primes of one column in a window of length y number at most 2y / log z + 6z(1 + log z)^3.
 

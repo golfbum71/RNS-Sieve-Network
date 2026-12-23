@@ -4,6 +4,8 @@
 
 **Status:** outside source: proved in Lean in another project · **Diagram:** [Gaps between survivors and between primes](../../GRAPH.md#gaps-between-survivors-and-between-primes)
 
+## Explanation
+
 Almost every gap between consecutive primes contains a number whose smallest prime factor is at least the gap's length: a survivor of every wheel smaller than the gap. Proved unconditionally by Gafni and Tao, answering Erdős Problem 682; proved in Lean in plby/lean-proofs.
 
 ## Published sources

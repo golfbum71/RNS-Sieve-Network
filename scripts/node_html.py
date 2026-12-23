@@ -6,6 +6,7 @@ same thing. Dark by default, with the same light/dark switch as the wheel.
 """
 import html
 import os
+import re
 
 import graph as g
 import wheel
@@ -70,13 +71,29 @@ pre { background: var(--code); border: 1px solid var(--line2); border-radius: 6p
   overflow-x: auto; font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; margin: 10px 0 0; }
 code { font: 13px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 .openc { background: var(--open-f); border-radius: 4px; padding: 0 5px; }
+.math p { margin: 6px 0; }
+.math.formula { background: var(--bg); border: 1px solid var(--line2); border-radius: 6px;
+  padding: 6px 12px; margin: 10px 0; }
+.math .katex-display { margin: 10px 0; overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
 .muted { color: var(--ink2); }
 ul { padding-left: 20px; } li { margin: 5px 0; }
 """
 
 
+MATH_JS = """if (window.renderMathInElement) document.querySelectorAll(".math").forEach(el =>
+  renderMathInElement(el, {throwOnError: false, delimiters: [
+    {left: "$$", right: "$$", display: true}, {left: "$", right: "$", display: false}]}));"""
+
+
 def esc(text):
     return html.escape(str(text or ""), quote=True)
+
+
+def math_html(text):
+    """`math:` / `notation:` text as paragraphs. KaTeX (docs/katex) turns the
+    `$...$` and `$$...$$` parts into formulas when the page opens."""
+    paras = [p for p in re.split(r"\n\s*\n", str(text or "").strip()) if p]
+    return "".join("<p>" + re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", esc(p)) + "</p>" for p in paras)
 
 
 def node_link(name, data, claim=None):
@@ -103,7 +120,7 @@ def write_page(n, data, nodes):
     body = (f'<h1>{esc(n["label"])}</h1><div class="title">{esc(n["title"])}</div>'
             f'{chip(n["kind"])}<span class="chip">ring {n["depth"]}</span>'
             f'<span class="chip">{esc(fam.get(n["family"], n["family"]))}</span>'
-            f'<p>{esc(n["description"])}</p>')
+            f'<h2>Explanation</h2><p>{esc(n["description"])}</p>')
     if n["improves"]:
         body += f'<p><b>What it adds:</b> {esc(n["improves"])}</p>'
     if n.get("key_step"):
@@ -140,12 +157,16 @@ def write_page(n, data, nodes):
         body += "</ul>"
 
     if n["claims"]:
+        if n["notation"]:
+            body += f'<h2>Notation</h2><div class="math">{math_html(n["notation"])}</div>'
         body += f'<h2>Claims ({len(n["claims"])})</h2>'
         for c in n["claims"]:
             body += (f'<div class="claim" id="{esc(c["id"].lower())}"><div class="cid">{esc(c["id"])}</div>'
                      f'<div class="cst">{esc(c["status"])}</div>'
-                     + (f'<div><b>In plain words:</b> {esc(c["plain"])}</div>' if c.get("plain") else "")
+                     + (f'<p>{esc(c["plain"])}</p>' if c.get("plain") else "")
                      + f'<div>{esc(c["summary"])}</div>')
+            if c["math"]:
+                body += f'<div class="math formula">{math_html(c["math"])}</div>'
             if c["statement"]:
                 body += f'<pre><code>{esc(c["statement"])}</code></pre>'
             body += ('<div class="row"><span class="lbl">Rests on:</span> '
@@ -208,6 +229,7 @@ def write_page(n, data, nodes):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(name)} — {esc(n["title"])} · RNS Sieve Network</title>
 <script>{wheel.THEME_JS}</script>
+<link rel="stylesheet" href="../katex/katex.min.css">
 <style>
 {wheel.theme_css()}
 {PAGE_CSS}
@@ -225,6 +247,9 @@ def write_page(n, data, nodes):
 {body}
 </main>
 <script>{wheel.THEME_TOGGLE}</script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/auto-render.min.js"></script>
+<script>{MATH_JS}</script>
 </body>
 </html>
 """

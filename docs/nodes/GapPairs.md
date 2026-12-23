@@ -4,6 +4,8 @@
 
 **Status:** proved in Lean · **Diagram:** [Gaps between survivors and between primes](../../GRAPH.md#gaps-between-survivors-and-between-primes)
 
+## Explanation
+
 Prime pairs up to N a fixed gap apart, and the ways of writing a number as a sum of two primes, number at most 40000 N over log N squared, times the gap's own correction from GapConstant (the product, over the odd wheels dividing the gap, of the wheel minus 1 over the wheel minus 2), times one extra factor: the gap over Euler's phi of the gap. In terms of the totient alone the bound is 40000 N over log N squared times the cube of the gap over its totient. These first claims rest on SelbergTwinRails, which leaves the wheels dividing the gap out of the sieve. Added 2026-11-15 from PatternUpperBound, which keeps those wheels in at their smaller share: the pairs at gap h number at most a fixed constant times the gap's correction alone times N over log N squared, and since the correction is at most twice the gap over its totient (a product that telescopes below 2), at most a fixed constant times the gap over its totient times N over log N squared: Ford's Corollary 2.6. The Goldbach pairs keep the earlier form (their forms n and N minus n have a negative coefficient, outside the encoding of PatternUpperBound).
 
 **What it adds:** SelbergTwinRails states its bound with its own factor (the wheels from 5 up dividing the gap, each as the wheel over the wheel minus 2). This node compares that factor with the conjectured correction of GapConstant and with the gap over its totient, the forms used in the literature and by the nodes downstream (Schnirelmann, RomanoffTheorem).
@@ -29,7 +31,7 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="pair_factor_le_correction"></a>
 ### `pair_factor_le_correction`
 
-**In plain words:** For every positive number h, the factor from SelbergTwinRails is at most the gap correction from GapConstant times h over its totient.
+For every positive number h, the factor from SelbergTwinRails is at most the gap correction from GapConstant times h over its totient.
 
 For a positive number, the factor of SelbergTwinRails is at most the correction of GapConstant times the number over its totient.
 
@@ -57,7 +59,7 @@ def pair_factor_le_correction : Prop :=
 <a id="correction_le_totient_ratio_sq"></a>
 ### `correction_le_totient_ratio_sq`
 
-**In plain words:** For every positive number h, the gap correction from GapConstant is at most the square of h over its totient.
+For every positive number h, the gap correction from GapConstant is at most the square of h over its totient.
 
 For a positive number, the correction of GapConstant is at most the square of the number over its totient.
 
@@ -83,7 +85,7 @@ def correction_le_totient_ratio_sq : Prop :=
 <a id="gap_pair_bound"></a>
 ### `gap_pair_bound`
 
-**In plain words:** For any gap h above 0 and any N at least 5184⁸, the prime pairs up to N with difference h number at most 40000 × (the gap correction × h over its totient) × N / (log N)².
+For any gap h above 0 and any N at least 5184⁸, the prime pairs up to N with difference h number at most 40000 × (the gap correction × h over its totient) × N / (log N)².
 
 For a gap h > 0 and N at least 5184^8, the prime pairs up to N at gap h number at most 40000 times the gap's correction times the gap over its totient, times N / log^2 N.
 
@@ -113,7 +115,7 @@ def gap_pair_bound : Prop :=
 <a id="goldbach_pair_bound"></a>
 ### `goldbach_pair_bound`
 
-**In plain words:** For any N at least 5184⁸, the ways of writing N as a sum of two primes number at most 40000 × (the correction of N × N over its totient) × N / (log N)².
+For any N at least 5184⁸, the ways of writing N as a sum of two primes number at most 40000 × (the correction of N × N over its totient) × N / (log N)².
 
 For N at least 5184^8, the ways of writing N as a sum of two primes number at most 40000 times the correction of N times N over its totient, times N / log^2 N.
 
@@ -143,7 +145,7 @@ def goldbach_pair_bound : Prop :=
 <a id="gap_pair_bound_totient"></a>
 ### `gap_pair_bound_totient`
 
-**In plain words:** For any gap h above 0 and N at least 5184⁸, the prime pairs up to N at gap h number at most 40000 × (h over its totient)³ × N / (log N)².
+For any gap h above 0 and N at least 5184⁸, the prime pairs up to N at gap h number at most 40000 × (h over its totient)³ × N / (log N)².
 
 The prime pairs up to N at gap h number at most 40000 times the cube of the gap over its totient, times N / log^2 N.
 
@@ -170,7 +172,7 @@ def gap_pair_bound_totient : Prop :=
 <a id="goldbach_pair_bound_totient"></a>
 ### `goldbach_pair_bound_totient`
 
-**In plain words:** For N at least 5184⁸, the ways of writing N as a sum of two primes number at most 40000 × (N over its totient)³ × N / (log N)².
+For N at least 5184⁸, the ways of writing N as a sum of two primes number at most 40000 × (N over its totient)³ × N / (log N)².
 
 The ways of writing N as a sum of two primes number at most 40000 times the cube of N over its totient, times N / log^2 N.
 
@@ -196,7 +198,7 @@ def goldbach_pair_bound_totient : Prop :=
 <a id="gap_pair_bound_ford"></a>
 ### `gap_pair_bound_ford`
 
-**In plain words:** There is one constant and one starting point such that, for every gap h above 0 and every N from that start, the prime pairs up to N at gap h number at most the constant × the gap's own correction × N / (log N)².
+There is one constant and one starting point such that, for every gap h above 0 and every N from that start, the prime pairs up to N at gap h number at most the constant × the gap's own correction × N / (log N)².
 
 There are a constant and a start such that for every gap h > 0 and N from the start, the prime pairs up to N at gap h number at most the constant times the gap's own correction times N / log^2 N.
 
@@ -226,7 +228,7 @@ def gap_pair_bound_ford : Prop :=
 <a id="correction_le_two_totient_ratio"></a>
 ### `correction_le_two_totient_ratio`
 
-**In plain words:** For every positive number h, the gap correction from GapConstant is at most twice h over its totient.
+For every positive number h, the gap correction from GapConstant is at most twice h over its totient.
 
 For a positive number, the correction of GapConstant is at most twice the number over its totient.
 
@@ -252,7 +254,7 @@ def correction_le_two_totient_ratio : Prop :=
 <a id="gap_pair_bound_ford_totient"></a>
 ### `gap_pair_bound_ford_totient`
 
-**In plain words:** Ford's form: one constant and one start work for every gap h above 0, with the prime pairs up to N at gap h at most the constant × (h over its totient) × N / (log N)².
+Ford's form: one constant and one start work for every gap h above 0, with the prime pairs up to N at gap h at most the constant × (h over its totient) × N / (log N)².
 
 Ford's form: there are a constant and a start such that for every gap h > 0 and N from the start, the prime pairs up to N at gap h number at most the constant times the gap over its totient times N / log^2 N.
 

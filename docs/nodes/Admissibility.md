@@ -4,6 +4,8 @@
 
 **Status:** proved in Lean · **Diagram:** [Patterns, admissibility and the Hardy-Littlewood constants](../../GRAPH.md#patterns-admissibility-and-the-hardy-littlewood-constants)
 
+## Explanation
+
 An offset pattern only has to be checked at the wheels no larger than the number of offsets; the pattern {0, 2, 4} fails at the wheel of size 3; an evenly spaced run passes exactly when every wheel up to its length divides the spacing (the Lagrange–Waring condition).
 
 **Key step:** w_le_card: a pattern can cover at most as many positions of a wheel as it has offsets, so a wheel larger than the pattern always keeps a free position. Every claim here reduces to checking the few small wheels.
@@ -20,14 +22,31 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 
 - [`Pruning`](Pruning.md) — counts the starting positions for an evenly spaced run once the Lagrange–Waring condition (ap_offsets_admissible_iff) holds
 
+## Notation
+
+$`T`$ is a pattern: any finite set of whole numbers $`t \ge 0`$ (the offsets), and $`|T|`$ is how many offsets it has.
+
+$`w_T(p) = \#\{\,t \bmod p : t \in T\,\}`$ is the number of positions $`T`$ covers on the wheel of size $`p`$.
+
+$`T`$ is **admissible** when $`w_T(p) < p`$ for every prime $`p`$.
+
 ## Claims
 
 <a id="admissible_of_large_primes"></a>
 ### `admissible_of_large_primes`
 
-**In plain words:** To decide whether a pattern of offsets you pick can repeat forever, you only need to look at the wheels no bigger than the number of offsets; any bigger wheel always has a free position left over.
+To decide whether a pattern of offsets you pick can repeat forever, you only need to look at the wheels no bigger than the number of offsets; any bigger wheel always has a free position left over.
 
 Admissibility only needs checking at wheels no larger than the number of offsets.
+
+**In mathematical notation:**
+
+For every pattern $`T`$:
+
+
+```math
+\begin{aligned} &w_T(p) < p \ \text{ for every prime } p \le |T| \\ &\qquad \Longrightarrow \ T \text{ is admissible} \end{aligned}
+```
 
 ```lean
 /-- In plain words: To decide whether a pattern of offsets you pick can repeat forever, you only
@@ -54,9 +73,15 @@ def admissible_of_large_primes : Prop :=
 <a id="zero_two_admissible"></a>
 ### `zero_two_admissible`
 
-**In plain words:** The twin pattern (a number and the number two above it) never fills up every position of any wheel, so nothing stops it from repeating forever.
+The twin pattern (a number and the number two above it) never fills up every position of any wheel, so nothing stops it from repeating forever.
 
 The twin pattern {0, 2} is admissible.
+
+**In mathematical notation:**
+
+```math
+w_{\{0,2\}}(p) < p \ \text{ for every prime } p
+```
 
 ```lean
 /-- In plain words: The twin pattern (a number and the number two above it) never fills up every
@@ -79,9 +104,21 @@ def zero_two_admissible : Prop :=
 <a id="zero_two_four_not_admissible"></a>
 ### `zero_two_four_not_admissible`
 
-**In plain words:** The pattern of three numbers each two apart fills all three positions of the wheel of size 3, so one of the three is always a multiple of 3 and the pattern cannot repeat forever among primes.
+The pattern of three numbers each two apart fills all three positions of the wheel of size 3, so one of the three is always a multiple of 3 and the pattern cannot repeat forever among primes.
 
 The pattern {0, 2, 4} covers every position of the wheel of size 3.
+
+**In mathematical notation:**
+
+$`\{0, 2, 4\}`$ is not admissible:
+
+
+```math
+w_{\{0,2,4\}}(p) = p \ \text{ for some prime } p
+```
+
+
+That prime is $`p = 3`$, since $`0, 2, 4`$ leave remainders $`0, 2, 1`$.
 
 ```lean
 /-- In plain words: The pattern of three numbers each two apart fills all three positions of the
@@ -106,9 +143,18 @@ def zero_two_four_not_admissible : Prop :=
 <a id="ap_offsets_admissible_iff"></a>
 ### `ap_offsets_admissible_iff`
 
-**In plain words:** An evenly spaced run of numbers, with the spacing and length you choose, can repeat forever exactly when every prime up to the run's length divides the spacing.
+An evenly spaced run of numbers, with the spacing and length you choose, can repeat forever exactly when every prime up to the run's length divides the spacing.
 
 An evenly spaced run is admissible exactly when every prime up to its length divides the spacing (Lagrange-Waring).
+
+**In mathematical notation:**
+
+For every spacing $`d \ge 1`$ and every length $`k \ge 0`$:
+
+
+```math
+\begin{aligned} &\{0,\, d,\, 2d,\, \dots,\, (k-1)d\} \ \text{ is admissible} \\ &\qquad \iff \ p \mid d \ \text{ for every prime } p \le k \end{aligned}
+```
 
 ```lean
 /-- In plain words: An evenly spaced run of numbers, with the spacing and length you choose, can

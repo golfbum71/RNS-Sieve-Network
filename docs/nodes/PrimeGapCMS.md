@@ -4,6 +4,8 @@
 
 **Status:** cited from a published paper; not proved in Lean · **Diagram:** [Survivor shares and analytic inputs](../../GRAPH.md#survivor-shares-and-analytic-inputs)
 
+## Explanation
+
 Carneiro, Milinovich and Soundararajan (2019): if the Riemann hypothesis holds, then for every x from 4 on there is a prime between x and x plus 22/25 times the square root of x times the logarithm of x. Their proof is Fourier analysis on the zeros of the zeta function, not wheel counting. Cited, not reproduced in Lean; with the Riemann hypothesis now proved (AlpogeRH) the bound holds outright, but the step from the hypothesis to the bound is not formalized here.
 
 **Key step:** Cited; recorded as a statement with its source, with the Riemann hypothesis as a named hypothesis, not proved in Lean here.
@@ -28,7 +30,7 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="cms_prime_gap"></a>
 ### `cms_prime_gap`
 
-**In plain words:** If the Riemann hypothesis is true, then from 4 on there is always a prime between x and x plus 22/25 of the square root of x times log x (cited).
+If the Riemann hypothesis is true, then from 4 on there is always a prime between x and x plus 22/25 of the square root of x times log x (cited).
 
 If the Riemann hypothesis holds, every x from 4 on has a prime from x to x + (22/25) √x log x (cited).
 

@@ -4,6 +4,8 @@
 
 **Status:** cited from a published paper; not proved in Lean · **Diagram:** [Survivor shares and analytic inputs](../../GRAPH.md#survivor-shares-and-analytic-inputs)
 
+## Explanation
+
 Von Koch (1901): if the Riemann hypothesis holds, the number of primes up to x is within a constant times the square root of x times the logarithm of x of the logarithmic integral (cited; the Riemann hypothesis is the hypothesis, proved in Lean by Alpöge in 2026, see AlpogeRH). The proved claim compares sizes: past e⁴, that error term is larger than four times the square root of x, which is the guaranteed Brocard window length (BrocardWindowLength) in the same units. It only compares two sizes. It does not show that the Riemann hypothesis fails to imply Brocard's conjecture; it shows that the von Koch error term alone is too coarse to settle it.
 
 **Key step:** Past e to the fourth the logarithm is bigger than 4, so multiplying the positive square root by the logarithm beats multiplying it by 4.
@@ -29,7 +31,7 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="von_koch_bound"></a>
 ### `von_koch_bound`
 
-**In plain words:** If the Riemann hypothesis is true, then counting the primes up to any point from 2 on misses the smooth estimate (the logarithmic integral) by at most a fixed constant times the square root of the point times its logarithm (cited, not proved here).
+If the Riemann hypothesis is true, then counting the primes up to any point from 2 on misses the smooth estimate (the logarithmic integral) by at most a fixed constant times the square root of the point times its logarithm (cited, not proved here).
 
 If the Riemann hypothesis holds, the prime count up to x is within a constant times √x log x of the logarithmic integral, for x from 2 on (cited).
 
@@ -58,7 +60,7 @@ def von_koch_bound : Prop :=
 <a id="error_exceeds_window"></a>
 ### `error_exceeds_window`
 
-**In plain words:** Once a number is bigger than e to the fourth (about 54.6), four times its square root is smaller than its square root times its logarithm.
+Once a number is bigger than e to the fourth (about 54.6), four times its square root is smaller than its square root times its logarithm.
 
 Past e⁴, four times √x is smaller than √x log x.
 

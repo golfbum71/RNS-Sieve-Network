@@ -4,6 +4,8 @@
 
 **Status:** proved in Lean · **Diagram:** [Sophie Germain primes](../../GRAPH.md#sophie-germain-primes)
 
+## Explanation
+
 Primes p with 2p + 1 also prime number at most a constant times N over log N squared from some start on, so the sum of their reciprocals is finite. The Sophie Germain pair is the pattern of the two linear forms n and 2n + 1; on every wheel from 3 up they block two different positions (0, and half of the wheel minus one), so no odd wheel is bad and the bad factor of PatternUpperBound is 1. The reciprocal sum then follows from the general fact of PatternReciprocals. As proved, differs from the plan: no arrow from LinearForms is drawn (the pattern is written directly in the encoding of BadWheels, which LinearForms shares).
 
 **What it adds:** SophieGermainWheel says where Sophie Germain primes can sit on the wheel; this node bounds how many there are and shows their reciprocals add up to a finite total.
@@ -29,7 +31,7 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="germain_count_le"></a>
 ### `germain_count_le`
 
-**In plain words:** From some point on, the Sophie Germain primes up to N number at most a constant times N divided by the square of log N.
+From some point on, the Sophie Germain primes up to N number at most a constant times N divided by the square of log N.
 
 From some start on, the Sophie Germain primes up to N number at most a constant times N / log^2 N.
 
@@ -56,7 +58,7 @@ def germain_count_le : Prop :=
 <a id="germain_reciprocal_summable"></a>
 ### `germain_reciprocal_summable`
 
-**In plain words:** Adding up 1 over each Sophie Germain prime gives a finite total.
+Adding up 1 over each Sophie Germain prime gives a finite total.
 
 The reciprocals of the Sophie Germain primes add up to a finite total.
 

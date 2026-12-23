@@ -4,6 +4,8 @@
 
 **Status:** cited from a published paper; not proved in Lean · **Diagram:** [Gaps between survivors and between primes](../../GRAPH.md#gaps-between-survivors-and-between-primes)
 
+## Explanation
+
 The gaps between consecutive survivors of one cycle, raised to any fixed power and added up, are at most a constant times what they would total if every gap were the average gap (the cycle length times the survivor share to one minus the power). Erdős's conjecture, proved by Montgomery and Vaughan; cited.
 
 **Key step:** Cited; recorded as a statement with its source, not proved in Lean here.
@@ -27,7 +29,7 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="gap_moment_bound"></a>
 ### `gap_moment_bound`
 
-**In plain words:** For any positive power, adding up the gaps between survivors of one cycle raised to that power gives at most a constant times what perfectly even spacing would give (cited).
+For any positive power, adding up the gaps between survivors of one cycle raised to that power gives at most a constant times what perfectly even spacing would give (cited).
 
 For each positive power, the survivor gaps of one cycle raised to that power add up to at most a constant times the cycle length times the survivor share to one minus the power (cited).
 

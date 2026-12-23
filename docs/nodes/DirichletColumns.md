@@ -4,6 +4,8 @@
 
 **Status:** proved in Lean · **Diagram:** [Foundations: wheels, cycles and columns](../../GRAPH.md#foundations-wheels-cycles-and-columns)
 
+## Explanation
+
 Each of the two columns 6n-1 and 6n+1 holds infinitely many primes, and past any position there is a later prime in each column. This is Dirichlet's theorem on primes in arithmetic progressions, which Mathlib proves, applied to the two columns.
 
 **Key step:** Mathlib's Dirichlet theorem gives infinitely many primes with remainder 5 (and with remainder 1) on division by 6; each such prime is the column entry at position p/6.
@@ -28,7 +30,7 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="col_minus_primes_infinite"></a>
 ### `col_minus_primes_infinite`
 
-**In plain words:** Infinitely many of the numbers one below a multiple of 6 are prime.
+Infinitely many of the numbers one below a multiple of 6 are prime.
 
 Infinitely many 6n-1 entries are prime.
 
@@ -51,7 +53,7 @@ def col_minus_primes_infinite : Prop :=
 <a id="col_plus_primes_infinite"></a>
 ### `col_plus_primes_infinite`
 
-**In plain words:** Infinitely many of the numbers one above a multiple of 6 are prime.
+Infinitely many of the numbers one above a multiple of 6 are prime.
 
 Infinitely many 6n+1 entries are prime.
 
@@ -74,7 +76,7 @@ def col_plus_primes_infinite : Prop :=
 <a id="col_minus_primes_unbounded"></a>
 ### `col_minus_primes_unbounded`
 
-**In plain words:** However far along the 6n−1 column you go, there is a prime further along.
+However far along the 6n−1 column you go, there is a prime further along.
 
 Past any position, a later 6n-1 entry is prime.
 
@@ -97,7 +99,7 @@ def col_minus_primes_unbounded : Prop :=
 <a id="col_plus_primes_unbounded"></a>
 ### `col_plus_primes_unbounded`
 
-**In plain words:** However far along the 6n+1 column you go, there is a prime further along.
+However far along the 6n+1 column you go, there is a prime further along.
 
 Past any position, a later 6n+1 entry is prime.
 

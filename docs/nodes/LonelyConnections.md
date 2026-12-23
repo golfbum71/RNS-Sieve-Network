@@ -4,6 +4,8 @@
 
 **Status:** planned: cited from a paper · **Diagram:** [The Lonely Runner: pile-ups, shifts and residue sieves](../../GRAPH.md#the-lonely-runner-pile-ups-shifts-and-residue-sieves)
 
+## Explanation
+
 Equivalent forms: Wills' Diophantine approximation (the gap of loneliness; Kronecker's theorem makes the real and whole-number versions equivalent), Cusick's view-obstruction problem and billiard trajectories, the covering radius of lattice zonotopes (Henze and Malikiosis 2017), and the Lonely Runner polyhedra of Beck, Hoşten and Schymura. One-way: the conjecture implies a statement about nowhere-zero flows in graphs (Bienia, Goddyn, Gvozdjak, Sebő and Tarsi 1998), and colouring bounds for distance graphs; coprime mappings (Newman's conjecture, proved by Pomerance and Selfridge; Bohman and Peng) give the conjecture for speed sets with small values. Warning: the shifted version, with different starting points, is false from five moving runners on (Blanco, Criado and Santos 2026). All cited, none proved here; the real-time equivalence is the one the Lonely Runner nodes rely on implicitly.
 
 ## Published sources

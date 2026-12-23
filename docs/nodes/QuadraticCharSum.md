@@ -4,6 +4,8 @@
 
 **Status:** proved in Lean · **Diagram:** [One wheel at a time: squares, characters and the number 24](../../GRAPH.md#one-wheel-at-a-time-squares-characters-and-the-number-24)
 
+## Explanation
+
 On a prime wheel, give each position +1 if it is a nonzero square, −1 if it is not a square, and 0 at 0 (the quadratic character). For two offsets, multiply a position's distances from them and add the character of the product around the wheel: the total is −1 when the offsets sit on different positions of the wheel, and the wheel size minus 1 when they coincide. The same −1 holds for any quadratic whose discriminant is not 0, split or not. This is the exact degree-two case of the square-root bounds of Hasse and Weil (nodes HasseCurve, StepanovWeil); the proof goes through Mathlib's Jacobi sums. A classical fact, not new here.
 
 **Key step:** sum_mul_add_eq: rescaling turns the sum for x(x + d) into the sum for t(t + 1), which is a Jacobi sum of the quadratic character with itself; Mathlib evaluates that as minus the character of −1, and the two factors of the character of −1 multiply to 1.
@@ -28,7 +30,7 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="pair_char_sum_distinct"></a>
 ### `pair_char_sum_distinct`
 
-**In plain words:** On an odd prime wheel, go round every position and score +1 when the product of its distances to two different offsets is a nonzero square, −1 when it is a non-square, 0 when it is zero; the total is always −1.
+On an odd prime wheel, go round every position and score +1 when the product of its distances to two different offsets is a nonzero square, −1 when it is a non-square, 0 when it is zero; the total is always −1.
 
 On an odd prime wheel, the character of the product of the distances to two different offsets adds up to −1.
 
@@ -51,7 +53,7 @@ def pair_char_sum_distinct : Prop :=
 <a id="pair_char_sum_equal"></a>
 ### `pair_char_sum_equal`
 
-**In plain words:** On any prime wheel, the same scoring for the square of the distance to one offset totals the wheel size minus 1.
+On any prime wheel, the same scoring for the square of the distance to one offset totals the wheel size minus 1.
 
 On any prime wheel, the character of the squared distance to one offset adds up to the wheel size minus 1.
 
@@ -73,7 +75,7 @@ def pair_char_sum_equal : Prop :=
 <a id="quadratic_char_sum"></a>
 ### `quadratic_char_sum`
 
-**In plain words:** On an odd prime wheel, scoring a quadratic whose discriminant is not zero (+1 for nonzero squares, −1 for non-squares, 0 for zero) round every position always totals −1.
+On an odd prime wheel, scoring a quadratic whose discriminant is not zero (+1 for nonzero squares, −1 for non-squares, 0 for zero) round every position always totals −1.
 
 On an odd prime wheel, the character of a quadratic with nonzero discriminant adds up to −1.
 

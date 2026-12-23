@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RamanujanSums — the survivor pattern&#x27;s frequencies, wheel by wheel · RNS Sieve Network</title>
 <script>try { var t = localStorage.getItem("rns-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<link rel="stylesheet" href="../katex/katex.min.css">
 <style>
 /* Shared colours for docs/index.html and docs/nodes/*.html.
    Dark is the default; the page's switch sets data-theme="light". */
@@ -76,6 +77,10 @@ pre { background: var(--code); border: 1px solid var(--line2); border-radius: 6p
   overflow-x: auto; font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; margin: 10px 0 0; }
 code { font: 13px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 .openc { background: var(--open-f); border-radius: 4px; padding: 0 5px; }
+.math p { margin: 6px 0; }
+.math.formula { background: var(--bg); border: 1px solid var(--line2); border-radius: 6px;
+  padding: 6px 12px; margin: 10px 0; }
+.math .katex-display { margin: 10px 0; overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
 .muted { color: var(--ink2); }
 ul { padding-left: 20px; } li { margin: 5px 0; }
 
@@ -90,7 +95,7 @@ ul { padding-left: 20px; } li { margin: 5px 0; }
   <a href="https://github.com/golfbum71/RNS-Sieve-Network">Repository</a>
 </header>
 <main>
-<h1>RamanujanSums</h1><div class="title">the survivor pattern&#x27;s frequencies, wheel by wheel</div><span class="chip k-verified"><svg width="14" height="14"><circle cx="7" cy="7" r="5"/></svg>Proved in Lean</span><span class="chip">ring 1</span><span class="chip">How survivors spread across the cycle</span><p>Ramanujan&#x27;s sum for the combined cycle, the survivors of one cycle turned by a chosen frequency and added up, is a product over the wheels. A wheel contributes its size minus 1 if it divides the frequency, and minus 1 if not. So each wheel acts on the frequencies independently. Mathlib does not define Ramanujan sums; the sum is defined here.</p><p><b>Key step:</b> multiples_root_sum: the multiples of d in one cycle, turned by a frequency, go round a smaller circle and add up to the circle&#x27;s size if the frequency is a multiple of it and 0 otherwise; inclusion-exclusion over the wheels then gives the product.</p><h2>Rests on</h2><p class="muted">No other node. Uses the shared vocabulary: <code>survivors_upto</code></p><h2>Used by</h2><p class="muted">No node yet.</p><h2>Published sources</h2><ul><li><a href="https://en.wikipedia.org/wiki/Ramanujan%27s_sum">Ramanujan&#x27;s sum (Wikipedia), with Kluyver&#x27;s 1906 formula and von Sterneck&#x27;s function</a> <span class=muted>— the classical evaluation; this node proves its squarefree case</span></li></ul><h2>Related nodes</h2><p class="muted">Connected in content but not by an arrow; each entry says how.</p><ul><li><a class="nodelink" href="CRT.html">CRT</a> the wheel-by-wheel product is the Chinese Remainder Theorem acting on frequencies</li><li><a class="nodelink" href="MenonIdentity.html">MenonIdentity</a> another sum over the survivors of one cycle that splits wheel by wheel</li></ul><h2>Claims (1)</h2><div class="claim" id="ramanujan_wheel_product"><div class="cid">ramanujan_wheel_product</div><div class="cst">proved in Lean</div><div><b>In plain words:</b> For a set of prime wheels, adding up the survivors of one full cycle turned by any frequency gives a product over the wheels: (wheel size − 1) for a wheel dividing the frequency and −1 for a wheel that does not.</div><div>For prime wheels, Ramanujan&#x27;s sum of the cycle at any frequency is the product over the wheels of (wheel size minus 1) when the wheel divides the frequency and minus 1 when it does not.</div><pre><code>/-- In plain words: For a set of prime wheels, adding up the survivors of one full cycle turned by
+<h1>RamanujanSums</h1><div class="title">the survivor pattern&#x27;s frequencies, wheel by wheel</div><span class="chip k-verified"><svg width="14" height="14"><circle cx="7" cy="7" r="5"/></svg>Proved in Lean</span><span class="chip">ring 1</span><span class="chip">How survivors spread across the cycle</span><h2>Explanation</h2><p>Ramanujan&#x27;s sum for the combined cycle, the survivors of one cycle turned by a chosen frequency and added up, is a product over the wheels. A wheel contributes its size minus 1 if it divides the frequency, and minus 1 if not. So each wheel acts on the frequencies independently. Mathlib does not define Ramanujan sums; the sum is defined here.</p><p><b>Key step:</b> multiples_root_sum: the multiples of d in one cycle, turned by a frequency, go round a smaller circle and add up to the circle&#x27;s size if the frequency is a multiple of it and 0 otherwise; inclusion-exclusion over the wheels then gives the product.</p><h2>Rests on</h2><p class="muted">No other node. Uses the shared vocabulary: <code>survivors_upto</code></p><h2>Used by</h2><p class="muted">No node yet.</p><h2>Published sources</h2><ul><li><a href="https://en.wikipedia.org/wiki/Ramanujan%27s_sum">Ramanujan&#x27;s sum (Wikipedia), with Kluyver&#x27;s 1906 formula and von Sterneck&#x27;s function</a> <span class=muted>— the classical evaluation; this node proves its squarefree case</span></li></ul><h2>Related nodes</h2><p class="muted">Connected in content but not by an arrow; each entry says how.</p><ul><li><a class="nodelink" href="CRT.html">CRT</a> the wheel-by-wheel product is the Chinese Remainder Theorem acting on frequencies</li><li><a class="nodelink" href="MenonIdentity.html">MenonIdentity</a> another sum over the survivors of one cycle that splits wheel by wheel</li></ul><h2>Claims (1)</h2><div class="claim" id="ramanujan_wheel_product"><div class="cid">ramanujan_wheel_product</div><div class="cst">proved in Lean</div><p>For a set of prime wheels, adding up the survivors of one full cycle turned by any frequency gives a product over the wheels: (wheel size − 1) for a wheel dividing the frequency and −1 for a wheel that does not.</p><div>For prime wheels, Ramanujan&#x27;s sum of the cycle at any frequency is the product over the wheels of (wheel size minus 1) when the wheel divides the frequency and minus 1 when it does not.</div><pre><code>/-- In plain words: For a set of prime wheels, adding up the survivors of one full cycle turned by
 any frequency gives a product over the wheels: (wheel size − 1) for a wheel dividing the
 frequency and −1 for a wheel that does not.
 
@@ -111,5 +116,10 @@ def ramanujan_wheel_product : Prop :=
   });
   label();
 })();</script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/auto-render.min.js"></script>
+<script>if (window.renderMathInElement) document.querySelectorAll(".math").forEach(el =>
+  renderMathInElement(el, {throwOnError: false, delimiters: [
+    {left: "$$", right: "$$", display: true}, {left: "$", right: "$", display: false}]}));</script>
 </body>
 </html>

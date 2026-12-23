@@ -4,6 +4,8 @@
 
 **Status:** proved in Lean · **Diagram:** [Patterns, admissibility and the Hardy-Littlewood constants](../../GRAPH.md#patterns-admissibility-and-the-hardy-littlewood-constants)
 
+## Explanation
+
 Freeze any set of wheels and take a position on their combined cycle where a twin pair is not blocked. Adding the next wheel q (a prime of at least 5 not dividing the cycle length) splits that position into q copies, one for each turn of the frozen cycle; exactly two copies are blocked on the new wheel and exactly q - 2 stay viable. Since q - 2 is at least 3, no viable twin position ever dies out, at any level: patterns nest inside patterns forever. This is the local half only; it does not show that a viable position lands on a number whose larger wheels are also clear, so it does not by itself give infinitely many twin primes. The fact behind it is the Chinese Remainder Theorem with the twin factor q - 2 of Brun and Hardy-Littlewood; stating it as the lift of one frozen position to the next wheel is this network's.
 
 **What it adds:** SurvivorCount counts the twin survivors of a whole cycle as a product of (p - 2) factors; this node follows a single frozen position up one wheel and shows exactly which two of its copies the new wheel removes.
@@ -31,7 +33,7 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="twin_lift_two_blocked"></a>
 ### `twin_lift_two_blocked`
 
-**In plain words:** When a new prime wheel q (5 or more) is added, the q copies of a frozen twin position under the new wheel include exactly two, at different copies, where q blocks the twin pair.
+When a new prime wheel q (5 or more) is added, the q copies of a frozen twin position under the new wheel include exactly two, at different copies, where q blocks the twin pair.
 
 Of the q copies of a frozen position, the new wheel q blocks the twin pair at exactly two, and they are different copies.
 
@@ -58,7 +60,7 @@ def twin_lift_two_blocked : Prop :=
 <a id="twin_lift_count"></a>
 ### `twin_lift_count`
 
-**In plain words:** Exactly q − 2 of those q copies stay open for the twin pair on the new wheel.
+Exactly q − 2 of those q copies stay open for the twin pair on the new wheel.
 
 Exactly q - 2 of the q copies stay viable for the twin pair on the new wheel.
 

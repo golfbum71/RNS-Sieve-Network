@@ -4,6 +4,8 @@
 
 **Status:** proved in Lean · **Diagram:** [Gaps between survivors and between primes](../../GRAPH.md#gaps-between-survivors-and-between-primes)
 
+## Explanation
+
 Among any 16 or fewer consecutive positive integers one is coprime to all the others (Pillai). From 17 on this fails, through the wheels up to 13. The run 2184 to 2200 has every member sharing one of the wheels 2, 3, 5, 7, 11, 13 with another member, and shifting it by any multiple of their combined cycle 30030 keeps that, so there are infinitely many such runs.
 
 **Key step:** coprime_of_good: two members of a run of at most 16 differ by at most 15, so any common prime is one of the wheels up to 13; a member is therefore free of the others when each of those wheels dividing it has no other multiple in the run, and that depends only on the start modulo 30030, which the kernel checks block by block.
@@ -27,7 +29,7 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="pillai_sixteen"></a>
 ### `pillai_sixteen`
 
-**In plain words:** In any run of 1 to 16 consecutive positive numbers, some member shares no factor with any other member (Pillai's theorem).
+In any run of 1 to 16 consecutive positive numbers, some member shares no factor with any other member (Pillai's theorem).
 
 Any run of 1 to 16 consecutive positive integers has a member coprime to every other member (Pillai's theorem).
 
@@ -49,7 +51,7 @@ def pillai_sixteen : Prop :=
 <a id="pillai_witness_17"></a>
 ### `pillai_witness_17`
 
-**In plain words:** In the run 2184, ..., 2200 of 17 numbers, every member shares one of the wheels 2, 3, 5, 7, 11, 13 with some other member.
+In the run 2184, ..., 2200 of 17 numbers, every member shares one of the wheels 2, 3, 5, 7, 11, 13 with some other member.
 
 Each of 2184, ..., 2200 shares one of the wheels 2, 3, 5, 7, 11, 13 with another member of the run.
 
@@ -74,7 +76,7 @@ def pillai_witness_17 : Prop :=
 <a id="pillai_witness_17_repeats"></a>
 ### `pillai_witness_17_repeats`
 
-**In plain words:** Moving that run up by any whole number of cycles of 30030 gives another run of 17 where no member is free of all the others.
+Moving that run up by any whole number of cycles of 30030 gives another run of 17 where no member is free of all the others.
 
 Shifting the run from 2184 by any multiple of the cycle 30030 gives a run of 17 where no member is coprime to all the others.
 

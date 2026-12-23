@@ -4,6 +4,8 @@
 
 **Status:** proved in Lean · **Diagram:** [Sieve methods: Brun, Hooley, Selberg](../../GRAPH.md#sieve-methods-brun-hooley-selberg)
 
+## Explanation
+
 Knowing only how many numbers each product of wheels divides pins the survivor count to an interval, not a value; the best upper and lower bounds are linear programs whose duals are the upper and lower sieves. Worked case: if 100 numbers have 60 even and 10 divisible by 3, the numbers coprime to 6 are between 30 and 40, and both ends occur. Tao, 254A Notes 4 (Theorem 5, Exercises 4 and 8). As proved, differs from the plan: the worked case is proved in full (both bounds for every set with that data, and two explicit sets of 100 numbers reaching 30 and 40). Of the duality, only the weak half is proved: every upper sieve bounds the survivors from above and every lower sieve from below, for any wheels (not only primes) and any family of known multiple counts. The strong half, that the best sieve reaches the best possible bound (linear-programming duality), is not proved and stays planned.
 
 **What it adds:** BrunPureSieve gives particular upper and lower sieves (inclusion-exclusion stopped early); this node shows that every upper or lower sieve is a valid bound, and on a worked case that the multiple counts alone leave a whole interval of survivor counts.
@@ -28,7 +30,7 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="two_three_bounds"></a>
 ### `two_three_bounds`
 
-**In plain words:** If 100 numbers include 60 even ones and 10 multiples of 3, then between 30 and 40 of them avoid both 2 and 3.
+If 100 numbers include 60 even ones and 10 multiples of 3, then between 30 and 40 of them avoid both 2 and 3.
 
 If 100 numbers have 60 even and 10 divisible by 3, between 30 and 40 survive the wheels 2 and 3.
 
@@ -56,7 +58,7 @@ def two_three_bounds : Prop :=
 <a id="two_three_ends"></a>
 ### `two_three_ends`
 
-**In plain words:** Both ends really happen: some set with that data has exactly 30 numbers avoiding 2 and 3, and another has exactly 40.
+Both ends really happen: some set with that data has exactly 30 numbers avoiding 2 and 3, and another has exactly 40.
 
 Sets with that data and exactly 30 survivors exist, and so do sets with exactly 40.
 
@@ -84,7 +86,7 @@ def two_three_ends : Prop :=
 <a id="upper_sieve_bound"></a>
 ### `upper_sieve_bound`
 
-**In plain words:** Any choice of weights that works as an upper sieve, using only how many numbers each set of wheels divides, gives a valid upper bound on the survivors (weak duality).
+Any choice of weights that works as an upper sieve, using only how many numbers each set of wheels divides, gives a valid upper bound on the survivors (weak duality).
 
 Any upper sieve on the known multiple counts bounds the survivors from above (weak duality).
 
@@ -117,7 +119,7 @@ def upper_sieve_bound : Prop :=
 <a id="lower_sieve_bound"></a>
 ### `lower_sieve_bound`
 
-**In plain words:** Any choice of weights that works as a lower sieve, using only those multiple counts, gives a valid lower bound on the survivors (weak duality).
+Any choice of weights that works as a lower sieve, using only those multiple counts, gives a valid lower bound on the survivors (weak duality).
 
 Any lower sieve on the known multiple counts bounds the survivors from below (weak duality).
 

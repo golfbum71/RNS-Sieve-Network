@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DudekJohnston — a near-prime between every pair of squares · RNS Sieve Network</title>
 <script>try { var t = localStorage.getItem("rns-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<link rel="stylesheet" href="../katex/katex.min.css">
 <style>
 /* Shared colours for docs/index.html and docs/nodes/*.html.
    Dark is the default; the page's switch sets data-theme="light". */
@@ -76,6 +77,10 @@ pre { background: var(--code); border: 1px solid var(--line2); border-radius: 6p
   overflow-x: auto; font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; margin: 10px 0 0; }
 code { font: 13px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 .openc { background: var(--open-f); border-radius: 4px; padding: 0 5px; }
+.math p { margin: 6px 0; }
+.math.formula { background: var(--bg); border: 1px solid var(--line2); border-radius: 6px;
+  padding: 6px 12px; margin: 10px 0; }
+.math .katex-display { margin: 10px 0; overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
 .muted { color: var(--ink2); }
 ul { padding-left: 20px; } li { margin: 5px 0; }
 
@@ -90,7 +95,7 @@ ul { padding-left: 20px; } li { margin: 5px 0; }
   <a href="https://github.com/golfbum71/RNS-Sieve-Network">Repository</a>
 </header>
 <main>
-<h1>DudekJohnston</h1><div class="title">a near-prime between every pair of squares</div><span class="chip k-cited_built"><svg width="14" height="14"><circle cx="7" cy="7" r="5"/></svg>Cited from a published paper</span><span class="chip">ring 1</span><span class="chip">Gaps between survivors and between primes</span><p>Between every two consecutive squares there is a number with at most four prime factors, counted with repetition. This is a proven, published weakening of Legendre&#x27;s conjecture, which asks for a prime there.</p><p><b>Key step:</b> Cited from Dudek and Johnston; recorded as a statement with its source, not proved in Lean here.</p><h2>Rests on</h2><p class="muted">No other node: Mathlib and the shared vocabulary only.</p><h2>Used by</h2><p class="muted">No node yet.</p><h2>Published sources</h2><ul><li>Adrian W. Dudek, Daniel R. Johnston, <a href="https://arxiv.org/abs/2501.18048">Almost primes between all squares</a> <span class=muted>— Theorem 1.2, cited (not proved in Lean)</span></li></ul><h2>Related nodes</h2><p class="muted">Connected in content but not by an arrow; each entry says how.</p><ul><li><a class="nodelink" href="GapConjectures.html">GapConjectures</a> states Legendre&#x27;s conjecture (a prime between consecutive squares); this node is its proven near-prime weakening</li></ul><h2>Claims (1)</h2><div class="claim" id="dudek_johnston_statement"><div class="cid">dudek_johnston_statement</div><div class="cst">cited</div><div><b>In plain words:</b> Between any two consecutive squares there is a number with at most four prime factors (cited).</div><div>Between every two consecutive squares lies a number with at most four prime factors (cited).</div><pre><code>/-- In plain words: Between any two consecutive squares there is a number with at most four prime
+<h1>DudekJohnston</h1><div class="title">a near-prime between every pair of squares</div><span class="chip k-cited_built"><svg width="14" height="14"><circle cx="7" cy="7" r="5"/></svg>Cited from a published paper</span><span class="chip">ring 1</span><span class="chip">Gaps between survivors and between primes</span><h2>Explanation</h2><p>Between every two consecutive squares there is a number with at most four prime factors, counted with repetition. This is a proven, published weakening of Legendre&#x27;s conjecture, which asks for a prime there.</p><p><b>Key step:</b> Cited from Dudek and Johnston; recorded as a statement with its source, not proved in Lean here.</p><h2>Rests on</h2><p class="muted">No other node: Mathlib and the shared vocabulary only.</p><h2>Used by</h2><p class="muted">No node yet.</p><h2>Published sources</h2><ul><li>Adrian W. Dudek, Daniel R. Johnston, <a href="https://arxiv.org/abs/2501.18048">Almost primes between all squares</a> <span class=muted>— Theorem 1.2, cited (not proved in Lean)</span></li></ul><h2>Related nodes</h2><p class="muted">Connected in content but not by an arrow; each entry says how.</p><ul><li><a class="nodelink" href="GapConjectures.html">GapConjectures</a> states Legendre&#x27;s conjecture (a prime between consecutive squares); this node is its proven near-prime weakening</li></ul><h2>Claims (1)</h2><div class="claim" id="dudek_johnston_statement"><div class="cid">dudek_johnston_statement</div><div class="cst">cited</div><p>Between any two consecutive squares there is a number with at most four prime factors (cited).</p><div>Between every two consecutive squares lies a number with at most four prime factors (cited).</div><pre><code>/-- In plain words: Between any two consecutive squares there is a number with at most four prime
 factors (cited).
 
 **Dudek–Johnston, Theorem 1.2** (cited): for every n from 1 on, some number
@@ -109,5 +114,10 @@ def dudek_johnston_statement : Prop :=
   });
   label();
 })();</script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/auto-render.min.js"></script>
+<script>if (window.renderMathInElement) document.querySelectorAll(".math").forEach(el =>
+  renderMathInElement(el, {throwOnError: false, delimiters: [
+    {left: "$$", right: "$$", display: true}, {left: "$", right: "$", display: false}]}));</script>
 </body>
 </html>

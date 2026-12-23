@@ -4,6 +4,8 @@
 
 **Status:** proved in Lean · **Diagram:** [Survivor shares and analytic inputs](../../GRAPH.md#survivor-shares-and-analytic-inputs)
 
+## Explanation
+
 With the wheels up to about log x, the numbers up to x surviving every wheel number e to minus Euler's constant times x over the logarithm of the largest wheel, asymptotically. The proof is Legendre's exact identity, whose 2 to the number of wheels error terms are small in this range, plus Mertens' third theorem. Heath-Brown, Corollary 1.2. As proved, differs from the plan: the wheels are the primes up to the integer part of log x, and the limit is stated with log log x in place of the logarithm of the largest wheel (the same limit, since that wheel is about log x). Legendre's error bound (at most 2 to the number of wheels) is added as its own claim, legendre_error.
 
 **Key step:** two_pow_card_le: with wheels only up to log x there are at most log x + 1 of them, so Legendre's error 2^(number of wheels) is at most 2·x^(log 2), much smaller than x; then Mertens' third theorem gives the main term.
@@ -27,7 +29,7 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="legendre_error"></a>
 ### `legendre_error`
 
-**In plain words:** For any set of prime wheels, the true number of survivors up to N differs from N times the surviving share by at most two raised to the number of wheels.
+For any set of prime wheels, the true number of survivors up to N differs from N times the surviving share by at most two raised to the number of wheels.
 
 The survivors of prime wheels up to N differ from N times the survivor share by at most 2 to the number of wheels.
 
@@ -53,7 +55,7 @@ def legendre_error : Prop :=
 <a id="small_wheel_survivors"></a>
 ### `small_wheel_survivors`
 
-**In plain words:** Counting the numbers up to x that no prime up to log x divides, and multiplying by log log x over x, the result tends to e to the minus Euler's constant.
+Counting the numbers up to x that no prime up to log x divides, and multiplying by log log x over x, the result tends to e to the minus Euler's constant.
 
 The numbers up to x that no prime up to log x divides, times log log x over x, tend to e to minus Euler's constant.
 

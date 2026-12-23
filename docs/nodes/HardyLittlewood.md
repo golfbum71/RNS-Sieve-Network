@@ -4,6 +4,8 @@
 
 **Status:** proved in Lean; rests on open conjectures as hypotheses · **Diagram:** [Patterns, admissibility and the Hardy-Littlewood constants](../../GRAPH.md#patterns-admissibility-and-the-hardy-littlewood-constants)
 
+## Explanation
+
 The prime-pattern count is stated to grow like the constant times the number divided by its logarithm raised to the number of offsets. Proved: if that holds for the twin pattern, there are infinitely many twin primes.
 
 **Key step:** main_term_tendsto_atTop: the predicted count, a positive constant times N over (log N) squared, grows without bound; a count that matches it cannot stay below a fixed finite number.
@@ -19,7 +21,7 @@ Published work this node rests on or relates to; each entry says how.
 <a id="twin_prime_conjecture_implies_infinite_twin_primes"></a>
 ### `twin_prime_conjecture_implies_infinite_twin_primes`
 
-**In plain words:** If the Hardy-Littlewood prediction for twin primes is true, there are infinitely many twin primes.
+If the Hardy-Littlewood prediction for twin primes is true, there are infinitely many twin primes.
 
 If the Hardy-Littlewood conjecture holds for the twin pattern, there are infinitely many twin primes.
 

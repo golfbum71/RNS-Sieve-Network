@@ -4,6 +4,8 @@
 
 **Status:** proved in Lean · **Diagram:** [How survivors spread across the cycle](../../GRAPH.md#how-survivors-spread-across-the-cycle)
 
+## Explanation
+
 With one wheel rotating and the rest frozen, the full cycle splits into as many equal intervals as the rotating wheel's size minus one, each holding one frozen cycle's worth of survivors. By column, a rotating wheel on the 6n+1 side keeps every column's share exact; one on the 6n-1 side swaps columns, so each interval is off by the two columns' difference in the overhang.
 
 **Key step:** floor_facts: with the new wheel p = (p − 1) + 1, the end of the K-th piece is exactly K old cycles plus an overhang whose survivors, after removing p's multiples (Meissel), come out to exactly 0 extra, so each piece holds one old cycle's survivors.
@@ -20,7 +22,7 @@ Published work this node rests on or relates to; each entry says how.
 <a id="frozen_wheels_repeat"></a>
 ### `frozen_wheels_repeat`
 
-**In plain words:** The survivors of a set of wheels repeat with the cycle: up to some number of full cycles plus a remainder, there are that many cycles' worth of survivors plus the survivors up to the remainder.
+The survivors of a set of wheels repeat with the cycle: up to some number of full cycles plus a remainder, there are that many cycles' worth of survivors plus the survivors up to the remainder.
 
 Survivors of a set of wheels repeat with the cycle: up to some number of full cycles plus a remainder, the count is that many cycles' worth plus the count up to the remainder.
 
@@ -50,7 +52,7 @@ def frozen_wheels_repeat : Prop :=
 <a id="one_wheel_removed"></a>
 ### `one_wheel_removed`
 
-**In plain words:** Adding a new prime wheel removes exactly its multiples among the old survivors, and those match one-for-one the old survivors up to the bound divided by the new prime (Meissel's identity).
+Adding a new prime wheel removes exactly its multiples among the old survivors, and those match one-for-one the old survivors up to the bound divided by the new prime (Meissel's identity).
 
 Adding a new prime wheel removes exactly its multiples, which match one-for-one the old survivors up to the bound divided by the new prime (Meissel's identity).
 
@@ -79,7 +81,7 @@ def one_wheel_removed : Prop :=
 <a id="uniform_subdivision"></a>
 ### `uniform_subdivision`
 
-**In plain words:** With one new wheel added, the full cycle splits into (new wheel − 1) equal pieces, and each piece holds exactly one old cycle's worth of survivors.
+With one new wheel added, the full cycle splits into (new wheel − 1) equal pieces, and each piece holds exactly one old cycle's worth of survivors.
 
 With one wheel rotating, the full cycle splits into as many equal intervals as the rotating wheel's size minus one, each holding one frozen cycle's worth of survivors (a case of Lehmer 1955, Theorem 4).
 
@@ -108,7 +110,7 @@ def uniform_subdivision : Prop :=
 <a id="uniform_subdivision_plus_side"></a>
 ### `uniform_subdivision_plus_side`
 
-**In plain words:** With 2 and 3 among the wheels and the new wheel one above a multiple of 6, each column gets exactly its fair share in every one of those pieces.
+With 2 and 3 among the wheels and the new wheel one above a multiple of 6, each column gets exactly its fair share in every one of those pieces.
 
 For a rotating wheel on the 6n+1 side, with 2 and 3 frozen, each column gets exactly its share in every interval.
 
@@ -138,7 +140,7 @@ def uniform_subdivision_plus_side : Prop :=
 <a id="uniform_subdivision_minus_side"></a>
 ### `uniform_subdivision_minus_side`
 
-**In plain words:** With 2 and 3 among the wheels and the new wheel one below a multiple of 6, each column's count in a piece differs from its fair share by the difference between the two columns in the overhang.
+With 2 and 3 among the wheels and the new wheel one below a multiple of 6, each column's count in a piece differs from its fair share by the difference between the two columns in the overhang.
 
 For a rotating wheel on the 6n-1 side, with 2 and 3 frozen, each column's count differs from its share by the two columns' difference in the overhang.
 
@@ -173,7 +175,7 @@ def uniform_subdivision_minus_side : Prop :=
 <a id="column_frozen_repeat"></a>
 ### `column_frozen_repeat`
 
-**In plain words:** With 2 and 3 among the wheels, the survivors in each column repeat with the cycle.
+With 2 and 3 among the wheels, the survivors in each column repeat with the cycle.
 
 With wheels 2 and 3 frozen, survivors in each column repeat with the cycle.
 
@@ -202,7 +204,7 @@ def column_frozen_repeat : Prop :=
 <a id="column_one_wheel_removed"></a>
 ### `column_one_wheel_removed`
 
-**In plain words:** Meissel's identity within one column: the new prime's multiples in a column match the old survivors in the column that multiplying by the prime carries there.
+Meissel's identity within one column: the new prime's multiples in a column match the old survivors in the column that multiplying by the prime carries there.
 
 Meissel's identity within one column: the new prime's multiples in a column match the old survivors in the column it is carried from.
 

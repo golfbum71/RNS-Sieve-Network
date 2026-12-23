@@ -61,6 +61,7 @@ def load_nodes():
             # Readability (NODE_STANDARDS section 6): the step the argument turns
             # on, how the node was found and built, and a figure (all optional).
             "key_step": " ".join(str(meta.get("key_step", "") or "").split()),
+            "notation": str(meta.get("notation", "") or "").strip(),
             "history": data.get("history") or [],
             "picture": meta.get("picture") or "",
         }
@@ -831,12 +832,25 @@ def history_section(n):
     return md + "\n"
 
 
+def math_md(text):
+    """The `math:` / `notation:` text for GitHub's Markdown: its fenced and
+    back-quoted forms, so GitHub does not treat `_` or `\\` as Markdown."""
+    text = str(text or "").strip()
+    out = []
+    for i, part in enumerate(re.split(r"\$\$(.+?)\$\$", text, flags=re.S)):
+        if i % 2:
+            out.append("\n```math\n" + part.strip() + "\n```\n")
+        else:
+            out.append(re.sub(r"\$([^$]+)\$", r"$`\1`$", part))
+    return "".join(out).strip() + "\n\n"
+
+
 def write_node_page(n, nodes, edges):
     name = n["name"]
     md = f"# {name} — {n['title']}\n\n{GENERATED}\n\n"
     md += (f"**Status:** {status_word(n)} · **Diagram:** "
            f"[{GROUP_TITLE[group_of(n)]}](../../GRAPH.md#{group_anchor(group_of(n))})\n\n"
-           f"{n['description']}\n\n")
+           f"## Explanation\n\n{n['description']}\n\n")
     if n["improves"]:
         md += f"**What it adds:** {n['improves']}\n\n"
     if n["key_step"]:
@@ -846,12 +860,16 @@ def write_node_page(n, nodes, edges):
     md += sources_section(n)
     md += related_section(n, nodes)
     if n["built"]:
+        if n["notation"]:
+            md += "## Notation\n\n" + math_md(n["notation"])
         md += "## Claims\n\n"
         for c in n["conclusions"]:
             md += f'<a id="{c["id"].lower()}"></a>\n### `{c["id"]}`\n\n'
             if c.get("plain"):
-                md += f'**In plain words:** {" ".join(str(c["plain"]).split())}\n\n'
+                md += f'{" ".join(str(c["plain"]).split())}\n\n'
             md += f'{c.get("summary", "")}\n\n'
+            if c.get("math"):
+                md += "**In mathematical notation:**\n\n" + math_md(c["math"])
             stmt = n["statements"].get(c["id"])
             if stmt:
                 md += "```lean\n" + stmt + "\n```\n\n"

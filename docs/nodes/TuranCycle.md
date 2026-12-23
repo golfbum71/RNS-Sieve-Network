@@ -4,6 +4,8 @@
 
 **Status:** proved in Lean · **Diagram:** [How survivors spread across the cycle](../../GRAPH.md#how-survivors-spread-across-the-cycle)
 
+## Explanation
+
 For a set of wheels, count at each position how many wheels divide it. Over the positions 1 to N the hits total the multiples of each wheel, and the squared hits total the multiples of the least common multiple of each ordered pair of wheels, both exactly. Turán's second-moment inequality then bounds the survivors, since a survivor has no hits. Weak (about 15,100 against the true 5760 for the wheels up to 13 on one cycle) but exact in every ingredient.
 
 **What it adds:** SurvivorCount counts survivors exactly; this node puts the classical second-moment (Turán) sieve on the same footing, with the average and spread of the wheel hits computed exactly rather than estimated, as the first step from exact counts to sieve bounds.
@@ -29,7 +31,7 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="hits_sum"></a>
 ### `hits_sum`
 
-**In plain words:** Adding up, over the positions 1 to N, how many wheels hit each position gives the same total as adding up, over the wheels, how many multiples each wheel has up to N.
+Adding up, over the positions 1 to N, how many wheels hit each position gives the same total as adding up, over the wheels, how many multiples each wheel has up to N.
 
 Over the positions 1 to N, the wheel hits total the sum over the wheels of N divided by the wheel.
 
@@ -54,7 +56,7 @@ def hits_sum : Prop :=
 <a id="hits_sq_sum"></a>
 ### `hits_sq_sum`
 
-**In plain words:** Adding up the squares of the hit counts over the positions 1 to N gives the sum, over all ordered pairs of wheels, of how many common multiples each pair has up to N.
+Adding up the squares of the hit counts over the positions 1 to N gives the sum, over all ordered pairs of wheels, of how many common multiples each pair has up to N.
 
 Over the positions 1 to N, the squared hits total the sum over ordered pairs of wheels of N divided by their least common multiple.
 
@@ -81,7 +83,7 @@ def hits_sq_sum : Prop :=
 <a id="turan_inequality"></a>
 ### `turan_inequality`
 
-**In plain words:** For any way of giving each position in a finite set a count, the number of positions with count zero is controlled by how much the counts spread out around their average (Turán's inequality).
+For any way of giving each position in a finite set a count, the number of positions with count zero is controlled by how much the counts spread out around their average (Turán's inequality).
 
 Turán's second-moment inequality for any counting function on a finite set.
 
@@ -107,7 +109,7 @@ def turan_inequality : Prop :=
 <a id="turan_wheels"></a>
 ### `turan_wheels`
 
-**In plain words:** Turán's inequality applied to the wheels: the survivors up to N are bounded using only the number of multiples of each wheel and of each pair of wheels, both counted exactly.
+Turán's inequality applied to the wheels: the survivors up to N are bounded using only the number of multiples of each wheel and of each pair of wheels, both counted exactly.
 
 Turán's sieve for the wheels, with both moments exact.
 

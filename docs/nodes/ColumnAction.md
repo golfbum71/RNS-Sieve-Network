@@ -4,6 +4,8 @@
 
 **Status:** proved in Lean · **Diagram:** [Foundations: wheels, cycles and columns](../../GRAPH.md#foundations-wheels-cycles-and-columns)
 
+## Explanation
+
 Multiplying by a prime keeps the 6n-1 and 6n+1 columns in place if the prime leaves remainder 1 on division by 6, and swaps them if it leaves remainder 5. The lemma behind every column form in the network. Proved directly from remainders; ColumnStructure's columns_multiply says the same for column entries.
 
 **Key step:** The remainder of a product on division by 6 is the product of the remainders (Nat.mul_mod); then 1 × anything stays put and 5 × 1 = 5, 5 × 5 = 25, which leaves 1.
@@ -25,7 +27,7 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="column_action"></a>
 ### `column_action`
 
-**In plain words:** Multiplying a number by something one above a multiple of 6 leaves it in the same column; multiplying by something one below a multiple of 6 moves it to the other column (6n+1 to 6n−1 and back).
+Multiplying a number by something one above a multiple of 6 leaves it in the same column; multiplying by something one below a multiple of 6 moves it to the other column (6n+1 to 6n−1 and back).
 
 Multiplying by a number leaving remainder 1 on division by 6 keeps the column; by one leaving remainder 5, swaps the 6n+1 and 6n-1 columns.
 

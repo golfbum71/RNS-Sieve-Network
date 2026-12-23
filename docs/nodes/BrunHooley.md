@@ -4,6 +4,8 @@
 
 **Status:** proved in Lean · **Diagram:** [Sieve methods: Brun, Hooley, Selberg](../../GRAPH.md#sieve-methods-brun-hooley-selberg)
 
+## Explanation
+
 Split the wheels into ranges and stop inclusion-exclusion separately in each range, early for large wheels and late for small ones; the product of these upper sieves is again an upper sieve. This gives an upper bound of the right order for any pattern and any number of wheels, needing only that each wheel's share is about the pattern size over the wheel on average. The Brun-Hooley sieve, Ford Sections 2 and 3. As proved, differs from the plan: proved are Ford's Lemma 2.1 (the product of upper sieves is an upper sieve, with its expansion) and Theorem 2.3 in two forms: survivors at most X times the product over the ranges of (one minus the shares, multiplied out, plus the total share to the power b+1 over (b+1)!), plus the remainders of the choices of at most b wheels per range; and the same with e to the sum of each range's error over its product. Sifting is of the values of a finite set of positions, so patterns fit directly. Of Theorem 2.4 the general step is proved (brun_hooley_order): distinct even stopping points with every range's total share at most L and product at least v give the factor e^(e^L / v), whatever the number of ranges; and choice_product_le bounds the product of a choice by the product of y_i^(b_i). Still planned: the concrete ranges z^(1/4^j) with stopping points 2^(j-1) under Ford's kappa, B hypothesis (brun_hooley_ford). The remainders are stated per choice of wheels from each range, not per squarefree modulus; for disjoint ranges these agree.
 
 **What it adds:** BrunPureSieve stops once for all wheels and loses a log log factor; stopping per range removes the loss.
@@ -28,7 +30,7 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="combined_eq_product"></a>
 ### `combined_eq_product`
 
-**In plain words:** Combining one sieve per range of wheels, the total over all choices (one set of wheels from each range) equals the product of the separate sieve totals.
+Combining one sieve per range of wheels, the total over all choices (one set of wheels from each range) equals the product of the separate sieve totals.
 
 The combined sieve sum over one choice of a set of wheels from each range is the product of the ranges' sieve sums.
 
@@ -55,7 +57,7 @@ def combined_eq_product : Prop :=
 <a id="product_upper_sieve"></a>
 ### `product_upper_sieve`
 
-**In plain words:** Multiplying together upper sieves, one for each range of wheels, gives an upper sieve for all the wheels together (Ford, Lemma 2.1).
+Multiplying together upper sieves, one for each range of wheels, gives an upper sieve for all the wheels together (Ford, Lemma 2.1).
 
 The product of upper sieves over ranges of wheels is an upper sieve for all the wheels (Ford, Lemma 2.1).
 
@@ -84,7 +86,7 @@ def product_upper_sieve : Prop :=
 <a id="brun_hooley_bound"></a>
 ### `brun_hooley_bound`
 
-**In plain words:** Splitting the wheels into ranges and stopping Brun's sieve at an even number of wheels in each range, the survivors are at most X times the product over the ranges of (the range's survival product plus a truncation error), plus the remainders of all the choices used (Ford, Theorem 2.3).
+Splitting the wheels into ranges and stopping Brun's sieve at an even number of wheels in each range, the survivors are at most X times the product over the ranges of (the range's survival product plus a truncation error), plus the remainders of all the choices used (Ford, Theorem 2.3).
 
 The Brun-Hooley bound (Ford Thm 2.3): survivors at most X times the product over the ranges of (product of one minus the shares plus total share to the b+1 over (b+1)!), plus the absolute remainders of the choices.
 
@@ -124,7 +126,7 @@ def brun_hooley_bound : Prop :=
 <a id="product_exp_bound"></a>
 ### `product_exp_bound`
 
-**In plain words:** A product of (V + E) terms is at most the product of the V's times e raised to the sum of E/V.
+A product of (V + E) terms is at most the product of the V's times e raised to the sum of E/V.
 
 A product of V plus E is at most the product of V times e to the sum of E over V.
 
@@ -147,7 +149,7 @@ def product_exp_bound : Prop :=
 <a id="brun_hooley_bound_exp"></a>
 ### `brun_hooley_bound_exp`
 
-**In plain words:** The Brun-Hooley bound in exponential form: the survivors are at most X times the full survival product times e raised to the sum of each range's truncation error divided by its product, plus the remainders.
+The Brun-Hooley bound in exponential form: the survivors are at most X times the full survival product times e raised to the sum of each range's truncation error divided by its product, plus the remainders.
 
 The Brun-Hooley bound in exponential form: X times V times e to the sum of each range's error over its product, plus the remainders.
 
@@ -186,7 +188,7 @@ def brun_hooley_bound_exp : Prop :=
 <a id="brun_hooley_order"></a>
 ### `brun_hooley_order`
 
-**In plain words:** If the even stopping points are all different, each range's total share is at most L and each range's survival product is at least v, then the survivors are at most X times the survival product times e^(e^L / v), plus the remainders.
+If the even stopping points are all different, each range's total share is at most L and each range's survival product is at least v, then the survivors are at most X times the survival product times e^(e^L / v), plus the remainders.
 
 With distinct even stopping points, each range's total share at most L and product at least v, the survivors are at most X V e^(e^L / v) plus the remainders.
 
@@ -225,7 +227,7 @@ def brun_hooley_order : Prop :=
 <a id="choice_product_le"></a>
 ### `choice_product_le`
 
-**In plain words:** A choice of at most b_i wheels from each range, with each wheel in range i at most y_i, has a product of at most the product of y_i^(b_i).
+A choice of at most b_i wheels from each range, with each wheel in range i at most y_i, has a product of at most the product of y_i^(b_i).
 
 A choice of at most b_i wheels from each range, each wheel at most y_i, has product at most the product of y_i^(b_i).
 

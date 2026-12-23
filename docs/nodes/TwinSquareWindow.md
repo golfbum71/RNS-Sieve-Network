@@ -4,6 +4,8 @@
 
 **Status:** proved in Lean · **Diagram:** [Patterns, admissibility and the Hardy-Littlewood constants](../../GRAPH.md#patterns-admissibility-and-the-hardy-littlewood-constants)
 
+## Explanation
+
 Freeze the wheels up to a prime p and let q be the next prime. Between p and q² the frozen wheels are every wheel a number carries, so a number there that no frozen wheel blocks is prime. Hence the twin prime conjecture says exactly that, for infinitely many p, some pair n, n + 2 lies between p and q² with both numbers open on every wheel up to p; each twin pair picks its own p, the largest prime whose square is at most the pair's top. An elementary consequence of the square-root test for primality (the sieve of Eratosthenes); no published source for the equivalence in this form was found. The wheel wording was introduced by Claude in a discussion with Geoffrey Fischer on 2026-12-09. It restates the conjecture; it does not prove it.
 
 **What it adds:** SquareRootShield certifies one number at a time; this node turns it into the window where the frozen wheels alone decide primality, and states the twin prime conjecture as a statement about that window.
@@ -31,7 +33,7 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="open_below_next_square"></a>
 ### `open_below_next_square`
 
-**In plain words:** Between a prime and the square of the next prime, any number that no prime up to the first prime divides is itself prime.
+Between a prime and the square of the next prime, any number that no prime up to the first prime divides is itself prime.
 
 A number above p and below the next prime's square, open on every wheel up to p, is prime.
 
@@ -59,7 +61,7 @@ def open_below_next_square : Prop :=
 <a id="twin_window_iff"></a>
 ### `twin_window_iff`
 
-**In plain words:** There are infinitely many twin primes exactly when, however far out you go, some prime has a twin pair between itself and the square of the next prime, with neither member divisible by any prime up to it.
+There are infinitely many twin primes exactly when, however far out you go, some prime has a twin pair between itself and the square of the next prime, with neither member divisible by any prime up to it.
 
 The twin prime conjecture holds exactly when, beyond every bound, some prime p has an open twin pair between p and the next prime's square.
 

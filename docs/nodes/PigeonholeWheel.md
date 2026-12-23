@@ -4,6 +4,8 @@
 
 **Status:** proved in Lean · **Diagram:** [Foundations: wheels, cycles and columns](../../GRAPH.md#foundations-wheels-cycles-and-columns)
 
+## Explanation
+
 When a new wheel joins, each position that survived the earlier wheels has one copy in the longer cycle for every slot of the new wheel. No two copies share a slot, so by the pigeonhole principle every slot receives exactly one copy: one copy is closed and the others, one fewer than the wheel size, stay open. Starting from the two open positions of wheels 2 and 3 (the 6n+1 and 6n-1 positions), two survivors are carried through every further wheel; if every prime were a wheel, only position 1 would be open, so the primes never run out. The per-wheel statement is the Chinese Remainder Theorem seen one wheel at a time; the infinitude proof is a known variant of Euclid's, related to the proofs through Euler's totient function.
 
 **What it adds:** A third proof that the primes never run out, next to the two in Infinitude: it builds no special number (Euclid) and counts no square-free parts, but follows the wheels one at a time, showing by pigeonhole that each new wheel closes exactly one copy of every survivor and leaves the rest open.
@@ -32,7 +34,7 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="one_closed_copy"></a>
 ### `one_closed_copy`
 
-**In plain words:** When a new prime wheel does not divide the old cycle length, exactly one of the new wheel's copies of any old position lands on the new wheel's blocked slot.
+When a new prime wheel does not divide the old cycle length, exactly one of the new wheel's copies of any old position lands on the new wheel's blocked slot.
 
 For a new wheel not dividing the product of the earlier wheels, exactly one copy of any position lands on the blocked slot.
 
@@ -58,7 +60,7 @@ def one_closed_copy : Prop :=
 <a id="open_copies"></a>
 ### `open_copies`
 
-**In plain words:** So exactly (new wheel size − 1) of those copies stay open on the new wheel.
+So exactly (new wheel size − 1) of those copies stay open on the new wheel.
 
 The copies left open on the new wheel number exactly one fewer than the wheel size.
 
@@ -83,7 +85,7 @@ def open_copies : Prop :=
 <a id="two_survivors_persist"></a>
 ### `two_survivors_persist`
 
-**In plain words:** For any wheels of size 5 or more, the cycle of 6 times their product always has two different positions that survive every wheel, including 2 and 3.
+For any wheels of size 5 or more, the cycle of 6 times their product always has two different positions that survive every wheel, including 2 and 3.
 
 For any wheels of size at least 5, the cycle of 6 times their product has two different positions open on every wheel, including 2 and 3.
 
@@ -111,7 +113,7 @@ def two_survivors_persist : Prop :=
 <a id="pigeonhole_primes_unbounded"></a>
 ### `pigeonhole_primes_unbounded`
 
-**In plain words:** However big a number you pick, there is a prime at least that big: with finitely many primes, two different survivors would both have to sit at the one safe position, 1.
+However big a number you pick, there is a prime at least that big: with finitely many primes, two different survivors would both have to sit at the one safe position, 1.
 
 Above every bound there is a prime: two survivors cannot both sit on the one safe position.
 

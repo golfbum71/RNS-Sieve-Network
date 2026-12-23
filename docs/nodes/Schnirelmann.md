@@ -4,6 +4,8 @@
 
 **Status:** proved in Lean · **Diagram:** [Gaps between survivors and between primes](../../GRAPH.md#gaps-between-survivors-and-between-primes)
 
+## Explanation
+
 There is a number c such that every number from 2 on is a sum of at most c primes (Schnirelmann 1930). The wheels enter through one input: Selberg's upper bound for the Goldbach pairs of a number, which carries a factor for the wheels from 5 up that divide the number. That factor does not pile up on average: its square, added over the numbers up to N, is at most a constant times N. So the squares of the Goldbach pair counts up to N total at most a constant times N cubed over the fourth power of log N, while the counts themselves total at least the square of the number of primes up to half of N. By the Cauchy-Schwarz inequality and Chebyshev's lower bound for the number of primes, a positive share of numbers are sums of two primes. Schnirelmann's inequality (the density of a sumset is at least the sum of the densities minus their product) and his basis theorem then give a fixed number of summands. As proved, differs from the plan. The node rests on SelbergTwinRails, not on GapPairs: the factor of SelbergTwinRails is the one averaged, which avoids the totient. The constant c is not made explicit (it comes from an existence statement). Chebyshev's bound is taken from Mathlib. Schnirelmann's inequality and basis theorem are proved here because Mathlib has the density and the case of total density at least one but not the inequality.
 
 **What it adds:** SelbergTwinRails bounds the Goldbach pairs of one number. This node adds that bound up over all numbers and turns it into a statement about every number: a fixed number of primes is enough to reach each one.
@@ -32,7 +34,7 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="goldbach_first_moment"></a>
 ### `goldbach_first_moment`
 
-**In plain words:** Adding up the number of Goldbach pairs of every number from 0 to 2N gives at least (the number of primes up to N)²: each ordered pair of primes up to N is one Goldbach pair of its sum.
+Adding up the number of Goldbach pairs of every number from 0 to 2N gives at least (the number of primes up to N)²: each ordered pair of primes up to N is one Goldbach pair of its sum.
 
 The Goldbach pair counts of the numbers from 0 to twice N total at least the square of the number of primes up to N.
 
@@ -59,7 +61,7 @@ def goldbach_first_moment : Prop :=
 <a id="pair_factor_second_moment"></a>
 ### `pair_factor_second_moment`
 
-**In plain words:** There is a constant C such that, for every N, the squares of the Selberg factor of the numbers 1 to N add up to at most C × N.
+There is a constant C such that, for every N, the squares of the Selberg factor of the numbers 1 to N add up to at most C × N.
 
 There is a constant such that the squares of the Selberg factor of the numbers from 1 to N total at most the constant times N, for every N.
 
@@ -85,7 +87,7 @@ def pair_factor_second_moment : Prop :=
 <a id="goldbach_second_moment"></a>
 ### `goldbach_second_moment`
 
-**In plain words:** There is a constant C and a starting point such that, from there on, (the sum of the squared Goldbach counts of the numbers up to N) × (log N)⁴ is at most C × N³.
+There is a constant C and a starting point such that, from there on, (the sum of the squared Goldbach counts of the numbers up to N) × (log N)⁴ is at most C × N³.
 
 From some point on, the squares of the Goldbach pair counts of the numbers up to N, added up and multiplied by the fourth power of log N, are at most a constant times the cube of N.
 
@@ -114,7 +116,7 @@ def goldbach_second_moment : Prop :=
 <a id="prime_pair_sums_density"></a>
 ### `prime_pair_sums_density`
 
-**In plain words:** The set of numbers that are 0, 1 or a sum of two primes has positive Schnirelmann density.
+The set of numbers that are 0, 1 or a sum of two primes has positive Schnirelmann density.
 
 The set of numbers that are 0, 1 or a sum of two primes has positive Schnirelmann density.
 
@@ -139,7 +141,7 @@ def prime_pair_sums_density : Prop :=
 <a id="schnirelmann_inequality"></a>
 ### `schnirelmann_inequality`
 
-**In plain words:** For two sets of whole numbers that both contain 0, the Schnirelmann density of their sumset is at least the sum of the two densities minus their product.
+For two sets of whole numbers that both contain 0, the Schnirelmann density of their sumset is at least the sum of the two densities minus their product.
 
 For two sets of numbers containing 0, the Schnirelmann density of the sumset is at least the sum of the two densities minus their product.
 
@@ -163,7 +165,7 @@ def schnirelmann_inequality : Prop :=
 <a id="schnirelmann_basis"></a>
 ### `schnirelmann_basis`
 
-**In plain words:** A set of whole numbers that contains 0 and has positive Schnirelmann density reaches every whole number as a sum of some fixed number of its members.
+A set of whole numbers that contains 0 and has positive Schnirelmann density reaches every whole number as a sum of some fixed number of its members.
 
 A set of numbers containing 0 with positive Schnirelmann density reaches every number with some fixed number of summands.
 
@@ -188,7 +190,7 @@ def schnirelmann_basis : Prop :=
 <a id="schnirelmann_bounded_sum"></a>
 ### `schnirelmann_bounded_sum`
 
-**In plain words:** There is a fixed number c such that every number from 2 on is a sum of at most c primes.
+There is a fixed number c such that every number from 2 on is a sum of at most c primes.
 
 There is a number c such that every number from 2 on is the sum of at most c primes.
 

@@ -4,6 +4,8 @@
 
 **Status:** proved in Lean · **Diagram:** [How survivors spread across the cycle](../../GRAPH.md#how-survivors-spread-across-the-cycle)
 
+## Explanation
+
 For a point x with 0 < x ≤ 1, the Hurwitz zeta function at 0 equals one half minus x. Proved here from Mathlib alone, filling the case s = 0 that Mathlib's hurwitzZeta_neg_nat leaves as a TODO. Mathlib's even part at 0 and its functional equation reduce it to Mathlib's sinZeta x at 1. That is the sum of the sawtooth's Fourier series, a conditionally convergent series. Abel summation and dominated convergence show sinZeta x at 1 is the sum of its series, and Abel's limit theorem sums the series to π(1/2 - x). It is the analytic input GermainCriterion needs beyond Mathlib.
 
 **Key step:** sawtooth_partial_sums_holds: the series is the imaginary part of −log(1 − e^(2πix)); Dirichlet's test makes it converge, Abel's limit theorem identifies the limit with −log(1 − w), and the argument of 1 − w is πx − π/2.
@@ -20,7 +22,7 @@ Published work this node rests on or relates to; each entry says how.
 <a id="hurwitz_zeta_at_zero"></a>
 ### `hurwitz_zeta_at_zero`
 
-**In plain words:** For any x with 0 < x ≤ 1, the Hurwitz zeta function at the input 0 equals 1/2 − x.
+For any x with 0 < x ≤ 1, the Hurwitz zeta function at the input 0 equals 1/2 − x.
 
 For 0 < x ≤ 1, the Hurwitz zeta function at 0 equals 1/2 - x.
 
@@ -41,7 +43,7 @@ def hurwitz_zeta_at_zero : Prop :=
 <a id="sin_zeta_at_one"></a>
 ### `sin_zeta_at_one`
 
-**In plain words:** For any x strictly between 0 and 1, Mathlib's sine zeta function of x at the input 1 equals π × (1/2 − x), the sum of the sawtooth wave's Fourier series.
+For any x strictly between 0 and 1, Mathlib's sine zeta function of x at the input 1 equals π × (1/2 − x), the sum of the sawtooth wave's Fourier series.
 
 For 0 < x < 1, Mathlib's sinZeta x at 1 equals π(1/2 - x), the sum of the sawtooth's Fourier series.
 
@@ -65,7 +67,7 @@ def sin_zeta_at_one : Prop :=
 <a id="sawtooth_partial_sums"></a>
 ### `sawtooth_partial_sums`
 
-**In plain words:** For any x strictly between 0 and 1, adding up sin(2πnx)/n for n = 1, 2, 3, ... gets closer and closer to π × (1/2 − x).
+For any x strictly between 0 and 1, adding up sin(2πnx)/n for n = 1, 2, 3, ... gets closer and closer to π × (1/2 − x).
 
 For 0 < x < 1, the partial sums of the sawtooth series, sin(2πnx)/n summed over n, tend to π(1/2 - x).
 
@@ -89,7 +91,7 @@ def sawtooth_partial_sums : Prop :=
 <a id="sin_zeta_at_one_eq_series"></a>
 ### `sin_zeta_at_one_eq_series`
 
-**In plain words:** For any x strictly between 0 and 1, those partial sums tend to Mathlib's sine zeta function at 1, even though Mathlib only has that series where it converges absolutely.
+For any x strictly between 0 and 1, those partial sums tend to Mathlib's sine zeta function at 1, even though Mathlib only has that series where it converges absolutely.
 
 For 0 < x < 1, the partial sums of the sawtooth series tend to Mathlib's sinZeta x at 1. Mathlib has the series for sinZeta only where it converges absolutely.
 

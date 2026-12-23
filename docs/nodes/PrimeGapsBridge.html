@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PrimeGapsBridge — the network&#x27;s admissibility is PrimeGapsLib&#x27;s · RNS Sieve Network</title>
 <script>try { var t = localStorage.getItem("rns-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<link rel="stylesheet" href="../katex/katex.min.css">
 <style>
 /* Shared colours for docs/index.html and docs/nodes/*.html.
    Dark is the default; the page's switch sets data-theme="light". */
@@ -76,6 +77,10 @@ pre { background: var(--code); border: 1px solid var(--line2); border-radius: 6p
   overflow-x: auto; font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; margin: 10px 0 0; }
 code { font: 13px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 .openc { background: var(--open-f); border-radius: 4px; padding: 0 5px; }
+.math p { margin: 6px 0; }
+.math.formula { background: var(--bg); border: 1px solid var(--line2); border-radius: 6px;
+  padding: 6px 12px; margin: 10px 0; }
+.math .katex-display { margin: 10px 0; overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
 .muted { color: var(--ink2); }
 ul { padding-left: 20px; } li { margin: 5px 0; }
 
@@ -90,7 +95,7 @@ ul { padding-left: 20px; } li { margin: 5px 0; }
   <a href="https://github.com/golfbum71/RNS-Sieve-Network">Repository</a>
 </header>
 <main>
-<h1>PrimeGapsBridge</h1><div class="title">the network&#x27;s admissibility is PrimeGapsLib&#x27;s</div><span class="chip k-verified"><svg width="14" height="14"><circle cx="7" cy="7" r="5"/></svg>Proved in Lean</span><span class="chip">ring 1</span><span class="chip">Patterns, admissibility and the Hardy-Littlewood constants</span><p>The network&#x27;s admissibility (fewer occupied positions than the wheel size, at every wheel) is the same as PrimeGapsLib&#x27;s (some residue class missed, at every prime). So PrimeGapsLib&#x27;s Lean results on admissible sets, including infinitely many prime gaps of at most 246 assuming Bombieri-Vinogradov, apply to the network&#x27;s admissible patterns unchanged.</p><p><b>Key step:</b> w_lt_iff: covering fewer than all of a wheel&#x27;s positions is the same as missing some position below the wheel size.</p><h2>Rests on</h2><p class="muted">No other node. Uses the shared vocabulary: <code>w</code>, <code>is_admissible</code></p><h2>Used by</h2><p class="muted">No node yet.</p><h2>Published sources</h2><ul><li><a href="https://github.com/AxiomMath/PrimeGapsLib/blob/1faa7b1/PrimeGapsTheory/NumberTheory/Admissible.lean#L40">Axiom Math, PrimeGapsLib, Finset.Admissible (PrimeGapsTheory/NumberTheory/Admissible.lean, line 40)</a> <span class=muted>— the definition, copied word for word and shown equal to is_admissible</span></li><li><a href="https://primegaps.axiommath.ai/blueprint.pdf">Lean formalization of bounded gaps between primes (Chen, Hariharan, Lau, Mehta, Swaminathan, Thorner, Xie; blueprint)</a> <span class=muted>— the results this bridge makes available to the network</span></li></ul><h2>Related nodes</h2><p class="muted">Connected in content but not by an arrow; each entry says how.</p><ul><li><a class="nodelink" href="Admissibility.html">Admissibility</a> the network&#x27;s admissibility, here shown equal to PrimeGapsLib&#x27;s</li><li><a class="nodelink" href="HardyLittlewood.html">HardyLittlewood</a> the conjecture whose admissible patterns PrimeGapsLib&#x27;s conditional gap results address</li></ul><h2>Claims (1)</h2><div class="claim" id="admissible_iff_primegaps"><div class="cid">admissible_iff_primegaps</div><div class="cst">proved in Lean</div><div><b>In plain words:</b> For any offset pattern, the network&#x27;s test &quot;every wheel keeps a free position&quot; and PrimeGapsLib&#x27;s test &quot;every wheel misses some remainder&quot; give the same answer.</div><div>An offset pattern is admissible in the network&#x27;s sense exactly when it is admissible in PrimeGapsLib&#x27;s sense.</div><pre><code>/-- In plain words: For any offset pattern, the network&#x27;s test &quot;every wheel keeps a free position&quot;
+<h1>PrimeGapsBridge</h1><div class="title">the network&#x27;s admissibility is PrimeGapsLib&#x27;s</div><span class="chip k-verified"><svg width="14" height="14"><circle cx="7" cy="7" r="5"/></svg>Proved in Lean</span><span class="chip">ring 1</span><span class="chip">Patterns, admissibility and the Hardy-Littlewood constants</span><h2>Explanation</h2><p>The network&#x27;s admissibility (fewer occupied positions than the wheel size, at every wheel) is the same as PrimeGapsLib&#x27;s (some residue class missed, at every prime). So PrimeGapsLib&#x27;s Lean results on admissible sets, including infinitely many prime gaps of at most 246 assuming Bombieri-Vinogradov, apply to the network&#x27;s admissible patterns unchanged.</p><p><b>Key step:</b> w_lt_iff: covering fewer than all of a wheel&#x27;s positions is the same as missing some position below the wheel size.</p><h2>Rests on</h2><p class="muted">No other node. Uses the shared vocabulary: <code>w</code>, <code>is_admissible</code></p><h2>Used by</h2><p class="muted">No node yet.</p><h2>Published sources</h2><ul><li><a href="https://github.com/AxiomMath/PrimeGapsLib/blob/1faa7b1/PrimeGapsTheory/NumberTheory/Admissible.lean#L40">Axiom Math, PrimeGapsLib, Finset.Admissible (PrimeGapsTheory/NumberTheory/Admissible.lean, line 40)</a> <span class=muted>— the definition, copied word for word and shown equal to is_admissible</span></li><li><a href="https://primegaps.axiommath.ai/blueprint.pdf">Lean formalization of bounded gaps between primes (Chen, Hariharan, Lau, Mehta, Swaminathan, Thorner, Xie; blueprint)</a> <span class=muted>— the results this bridge makes available to the network</span></li></ul><h2>Related nodes</h2><p class="muted">Connected in content but not by an arrow; each entry says how.</p><ul><li><a class="nodelink" href="Admissibility.html">Admissibility</a> the network&#x27;s admissibility, here shown equal to PrimeGapsLib&#x27;s</li><li><a class="nodelink" href="HardyLittlewood.html">HardyLittlewood</a> the conjecture whose admissible patterns PrimeGapsLib&#x27;s conditional gap results address</li></ul><h2>Claims (1)</h2><div class="claim" id="admissible_iff_primegaps"><div class="cid">admissible_iff_primegaps</div><div class="cst">proved in Lean</div><p>For any offset pattern, the network&#x27;s test &quot;every wheel keeps a free position&quot; and PrimeGapsLib&#x27;s test &quot;every wheel misses some remainder&quot; give the same answer.</p><div>An offset pattern is admissible in the network&#x27;s sense exactly when it is admissible in PrimeGapsLib&#x27;s sense.</div><pre><code>/-- In plain words: For any offset pattern, the network&#x27;s test &quot;every wheel keeps a free position&quot;
 and PrimeGapsLib&#x27;s test &quot;every wheel misses some remainder&quot; give the same answer.
 
 **The two definitions agree.** An offset pattern is admissible in the
@@ -110,5 +115,10 @@ def admissible_iff_primegaps : Prop :=
   });
   label();
 })();</script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/auto-render.min.js"></script>
+<script>if (window.renderMathInElement) document.querySelectorAll(".math").forEach(el =>
+  renderMathInElement(el, {throwOnError: false, delimiters: [
+    {left: "$$", right: "$$", display: true}, {left: "$", right: "$", display: false}]}));</script>
 </body>
 </html>

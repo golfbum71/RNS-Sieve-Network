@@ -4,6 +4,8 @@
 
 **Status:** proved in Lean · **Diagram:** [Survivor shares and analytic inputs](../../GRAPH.md#survivor-shares-and-analytic-inputs)
 
+## Explanation
+
 The survivor share after the wheels up to x (the product over the primes up to x of one minus one over the prime) is e to the minus Euler's constant over log x, times e to a remainder that is at most a constant over log x. The remainder bound is proved in Lean in PrimeNumberTheoremAnd (no sorry) and copied here word for word as a named hypothesis; the identity and the limit form used by other nodes are proved here.
 
 **Key step:** product_identity_holds: the survivor share is a product of (1 − 1/p), which is e to the sum of log(1 − 1/p); PNT+ defines the leftover term so that this exponential is exactly the claimed expression.
@@ -27,7 +29,7 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="mertens_third_remainder"></a>
 ### `mertens_third_remainder`
 
-**In plain words:** The leftover term in Mertens' third theorem is at most a constant divided by the log of the point, from 2 on (outside source).
+The leftover term in Mertens' third theorem is at most a constant divided by the log of the point, from 2 on (outside source).
 
 The remainder in Mertens' third theorem is at most a constant over log x, for x at least 2 (outside source; word for word PNT+ Mertens.E₃.abs_le).
 
@@ -54,7 +56,7 @@ def mertens_third_remainder : Prop :=
 <a id="product_identity"></a>
 ### `product_identity`
 
-**In plain words:** For any point above 1, the share of numbers left after sieving by every prime up to that point equals e to the minus Euler's constant, times e to the leftover term, divided by the log of the point.
+For any point above 1, the share of numbers left after sieving by every prime up to that point equals e to the minus Euler's constant, times e to the leftover term, divided by the log of the point.
 
 The survivor share equals e to the minus Euler's constant times e to the remainder over log x (blueprint Theorem 7.1.7).
 
@@ -85,7 +87,7 @@ def product_identity : Prop :=
 <a id="mertens_third"></a>
 ### `mertens_third`
 
-**In plain words:** The share left after sieving by every prime up to a point, times the log of the point, gets closer and closer to e to the minus Euler's constant (about 0.561).
+The share left after sieving by every prime up to a point, times the log of the point, gets closer and closer to e to the minus Euler's constant (about 0.561).
 
 The survivor share times log x tends to e to the minus Euler's constant.
 

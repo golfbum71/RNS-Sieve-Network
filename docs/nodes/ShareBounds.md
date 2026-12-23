@@ -4,6 +4,8 @@
 
 **Status:** proved in Lean · **Diagram:** [Survivor shares and analytic inputs](../../GRAPH.md#survivor-shares-and-analytic-inputs)
 
+## Explanation
+
 With the wheels below a bound, the surviving share of the cycle is at most one over the logarithm of the bound, and the twin share is at most twice the square of that. Checked numerically beforehand for wheels up to 200,000; the share times the logarithm approaches 0.5615, the constant in MertensThird.
 
 **Key step:** harmonic_le_prod: every number up to N factors into primes up to N, so 1 + 1/2 + ... + 1/N is at most the product over those primes of (1 + 1/q + 1/q² + ...) = q/(q − 1); and the harmonic sum is at least log N.
@@ -20,7 +22,7 @@ Published work this node rests on or relates to; each entry says how.
 <a id="survivor_share_le_inv_log"></a>
 ### `survivor_share_le_inv_log`
 
-**In plain words:** Sieving with every prime below a bound (from 2 on) leaves at most a share of one over the logarithm of the bound.
+Sieving with every prime below a bound (from 2 on) leaves at most a share of one over the logarithm of the bound.
 
 With the wheels below a bound, the surviving share is at most one over the logarithm of the bound.
 
@@ -49,7 +51,7 @@ def survivor_share_le_inv_log : Prop :=
 <a id="twin_share_le_two_inv_log_sq"></a>
 ### `twin_share_le_two_inv_log_sq`
 
-**In plain words:** Sieving twin pairs with every prime below a bound leaves at most a share of twice one over the logarithm of the bound, squared.
+Sieving twin pairs with every prime below a bound leaves at most a share of twice one over the logarithm of the bound, squared.
 
 The twin share is at most twice the square of one over the logarithm of the bound.
 

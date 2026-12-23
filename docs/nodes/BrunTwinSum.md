@@ -4,6 +4,8 @@
 
 **Status:** proved in Lean · **Diagram:** [Sieve methods: Brun, Hooley, Selberg](../../GRAPH.md#sieve-methods-brun-hooley-selberg)
 
+## Explanation
+
 The reciprocals of the twin primes have a finite sum (Brun's constant, about 1.902), whether or not there are infinitely many twin primes. Its sieve heart is the wheel-level twin share of ShareBounds. Brun's theorem; proved in this network through BrunTheorem, resting on one outside claim (Mertens' second theorem, from PNT+).
 
 **Key step:** Nothing new is proved here: the node checks that its own definition of the twin reciprocals is the same function as BrunTheorem's, then takes Brun's theorem as its named hypothesis.
@@ -30,7 +32,7 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="brun_sum_finite"></a>
 ### `brun_sum_finite`
 
-**In plain words:** Adding up 1 over each twin prime gives a finite total, even though there may be infinitely many twin primes.
+Adding up 1 over each twin prime gives a finite total, even though there may be infinitely many twin primes.
 
 The twin-prime reciprocals have a finite sum.
 

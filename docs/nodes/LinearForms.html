@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LinearForms — Dickson&#x27;s conjecture gives Sophie Germain primes · RNS Sieve Network</title>
 <script>try { var t = localStorage.getItem("rns-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<link rel="stylesheet" href="../katex/katex.min.css">
 <style>
 /* Shared colours for docs/index.html and docs/nodes/*.html.
    Dark is the default; the page's switch sets data-theme="light". */
@@ -76,6 +77,10 @@ pre { background: var(--code); border: 1px solid var(--line2); border-radius: 6p
   overflow-x: auto; font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; margin: 10px 0 0; }
 code { font: 13px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 .openc { background: var(--open-f); border-radius: 4px; padding: 0 5px; }
+.math p { margin: 6px 0; }
+.math.formula { background: var(--bg); border: 1px solid var(--line2); border-radius: 6px;
+  padding: 6px 12px; margin: 10px 0; }
+.math .katex-display { margin: 10px 0; overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
 .muted { color: var(--ink2); }
 ul { padding-left: 20px; } li { margin: 5px 0; }
 
@@ -90,12 +95,12 @@ ul { padding-left: 20px; } li { margin: 5px 0; }
   <a href="https://github.com/golfbum71/RNS-Sieve-Network">Repository</a>
 </header>
 <main>
-<h1>LinearForms</h1><div class="title">Dickson&#x27;s conjecture gives Sophie Germain primes</div><span class="chip k-conditional_built"><svg width="14" height="14"><circle cx="7" cy="7" r="5"/></svg>Proved in Lean, assuming an open conjecture</span><span class="chip">ring 1</span><span class="chip">Patterns, admissibility and the Hardy-Littlewood constants</span><p>The pair &quot;a number and twice it plus one&quot; passes the linear-forms version of admissibility; so Dickson&#x27;s conjecture would give infinitely many Sophie Germain primes.</p><p><b>Key step:</b> sophieGermainSystem_admissible_holds: on the wheel of 3 the position 2 is free (2 and 5 are not multiples of 3); on any other wheel the position 1 is free (1 and 3 are not multiples of it).</p><p><b>Open conjectures it assumes</b> (never claimed): <code class="openc">LinearForms_conjecture</code></p><h2>Rests on</h2><p class="muted">No other node. Uses the shared vocabulary: <code>sophie_germain</code></p><h2>Used by</h2><p class="muted">No node yet.</p><h2>Published sources</h2><ul><li><a href="https://en.wikipedia.org/wiki/Dickson%27s_conjecture">Dickson&#x27;s conjecture (Wikipedia), after L. E. Dickson, Messenger of Math. 33 (1904)</a> <span class=muted>— the open conjecture taken as a named hypothesis</span></li></ul><h2>Related nodes</h2><p class="muted">Connected in content but not by an arrow; each entry says how.</p><ul><li><a class="nodelink" href="SophieGermainWheel.html">SophieGermainWheel</a> the wheel-by-wheel narrowing of Sophie Germain candidates; this node gives the conditional infinitude</li><li><a class="nodelink" href="Admissibility.html">Admissibility</a> the single-pattern admissibility that the linear-forms version extends</li></ul><h2>Claims (2)</h2><div class="claim" id="sophiegermainsystem_admissible"><div class="cid">sophieGermainSystem_admissible</div><div class="cst">proved in Lean</div><div><b>In plain words:</b> The pair &quot;a number, and twice it plus one&quot; never has both members blocked at every position of any prime wheel, so nothing local stops both from being prime.</div><div>The pair &#x27;a number and twice it plus one&#x27; passes linear-forms admissibility.</div><pre><code>/-- In plain words: The pair &quot;a number, and twice it plus one&quot; never has both members blocked at
+<h1>LinearForms</h1><div class="title">Dickson&#x27;s conjecture gives Sophie Germain primes</div><span class="chip k-conditional_built"><svg width="14" height="14"><circle cx="7" cy="7" r="5"/></svg>Proved in Lean, assuming an open conjecture</span><span class="chip">ring 1</span><span class="chip">Patterns, admissibility and the Hardy-Littlewood constants</span><h2>Explanation</h2><p>The pair &quot;a number and twice it plus one&quot; passes the linear-forms version of admissibility; so Dickson&#x27;s conjecture would give infinitely many Sophie Germain primes.</p><p><b>Key step:</b> sophieGermainSystem_admissible_holds: on the wheel of 3 the position 2 is free (2 and 5 are not multiples of 3); on any other wheel the position 1 is free (1 and 3 are not multiples of it).</p><p><b>Open conjectures it assumes</b> (never claimed): <code class="openc">LinearForms_conjecture</code></p><h2>Rests on</h2><p class="muted">No other node. Uses the shared vocabulary: <code>sophie_germain</code></p><h2>Used by</h2><p class="muted">No node yet.</p><h2>Published sources</h2><ul><li><a href="https://en.wikipedia.org/wiki/Dickson%27s_conjecture">Dickson&#x27;s conjecture (Wikipedia), after L. E. Dickson, Messenger of Math. 33 (1904)</a> <span class=muted>— the open conjecture taken as a named hypothesis</span></li></ul><h2>Related nodes</h2><p class="muted">Connected in content but not by an arrow; each entry says how.</p><ul><li><a class="nodelink" href="SophieGermainWheel.html">SophieGermainWheel</a> the wheel-by-wheel narrowing of Sophie Germain candidates; this node gives the conditional infinitude</li><li><a class="nodelink" href="Admissibility.html">Admissibility</a> the single-pattern admissibility that the linear-forms version extends</li></ul><h2>Claims (2)</h2><div class="claim" id="sophiegermainsystem_admissible"><div class="cid">sophieGermainSystem_admissible</div><div class="cst">proved in Lean</div><p>The pair &quot;a number, and twice it plus one&quot; never has both members blocked at every position of any prime wheel, so nothing local stops both from being prime.</p><div>The pair &#x27;a number and twice it plus one&#x27; passes linear-forms admissibility.</div><pre><code>/-- In plain words: The pair &quot;a number, and twice it plus one&quot; never has both members blocked at
 every position of any prime wheel, so nothing local stops both from being prime.
 
 **The Sophie Germain pair is admissible.** -/
 def sophieGermainSystem_admissible : Prop :=
-  is_admissible_lin sophieGermainSystem</code></pre><div class="row"><span class="lbl">Rests on:</span> no other node (Mathlib and the Vocabulary only)</div><div class="row"><a href="https://github.com/golfbum71/RNS-Sieve-Network/blob/main/RNSNetwork/Nodes/LinearForms/Conclusions.lean#L59">Statement in Conclusions.lean ↗</a></div><div class="row"><span class="lbl">Proof:</span> <a href="https://github.com/golfbum71/RNS-Sieve-Network/blob/main/RNSSolutions/LinearForms.lean#L43"><code>RNS.LinearForms.sophieGermainSystem_admissible_holds</code> ↗</a></div></div><div class="claim" id="sophie_germain_of_linearforms_conjecture"><div class="cid">sophie_germain_of_LinearForms_conjecture</div><div class="cst">proved in Lean, assuming open conjecture(s)</div><div><b>In plain words:</b> If Dickson&#x27;s conjecture is true, there are infinitely many Sophie Germain primes.</div><div>Dickson&#x27;s conjecture would give infinitely many Sophie Germain primes.</div><pre><code>/-- In plain words: If Dickson&#x27;s conjecture is true, there are infinitely many Sophie Germain
+  is_admissible_lin sophieGermainSystem</code></pre><div class="row"><span class="lbl">Rests on:</span> no other node (Mathlib and the Vocabulary only)</div><div class="row"><a href="https://github.com/golfbum71/RNS-Sieve-Network/blob/main/RNSNetwork/Nodes/LinearForms/Conclusions.lean#L59">Statement in Conclusions.lean ↗</a></div><div class="row"><span class="lbl">Proof:</span> <a href="https://github.com/golfbum71/RNS-Sieve-Network/blob/main/RNSSolutions/LinearForms.lean#L43"><code>RNS.LinearForms.sophieGermainSystem_admissible_holds</code> ↗</a></div></div><div class="claim" id="sophie_germain_of_linearforms_conjecture"><div class="cid">sophie_germain_of_LinearForms_conjecture</div><div class="cst">proved in Lean, assuming open conjecture(s)</div><p>If Dickson&#x27;s conjecture is true, there are infinitely many Sophie Germain primes.</p><div>Dickson&#x27;s conjecture would give infinitely many Sophie Germain primes.</div><pre><code>/-- In plain words: If Dickson&#x27;s conjecture is true, there are infinitely many Sophie Germain
 primes.
 
 **Dickson&#x27;s conjecture would give infinitely many Sophie Germain
@@ -113,5 +118,10 @@ def sophie_germain_of_LinearForms_conjecture : Prop :=
   });
   label();
 })();</script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/auto-render.min.js"></script>
+<script>if (window.renderMathInElement) document.querySelectorAll(".math").forEach(el =>
+  renderMathInElement(el, {throwOnError: false, delimiters: [
+    {left: "$$", right: "$$", display: true}, {left: "$", right: "$", display: false}]}));</script>
 </body>
 </html>

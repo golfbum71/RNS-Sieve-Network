@@ -4,6 +4,8 @@
 
 **Status:** proved in Lean · **Diagram:** [Foundations: wheels, cycles and columns](../../GRAPH.md#foundations-wheels-cycles-and-columns)
 
+## Explanation
+
 Stérin and Woods's Open Problem 3.2 (arXiv 2007.06979): no number returns to itself after m one-digit Collatz steps with 0 < m at most the ceiling of log2 of the number. Proved here, with the ceiling read literally, from the cycle equation (CollatzHub's syr_landing), the bound on the offset (the +1s count most when the odd steps come last), a finite check, and Ellison's 1971 lower bound on the gap between powers of 2 and 3, taken as a named hypothesis in a weakened whole-number form. The statement also follows from Belaga's 2003 bound on the largest element of a cycle; this is an explicit, elementary proof of it. Notes section 50 has the proof on paper and the independent reviewer's checks.
 
 **Key step:** no_small_cycles_step: a cycle forces (2^m − 3^u) × x to equal the offset, which is at most about 2^m × (3/2)^u; with x above 2^(m−1) that squeezes 3^u between 2^m/2 and 2^m. For large m Ellison's bound breaks the squeeze, and for m below 28 a finite kernel check leaves only m = 8, u = 5, x = 129, which is not a cycle.
@@ -30,7 +32,7 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="no_small_cycles"></a>
 ### `no_small_cycles`
 
-**In plain words:** Assuming a weakened form of Ellison's bound, no positive number comes back to itself after m halving-style Collatz steps, for any m from 1 up to the number of binary digits of the number (Sterin-Woods Open Problem 3.2).
+Assuming a weakened form of Ellison's bound, no positive number comes back to itself after m halving-style Collatz steps, for any m from 1 up to the number of binary digits of the number (Sterin-Woods Open Problem 3.2).
 
 Conditional on Ellison's bound (weakened form), no x returns to itself after m one-digit steps with 0 < m at most the ceiling of log2 x (Sterin-Woods Open Problem 3.2).
 

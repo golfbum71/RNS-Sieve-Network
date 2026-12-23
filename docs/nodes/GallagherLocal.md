@@ -4,6 +4,8 @@
 
 **Status:** proved in Lean · **Diagram:** [Patterns, admissibility and the Hardy-Littlewood constants](../../GRAPH.md#patterns-admissibility-and-the-hardy-littlewood-constants)
 
+## Explanation
+
 For a single wheel, its correction factor for a pattern of k offsets (one minus the occupied positions over the wheel, divided by one minus one over the wheel to the k), averaged over all patterns of k distinct offsets up to h, tends to 1 as h grows. This is the one-wheel step of Gallagher's theorem, which GallagherAverage currently cites. As proved, differs from the plan: the offsets run below h (0 to h - 1) rather than up to h, and at least one offset is required; the proof needs only Mathlib, so the planned arrow from SingularSeries is not drawn.
 
 **Key step:** sum_avoid: swapping the sums, the total of (free positions) over all k-sets is a sum over the positions c of the number of k-sets avoiding c; each of those is a binomial coefficient, and its ratio to all k-sets tends to (1 − 1/p)^k, which the correction factor's denominator exactly cancels.
@@ -25,7 +27,7 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="one_wheel_average"></a>
 ### `one_wheel_average`
 
-**In plain words:** For a single prime wheel, the correction factor of a pattern, averaged over all sets of k offsets below h, gets closer and closer to 1 as h grows.
+For a single prime wheel, the correction factor of a pattern, averaged over all sets of k offsets below h, gets closer and closer to 1 as h grows.
 
 For one prime wheel, the correction factor averaged over all sets of k offsets below h tends to 1 as h grows.
 

@@ -4,6 +4,8 @@
 
 **Status:** proved in Lean · **Diagram:** [Sieve methods: Brun, Hooley, Selberg](../../GRAPH.md#sieve-methods-brun-hooley-selberg)
 
+## Explanation
+
 For distinct prime wheels with product d, the positions m from 1 to N where d divides m times m plus 2 number N times twin_rho divided by d, off by at most twin_rho, where twin_rho is one for the wheel at 2 and two for each other wheel, multiplied together. One cycle at a time, with the Chinese Remainder Theorem splitting a cycle into the wheels.
 
 **What it adds:** BrunPureSieve bounds the twin survivors by inclusion-exclusion whose terms count twin multiples of products of wheels; this node counts those multiples, stage 2 of Brun's theorem.
@@ -21,7 +23,7 @@ Published work this node rests on or relates to; each entry says how.
 <a id="twin_multiples_count"></a>
 ### `twin_multiples_count`
 
-**In plain words:** For a product of different prime wheels, the positions m up to N where the product divides m × (m + 2) number N times (the number of twin roots) divided by the product, off by at most the number of twin roots.
+For a product of different prime wheels, the positions m up to N where the product divides m × (m + 2) number N times (the number of twin roots) divided by the product, off by at most the number of twin roots.
 
 Up to N, the twin multiples of a product of distinct prime wheels number N times twin_rho over the product, off by at most twin_rho.
 
@@ -51,7 +53,7 @@ def twin_multiples_count : Prop :=
 <a id="shift_multiples_count"></a>
 ### `shift_multiples_count`
 
-**In plain words:** The same for m × (m + c) with any shift c: the count is N times (the number of roots) over the product, off by at most the number of roots (one root for a wheel dividing c, two otherwise).
+The same for m × (m + c) with any shift c: the count is N times (the number of roots) over the product, off by at most the number of roots (one root for a wheel dividing c, two otherwise).
 
 Up to N, the positions m where a product of distinct prime wheels divides m (m + c) number N times shift_rho over the product, off by at most shift_rho (one root for a wheel dividing c, two otherwise).
 

@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MenonIdentity — a gcd sum over the survivors of one cycle · RNS Sieve Network</title>
 <script>try { var t = localStorage.getItem("rns-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<link rel="stylesheet" href="../katex/katex.min.css">
 <style>
 /* Shared colours for docs/index.html and docs/nodes/*.html.
    Dark is the default; the page's switch sets data-theme="light". */
@@ -76,6 +77,10 @@ pre { background: var(--code); border: 1px solid var(--line2); border-radius: 6p
   overflow-x: auto; font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; margin: 10px 0 0; }
 code { font: 13px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 .openc { background: var(--open-f); border-radius: 4px; padding: 0 5px; }
+.math p { margin: 6px 0; }
+.math.formula { background: var(--bg); border: 1px solid var(--line2); border-radius: 6px;
+  padding: 6px 12px; margin: 10px 0; }
+.math .katex-display { margin: 10px 0; overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
 .muted { color: var(--ink2); }
 ul { padding-left: 20px; } li { margin: 5px 0; }
 
@@ -90,7 +95,7 @@ ul { padding-left: 20px; } li { margin: 5px 0; }
   <a href="https://github.com/golfbum71/RNS-Sieve-Network">Repository</a>
 </header>
 <main>
-<h1>MenonIdentity</h1><div class="title">a gcd sum over the survivors of one cycle</div><span class="chip k-verified"><svg width="14" height="14"><circle cx="7" cy="7" r="5"/></svg>Proved in Lean</span><span class="chip">ring 1</span><span class="chip">How survivors spread across the cycle</span><p>For prime wheels, add up over the survivors of one cycle the greatest common divisor of (the survivor minus one) with the cycle length; the total is the number of survivors times two to the number of wheels. Menon&#x27;s identity for a squarefree modulus, proved.</p><p><b>Key step:</b> count_one_mod: for each divisor d of the cycle, the survivors leaving remainder 1 on division by d number φ(cycle/d); writing gcd(k − 1, cycle) as the sum of φ(d) over the divisors d of it and swapping the sums, every one of the 2^(number of wheels) divisors contributes the same total φ(cycle).</p><h2>Rests on</h2><p class="muted">No other node. Uses the shared vocabulary: <code>survivors_upto</code></p><h2>Used by</h2><p class="muted">No node yet.</p><h2>Published sources</h2><ul><li><a href="https://arxiv.org/abs/1103.5861">L. Tóth, Menon&#x27;s identity and arithmetical sums representing functions of several variables (arXiv:1103.5861)</a> <span class=muted>— states Menon&#x27;s identity and its generalisations, citing Menon (1965)</span></li><li><a href="https://oeis.org/A062355">OEIS A062355, d(n) times phi(n)</a> <span class=muted>— the values, noted there as Menon&#x27;s identity</span></li></ul><h2>Related nodes</h2><p class="muted">Connected in content but not by an arrow; each entry says how.</p><ul><li><a class="nodelink" href="SurvivorCount.html">SurvivorCount</a> counts the survivors of one cycle, the factor in front of Menon&#x27;s total</li><li><a class="nodelink" href="RamanujanSums.html">RamanujanSums</a> another sum over the survivors of one cycle that splits wheel by wheel</li></ul><h2>Claims (1)</h2><div class="claim" id="menon_wheel_sum"><div class="cid">menon_wheel_sum</div><div class="cst">proved in Lean</div><div><b>In plain words:</b> Over the survivors of one cycle, adding up the greatest common factor of (survivor − 1) with the cycle length gives the number of survivors times two to the number of wheels.</div><div>Over the survivors of one cycle, the gcds of (survivor minus one) with the cycle length add up to the survivor count times two to the number of wheels.</div><pre><code>/-- In plain words: Over the survivors of one cycle, adding up the greatest common factor of
+<h1>MenonIdentity</h1><div class="title">a gcd sum over the survivors of one cycle</div><span class="chip k-verified"><svg width="14" height="14"><circle cx="7" cy="7" r="5"/></svg>Proved in Lean</span><span class="chip">ring 1</span><span class="chip">How survivors spread across the cycle</span><h2>Explanation</h2><p>For prime wheels, add up over the survivors of one cycle the greatest common divisor of (the survivor minus one) with the cycle length; the total is the number of survivors times two to the number of wheels. Menon&#x27;s identity for a squarefree modulus, proved.</p><p><b>Key step:</b> count_one_mod: for each divisor d of the cycle, the survivors leaving remainder 1 on division by d number φ(cycle/d); writing gcd(k − 1, cycle) as the sum of φ(d) over the divisors d of it and swapping the sums, every one of the 2^(number of wheels) divisors contributes the same total φ(cycle).</p><h2>Rests on</h2><p class="muted">No other node. Uses the shared vocabulary: <code>survivors_upto</code></p><h2>Used by</h2><p class="muted">No node yet.</p><h2>Published sources</h2><ul><li><a href="https://arxiv.org/abs/1103.5861">L. Tóth, Menon&#x27;s identity and arithmetical sums representing functions of several variables (arXiv:1103.5861)</a> <span class=muted>— states Menon&#x27;s identity and its generalisations, citing Menon (1965)</span></li><li><a href="https://oeis.org/A062355">OEIS A062355, d(n) times phi(n)</a> <span class=muted>— the values, noted there as Menon&#x27;s identity</span></li></ul><h2>Related nodes</h2><p class="muted">Connected in content but not by an arrow; each entry says how.</p><ul><li><a class="nodelink" href="SurvivorCount.html">SurvivorCount</a> counts the survivors of one cycle, the factor in front of Menon&#x27;s total</li><li><a class="nodelink" href="RamanujanSums.html">RamanujanSums</a> another sum over the survivors of one cycle that splits wheel by wheel</li></ul><h2>Claims (1)</h2><div class="claim" id="menon_wheel_sum"><div class="cid">menon_wheel_sum</div><div class="cst">proved in Lean</div><p>Over the survivors of one cycle, adding up the greatest common factor of (survivor − 1) with the cycle length gives the number of survivors times two to the number of wheels.</p><div>Over the survivors of one cycle, the gcds of (survivor minus one) with the cycle length add up to the survivor count times two to the number of wheels.</div><pre><code>/-- In plain words: Over the survivors of one cycle, adding up the greatest common factor of
 (survivor − 1) with the cycle length gives the number of survivors times two to the number of
 wheels.
 
@@ -113,5 +118,10 @@ def menon_wheel_sum : Prop :=
   });
   label();
 })();</script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/auto-render.min.js"></script>
+<script>if (window.renderMathInElement) document.querySelectorAll(".math").forEach(el =>
+  renderMathInElement(el, {throwOnError: false, delimiters: [
+    {left: "$$", right: "$$", display: true}, {left: "$", right: "$", display: false}]}));</script>
 </body>
 </html>

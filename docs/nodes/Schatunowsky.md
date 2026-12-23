@@ -4,6 +4,8 @@
 
 **Status:** proved in Lean · **Diagram:** [Foundations: wheels, cycles and columns](../../GRAPH.md#foundations-wheels-cycles-and-columns)
 
+## Explanation
+
 Treat a number as a cycle; its survivors are the numbers below it sharing no factor with it. For 30 every survivor other than 1 is prime, and no larger number has this property (Schatunowsky, 1893). The ceiling forces the wheels; Bonse's inequality then caps the number.
 
 **What it adds:** BonseCeiling shows the ceiling sits inside one cycle from four wheels on; this node turns that into a classification, using the ceiling to force the wheels and Bonse to cap the number.
@@ -23,7 +25,7 @@ Published work this node rests on or relates to; each entry says how.
 <a id="ceiling_forces_wheels"></a>
 ### `ceiling_forces_wheels`
 
-**In plain words:** If every number below N that shares no factor with N is prime, then every prime whose square is below N must divide N.
+If every number below N that shares no factor with N is prime, then every prime whose square is below N must divide N.
 
 If every survivor of a number is prime, every prime whose square lies below the number divides it.
 
@@ -48,7 +50,7 @@ def ceiling_forces_wheels : Prop :=
 <a id="thirty_survivors_all_prime"></a>
 ### `thirty_survivors_all_prime`
 
-**In plain words:** Every number below 30 that shares no factor with 30, other than 1, is prime.
+Every number below 30 that shares no factor with 30, other than 1, is prime.
 
 Every survivor of 30 other than 1 is prime.
 
@@ -71,7 +73,7 @@ def thirty_survivors_all_prime : Prop :=
 <a id="schatunowsky_bound"></a>
 ### `schatunowsky_bound`
 
-**In plain words:** 30 is the biggest number for which every smaller number sharing no factor with it (other than 1) is prime (Schatunowsky's theorem).
+30 is the biggest number for which every smaller number sharing no factor with it (other than 1) is prime (Schatunowsky's theorem).
 
 A number whose survivors are all prime is at most 30 (Schatunowsky's theorem).
 

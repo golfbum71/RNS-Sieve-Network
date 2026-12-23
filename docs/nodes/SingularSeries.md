@@ -4,6 +4,8 @@
 
 **Status:** proved in Lean · **Diagram:** [Patterns, admissibility and the Hardy-Littlewood constants](../../GRAPH.md#patterns-admissibility-and-the-hardy-littlewood-constants)
 
+## Explanation
+
 Each wheel's correction factor differs from 1 by an amount that shrinks like one over the wheel size squared, so the product over all wheels converges, and for an admissible pattern the result is strictly positive. The exact surviving fraction equals the correction product times the naive independent-blocking guess.
 
 **Key step:** delta_bound_aux: once the wheel exceeds every offset the pattern covers exactly k positions, and the factor's distance from 1 is a polynomial gap ((p − 1)^k − p^(k−1)(p − k)) over (p − 1)^k, which is of size k²/p²; summable over primes, so the product converges, and with no factor 0 its value is positive.
@@ -19,7 +21,7 @@ Published work this node rests on or relates to; each entry says how.
 <a id="delta_bound"></a>
 ### `delta_bound`
 
-**In plain words:** For any pattern you choose, once the wheel is bigger than every offset, its correction factor differs from 1 by at most a fixed constant (depending only on the number of offsets) divided by the wheel size squared.
+For any pattern you choose, once the wheel is bigger than every offset, its correction factor differs from 1 by at most a fixed constant (depending only on the number of offsets) divided by the wheel size squared.
 
 Each correction factor differs from 1 by at most a constant over the wheel size squared.
 
@@ -49,7 +51,7 @@ def delta_bound : Prop :=
 <a id="factor_multipliable"></a>
 ### `factor_multipliable`
 
-**In plain words:** For any pattern with at least one offset, multiplying the correction factors over all the primes converges to a finite value.
+For any pattern with at least one offset, multiplying the correction factors over all the primes converges to a finite value.
 
 The product of the correction factors over all primes converges.
 
@@ -75,7 +77,7 @@ def factor_multipliable : Prop :=
 <a id="hardy_littlewood_constant_pos"></a>
 ### `hardy_littlewood_constant_pos`
 
-**In plain words:** For any admissible pattern, the Hardy-Littlewood constant (that infinite product) is strictly bigger than 0.
+For any admissible pattern, the Hardy-Littlewood constant (that infinite product) is strictly bigger than 0.
 
 For an admissible pattern the Hardy-Littlewood constant is strictly positive.
 
@@ -101,7 +103,7 @@ def hardy_littlewood_constant_pos : Prop :=
 <a id="local_density_factorization"></a>
 ### `local_density_factorization`
 
-**In plain words:** For an admissible pattern, the share of the cycle where it survives equals the product of its correction factors times the naive guess (each wheel blocking independently, as if the offsets were random).
+For an admissible pattern, the share of the cycle where it survives equals the product of its correction factors times the naive guess (each wheel blocking independently, as if the offsets were random).
 
 The surviving fraction of the cycle equals the correction product times the naive independent-blocking guess.
 

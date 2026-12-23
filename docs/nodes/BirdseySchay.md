@@ -4,6 +4,8 @@
 
 **Status:** proved in Lean; rests on open conjectures as hypotheses · **Diagram:** [Patterns, admissibility and the Hardy-Littlewood constants](../../GRAPH.md#patterns-admissibility-and-the-hardy-littlewood-constants)
 
+## Explanation
+
 Birdsey and Schay's heuristic says the twin pairs below a prime's square are about e to the Euler constant over 2, times the twin share for the wheels up to that prime (the product of (wheel - 2)/(wheel - 1)), times the number of primes below the square. The heuristic is open and never claimed. Proved without it - the corrected share times the log tends to half the twin-prime constant, and neighbouring primes have ratio tending to 1. Proved from it - the twin count is the Hardy-Littlewood prediction at the prime squares and then at every bound, so the heuristic implies the Hardy-Littlewood conjecture for twins. Numerically, below the square of 9973 there are 438,192 twin pairs against the heuristic's 410,353 (ratio 1.068).
 
 **What it adds:** ShareAsymptotics gives the twin share of the whole cycle; this node shows that carrying it to the primes below the next prime's square with Birdsey and Schay's single Mertens correction, e to the Euler constant over 2, lands exactly on the Hardy-Littlewood count for twins.
@@ -30,7 +32,7 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="corrected_share_limit"></a>
 ### `corrected_share_limit`
 
-**In plain words:** The share of twin survivors for the wheels up to q, times e to the Euler constant over 2, times log q, tends to half the twin-prime constant as q grows.
+The share of twin survivors for the wheels up to q, times e to the Euler constant over 2, times log q, tends to half the twin-prime constant as q grows.
 
 The twin share for the wheels up to q, times e to the Euler constant over 2, times log q, tends to half the twin-prime constant.
 
@@ -59,7 +61,7 @@ def corrected_share_limit : Prop :=
 <a id="next_prime_ratio"></a>
 ### `next_prime_ratio`
 
-**In plain words:** The ratio of each prime to the one before it tends to 1.
+The ratio of each prime to the one before it tends to 1.
 
 The ratio of neighbouring primes tends to 1.
 
@@ -79,7 +81,7 @@ def next_prime_ratio : Prop :=
 <a id="twin_count_at_squares"></a>
 ### `twin_count_at_squares`
 
-**In plain words:** If the Birdsey–Schay heuristic holds, then the number of twin pairs below the square of the n-th prime is asymptotically the Hardy–Littlewood prediction at that square (a conditional result; the heuristic is not proved).
+If the Birdsey–Schay heuristic holds, then the number of twin pairs below the square of the n-th prime is asymptotically the Hardy–Littlewood prediction at that square (a conditional result; the heuristic is not proved).
 
 If the heuristic holds, the twin pairs below a prime's square are asymptotically the Hardy-Littlewood prediction there.
 
@@ -113,7 +115,7 @@ def twin_count_at_squares : Prop :=
 <a id="birdsey_schay_implies_twin_asymptotic"></a>
 ### `birdsey_schay_implies_twin_asymptotic`
 
-**In plain words:** If the Birdsey–Schay heuristic holds, then the Hardy–Littlewood twin-prime asymptotic holds at every bound, not only at prime squares (a conditional result).
+If the Birdsey–Schay heuristic holds, then the Hardy–Littlewood twin-prime asymptotic holds at every bound, not only at prime squares (a conditional result).
 
 If the heuristic holds, the Hardy-Littlewood conjecture holds for the twin pattern.
 

@@ -4,6 +4,8 @@
 
 **Status:** proved in Lean · **Diagram:** [Sieve methods: Brun, Hooley, Selberg](../../GRAPH.md#sieve-methods-brun-hooley-selberg)
 
+## Explanation
+
 For the wheels below L, the product of one minus each twin share is the twin share of the cycle, at most twice one over log L squared. With u the eighth root of log N, the wheels below about e to the u to the sixth and the stopping point about 46 u, the twin prime pairs up to N are at most 5 N over log N to the three halves, for all N from some point on.
 
 **What it adds:** Turns BrunTwinBound into a bound on the number of twin primes by choosing the wheels and the stopping point; stage 5 of Brun's theorem.
@@ -21,7 +23,7 @@ Published work this node rests on or relates to; each entry says how.
 <a id="twin_product_bound"></a>
 ### `twin_product_bound`
 
-**In plain words:** For the wheels below L (with L at least 2), the product over those wheels of one minus the twin share is at most 2 × (1 / log L)².
+For the wheels below L (with L at least 2), the product over those wheels of one minus the twin share is at most 2 × (1 / log L)².
 
 For the wheels below L, the product of one minus each twin share is at most twice one over log L, squared.
 
@@ -46,7 +48,7 @@ def twin_product_bound : Prop :=
 <a id="twin_prime_count_bound"></a>
 ### `twin_prime_count_bound`
 
-**In plain words:** From some point on, the number of twin prime pairs up to N is at most a fixed constant times N divided by (log N) to the power three halves; this is Brun's bound in a weaker form, enough to make the sum of twin reciprocals converge.
+From some point on, the number of twin prime pairs up to N is at most a fixed constant times N divided by (log N) to the power three halves; this is Brun's bound in a weaker form, enough to make the sum of twin reciprocals converge.
 
 From some point on, the twin prime pairs up to N are at most a constant times N over log N to the three halves.
 

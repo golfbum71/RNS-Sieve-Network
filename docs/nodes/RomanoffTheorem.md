@@ -4,6 +4,8 @@
 
 **Status:** planned: new, not yet proved · **Diagram:** [Gaps between survivors and between primes](../../GRAPH.md#gaps-between-survivors-and-between-primes)
 
+## Explanation
+
 A positive proportion of positive integers can be written as a prime plus a power of 2 (Romanoff 1934). The proof bounds the second moment with the prime-pair bound at gaps that are differences of powers of 2.
 
 ## Published sources

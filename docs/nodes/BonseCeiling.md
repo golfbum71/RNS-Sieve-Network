@@ -4,6 +4,8 @@
 
 **Status:** proved in Lean · **Diagram:** [Foundations: wheels, cycles and columns](../../GRAPH.md#foundations-wheels-cycles-and-columns)
 
+## Explanation
+
 For every prime from 11 on, its square (the ceiling of the wheels below it) is smaller than the product of the wheels below it (their combined cycle). With wheels 2, 3, 5 the ceiling 49 lies outside the cycle 30; once 7 is in, the ceiling 121 lies inside the cycle 210, and it stays inside from then on. This is Bonse's inequality.
 
 **Key step:** cycle_step with Bertrand's postulate: there is a prime q between p/2 and p, and the product below p is at least q times the product below q, which by induction beats q³ ≥ (p/2)² × 4.
@@ -20,7 +22,7 @@ Published work this node rests on or relates to; each entry says how.
 <a id="ceiling_inside_cycle"></a>
 ### `ceiling_inside_cycle`
 
-**In plain words:** For every prime from 11 on, its square is smaller than the product of all the primes below it (Bonse's inequality).
+For every prime from 11 on, its square is smaller than the product of all the primes below it (Bonse's inequality).
 
 For every prime from 11 on, its square is smaller than the product of the primes below it (Bonse's inequality).
 

@@ -4,6 +4,8 @@
 
 **Status:** proved in Lean · **Diagram:** [Survivor shares and analytic inputs](../../GRAPH.md#survivor-shares-and-analytic-inputs)
 
+## Explanation
+
 The number of primes up to x is asymptotically x over log x. Proved in Lean in PrimeNumberTheoremAnd and copied here word for word as a named hypothesis (PNT+ builds on a different toolchain); the limit form used by other nodes is proved here from it.
 
 **Key step:** "Asymptotically equivalent" means the ratio tends to 1 (Mathlib's isEquivalent_iff_tendsto_one); the ratio is the claimed expression after one rearrangement of fractions.
@@ -20,7 +22,7 @@ Published work this node rests on or relates to; each entry says how.
 <a id="pnt_equivalent"></a>
 ### `pnt_equivalent`
 
-**In plain words:** The number of primes up to a point grows like the point divided by its logarithm, in the sense that their ratio tends to 1 (outside source).
+The number of primes up to a point grows like the point divided by its logarithm, in the sense that their ratio tends to 1 (outside source).
 
 The number of primes up to x is asymptotically equivalent to x over log x (outside source; word for word PNT+ pi_alt').
 
@@ -42,7 +44,7 @@ def pnt_equivalent : Prop :=
 <a id="prime_number_theorem"></a>
 ### `prime_number_theorem`
 
-**In plain words:** The number of primes up to a point, times the logarithm of the point, divided by the point, gets closer and closer to 1 as the point grows.
+The number of primes up to a point, times the logarithm of the point, divided by the point, gets closer and closer to 1 as the point grows.
 
 The number of primes up to x times log x over x tends to 1.
 

@@ -4,6 +4,8 @@
 
 **Status:** proved in Lean · **Diagram:** [One wheel at a time: squares, characters and the number 24](../../GRAPH.md#one-wheel-at-a-time-squares-characters-and-the-number-24)
 
+## Explanation
+
 Where the Fermat numbers 2^(2^j) + 1 and the Mersenne numbers 2^p - 1 sit in the 6n±1 framework, and which wheels can block them. From j = 1 on every Fermat number is at 6n - 1 and its index n steps to 6n² - 4n + 1 at the next one; for odd exponents every Mersenne number is at 6n + 1 and raising the exponent by 2 steps n to 4n + 1. Each wheel gets one chance: it blocks at most one Fermat number (Goldbach) and at most one Mersenne number with a prime exponent. A wheel blocking the j-th Fermat number (j at least 2) is k·2^(j+2) + 1 (Euler, sharpened by Lucas); a wheel blocking 2^p - 1 leaves 1 on division by 2p (Fermat); and when p leaves 3 on division by 4 and 2p + 1 is prime, wheel 2p + 1 always blocks 2^p - 1 (stated by Euler 1750, proved by Lagrange 1775). The wheel facts are classical; the columns, the index steps and reading the facts as wheel positions in the 6n±1 framework are this network's. Nothing here decides whether there are finitely or infinitely many Fermat or Mersenne primes.
 
 **Key step:** mersenne_wheel_form_holds: if q divides 2^p − 1 then 2 has order exactly p on the wheel q, and an order always divides q − 1; since q − 1 is also even, 2p divides q − 1.
@@ -31,7 +33,7 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="fermat_column"></a>
 ### `fermat_column`
 
-**In plain words:** Every Fermat number from the second one on (5, 17, 257, ...) sits one below a multiple of 6.
+Every Fermat number from the second one on (5, 17, 257, ...) sits one below a multiple of 6.
 
 From j = 1 on, every Fermat number leaves 5 on division by 6 (the 6n - 1 column).
 
@@ -52,7 +54,7 @@ def fermat_column : Prop :=
 <a id="fermat_index_step"></a>
 ### `fermat_index_step`
 
-**In plain words:** If one Fermat number sits at position n of the 6n − 1 column, the next Fermat number sits at position 6n² − 4n + 1.
+If one Fermat number sits at position n of the 6n − 1 column, the next Fermat number sits at position 6n² − 4n + 1.
 
 If a Fermat number is 6n - 1, the next one is 6(6n² - 4n + 1) - 1.
 
@@ -74,7 +76,7 @@ def fermat_index_step : Prop :=
 <a id="mersenne_column"></a>
 ### `mersenne_column`
 
-**In plain words:** Two to any odd power, minus 1, sits one above a multiple of 6.
+Two to any odd power, minus 1, sits one above a multiple of 6.
 
 For every odd exponent, 2^(2k+1) - 1 leaves 1 on division by 6 (the 6n + 1 column).
 
@@ -94,7 +96,7 @@ def mersenne_column : Prop :=
 <a id="mersenne_index_step"></a>
 ### `mersenne_index_step`
 
-**In plain words:** If 2^(2k+1) − 1 sits at position n of the 6n + 1 column, then 2^(2k+3) − 1 sits at position 4n + 1.
+If 2^(2k+1) − 1 sits at position n of the 6n + 1 column, then 2^(2k+3) − 1 sits at position 4n + 1.
 
 If 2^(2k+1) - 1 is 6n + 1, then 2^(2k+3) - 1 is 6(4n + 1) + 1.
 
@@ -115,7 +117,7 @@ def mersenne_index_step : Prop :=
 <a id="fermat_one_wheel"></a>
 ### `fermat_one_wheel`
 
-**In plain words:** A prime wheel can divide at most one Fermat number, because different Fermat numbers share no factor (Goldbach).
+A prime wheel can divide at most one Fermat number, because different Fermat numbers share no factor (Goldbach).
 
 A wheel blocks at most one Fermat number (Goldbach: distinct Fermat numbers share no factor).
 
@@ -137,7 +139,7 @@ def fermat_one_wheel : Prop :=
 <a id="mersenne_one_wheel"></a>
 ### `mersenne_one_wheel`
 
-**In plain words:** A prime wheel can divide at most one Mersenne number 2^p − 1 with p prime.
+A prime wheel can divide at most one Mersenne number 2^p − 1 with p prime.
 
 A wheel blocks at most one Mersenne number with a prime exponent.
 
@@ -158,7 +160,7 @@ def mersenne_one_wheel : Prop :=
 <a id="fermat_wheel_form"></a>
 ### `fermat_wheel_form`
 
-**In plain words:** Any prime dividing the j-th Fermat number (j at least 2) is one more than a multiple of 2^(j+2) (Euler, sharpened by Lucas).
+Any prime dividing the j-th Fermat number (j at least 2) is one more than a multiple of 2^(j+2) (Euler, sharpened by Lucas).
 
 A wheel blocking the j-th Fermat number, j at least 2, is k·2^(j+2) + 1 (Euler, sharpened by Lucas).
 
@@ -180,7 +182,7 @@ def fermat_wheel_form : Prop :=
 <a id="mersenne_wheel_form"></a>
 ### `mersenne_wheel_form`
 
-**In plain words:** For an odd prime p, any prime dividing 2^p − 1 is one more than a multiple of 2p (Fermat).
+For an odd prime p, any prime dividing 2^p − 1 is one more than a multiple of 2p (Fermat).
 
 For an odd prime p, a wheel blocking 2^p - 1 leaves 1 on division by 2p (Fermat).
 
@@ -201,7 +203,7 @@ def mersenne_wheel_form : Prop :=
 <a id="euler_lagrange_block"></a>
 ### `euler_lagrange_block`
 
-**In plain words:** If p is a prime one below a multiple of 4 and 2p + 1 is also prime, then 2p + 1 divides 2^p − 1 (Euler 1750, Lagrange 1775).
+If p is a prime one below a multiple of 4 and 2p + 1 is also prime, then 2p + 1 divides 2^p − 1 (Euler 1750, Lagrange 1775).
 
 If p leaves 3 on division by 4 and 2p + 1 is prime, wheel 2p + 1 blocks 2^p - 1 (Euler 1750, Lagrange 1775).
 

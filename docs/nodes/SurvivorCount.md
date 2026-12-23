@@ -4,6 +4,8 @@
 
 **Status:** proved in Lean · **Diagram:** [Foundations: wheels, cycles and columns](../../GRAPH.md#foundations-wheels-cycles-and-columns)
 
+## Explanation
+
 The number of positions in the combined cycle that survive every wheel is the product, over the wheels, of the open positions on each one: one at the wheel of size 2 and two fewer than the wheel size elsewhere for twin primes, and the wheel size minus `w` for a general pattern.
 
 **Key step:** wheel_survivors_gen_card_eq_prod: by the Chinese Remainder Theorem a place in the combined cycle is the same as a choice of one position on each wheel, so the surviving places match the choices of one free position per wheel, and those multiply.
@@ -15,14 +17,33 @@ Published work this node rests on or relates to; each entry says how.
 - [Euler's totient function (Wikipedia)](https://en.wikipedia.org/wiki/Euler%27s_totient_function) — the product formula over the primes, the single-number case of this node's counts
 - [First Hardy-Littlewood conjecture (Wikipedia)](https://en.wikipedia.org/wiki/First_Hardy%E2%80%93Littlewood_conjecture) — the local factors of the singular series, which are this node's per-wheel open-position counts divided by the wheel size
 
+## Notation
+
+$`L`$ is the limit, and $`q`$ runs over the primes below $`L`$ (the wheels).
+
+$`M = \prod_{q < L} q`$ is the length of the combined cycle.
+
+$`T`$ is a pattern: any finite set of whole numbers $`t \ge 0`$ (the offsets).
+
+$`w_T(p) = \#\{\,t \bmod p : t \in T\,\}`$ is the number of positions $`T`$ covers on the wheel of size $`p`$.
+
 ## Claims
 
 <a id="twin_survivor_count"></a>
 ### `twin_survivor_count`
 
-**In plain words:** The number of places in the combined cycle where both a number and the number two above it survive every wheel is a product: 1 for the wheel of size 2, and (wheel − 2) for every other wheel.
+The number of places in the combined cycle where both a number and the number two above it survive every wheel is a product: 1 for the wheel of size 2, and (wheel − 2) for every other wheel.
 
 Twin-pattern survivors of the combined cycle: 1 at the wheel of size 2, two fewer than the wheel size elsewhere, multiplied.
+
+**In mathematical notation:**
+
+For every limit $`L`$:
+
+
+```math
+\begin{aligned} &\#\{\,n \bmod M : q \nmid n \text{ and } q \nmid n+2 \text{ for all } q < L\,\} \\[4pt] &\qquad = \prod_{q < L} \begin{cases} 1 & \text{if } q = 2 \\ q - 2 & \text{if } q \ne 2 \end{cases} \end{aligned}
+```
 
 ```lean
 /-- In plain words: The number of places in the combined cycle where both a number and the number
@@ -49,9 +70,18 @@ def twin_survivor_count : Prop :=
 <a id="local_survivor_count"></a>
 ### `local_survivor_count`
 
-**In plain words:** On a single prime wheel, a pattern you choose leaves free exactly (wheel size − the number of positions it covers) positions.
+On a single prime wheel, a pattern you choose leaves free exactly (wheel size − the number of positions it covers) positions.
 
 On one wheel, the wheel size minus w positions survive an offset pattern.
+
+**In mathematical notation:**
+
+For every pattern $`T`$ and every prime $`p`$:
+
+
+```math
+\#\{\,n \bmod p : p \nmid n+t \text{ for all } t \in T\,\} = p - w_T(p)
+```
 
 ```lean
 /-- In plain words: On a single prime wheel, a pattern you choose leaves free exactly (wheel size −
@@ -76,9 +106,18 @@ def local_survivor_count : Prop :=
 <a id="general_survivor_count"></a>
 ### `general_survivor_count`
 
-**In plain words:** The number of places in the combined cycle where a pattern you choose survives every wheel is the product, over the wheels, of the positions each wheel leaves free.
+The number of places in the combined cycle where a pattern you choose survives every wheel is the product, over the wheels, of the positions each wheel leaves free.
 
 Survivors of the whole cycle: the product over the active wheels of the wheel size minus w.
+
+**In mathematical notation:**
+
+For every pattern $`T`$ and every limit $`L`$:
+
+
+```math
+\begin{aligned} &\#\{\,n \bmod M : q \nmid n+t \text{ for all } q < L,\ t \in T\,\} \\[4pt] &\qquad = \prod_{q < L} \bigl(q - w_T(q)\bigr) \end{aligned}
+```
 
 ```lean
 /-- In plain words: The number of places in the combined cycle where a pattern you choose survives

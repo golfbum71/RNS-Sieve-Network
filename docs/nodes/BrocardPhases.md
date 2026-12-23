@@ -4,6 +4,8 @@
 
 **Status:** proved in Lean · **Diagram:** [Gaps between survivors and between primes](../../GRAPH.md#gaps-between-survivors-and-between-primes)
 
+## Explanation
+
 The window is the numbers strictly between a base prime's square and the next prime's square, and a slot is the base prime's square plus an offset. Proved here: a wheel hits a slot exactly when it divides its distance below the base prime, squared, plus the offset; a wheel that hits a slot makes minus the offset a square on the wheel (the Legendre symbol is 1), so a wheel leaving 3 on division by 4 never hits a slot whose offset is a square; the slot is on the 6n±1 tracks exactly when the offset leaves 0 or 4 on division by 6; and two wheels sharing a slot as its two smallest prime factors have the smaller squared times the larger below the window's top. The Step C identity writes the number of primes in the window as an exact main term minus an exact phase error, a signed sum over every set of primes up to the base prime of the remainders of the window's two ends on the set's product (Legendre's formula with each rounded-down quotient written as the number minus its remainder), and Brocard's conjecture at one base prime is then the single inequality phase error at most main term minus 4. The phase error is a sum over two to the number of primes up to the base prime terms; nothing here bounds it. With the Riemann hypothesis (AlpogeRH) and the Carneiro-Milinovich- Soundararajan bound (PrimeGapCMS), every window with an unusually large gap holds four primes, so only the windows with ordinary or small gaps remain. The same identity is also stated one 6n±1 track at a time, with wheels from 5 up: each track's slot count is exact (2 and 3 cause no rounding, since both squares leave 1 on division by 24), and each track's error has one term per set of wheels from 5 to the base prime. The arrangement is original to this project (Geoffrey Fischer, 2026-12-02); the facts are classical.
 
 **What it adds:** BrocardWindow places each mark and BrocardPrediction counts with the rounding dropped; this node keeps the rounding, so the count of primes in the window is an identity and Step C becomes one stated inequality, and it records the exact constraints the square start puts on which wheels can hit which slots.
@@ -36,7 +38,7 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="hit_rule"></a>
 ### `hit_rule`
 
-**In plain words:** A wheel q divides (q + d)² + k exactly when it divides d² + k: only the distance d past the wheel matters.
+A wheel q divides (q + d)² + k exactly when it divides d² + k: only the distance d past the wheel matters.
 
 A wheel divides the base prime's square plus an offset exactly when it divides its distance below the base prime, squared, plus the offset.
 
@@ -58,7 +60,7 @@ def hit_rule : Prop :=
 <a id="residue_condition"></a>
 ### `residue_condition`
 
-**In plain words:** If a prime wheel q divides p² + k, then minus the offset k is a square on that wheel.
+If a prime wheel q divides p² + k, then minus the offset k is a square on that wheel.
 
 A prime wheel that divides the base prime's square plus an offset makes minus the offset a square on that wheel.
 
@@ -79,7 +81,7 @@ def residue_condition : Prop :=
 <a id="residue_legendre"></a>
 ### `residue_legendre`
 
-**In plain words:** If the prime wheel q divides p² + k but not k, then the Legendre symbol of minus k at q is 1.
+If the prime wheel q divides p² + k but not k, then the Legendre symbol of minus k at q is 1.
 
 When the wheel does not divide the offset, the same condition says the Legendre symbol of minus the offset at the wheel is 1.
 
@@ -102,7 +104,7 @@ def residue_legendre : Prop :=
 <a id="two_square_slots"></a>
 ### `two_square_slots`
 
-**In plain words:** A prime wheel leaving 3 on division by 4 that divides p² + j² must divide both p and j; so it never hits a slot whose offset is a square j² unless it divides j (and p).
+A prime wheel leaving 3 on division by 4 that divides p² + j² must divide both p and j; so it never hits a slot whose offset is a square j² unless it divides j (and p).
 
 A wheel that leaves 3 on division by 4 never hits a slot whose offset is a square, unless it divides both the base prime and the square root of the offset.
 
@@ -123,7 +125,7 @@ def two_square_slots : Prop :=
 <a id="slot_classes"></a>
 ### `slot_classes`
 
-**In plain words:** For a base prime p from 5 on, the slot p² + k is on the 6n±1 tracks exactly when the offset k leaves 0 or 4 on division by 6.
+For a base prime p from 5 on, the slot p² + k is on the 6n±1 tracks exactly when the offset k leaves 0 or 4 on division by 6.
 
 For a base prime from 5 on, the slot is on the 6n±1 tracks exactly when the offset leaves 0 or 4 on division by 6.
 
@@ -146,7 +148,7 @@ def slot_classes : Prop :=
 <a id="slot_mod_24"></a>
 ### `slot_mod_24`
 
-**In plain words:** For a base prime p from 5 on, p² + k leaves the same remainder on division by 24 as k + 1 (because p² leaves 1).
+For a base prime p from 5 on, p² + k leaves the same remainder on division by 24 as k + 1 (because p² leaves 1).
 
 For a base prime from 5 on, the slot leaves the same remainder on division by 24 as the offset plus one.
 
@@ -167,7 +169,7 @@ def slot_mod_24 : Prop :=
 <a id="collision_floor"></a>
 ### `collision_floor`
 
-**In plain words:** If two wheels q₁ ≤ q₂ (both at most p) hit the same slot q₁ q₂ m above p² and below N, and every prime factor of m is at least q₁, then q₁² q₂ is below N.
+If two wheels q₁ ≤ q₂ (both at most p) hit the same slot q₁ q₂ m above p² and below N, and every prime factor of m is at least q₁, then q₁² q₂ is below N.
 
 When two wheels share a slot above the base prime's square and every prime factor of the rest is at least the smaller wheel, the smaller wheel squared times the larger is below the window's top.
 
@@ -191,7 +193,7 @@ def collision_floor : Prop :=
 <a id="step_c_identity"></a>
 ### `step_c_identity`
 
-**In plain words:** For consecutive primes p < P, the number of primes in the window between p² and P² equals exactly the main term (window length less one times the product of 1 − 1/q over primes q up to p) minus the phase error.
+For consecutive primes p < P, the number of primes in the window between p² and P² equals exactly the main term (window length less one times the product of 1 − 1/q over primes q up to p) minus the phase error.
 
 The primes in the window number exactly the main term (window length less one, times the product of one minus each reciprocal of the primes up to the base prime) minus the phase error (the signed sum, over every set of those primes, of the two ends' remainders on the set's product, over that product).
 
@@ -221,7 +223,7 @@ def step_c_identity : Prop :=
 <a id="brocard_at_iff"></a>
 ### `brocard_at_iff`
 
-**In plain words:** The window between p² and P² holds at least four primes exactly when the phase error is at most the main term minus 4.
+The window between p² and P² holds at least four primes exactly when the phase error is at most the main term minus 4.
 
 The window at one base prime holds at least four primes exactly when the phase error is at most the main term minus 4.
 
@@ -250,7 +252,7 @@ def brocard_at_iff : Prop :=
 <a id="large_gap_windows"></a>
 ### `large_gap_windows`
 
-**In plain words:** Assuming the cited Carneiro–Milinovich–Soundararajan prime gap bound (which rests on the Riemann hypothesis): a window longer than 4 × (22/25 × P × log P²) + 4 holds at least four primes.
+Assuming the cited Carneiro–Milinovich–Soundararajan prime gap bound (which rests on the Riemann hypothesis): a window longer than 4 × (22/25 × P × log P²) + 4 holds at least four primes.
 
 A window longer than four times (22/25 times the next prime times the log of its square), plus 4, holds at least four primes; given the cited Carneiro-Milinovich-Soundararajan bound and the Riemann hypothesis.
 
@@ -279,7 +281,7 @@ def large_gap_windows : Prop :=
 <a id="column_slot_count"></a>
 ### `column_slot_count`
 
-**In plain words:** For primes 5 ≤ p < P, the window has (P² − p²)/6 slots on the 6n − 1 track and one fewer on the 6n + 1 track.
+For primes 5 ≤ p < P, the window has (P² − p²)/6 slots on the 6n − 1 track and one fewer on the 6n + 1 track.
 
 The window has (next square minus base square)/6 slots on the 6n-1 track and one fewer on the 6n+1 track.
 
@@ -306,7 +308,7 @@ def column_slot_count : Prop :=
 <a id="empty_set_hits"></a>
 ### `empty_set_hits`
 
-**In plain words:** Every track slot in the window is counted by the divisor 1, so the empty set's term in the track error is zero.
+Every track slot in the window is counted by the divisor 1, so the empty set's term in the track error is zero.
 
 Every track slot in the window is covered by 1, so the empty set's term in the track error is zero.
 
@@ -331,7 +333,7 @@ def empty_set_hits : Prop :=
 <a id="window_two_columns"></a>
 ### `window_two_columns`
 
-**In plain words:** The window's primes are its primes on the 6n + 1 track plus its primes on the 6n − 1 track.
+The window's primes are its primes on the 6n + 1 track plus its primes on the 6n − 1 track.
 
 The window's primes are its 6n+1 primes plus its 6n-1 primes.
 
@@ -357,7 +359,7 @@ def window_two_columns : Prop :=
 <a id="column_step_c"></a>
 ### `column_step_c`
 
-**In plain words:** For primes 5 ≤ p < P, the primes on one track in the window number exactly the track's slots times the product of 1 − 1/q over the wheels q from 5 to p, minus the track error.
+For primes 5 ≤ p < P, the primes on one track in the window number exactly the track's slots times the product of 1 − 1/q over the wheels q from 5 to p, minus the track error.
 
 The primes on one track number exactly the track's slots times the product of one minus each reciprocal of the wheels from 5 to the base prime, minus the track error (the signed sum, over every set of those wheels, of the slots over the set's product less the slots the product covers).
 
@@ -387,7 +389,7 @@ def column_step_c : Prop :=
 <a id="brocard_at_iff_columns"></a>
 ### `brocard_at_iff_columns`
 
-**In plain words:** The window holds at least four primes exactly when the two track errors together are at most the two track main terms together minus 4.
+The window holds at least four primes exactly when the two track errors together are at most the two track main terms together minus 4.
 
 The window holds at least four primes exactly when the two track errors together are at most the two track main terms together minus 4.
 

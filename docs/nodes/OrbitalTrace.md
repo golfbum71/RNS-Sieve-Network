@@ -4,6 +4,8 @@
 
 **Status:** proved in Lean · **Diagram:** [Survivor shares and analytic inputs](../../GRAPH.md#survivor-shares-and-analytic-inputs)
 
+## Explanation
+
 Scaling by a number above 1 (for a prime wheel, the prime) turns the positive numbers into a loop whose length is that number's logarithm. A test function acts on the loop by multiplicative convolution; its trace is the sum of its eigenvalues, the Mellin transform of the test function at the evenly spaced points 2πi m over the length of the loop, the same points as the zeros of the wheel's Euler factor. Poisson summation turns that sum into the length of the loop times the sum of the test function at every power of the scaling number. So a test function that vanishes outside the open interval from 1 to the scaling number has trace zero: no power lies strictly between. For a prime wheel, a test function that lives below the prime's own scale never sees that wheel. This is the toy example of §1.2.8 of Masullo's preprint, the model for why all but finitely many of his orbital traces vanish; Poisson summation is classical and comes from Mathlib.
 
 **What it adds:** EulerFactorZeros describes the zeros of one wheel's Euler factor; this node uses them as the eigenvalue points of a trace and shows the trace sees only the powers of the wheel's prime.
@@ -29,7 +31,7 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="orbital_trace_poisson"></a>
 ### `orbital_trace_poisson`
 
-**In plain words:** For a scaling number above 1 and a smooth test function, adding up its Fourier transform at evenly spaced points (spacing one over the log of the scaling number) gives the log of the scaling number times the sum of the test function at every whole power of the scaling number (Poisson summation on one wheel's loop).
+For a scaling number above 1 and a smooth test function, adding up its Fourier transform at evenly spaced points (spacing one over the log of the scaling number) gives the log of the scaling number times the sum of the test function at every whole power of the scaling number (Poisson summation on one wheel's loop).
 
 For a scaling number above 1 and a test function whose logarithmic form is a Schwartz function, the sum of its Fourier transform at the whole numbers divided by the loop's length equals the loop's length times the sum of the test function at every power of the scaling number.
 
@@ -57,7 +59,7 @@ def orbital_trace_poisson : Prop :=
 <a id="orbital_trace_vanishes"></a>
 ### `orbital_trace_vanishes`
 
-**In plain words:** If the test function is also zero outside the stretch from 1 to the scaling number, that sum of Fourier values is exactly zero.
+If the test function is also zero outside the stretch from 1 to the scaling number, that sum of Fourier values is exactly zero.
 
 If the test function also vanishes outside the open interval from 1 to the scaling number, the sum of the eigenvalues is zero.
 

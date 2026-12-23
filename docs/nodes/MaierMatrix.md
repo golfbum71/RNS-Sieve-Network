@@ -4,6 +4,8 @@
 
 **Status:** cited from a published paper; not proved in Lean · **Diagram:** [How survivors spread across the cycle](../../GRAPH.md#how-survivors-spread-across-the-cycle)
 
+## Explanation
+
 Maier's matrix: rows are windows of length (log x) to a power A, columns are the positions coprime to a product P of wheels from a middle range. Counting primes by rows and by columns must agree, but the number of columns differs from the length times the share of P by a factor that oscillates (the Buchstab function minus e to minus Euler's constant). So some windows hold noticeably more primes than average and some fewer. The column count is finite and wheel-native; the prime counts in progressions modulo P are cited. As proved, differs from the plan: the double count is proved, plus an added claim, maier_row_count: from the first row on, a row's prime entries are exactly the primes of its window. Maier's theorem itself (maier_irregularity) is cited from Maier 1985, not proved, as planned. The oscillation of the column count (Buchstab's identity for the wheels of a middle range, Soundararajan's Exercise 11) is not stated, so the planned arrows from SpreadBounds and BuchstabIdentity are not drawn.
 
 **What it adds:** UniformSubdivision and SpreadBounds compare survivor counts with their share over whole cycles; this node sets up Maier's matrix, where that comparison in short windows decides whether windows hold too many or too few primes.
@@ -28,7 +30,7 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="maier_column_identity"></a>
 ### `maier_column_identity`
 
-**In plain words:** In Maier's table of numbers, counting the primes row by row gives the same total as counting them column by column.
+In Maier's table of numbers, counting the primes row by row gives the same total as counting them column by column.
 
 The prime entries of Maier's matrix counted by rows equal those counted by columns.
 
@@ -57,7 +59,7 @@ def maier_column_identity : Prop :=
 <a id="maier_row_count"></a>
 ### `maier_row_count`
 
-**In plain words:** In any row from the first on, the primes in the row are exactly all the primes in that row's window, because the sieved-out positions are multiples of a small prime and so cannot be prime there.
+In any row from the first on, the primes in the row are exactly all the primes in that row's window, because the sieved-out positions are multiples of a small prime and so cannot be prime there.
 
 From the first row on, a row's prime entries are exactly the primes of its window.
 
@@ -86,7 +88,7 @@ def maier_row_count : Prop :=
 <a id="maier_irregularity"></a>
 ### `maier_irregularity`
 
-**In plain words:** For any window length a little bigger than the log of the starting point, there are windows holding noticeably more primes than expected and windows holding noticeably fewer, infinitely often (cited).
+For any window length a little bigger than the log of the starting point, there are windows holding noticeably more primes than expected and windows holding noticeably fewer, infinitely often (cited).
 
 Windows of length a power above 1 of log x hold infinitely often noticeably more, and infinitely often noticeably fewer, primes than their length over log x (cited).
 

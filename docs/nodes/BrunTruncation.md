@@ -4,6 +4,8 @@
 
 **Status:** proved in Lean · **Diagram:** [Sieve methods: Brun, Hooley, Selberg](../../GRAPH.md#sieve-methods-brun-hooley-selberg)
 
+## Explanation
+
 With shares between zero and one, inclusion-exclusion for the product of one minus each share, stopped after the sets of at most some number of wheels, overestimates at an even stopping point and underestimates at an odd one, by at most the sum over sets of one more wheel of the product of their shares; that sum is at most the total share to that power over its factorial.
 
 **What it adds:** BrunPureSieve stops inclusion-exclusion early for counts; this node does the same for the product of one minus each wheel's share, with the size of the error, stage 3 of Brun's theorem.
@@ -21,7 +23,7 @@ Published work this node rests on or relates to; each entry says how.
 <a id="truncation_error"></a>
 ### `truncation_error`
 
-**In plain words:** Stopping the expansion of the product of (1 − share) after a fixed number of wheels makes an error with a known sign, no bigger than the next term (the sum over sets of one more wheel of the product of their shares).
+Stopping the expansion of the product of (1 − share) after a fixed number of wheels makes an error with a known sign, no bigger than the next term (the sum over sets of one more wheel of the product of their shares).
 
 The signed error of stopping early lies between zero and the sum over the sets of one more wheel of the product of their shares.
 
@@ -52,7 +54,7 @@ def truncation_error : Prop :=
 <a id="esymm_power_bound"></a>
 ### `esymm_power_bound`
 
-**In plain words:** The sum over all sets of k wheels of the product of their shares is at most the total share raised to the k-th power, divided by k factorial.
+The sum over all sets of k wheels of the product of their shares is at most the total share raised to the k-th power, divided by k factorial.
 
 The sum over the sets of k wheels of the product of their shares is at most the total share to the k over k factorial.
 

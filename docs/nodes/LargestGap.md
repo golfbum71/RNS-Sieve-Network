@@ -4,6 +4,8 @@
 
 **Status:** proved in Lean · **Diagram:** [How survivors spread across the cycle](../../GRAPH.md#how-survivors-spread-across-the-cycle)
 
+## Explanation
+
 For prime wheels, the survivors up to a point and their proportional share (the point times the share of survivors in one cycle) drift apart and back: between whole numbers the gap falls at the share's rate, and at a survivor it jumps up by one. Adding one new prime wheel at most doubles the largest gap, minus one over the new prime (Codecà and Nair 1998, Theorem 1(i)). The gap bound is stated at the whole numbers, at the top of each jump and just before the next whole number, which is the same as a bound at every real point. Proof: by Meissel's identity the new gap at a point is the old gap there minus the old gap at the point divided by the new prime; comparing with the first survivor above, or the last one below, that point divided by the new prime gives two bounds, and one of them always reaches the claimed one. As proved, differs from the plan: the bound is proved in this discrete form directly, with no supremum over real fractions; the exact mean-square formula (mean_square_gap, their Theorem 3(i)) needs integration of sawtooth products and stays planned.
 
 **What it adds:** Turns UniformSubdivision's one-wheel-removed count into a bound on how far the survivor count can stray from its share as wheels are added.
@@ -27,7 +29,7 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="largest_gap_add_wheel"></a>
 ### `largest_gap_add_wheel`
 
-**In plain words:** If, for some set of prime wheels, the survivor count up to every point stays within D of its proportional share, then after adding one more prime wheel p it stays within 2D − 1/p.
+If, for some set of prime wheels, the survivor count up to every point stays within D of its proportional share, then after adding one more prime wheel p it stays within 2D − 1/p.
 
 If the gap between the survivor count of some prime wheels and its share stays within a bound, then with one more prime wheel it stays within twice the bound minus one over the new prime.
 

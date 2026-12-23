@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FundamentalLemma — the survivor count matches its share while the wheels stay small · RNS Sieve Network</title>
 <script>try { var t = localStorage.getItem("rns-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<link rel="stylesheet" href="../katex/katex.min.css">
 <style>
 /* Shared colours for docs/index.html and docs/nodes/*.html.
    Dark is the default; the page's switch sets data-theme="light". */
@@ -76,6 +77,10 @@ pre { background: var(--code); border: 1px solid var(--line2); border-radius: 6p
   overflow-x: auto; font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; margin: 10px 0 0; }
 code { font: 13px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 .openc { background: var(--open-f); border-radius: 4px; padding: 0 5px; }
+.math p { margin: 6px 0; }
+.math.formula { background: var(--bg); border: 1px solid var(--line2); border-radius: 6px;
+  padding: 6px 12px; margin: 10px 0; }
+.math .katex-display { margin: 10px 0; overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
 .muted { color: var(--ink2); }
 ul { padding-left: 20px; } li { margin: 5px 0; }
 
@@ -90,7 +95,7 @@ ul { padding-left: 20px; } li { margin: 5px 0; }
   <a href="https://github.com/golfbum71/RNS-Sieve-Network">Repository</a>
 </header>
 <main>
-<h1>FundamentalLemma</h1><div class="title">the survivor count matches its share while the wheels stay small</div><span class="chip k-new"><svg width="14" height="14"><circle cx="7" cy="7" r="5"/></svg>Planned: new work, not yet proved</span><span class="chip">ring 3</span><span class="chip">Sieve methods: Brun, Hooley, Selberg</span><p>If the largest wheel is the level of distribution to the power one over a large number s, the survivors of any pattern equal the total times the survivor share, up to a relative error of e to minus s log s, plus remainders. This is why exact wheel shares predict counts for small wheels and fail at the square root. The fundamental lemma of sieve theory, Ford Theorem 3.6.</p><h2>Rests on</h2><a class="nodelink" href="BrunHooley.html">BrunHooley</a><h2>Used by</h2><a class="nodelink" href="PetiteSieve.html">PetiteSieve</a><h2>Published sources</h2><ul><li><a href="https://mail.ford126.web.illinois.edu/sieve2023.pdf">K. Ford, Sieve Methods Lecture Notes, Spring 2023</a> <span class=muted>— Theorem 3.6</span></li><li><a href="https://terrytao.wordpress.com/2015/01/21/254a-notes-4-some-sieve-theory/">T. Tao, 254A Notes 4: Some sieve theory (2015)</a> <span class=muted>— an alternative account</span></li></ul><h2>Related nodes</h2><p class="muted">Connected in content but not by an arrow; each entry says how.</p><ul><li><a class="nodelink" href="CeilingOvershoot.html">CeilingOvershoot</a> the failure at the square root that the lemma&#x27;s range excludes</li><li><a class="nodelink" href="ShareAsymptotics.html">ShareAsymptotics</a> the shares it compares with</li></ul><h2>Planned claims</h2><p><code>fundamental_lemma</code></p><h2>Plan</h2><p>Upper and lower Brun-Hooley sieves with ranges theta^j and stopping points growing with s, as in Ford&#x27;s proof.</p><h2>Files</h2><ul><li><a href="https://github.com/golfbum71/RNS-Sieve-Network/blob/main/RNSNetwork/Nodes/FundamentalLemma/formalization.yaml">formalization.yaml ↗</a></li><li><a href="https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/FundamentalLemma.md">This page on GitHub ↗</a></li></ul>
+<h1>FundamentalLemma</h1><div class="title">the survivor count matches its share while the wheels stay small</div><span class="chip k-new"><svg width="14" height="14"><circle cx="7" cy="7" r="5"/></svg>Planned: new work, not yet proved</span><span class="chip">ring 3</span><span class="chip">Sieve methods: Brun, Hooley, Selberg</span><h2>Explanation</h2><p>If the largest wheel is the level of distribution to the power one over a large number s, the survivors of any pattern equal the total times the survivor share, up to a relative error of e to minus s log s, plus remainders. This is why exact wheel shares predict counts for small wheels and fail at the square root. The fundamental lemma of sieve theory, Ford Theorem 3.6.</p><h2>Rests on</h2><a class="nodelink" href="BrunHooley.html">BrunHooley</a><h2>Used by</h2><a class="nodelink" href="PetiteSieve.html">PetiteSieve</a><h2>Published sources</h2><ul><li><a href="https://mail.ford126.web.illinois.edu/sieve2023.pdf">K. Ford, Sieve Methods Lecture Notes, Spring 2023</a> <span class=muted>— Theorem 3.6</span></li><li><a href="https://terrytao.wordpress.com/2015/01/21/254a-notes-4-some-sieve-theory/">T. Tao, 254A Notes 4: Some sieve theory (2015)</a> <span class=muted>— an alternative account</span></li></ul><h2>Related nodes</h2><p class="muted">Connected in content but not by an arrow; each entry says how.</p><ul><li><a class="nodelink" href="CeilingOvershoot.html">CeilingOvershoot</a> the failure at the square root that the lemma&#x27;s range excludes</li><li><a class="nodelink" href="ShareAsymptotics.html">ShareAsymptotics</a> the shares it compares with</li></ul><h2>Planned claims</h2><p><code>fundamental_lemma</code></p><h2>Plan</h2><p>Upper and lower Brun-Hooley sieves with ranges theta^j and stopping points growing with s, as in Ford&#x27;s proof.</p><h2>Files</h2><ul><li><a href="https://github.com/golfbum71/RNS-Sieve-Network/blob/main/RNSNetwork/Nodes/FundamentalLemma/formalization.yaml">formalization.yaml ↗</a></li><li><a href="https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/FundamentalLemma.md">This page on GitHub ↗</a></li></ul>
 </main>
 <script>(function () {
   var b = document.getElementById("theme"), d = document.documentElement;
@@ -102,5 +107,10 @@ ul { padding-left: 20px; } li { margin: 5px 0; }
   });
   label();
 })();</script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/auto-render.min.js"></script>
+<script>if (window.renderMathInElement) document.querySelectorAll(".math").forEach(el =>
+  renderMathInElement(el, {throwOnError: false, delimiters: [
+    {left: "$$", right: "$$", display: true}, {left: "$", right: "$", display: false}]}));</script>
 </body>
 </html>

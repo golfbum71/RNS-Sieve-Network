@@ -4,6 +4,8 @@
 
 **Status:** proved in Lean · **Diagram:** [Gaps between survivors and between primes](../../GRAPH.md#gaps-between-survivors-and-between-primes)
 
+## Explanation
+
 For primes from 5 on, the distance from the smaller prime's square to the larger prime's square is a multiple of 24, because each square is one more than a multiple of 24 (UnitSquares24). For primes from 3 on, that distance is at least four times the smaller prime plus 4, because the larger prime is at least the smaller plus 2. For consecutive primes this is the length of the window of Brocard's conjecture. Elementary; the 24 is the point of Geo's mod-24 thread on Brocard windows. It says nothing yet about how the wheels block the window.
 
 **What it adds:** BrocardWindow gives where each wheel's marks fall inside the window; this node gives the window's own length: a multiple of 24 and at least four times the base prime plus 4.
@@ -30,7 +32,7 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="window_length_mod_24"></a>
 ### `window_length_mod_24`
 
-**In plain words:** For any two primes from 5 on, the gap between their squares is a multiple of 24.
+For any two primes from 5 on, the gap between their squares is a multiple of 24.
 
 For primes from 5 on, the larger square minus the smaller square is divisible by 24.
 
@@ -50,7 +52,7 @@ def window_length_mod_24 : Prop :=
 <a id="window_length_lower"></a>
 ### `window_length_lower`
 
-**In plain words:** For any two primes from 3 on, the gap between their squares is at least four times the smaller prime plus 4.
+For any two primes from 3 on, the gap between their squares is at least four times the smaller prime plus 4.
 
 For primes from 3 on, the larger square minus the smaller square is at least four times the smaller prime plus 4.
 

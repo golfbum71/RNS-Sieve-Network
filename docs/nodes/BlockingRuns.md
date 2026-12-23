@@ -4,6 +4,8 @@
 
 **Status:** proved in Lean · **Diagram:** [Gaps between survivors and between primes](../../GRAPH.md#gaps-between-survivors-and-between-primes)
 
+## Explanation
+
 A setting of the wheels (one blocked position per wheel) is a shift of the ordinary sieve, by the Chinese Remainder Theorem; so a run of consecutive numbers can be blocked by some setting exactly when some gap between consecutive survivors is at least one longer. The longest blocked run is one less than the largest survivor gap (Jacobsthal's function of the cycle length). With JacobsthalQuadratic, such runs are at most a constant times the square of the number of wheels. Checked numerically beforehand for the wheels below 14 over every setting.
 
 **Key step:** blocked_run_is_shift_step: by the Chinese Remainder Theorem there is a single shift x that moves every wheel's chosen position to 0, so the blocked stretch, shifted by x, is a stretch of multiples of the wheels.
@@ -25,7 +27,7 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="blocked_run_is_shift"></a>
 ### `blocked_run_is_shift`
 
-**In plain words:** Any stretch of numbers that some choice of one blocked position per wheel covers completely also shows up, shifted, as a stretch of ordinary numbers each divisible by one of the wheels.
+Any stretch of numbers that some choice of one blocked position per wheel covers completely also shows up, shifted, as a stretch of ordinary numbers each divisible by one of the wheels.
 
 A run blocked by any setting of the wheels reappears, shifted, as a run of numbers each divisible by some wheel.
 
@@ -56,7 +58,7 @@ def blocked_run_is_shift : Prop :=
 <a id="longest_blocked_run_eq_max_gap_sub_one"></a>
 ### `longest_blocked_run_eq_max_gap_sub_one`
 
-**In plain words:** Some choice of blocked positions covers a stretch of a given length exactly when some gap between consecutive survivors is at least one longer than that stretch.
+Some choice of blocked positions covers a stretch of a given length exactly when some gap between consecutive survivors is at least one longer than that stretch.
 
 Some setting blocks a run of a given length exactly when some gap between consecutive survivors is at least one longer.
 

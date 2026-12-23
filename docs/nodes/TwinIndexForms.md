@@ -4,6 +4,8 @@
 
 **Status:** proved in Lean · **Diagram:** [Foundations: wheels, cycles and columns](../../GRAPH.md#foundations-wheels-cycles-and-columns)
 
+## Explanation
+
 Writing numbers on a cycle as a turn count and a balanced remainder, a product carries in its turn count: (x a + a1)(x b + b1) = x (x a b + a b1 + b a1) + a1 b1. With the cycle of 6 and remainders plus or minus 1 this says exactly where a product of two 6n±1 numbers lands, so the index m of the pair 6m - 1, 6m + 1 is a twin index exactly when m is of none of the forms 6xy + x + y, 6xy - x - y, 6xy + x - y (x, y at least 1), and the twin prime conjecture is equivalent to infinitely many indices avoiding all three. The characterization is Jon Perry's (OEIS A002822, 2002), rediscovered by F. Balestrieri (2011), whose Theorem 1.1 is the equivalence proved here. The balanced-remainder multiplication rule is a standard identity, found independently by Geoffrey Fischer in building the 6n±1 framework; reading it as the index doing the carrying is this network's. The equivalence restates the conjecture; it does not prove it.
 
 **What it adds:** ColumnStructure shows each column product lands in a column; this node names the index it lands at and turns that into an exact test for twin indices.
@@ -32,7 +34,7 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="balanced_product"></a>
 ### `balanced_product`
 
-**In plain words:** Multiplying two numbers each written as (turns × cycle + remainder) gives turns x a b + a b1 + b a1 and remainder a1 b1, for any cycle length.
+Multiplying two numbers each written as (turns × cycle + remainder) gives turns x a b + a b1 + b a1 and remainder a1 b1, for any cycle length.
 
 For any cycle length, the product's turn count is x a b + a b1 + b a1 and its remainder a1 b1.
 
@@ -55,7 +57,7 @@ def balanced_product : Prop :=
 <a id="twin_index_iff"></a>
 ### `twin_index_iff`
 
-**In plain words:** For any position m from 1 on, the numbers 6m − 1 and 6m + 1 are both prime exactly when m cannot be written as 6xy + x + y, 6xy − x − y or 6xy + x − y with x and y at least 1.
+For any position m from 1 on, the numbers 6m − 1 and 6m + 1 are both prime exactly when m cannot be written as 6xy + x + y, 6xy − x − y or 6xy + x − y with x and y at least 1.
 
 For m from 1 on, 6m - 1 and 6m + 1 are both prime exactly when m is of none of the forms 6xy + x + y, 6xy - x - y, 6xy + x - y.
 
@@ -81,7 +83,7 @@ def twin_index_iff : Prop :=
 <a id="twin_conjecture_iff"></a>
 ### `twin_conjecture_iff`
 
-**In plain words:** There are infinitely many twin primes exactly when infinitely many positions m avoid all three of those forms (Balestrieri, Theorem 1.1).
+There are infinitely many twin primes exactly when infinitely many positions m avoid all three of those forms (Balestrieri, Theorem 1.1).
 
 The twin prime conjecture holds exactly when infinitely many indices avoid all three forms (Balestrieri, Theorem 1.1).
 

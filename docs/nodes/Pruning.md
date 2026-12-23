@@ -4,6 +4,8 @@
 
 **Status:** proved in Lean · **Diagram:** [Foundations: wheels, cycles and columns](../../GRAPH.md#foundations-wheels-cycles-and-columns)
 
+## Explanation
+
 Once the Lagrange–Waring condition is met, the number of starting positions left to test for an evenly spaced prime run is an exact product over the wheels: one fewer than the wheel size where the wheel divides the spacing, and the run length fewer elsewhere.
 
 **Key step:** w_ap_offsets_of_gt_not_dvd: on a wheel bigger than the run that does not divide the spacing, the run's terms all land on different positions, so it covers exactly as many positions as it has terms.
@@ -26,7 +28,7 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="valid_starting_residues_card_formula"></a>
 ### `valid_starting_residues_card_formula`
 
-**In plain words:** Once every prime up to the run's length divides the spacing, the number of starting positions worth testing for an evenly spaced run of primes is a product over the wheels: wheel − 1 for wheels that divide the spacing, wheel − (run length) for the others.
+Once every prime up to the run's length divides the spacing, the number of starting positions worth testing for an evenly spaced run of primes is a product over the wheels: wheel − 1 for wheels that divide the spacing, wheel − (run length) for the others.
 
 Once the Lagrange-Waring condition holds, the starting positions worth testing number exactly a product over the wheels.
 

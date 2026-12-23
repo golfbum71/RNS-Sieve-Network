@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pruning — which starting positions are worth testing · RNS Sieve Network</title>
 <script>try { var t = localStorage.getItem("rns-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<link rel="stylesheet" href="../katex/katex.min.css">
 <style>
 /* Shared colours for docs/index.html and docs/nodes/*.html.
    Dark is the default; the page's switch sets data-theme="light". */
@@ -76,6 +77,10 @@ pre { background: var(--code); border: 1px solid var(--line2); border-radius: 6p
   overflow-x: auto; font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; margin: 10px 0 0; }
 code { font: 13px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 .openc { background: var(--open-f); border-radius: 4px; padding: 0 5px; }
+.math p { margin: 6px 0; }
+.math.formula { background: var(--bg); border: 1px solid var(--line2); border-radius: 6px;
+  padding: 6px 12px; margin: 10px 0; }
+.math .katex-display { margin: 10px 0; overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
 .muted { color: var(--ink2); }
 ul { padding-left: 20px; } li { margin: 5px 0; }
 
@@ -90,7 +95,7 @@ ul { padding-left: 20px; } li { margin: 5px 0; }
   <a href="https://github.com/golfbum71/RNS-Sieve-Network">Repository</a>
 </header>
 <main>
-<h1>Pruning</h1><div class="title">which starting positions are worth testing</div><span class="chip k-verified"><svg width="14" height="14"><circle cx="7" cy="7" r="5"/></svg>Proved in Lean</span><span class="chip">ring 3</span><span class="chip">Foundations: wheels, cycles and columns</span><p>Once the Lagrange–Waring condition is met, the number of starting positions left to test for an evenly spaced prime run is an exact product over the wheels: one fewer than the wheel size where the wheel divides the spacing, and the run length fewer elsewhere.</p><p><b>Key step:</b> w_ap_offsets_of_gt_not_dvd: on a wheel bigger than the run that does not divide the spacing, the run&#x27;s terms all land on different positions, so it covers exactly as many positions as it has terms.</p><h2>Rests on</h2><a class="nodelink" href="SurvivorCount.html">SurvivorCount</a><h2>Used by</h2><p class="muted">No node yet.</p><h2>Published sources</h2><ul><li><a href="https://www.proofwiki.org/wiki/Divisibility_of_Common_Difference_of_Arithmetic_Sequence_of_Primes">Divisibility of Common Difference of Arithmetic Sequence of Primes (ProofWiki)</a> <span class=muted>— the condition this node starts from, classical</span></li></ul><h2>Related nodes</h2><p class="muted">Connected in content but not by an arrow; each entry says how.</p><ul><li><a class="nodelink" href="Admissibility.html">Admissibility</a> the Lagrange–Waring condition this node assumes is exactly admissibility of the run&#x27;s offset pattern (ap_offsets_admissible_iff)</li><li><a class="nodelink" href="ShieldCertificates.html">ShieldCertificates</a> ShieldCertificates forces the Lagrange–Waring condition on real prime runs, and its forward and backward certificates prove that a run found among these starting positions is prime</li></ul><h2>Claims (1)</h2><div class="claim" id="valid_starting_residues_card_formula"><div class="cid">valid_starting_residues_card_formula</div><div class="cst">proved in Lean</div><div><b>In plain words:</b> Once every prime up to the run&#x27;s length divides the spacing, the number of starting positions worth testing for an evenly spaced run of primes is a product over the wheels: wheel − 1 for wheels that divide the spacing, wheel − (run length) for the others.</div><div>Once the Lagrange-Waring condition holds, the starting positions worth testing number exactly a product over the wheels.</div><pre><code>/-- In plain words: Once every prime up to the run&#x27;s length divides the spacing, the number of
+<h1>Pruning</h1><div class="title">which starting positions are worth testing</div><span class="chip k-verified"><svg width="14" height="14"><circle cx="7" cy="7" r="5"/></svg>Proved in Lean</span><span class="chip">ring 3</span><span class="chip">Foundations: wheels, cycles and columns</span><h2>Explanation</h2><p>Once the Lagrange–Waring condition is met, the number of starting positions left to test for an evenly spaced prime run is an exact product over the wheels: one fewer than the wheel size where the wheel divides the spacing, and the run length fewer elsewhere.</p><p><b>Key step:</b> w_ap_offsets_of_gt_not_dvd: on a wheel bigger than the run that does not divide the spacing, the run&#x27;s terms all land on different positions, so it covers exactly as many positions as it has terms.</p><h2>Rests on</h2><a class="nodelink" href="SurvivorCount.html">SurvivorCount</a><h2>Used by</h2><p class="muted">No node yet.</p><h2>Published sources</h2><ul><li><a href="https://www.proofwiki.org/wiki/Divisibility_of_Common_Difference_of_Arithmetic_Sequence_of_Primes">Divisibility of Common Difference of Arithmetic Sequence of Primes (ProofWiki)</a> <span class=muted>— the condition this node starts from, classical</span></li></ul><h2>Related nodes</h2><p class="muted">Connected in content but not by an arrow; each entry says how.</p><ul><li><a class="nodelink" href="Admissibility.html">Admissibility</a> the Lagrange–Waring condition this node assumes is exactly admissibility of the run&#x27;s offset pattern (ap_offsets_admissible_iff)</li><li><a class="nodelink" href="ShieldCertificates.html">ShieldCertificates</a> ShieldCertificates forces the Lagrange–Waring condition on real prime runs, and its forward and backward certificates prove that a run found among these starting positions is prime</li></ul><h2>Claims (1)</h2><div class="claim" id="valid_starting_residues_card_formula"><div class="cid">valid_starting_residues_card_formula</div><div class="cst">proved in Lean</div><p>Once every prime up to the run&#x27;s length divides the spacing, the number of starting positions worth testing for an evenly spaced run of primes is a product over the wheels: wheel − 1 for wheels that divide the spacing, wheel − (run length) for the others.</p><div>Once the Lagrange-Waring condition holds, the starting positions worth testing number exactly a product over the wheels.</div><pre><code>/-- In plain words: Once every prime up to the run&#x27;s length divides the spacing, the number of
 starting positions worth testing for an evenly spaced run of primes is a product over the
 wheels: wheel − 1 for wheels that divide the spacing, wheel − (run length) for the others.
 
@@ -114,5 +119,10 @@ def valid_starting_residues_card_formula : Prop :=
   });
   label();
 })();</script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/auto-render.min.js"></script>
+<script>if (window.renderMathInElement) document.querySelectorAll(".math").forEach(el =>
+  renderMathInElement(el, {throwOnError: false, delimiters: [
+    {left: "$$", right: "$$", display: true}, {left: "$", right: "$", display: false}]}));</script>
 </body>
 </html>

@@ -4,6 +4,8 @@
 
 **Status:** proved in Lean · **Diagram:** [Foundations: wheels, cycles and columns](../../GRAPH.md#foundations-wheels-cycles-and-columns)
 
+## Explanation
+
 Every prime above 3 leaves remainder 1 or 5 on division by 6.
 
 **Key step:** A prime above 3 is divisible by neither 2 nor 3, and the only remainders on division by 6 that avoid both are 1 and 5.
@@ -19,9 +21,21 @@ Published work this node rests on or relates to; each entry says how.
 <a id="prime_gt_three_is_candidate"></a>
 ### `prime_gt_three_is_candidate`
 
-**In plain words:** Every prime bigger than 3 sits one step away from a multiple of 6, either one above it or one below it.
+Every prime bigger than 3 sits one step away from a multiple of 6, either one above it or one below it.
 
 Every prime above 3 leaves remainder 1 or 5 on division by 6.
+
+**In mathematical notation:**
+
+For every prime $`p > 3`$:
+
+
+```math
+p \equiv 1 \ \text{ or } \ p \equiv 5 \pmod 6
+```
+
+
+Equivalently, $`p = 6n \pm 1`$ for some whole number $`n \ge 1`$.
 
 ```lean
 /-- In plain words: Every prime bigger than 3 sits one step away from a multiple of 6, either one

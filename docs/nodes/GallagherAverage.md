@@ -4,6 +4,8 @@
 
 **Status:** cited from a published paper; not proved in Lean · **Diagram:** [Patterns, admissibility and the Hardy-Littlewood constants](../../GRAPH.md#patterns-admissibility-and-the-hardy-littlewood-constants)
 
+## Explanation
+
 Averaged over all patterns of k distinct offsets from 1 to h, the Hardy-Littlewood constant (the product of every wheel's correction factor) tends to 1 as h grows, so on average the wheels block as if independently. Gallagher's theorem, cited.
 
 **Key step:** Cited from Gallagher; recorded as a statement with its source, not proved in Lean here.
@@ -26,7 +28,7 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="singular_series_average_one"></a>
 ### `singular_series_average_one`
 
-**In plain words:** For any fixed number of offsets, the Hardy-Littlewood constant averaged over all offset sets from 1 to h gets closer and closer to 1 as h grows (cited).
+For any fixed number of offsets, the Hardy-Littlewood constant averaged over all offset sets from 1 to h gets closer and closer to 1 as h grows (cited).
 
 For each number of offsets, the average Hardy-Littlewood constant over offset sets from 1 to h tends to 1 as h grows (cited).
 

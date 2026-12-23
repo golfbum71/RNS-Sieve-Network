@@ -4,6 +4,8 @@
 
 **Status:** proved in Lean · **Diagram:** [Patterns, admissibility and the Hardy-Littlewood constants](../../GRAPH.md#patterns-admissibility-and-the-hardy-littlewood-constants)
 
+## Explanation
+
 For the twin pattern, the constant built from the wheels equals the textbook value: 2 times the product, over odd primes, of one minus one over (the prime minus one) squared.
 
 **Key step:** singular_series_factor_odd_eq_classical: on every odd wheel the twin pattern covers 2 positions, so the wheel's factor is exactly 1 − 1/(p − 1)²; the wheel 2 contributes the factor 2, which is pulled out of the infinite product.
@@ -20,7 +22,7 @@ Published work this node rests on or relates to; each entry says how.
 <a id="twin_prime_constant_eq_classical"></a>
 ### `twin_prime_constant_eq_classical`
 
-**In plain words:** The twin-prime constant built from the wheels (2 times the product over the odd wheels of the share each leaves the twin pattern, compared with random numbers) equals the classical twin-prime constant, 2 times the product of (1 − 1/(p − 1)²).
+The twin-prime constant built from the wheels (2 times the product over the odd wheels of the share each leaves the twin pattern, compared with random numbers) equals the classical twin-prime constant, 2 times the product of (1 − 1/(p − 1)²).
 
 The wheel-built constant of the twin pattern equals the classical twin-prime constant.
 

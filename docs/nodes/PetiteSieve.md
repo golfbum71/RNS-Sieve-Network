@@ -4,6 +4,8 @@
 
 **Status:** planned: new, not yet proved · **Diagram:** [Sieve methods: Brun, Hooley, Selberg](../../GRAPH.md#sieve-methods-brun-hooley-selberg)
 
+## Explanation
+
 When each wheel blocks only a small share on average, the survivor count is asymptotic to the total times the share, even with the wheels up to a fixed power of the range. Proved from Buchstab's identity and the fundamental lemma. Ford Theorem 3.9.
 
 ## Published sources

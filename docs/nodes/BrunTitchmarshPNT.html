@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BrunTitchmarshPNT — primes in a short window (PNT+) · RNS Sieve Network</title>
 <script>try { var t = localStorage.getItem("rns-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<link rel="stylesheet" href="../katex/katex.min.css">
 <style>
 /* Shared colours for docs/index.html and docs/nodes/*.html.
    Dark is the default; the page's switch sets data-theme="light". */
@@ -76,6 +77,10 @@ pre { background: var(--code); border: 1px solid var(--line2); border-radius: 6p
   overflow-x: auto; font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; margin: 10px 0 0; }
 code { font: 13px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 .openc { background: var(--open-f); border-radius: 4px; padding: 0 5px; }
+.math p { margin: 6px 0; }
+.math.formula { background: var(--bg); border: 1px solid var(--line2); border-radius: 6px;
+  padding: 6px 12px; margin: 10px 0; }
+.math .katex-display { margin: 10px 0; overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
 .muted { color: var(--ink2); }
 ul { padding-left: 20px; } li { margin: 5px 0; }
 
@@ -90,7 +95,7 @@ ul { padding-left: 20px; } li { margin: 5px 0; }
   <a href="https://github.com/golfbum71/RNS-Sieve-Network">Repository</a>
 </header>
 <main>
-<h1>BrunTitchmarshPNT</h1><div class="title">primes in a short window (PNT+)</div><span class="chip k-verified"><svg width="14" height="14"><circle cx="7" cy="7" r="5"/></svg>Proved in Lean</span><span class="chip">ring 1</span><span class="chip">Sieve methods: Brun, Hooley, Selberg</span><p>The number of primes in any window of a given length is at most twice the length over the logarithm of the sieve level, plus an error of the level times a power of its logarithm, proved with the Selberg sieve in PrimeNumberTheoremAnd (primesBetween_le). Windows only, not arithmetic progressions. The statement and the definition primesBetween are copied here word for word as a named hypothesis.</p><p><b>Key step:</b> Outside source: word for word PNT+&#x27;s BrunTitchmarsh.primesBetween_le, proved there with Selberg&#x27;s sieve; nothing is proved here.</p><h2>Rests on</h2><p class="muted">No other node: Mathlib and the shared vocabulary only.</p><h2>Used by</h2><a class="nodelink" href="RailBrunTitchmarsh.html">RailBrunTitchmarsh</a><h2>Published sources</h2><ul><li><a href="https://math-inc.github.io/strongpnt/docs/PrimeNumberTheoremAnd/BrunTitchmarsh.html">PrimeNumberTheoremAnd, BrunTitchmarsh (primesBetween_le)</a> <span class=muted>— the Lean proof</span></li><li><a href="https://mail.ford126.web.illinois.edu/sieve2023.pdf">K. Ford, Sieve Methods Lecture Notes, Spring 2023</a> <span class=muted>— Theorem 2.7</span></li></ul><h2>Claims (1)</h2><div class="claim" id="primes_between_le"><div class="cid">primes_between_le</div><div class="cst">proved in Lean</div><div><b>In plain words:</b> In any window of length y, the number of primes is at most twice the length divided by the log of any sieve level above 1, plus an error that depends only on that level (outside source).</div><div>Primes in a window of length y starting at x number at most 2y / log z + 6z(1 + log z)^3 for any sieve level z &gt; 1 (outside source; word for word PNT+ BrunTitchmarsh.primesBetween_le).</div><pre><code>/-- In plain words: In any window of length y, the number of primes is at most twice the length
+<h1>BrunTitchmarshPNT</h1><div class="title">primes in a short window (PNT+)</div><span class="chip k-verified"><svg width="14" height="14"><circle cx="7" cy="7" r="5"/></svg>Proved in Lean</span><span class="chip">ring 1</span><span class="chip">Sieve methods: Brun, Hooley, Selberg</span><h2>Explanation</h2><p>The number of primes in any window of a given length is at most twice the length over the logarithm of the sieve level, plus an error of the level times a power of its logarithm, proved with the Selberg sieve in PrimeNumberTheoremAnd (primesBetween_le). Windows only, not arithmetic progressions. The statement and the definition primesBetween are copied here word for word as a named hypothesis.</p><p><b>Key step:</b> Outside source: word for word PNT+&#x27;s BrunTitchmarsh.primesBetween_le, proved there with Selberg&#x27;s sieve; nothing is proved here.</p><h2>Rests on</h2><p class="muted">No other node: Mathlib and the shared vocabulary only.</p><h2>Used by</h2><a class="nodelink" href="RailBrunTitchmarsh.html">RailBrunTitchmarsh</a><h2>Published sources</h2><ul><li><a href="https://math-inc.github.io/strongpnt/docs/PrimeNumberTheoremAnd/BrunTitchmarsh.html">PrimeNumberTheoremAnd, BrunTitchmarsh (primesBetween_le)</a> <span class=muted>— the Lean proof</span></li><li><a href="https://mail.ford126.web.illinois.edu/sieve2023.pdf">K. Ford, Sieve Methods Lecture Notes, Spring 2023</a> <span class=muted>— Theorem 2.7</span></li></ul><h2>Claims (1)</h2><div class="claim" id="primes_between_le"><div class="cid">primes_between_le</div><div class="cst">proved in Lean</div><p>In any window of length y, the number of primes is at most twice the length divided by the log of any sieve level above 1, plus an error that depends only on that level (outside source).</p><div>Primes in a window of length y starting at x number at most 2y / log z + 6z(1 + log z)^3 for any sieve level z &gt; 1 (outside source; word for word PNT+ BrunTitchmarsh.primesBetween_le).</div><pre><code>/-- In plain words: In any window of length y, the number of primes is at most twice the length
 divided by the log of any sieve level above 1, plus an error that depends only on that level
 (outside source).
 
@@ -111,5 +116,10 @@ def primes_between_le : Prop :=
   });
   label();
 })();</script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/auto-render.min.js"></script>
+<script>if (window.renderMathInElement) document.querySelectorAll(".math").forEach(el =>
+  renderMathInElement(el, {throwOnError: false, delimiters: [
+    {left: "$$", right: "$$", display: true}, {left: "$", right: "$", display: false}]}));</script>
 </body>
 </html>

@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Infinitude — two independent proofs that primes never run out · RNS Sieve Network</title>
 <script>try { var t = localStorage.getItem("rns-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<link rel="stylesheet" href="../katex/katex.min.css">
 <style>
 /* Shared colours for docs/index.html and docs/nodes/*.html.
    Dark is the default; the page's switch sets data-theme="light". */
@@ -76,6 +77,10 @@ pre { background: var(--code); border: 1px solid var(--line2); border-radius: 6p
   overflow-x: auto; font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; margin: 10px 0 0; }
 code { font: 13px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 .openc { background: var(--open-f); border-radius: 4px; padding: 0 5px; }
+.math p { margin: 6px 0; }
+.math.formula { background: var(--bg); border: 1px solid var(--line2); border-radius: 6px;
+  padding: 6px 12px; margin: 10px 0; }
+.math .katex-display { margin: 10px 0; overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
 .muted { color: var(--ink2); }
 ul { padding-left: 20px; } li { margin: 5px 0; }
 
@@ -90,14 +95,14 @@ ul { padding-left: 20px; } li { margin: 5px 0; }
   <a href="https://github.com/golfbum71/RNS-Sieve-Network">Repository</a>
 </header>
 <main>
-<h1>Infinitude</h1><div class="title">two independent proofs that primes never run out</div><span class="chip k-verified"><svg width="14" height="14"><circle cx="7" cy="7" r="5"/></svg>Proved in Lean</span><span class="chip">ring 1</span><span class="chip">Foundations: wheels, cycles and columns</span><p>Euclid&#x27;s argument using the combined cycle plus one; and a counting argument showing a fixed finite set of wheels cannot build enough square-free parts for every number.</p><p><b>Key step:</b> euclid_primes_unbounded_holds: the combined cycle plus one leaves remainder 1 on every wheel, so its smallest prime factor is a new prime past the limit. The second proof counts: every number is a square times a square-free part, and with finitely many primes there are too few such pairs.</p><h2>Rests on</h2><p class="muted">No other node: Mathlib and the shared vocabulary only.</p><h2>Used by</h2><p class="muted">No node yet.</p><h2>Published sources</h2><ul><li><a href="https://mathcs.clarku.edu/~djoyce/elements/bookIX/propIX20.html">Euclid, Elements, Book IX, Proposition 20 (D. E. Joyce&#x27;s edition)</a> <span class=muted>— the classical argument behind the first proof</span></li><li><a href="https://www.proofwiki.org/wiki/Number_of_Primes_is_Infinite/Proof_6">Number of Primes is Infinite, Proof 6 (ProofWiki)</a> <span class=muted>— the square-times-squarefree counting argument behind the second proof</span></li></ul><h2>Related nodes</h2><p class="muted">Connected in content but not by an arrow; each entry says how.</p><ul><li><a class="nodelink" href="DirichletColumns.html">DirichletColumns</a> the stronger statement that each column 6n-1 and 6n+1 holds infinitely many primes</li></ul><h2>Claims (2)</h2><div class="claim" id="euclid_primes_unbounded"><div class="cid">euclid_primes_unbounded</div><div class="cst">proved in Lean</div><div><b>In plain words:</b> However big a number you pick, there is a prime at least that big (Euclid: multiply all the wheels below it and add one).</div><div>Above every bound there is a prime (Euclid, via the combined cycle plus one).</div><pre><code>/-- In plain words: However big a number you pick, there is a prime at least that big (Euclid:
+<h1>Infinitude</h1><div class="title">two independent proofs that primes never run out</div><span class="chip k-verified"><svg width="14" height="14"><circle cx="7" cy="7" r="5"/></svg>Proved in Lean</span><span class="chip">ring 1</span><span class="chip">Foundations: wheels, cycles and columns</span><h2>Explanation</h2><p>Euclid&#x27;s argument using the combined cycle plus one; and a counting argument showing a fixed finite set of wheels cannot build enough square-free parts for every number.</p><p><b>Key step:</b> euclid_primes_unbounded_holds: the combined cycle plus one leaves remainder 1 on every wheel, so its smallest prime factor is a new prime past the limit. The second proof counts: every number is a square times a square-free part, and with finitely many primes there are too few such pairs.</p><h2>Rests on</h2><p class="muted">No other node: Mathlib and the shared vocabulary only.</p><h2>Used by</h2><p class="muted">No node yet.</p><h2>Published sources</h2><ul><li><a href="https://mathcs.clarku.edu/~djoyce/elements/bookIX/propIX20.html">Euclid, Elements, Book IX, Proposition 20 (D. E. Joyce&#x27;s edition)</a> <span class=muted>— the classical argument behind the first proof</span></li><li><a href="https://www.proofwiki.org/wiki/Number_of_Primes_is_Infinite/Proof_6">Number of Primes is Infinite, Proof 6 (ProofWiki)</a> <span class=muted>— the square-times-squarefree counting argument behind the second proof</span></li></ul><h2>Related nodes</h2><p class="muted">Connected in content but not by an arrow; each entry says how.</p><ul><li><a class="nodelink" href="DirichletColumns.html">DirichletColumns</a> the stronger statement that each column 6n-1 and 6n+1 holds infinitely many primes</li></ul><h2>Claims (2)</h2><div class="claim" id="euclid_primes_unbounded"><div class="cid">euclid_primes_unbounded</div><div class="cst">proved in Lean</div><p>However big a number you pick, there is a prime at least that big (Euclid: multiply all the wheels below it and add one).</p><div>Above every bound there is a prime (Euclid, via the combined cycle plus one).</div><pre><code>/-- In plain words: However big a number you pick, there is a prime at least that big (Euclid:
 multiply all the wheels below it and add one).
 
 **Euclid, via the combined cycle.** Above every bound there is a prime:
 the combined cycle of all primes below the bound, plus one, has a prime
 factor that cannot be below the bound. -/
 def euclid_primes_unbounded : Prop :=
-  ∀ limit : Nat, ∃ p, p.Prime ∧ limit ≤ p</code></pre><div class="row"><span class="lbl">Rests on:</span> no other node (Mathlib and the Vocabulary only)</div><div class="row"><a href="https://github.com/golfbum71/RNS-Sieve-Network/blob/main/RNSNetwork/Nodes/Infinitude/Conclusions.lean#L31">Statement in Conclusions.lean ↗</a></div><div class="row"><span class="lbl">Proof:</span> <a href="https://github.com/golfbum71/RNS-Sieve-Network/blob/main/RNSSolutions/Infinitude.lean#L47"><code>RNS.Infinitude.euclid_primes_unbounded_holds</code> ↗</a></div></div><div class="claim" id="squarefree_counting_no_finite_supply"><div class="cid">squarefree_counting_no_finite_supply</div><div class="cst">proved in Lean</div><div><b>In plain words:</b> No number has all the primes below it; if it did, there would not be enough ways to build the numbers up to a big enough ceiling.</div><div>No bound has all primes below it (square-free counting).</div><pre><code>/-- In plain words: No number has all the primes below it; if it did, there would not be enough ways
+  ∀ limit : Nat, ∃ p, p.Prime ∧ limit ≤ p</code></pre><div class="row"><span class="lbl">Rests on:</span> no other node (Mathlib and the Vocabulary only)</div><div class="row"><a href="https://github.com/golfbum71/RNS-Sieve-Network/blob/main/RNSNetwork/Nodes/Infinitude/Conclusions.lean#L31">Statement in Conclusions.lean ↗</a></div><div class="row"><span class="lbl">Proof:</span> <a href="https://github.com/golfbum71/RNS-Sieve-Network/blob/main/RNSSolutions/Infinitude.lean#L47"><code>RNS.Infinitude.euclid_primes_unbounded_holds</code> ↗</a></div></div><div class="claim" id="squarefree_counting_no_finite_supply"><div class="cid">squarefree_counting_no_finite_supply</div><div class="cst">proved in Lean</div><p>No number has all the primes below it; if it did, there would not be enough ways to build the numbers up to a big enough ceiling.</p><div>No bound has all primes below it (square-free counting).</div><pre><code>/-- In plain words: No number has all the primes below it; if it did, there would not be enough ways
 to build the numbers up to a big enough ceiling.
 
 **No finite supply of wheels, by counting.** For no bound are all primes
@@ -117,5 +122,10 @@ def squarefree_counting_no_finite_supply : Prop :=
   });
   label();
 })();</script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/auto-render.min.js"></script>
+<script>if (window.renderMathInElement) document.querySelectorAll(".math").forEach(el =>
+  renderMathInElement(el, {throwOnError: false, delimiters: [
+    {left: "$$", right: "$$", display: true}, {left: "$", right: "$", display: false}]}));</script>
 </body>
 </html>

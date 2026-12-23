@@ -4,6 +4,8 @@
 
 **Status:** proved in Lean · **Diagram:** [How survivors spread across the cycle](../../GRAPH.md#how-survivors-spread-across-the-cycle)
 
+## Explanation
+
 The survivors up to any point are a signed count over choices of wheels (Legendre). At a fraction of the cycle, the survivors minus their proportional share, times the fraction's denominator, are minus a signed sum of remainders, one for each choice of wheels; so an even split is exactly the vanishing of that sum. The identity behind Germain's criterion.
 
 **Key step:** survives_expand: "survives every wheel" as 1 or 0 is the product over the wheels of (1 − divides), and multiplying that product out gives the alternating sum over choices of wheels (inclusion-exclusion).
@@ -19,7 +21,7 @@ Published work this node rests on or relates to; each entry says how.
 <a id="legendre_count"></a>
 ### `legendre_count`
 
-**In plain words:** The number of survivors up to any bound equals an alternating sum: take every choice of wheels, divide the bound by the product of the chosen wheels (rounding down), and add or subtract according to how many wheels were chosen.
+The number of survivors up to any bound equals an alternating sum: take every choice of wheels, divide the bound by the product of the chosen wheels (rounding down), and add or subtract according to how many wheels were chosen.
 
 The survivors up to a bound are the signed sum, over choices of wheels, of the bound divided by the product of the chosen wheels (rounded down).
 
@@ -49,7 +51,7 @@ def legendre_count : Prop :=
 <a id="sawtooth_identity"></a>
 ### `sawtooth_identity`
 
-**In plain words:** At any fraction of the cycle, how far the survivor count is from its fair share is given exactly by an alternating sum of remainders, one for each choice of wheels.
+At any fraction of the cycle, how far the survivor count is from its fair share is given exactly by an alternating sum of remainders, one for each choice of wheels.
 
 At a fraction of the cycle, the survivors minus their proportional share, times the fraction's denominator, are minus the signed sum of remainders of the numerator times the product of the wheels not chosen.
 
@@ -81,7 +83,7 @@ def sawtooth_identity : Prop :=
 <a id="even_split_iff_remainders_cancel"></a>
 ### `even_split_iff_remainders_cancel`
 
-**In plain words:** The survivors split perfectly evenly at a given fraction of the cycle exactly when that alternating sum of remainders is zero.
+The survivors split perfectly evenly at a given fraction of the cycle exactly when that alternating sum of remainders is zero.
 
 The split at a given fraction of the cycle is even exactly when the signed sum of remainders is zero.
 
@@ -111,7 +113,7 @@ def even_split_iff_remainders_cancel : Prop :=
 <a id="column_legendre_count"></a>
 ### `column_legendre_count`
 
-**In plain words:** With the wheels 2 and 3 in use, the survivors in one column up to any bound are an alternating sum over choices of the other wheels, counting only the multiples that land in that column.
+With the wheels 2 and 3 in use, the survivors in one column up to any bound are an alternating sum over choices of the other wheels, counting only the multiples that land in that column.
 
 With wheels 2 and 3 in use, a column's survivors up to a bound are the signed sum, over choices of the other wheels, of the multipliers up to the bound over their product that put the product's multiple in that column.
 

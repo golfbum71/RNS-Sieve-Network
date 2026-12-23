@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BonseCeiling — from four wheels on, the ceiling sits inside one cycle · RNS Sieve Network</title>
 <script>try { var t = localStorage.getItem("rns-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<link rel="stylesheet" href="../katex/katex.min.css">
 <style>
 /* Shared colours for docs/index.html and docs/nodes/*.html.
    Dark is the default; the page's switch sets data-theme="light". */
@@ -76,6 +77,10 @@ pre { background: var(--code); border: 1px solid var(--line2); border-radius: 6p
   overflow-x: auto; font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; margin: 10px 0 0; }
 code { font: 13px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 .openc { background: var(--open-f); border-radius: 4px; padding: 0 5px; }
+.math p { margin: 6px 0; }
+.math.formula { background: var(--bg); border: 1px solid var(--line2); border-radius: 6px;
+  padding: 6px 12px; margin: 10px 0; }
+.math .katex-display { margin: 10px 0; overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
 .muted { color: var(--ink2); }
 ul { padding-left: 20px; } li { margin: 5px 0; }
 
@@ -90,7 +95,7 @@ ul { padding-left: 20px; } li { margin: 5px 0; }
   <a href="https://github.com/golfbum71/RNS-Sieve-Network">Repository</a>
 </header>
 <main>
-<h1>BonseCeiling</h1><div class="title">from four wheels on, the ceiling sits inside one cycle</div><span class="chip k-verified"><svg width="14" height="14"><circle cx="7" cy="7" r="5"/></svg>Proved in Lean</span><span class="chip">ring 1</span><span class="chip">Foundations: wheels, cycles and columns</span><p>For every prime from 11 on, its square (the ceiling of the wheels below it) is smaller than the product of the wheels below it (their combined cycle). With wheels 2, 3, 5 the ceiling 49 lies outside the cycle 30; once 7 is in, the ceiling 121 lies inside the cycle 210, and it stays inside from then on. This is Bonse&#x27;s inequality.</p><p><b>Key step:</b> cycle_step with Bertrand&#x27;s postulate: there is a prime q between p/2 and p, and the product below p is at least q times the product below q, which by induction beats q³ ≥ (p/2)² × 4.</p><h2>Rests on</h2><p class="muted">No other node. Uses the shared vocabulary: <code>primorial_modulus</code></p><h2>Used by</h2><a class="nodelink" href="Schatunowsky.html">Schatunowsky</a><h2>Published sources</h2><ul><li><a href="https://en.wikipedia.org/wiki/Bonse%27s_inequality">Bonse&#x27;s inequality (Wikipedia), after H. Bonse, Archiv der Mathematik und Physik 3 (12) (1907), 292-295</a> <span class=muted>— the inequality this node proves, in the network&#x27;s ceiling language</span></li><li><a href="https://math.colgate.edu/~integers/aa99/aa99.pdf">Bonse&#x27;s Inequality along Subsequences of Primes, Integers 26 (2026)</a> <span class=muted>— survey of extensions (higher powers, Panaitopol, Zhang)</span></li></ul><h2>Claims (1)</h2><div class="claim" id="ceiling_inside_cycle"><div class="cid">ceiling_inside_cycle</div><div class="cst">proved in Lean</div><div><b>In plain words:</b> For every prime from 11 on, its square is smaller than the product of all the primes below it (Bonse&#x27;s inequality).</div><div>For every prime from 11 on, its square is smaller than the product of the primes below it (Bonse&#x27;s inequality).</div><pre><code>/-- In plain words: For every prime from 11 on, its square is smaller than the product of all the
+<h1>BonseCeiling</h1><div class="title">from four wheels on, the ceiling sits inside one cycle</div><span class="chip k-verified"><svg width="14" height="14"><circle cx="7" cy="7" r="5"/></svg>Proved in Lean</span><span class="chip">ring 1</span><span class="chip">Foundations: wheels, cycles and columns</span><h2>Explanation</h2><p>For every prime from 11 on, its square (the ceiling of the wheels below it) is smaller than the product of the wheels below it (their combined cycle). With wheels 2, 3, 5 the ceiling 49 lies outside the cycle 30; once 7 is in, the ceiling 121 lies inside the cycle 210, and it stays inside from then on. This is Bonse&#x27;s inequality.</p><p><b>Key step:</b> cycle_step with Bertrand&#x27;s postulate: there is a prime q between p/2 and p, and the product below p is at least q times the product below q, which by induction beats q³ ≥ (p/2)² × 4.</p><h2>Rests on</h2><p class="muted">No other node. Uses the shared vocabulary: <code>primorial_modulus</code></p><h2>Used by</h2><a class="nodelink" href="Schatunowsky.html">Schatunowsky</a><h2>Published sources</h2><ul><li><a href="https://en.wikipedia.org/wiki/Bonse%27s_inequality">Bonse&#x27;s inequality (Wikipedia), after H. Bonse, Archiv der Mathematik und Physik 3 (12) (1907), 292-295</a> <span class=muted>— the inequality this node proves, in the network&#x27;s ceiling language</span></li><li><a href="https://math.colgate.edu/~integers/aa99/aa99.pdf">Bonse&#x27;s Inequality along Subsequences of Primes, Integers 26 (2026)</a> <span class=muted>— survey of extensions (higher powers, Panaitopol, Zhang)</span></li></ul><h2>Claims (1)</h2><div class="claim" id="ceiling_inside_cycle"><div class="cid">ceiling_inside_cycle</div><div class="cst">proved in Lean</div><p>For every prime from 11 on, its square is smaller than the product of all the primes below it (Bonse&#x27;s inequality).</p><div>For every prime from 11 on, its square is smaller than the product of the primes below it (Bonse&#x27;s inequality).</div><pre><code>/-- In plain words: For every prime from 11 on, its square is smaller than the product of all the
 primes below it (Bonse&#x27;s inequality).
 
 **The ceiling lies inside one combined cycle.** For every prime `p` from
@@ -109,5 +114,10 @@ def ceiling_inside_cycle : Prop :=
   });
   label();
 })();</script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/auto-render.min.js"></script>
+<script>if (window.renderMathInElement) document.querySelectorAll(".math").forEach(el =>
+  renderMathInElement(el, {throwOnError: false, delimiters: [
+    {left: "$$", right: "$$", display: true}, {left: "$", right: "$", display: false}]}));</script>
 </body>
 </html>

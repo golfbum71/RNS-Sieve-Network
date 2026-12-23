@@ -4,6 +4,8 @@
 
 **Status:** proved in Lean; rests on open conjectures as hypotheses · **Diagram:** [The Lonely Runner: pile-ups, shifts and residue sieves](../../GRAPH.md#the-lonely-runner-pile-ups-shifts-and-residue-sieves)
 
+## Explanation
+
 Pick a wheel and a modulus equal to the number of runners times that wheel. At times that are fractions of that modulus, a speed and that speed plus the modulus look the same, so only the speeds' remainders matter (far_mod). The residue check: every list of remainders, as many as the moving runners, none a multiple of the wheel, and with every list-but-one sharing no factor with the modulus, has a lonely time with that denominator. If the check passes, every set of speeds with no common factor that is never lonely has a speed divisible by the wheel (residue_check_forces_divisor). Lists failing the sharing condition are handled by TeamShift, given the conjecture for one runner fewer, which is a named hypothesis inside the claim. Rosenfeld 2025, Lemma 6, the main lemma of the record proofs. For four runners the check passes for the wheels 2, 3, 7, 11 and 13, and for five runners it passes for 5, each by a kernel-checked pass over every list of remainders (small_field_checks); for four runners it fails for 5 (checked numerically, not in Lean). As proved, differs from the plan: Rosenfeld's Corollary 3 size bound is not done and stays planned; times are fractions, as in PileUpLock.
 
 **Key step:** Reduce every speed modulo (k + 1)p: only remainders matter for being far from the start, so if no speed is divisible by p the remainders satisfy the residue check's conditions, and the check hands back a lonely time.
@@ -27,7 +29,7 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="far_mod"></a>
 ### `far_mod`
 
-**In plain words:** Whether a runner is at least one n-th of a lap from the start depends only on the remainder of its position for the denominator m.
+Whether a runner is at least one n-th of a lap from the start depends only on the remainder of its position for the denominator m.
 
 Being at least one n-th of a lap from the start depends only on the remainder of the position for the denominator.
 
@@ -52,7 +54,7 @@ def far_mod : Prop :=
 <a id="residue_check_forces_divisor"></a>
 ### `residue_check_forces_divisor`
 
-**In plain words:** For at least three moving runners: if the lonely runner conjecture holds for one runner fewer and the residue check passes for the wheel p, then every set of speeds with no common factor that never has a lonely time must contain a speed divisible by p.
+For at least three moving runners: if the lonely runner conjecture holds for one runner fewer and the residue check passes for the wheel p, then every set of speeds with no common factor that never has a lonely time must contain a speed divisible by p.
 
 For at least three moving runners, if the conjecture holds for one runner fewer and the residue check for a wheel passes, every never-lonely set of speeds with no common factor has a speed divisible by that wheel.
 
@@ -87,7 +89,7 @@ def residue_check_forces_divisor : Prop :=
 <a id="small_field_checks"></a>
 ### `small_field_checks`
 
-**In plain words:** The residue check passes for four runners (three speeds) with the wheels 2, 3, 7, 11 and 13, and for five runners (four speeds) with the wheel 5; checked by a finite computation the Lean kernel runs.
+The residue check passes for four runners (three speeds) with the wheels 2, 3, 7, 11 and 13, and for five runners (four speeds) with the wheel 5; checked by a finite computation the Lean kernel runs.
 
 The residue check passes for four runners with the wheels 2, 3, 7, 11 and 13, and for five runners with the wheel 5.
 

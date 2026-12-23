@@ -4,6 +4,8 @@
 
 **Status:** proved in Lean · **Diagram:** [Patterns, admissibility and the Hardy-Littlewood constants](../../GRAPH.md#patterns-admissibility-and-the-hardy-littlewood-constants)
 
+## Explanation
+
 For prime pairs a fixed even gap apart, the wheel-built correction constant equals the twin-prime constant times, for each odd prime dividing the gap, that prime minus one over that prime minus two. So a gap of six has exactly twice the twin constant: the wheel of size 3 blocks one position instead of two, because a gap divisible by 6 keeps both numbers in the same column. Classical (Hardy and Littlewood 1923); not yet in the network. As proved: matches the plan, plus one added claim, gap_constant_classical, giving the same result in terms of the classical twin constant.
 
 **What it adds:** TwinConstant covers the gap of two only; this gives every even gap.
@@ -31,7 +33,7 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="gap_constant_eq_twin_mul"></a>
 ### `gap_constant_eq_twin_mul`
 
-**In plain words:** For any even gap, the Hardy-Littlewood constant for primes that far apart is the twin-prime constant times a correction: the product, over the odd primes dividing the gap, of (prime − 1) over (prime − 2).
+For any even gap, the Hardy-Littlewood constant for primes that far apart is the twin-prime constant times a correction: the product, over the odd primes dividing the gap, of (prime − 1) over (prime − 2).
 
 For an even gap, the Hardy-Littlewood constant of {0, gap} is the twin constant times, over the odd primes dividing the gap, the prime minus one over the prime minus two.
 
@@ -60,7 +62,7 @@ def gap_constant_eq_twin_mul : Prop :=
 <a id="gap_constant_classical"></a>
 ### `gap_constant_classical`
 
-**In plain words:** The same statement written with the classical twin-prime constant.
+The same statement written with the classical twin-prime constant.
 
 The same with the classical twin-prime constant.
 
@@ -87,7 +89,7 @@ def gap_constant_classical : Prop :=
 <a id="sexy_constant_eq_two_twin"></a>
 ### `sexy_constant_eq_two_twin`
 
-**In plain words:** Primes six apart have exactly twice the twin-prime constant, because the only odd prime dividing 6 is 3, and (3 − 1)/(3 − 2) = 2.
+Primes six apart have exactly twice the twin-prime constant, because the only odd prime dividing 6 is 3, and (3 − 1)/(3 − 2) = 2.
 
 The gap of six has exactly twice the twin constant.
 
@@ -111,7 +113,7 @@ def sexy_constant_eq_two_twin : Prop :=
 <a id="goldbach_constant"></a>
 ### `goldbach_constant`
 
-**In plain words:** For an even number N, the constant for writing N as a sum of two primes is the twin-prime constant times the same correction for the odd primes dividing N.
+For an even number N, the constant for writing N as a sum of two primes is the twin-prime constant times the same correction for the odd primes dividing N.
 
 The constant for the pair n, N - n is the twin constant times the same correction for the odd primes dividing N.
 

@@ -4,6 +4,8 @@
 
 **Status:** proved in Lean · **Diagram:** [One wheel at a time: squares, characters and the number 24](../../GRAPH.md#one-wheel-at-a-time-squares-characters-and-the-number-24)
 
+## Explanation
+
 On the cycle of a given length, call a position open when it shares no factor with the length. Every open position squares to 1 on the cycle exactly when the length divides 24. So every prime from 5 on squares to one more than a multiple of 24. In number-field language this says the number w₂ of the rational numbers is 24 (the largest cycle whose units all have order dividing 2, the Carmichael function dividing 2); it is the same 24 that appears in the Birch–Tate formula (node BirchTateRational). A classical fact, not new here.
 
 **Key step:** units_square_one_iff_holds: if 5 divides the length, the position 2 (seen on the wheel of 5) squares to 4, not 1; if not, 5 itself is open and 25 = 1 forces the length to divide 24. The reverse is a finite check on the cycle of 24.
@@ -27,7 +29,7 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="units_square_one_iff"></a>
 ### `units_square_one_iff`
 
-**In plain words:** For any cycle length you pick (other than 0), every open position on the cycle squares back to 1 exactly when the length divides 24.
+For any cycle length you pick (other than 0), every open position on the cycle squares back to 1 exactly when the length divides 24.
 
 For a cycle length other than 0, every unit of the cycle squares to 1 exactly when the length divides 24.
 
@@ -49,7 +51,7 @@ def units_square_one_iff : Prop :=
 <a id="prime_sq_mod_24"></a>
 ### `prime_sq_mod_24`
 
-**In plain words:** The square of any prime from 5 on is one more than a multiple of 24.
+The square of any prime from 5 on is one more than a multiple of 24.
 
 Every prime from 5 on squares to one more than a multiple of 24.
 

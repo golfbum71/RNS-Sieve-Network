@@ -4,6 +4,8 @@
 
 **Status:** planned: new, not yet proved · **Diagram:** [Gaps between survivors and between primes](../../GRAPH.md#gaps-between-survivors-and-between-primes)
 
+## Explanation
+
 If prime pairs at every even gap up to twice the logarithm obey an upper bound of B times their conjectured count, then infinitely often the gap to the next prime is at most one minus one over 2B times the average gap. Selberg's bound gives B = 4, so infinitely often a gap is at most 7/8 of the average (Erdős 1940, in this form Ford Theorem 7.1).
 
 ## Published sources

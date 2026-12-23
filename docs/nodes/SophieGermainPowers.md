@@ -4,6 +4,8 @@
 
 **Status:** proved in Lean · **Diagram:** [Sophie Germain primes](../../GRAPH.md#sophie-germain-primes)
 
+## Explanation
+
 For a Sophie Germain prime p, every p-th power sits at position 0, 1 or -1 on the wheel of size 2p+1 (Fermat's little theorem). So if the wheel blocks a sum of three p-th powers, it blocks one of the three numbers. The two wheel facts behind Sophie Germain's theorem.
 
 **Key step:** pow_cases: by Fermat's little theorem a nonzero position raised to the 2p-th power is 1, so its p-th power squares to 1 and is 1 or −1. Three numbers each 1 or −1 never add to 0 on a wheel bigger than 3.
@@ -20,7 +22,7 @@ Published work this node rests on or relates to; each entry says how.
 <a id="pth_power_positions"></a>
 ### `pth_power_positions`
 
-**In plain words:** When p and 2p + 1 are both prime, any whole number raised to the p-th power lands on just three positions of the wheel of size 2p + 1: 0, 1 or −1.
+When p and 2p + 1 are both prime, any whole number raised to the p-th power lands on just three positions of the wheel of size 2p + 1: 0, 1 or −1.
 
 On the wheel of size 2p+1, every p-th power sits at position 0, 1 or -1.
 
@@ -44,7 +46,7 @@ def pth_power_positions : Prop :=
 <a id="three_powers_blocked"></a>
 ### `three_powers_blocked`
 
-**In plain words:** When p and 2p + 1 are both prime and the wheel of size 2p + 1 divides x^p + y^p + z^p, it must divide one of x, y or z.
+When p and 2p + 1 are both prime and the wheel of size 2p + 1 divides x^p + y^p + z^p, it must divide one of x, y or z.
 
 If the wheel of size 2p+1 divides x^p + y^p + z^p, it divides one of x, y, z.
 

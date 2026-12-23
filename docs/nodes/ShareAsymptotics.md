@@ -4,6 +4,8 @@
 
 **Status:** proved in Lean · **Diagram:** [Survivor shares and analytic inputs](../../GRAPH.md#survivor-shares-and-analytic-inputs)
 
+## Explanation
+
 With the wheels up to n, the share of the cycle that survives, times log n, tends to e to the minus Euler's constant (about 0.5615); the twin share times log n squared tends to twice the odd twin product times e to the minus twice Euler's constant (about 0.4162); and in general a nonempty admissible pattern's share times log n to the number of offsets tends to its Hardy-Littlewood constant times e to the minus Euler's constant to that power. Numerically 0.56144, 0.41618, and 0.50583 for the pattern 0, 2, 6 (limit 0.50589), at n a million.
 
 **What it adds:** ShareBounds bounds the survivor share by one over the logarithm and the twin share by twice its square; this node gives the true rates, showing the first bound is sharp up to the factor e to the minus Euler's constant.
@@ -29,7 +31,7 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="survivor_share_asymptotic"></a>
 ### `survivor_share_asymptotic`
 
-**In plain words:** Sieving with all the primes up to n, the share of the cycle left over, times log n, gets closer and closer to e to the minus Euler's constant.
+Sieving with all the primes up to n, the share of the cycle left over, times log n, gets closer and closer to e to the minus Euler's constant.
 
 With the wheels up to n, the survivor share of the cycle times log n tends to e to the minus Euler's constant.
 
@@ -58,7 +60,7 @@ def survivor_share_asymptotic : Prop :=
 <a id="twin_share_asymptotic"></a>
 ### `twin_share_asymptotic`
 
-**In plain words:** Sieving twin pairs with all the primes up to n, the share left over, times (log n)², tends to twice the odd twin product times e to the minus twice Euler's constant.
+Sieving twin pairs with all the primes up to n, the share left over, times (log n)², tends to twice the odd twin product times e to the minus twice Euler's constant.
 
 With the wheels up to n, the twin share of the cycle times log n squared tends to twice the odd twin product times e to the minus twice Euler's constant.
 
@@ -88,7 +90,7 @@ def twin_share_asymptotic : Prop :=
 <a id="odd_twin_product_eq_classical"></a>
 ### `odd_twin_product_eq_classical`
 
-**In plain words:** Twice the product over the odd primes of (1 − 1/(p − 1)²) is exactly the classical twin-prime constant.
+Twice the product over the odd primes of (1 − 1/(p − 1)²) is exactly the classical twin-prime constant.
 
 Twice the odd twin product is the classical twin-prime constant.
 
@@ -115,7 +117,7 @@ def odd_twin_product_eq_classical : Prop :=
 <a id="twin_share_asymptotic_classical"></a>
 ### `twin_share_asymptotic_classical`
 
-**In plain words:** Sieving twin pairs with all the primes up to n, the share left over, times (log n)², tends to the twin-prime constant times e to the minus twice Euler's constant.
+Sieving twin pairs with all the primes up to n, the share left over, times (log n)², tends to the twin-prime constant times e to the minus twice Euler's constant.
 
 With the wheels up to n, the twin share of the cycle times log n squared tends to the twin-prime constant times e to the minus twice Euler's constant.
 
@@ -146,7 +148,7 @@ def twin_share_asymptotic_classical : Prop :=
 <a id="pattern_share_asymptotic"></a>
 ### `pattern_share_asymptotic`
 
-**In plain words:** For any admissible pattern you choose, sieving with all primes up to n, the share left over, times (log n) to the number of offsets, tends to the pattern's Hardy-Littlewood constant times e to the minus Euler's constant, raised to the number of offsets.
+For any admissible pattern you choose, sieving with all primes up to n, the share left over, times (log n) to the number of offsets, tends to the pattern's Hardy-Littlewood constant times e to the minus Euler's constant, raised to the number of offsets.
 
 For every nonempty admissible offset pattern, with the wheels up to n, the pattern's share of the cycle times log n to the number of offsets tends to its Hardy-Littlewood constant times e to the minus Euler's constant to the number of offsets.
 

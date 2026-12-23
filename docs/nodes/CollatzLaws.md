@@ -4,6 +4,8 @@
 
 **Status:** proved in Lean · **Diagram:** [Foundations: wheels, cycles and columns](../../GRAPH.md#foundations-wheels-cycles-and-columns)
 
+## Explanation
+
 Exact results from COLLATZ_NOTES sections 42, 44 and 49, with CollatzHub's one-digit step. The same-quotient law: after any number of steps, the number reached divided by 3 to the number of odd steps, rounded down, equals the start divided by 2 to the number of steps, rounded down. Pioneer climbs never share a value: two pioneers whose climbs to their peaks meet are the same number. Powers of 3 repeat modulo powers of 2 (3^(2^(j+1)) leaves remainder 1 on division by 2^(j+3)), so what follows a run is periodic in the run length.
 
 **Key step:** below_window: a start below 2^k ends below 3^(number of odd steps) after k steps; combined with CollatzHub's carry law (the top part of a number just gets multiplied by 3 per odd step), the top part survives as the whole quotient.
@@ -26,7 +28,7 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="same_quotient"></a>
 ### `same_quotient`
 
-**In plain words:** After any number of halving-style Collatz steps, the number you reach divided by 3 to the number of odd steps (rounded down) equals the starting number divided by 2 to the number of steps (rounded down).
+After any number of halving-style Collatz steps, the number you reach divided by 3 to the number of odd steps (rounded down) equals the starting number divided by 2 to the number of steps (rounded down).
 
 After k one-digit steps with u odd, the number reached divided by 3^u (rounded down) equals the start divided by 2^k (rounded down).
 
@@ -54,7 +56,7 @@ def same_quotient : Prop :=
 <a id="pioneer_peaks"></a>
 ### `pioneer_peaks`
 
-**In plain words:** If two pioneers (each the smallest starting number whose path tops out at its peak) pass through a common value on the way up to their peaks, they are the same number.
+If two pioneers (each the smallest starting number whose path tops out at its peak) pass through a common value on the way up to their peaks, they are the same number.
 
 Two pioneers (each the smallest number whose path tops out at its peak) whose climbs to their peaks share a value are the same number.
 
@@ -82,7 +84,7 @@ def pioneer_peaks : Prop :=
 <a id="three_pow_period"></a>
 ### `three_pow_period`
 
-**In plain words:** 3 raised to the power 2^(j+1) leaves remainder 1 on division by 2^(j+3), so powers of 3 repeat their pattern on each binary cycle.
+3 raised to the power 2^(j+1) leaves remainder 1 on division by 2^(j+3), so powers of 3 repeat their pattern on each binary cycle.
 
 3^(2^(j+1)) leaves remainder 1 on division by 2^(j+3): powers of 3 repeat modulo powers of 2.
 
@@ -103,7 +105,7 @@ def three_pow_period : Prop :=
 <a id="run_periodic"></a>
 ### `run_periodic`
 
-**In plain words:** Starting just below 3^d times m, the first j + 3 steps go odd or even in exactly the same pattern whether the run length is d or d + 2^(j+1).
+Starting just below 3^d times m, the first j + 3 steps go odd or even in exactly the same pattern whether the run length is d or d + 2^(j+1).
 
 After the top 3^d m - 1 of a run, the first j + 3 steps take the same odd/even pattern for run lengths d and d + 2^(j+1).
 

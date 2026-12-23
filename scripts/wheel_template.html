@@ -6,6 +6,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RNS Sieve Network — the wheel</title>
 <script>/*__THEME_JS__*/</script>
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<script src="katex/auto-render.min.js"></script>
 <style>
 /*__THEME__*/
 * { box-sizing: border-box; }
@@ -110,6 +113,11 @@ pre { background: var(--code); border: 1px solid var(--line2); border-radius: 6p
   overflow-x: auto; font: 12px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   white-space: pre; margin: 6px 0 0; }
 .links a { display: block; margin: 3px 0; }
+.math p { margin: 6px 0; }
+.math.formula { background: var(--bg); border: 1px solid var(--line2); border-radius: 6px;
+  padding: 4px 10px; margin: 8px 0; }
+.math .katex { font-size: 1.08em; }
+.math .katex-display { margin: 8px 0; overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
 .muted { color: var(--ink2); }
 .openc { background: var(--open-f); border-radius: 4px; padding: 0 5px;
   font: 12px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
@@ -346,6 +354,15 @@ const nodeLinks = names => names.length
   ? names.map(x => `<span class="nodelink" data-node="${esc(x)}">${esc(byName[x] ? byName[x].label : x)}</span>`).join("")
   : `<span class="muted">none</span>`;
 
+// `math:` / `notation:` text as paragraphs; KaTeX then draws the $...$ parts.
+const mathHtml = t => t.split(/\n\s*\n/).filter(Boolean)
+  .map(p => `<p>${esc(p).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")}</p>`).join("");
+function drawMath(root) {
+  if (!window.renderMathInElement) return;
+  root.querySelectorAll(".math").forEach(el => renderMathInElement(el, {throwOnError: false, delimiters: [
+    {left: "$$", right: "$$", display: true}, {left: "$", right: "$", display: false}]}));
+}
+
 function select(name) {
   const n = byName[name]; if (!n) return;
   selected = name; famFocus = null;
@@ -355,7 +372,7 @@ function select(name) {
   let h = `<button class="close" aria-label="Close">×</button>
     <h2>${esc(n.label)}</h2><div class="title">${esc(n.title)}</div>
     ${chip(n.kind)}<span class="chip">ring ${n.depth}</span><span class="chip">${esc(famTitle[n.family] || n.family)}</span>
-    <p>${esc(n.description)}</p>`;
+    <h3>Explanation</h3><p>${esc(n.description)}</p>`;
   if (n.improves) h += `<p><b>What it adds:</b> ${esc(n.improves)}</p>`;
   if (n.open.length) h += `<p><b>Open conjectures it assumes</b> (never claimed): ${n.open.map(o => `<span class="openc">${esc(o)}</span>`).join(" ")}</p>`;
   h += `<h3>Rests on</h3><div>${n.rests_on.length ? nodeLinks(n.rests_on)
@@ -363,10 +380,12 @@ function select(name) {
         : `<span class="muted">No other node: Mathlib and the shared vocabulary only.</span>`}</div>`;
   h += `<h3>Used by</h3><div>${nodeLinks(n.used_by)}</div>`;
   if (n.claims.length) {
+    if (n.notation) h += `<h3>Notation</h3><div class="math">${mathHtml(n.notation)}</div>`;
     h += `<h3>Claims (${n.claims.length})</h3>`;
     for (const c of n.claims) {
       h += `<div class="claim"><div class="cid">${esc(c.id)}</div><div class="cst">${esc(c.status)}</div>
         <div>${esc(c.summary)}</div>`;
+      if (c.math) h += `<div class="math formula">${mathHtml(c.math)}</div>`;
       if (c.rests_on.length) h += `<div class="cst" style="margin-top:6px">Rests on: ${c.rests_on.map(([s, cl]) => `<span class="nodelink" data-node="${esc(s)}">${esc(s)}.${esc(cl)}</span>`).join("")}</div>`;
       if (c.open.length) h += `<div class="cst">Assumes: ${c.open.map(o => `<span class="openc">${esc(o)}</span>`).join(" ")}</div>`;
       if (c.statement) h += `<details><summary>Lean statement</summary><pre>${esc(c.statement)}</pre></details>`;
@@ -393,6 +412,7 @@ function select(name) {
     ${n.built ? `<a href="${repo}/RNSNetwork/Nodes/${esc(n.name)}/Conclusions.lean" target="_blank" rel="noopener">Conclusions.lean ↗</a>` : ""}
     <a href="${repo}/RNSNetwork/Nodes/${esc(n.name)}/formalization.yaml" target="_blank" rel="noopener">formalization.yaml ↗</a></div>`;
   panel.innerHTML = h;
+  drawMath(panel);
   panel.classList.add("open");
   panel.scrollTop = 0;
 }

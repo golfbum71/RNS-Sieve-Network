@@ -15,12 +15,24 @@ node:
     the wheel of size 2 and two fewer than the wheel size elsewhere for twin
     primes, and the wheel size minus `w` for a general pattern.
   key_step: "wheel_survivors_gen_card_eq_prod: by the Chinese Remainder Theorem a place in the combined cycle is the same as a choice of one position on each wheel, so the surviving places match the choices of one free position per wheel, and those multiply."
+  notation: |
+    $L$ is the limit, and $q$ runs over the primes below $L$ (the wheels).
+
+    $M = \prod_{q < L} q$ is the length of the combined cycle.
+
+    $T$ is a pattern: any finite set of whole numbers $t \ge 0$ (the offsets).
+
+    $w_T(p) = \#\{\,t \bmod p : t \in T\,\}$ is the number of positions $T$ covers on the wheel of size $p$.
 
 conclusions:
   - id: twin_survivor_count
     declaration: RNS.SurvivorCount.twin_survivor_count
     summary: "Twin-pattern survivors of the combined cycle: 1 at the wheel of size 2, two fewer than the wheel size elsewhere, multiplied."
     plain: "The number of places in the combined cycle where both a number and the number two above it survive every wheel is a product: 1 for the wheel of size 2, and (wheel − 2) for every other wheel."
+    math: |
+      For every limit $L$:
+
+      $$\begin{aligned} &\#\{\,n \bmod M : q \nmid n \text{ and } q \nmid n+2 \text{ for all } q < L\,\} \\[4pt] &\qquad = \prod_{q < L} \begin{cases} 1 & \text{if } q = 2 \\ q - 2 & \text{if } q \ne 2 \end{cases} \end{aligned}$$
     imports: 
       - CRT.v1.crt_map_bijective
     imports_status: identified  # every input is drawn as an edge
@@ -39,6 +51,10 @@ conclusions:
     declaration: RNS.SurvivorCount.local_survivor_count
     summary: "On one wheel, the wheel size minus w positions survive an offset pattern."
     plain: "On a single prime wheel, a pattern you choose leaves free exactly (wheel size − the number of positions it covers) positions."
+    math: |
+      For every pattern $T$ and every prime $p$:
+
+      $$\#\{\,n \bmod p : p \nmid n+t \text{ for all } t \in T\,\} = p - w_T(p)$$
     imports: []
     imports_status: none  # no inputs beyond Mathlib and the Vocabulary
     justifications:
@@ -54,6 +70,10 @@ conclusions:
     declaration: RNS.SurvivorCount.general_survivor_count
     summary: "Survivors of the whole cycle: the product over the active wheels of the wheel size minus w."
     plain: "The number of places in the combined cycle where a pattern you choose survives every wheel is the product, over the wheels, of the positions each wheel leaves free."
+    math: |
+      For every pattern $T$ and every limit $L$:
+
+      $$\begin{aligned} &\#\{\,n \bmod M : q \nmid n+t \text{ for all } q < L,\ t \in T\,\} \\[4pt] &\qquad = \prod_{q < L} \bigl(q - w_T(q)\bigr) \end{aligned}$$
     imports: 
       - CRT.v1.crt_map_bijective
     imports_status: identified  # every input is drawn as an edge

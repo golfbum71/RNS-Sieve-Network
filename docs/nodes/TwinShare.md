@@ -4,6 +4,8 @@
 
 **Status:** proved in Lean · **Diagram:** [Patterns, admissibility and the Hardy-Littlewood constants](../../GRAPH.md#patterns-admissibility-and-the-hardy-littlewood-constants)
 
+## Explanation
+
 Among all survivors of a cycle, the twin survivors make up exactly the product over the wheels from 3 up of the wheel size minus 2 over the wheel size minus 1. That product splits into the partial twin-prime constant times the coprime share.
 
 **Key step:** Both survivor counts are products over the wheels (SurvivorCount); the twin pattern blocks 2 positions on an odd wheel and the single pattern blocks 1, so dividing gives (wheel − 2)/(wheel − 1) wheel by wheel.
@@ -14,14 +16,29 @@ Published work this node rests on or relates to; each entry says how.
 
 - [J. S. Birdsey and G. Schay, A Sieve for Twin Primes, arXiv:1906.09220](https://arxiv.org/abs/1906.09220) — the exact share their second method uses
 
+## Notation
+
+$`L`$ is the limit, and $`q`$ runs over the primes below $`L`$ (the wheels).
+
+$`M = \prod_{q < L} q`$ is the length of the combined cycle.
+
 ## Claims
 
 <a id="twin_share_eq_prod"></a>
 ### `twin_share_eq_prod`
 
-**In plain words:** Among the positions of the cycle that survive as single numbers, the share that also survive as twin pairs is a product over the odd wheels of (wheel − 2) over (wheel − 1).
+Among the positions of the cycle that survive as single numbers, the share that also survive as twin pairs is a product over the odd wheels of (wheel − 2) over (wheel − 1).
 
 The twin survivors of the cycle, as a share of the survivors of the pattern {0}, equal the product over the odd active wheels of the wheel size minus 2 over the wheel size minus 1.
+
+**In mathematical notation:**
+
+For every limit $`L`$:
+
+
+```math
+\begin{aligned} &\frac{\#\{\,n \bmod M : q \nmid n \text{ and } q \nmid n+2 \text{ for all } q < L\,\}}{\#\{\,n \bmod M : q \nmid n \text{ for all } q < L\,\}} \\[6pt] &\qquad = \prod_{2 < q < L} \frac{q-2}{q-1} \end{aligned}
+```
 
 ```lean
 /-- In plain words: Among the positions of the cycle that survive as single numbers, the share that
@@ -50,9 +67,18 @@ def twin_share_eq_prod : Prop :=
 <a id="twin_share_split"></a>
 ### `twin_share_split`
 
-**In plain words:** That product splits into two factors: the partial twin-prime constant, and the share of positions the odd wheels leave open.
+That product splits into two factors: the partial twin-prime constant, and the share of positions the odd wheels leave open.
 
 That product is the partial twin-prime constant times the share the odd wheels leave open.
+
+**In mathematical notation:**
+
+For every limit $`L`$:
+
+
+```math
+\begin{aligned} &\prod_{2 < q < L} \frac{q-2}{q-1} \\[4pt] &\quad = \prod_{2 < q < L} \left(1 - \frac{1}{(q-1)^2}\right) \cdot \prod_{2 < q < L} \frac{q-1}{q} \end{aligned}
+```
 
 ```lean
 /-- In plain words: That product splits into two factors: the partial twin-prime constant, and the

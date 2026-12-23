@@ -4,6 +4,8 @@
 
 **Status:** proved in Lean · **Diagram:** [Patterns, admissibility and the Hardy-Littlewood constants](../../GRAPH.md#patterns-admissibility-and-the-hardy-littlewood-constants)
 
+## Explanation
+
 If an offset pattern covers every position on some wheel, every prime occurrence of it contains that wheel's prime, so it occurs only finitely often. Corollary: the prime-gap block 2, 4, 2, 4, 2 occurs only at 5, 7, 11, 13, 17, 19. Proved directly from the definition of w; Admissibility's claims are not needed.
 
 **Key step:** inadmissible_occurrence_contains_prime_holds: when the pattern fills the wheel, one member lands on the position that is a multiple of the prime, and a prime that is a multiple of p is p itself.
@@ -25,7 +27,7 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="inadmissible_occurrence_contains_prime"></a>
 ### `inadmissible_occurrence_contains_prime`
 
-**In plain words:** If a pattern fills every position of some prime's wheel, then any place where the whole pattern is prime must have that prime itself as one of its members.
+If a pattern fills every position of some prime's wheel, then any place where the whole pattern is prime must have that prime itself as one of its members.
 
 If a pattern covers every position on a prime's wheel, every all-prime occurrence has that prime as a member.
 
@@ -53,7 +55,7 @@ def inadmissible_occurrence_contains_prime : Prop :=
 <a id="gap_block_24242_unique"></a>
 ### `gap_block_24242_unique`
 
-**In plain words:** The only place where six numbers spaced by gaps 2, 4, 2, 4, 2 are all prime is starting from 5 (5, 7, 11, 13, 17, 19).
+The only place where six numbers spaced by gaps 2, 4, 2, 4, 2 are all prime is starting from 5 (5, 7, 11, 13, 17, 19).
 
 The numbers at offsets 0, 2, 6, 8, 12, 14 are all prime only from the start 5.
 

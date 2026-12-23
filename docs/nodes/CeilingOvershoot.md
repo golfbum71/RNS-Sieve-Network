@@ -4,6 +4,8 @@
 
 **Status:** proved in Lean · **Diagram:** [Survivor shares and analytic inputs](../../GRAPH.md#survivor-shares-and-analytic-inputs)
 
+## Explanation
+
 With the wheels up to the square root of x, the survivors below x are 1 and the primes above the wheels, but x times the survivor share, divided by the number of primes up to x, tends to twice e to the minus Euler's constant, about 1.1229. The classical demonstration that sieve error terms do not vanish once the wheels reach the square root. Numerically the ratio climbs slowly (0.91 at a thousand, 1.05 at ten million).
 
 **What it adds:** ShieldCertificates shows that below the ceiling the survivors are exactly the primes; this node shows that the wheel product does not count them correctly, overshooting by the factor twice e to the minus Euler's constant.
@@ -30,7 +32,7 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="ceiling_overshoot"></a>
 ### `ceiling_overshoot`
 
-**In plain words:** Sieving with all the primes up to the square root of a point leaves about 12% more survivors than there are primes: the ratio tends to twice e to the minus Euler's constant, about 1.123.
+Sieving with all the primes up to the square root of a point leaves about 12% more survivors than there are primes: the ratio tends to twice e to the minus Euler's constant, about 1.123.
 
 With the wheels up to the square root, x times the survivor share over the prime count tends to twice e to the minus Euler's constant.
 

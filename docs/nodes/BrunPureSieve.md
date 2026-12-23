@@ -4,6 +4,8 @@
 
 **Status:** proved in Lean · **Diagram:** [Sieve methods: Brun, Hooley, Selberg](../../GRAPH.md#sieve-methods-brun-hooley-selberg)
 
+## Explanation
+
 Count the survivors of prime wheels among 1 to N by inclusion-exclusion over sets of wheels. Stopping after the sets of at most an even number of wheels overcounts, stopping after an odd number undercounts (the Bonferroni inequalities), and going all the way is exact (Legendre's identity). Exact and finite; the starting point of Brun's sieve.
 
 **What it adds:** SurvivorCount and Sawtooth count survivors exactly; this node shows how inclusion-exclusion stopped early brackets that count from above and below, the step Brun's sieve and the fundamental lemma are built on.
@@ -30,7 +32,7 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="bonferroni_even"></a>
 ### `bonferroni_even`
 
-**In plain words:** If you run inclusion-exclusion over the wheels but stop after sets of an even size, you get at least the true number of survivors.
+If you run inclusion-exclusion over the wheels but stop after sets of an even size, you get at least the true number of survivors.
 
 Inclusion-exclusion stopped at an even number of wheels is at least the survivor count.
 
@@ -56,7 +58,7 @@ def bonferroni_even : Prop :=
 <a id="bonferroni_odd"></a>
 ### `bonferroni_odd`
 
-**In plain words:** If you stop after sets of an odd size, you get at most the true number of survivors.
+If you stop after sets of an odd size, you get at most the true number of survivors.
 
 Inclusion-exclusion stopped at an odd number of wheels is at most the survivor count.
 
@@ -82,7 +84,7 @@ def bonferroni_odd : Prop :=
 <a id="legendre_exact"></a>
 ### `legendre_exact`
 
-**In plain words:** If you keep every set of wheels, inclusion-exclusion gives the number of survivors exactly (Legendre).
+If you keep every set of wheels, inclusion-exclusion gives the number of survivors exactly (Legendre).
 
 Inclusion-exclusion over all sets of wheels gives the survivor count exactly (Legendre).
 
@@ -108,7 +110,7 @@ def legendre_exact : Prop :=
 <a id="bonferroni_even_fn"></a>
 ### `bonferroni_even_fn`
 
-**In plain words:** For any rule turning a position into a number, stopping inclusion-exclusion at an even size gives at least the number of positions where no wheel divides that number.
+For any rule turning a position into a number, stopping inclusion-exclusion at an even size gives at least the number of positions where no wheel divides that number.
 
 For any function of the position, inclusion-exclusion stopped at an even number of wheels is at least the number of positions where no wheel divides the function's value.
 
@@ -134,7 +136,7 @@ def bonferroni_even_fn : Prop :=
 <a id="bonferroni_odd_fn"></a>
 ### `bonferroni_odd_fn`
 
-**In plain words:** For the same setup, stopping at an odd size gives at most that number of positions.
+For the same setup, stopping at an odd size gives at most that number of positions.
 
 For any function of the position, inclusion-exclusion stopped at an odd number of wheels is at most that number.
 
@@ -160,7 +162,7 @@ def bonferroni_odd_fn : Prop :=
 <a id="twin_bonferroni_upper"></a>
 ### `twin_bonferroni_upper`
 
-**In plain words:** For the twin pattern (no wheel dividing n × (n + 2)), stopping inclusion-exclusion at an even size gives an upper bound on the twin survivors (Brun's upper bound).
+For the twin pattern (no wheel dividing n × (n + 2)), stopping inclusion-exclusion at an even size gives an upper bound on the twin survivors (Brun's upper bound).
 
 Brun's upper bound for the twin pattern - the positions n where no wheel divides n(n+2) are at most inclusion-exclusion stopped at an even number of wheels.
 

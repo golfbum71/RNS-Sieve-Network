@@ -4,6 +4,8 @@
 
 **Status:** proved in Lean · **Diagram:** [One wheel at a time: squares, characters and the number 24](../../GRAPH.md#one-wheel-at-a-time-squares-characters-and-the-number-24)
 
+## Explanation
+
 On an odd prime wheel, multiply three consecutive positions together and ask whether the product is a square. Shifted by one, that product is x³ − x, so its quadratic character counts the points of the elliptic curve y² = x³ − x on the wheel. When the wheel size leaves remainder 3 on dividing by 4, the character sum is exactly 0 and the curve has exactly the wheel size many points (the supersingular case). On every odd prime wheel the squared character sum is at most four times the wheel size: Hasse's theorem (1933) for this curve, proved unconditionally by Jacobsthal's method (1907): twist the curve by every position of the wheel, add the squares of the twisted sums using only the two-offset sums of QuadraticCharSum, and compare with the twists by squares. The same Jacobsthal also gave the Jacobsthal function of the survivor gaps.
 
 **What it adds:** QuadraticCharSum settles two offsets exactly; this node uses it to bound three consecutive offsets with Hasse's sharp constant, with no input from Weil. An earlier version took Hasse's bound from the cited Weil bound; that step is kept as a second justification.
@@ -30,7 +32,7 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="three_consecutive_sum_zero"></a>
 ### `three_consecutive_sum_zero`
 
-**In plain words:** On a prime wheel whose size is 3 more than a multiple of 4, scoring each position by whether the product of three consecutive positions there is a square (+1), a non-square (−1) or zero (0), the scores add up to exactly 0.
+On a prime wheel whose size is 3 more than a multiple of 4, scoring each position by whether the product of three consecutive positions there is a square (+1), a non-square (−1) or zero (0), the scores add up to exactly 0.
 
 On a prime wheel of size 3 more than a multiple of 4, the character of the product of three consecutive positions adds up to 0.
 
@@ -54,7 +56,7 @@ def three_consecutive_sum_zero : Prop :=
 <a id="three_consecutive_point_count"></a>
 ### `three_consecutive_point_count`
 
-**In plain words:** On such a wheel, the curve y² = x(x + 1)(x + 2) has exactly as many points as the wheel has positions.
+On such a wheel, the curve y² = x(x + 1)(x + 2) has exactly as many points as the wheel has positions.
 
 On a prime wheel of size 3 more than a multiple of 4, the curve y² = x(x + 1)(x + 2) has exactly the wheel size many points.
 
@@ -79,7 +81,7 @@ def three_consecutive_point_count : Prop :=
 <a id="jacobsthal_twist"></a>
 ### `jacobsthal_twist`
 
-**In plain words:** Multiplying the twist of Jacobsthal's sum by the square of a nonzero position multiplies the sum by that position's character (+1 or −1).
+Multiplying the twist of Jacobsthal's sum by the square of a nonzero position multiplies the sum by that position's character (+1 or −1).
 
 Multiplying the twist by the square of a nonzero position multiplies Jacobsthal's sum by that position's character.
 
@@ -105,7 +107,7 @@ def jacobsthal_twist : Prop :=
 <a id="jacobsthal_second_moment"></a>
 ### `jacobsthal_second_moment`
 
-**In plain words:** On an odd prime wheel, the squares of Jacobsthal's sums over all twists add up to wheel × (wheel − 1) × (1 + the character of −1).
+On an odd prime wheel, the squares of Jacobsthal's sums over all twists add up to wheel × (wheel − 1) × (1 + the character of −1).
 
 On an odd prime wheel, the squares of Jacobsthal's sums over all twists add up to the wheel size times the wheel size minus 1 times (1 plus the character of −1).
 
@@ -133,7 +135,7 @@ def jacobsthal_second_moment : Prop :=
 <a id="hasse_bound"></a>
 ### `hasse_bound`
 
-**In plain words:** On every odd prime wheel, the character sum of the product of three consecutive positions, squared, is at most four times the wheel size (Hasse's bound for this curve).
+On every odd prime wheel, the character sum of the product of three consecutive positions, squared, is at most four times the wheel size (Hasse's bound for this curve).
 
 On every odd prime wheel, the squared character sum of the product of three consecutive positions is at most four times the wheel size.
 

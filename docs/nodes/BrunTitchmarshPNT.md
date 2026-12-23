@@ -4,6 +4,8 @@
 
 **Status:** proved in Lean · **Diagram:** [Sieve methods: Brun, Hooley, Selberg](../../GRAPH.md#sieve-methods-brun-hooley-selberg)
 
+## Explanation
+
 The number of primes in any window of a given length is at most twice the length over the logarithm of the sieve level, plus an error of the level times a power of its logarithm, proved with the Selberg sieve in PrimeNumberTheoremAnd (primesBetween_le). Windows only, not arithmetic progressions. The statement and the definition primesBetween are copied here word for word as a named hypothesis.
 
 **Key step:** Outside source: word for word PNT+'s BrunTitchmarsh.primesBetween_le, proved there with Selberg's sieve; nothing is proved here.
@@ -20,7 +22,7 @@ Published work this node rests on or relates to; each entry says how.
 <a id="primes_between_le"></a>
 ### `primes_between_le`
 
-**In plain words:** In any window of length y, the number of primes is at most twice the length divided by the log of any sieve level above 1, plus an error that depends only on that level (outside source).
+In any window of length y, the number of primes is at most twice the length divided by the log of any sieve level above 1, plus an error that depends only on that level (outside source).
 
 Primes in a window of length y starting at x number at most 2y / log z + 6z(1 + log z)^3 for any sieve level z > 1 (outside source; word for word PNT+ BrunTitchmarsh.primesBetween_le).
 

@@ -13,12 +13,20 @@ node:
     the wheels from 3 up of the wheel size minus 2 over the wheel size minus 1. That product splits
     into the partial twin-prime constant times the coprime share.
   key_step: "Both survivor counts are products over the wheels (SurvivorCount); the twin pattern blocks 2 positions on an odd wheel and the single pattern blocks 1, so dividing gives (wheel − 2)/(wheel − 1) wheel by wheel."
+  notation: |
+    $L$ is the limit, and $q$ runs over the primes below $L$ (the wheels).
+
+    $M = \prod_{q < L} q$ is the length of the combined cycle.
 conclusions:
 - id: twin_share_eq_prod
   declaration: RNS.TwinShare.twin_share_eq_prod
   summary: The twin survivors of the cycle, as a share of the survivors of the pattern {0}, equal
     the product over the odd active wheels of the wheel size minus 2 over the wheel size minus 1.
   plain: "Among the positions of the cycle that survive as single numbers, the share that also survive as twin pairs is a product over the odd wheels of (wheel − 2) over (wheel − 1)."
+  math: |
+    For every limit $L$:
+
+    $$\begin{aligned} &\frac{\#\{\,n \bmod M : q \nmid n \text{ and } q \nmid n+2 \text{ for all } q < L\,\}}{\#\{\,n \bmod M : q \nmid n \text{ for all } q < L\,\}} \\[6pt] &\qquad = \prod_{2 < q < L} \frac{q-2}{q-1} \end{aligned}$$
   imports:
   - SurvivorCount.v1.twin_survivor_count
   - SurvivorCount.v1.general_survivor_count
@@ -37,6 +45,10 @@ conclusions:
   declaration: RNS.TwinShare.twin_share_split
   summary: That product is the partial twin-prime constant times the share the odd wheels leave open.
   plain: "That product splits into two factors: the partial twin-prime constant, and the share of positions the odd wheels leave open."
+  math: |
+    For every limit $L$:
+
+    $$\begin{aligned} &\prod_{2 < q < L} \frac{q-2}{q-1} \\[4pt] &\quad = \prod_{2 < q < L} \left(1 - \frac{1}{(q-1)^2}\right) \cdot \prod_{2 < q < L} \frac{q-1}{q} \end{aligned}$$
   imports: []
   imports_status: none
   justifications:

@@ -4,6 +4,8 @@
 
 **Status:** proved in Lean; rests on open conjectures as hypotheses · **Diagram:** [Gaps between survivors and between primes](../../GRAPH.md#gaps-between-survivors-and-between-primes)
 
+## Explanation
+
 Each named survivor bound implies its conjecture; Oppermann's conjecture implies both Andrica's and Legendre's, giving Legendre two independent routes.
 
 **Key step:** A composite number below (m + 1)² always has a prime factor at most m, so any number in the window that escapes every prime up to m must be prime; each bound on survivors therefore turns straight into a prime in the window.
@@ -37,7 +39,7 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="legendre_of_jacobsthal"></a>
 ### `legendre_of_jacobsthal`
 
-**In plain words:** If every run of numbers of the survivor-bound length just above n² contains one that no prime up to n divides, then there is always a prime between n² and (n + 1)².
+If every run of numbers of the survivor-bound length just above n² contains one that no prime up to n divides, then there is always a prime between n² and (n + 1)².
 
 The survivor bound gives Legendre's conjecture.
 
@@ -64,7 +66,7 @@ def legendre_of_jacobsthal : Prop :=
 <a id="brocard_of_four_survivors"></a>
 ### `brocard_of_four_survivors`
 
-**In plain words:** If the four-survivor bound holds (at least four numbers in the stretch of length 4p + 4 above p² escape every prime up to p), then at least four primes lie between the squares of any two consecutive primes from 3 on.
+If the four-survivor bound holds (at least four numbers in the stretch of length 4p + 4 above p² escape every prime up to p), then at least four primes lie between the squares of any two consecutive primes from 3 on.
 
 The four-survivor bound gives Brocard's conjecture.
 
@@ -92,7 +94,7 @@ def brocard_of_four_survivors : Prop :=
 <a id="oppermann_of_bound"></a>
 ### `oppermann_of_bound`
 
-**In plain words:** If the two-sided survivor bound holds, then for every n ≥ 2 there is a prime between n² − n and n², and another between n² and n² + n.
+If the two-sided survivor bound holds, then for every n ≥ 2 there is a prime between n² − n and n², and another between n² and n² + n.
 
 The two-sided survivor bound gives Oppermann's conjecture.
 
@@ -119,7 +121,7 @@ def oppermann_of_bound : Prop :=
 <a id="andrica_of_oppermann"></a>
 ### `andrica_of_oppermann`
 
-**In plain words:** If Oppermann's conjecture holds, then the square roots of any two consecutive primes differ by less than 1.
+If Oppermann's conjecture holds, then the square roots of any two consecutive primes differ by less than 1.
 
 Oppermann's conjecture gives Andrica's.
 
@@ -146,7 +148,7 @@ def andrica_of_oppermann : Prop :=
 <a id="legendre_of_oppermann"></a>
 ### `legendre_of_oppermann`
 
-**In plain words:** If Oppermann's conjecture holds, then so does Legendre's (a prime between each pair of consecutive squares).
+If Oppermann's conjecture holds, then so does Legendre's (a prime between each pair of consecutive squares).
 
 Oppermann's conjecture gives Legendre's.
 
@@ -173,7 +175,7 @@ def legendre_of_oppermann : Prop :=
 <a id="brocard_of_oppermann"></a>
 ### `brocard_of_oppermann`
 
-**In plain words:** If Oppermann's conjecture holds, then at least four primes lie between the squares of any two consecutive primes from 3 on.
+If Oppermann's conjecture holds, then at least four primes lie between the squares of any two consecutive primes from 3 on.
 
 Oppermann's conjecture gives Brocard's: its four intervals around the squares of the smaller prime, the next number and the one after each hold a prime inside the window.
 

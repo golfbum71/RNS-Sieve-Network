@@ -4,6 +4,8 @@
 
 **Status:** proved in Lean · **Diagram:** [Survivor shares and analytic inputs](../../GRAPH.md#survivor-shares-and-analytic-inputs)
 
+## Explanation
+
 Each prime wheel has an Euler factor, one minus the prime to the power minus s. Its zeros are evenly spaced up the imaginary axis, one every 2π over the logarithm of the prime: the wheel's own period on the logarithmic scale. The periods of two different prime wheels never line up (no whole multiple of the logarithm of one prime equals a whole multiple of the logarithm of another, except zero), which is unique factorization, the same fact that makes the wheels independent in the Chinese Remainder Theorem. So the Euler factors of two different wheels share exactly one zero, at s = 0. This is the case of the rational numbers of Theorem 1.7.1.1 (1) and (3) in Masullo's preprint, where it is used to choose the topologies for his trace formula; it is a classical fact, not new here.
 
 **What it adds:** CRT says the wheels are independent as remainders; this node gives the same independence on the analytic side, as the zeros of the wheels' Euler factors.
@@ -30,7 +32,7 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="euler_factor_zeros"></a>
 ### `euler_factor_zeros`
 
-**In plain words:** For a prime p, the factor 1 − p^(−s) from the zeta function's product is zero exactly at whole-number multiples of 2πi divided by log p.
+For a prime p, the factor 1 − p^(−s) from the zeta function's product is zero exactly at whole-number multiples of 2πi divided by log p.
 
 For a prime p, the Euler factor 1 - p^(-s) vanishes exactly at the whole multiples of 2πi / log p.
 
@@ -53,7 +55,7 @@ def euler_factor_zeros : Prop :=
 <a id="log_periods_independent"></a>
 ### `log_periods_independent`
 
-**In plain words:** For two different primes, a whole-number multiple of the log of one can equal a whole-number multiple of the log of the other only when both multiples are zero.
+For two different primes, a whole-number multiple of the log of one can equal a whole-number multiple of the log of the other only when both multiples are zero.
 
 For different primes p and q, a whole multiple of log p equals a whole multiple of log q only when both multiples are zero.
 
@@ -76,7 +78,7 @@ def log_periods_independent : Prop :=
 <a id="euler_factor_common_zero"></a>
 ### `euler_factor_common_zero`
 
-**In plain words:** For two different primes, the factors 1 − p^(−s) and 1 − q^(−s) are both zero only at s = 0.
+For two different primes, the factors 1 − p^(−s) and 1 − q^(−s) are both zero only at s = 0.
 
 For different primes p and q, the only common zero of 1 - p^(-s) and 1 - q^(-s) is s = 0.
 

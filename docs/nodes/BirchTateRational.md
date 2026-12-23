@@ -4,6 +4,8 @@
 
 **Status:** proved in Lean · **Diagram:** [One wheel at a time: squares, characters and the number 24](../../GRAPH.md#one-wheel-at-a-time-squares-characters-and-the-number-24)
 
+## Explanation
+
 The Riemann zeta function at −1 is −1/12 (from Mathlib's Bernoulli values). The largest cycle on which every open position squares to 1 is 24 (UnitSquares24), and 24 times ζ(−1) is −2. This is the numerical side of the Birch–Tate formula for the rational numbers: the order of K₂ of the integers, 2, equals the size of w₂ times ζ(−1). K₂ is not in Mathlib, so only the numbers are stated. Deligne and Ribet (1980) proved that w₂ times ζ(−1) is a whole number for every totally real field; this node is the rational case of that, in numbers. Classical; the link from the wheel side (open positions squaring to 1) is the point here.
 
 **What it adds:** UnitSquares24 finds the 24 on the wheels; this node shows it is the same 24 that clears the denominator of ζ(−1).
@@ -28,7 +30,7 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="zeta_neg_one"></a>
 ### `zeta_neg_one`
 
-**In plain words:** The Riemann zeta function, extended to the input −1, gives exactly −1/12.
+The Riemann zeta function, extended to the input −1, gives exactly −1/12.
 
 ζ(−1) = −1/12.
 
@@ -46,7 +48,7 @@ def zeta_neg_one : Prop := riemannZeta (-1) = -1 / 12
 <a id="w2_times_zeta"></a>
 ### `w2_times_zeta`
 
-**In plain words:** The biggest cycle length on which every open position squares to 1 is 24, and 24 times the zeta value at −1 is exactly −2.
+The biggest cycle length on which every open position squares to 1 is 24, and 24 times the zeta value at −1 is exactly −2.
 
 The largest cycle length on which every open position squares to 1 is 24, and it times ζ(−1) is −2.
 

@@ -4,6 +4,8 @@
 
 **Status:** proved in Lean · **Diagram:** [Foundations: wheels, cycles and columns](../../GRAPH.md#foundations-wheels-cycles-and-columns)
 
+## Explanation
+
 Turn each wheel to a position chosen uniformly at random, independently. The chance that every member of a given finite set of positions survives equals the product over the wheels of one minus the number of distinct positions the set occupies on that wheel over the wheel size: exactly the pattern's survivor share. By the Chinese Remainder Theorem each choice of rotations is a shift of the whole cycle, so this is a count of shifts. The random-sieve model of Banks, Ford and Tao and the starting point of the large-gap construction (Ford Lemma 8.4). As proved: matches the plan; the survival share is stated for the wheels below the limit, as the share of the cycle surviving the pattern.
 
 **What it adds:** SurvivorCount counts the surviving positions of the cycle; this node reads that count as a probability: each setting of the wheels is one shift of the cycle (CRT), so the survival chance under random rotations is the pattern's survivor share.
@@ -30,7 +32,7 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="rotation_is_shift"></a>
 ### `rotation_is_shift`
 
-**In plain words:** Picking one position on each wheel up to the limit, in any way you like, always picks out exactly one position of the combined cycle.
+Picking one position on each wheel up to the limit, in any way you like, always picks out exactly one position of the combined cycle.
 
 Every choice of one position per active wheel is exactly one position of the combined cycle.
 
@@ -59,7 +61,7 @@ def rotation_is_shift : Prop :=
 <a id="random_rotation_survival"></a>
 ### `random_rotation_survival`
 
-**In plain words:** The share of the combined cycle where a pattern you choose survives every wheel is the product, over the wheels, of the share of each wheel's positions the pattern leaves free.
+The share of the combined cycle where a pattern you choose survives every wheel is the product, over the wheels, of the share of each wheel's positions the pattern leaves free.
 
 Under random rotations the chance that a pattern survives is the product over the wheels of one minus w over the wheel size.
 

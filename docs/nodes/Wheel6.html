@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wheel6 — the 6n±1 wheel · RNS Sieve Network</title>
 <script>try { var t = localStorage.getItem("rns-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<link rel="stylesheet" href="../katex/katex.min.css">
 <style>
 /* Shared colours for docs/index.html and docs/nodes/*.html.
    Dark is the default; the page's switch sets data-theme="light". */
@@ -76,6 +77,10 @@ pre { background: var(--code); border: 1px solid var(--line2); border-radius: 6p
   overflow-x: auto; font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; margin: 10px 0 0; }
 code { font: 13px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 .openc { background: var(--open-f); border-radius: 4px; padding: 0 5px; }
+.math p { margin: 6px 0; }
+.math.formula { background: var(--bg); border: 1px solid var(--line2); border-radius: 6px;
+  padding: 6px 12px; margin: 10px 0; }
+.math .katex-display { margin: 10px 0; overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
 .muted { color: var(--ink2); }
 ul { padding-left: 20px; } li { margin: 5px 0; }
 
@@ -90,7 +95,7 @@ ul { padding-left: 20px; } li { margin: 5px 0; }
   <a href="https://github.com/golfbum71/RNS-Sieve-Network">Repository</a>
 </header>
 <main>
-<h1>Wheel6 (6n±1)</h1><div class="title">the 6n±1 wheel</div><span class="chip k-verified"><svg width="14" height="14"><circle cx="7" cy="7" r="5"/></svg>Proved in Lean</span><span class="chip">ring 1</span><span class="chip">Foundations: wheels, cycles and columns</span><p>Every prime above 3 leaves remainder 1 or 5 on division by 6.</p><p><b>Key step:</b> A prime above 3 is divisible by neither 2 nor 3, and the only remainders on division by 6 that avoid both are 1 and 5.</p><h2>Rests on</h2><p class="muted">No other node. Uses the shared vocabulary: <code>is_candidate</code></p><h2>Used by</h2><a class="nodelink" href="ColumnStructure.html">ColumnStructure</a><a class="nodelink" href="SophieGermainWheel.html">SophieGermainWheel</a><a class="nodelink" href="GapTracks.html">GapTracks</a><a class="nodelink" href="RailBrunTitchmarsh.html">RailBrunTitchmarsh</a><a class="nodelink" href="GoldbachStacks.html">GoldbachStacks</a><h2>Published sources</h2><ul><li><a href="https://en.wikipedia.org/wiki/Primality_test">Primality test (Wikipedia), simple methods</a> <span class=muted>— states that a prime above 3 leaves remainder 1 or 5 on division by 6, the fact this node proves</span></li></ul><h2>Claims (1)</h2><div class="claim" id="prime_gt_three_is_candidate"><div class="cid">prime_gt_three_is_candidate</div><div class="cst">proved in Lean</div><div><b>In plain words:</b> Every prime bigger than 3 sits one step away from a multiple of 6, either one above it or one below it.</div><div>Every prime above 3 leaves remainder 1 or 5 on division by 6.</div><pre><code>/-- In plain words: Every prime bigger than 3 sits one step away from a multiple of 6, either one
+<h1>Wheel6 (6n±1)</h1><div class="title">the 6n±1 wheel</div><span class="chip k-verified"><svg width="14" height="14"><circle cx="7" cy="7" r="5"/></svg>Proved in Lean</span><span class="chip">ring 1</span><span class="chip">Foundations: wheels, cycles and columns</span><h2>Explanation</h2><p>Every prime above 3 leaves remainder 1 or 5 on division by 6.</p><p><b>Key step:</b> A prime above 3 is divisible by neither 2 nor 3, and the only remainders on division by 6 that avoid both are 1 and 5.</p><h2>Rests on</h2><p class="muted">No other node. Uses the shared vocabulary: <code>is_candidate</code></p><h2>Used by</h2><a class="nodelink" href="ColumnStructure.html">ColumnStructure</a><a class="nodelink" href="SophieGermainWheel.html">SophieGermainWheel</a><a class="nodelink" href="GapTracks.html">GapTracks</a><a class="nodelink" href="RailBrunTitchmarsh.html">RailBrunTitchmarsh</a><a class="nodelink" href="GoldbachStacks.html">GoldbachStacks</a><h2>Published sources</h2><ul><li><a href="https://en.wikipedia.org/wiki/Primality_test">Primality test (Wikipedia), simple methods</a> <span class=muted>— states that a prime above 3 leaves remainder 1 or 5 on division by 6, the fact this node proves</span></li></ul><h2>Claims (1)</h2><div class="claim" id="prime_gt_three_is_candidate"><div class="cid">prime_gt_three_is_candidate</div><div class="cst">proved in Lean</div><p>Every prime bigger than 3 sits one step away from a multiple of 6, either one above it or one below it.</p><div>Every prime above 3 leaves remainder 1 or 5 on division by 6.</div><div class="math formula"><p>For every prime $p &gt; 3$:</p><p>$$p \equiv 1 \ \text{ or } \ p \equiv 5 \pmod 6$$</p><p>Equivalently, $p = 6n \pm 1$ for some whole number $n \ge 1$.</p></div><pre><code>/-- In plain words: Every prime bigger than 3 sits one step away from a multiple of 6, either one
 above it or one below it.
 
 **Every prime above 3 passes the mod-6 wheel.** For every prime number
@@ -109,5 +114,10 @@ def prime_gt_three_is_candidate : Prop :=
   });
   label();
 })();</script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/auto-render.min.js"></script>
+<script>if (window.renderMathInElement) document.querySelectorAll(".math").forEach(el =>
+  renderMathInElement(el, {throwOnError: false, delimiters: [
+    {left: "$$", right: "$$", display: true}, {left: "$", right: "$", display: false}]}));</script>
 </body>
 </html>

@@ -4,6 +4,8 @@
 
 **Status:** proved in Lean · **Diagram:** [How survivors spread across the cycle](../../GRAPH.md#how-survivors-spread-across-the-cycle)
 
+## Explanation
+
 For prime wheels, add up over the survivors of one cycle the greatest common divisor of (the survivor minus one) with the cycle length; the total is the number of survivors times two to the number of wheels. Menon's identity for a squarefree modulus, proved.
 
 **Key step:** count_one_mod: for each divisor d of the cycle, the survivors leaving remainder 1 on division by d number φ(cycle/d); writing gcd(k − 1, cycle) as the sum of φ(d) over the divisors d of it and swapping the sums, every one of the 2^(number of wheels) divisors contributes the same total φ(cycle).
@@ -27,7 +29,7 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="menon_wheel_sum"></a>
 ### `menon_wheel_sum`
 
-**In plain words:** Over the survivors of one cycle, adding up the greatest common factor of (survivor − 1) with the cycle length gives the number of survivors times two to the number of wheels.
+Over the survivors of one cycle, adding up the greatest common factor of (survivor − 1) with the cycle length gives the number of survivors times two to the number of wheels.
 
 Over the survivors of one cycle, the gcds of (survivor minus one) with the cycle length add up to the survivor count times two to the number of wheels.
 

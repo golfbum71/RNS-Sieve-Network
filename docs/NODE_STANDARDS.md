@@ -115,11 +115,22 @@ These rules carry those lessons into the network.
   "the number of offsets", not `p`, `M`, `T.card`.
 - The same sentence opens the claim's docstring in `Conclusions.lean` as a
   line starting `In plain words:`. The node page shows it first, above the
-  `summary:` and the Lean.
+  `summary:`, the mathematical notation and the Lean.
 - The plain statement says which quantities the reader is free to pick and
   which are fixed by the construction ("for any pattern you choose", "a
   constant that depends only on the number of forms"). A defined quantity is
   never written as if it were a free choice.
+
+### 6.1a Mathematical notation of every claim
+
+- Each claim has a `math:` line in `formalization.yaml`: the Lean statement in
+  ordinary mathematical notation, in LaTeX between `$...$` or `$$...$$`. It
+  says exactly what the Lean says, with the same hypotheses and ranges.
+- Letters used by more than one claim are defined once, under `notation:` in
+  the `node:` block.
+- Write both as block text (`math: |`) so backslashes and colons are safe.
+- Lean checks the Lean, not this translation; the Lean statement is the
+  official one.
 
 ### 6.2 Every term the claim uses is one click away
 

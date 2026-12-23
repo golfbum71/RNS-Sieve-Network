@@ -4,6 +4,8 @@
 
 **Status:** proved in Lean · **Diagram:** [Patterns, admissibility and the Hardy-Littlewood constants](../../GRAPH.md#patterns-admissibility-and-the-hardy-littlewood-constants)
 
+## Explanation
+
 The network's admissibility (fewer occupied positions than the wheel size, at every wheel) is the same as PrimeGapsLib's (some residue class missed, at every prime). So PrimeGapsLib's Lean results on admissible sets, including infinitely many prime gaps of at most 246 assuming Bombieri-Vinogradov, apply to the network's admissible patterns unchanged.
 
 **Key step:** w_lt_iff: covering fewer than all of a wheel's positions is the same as missing some position below the wheel size.
@@ -27,7 +29,7 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="admissible_iff_primegaps"></a>
 ### `admissible_iff_primegaps`
 
-**In plain words:** For any offset pattern, the network's test "every wheel keeps a free position" and PrimeGapsLib's test "every wheel misses some remainder" give the same answer.
+For any offset pattern, the network's test "every wheel keeps a free position" and PrimeGapsLib's test "every wheel misses some remainder" give the same answer.
 
 An offset pattern is admissible in the network's sense exactly when it is admissible in PrimeGapsLib's sense.
 

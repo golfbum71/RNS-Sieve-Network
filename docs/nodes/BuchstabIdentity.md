@@ -4,6 +4,8 @@
 
 **Status:** proved in Lean · **Diagram:** [Sieve methods: Brun, Hooley, Selberg](../../GRAPH.md#sieve-methods-brun-hooley-selberg)
 
+## Explanation
+
 The survivors of the wheels up to a larger prime equal the survivors of the wheels up to a smaller one, minus, for each wheel in between, the positions it is the first to block. With the plain pattern this is Legendre's recurrence for phi(x, a): bringing in the next wheel removes the survivors of the earlier wheels among the multiples of the new prime. Buchstab's identity, Ford Lemma 3.8. As proved: matches the plan (all three claims, for any finite sets of prime wheels).
 
 **What it adds:** SurvivorCount and BrunPureSieve count the survivors of a fixed set of wheels; this node says how the count changes when wheels are added, one at a time (Legendre) or several at once (Buchstab).
@@ -30,7 +32,7 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="legendre_phi_recurrence"></a>
 ### `legendre_phi_recurrence`
 
-**In plain words:** Adding one more prime wheel q to a set of wheels removes, from the survivors up to N, exactly as many numbers as there are survivors of the old wheels up to N divided by q.
+Adding one more prime wheel q to a set of wheels removes, from the survivors up to N, exactly as many numbers as there are survivors of the old wheels up to N divided by q.
 
 Adding a prime wheel q removes the survivors of the earlier wheels up to N divided by q.
 
@@ -58,7 +60,7 @@ def legendre_phi_recurrence : Prop :=
 <a id="buchstab_identity"></a>
 ### `buchstab_identity`
 
-**In plain words:** The survivors of old and new wheels together are the survivors of the old wheels, minus, for each new wheel, the positions where it is the first new wheel to block.
+The survivors of old and new wheels together are the survivors of the old wheels, minus, for each new wheel, the positions where it is the first new wheel to block.
 
 Survivors of old and new wheels = survivors of the old wheels minus, per new wheel, the positions it is the first new wheel to block.
 
@@ -89,7 +91,7 @@ def buchstab_identity : Prop :=
 <a id="buchstab_product_identity"></a>
 ### `buchstab_product_identity`
 
-**In plain words:** The product of (1 − each share) equals 1 minus the sum, over each share, of that share times the product of (1 − share) for all the smaller ones.
+The product of (1 − each share) equals 1 minus the sum, over each share, of that share times the product of (1 − share) for all the smaller ones.
 
 The product of one minus each share is one minus the sum of each share times the product for the smaller wheels.
 

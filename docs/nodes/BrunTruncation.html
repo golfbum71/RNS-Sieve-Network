@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BrunTruncation — stopping inclusion-exclusion early for a product of shares (Brun stage 3) · RNS Sieve Network</title>
 <script>try { var t = localStorage.getItem("rns-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<link rel="stylesheet" href="../katex/katex.min.css">
 <style>
 /* Shared colours for docs/index.html and docs/nodes/*.html.
    Dark is the default; the page's switch sets data-theme="light". */
@@ -76,6 +77,10 @@ pre { background: var(--code); border: 1px solid var(--line2); border-radius: 6p
   overflow-x: auto; font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; margin: 10px 0 0; }
 code { font: 13px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 .openc { background: var(--open-f); border-radius: 4px; padding: 0 5px; }
+.math p { margin: 6px 0; }
+.math.formula { background: var(--bg); border: 1px solid var(--line2); border-radius: 6px;
+  padding: 6px 12px; margin: 10px 0; }
+.math .katex-display { margin: 10px 0; overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
 .muted { color: var(--ink2); }
 ul { padding-left: 20px; } li { margin: 5px 0; }
 
@@ -90,7 +95,7 @@ ul { padding-left: 20px; } li { margin: 5px 0; }
   <a href="https://github.com/golfbum71/RNS-Sieve-Network">Repository</a>
 </header>
 <main>
-<h1>BrunTruncation</h1><div class="title">stopping inclusion-exclusion early for a product of shares (Brun stage 3)</div><span class="chip k-verified"><svg width="14" height="14"><circle cx="7" cy="7" r="5"/></svg>Proved in Lean</span><span class="chip">ring 1</span><span class="chip">Sieve methods: Brun, Hooley, Selberg</span><p>With shares between zero and one, inclusion-exclusion for the product of one minus each share, stopped after the sets of at most some number of wheels, overestimates at an even stopping point and underestimates at an odd one, by at most the sum over sets of one more wheel of the product of their shares; that sum is at most the total share to that power over its factorial.</p><p><b>What it adds:</b> BrunPureSieve stops inclusion-exclusion early for counts; this node does the same for the product of one minus each wheel&#x27;s share, with the size of the error, stage 3 of Brun&#x27;s theorem.</p><p><b>Key step:</b> trunc_prod_insert: adding one wheel a changes the truncated sum by −(share of a) × (the truncated sum one level shorter), which matches how the full product changes, so the error bounds pass from s to s ∪ {a} by induction.</p><h2>Rests on</h2><p class="muted">No other node: Mathlib and the shared vocabulary only.</p><h2>Used by</h2><a class="nodelink" href="BrunTwinBound.html">BrunTwinBound</a><a class="nodelink" href="BrunAnalytic.html">BrunAnalytic</a><a class="nodelink" href="BrunHooley.html">BrunHooley</a><a class="nodelink" href="BrunSharp.html">BrunSharp</a><h2>Published sources</h2><ul><li><a href="https://en.wikipedia.org/wiki/Brun_sieve">Brun sieve (Wikipedia)</a></li></ul><h2>Claims (2)</h2><div class="claim" id="truncation_error"><div class="cid">truncation_error</div><div class="cst">proved in Lean</div><div><b>In plain words:</b> Stopping the expansion of the product of (1 − share) after a fixed number of wheels makes an error with a known sign, no bigger than the next term (the sum over sets of one more wheel of the product of their shares).</div><div>The signed error of stopping early lies between zero and the sum over the sets of one more wheel of the product of their shares.</div><pre><code>/-- In plain words: Stopping the expansion of the product of (1 − share) after a fixed number of
+<h1>BrunTruncation</h1><div class="title">stopping inclusion-exclusion early for a product of shares (Brun stage 3)</div><span class="chip k-verified"><svg width="14" height="14"><circle cx="7" cy="7" r="5"/></svg>Proved in Lean</span><span class="chip">ring 1</span><span class="chip">Sieve methods: Brun, Hooley, Selberg</span><h2>Explanation</h2><p>With shares between zero and one, inclusion-exclusion for the product of one minus each share, stopped after the sets of at most some number of wheels, overestimates at an even stopping point and underestimates at an odd one, by at most the sum over sets of one more wheel of the product of their shares; that sum is at most the total share to that power over its factorial.</p><p><b>What it adds:</b> BrunPureSieve stops inclusion-exclusion early for counts; this node does the same for the product of one minus each wheel&#x27;s share, with the size of the error, stage 3 of Brun&#x27;s theorem.</p><p><b>Key step:</b> trunc_prod_insert: adding one wheel a changes the truncated sum by −(share of a) × (the truncated sum one level shorter), which matches how the full product changes, so the error bounds pass from s to s ∪ {a} by induction.</p><h2>Rests on</h2><p class="muted">No other node: Mathlib and the shared vocabulary only.</p><h2>Used by</h2><a class="nodelink" href="BrunTwinBound.html">BrunTwinBound</a><a class="nodelink" href="BrunAnalytic.html">BrunAnalytic</a><a class="nodelink" href="BrunHooley.html">BrunHooley</a><a class="nodelink" href="BrunSharp.html">BrunSharp</a><h2>Published sources</h2><ul><li><a href="https://en.wikipedia.org/wiki/Brun_sieve">Brun sieve (Wikipedia)</a></li></ul><h2>Claims (2)</h2><div class="claim" id="truncation_error"><div class="cid">truncation_error</div><div class="cst">proved in Lean</div><p>Stopping the expansion of the product of (1 − share) after a fixed number of wheels makes an error with a known sign, no bigger than the next term (the sum over sets of one more wheel of the product of their shares).</p><div>The signed error of stopping early lies between zero and the sum over the sets of one more wheel of the product of their shares.</div><pre><code>/-- In plain words: Stopping the expansion of the product of (1 − share) after a fixed number of
 wheels makes an error with a known sign, no bigger than the next term (the sum over sets of one
 more wheel of the product of their shares).
 
@@ -101,7 +106,7 @@ more wheel. -/
 def truncation_error : Prop :=
   ∀ (W : Finset Nat) (x : Nat → ℝ) (t : Nat), (∀ p ∈ W, 0 ≤ x p ∧ x p ≤ 1) →
     0 ≤ (-1 : ℝ) ^ t * (trunc_prod W x t - ∏ p ∈ W, (1 - x p)) ∧
-    (-1 : ℝ) ^ t * (trunc_prod W x t - ∏ p ∈ W, (1 - x p)) ≤ esymm_k W x (t + 1)</code></pre><div class="row"><span class="lbl">Rests on:</span> no other node (Mathlib and the Vocabulary only)</div><div class="row"><a href="https://github.com/golfbum71/RNS-Sieve-Network/blob/main/RNSNetwork/Nodes/BrunTruncation/Conclusions.lean#L54">Statement in Conclusions.lean ↗</a></div><div class="row"><span class="lbl">Proof:</span> <a href="https://github.com/golfbum71/RNS-Sieve-Network/blob/main/RNSSolutions/BrunTruncation.lean#L134"><code>RNS.BrunTruncation.truncation_error_holds</code> ↗</a></div></div><div class="claim" id="esymm_power_bound"><div class="cid">esymm_power_bound</div><div class="cst">proved in Lean</div><div><b>In plain words:</b> The sum over all sets of k wheels of the product of their shares is at most the total share raised to the k-th power, divided by k factorial.</div><div>The sum over the sets of k wheels of the product of their shares is at most the total share to the k over k factorial.</div><pre><code>/-- In plain words: The sum over all sets of k wheels of the product of their shares is at most the
+    (-1 : ℝ) ^ t * (trunc_prod W x t - ∏ p ∈ W, (1 - x p)) ≤ esymm_k W x (t + 1)</code></pre><div class="row"><span class="lbl">Rests on:</span> no other node (Mathlib and the Vocabulary only)</div><div class="row"><a href="https://github.com/golfbum71/RNS-Sieve-Network/blob/main/RNSNetwork/Nodes/BrunTruncation/Conclusions.lean#L54">Statement in Conclusions.lean ↗</a></div><div class="row"><span class="lbl">Proof:</span> <a href="https://github.com/golfbum71/RNS-Sieve-Network/blob/main/RNSSolutions/BrunTruncation.lean#L134"><code>RNS.BrunTruncation.truncation_error_holds</code> ↗</a></div></div><div class="claim" id="esymm_power_bound"><div class="cid">esymm_power_bound</div><div class="cst">proved in Lean</div><p>The sum over all sets of k wheels of the product of their shares is at most the total share raised to the k-th power, divided by k factorial.</p><div>The sum over the sets of k wheels of the product of their shares is at most the total share to the k over k factorial.</div><pre><code>/-- In plain words: The sum over all sets of k wheels of the product of their shares is at most the
 total share raised to the k-th power, divided by k factorial.
 
 **The power bound.** With nonnegative shares, the sum over the sets of `k`
@@ -121,5 +126,10 @@ def esymm_power_bound : Prop :=
   });
   label();
 })();</script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/auto-render.min.js"></script>
+<script>if (window.renderMathInElement) document.querySelectorAll(".math").forEach(el =>
+  renderMathInElement(el, {throwOnError: false, delimiters: [
+    {left: "$$", right: "$$", display: true}, {left: "$", right: "$", display: false}]}));</script>
 </body>
 </html>

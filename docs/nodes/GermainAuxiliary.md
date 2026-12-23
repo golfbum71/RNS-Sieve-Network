@@ -4,6 +4,8 @@
 
 **Status:** proved in Lean · **Diagram:** [Sophie Germain primes](../../GRAPH.md#sophie-germain-primes)
 
+## Explanation
+
 If some prime wheel q has no two p-th power positions next to each other and does not have p at a p-th power position (an auxiliary prime), then x^p + y^p + z^p = 0 forces p to divide x y z. The wheel 2p+1 is auxiliary for Sophie Germain primes; the wheels 29 and 53, checked position by position, are auxiliary for 7 and 13, giving the first case of Fermat's Last Theorem for those exponents, which are not Sophie Germain primes.
 
 **Key step:** blocked: on an auxiliary wheel, three nonzero p-th powers cannot add to 0 (dividing by one of them would make two p-th powers neighbours), so the wheel divides one of x, y, z; then, as in SophieGermainTheorem, p would sit at a p-th power on that wheel, which the second condition forbids.
@@ -20,7 +22,7 @@ Published work this node rests on or relates to; each entry says how.
 <a id="auxiliary_prime_theorem"></a>
 ### `auxiliary_prime_theorem`
 
-**In plain words:** For an odd prime p that has an auxiliary prime (a wheel on which no two nonzero p-th powers are neighbours and p itself is not a p-th power), any whole-number solution of x^p + y^p + z^p = 0 has p dividing one of x, y, z.
+For an odd prime p that has an auxiliary prime (a wheel on which no two nonzero p-th powers are neighbours and p itself is not a p-th power), any whole-number solution of x^p + y^p + z^p = 0 has p dividing one of x, y, z.
 
 For an odd prime p with an auxiliary prime, any integer solution of x^p + y^p + z^p = 0 has p dividing x y z.
 
@@ -48,7 +50,7 @@ def auxiliary_prime_theorem : Prop :=
 <a id="sophie_germain_wheel_auxiliary"></a>
 ### `sophie_germain_wheel_auxiliary`
 
-**In plain words:** For an odd Sophie Germain prime p, the wheel of size 2p + 1 is an auxiliary prime for p.
+For an odd Sophie Germain prime p, the wheel of size 2p + 1 is an auxiliary prime for p.
 
 For an odd Sophie Germain prime p, the wheel of size 2p+1 is auxiliary for p.
 
@@ -73,7 +75,7 @@ def sophie_germain_wheel_auxiliary : Prop :=
 <a id="auxiliary_seven"></a>
 ### `auxiliary_seven`
 
-**In plain words:** The wheel of size 29 is an auxiliary prime for 7 (checked position by position).
+The wheel of size 29 is an auxiliary prime for 7 (checked position by position).
 
 The wheel of size 29 is auxiliary for 7 (checked position by position).
 
@@ -95,7 +97,7 @@ def auxiliary_seven : Prop := auxiliary_prime 7 29
 <a id="auxiliary_thirteen"></a>
 ### `auxiliary_thirteen`
 
-**In plain words:** The wheel of size 53 is an auxiliary prime for 13 (checked position by position).
+The wheel of size 53 is an auxiliary prime for 13 (checked position by position).
 
 The wheel of size 53 is auxiliary for 13 (checked position by position).
 
@@ -118,7 +120,7 @@ def auxiliary_thirteen : Prop := auxiliary_prime 13 53
 <a id="fermat_first_case_seven"></a>
 ### `fermat_first_case_seven`
 
-**In plain words:** Any whole-number solution of x^7 + y^7 = z^7 has 7 dividing one of x, y, z.
+Any whole-number solution of x^7 + y^7 = z^7 has 7 dividing one of x, y, z.
 
 Any integer solution of x^7 + y^7 = z^7 has 7 dividing x y z.
 
@@ -137,7 +139,7 @@ def fermat_first_case_seven : Prop :=
 <a id="fermat_first_case_thirteen"></a>
 ### `fermat_first_case_thirteen`
 
-**In plain words:** Any whole-number solution of x^13 + y^13 = z^13 has 13 dividing one of x, y, z.
+Any whole-number solution of x^13 + y^13 = z^13 has 13 dividing one of x, y, z.
 
 Any integer solution of x^13 + y^13 = z^13 has 13 dividing x y z.
 

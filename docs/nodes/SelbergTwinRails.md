@@ -4,6 +4,8 @@
 
 **Status:** proved in Lean · **Diagram:** [Sieve methods: Brun, Hooley, Selberg](../../GRAPH.md#sieve-methods-brun-hooley-selberg)
 
+## Explanation
+
 The wheels from 5 up form a Selberg sieve problem for the twin columns, with each wheel's share two over the wheel; the wheels 2 and 3 must be left out, since Mathlib's sieve needs every share positive and the columns have share zero there. Selberg's Lambda-squared weights then give at most four times the twin-prime constant times N over log N squared twin pairs, four times the conjectured count. Ford Theorems 4.1 and 4.5. The same argument bounds pairs at any even gap and Goldbach pairs by four times their conjectured counts.
 
 **What it adds:** The Brun nodes lose a power of log log N or of log N; this has the right order with an explicit constant.
@@ -31,7 +33,7 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="selberg_twin_columns_bound"></a>
 ### `selberg_twin_columns_bound`
 
-**In plain words:** For any level y ≥ 1, the positions 1 to N that survive every twin wheel from 5 up to the cut-off number at most N over Selberg's twin sum, plus the sum over the divisors d of the wheel product up to y of 6 to the number of prime factors of d.
+For any level y ≥ 1, the positions 1 to N that survive every twin wheel from 5 up to the cut-off number at most N over Selberg's twin sum, plus the sum over the divisors d of the wheel product up to y of 6 to the number of prime factors of d.
 
 For any level y at least 1, the survivors of the twin columns (wheels from 5 up) among the positions 1 to N number at most N over Selberg's twin sum plus the sum, over divisors d of the wheel product up to y, of 6 to the number of prime factors of d.
 
@@ -64,7 +66,7 @@ def selberg_twin_columns_bound : Prop :=
 <a id="twin_selberg_sum_lower"></a>
 ### `twin_selberg_sum_lower`
 
-**In plain words:** When the level y is at least 6⁴ and below the square of the cut-off, Selberg's twin sum is at least (log y − 4 log 6)²/576: it grows like (log y)², as in Ford's Theorem 4.4, with a crude constant.
+When the level y is at least 6⁴ and below the square of the cut-off, Selberg's twin sum is at least (log y − 4 log 6)²/576: it grows like (log y)², as in Ford's Theorem 4.4, with a crude constant.
 
 When the level y is at least 6^4 and below the square of the cut-off, Selberg's twin sum is at least (log y - 4 log 6)^2 / 576, the order log^2 y of Ford's Theorem 4.4 with a crude constant.
 
@@ -92,7 +94,7 @@ def twin_selberg_sum_lower : Prop :=
 <a id="selberg_twin_bound"></a>
 ### `selberg_twin_bound`
 
-**In plain words:** From N = 5184⁸ on, the twin prime pairs up to N number at most 40000 × N/(log N)²: the right order (Brun's method gives only N/(log N)^(3/2)), with a crude constant.
+From N = 5184⁸ on, the twin prime pairs up to N number at most 40000 × N/(log N)²: the right order (Brun's method gives only N/(log N)^(3/2)), with a crude constant.
 
 From N at least 5184^8 on, the twin prime pairs up to N number at most 40000 N / log^2 N (level t^2, cut-off t^2 + 1, t the eighth root of N rounded down). The right order, against Brun's N / log^(3/2) N; the constant is crude.
 
@@ -119,7 +121,7 @@ def selberg_twin_bound : Prop :=
 <a id="selberg_gap_bound"></a>
 ### `selberg_gap_bound`
 
-**In plain words:** For any gap h above 0 and N from 5184⁸ on, the prime pairs up to N with difference h number at most 40000 × (the product over primes p ≥ 5 dividing h of p/(p − 2)) × N/(log N)².
+For any gap h above 0 and N from 5184⁸ on, the prime pairs up to N with difference h number at most 40000 × (the product over primes p ≥ 5 dividing h of p/(p − 2)) × N/(log N)².
 
 For a gap h > 0 and N at least 5184^8, the prime pairs up to N at gap h number at most 40000 times the product, over the primes p from 5 up dividing h, of p/(p - 2), times N / log^2 N.
 
@@ -148,7 +150,7 @@ def selberg_gap_bound : Prop :=
 <a id="selberg_goldbach_bound"></a>
 ### `selberg_goldbach_bound`
 
-**In plain words:** For N from 5184⁸ on, the ways of writing N as a sum of two primes number at most 40000 × (the product over primes p ≥ 5 dividing N of p/(p − 2)) × N/(log N)².
+For N from 5184⁸ on, the ways of writing N as a sum of two primes number at most 40000 × (the product over primes p ≥ 5 dividing N of p/(p − 2)) × N/(log N)².
 
 For N at least 5184^8, the ways of writing N as a sum of two primes number at most 40000 times the product, over the primes p from 5 up dividing N, of p/(p - 2), times N / log^2 N.
 

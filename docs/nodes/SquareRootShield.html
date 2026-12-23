@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SquareRootShield — trial division only needs small wheels · RNS Sieve Network</title>
 <script>try { var t = localStorage.getItem("rns-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<link rel="stylesheet" href="../katex/katex.min.css">
 <style>
 /* Shared colours for docs/index.html and docs/nodes/*.html.
    Dark is the default; the page's switch sets data-theme="light". */
@@ -76,6 +77,10 @@ pre { background: var(--code); border: 1px solid var(--line2); border-radius: 6p
   overflow-x: auto; font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; margin: 10px 0 0; }
 code { font: 13px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 .openc { background: var(--open-f); border-radius: 4px; padding: 0 5px; }
+.math p { margin: 6px 0; }
+.math.formula { background: var(--bg); border: 1px solid var(--line2); border-radius: 6px;
+  padding: 6px 12px; margin: 10px 0; }
+.math .katex-display { margin: 10px 0; overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
 .muted { color: var(--ink2); }
 ul { padding-left: 20px; } li { margin: 5px 0; }
 
@@ -90,7 +95,7 @@ ul { padding-left: 20px; } li { margin: 5px 0; }
   <a href="https://github.com/golfbum71/RNS-Sieve-Network">Repository</a>
 </header>
 <main>
-<h1>SquareRootShield</h1><div class="title">trial division only needs small wheels</div><span class="chip k-verified"><svg width="14" height="14"><circle cx="7" cy="7" r="5"/></svg>Proved in Lean</span><span class="chip">ring 1</span><span class="chip">Foundations: wheels, cycles and columns</span><p>A number is prime exactly when no prime at or below the square root of the ceiling divides it.</p><p><b>Key step:</b> A number that is not prime has a factor no bigger than its own square root, and the smallest factor of that factor is a prime that is just as small (Nat.prime_def_le_sqrt and Nat.minFac).</p><h2>Rests on</h2><p class="muted">No other node: Mathlib and the shared vocabulary only.</p><h2>Used by</h2><a class="nodelink" href="ShieldCertificates.html">ShieldCertificates</a><a class="nodelink" href="TwinSquareWindow.html">TwinSquareWindow</a><h2>Published sources</h2><ul><li><a href="https://en.wikipedia.org/wiki/Primality_test">Primality test (Wikipedia), simple methods</a> <span class=muted>— trial division up to the square root suffices, the fact this node proves</span></li><li><a href="https://en.wikipedia.org/wiki/Trial_division">Trial division (Wikipedia)</a> <span class=muted>— the method, classical</span></li></ul><h2>Claims (1)</h2><div class="claim" id="square_root_shield"><div class="cid">square_root_shield</div><div class="cst">proved in Lean</div><div><b>In plain words:</b> Up to any ceiling you pick, a number is prime exactly when none of the primes up to the square root of the ceiling divides it (other than the number itself).</div><div>Below a ceiling, a number is prime exactly when no smaller prime at or below the square root of the ceiling divides it.</div><pre><code>/-- In plain words: Up to any ceiling you pick, a number is prime exactly when none of the primes up
+<h1>SquareRootShield</h1><div class="title">trial division only needs small wheels</div><span class="chip k-verified"><svg width="14" height="14"><circle cx="7" cy="7" r="5"/></svg>Proved in Lean</span><span class="chip">ring 1</span><span class="chip">Foundations: wheels, cycles and columns</span><h2>Explanation</h2><p>A number is prime exactly when no prime at or below the square root of the ceiling divides it.</p><p><b>Key step:</b> A number that is not prime has a factor no bigger than its own square root, and the smallest factor of that factor is a prime that is just as small (Nat.prime_def_le_sqrt and Nat.minFac).</p><h2>Rests on</h2><p class="muted">No other node: Mathlib and the shared vocabulary only.</p><h2>Used by</h2><a class="nodelink" href="ShieldCertificates.html">ShieldCertificates</a><a class="nodelink" href="TwinSquareWindow.html">TwinSquareWindow</a><h2>Published sources</h2><ul><li><a href="https://en.wikipedia.org/wiki/Primality_test">Primality test (Wikipedia), simple methods</a> <span class=muted>— trial division up to the square root suffices, the fact this node proves</span></li><li><a href="https://en.wikipedia.org/wiki/Trial_division">Trial division (Wikipedia)</a> <span class=muted>— the method, classical</span></li></ul><h2>Claims (1)</h2><div class="claim" id="square_root_shield"><div class="cid">square_root_shield</div><div class="cst">proved in Lean</div><p>Up to any ceiling you pick, a number is prime exactly when none of the primes up to the square root of the ceiling divides it (other than the number itself).</p><div>Below a ceiling, a number is prime exactly when no smaller prime at or below the square root of the ceiling divides it.</div><pre><code>/-- In plain words: Up to any ceiling you pick, a number is prime exactly when none of the primes up
 to the square root of the ceiling divides it (other than the number itself).
 
 **The square-root shield.** For every ceiling and every number from 2 up
@@ -111,5 +116,10 @@ def square_root_shield : Prop :=
   });
   label();
 })();</script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/auto-render.min.js"></script>
+<script>if (window.renderMathInElement) document.querySelectorAll(".math").forEach(el =>
+  renderMathInElement(el, {throwOnError: false, delimiters: [
+    {left: "$$", right: "$$", display: true}, {left: "$", right: "$", display: false}]}));</script>
 </body>
 </html>

@@ -4,6 +4,8 @@
 
 **Status:** proved in Lean · **Diagram:** [Foundations: wheels, cycles and columns](../../GRAPH.md#foundations-wheels-cycles-and-columns)
 
+## Explanation
+
 Original to this project (Geo's hub picture of the Collatz 3x+1 map on the 6n±1 columns). Every odd Collatz step lands on a number 6n-2, the hub; from the hub the map takes one of three loops back to the hub, chosen by the index n (the bad loop through the 6n-1 column when n is even, the loop through 6n+2 and 6n+1 when n leaves remainder 1 on division by 4, the loop through 6n+2 straight back when it leaves remainder 3), so the Collatz map becomes a map on the index. Proved here, for every index: the three loops are the Collatz map; a run of bad loops from 2^k·m ends at 3^k·m; exit pairing (the runs from 2^(k+1)·m and 2^k·m meet one loop after they end whenever 3^k·m leaves remainder 1 on division by 4); the three backward links (ladder, run entry, branch entry) are the only ways into a value, the ladder is times 4 in hub values and cycles through the remainders on division by 3, and the exit pair is built into the ladder; only the bad loop raises the index, so every peak ends a run, and every climb to a peak divisible by 3 passes through two thirds of it; and in every block of four consecutive indices the next indices add up to exactly one less (the exact fair-game average). Added the same day, the counting formula for mountains: the tree of a value below a ceiling (every index reaching it without reaching the ceiling) is the value itself plus the trees of its ladder rung, run entry and branch entry, for any value not on a cycle, and is empty at or above the ceiling; unrolled along the ladder (whose rungs are 4, 16, 64, ... times the hub value) this gives the ladder sum, also proved. Also proved: the smaller peaks inside a mountain (members ending a run) are exactly its members leaving remainder 3 on division by 6, and a peak leaving remainder 5 or 13 on division by 16 is always beaten within three loops (the free steps of a climb's staircase). Also proved: after a climb's first step, the nearest ladder number into each climb point (4v + 1) is a multiple of 3, so smaller numbers can only join a climb through 16v + 5 or a later ladder number (notes section 53). The Collatz conjecture itself is stated in hub form and never claimed.
 
 **What it adds:** Restates the Collatz map exactly in the network's 6n±1 columns and proves the structure (runs, exits, ladders, funnels) that the numerical studies of this project rest on; no new case of the conjecture is settled.
@@ -30,7 +32,7 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="hub_step_tracks_collatz"></a>
 ### `hub_step_tracks_collatz`
 
-**In plain words:** Starting from the hub value 6n − 2, the Collatz map reaches the hub value of the next index in two steps when n is even or leaves remainder 3 on division by 4, and in three steps when n leaves remainder 1.
+Starting from the hub value 6n − 2, the Collatz map reaches the hub value of the next index in two steps when n is even or leaves remainder 3 on division by 4, and in three steps when n leaves remainder 1.
 
 From the hub value 6n-2, two or three Collatz steps (by n's remainder on division by 4) reach the hub value of the next index.
 
@@ -62,7 +64,7 @@ def hub_step_tracks_collatz : Prop :=
 <a id="run_formula"></a>
 ### `run_formula`
 
-**In plain words:** Starting from 2^k × m, k steps of the hub map (each a bad loop that turns a factor 2 into a factor 3) end at 3^k × m.
+Starting from 2^k × m, k steps of the hub map (each a bad loop that turns a factor 2 into a factor 3) end at 3^k × m.
 
 Starting from 2^k·m, k steps of the hub map end at 3^k·m.
 
@@ -87,7 +89,7 @@ def run_formula : Prop :=
 <a id="exit_pairing"></a>
 ### `exit_pairing`
 
-**In plain words:** When 3^k × m leaves remainder 1 on division by 4, the run from 2^(k+1) × m and the run from 2^k × m land on the same index one loop after they end.
+When 3^k × m leaves remainder 1 on division by 4, the run from 2^(k+1) × m and the run from 2^k × m land on the same index one loop after they end.
 
 When 3^k·m leaves remainder 1 on division by 4, the runs from 2^(k+1)·m and 2^k·m land on the same index one loop after they end.
 
@@ -114,7 +116,7 @@ def exit_pairing : Prop :=
 <a id="predecessors_complete"></a>
 ### `predecessors_complete`
 
-**In plain words:** Every index u that the hub map sends to v is one of three: the ladder rung 4v − 1, the run entry 2v/3 (when 3 divides v), or the branch entry (4v − 1)/3 (when v leaves remainder 1 on division by 3).
+Every index u that the hub map sends to v is one of three: the ladder rung 4v − 1, the run entry 2v/3 (when 3 divides v), or the branch entry (4v − 1)/3 (when v leaves remainder 1 on division by 3).
 
 Every index stepping onto a value is its ladder rung, its run entry (two thirds of a multiple of 3) or its branch entry.
 
@@ -143,7 +145,7 @@ def predecessors_complete : Prop :=
 <a id="ladder_entry"></a>
 ### `ladder_entry`
 
-**In plain words:** For every index v from 1 on, the ladder rung 4v − 1 drops into v in one loop, and its hub value is exactly 4 times the hub value of v.
+For every index v from 1 on, the ladder rung 4v − 1 drops into v in one loop, and its hub value is exactly 4 times the hub value of v.
 
 The ladder rung 4v-1 drops into v in one loop, and its hub value is 4 times the hub value of v.
 
@@ -169,7 +171,7 @@ def ladder_entry : Prop :=
 <a id="ladder_cycle"></a>
 ### `ladder_cycle`
 
-**In plain words:** Each ladder rung 4v − 1 leaves a remainder one less on division by 3 than v does (counting round from 0 back to 2).
+Each ladder rung 4v − 1 leaves a remainder one less on division by 3 than v does (counting round from 0 back to 2).
 
 Each ladder rung leaves remainder one less on division by 3 than the rung below it.
 
@@ -190,7 +192,7 @@ def ladder_cycle : Prop :=
 <a id="run_entry"></a>
 ### `run_entry`
 
-**In plain words:** The even index 2j goes to 3j in one bad loop, so every multiple of 3 is entered from two thirds of itself.
+The even index 2j goes to 3j in one bad loop, so every multiple of 3 is entered from two thirds of itself.
 
 The even index 2j takes the bad loop to 3j, so every multiple of 3 is entered from two thirds of itself.
 
@@ -215,7 +217,7 @@ def run_entry : Prop :=
 <a id="pairing_is_ladder"></a>
 ### `pairing_is_ladder`
 
-**In plain words:** The branch entry 4j + 1 reaches 3j + 1 in one loop, and its double 8j + 2 reaches the same 3j + 1 in two loops (a bad loop to the next ladder rung, then down it).
+The branch entry 4j + 1 reaches 3j + 1 in one loop, and its double 8j + 2 reaches the same 3j + 1 in two loops (a bad loop to the next ladder rung, then down it).
 
 The branch entry 4j+1 and its double 8j+2 both reach 3j+1, the second by a bad loop to the next ladder rung and down it.
 
@@ -242,7 +244,7 @@ def pairing_is_ladder : Prop :=
 <a id="up_only_on_bad_loop"></a>
 ### `up_only_on_bad_loop`
 
-**In plain words:** If one step of the hub map makes an index larger, the index was even: every peak is the end of a run of bad loops.
+If one step of the hub map makes an index larger, the index was even: every peak is the end of a run of bad loops.
 
 Only an even index can grow in one step, so every peak is the end of a run of bad loops.
 
@@ -267,7 +269,7 @@ def up_only_on_bad_loop : Prop :=
 <a id="funnel_trunk"></a>
 ### `funnel_trunk`
 
-**In plain words:** If a peak P is divisible by 3, the only smaller index stepping onto it is 2P/3, so every climb to P that does not pass it goes through 2P/3.
+If a peak P is divisible by 3, the only smaller index stepping onto it is 2P/3, so every climb to P that does not pass it goes through 2P/3.
 
 The only smaller index stepping onto a peak divisible by 3 is two thirds of it, so every climb to that peak passes through it.
 
@@ -293,7 +295,7 @@ def funnel_trunk : Prop :=
 <a id="fair_block"></a>
 ### `fair_block`
 
-**In plain words:** The hub map sends the four indices 4k, 4k + 1, 4k + 2, 4k + 3 to four indices whose total is exactly one less than theirs.
+The hub map sends the four indices 4k, 4k + 1, 4k + 2, 4k + 3 to four indices whose total is exactly one less than theirs.
 
 The hub map sends any four consecutive indices from a multiple of 4 to four indices adding up to exactly one less.
 
@@ -321,7 +323,7 @@ def fair_block : Prop :=
 <a id="counting_step"></a>
 ### `counting_step`
 
-**In plain words:** For an index v below the ceiling and not on a cycle, its tree below the ceiling has 1 member for itself, plus the tree of its ladder rung, plus the tree of its run entry (if 3 divides v), plus the tree of its branch entry (if v leaves remainder 1 on division by 3).
+For an index v below the ceiling and not on a cycle, its tree below the ceiling has 1 member for itself, plus the tree of its ladder rung, plus the tree of its run entry (if 3 divides v), plus the tree of its branch entry (if v leaves remainder 1 on division by 3).
 
 For a value below the ceiling and not on a cycle, its tree below the ceiling has 1 plus the trees of its ladder rung, its run entry (if divisible by 3) and its branch entry (if remainder 1 on division by 3).
 
@@ -356,7 +358,7 @@ def counting_step : Prop :=
 <a id="count_zero_at_ceiling"></a>
 ### `count_zero_at_ceiling`
 
-**In plain words:** A value at or above the ceiling has no tree below the ceiling, so the ladder sum stops at the last rung below it.
+A value at or above the ceiling has no tree below the ceiling, so the ladder sum stops at the last rung below it.
 
 At or above the ceiling a value's tree below the ceiling is empty, so the ladder sum stops at the last rung below it.
 
@@ -381,7 +383,7 @@ def count_zero_at_ceiling : Prop :=
 <a id="rung_hub_value"></a>
 ### `rung_hub_value`
 
-**In plain words:** The hub value of the i-th ladder rung above an index v is 4^i times the hub value of v.
+The hub value of the i-th ladder rung above an index v is 4^i times the hub value of v.
 
 The hub value of ladder rung i above an index v is 4^i times the hub value of v.
 
@@ -406,7 +408,7 @@ def rung_hub_value : Prop :=
 <a id="ladder_sum"></a>
 ### `ladder_sum`
 
-**In plain words:** For an index not on a cycle, its tree below the ceiling is the sum over its ladder rungs below the ceiling of what each rung adds: 1 for the rung, plus its run entry's or branch entry's tree.
+For an index not on a cycle, its tree below the ceiling is the sum over its ladder rungs below the ceiling of what each rung adds: 1 for the rung, plus its run entry's or branch entry's tree.
 
 For an index not on a cycle, its tree below the ceiling is the sum over its ladder rungs below the ceiling of each rung plus its run entry's or branch entry's tree.
 
@@ -438,7 +440,7 @@ def ladder_sum : Prop :=
 <a id="sub_peak_rule"></a>
 ### `sub_peak_rule`
 
-**In plain words:** A member of a mountain ends a run inside it (it is odd and an even member's bad loop steps onto it) exactly when it leaves remainder 3 on division by 6.
+A member of a mountain ends a run inside it (it is odd and an even member's bad loop steps onto it) exactly when it leaves remainder 3 on division by 6.
 
 A member of a mountain ends a run inside it (odd, stepped onto by an even member's bad loop) exactly when it leaves remainder 3 on division by 6.
 
@@ -468,7 +470,7 @@ def sub_peak_rule : Prop :=
 <a id="free_step"></a>
 ### `free_step`
 
-**In plain words:** A peak leaving remainder 5 on division by 16 is beaten three loops later, and one leaving remainder 13 two loops later, so neither is ever a final peak.
+A peak leaving remainder 5 on division by 16 is beaten three loops later, and one leaving remainder 13 two loops later, so neither is ever a final peak.
 
 A peak leaving remainder 5 on division by 16 is beaten three loops later and one leaving remainder 13 two loops later, so neither is ever a final peak.
 
@@ -497,7 +499,7 @@ def free_step : Prop :=
 <a id="block_handoff"></a>
 ### `block_handoff`
 
-**In plain words:** When the row number ends in a block of at least three binary ones, five Collatz steps take its 6n + 1 number to the 6n + 1 number of the row whose n + 1 is 9/8 as big and has three fewer ones at the end.
+When the row number ends in a block of at least three binary ones, five Collatz steps take its 6n + 1 number to the 6n + 1 number of the row whose n + 1 is 9/8 as big and has three fewer ones at the end.
 
 When a row number ends in a block of at least three binary ones, five steps take its 6n+1 number to the 6n+1 number of the row whose n + 1 is nine eighths as big, three ones shorter.
 
@@ -525,7 +527,7 @@ def block_handoff : Prop :=
 <a id="block_chain"></a>
 ### `block_chain`
 
-**In plain words:** A block of 3t + L ones is handed down t times in 5t steps; each hand-off removes three factors of 2 from n + 1 and puts in two factors of 3.
+A block of 3t + L ones is handed down t times in 5t steps; each hand-off removes three factors of 2 from n + 1 and puts in two factors of 3.
 
 A block of 3t + L ones is handed down t times in 5t steps, multiplying n + 1 by 9 each time it removes three factors of 2.
 
@@ -552,7 +554,7 @@ def block_chain : Prop :=
 <a id="block_of_ones_drops"></a>
 ### `block_of_ones_drops`
 
-**In plain words:** A 6n + 1 number whose row ends in a 0 followed by 2, 3, 5, 6, 8, 11 or 14 ones drops below itself, whatever the higher digits are.
+A 6n + 1 number whose row ends in a 0 followed by 2, 3, 5, 6, 8, 11 or 14 ones drops below itself, whatever the higher digits are.
 
 A 6n+1 number whose row ends in a 0 then 2, 3, 5, 6, 8, 11 or 14 ones drops below itself, whatever the higher digits are.
 
@@ -582,7 +584,7 @@ def block_of_ones_drops : Prop :=
 <a id="climb_formula"></a>
 ### `climb_formula`
 
-**In plain words:** The number 2^j × a − 1 climbs j times (up then halve, 2j steps) to 3^j × a − 1: each climb trades one binary factor of 2 for a factor of 3.
+The number 2^j × a − 1 climbs j times (up then halve, 2j steps) to 3^j × a − 1: each climb trades one binary factor of 2 for a factor of 3.
 
 A number 2^j times a, less one, climbs j times in 2j steps to 3^j times a, less one.
 
@@ -608,7 +610,7 @@ def climb_formula : Prop :=
 <a id="halving_formula"></a>
 ### `halving_formula`
 
-**In plain words:** h halvings take 2^h × c to c.
+h halvings take 2^h × c to c.
 
 h halvings take 2^h times c to c.
 
@@ -631,7 +633,7 @@ def halving_formula : Prop :=
 <a id="one_drop_tide"></a>
 ### `one_drop_tide`
 
-**In plain words:** A climb from 2^j × m − 1 meets the tide in a single drop of h halvings exactly when the last h binary digits of m match those of the 2-adic number 1/3^j and the halvings outweigh the climb.
+A climb from 2^j × m − 1 meets the tide in a single drop of h halvings exactly when the last h binary digits of m match those of the 2-adic number 1/3^j and the halvings outweigh the climb.
 
 A climb from 2^j times m, less one, meets the tide in a single drop of h halvings exactly when the last h binary digits of m are those of the 2-adic number 1/3^j and the halvings outweigh the climb.
 
@@ -662,7 +664,7 @@ def one_drop_tide : Prop :=
 <a id="block_step"></a>
 ### `block_step`
 
-**In plain words:** One block (a climb of j, then d halvings) takes 2^j × m − 1 to c whenever the top 3^j × m − 1 equals 2^d × c.
+One block (a climb of j, then d halvings) takes 2^j × m − 1 to c whenever the top 3^j × m − 1 equals 2^d × c.
 
 One block: a climb of j and a drop of d halvings take 2^j times m, less one, to c whenever the top 3^j times m, less one, is 2^d times c.
 
@@ -687,7 +689,7 @@ def block_step : Prop :=
 <a id="block_landing"></a>
 ### `block_landing`
 
-**In plain words:** A block lands on the start of the next block, 2^j₂ × m₂ − 1, exactly when 3^j × m + 2^d = 2^(d + j₂) × m₂ + 1.
+A block lands on the start of the next block, 2^j₂ × m₂ − 1, exactly when 3^j × m + 2^d = 2^(d + j₂) × m₂ + 1.
 
 A block lands on the start of the next block, 2^j2 times m2 less one, exactly when 3^j times m plus 2^d equals 2^(d+j2) times m2 plus one.
 
@@ -714,7 +716,7 @@ def block_landing : Prop :=
 <a id="block_ending_lift"></a>
 ### `block_ending_lift`
 
-**In plain words:** Two starts agree in their last D + t binary digits exactly when their landing points agree in their last t, so the ending that builds a whole mountain is the first block's ending followed by the next block's ending carried back.
+Two starts agree in their last D + t binary digits exactly when their landing points agree in their last t, so the ending that builds a whole mountain is the first block's ending followed by the next block's ending carried back.
 
 Two starts agree in their last D + t binary digits exactly when their landing points agree in their last t, so a mountain's ending is the first block's ending followed by the next block's ending carried back.
 
@@ -742,7 +744,7 @@ def block_ending_lift : Prop :=
 <a id="two_blocks"></a>
 ### `two_blocks`
 
-**In plain words:** Two blocks in a row compose: their steps add, and the second block starts where the first lands.
+Two blocks in a row compose: their steps add, and the second block starts where the first lands.
 
 Two blocks in a row compose: the steps add and the second block starts where the first lands.
 
@@ -770,7 +772,7 @@ def two_blocks : Prop :=
 <a id="shape_landing"></a>
 ### `shape_landing`
 
-**In plain words:** After any run of steps with U odd steps and K halvings, 2^K times the number reached equals 3^U times the start plus a number c fixed by the order of the steps.
+After any run of steps with U odd steps and K halvings, 2^K times the number reached equals 3^U times the start plus a number c fixed by the order of the steps.
 
 After any run of steps with U odd steps and K halvings, 2^K times the number reached is 3^U times the start plus a constant c fixed by the order of the steps.
 
@@ -801,7 +803,7 @@ def shape_landing : Prop :=
 <a id="cycle_equation"></a>
 ### `cycle_equation`
 
-**In plain words:** If a run of steps brings a number back to itself, then (2^K − 3^U) times the number equals c: a cycle's start is the fraction c / (2^K − 3^U).
+If a run of steps brings a number back to itself, then (2^K − 3^U) times the number equals c: a cycle's start is the fraction c / (2^K − 3^U).
 
 If a run of steps returns a number to itself, then (2^K minus 3^U) times the number equals c: a cycle's start is the fraction c over 2^K minus 3^U.
 
@@ -834,7 +836,7 @@ def cycle_equation : Prop :=
 <a id="cycle_shape_tests"></a>
 ### `cycle_shape_tests`
 
-**In plain words:** The loop 1, 4, 2 gone round twice has c = 7 and 2^4 − 3^2 = 7, start 1; the shape climb 2, drop 3 has c = 5, and 5/7 is not whole, so that shape is no cycle.
+The loop 1, 4, 2 gone round twice has c = 7 and 2^4 − 3^2 = 7, start 1; the shape climb 2, drop 3 has c = 5, and 5/7 is not whole, so that shape is no cycle.
 
 The loop 1, 4, 2 gone round twice has c = 7 over 2^4 minus 3^2 = 7, start 1; the shape climb 2, drop 3 has c = 5, and 5/7 is not whole, so it is no cycle.
 
@@ -865,7 +867,7 @@ def cycle_shape_tests : Prop :=
 <a id="neg17_handoff"></a>
 ### `neg17_handoff`
 
-**In plain words:** A positive number agreeing with −17 in its last 11 binary digits follows the −17 cycle once (18 steps) and lands on 2187y − 17 from 2048y − 17, still agreeing with −17, now in 11 fewer digits.
+A positive number agreeing with −17 in its last 11 binary digits follows the −17 cycle once (18 steps) and lands on 2187y − 17 from 2048y − 17, still agreeing with −17, now in 11 fewer digits.
 
 A positive number agreeing with -17 in its last 11 binary digits follows the -17 cycle once (18 steps) and grows by 2187/2048, still agreeing with -17 in 11 fewer digits.
 
@@ -895,7 +897,7 @@ def neg17_handoff : Prop :=
 <a id="neg17_chain"></a>
 ### `neg17_chain`
 
-**In plain words:** t hand-offs take 2048^t × y − 17 to 2187^t × y − 17 in 18t steps.
+t hand-offs take 2048^t × y − 17 to 2187^t × y − 17 in 18t steps.
 
 t hand-offs take 2048^t times y, less 17, to 2187^t times y, less 17, in 18t steps.
 
@@ -919,7 +921,7 @@ def neg17_chain : Prop :=
 <a id="digit_carry"></a>
 ### `digit_carry`
 
-**In plain words:** A number that agrees with r in its last K + 1 binary digits (K the halvings of r's run) makes the same run, and lands on the same place plus 2 × 3^U times its unread digits.
+A number that agrees with r in its last K + 1 binary digits (K the halvings of r's run) makes the same run, and lands on the same place plus 2 × 3^U times its unread digits.
 
 A number agreeing with r in its last K + 1 binary digits (K the halvings of r's run) makes the same run and lands on the same place plus 2 times 3^U times its unread digits.
 
@@ -953,7 +955,7 @@ def digit_carry : Prop :=
 <a id="base3_law"></a>
 ### `base3_law`
 
-**In plain words:** After any run of steps, 2^K times the landing point leaves the same remainder on division by 3^U as the shape's offset, so the landing point's last U base-3 digits are fixed by the offset alone.
+After any run of steps, 2^K times the landing point leaves the same remainder on division by 3^U as the shape's offset, so the landing point's last U base-3 digits are fixed by the offset alone.
 
 After any run of steps, 2^K times the landing point leaves the same remainder on division by 3^U as the shape's offset, so the landing point's last U base-3 digits are fixed by the offset alone.
 
@@ -987,7 +989,7 @@ def base3_law : Prop :=
 <a id="peak_signature"></a>
 ### `peak_signature`
 
-**In plain words:** The top of a climb ends in exactly as many base-3 twos as the climb had steps, less one: binary ones at the start become base-3 twos at the top.
+The top of a climb ends in exactly as many base-3 twos as the climb had steps, less one: binary ones at the start become base-3 twos at the top.
 
 The top of a climb ends in exactly as many base-3 twos as the climb had steps less one: binary ones at the start become base-3 twos at the top.
 
@@ -1010,7 +1012,7 @@ def peak_signature : Prop :=
 <a id="short_descents"></a>
 ### `short_descents`
 
-**In plain words:** 16a + 3 reaches 9a + 2 after 6 steps, and 32a + 11 and 32a + 23 reach 27a + 10 and 27a + 20 after 8 steps; each lands below where it started.
+16a + 3 reaches 9a + 2 after 6 steps, and 32a + 11 and 32a + 23 reach 27a + 10 and 27a + 20 after 8 steps; each lands below where it started.
 
 16a + 3 reaches 9a + 2 after 6 steps, and 32a + 11 and 32a + 23 reach 27a + 10 and 27a + 20 after 8, each below its start.
 
@@ -1038,7 +1040,7 @@ def short_descents : Prop :=
 <a id="climbs_never_merge"></a>
 ### `climbs_never_merge`
 
-**In plain words:** When two different numbers step onto the same value, the larger is even and halves onto it, so every merge has a path coming down.
+When two different numbers step onto the same value, the larger is even and halves onto it, so every merge has a path coming down.
 
 When two different numbers step onto the same value, the larger is even and halves onto it, so every merge has a path coming down.
 
@@ -1064,7 +1066,7 @@ def climbs_never_merge : Prop :=
 <a id="drop_onto"></a>
 ### `drop_onto`
 
-**In plain words:** An odd q with 3q + 1 = 2^h × v reaches v after h + 1 steps; this is how a climb collects larger numbers.
+An odd q with 3q + 1 = 2^h × v reaches v after h + 1 steps; this is how a climb collects larger numbers.
 
 An odd q with 3q + 1 = 2^h times v reaches v after h + 1 steps; this is how a climb collects larger numbers.
 
@@ -1090,7 +1092,7 @@ def drop_onto : Prop :=
 <a id="shadow_length"></a>
 ### `shadow_length`
 
-**In plain words:** A positive number can agree with a negative number in at most about as many binary digits as it has.
+A positive number can agree with a negative number in at most about as many binary digits as it has.
 
 A positive number can agree with a negative number in at most about as many binary digits as it has.
 
@@ -1112,7 +1114,7 @@ def shadow_length : Prop :=
 <a id="base6_steps"></a>
 ### `base6_steps`
 
-**In plain words:** Every Collatz step in base 6: halving is 3x/6 and an odd step is (9x + 3)/6; multiply by a power of 3, then drop one base-6 digit.
+Every Collatz step in base 6: halving is 3x/6 and an odd step is (9x + 3)/6; multiply by a power of 3, then drop one base-6 digit.
 
 Every step in base 6: halving is 3x/6 and an odd step is (9x + 3)/6, multiply by a power of 3 then drop a base-6 digit.
 
@@ -1133,7 +1135,7 @@ def base6_steps : Prop :=
 <a id="hub_base6"></a>
 ### `hub_base6`
 
-**In plain words:** The three hub moves in base 6 are 9n/6, (27n + 9)/36 and (9n + 9)/36.
+The three hub moves in base 6 are 9n/6, (27n + 9)/36 and (9n + 9)/36.
 
 The three hub moves in base 6: 9n/6, (27n + 9)/36 and (9n + 9)/36.
 
@@ -1158,7 +1160,7 @@ def hub_base6 : Prop :=
 <a id="n_register"></a>
 ### `n_register`
 
-**In plain words:** Odd boxes write a base-3 digit onto n and go to 6n − 2; even boxes halve n, and its last binary digit picks the next box.
+Odd boxes write a base-3 digit onto n and go to 6n − 2; even boxes halve n, and its last binary digit picks the next box.
 
 Odd boxes write a base-3 digit onto n and go to 6n - 2; even boxes halve n and its last binary digit picks the next box.
 
@@ -1192,7 +1194,7 @@ def n_register : Prop :=
 <a id="syr_carry"></a>
 ### `syr_carry`
 
-**In plain words:** With one binary digit read per step, any number agreeing with r in its last n binary digits makes the same n steps and lands on the same place plus 3^u times its unread digits.
+With one binary digit read per step, any number agreeing with r in its last n binary digits makes the same n steps and lands on the same place plus 3^u times its unread digits.
 
 With one digit read per step, any number agreeing with r in its last n binary digits makes the same n steps and lands on the same place plus 3^u times its unread digits.
 
@@ -1220,7 +1222,7 @@ def syr_carry : Prop :=
 <a id="ending_decides"></a>
 ### `ending_decides`
 
-**In plain words:** Which of the first i steps are odd is the same for every number with the same last k binary digits (i at most k), so surviving k steps is decided by the last k digits.
+Which of the first i steps are odd is the same for every number with the same last k binary digits (i at most k), so surviving k steps is decided by the last k digits.
 
 The odd steps among the first i steps are the same for every number with the same last k binary digits (i at most k), so surviving k steps is decided by the last k digits.
 
@@ -1248,7 +1250,7 @@ def ending_decides : Prop :=
 <a id="fork_rules"></a>
 ### `fork_rules`
 
-**In plain words:** The two children of an ending take opposite steps next, and the child taking the odd step keeps surviving: 3^u above 2^n gives 3^(u+1) above 2^(n+1).
+The two children of an ending take opposite steps next, and the child taking the odd step keeps surviving: 3^u above 2^n gives 3^(u+1) above 2^(n+1).
 
 The two children of an ending take opposite steps next, and the odd-step child keeps surviving: 3^u above 2^n gives 3^(u+1) above 2^(n+1).
 
@@ -1276,7 +1278,7 @@ def fork_rules : Prop :=
 <a id="syr_landing"></a>
 ### `syr_landing`
 
-**In plain words:** 2^n times the number reached after n one-digit steps equals 3^u times the start plus the offset.
+2^n times the number reached after n one-digit steps equals 3^u times the start plus the offset.
 
 2^n times the number reached after n one-digit steps is 3^u times the start plus the offset.
 
@@ -1303,7 +1305,7 @@ def syr_landing : Prop :=
 <a id="offset_third"></a>
 ### `offset_third`
 
-**In plain words:** Before the balance point, each added 1 is worth at most a third: 3 times the offset is at most u × 3^u, so the trip acts like starting from x + s with s at most u/3.
+Before the balance point, each added 1 is worth at most a third: 3 times the offset is at most u × 3^u, so the trip acts like starting from x + s with s at most u/3.
 
 Before the balance point each +1 is worth at most a third: 3 times the offset is at most u times 3^u, so the trip acts like starting from x + s with s at most u/3.
 
@@ -1333,7 +1335,7 @@ def offset_third : Prop :=
 <a id="terras_certificate"></a>
 ### `terras_certificate`
 
-**In plain words:** At the balance point the number is below its start whenever u × 3^u is less than 3x(2^n − 3^u); so Terras's conjecture holds for every such x.
+At the balance point the number is below its start whenever u × 3^u is less than 3x(2^n − 3^u); so Terras's conjecture holds for every such x.
 
 At the balance point the number is below its start whenever u times 3^u is less than 3x(2^n - 3^u): Terras's conjecture holds for every such x.
 
@@ -1364,7 +1366,7 @@ def terras_certificate : Prop :=
 <a id="terras_needs_long_trip"></a>
 ### `terras_needs_long_trip`
 
-**In plain words:** If there is a power gap between 2 and 3 (as proved by Baker and Rhin; here taken as a hypothesis), Terras's conjecture holds at x whenever C × u^(μ+1) is less than 3x, so a failure needs a trip whose length is a fixed power of x.
+If there is a power gap between 2 and 3 (as proved by Baker and Rhin; here taken as a hypothesis), Terras's conjecture holds at x whenever C × u^(μ+1) is less than 3x, so a failure needs a trip whose length is a fixed power of x.
 
 Conditional on a power gap between 2 and 3 (Baker, Rhin; taken as a hypothesis), Terras's conjecture holds at x whenever C times u^(mu+1) is less than 3x, so a failure needs a trip whose length is a fixed power of x.
 
@@ -1398,7 +1400,7 @@ def terras_needs_long_trip : Prop :=
 <a id="climb_ladder_dead"></a>
 ### `climb_ladder_dead`
 
-**In plain words:** After a climb's first step, the nearest ladder number into each climb point is a multiple of 3, so smaller numbers can only join a climb through the next ladder number or a later one.
+After a climb's first step, the nearest ladder number into each climb point is a multiple of 3, so smaller numbers can only join a climb through the next ladder number or a later one.
 
 After a climb's first step, the nearest ladder number into each climb point is a multiple of 3, so smaller numbers can only join through the next ladder number or a later one.
 

@@ -4,6 +4,8 @@
 
 **Status:** proved in Lean · **Diagram:** [Gaps between survivors and between primes](../../GRAPH.md#gaps-between-survivors-and-between-primes)
 
+## Explanation
+
 Take the wheels below a cutoff. From the cutoff up to its cube, a number that no wheel divides is a prime or a product of exactly two primes, and the composite ones are exactly the products of two primes each at least the cutoff. This is the almost-prime mechanism behind Chen's theorem. In the window, a survivor is prime exactly when its number of prime factors is odd, which is where the parity problem sits for the wheels.
 
 **What it adds:** ShieldCertificates shows that from the cutoff up to its square a survivor of the wheels is prime; this node goes one step further, up to the cube, where a survivor is a prime or a product of two primes. It generalises FortunateCeiling's cube claim from numbers added to the cycle to every number, and states the parity obstruction for the wheels exactly.
@@ -30,7 +32,7 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="window_almost_prime"></a>
 ### `window_almost_prime`
 
-**In plain words:** Between the cut-off and its cube, any number that no prime below the cut-off divides is either prime or the product of exactly two primes.
+Between the cut-off and its cube, any number that no prime below the cut-off divides is either prime or the product of exactly two primes.
 
 From the cutoff up to its cube, a number no wheel divides is a prime or a product of two primes.
 
@@ -57,7 +59,7 @@ def window_almost_prime : Prop :=
 <a id="window_composite_iff"></a>
 ### `window_composite_iff`
 
-**In plain words:** In that window, the survivors that are not prime are exactly the products of two primes that are each at least the cut-off.
+In that window, the survivors that are not prime are exactly the products of two primes that are each at least the cut-off.
 
 In that window, the composite survivors are exactly the products of two primes each at least the cutoff.
 
@@ -85,7 +87,7 @@ def window_composite_iff : Prop :=
 <a id="window_prime_iff_odd_factors"></a>
 ### `window_prime_iff_odd_factors`
 
-**In plain words:** In that window, a survivor is prime exactly when it has an odd number of prime factors counted with repetition.
+In that window, a survivor is prime exactly when it has an odd number of prime factors counted with repetition.
 
 In that window, a survivor is prime exactly when its number of prime factors (with multiplicity) is odd.
 

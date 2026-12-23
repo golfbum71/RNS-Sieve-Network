@@ -4,6 +4,8 @@
 
 **Status:** proved in Lean · **Diagram:** [Sieve methods: Brun, Hooley, Selberg](../../GRAPH.md#sieve-methods-brun-hooley-selberg)
 
+## Explanation
+
 For a sieve problem in Mathlib's form (weighted finite set, wheel product, multiplicative density strictly between 0 and 1 at each wheel, total mass X, level), Selberg's Lambda-squared weights give - the sifted sum is at most X over Selberg's bounding sum, plus, over the divisors d of the wheel product up to the level, 3 to the number of prime factors of d times the size of the error at d. The proof is Arend Mellendijk's from PrimeNumberTheoremAnd, ported here and checked by this repository's build.
 
 **What it adds:** Mathlib sets up the Selberg sieve and diagonalises its main term but stops before the bound; this node completes it, so the twin columns can be bounded with the conjectured order.
@@ -31,7 +33,7 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="bounding_sum_pos"></a>
 ### `bounding_sum_pos`
 
-**In plain words:** For any sieve set up in Selberg's way, his bounding sum is a positive number.
+For any sieve set up in Selberg's way, his bounding sum is a positive number.
 
 Selberg's bounding sum is positive.
 
@@ -54,7 +56,7 @@ def bounding_sum_pos : Prop :=
 <a id="selberg_bound"></a>
 ### `selberg_bound`
 
-**In plain words:** For any sieve set up in Selberg's way, the number of survivors is at most the total size divided by Selberg's bounding sum, plus an error collected from the divisors up to the level you set.
+For any sieve set up in Selberg's way, the number of survivors is at most the total size divided by Selberg's bounding sum, plus an error collected from the divisors up to the level you set.
 
 The sifted sum is at most X over Selberg's bounding sum plus the sum over divisors d up to the level of 3 to the number of prime factors of d times the error at d.
 

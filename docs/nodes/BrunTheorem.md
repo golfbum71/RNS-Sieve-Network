@@ -4,6 +4,8 @@
 
 **Status:** proved in Lean · **Diagram:** [Sieve methods: Brun, Hooley, Selberg](../../GRAPH.md#sieve-methods-brun-hooley-selberg)
 
+## Explanation
+
 Adding one over p and one over p plus 2 for every twin prime pair gives a finite total. Proved stretch by stretch between powers of 2, each stretch adding at most a constant over k to the three halves once it is past the starting point of BrunAnalytic's bound.
 
 **What it adds:** Turns BrunAnalytic's bound on the number of twin primes into Brun's theorem.
@@ -27,7 +29,7 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="brun_theorem"></a>
 ### `brun_theorem`
 
-**In plain words:** Adding up 1/p + 1/(p + 2) over all twin prime pairs gives a finite total (Brun's theorem).
+Adding up 1/p + 1/(p + 2) over all twin prime pairs gives a finite total (Brun's theorem).
 
 The sum over the twin prime pairs p, p plus 2 of one over p plus one over p plus 2 converges.
 

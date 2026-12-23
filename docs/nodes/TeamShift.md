@@ -4,6 +4,8 @@
 
 **Status:** proved in Lean; rests on open conjectures as hypotheses · **Diagram:** [The Lonely Runner: pile-ups, shifts and residue sieves](../../GRAPH.md#the-lonely-runner-pile-ups-shifts-and-residue-sieves)
 
+## Explanation
+
 Normalize so the runner to be lonely stands still. Suppose all moving runners but one share a common factor, while all speeds together share none. Take a good time for the team (from the conjecture for one runner fewer) and step the clock forward by multiples of one over the shared factor: every team runner returns to the same place, and the last runner moves among evenly spaced spots, one of which is good. So the set is lonely. Rosenfeld 2025, Lemma 5. The working form of Geo's team (co-dependent) idea: the team need not be at the start, only already well spread. Conditional: the conjecture for one runner fewer is a named hypothesis. As proved, differs from the plan: stronger than Rosenfeld's Lemma 5, since the team's factor need only fail to divide the extra speed (the PileUpLock condition), not all speeds sharing no factor; the team must have at least two runners (Rosenfeld uses the lemma for at least three moving runners). The good spot is at least a quarter of a lap away, enough for the enlarged field of at least four runners. Uses only the vocabulary of PileUpLock (no claim of it).
 
 **Key step:** team_shift_holds: shifting the team's lonely time by whole multiples of 1/q (scaled) leaves every team runner in the same place, while the extra runner, whose speed q does not divide, steps through evenly spaced spots, one of which lies between a quarter and three quarters of the lap (spaced_quarter).
@@ -26,7 +28,7 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="team_shift"></a>
 ### `team_shift`
 
-**In plain words:** If a team of at least two runners has a lonely moment and all their speeds share a factor that does not divide one more runner's speed, then the team together with that extra runner still has a lonely moment.
+If a team of at least two runners has a lonely moment and all their speeds share a factor that does not divide one more runner's speed, then the team together with that extra runner still has a lonely moment.
 
 A lonely team of at least two runners whose speeds share a factor that does not divide one more speed stays lonely with that runner added.
 
@@ -55,7 +57,7 @@ def team_shift : Prop :=
 <a id="team_shift_step"></a>
 ### `team_shift_step`
 
-**In plain words:** If the Lonely Runner Conjecture holds for one runner fewer, then any team of nonzero speeds sharing a factor, plus one speed that factor does not divide, has a lonely moment.
+If the Lonely Runner Conjecture holds for one runner fewer, then any team of nonzero speeds sharing a factor, plus one speed that factor does not divide, has a lonely moment.
 
 If the Lonely Runner Conjecture holds for one runner fewer, a team of nonzero speeds sharing a factor, plus a speed that factor does not divide, has a lonely moment.
 

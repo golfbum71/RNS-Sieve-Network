@@ -4,6 +4,8 @@
 
 **Status:** proved in Lean · **Diagram:** [Sieve methods: Brun, Hooley, Selberg](../../GRAPH.md#sieve-methods-brun-hooley-selberg)
 
+## Explanation
+
 For every pattern of two or more offsets, the reciprocals of the positions where the position plus every offset is prime add up to a finite total. Brun's theorem for twins is the case of the pattern 0, 2; triples such as 0, 2, 6, quadruples such as 0, 2, 6, 8 and pairs at any gap are covered too. The node first proves a general fact: if the positions with some property, up to any point past a start, number at most a constant times that point over the square of its logarithm, then their reciprocals add up to a finite total (the stretch from one power of 2 to the next adds at most a constant over the square of the exponent). A position fitting a pattern with two different offsets puts a prime pair at the gap between them, so GapPairs gives the count. As proved, differs from the plan: the node rests on GapPairs, not on PatternUpperBound, since the pair bound already has the square of the logarithm that convergence needs; and the pattern need not be admissible (an inadmissible pattern has only finitely many positions, and the statement holds for it too).
 
 **What it adds:** BrunTheorem covers twins only, from BrunAnalytic's bound with the logarithm to the power 3/2. This node covers every pattern of two or more, and its general fact can be reused for any count bound of the same shape (GermainReciprocals uses it).
@@ -29,7 +31,7 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="summable_of_count_bound"></a>
 ### `summable_of_count_bound`
 
-**In plain words:** If, from some point on, the positions up to N with some property number at most a constant times N divided by (log N)², then adding up 1 over each such position gives a finite total.
+If, from some point on, the positions up to N with some property number at most a constant times N divided by (log N)², then adding up 1 over each such position gives a finite total.
 
 If, from some start on, the positions with a property up to N number at most a constant times N / log^2 N, then the reciprocals of those positions add up to a finite total.
 
@@ -59,7 +61,7 @@ def summable_of_count_bound : Prop :=
 <a id="pattern_count_bound"></a>
 ### `pattern_count_bound`
 
-**In plain words:** For any pattern of two or more offsets, the positions up to N where the whole pattern is prime number at most a constant (depending on the pattern) times N divided by (log N)², from some point on.
+For any pattern of two or more offsets, the positions up to N where the whole pattern is prime number at most a constant (depending on the pattern) times N divided by (log N)², from some point on.
 
 For every pattern of two or more offsets, the positions up to N fitting it number at most a constant (depending on the pattern) times N / log^2 N from some start on.
 
@@ -89,7 +91,7 @@ def pattern_count_bound : Prop :=
 <a id="pattern_reciprocal_summable"></a>
 ### `pattern_reciprocal_summable`
 
-**In plain words:** For any pattern of two or more offsets, adding up 1 over each position where the whole pattern is prime gives a finite total.
+For any pattern of two or more offsets, adding up 1 over each position where the whole pattern is prime gives a finite total.
 
 For every pattern of two or more offsets, the reciprocals of the positions fitting it add up to a finite total.
 

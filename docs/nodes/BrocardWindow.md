@@ -4,6 +4,8 @@
 
 **Status:** proved in Lean · **Diagram:** [Gaps between survivors and between primes](../../GRAPH.md#gaps-between-survivors-and-between-primes)
 
+## Explanation
+
 The window is the numbers strictly between a base prime's square and the next prime's square. A wheel at a given distance below the base prime marks the window at steps 1, 2, 3 and so on, and each mark is the square of the base prime plus the step, minus the square of the distance plus the step: a difference of two squares (Fermat's factorization identity). The mark is inside the window exactly when twice the step times the wheel lies between the distance squared and the distance squared plus the window length. Two different wheels share a slot only at a multiple of their product, with a remaining factor of at least 5, so two wheels whose product is at least a fifth of the next prime's square never share a slot. A wheel whose cube reaches the next prime's square makes a new mark only when its row is prime; one whose fourth power reaches it, only when its row is a prime or a product of two primes. These are Legendre's and Buchstab's bookkeeping in the window's own coordinates; the arrangement by distance and step is original to this project (Geoffrey Fischer, 2026-11-14), the identities are classical.
 
 **What it adds:** GapConjectures states Brocard's conjecture and docs/BROCARD_NOTES.md describes the window in words; this node gives the exact position of every mark a wheel makes in the window, the exact rule for two wheels sharing a slot, and the row rules behind the small, middle and large wheel kinds, as checked statements. It proves nothing about how many primes the window holds.
@@ -35,7 +37,7 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="mark_formula"></a>
 ### `mark_formula`
 
-**In plain words:** The place where a wheel marks a row is a difference of two squares: wheel × row plus the half-gap squared equals the center squared.
+The place where a wheel marks a row is a difference of two squares: wheel × row plus the half-gap squared equals the center squared.
 
 The wheel times its row, plus the half-gap squared, is the center squared (the mark is a difference of two squares).
 
@@ -56,7 +58,7 @@ def mark_formula : Prop :=
 <a id="mark_in_window_iff"></a>
 ### `mark_in_window_iff`
 
-**In plain words:** A wheel's mark lands inside the window between two squares exactly when twice the step times the wheel lies strictly between the distance squared and the distance squared plus the window length.
+A wheel's mark lands inside the window between two squares exactly when twice the step times the wheel lies strictly between the distance squared and the distance squared plus the window length.
 
 The mark lies inside the window exactly when twice the step times the wheel is strictly between the distance squared and the distance squared plus the window length.
 
@@ -82,7 +84,7 @@ def mark_in_window_iff : Prop :=
 <a id="collision_product"></a>
 ### `collision_product`
 
-**In plain words:** A place marked by two different prime wheels is a multiple of both, and so of their product.
+A place marked by two different prime wheels is a multiple of both, and so of their product.
 
 A slot marked by two different wheels is a multiple of their product.
 
@@ -103,7 +105,7 @@ def collision_product : Prop :=
 <a id="collision_cofactor"></a>
 ### `collision_cofactor`
 
-**In plain words:** If two wheels share a place above the base prime's square, and that place is in the 6n±1 columns, the remaining factor is at least 5.
+If two wheels share a place above the base prime's square, and that place is in the 6n±1 columns, the remaining factor is at least 5.
 
 When two wheels share a slot above the base prime's square, the remaining factor is at least 5.
 
@@ -126,7 +128,7 @@ def collision_cofactor : Prop :=
 <a id="no_collision_large_product"></a>
 ### `no_collision_large_product`
 
-**In plain words:** Two wheels whose product is at least a fifth of the next prime's square cannot share a place inside the window.
+Two wheels whose product is at least a fifth of the next prime's square cannot share a place inside the window.
 
 Two wheels whose product is at least a fifth of the next prime's square share no slot in the window.
 
@@ -149,7 +151,7 @@ def no_collision_large_product : Prop :=
 <a id="large_wheel_row"></a>
 ### `large_wheel_row`
 
-**In plain words:** If a wheel's cube reaches the next prime's square, a row that splits into two factors each at least the wheel puts that wheel's mark beyond the window.
+If a wheel's cube reaches the next prime's square, a row that splits into two factors each at least the wheel puts that wheel's mark beyond the window.
 
 For a wheel whose cube reaches the next prime's square, a row made of two factors each at least the wheel puts the mark outside the window.
 
@@ -172,7 +174,7 @@ def large_wheel_row : Prop :=
 <a id="middle_wheel_row"></a>
 ### `middle_wheel_row`
 
-**In plain words:** If a wheel's fourth power reaches the next prime's square, a row that splits into three factors each at least the wheel puts that wheel's mark beyond the window.
+If a wheel's fourth power reaches the next prime's square, a row that splits into three factors each at least the wheel puts that wheel's mark beyond the window.
 
 For a wheel whose fourth power reaches the next prime's square, a row made of three factors each at least the wheel puts the mark outside the window.
 

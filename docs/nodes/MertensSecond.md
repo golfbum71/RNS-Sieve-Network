@@ -4,6 +4,8 @@
 
 **Status:** proved in Lean · **Diagram:** [Survivor shares and analytic inputs](../../GRAPH.md#survivor-shares-and-analytic-inputs)
 
+## Explanation
+
 The sum of one over each prime up to x is log log x plus a constant plus a remainder at most a constant over log x (outside claim, from PNT+); so it is at most log log x plus a constant.
 
 **What it adds:** Supplies the upper bound on the sum of prime reciprocals that Brun's choice of stopping point needs.
@@ -22,7 +24,7 @@ Published work this node rests on or relates to; each entry says how.
 <a id="mertens_second_remainder"></a>
 ### `mertens_second_remainder`
 
-**In plain words:** Adding 1 over each prime up to any point from 2 on gives the log of the log of that point plus a fixed constant, off by at most another constant divided by the log of the point (outside source).
+Adding 1 over each prime up to any point from 2 on gives the log of the log of that point plus a fixed constant, off by at most another constant divided by the log of the point (outside source).
 
 The sum of the prime reciprocals up to x is log log x plus a constant, with remainder at most a constant over log x, for x at least 2 (outside source; PNT+ Mertens.sum_prime_div_eq with Mertens.E₂p.abs_le, the two explicit constants replaced by some constant).
 
@@ -45,7 +47,7 @@ def mertens_second_remainder : Prop :=
 <a id="prime_reciprocal_upper"></a>
 ### `prime_reciprocal_upper`
 
-**In plain words:** Adding 1 over each prime up to any point from 2 on gives at most the log of the log of that point plus some fixed constant.
+Adding 1 over each prime up to any point from 2 on gives at most the log of the log of that point plus some fixed constant.
 
 The sum of the prime reciprocals up to x is at most log log x plus a constant, for x at least 2.
 

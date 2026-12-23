@@ -4,6 +4,8 @@
 
 **Status:** proved in Lean · **Diagram:** [Foundations: wheels, cycles and columns](../../GRAPH.md#foundations-wheels-cycles-and-columns)
 
+## Explanation
+
 If a set of wheels covers every prime up to the square root of the ceiling, surviving them proves primality, for single numbers, evenly spaced runs in either direction, and offset patterns. Conversely, a wheel that does not divide the spacing must block one of any run as long as the wheel itself, which caps the run length and forces the Lagrange–Waring condition on real prime runs. Between a cutoff and its square, prime means exactly "no wheel divides it." The certificates and windows rest on SquareRootShield; the Lagrange–Waring claims for real prime runs rest on Admissibility (a prime run's offset pattern is admissible); the other obstruction claims rest on no other node.
 
 **What it adds:** Over Admissibility: the Lagrange–Waring condition there is about offset patterns; here it is forced on actual runs of primes, in both directions, and the square-root shield turns surviving the wheels into a primality certificate for each term of a run.
@@ -27,7 +29,7 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="prime_of_shield_cover"></a>
 ### `prime_of_shield_cover`
 
-**In plain words:** A number up to a ceiling is proved prime if it survives a set of wheels that includes every prime whose square is at most the ceiling.
+A number up to a ceiling is proved prime if it survives a set of wheels that includes every prime whose square is at most the ceiling.
 
 Surviving a set of wheels that covers the square root of the ceiling proves primality.
 
@@ -50,7 +52,7 @@ def prime_of_shield_cover : Prop :=
 <a id="active_primes_cover"></a>
 ### `active_primes_cover`
 
-**In plain words:** If the ceiling is below the square of a bound, the wheels below that bound include every prime whose square is at most the ceiling.
+If the ceiling is below the square of a bound, the wheels below that bound include every prime whose square is at most the ceiling.
 
 Below the square of the bound, the active wheels cover every prime up to the square root.
 
@@ -76,7 +78,7 @@ def active_primes_cover : Prop :=
 <a id="family_prime_of_shield_cover"></a>
 ### `family_prime_of_shield_cover`
 
-**In plain words:** The same certificate works for any finite list of numbers at once: each one that survives the covering wheels is prime.
+The same certificate works for any finite list of numbers at once: each one that survives the covering wheels is prime.
 
 The shield certificate for any finite family of numbers.
 
@@ -98,7 +100,7 @@ def family_prime_of_shield_cover : Prop :=
 <a id="forward_ap_prime_of_active_shield"></a>
 ### `forward_ap_prime_of_active_shield`
 
-**In plain words:** The certificate for an evenly spaced run going up: if each term survives the wheels below the bound and the last term is below the bound squared, every term is prime.
+The certificate for an evenly spaced run going up: if each term survives the wheels below the bound and the last term is below the bound squared, every term is prime.
 
 Certifying an evenly spaced forward run.
 
@@ -126,7 +128,7 @@ def forward_ap_prime_of_active_shield : Prop :=
 <a id="backward_ap_prime_of_active_shield"></a>
 ### `backward_ap_prime_of_active_shield`
 
-**In plain words:** The certificate for an evenly spaced run going down from a top term below the bound squared.
+The certificate for an evenly spaced run going down from a top term below the bound squared.
 
 Certifying an evenly spaced backward run.
 
@@ -154,7 +156,7 @@ def backward_ap_prime_of_active_shield : Prop :=
 <a id="tuple_prime_of_active_shield"></a>
 ### `tuple_prime_of_active_shield`
 
-**In plain words:** The certificate for any pattern of offsets from a start: every member that survives the wheels below the bound, and is below the bound squared, is prime.
+The certificate for any pattern of offsets from a start: every member that survives the wheels below the bound, and is below the bound squared, is prime.
 
 Certifying an offset pattern.
 
@@ -181,7 +183,7 @@ def tuple_prime_of_active_shield : Prop :=
 <a id="ap_hits_wheel"></a>
 ### `ap_hits_wheel`
 
-**In plain words:** A prime wheel that does not divide the spacing divides some term of any evenly spaced run at least as long as the wheel.
+A prime wheel that does not divide the spacing divides some term of any evenly spaced run at least as long as the wheel.
 
 A prime wheel not dividing the spacing divides a term of any run as long as the wheel.
 
@@ -202,7 +204,7 @@ def ap_hits_wheel : Prop :=
 <a id="ap_prime_run_length_lt_of_lt_start"></a>
 ### `ap_prime_run_length_lt_of_lt_start`
 
-**In plain words:** An evenly spaced run of primes that starts above such a wheel must be shorter than the wheel.
+An evenly spaced run of primes that starts above such a wheel must be shorter than the wheel.
 
 An all-prime run starting above such a wheel is shorter than the wheel.
 
@@ -224,7 +226,7 @@ def ap_prime_run_length_lt_of_lt_start : Prop :=
 <a id="ap_prime_run_forces_divisibility"></a>
 ### `ap_prime_run_forces_divisibility`
 
-**In plain words:** If an evenly spaced run of primes starts above its own length, every prime up to that length divides the spacing.
+If an evenly spaced run of primes starts above its own length, every prime up to that length divides the spacing.
 
 An all-prime run starting above its length has every prime up to its length dividing the spacing.
 
@@ -247,7 +249,7 @@ def ap_prime_run_forces_divisibility : Prop :=
 <a id="window_prime_iff"></a>
 ### `window_prime_iff`
 
-**In plain words:** Between a cut-off and just below its square, a number is prime exactly when no wheel below the cut-off divides it.
+Between a cut-off and just below its square, a number is prime exactly when no wheel below the cut-off divides it.
 
 From a cutoff to just below its square, prime means no wheel below the cutoff divides it.
 
@@ -273,7 +275,7 @@ def window_prime_iff : Prop :=
 <a id="window_twin_iff"></a>
 ### `window_twin_iff`
 
-**In plain words:** In the same window, a pair n, n + 2 are both prime exactly when no wheel below the cut-off divides either one.
+In the same window, a pair n, n + 2 are both prime exactly when no wheel below the cut-off divides either one.
 
 The two-way window for twin pairs.
 
@@ -299,7 +301,7 @@ def window_twin_iff : Prop :=
 <a id="backward_ap_hits_wheel"></a>
 ### `backward_ap_hits_wheel`
 
-**In plain words:** A prime wheel that does not divide the step divides some term of any evenly spaced run going down, at least as long as the wheel.
+A prime wheel that does not divide the step divides some term of any evenly spaced run going down, at least as long as the wheel.
 
 The wheel obstruction for backward runs.
 
@@ -320,7 +322,7 @@ def backward_ap_hits_wheel : Prop :=
 <a id="backward_ap_prime_run_length_lt_of_above"></a>
 ### `backward_ap_prime_run_length_lt_of_above`
 
-**In plain words:** An evenly spaced run of primes going down, whose bottom term is above such a wheel, is shorter than the wheel.
+An evenly spaced run of primes going down, whose bottom term is above such a wheel, is shorter than the wheel.
 
 The run-length bound for backward runs.
 
@@ -341,7 +343,7 @@ def backward_ap_prime_run_length_lt_of_above : Prop :=
 <a id="backward_ap_prime_run_forces_divisibility"></a>
 ### `backward_ap_prime_run_forces_divisibility`
 
-**In plain words:** If an evenly spaced run of primes going down has its bottom term above its length, every prime up to that length divides the step (Lagrange-Waring for backward runs).
+If an evenly spaced run of primes going down has its bottom term above its length, every prime up to that length divides the step (Lagrange-Waring for backward runs).
 
 The Lagrange-Waring condition for backward runs.
 

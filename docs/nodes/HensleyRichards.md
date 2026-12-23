@@ -4,6 +4,8 @@
 
 **Status:** proved in Lean; rests on open conjectures as hypotheses · **Diagram:** [Patterns, admissibility and the Hardy-Littlewood constants](../../GRAPH.md#patterns-admissibility-and-the-hardy-littlewood-constants)
 
+## Explanation
+
 If an admissible pattern packs more offsets into a window than there are primes in a window of that length, Conjecture A (every admissible pattern repeats forever) and Conjecture B (prime counts are subadditive) cannot both hold.
 
 **Key step:** Conjecture A puts the whole pattern on primes somewhere far out, which packs more primes into one window than Conjecture B allows (B says no window of length y beats the first y numbers).
@@ -27,7 +29,7 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="hl_a_and_b_incompatible"></a>
 ### `HL_A_and_B_incompatible`
 
-**In plain words:** If you can find an admissible pattern that fits inside a window of some length and has more members than there are primes up to that length, then Hardy and Littlewood's two conjectures cannot both be true.
+If you can find an admissible pattern that fits inside a window of some length and has more members than there are primes up to that length, then Hardy and Littlewood's two conjectures cannot both be true.
 
 Given a dense enough admissible pattern, Hardy-Littlewood Conjectures A and B cannot both hold.
 

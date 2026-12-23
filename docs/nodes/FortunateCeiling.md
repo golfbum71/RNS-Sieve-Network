@@ -4,6 +4,8 @@
 
 **Status:** proved in Lean · **Diagram:** [Foundations: wheels, cycles and columns](../../GRAPH.md#foundations-wheels-cycles-and-columns)
 
+## Explanation
+
 Add a number above 1 to the combined cycle of the wheels. If the sum is prime, no wheel divides the number added, so it is prime below the next prime's square, a composite one is at least that square, and below the next prime's cube a composite one has exactly two prime factors. Applied to the Fortunate numbers this proves each is at least the next prime and prime below the ceiling, so Fortune's conjecture follows from the ceiling bound; applied to OEIS A038771 it proves the ceiling floor for every wheel count and Kamenetsky's two-factor conjecture below the cube.
 
 **What it adds:** ShieldCertificates gives the window (from a cutoff up to its square, prime means no wheel divides); this node shows that every number which, added to the cycle, lands on a prime is already wheel-free, so the window applies to it. That settles the RNS half of two open statements in DeepMind's formal-conjectures (Fortune's conjecture and OEIS A038771).
@@ -31,7 +33,7 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="shift_avoids_wheels"></a>
 ### `shift_avoids_wheels`
 
-**In plain words:** If adding a number m (above 1) to the cycle of the wheels below L gives a prime, then none of those wheels divides m.
+If adding a number m (above 1) to the cycle of the wheels below L gives a prime, then none of those wheels divides m.
 
 If a number above 1, added to the cycle of the wheels, gives a prime, no wheel divides it.
 
@@ -56,7 +58,7 @@ def shift_avoids_wheels : Prop :=
 <a id="shift_prime_below_ceiling"></a>
 ### `shift_prime_below_ceiling`
 
-**In plain words:** If adding m to the cycle gives a prime and m is below L², then m itself is prime.
+If adding m to the cycle gives a prime and m is below L², then m itself is prime.
 
 Such a number below the next prime's square is prime.
 
@@ -82,7 +84,7 @@ def shift_prime_below_ceiling : Prop :=
 <a id="composite_shift_at_least_ceiling"></a>
 ### `composite_shift_at_least_ceiling`
 
-**In plain words:** If adding a composite m to the cycle gives a prime, then m is at least L².
+If adding a composite m to the cycle gives a prime, then m is at least L².
 
 Such a number that is composite is at least the next prime's square.
 
@@ -106,7 +108,7 @@ def composite_shift_at_least_ceiling : Prop :=
 <a id="composite_shift_semiprime_below_cube"></a>
 ### `composite_shift_semiprime_below_cube`
 
-**In plain words:** If adding a composite m below L³ to the cycle gives a prime, then m is a product of exactly two primes.
+If adding a composite m below L³ to the cycle gives a prime, then m is a product of exactly two primes.
 
 Such a composite number below the next prime's cube is a product of exactly two primes.
 
@@ -133,7 +135,7 @@ def composite_shift_semiprime_below_cube : Prop :=
 <a id="first_primes_eq_cycle"></a>
 ### `first_primes_eq_cycle`
 
-**In plain words:** The product of the first k primes is the cycle of the wheels below the (k + 1)-th prime.
+The product of the first k primes is the cycle of the wheels below the (k + 1)-th prime.
 
 The product of the first wheels is the cycle of the wheels below the next prime.
 
@@ -159,7 +161,7 @@ def first_primes_eq_cycle : Prop :=
 <a id="primorial_eq_cycle"></a>
 ### `primorial_eq_cycle`
 
-**In plain words:** Mathlib's primorial up to the n-th prime is the cycle of the wheels below the next prime.
+Mathlib's primorial up to the n-th prime is the cycle of the wheels below the next prime.
 
 Mathlib's primorial up to a prime is the cycle of the wheels below the next prime.
 
@@ -185,7 +187,7 @@ def primorial_eq_cycle : Prop :=
 <a id="fortunate_spec"></a>
 ### `fortunate_spec`
 
-**In plain words:** Each Fortunate number is bigger than 1 and, added to the primorial, gives a prime.
+Each Fortunate number is bigger than 1 and, added to the primorial, gives a prime.
 
 The Fortunate number is above 1 and lands on a prime.
 
@@ -210,7 +212,7 @@ def fortunate_spec : Prop :=
 <a id="fortunate_at_least_next_prime"></a>
 ### `fortunate_at_least_next_prime`
 
-**In plain words:** Every Fortunate number is at least the next prime after the ones in the primorial.
+Every Fortunate number is at least the next prime after the ones in the primorial.
 
 Every Fortunate number is at least the next prime.
 
@@ -235,7 +237,7 @@ def fortunate_at_least_next_prime : Prop :=
 <a id="fortunate_prime_below_ceiling"></a>
 ### `fortunate_prime_below_ceiling`
 
-**In plain words:** A Fortunate number below the square of the next prime is prime.
+A Fortunate number below the square of the next prime is prime.
 
 A Fortunate number below the next prime's square is prime.
 
@@ -259,7 +261,7 @@ def fortunate_prime_below_ceiling : Prop :=
 <a id="fortune_of_ceiling"></a>
 ### `fortune_of_ceiling`
 
-**In plain words:** Fortune's conjecture (every Fortunate number is prime) would follow if every Fortunate number were below the square of the next prime.
+Fortune's conjecture (every Fortunate number is prime) would follow if every Fortunate number were below the square of the next prime.
 
 Fortune's conjecture holds if every Fortunate number lies below the next prime's square.
 
@@ -285,7 +287,7 @@ def fortune_of_ceiling : Prop :=
 <a id="smallest_composite_shift_spec"></a>
 ### `smallest_composite_shift_spec`
 
-**In plain words:** The OEIS sequence A038771 (the smallest composite that, added to the product of the first n primes, gives a prime) is well defined: such a composite always exists.
+The OEIS sequence A038771 (the smallest composite that, added to the product of the first n primes, gives a prime) is well defined: such a composite always exists.
 
 OEIS A038771 is well defined (Dirichlet's theorem gives a composite that lands on a prime).
 
@@ -311,7 +313,7 @@ def smallest_composite_shift_spec : Prop :=
 <a id="smallest_composite_shift_floor"></a>
 ### `smallest_composite_shift_floor`
 
-**In plain words:** Every value of A038771 is at least the square of the next prime.
+Every value of A038771 is at least the square of the next prime.
 
 OEIS A038771 is never below the next prime's square, for every wheel count.
 
@@ -336,7 +338,7 @@ def smallest_composite_shift_floor : Prop :=
 <a id="smallest_composite_shift_semiprime_below_cube"></a>
 ### `smallest_composite_shift_semiprime_below_cube`
 
-**In plain words:** An A038771 value below the cube of the next prime is a product of exactly two primes.
+An A038771 value below the cube of the next prime is a product of exactly two primes.
 
 An OEIS A038771 value below the next prime's cube is a product of exactly two primes.
 
@@ -362,7 +364,7 @@ def smallest_composite_shift_semiprime_below_cube : Prop :=
 <a id="semiprime_conjecture_of_cube"></a>
 ### `semiprime_conjecture_of_cube`
 
-**In plain words:** Kamenetsky's conjecture (every A038771 value has exactly two prime factors) would follow if every value were below the cube of the next prime.
+Kamenetsky's conjecture (every A038771 value has exactly two prime factors) would follow if every value were below the cube of the next prime.
 
 Kamenetsky's conjecture (every A038771 value has two prime factors) holds if every value lies below the next prime's cube.
 

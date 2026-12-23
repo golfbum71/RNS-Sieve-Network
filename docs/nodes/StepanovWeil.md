@@ -4,6 +4,8 @@
 
 **Status:** cited from a published paper; not proved in Lean · **Diagram:** [One wheel at a time: squares, characters and the number 24](../../GRAPH.md#one-wheel-at-a-time-squares-characters-and-the-number-24)
 
+## Explanation
+
 On an odd prime wheel, take an offset pattern whose members sit on different positions of the wheel and multiply a position's distances from all of them. The quadratic character of that product, added around the wheel, has square at most (the number of offsets minus 1) squared times the wheel size: a sum of wheel-size many terms of size 1 cancels down to about the square root of the wheel size. This is Weil's bound (1948) for the curve y² = the product; Stepanov (1969) found an elementary proof with an auxiliary polynomial that vanishes to high order. Cited, not proved in Lean; Stepanov's method is the route to a Lean proof, since it needs no algebraic geometry.
 
 **Key step:** Cited (Weil's bound, with Stepanov's elementary method); recorded as a statement with its source, not proved in Lean here.
@@ -28,7 +30,7 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="weil_pattern_bound"></a>
 ### `weil_pattern_bound`
 
-**In plain words:** On an odd prime wheel, for a pattern whose offsets all sit on different positions, the character sum of the product of distances, squared, is at most (number of offsets − 1)² times the wheel size (cited).
+On an odd prime wheel, for a pattern whose offsets all sit on different positions, the character sum of the product of distances, squared, is at most (number of offsets − 1)² times the wheel size (cited).
 
 On an odd prime wheel, for a pattern of at least one offset with no two on the same position, the squared character sum of the product of distances is at most (pattern size − 1)² times the wheel size (cited).
 

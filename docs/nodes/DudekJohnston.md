@@ -4,6 +4,8 @@
 
 **Status:** cited from a published paper; not proved in Lean · **Diagram:** [Gaps between survivors and between primes](../../GRAPH.md#gaps-between-survivors-and-between-primes)
 
+## Explanation
+
 Between every two consecutive squares there is a number with at most four prime factors, counted with repetition. This is a proven, published weakening of Legendre's conjecture, which asks for a prime there.
 
 **Key step:** Cited from Dudek and Johnston; recorded as a statement with its source, not proved in Lean here.
@@ -25,7 +27,7 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="dudek_johnston_statement"></a>
 ### `dudek_johnston_statement`
 
-**In plain words:** Between any two consecutive squares there is a number with at most four prime factors (cited).
+Between any two consecutive squares there is a number with at most four prime factors (cited).
 
 Between every two consecutive squares lies a number with at most four prime factors (cited).
 

@@ -4,6 +4,8 @@
 
 **Status:** proved in Lean · **Diagram:** [Gaps between survivors and between primes](../../GRAPH.md#gaps-between-survivors-and-between-primes)
 
+## Explanation
+
 The window is the numbers strictly between a base prime's square and the next prime's square; the slots are the window numbers on the 6n-1 and 6n+1 tracks; the wheels are the primes from 5 up. First, the exact count: the slots a wheel is the first to block number an alternating sum, over the sets of smaller wheels, of the shared slots of the wheel and the set (Legendre's formula in collision-rule form), and the primes of the window plus the first-blocked slots of every wheel up to the base prime are exactly the slots. Second, the cycling-only count: replace each shared-slot count by its forced value (the window length over three times the product of the wheels) and drop every product longer than the window. When the window length is below five times the base prime plus five, as it is for twin primes, this collapses to a third of the window length times (one, minus the sum of the reciprocals of the primes above the base prime up to the window length, minus a Möbius sum over the numbers up to the window length on the tracks). For twin primes the prediction, a third of the window length minus one minus that count, is then a third of the window length times (the reciprocal sum plus the Möbius sum), minus one. None of this bounds the true number of primes in the window; that the true count stays near the prediction in every window is open, and is Brocard's conjecture in another form. As proved, differs from the plan. The exact count and the closed form need only Mathlib, so the planned arrow from BrocardWindow is not drawn (it is a related node). The closed form holds for any window length from the base prime up to five times the base prime plus four, not only for twins. The twin prediction takes a third of the window length minus one as the number of slots; that count was checked numerically and is not a Lean claim. The size of the prediction, with explicit constants, is not proved and stays planned: it needs published explicit estimates as outside claims, and its constants have not been independently reviewed. The prediction and its closed form are original to this project (Geoffrey Fischer, 2026-11-14); the exact count is Legendre's formula.
 
 **What it adds:** BrocardWindow gives the rule for two wheels sharing a slot. This node counts with it: the exact number of slots each wheel is the first to block, the exact link from those counts to the primes of the window, and the closed form of the count that keeps only the forced shared-slot terms.
@@ -35,7 +37,7 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="window_exact_count"></a>
 ### `window_exact_count`
 
-**In plain words:** For any window (from A to B) and any prime wheel q from 5 on, the track slots that q is the first wheel to block number exactly the alternating sum, over the sets of smaller wheels, of the slots shared by q and that set.
+For any window (from A to B) and any prime wheel q from 5 on, the track slots that q is the first wheel to block number exactly the alternating sum, over the sets of smaller wheels, of the slots shared by q and that set.
 
 For any window and any wheel from 5 up, the slots the wheel is the first to block number the alternating sum, over the sets of smaller wheels, of the shared slots of the wheel times the product of the set.
 
@@ -67,7 +69,7 @@ def window_exact_count : Prop :=
 <a id="window_prime_count"></a>
 ### `window_prime_count`
 
-**In plain words:** Between the square of a prime p ≥ 5 and the square of the next prime, the primes plus the slots first blocked by each wheel from 5 to p add up exactly to the number of track slots in the window.
+Between the square of a prime p ≥ 5 and the square of the next prime, the primes plus the slots first blocked by each wheel from 5 to p add up exactly to the number of track slots in the window.
 
 Between a base prime's square and the next prime's square, the primes plus the slots first blocked by each wheel up to the base prime number exactly the slots.
 
@@ -100,7 +102,7 @@ def window_prime_count : Prop :=
 <a id="cycling_blocked_closed_form"></a>
 ### `cycling_blocked_closed_form`
 
-**In plain words:** For a base p ≥ 3 and a window length L from p up to below 5(p + 1), the cycling-only count of blocked slots equals L/3 × (1 − the sum of 1/r over primes r from p to L − the Möbius sum up to L).
+For a base p ≥ 3 and a window length L from p up to below 5(p + 1), the cycling-only count of blocked slots equals L/3 × (1 − the sum of 1/r over primes r from p to L − the Möbius sum up to L).
 
 For a base of at least 3 and a window length from the base up to five times the base plus four, the cycling-only count of blocked slots is a third of the window length times (one, minus the prime reciprocals above the base up to the window length, minus the Möbius sum up to the window length).
 
@@ -131,7 +133,7 @@ def cycling_blocked_closed_form : Prop :=
 <a id="twin_prediction_closed_form"></a>
 ### `twin_prediction_closed_form`
 
-**In plain words:** For a base p ≥ 5, the twin prediction equals (4p + 4)/3 × (the sum of prime reciprocals from p to 4p + 4 + the Möbius sum up to 4p + 4), minus 1.
+For a base p ≥ 5, the twin prediction equals (4p + 4)/3 × (the sum of prime reciprocals from p to 4p + 4 + the Möbius sum up to 4p + 4), minus 1.
 
 For a base of at least 5, the twin prediction is a third of the window length (four times the base plus four) times (the prime reciprocals plus the Möbius sum), minus one.
 

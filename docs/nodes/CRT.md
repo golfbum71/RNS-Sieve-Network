@@ -4,6 +4,8 @@
 
 **Status:** proved in Lean · **Diagram:** [Foundations: wheels, cycles and columns](../../GRAPH.md#foundations-wheels-cycles-and-columns)
 
+## Explanation
+
 A position in the combined cycle of all the wheels carries exactly the same information as one position on each individual wheel.
 
 **Key step:** Mathlib's Chinese Remainder Theorem (ZMod.prodEquivPi) applies because different primes share no common factor; the rest is checking that the network's map is the same as Mathlib's.
@@ -14,14 +16,38 @@ Published work this node rests on or relates to; each entry says how.
 
 - [Chinese remainder theorem (Wikipedia)](https://en.wikipedia.org/wiki/Chinese_remainder_theorem) — the classical theorem this node restates for the wheels: one position in the combined cycle is the same as one position on each wheel
 
+## Notation
+
+$`L`$ is the limit, and $`q`$ runs over the primes below $`L`$ (the wheels).
+
+$`M = \prod_{q < L} q`$ is the length of the combined cycle.
+
 ## Claims
 
 <a id="crt_map_bijective"></a>
 ### `crt_map_bijective`
 
-**In plain words:** Knowing where a number sits in the one big cycle (the product of all the wheels up to the limit you choose) is exactly the same information as knowing where it sits on each wheel separately.
+Knowing where a number sits in the one big cycle (the product of all the wheels up to the limit you choose) is exactly the same information as knowing where it sits on each wheel separately.
 
 A position in the combined cycle of the wheels matches exactly one position on each individual wheel.
+
+**In mathematical notation:**
+
+For every limit $`L`$, the map
+
+
+```math
+\mathbb{Z}/M\mathbb{Z} \;\longrightarrow\; \prod_{q < L} \mathbb{Z}/q\mathbb{Z}
+```
+
+
+
+```math
+n \bmod M \;\longmapsto\; (n \bmod q)_{q < L}
+```
+
+
+is one-to-one and onto.
 
 ```lean
 /-- In plain words: Knowing where a number sits in the one big cycle (the product of all the wheels

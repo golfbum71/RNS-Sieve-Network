@@ -4,6 +4,8 @@
 
 **Status:** proved in Lean · **Diagram:** [The Lonely Runner: pile-ups, shifts and residue sieves](../../GRAPH.md#the-lonely-runner-pile-ups-shifts-and-residue-sieves)
 
+## Explanation
+
 A list of speeds is good at a denominator when some time with that denominator is lonely. A good time with one denominator is also good with any multiple of it (stretch the numerator by the same factor), and whether a list is good depends only on the speeds' remainders. So a list whose remainders were good at a smaller cycle never needs checking at a larger cycle built on it (bad_lists_lift); a list whose all-but-one share a factor with the smaller cycle still shares it with the larger one (proper_lifts). This is the same climb as rotating one more wheel into the combined cycle. Trakulthongchai 2026, Definition 6 and Lemma 7: the sieve on the modulus that took the record to nine and ten runners. Uses only the vocabulary of PileUpLock.
 
 **Key step:** far_scale_holds: multiplying both the number of parts and the position by the same positive number multiplies every distance by it, so "far" is unchanged; everything else is bookkeeping on top.
@@ -26,7 +28,7 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="far_scale"></a>
 ### `far_scale`
 
-**In plain words:** Cutting a lap into more parts (c times as many) and moving c times as far lands you in the same place, so being far from the start is unchanged.
+Cutting a lap into more parts (c times as many) and moving c times as far lands you in the same place, so being far from the start is unchanged.
 
 The point c times y of a lap cut into c times d parts is the same place as the point y of a lap cut into d parts.
 
@@ -51,7 +53,7 @@ def far_scale : Prop :=
 <a id="good_lifts"></a>
 ### `good_lifts`
 
-**In plain words:** If a list of speeds has a lonely time when the lap is cut into some number of parts, it still has one when the lap is cut into any multiple of that number.
+If a list of speeds has a lonely time when the lap is cut into some number of parts, it still has one when the lap is cut into any multiple of that number.
 
 A list good at a denominator is good at every multiple of it.
 
@@ -75,7 +77,7 @@ def good_lifts : Prop :=
 <a id="good_residues"></a>
 ### `good_residues`
 
-**In plain words:** Whether a list of speeds has a lonely time for a given number of parts depends only on each speed's remainder for that number.
+Whether a list of speeds has a lonely time for a given number of parts depends only on each speed's remainder for that number.
 
 Whether a list is good at a denominator depends only on the speeds' remainders for it.
 
@@ -99,7 +101,7 @@ def good_residues : Prop :=
 <a id="bad_lists_lift"></a>
 ### `bad_lists_lift`
 
-**In plain words:** If the speeds' remainders for one cycle have a lonely time, then their remainders for any multiple of that cycle have one too (Trakulthongchai's Lemma 7).
+If the speeds' remainders for one cycle have a lonely time, then their remainders for any multiple of that cycle have one too (Trakulthongchai's Lemma 7).
 
 If a list's remainders for a cycle are good, so are its remainders for every multiple of that cycle (Trakulthongchai's Lemma 7).
 
@@ -126,7 +128,7 @@ def bad_lists_lift : Prop :=
 <a id="proper_lifts"></a>
 ### `proper_lifts`
 
-**In plain words:** If a number shares a factor with a cycle length, it shares a factor with every multiple of that length.
+If a number shares a factor with a cycle length, it shares a factor with every multiple of that length.
 
 A number sharing a factor with a cycle shares one with every multiple of the cycle.
 

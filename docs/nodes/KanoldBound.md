@@ -4,6 +4,8 @@
 
 **Status:** cited from a published paper; not proved in Lean · **Diagram:** [Gaps between survivors and between primes](../../GRAPH.md#gaps-between-survivors-and-between-primes)
 
+## Explanation
+
 For any k prime wheels, every stretch of two to the k consecutive numbers contains a survivor; so the largest survivor gap is at most two to the number of wheels. Kanold's explicit bound on Jacobsthal's function, cited. Weaker than JacobsthalQuadratic for many wheels, but with no hidden constant, so it can be evaluated for any concrete set of frozen wheels. Kanold's proof splits into cases by the size of the wheels and uses Rosser's explicit prime estimates for the large ones; its one wheel-native step is proved here: a progression whose step no wheel divides behaves like a stretch of consecutive numbers, and adding a prime wheel to a set whose survivors come at least once in every stretch of a given length makes them come at least once in every stretch of the new wheel times (that length minus 1), plus 2.
 
 **What it adds:** Adds the proved add-a-wheel step (Kanold's Lemma 4, prime case) beside the cited bound; with the wheel 2 it says adding 2 to odd wheels at most doubles the largest survivor gap plus one.
@@ -32,7 +34,7 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 <a id="stretch_holds_survivor"></a>
 ### `stretch_holds_survivor`
 
-**In plain words:** For any set of prime wheels, every run of consecutive numbers as long as two raised to the number of wheels contains a number none of the wheels divides (cited).
+For any set of prime wheels, every run of consecutive numbers as long as two raised to the number of wheels contains a number none of the wheels divides (cited).
 
 For any set of prime wheels, every stretch of two to the number of wheels consecutive numbers contains a survivor (cited).
 
@@ -55,7 +57,7 @@ def stretch_holds_survivor : Prop :=
 <a id="progression_holds_survivor"></a>
 ### `progression_holds_survivor`
 
-**In plain words:** If every run of some length you choose holds a survivor of a set of prime wheels, then so does every evenly spaced run of that many terms, as long as no wheel divides the spacing.
+If every run of some length you choose holds a survivor of a set of prime wheels, then so does every evenly spaced run of that many terms, as long as no wheel divides the spacing.
 
 If every stretch of a given length holds a survivor of some prime wheels, so does every progression of that many terms whose step no wheel divides.
 
@@ -80,7 +82,7 @@ def progression_holds_survivor : Prop :=
 <a id="add_wheel_stretch"></a>
 ### `add_wheel_stretch`
 
-**In plain words:** If every run of some length holds a survivor of a set of prime wheels, then after adding one more prime wheel every run of length (new wheel × (old length − 1)) + 2 holds a survivor.
+If every run of some length holds a survivor of a set of prime wheels, then after adding one more prime wheel every run of length (new wheel × (old length − 1)) + 2 holds a survivor.
 
 If every stretch of a given length holds a survivor of some prime wheels, then with one more prime wheel every stretch of the new wheel times (that length minus 1), plus 2, holds a survivor.
 
