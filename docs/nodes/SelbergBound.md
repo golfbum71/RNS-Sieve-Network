@@ -106,7 +106,7 @@ Published work this node rests on or relates to; each entry says how.
 
 - [PrimeNumberTheoremAnd, Mathlib/NumberTheory/Sieve/Selberg.lean (A. Mellendijk), selberg_bound_simple](https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/blob/127b50e33f6033e2147921167a117af96d9ba4ea/PrimeNumberTheoremAnd/Mathlib/NumberTheory/Sieve/Selberg.lean) — the Lean proof, ported here (with AuxResults.lean and Basic.lean) with only imports and one namespace name changed
 - [K. Ford, Sieve Methods Lecture Notes, Spring 2023](https://mail.ford126.web.illinois.edu/sieve2023.pdf) — Theorem 4.1, Selberg's sieve
-- [D. R. Heath-Brown, Lectures on sieves (Bonn 2002), arXiv:math/0209360](https://arxiv.org/abs/math/0209360) — the treatment Mellendijk's formalization follows
+- [D. R. Heath-Brown, Lectures on sieves (Bonn 2002), arXiv:math/0209360](https://arxiv.org/abs/math/0209360) — §2, the Fundamental Theorem for Selberg's sieve and its proof, pp. 11–12 of arXiv v1 — the treatment Mellendijk's formalization follows
 - [Mathlib, Mathlib.NumberTheory.SelbergSieve](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/SelbergSieve.html) — the sieve set-up, upper bound sieves, and the diagonalised main term this node builds on
 
 ## Related nodes

@@ -50,7 +50,7 @@ sources:
     authors: ["G. H. Hardy", "J. E. Littlewood"]
     type: "paper"
     url: "https://archive.ymsc.tsinghua.edu.cn/pacm_paperurl/20170108203038474495327"
-    relationship: "the twin-prime constant in its classical form"
+    relationship: "Conjecture B, p. 42 — the twin-prime constant in its classical form"
   - title: "OEIS A005597, decimal expansion of the twin prime constant"
     type: "paper"
     url: "https://oeis.org/A005597"

@@ -57,7 +57,7 @@ sources:
   relationship: "any level past one half gives bounded prime gaps"
 - title: "J. Maynard, Small gaps between primes, Ann. of Math. 181 (2015), arXiv 1311.4600"
   url: https://arxiv.org/abs/1311.4600
-  relationship: "on Elliott-Halberstam, gaps of at most 12 infinitely often; cited as eh_bounded_gaps"
+  relationship: "Theorem 1.4 — on Elliott-Halberstam, gaps of at most 12 infinitely often; cited as eh_bounded_gaps"
 - title: "D. H. J. Polymath, Variants of the Selberg sieve, and bounded intervals containing many primes, arXiv 1407.4897"
   url: https://arxiv.org/abs/1407.4897
   relationship: "on the generalized Elliott-Halberstam conjecture, gaps of at most 6; cited as geh_bounded_gaps"
