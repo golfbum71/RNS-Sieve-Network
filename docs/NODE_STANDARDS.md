@@ -96,6 +96,8 @@ sources, which nodes use it, and the node's files. Keep the metadata complete en
 - [ ] Nearly every proof step has a comment in words.
 - [ ] Every new shared definition has checks in
       `RNSSolutions/VocabularyChecks.lean` (6.9).
+- [ ] `python3 scripts/node_lint.py --node <Node>` reports no errors, and
+      the review in `review/` has been run (see `review/README.md`).
 - [ ] Built clean on GitHub with only the standard three axioms.
 
 ## 6. Readable by a person, not only by Lean
