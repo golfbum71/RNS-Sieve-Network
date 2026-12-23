@@ -94,6 +94,8 @@ sources, which nodes use it, and the node's files. Keep the metadata complete en
 - [ ] Constants and `maxHeartbeats` lines say why; routine lemmas say
       **Routine**.
 - [ ] Nearly every proof step has a comment in words.
+- [ ] Every new shared definition has checks in
+      `RNSSolutions/VocabularyChecks.lean` (6.9).
 - [ ] Built clean on GitHub with only the standard three axioms.
 
 ## 6. Readable by a person, not only by Lean
@@ -195,6 +197,27 @@ These rules carry those lessons into the network.
 - `history:` in `formalization.yaml` records how the node was found and built:
   the first build, changes of approach, dead ends, and fixes that taught
   something. Final write-ups hide the backtracking; this keeps it.
+
+### 6.9 Checks pin down every definition
+
+- Lean checks that a proof follows from a definition, not that the
+  definition says what was meant. A shared definition that is slightly wrong
+  builds cleanly and passes the error on to every node that uses it.
+- Every definition in `Vocabulary.lean` that claims depend on has checks in
+  `RNSSolutions/VocabularyChecks.lean`: small cases worked out exactly and
+  proved in Lean, each chosen to fail for a specific wrong version of the
+  definition. Its docstring starts with **Check** and names that version
+  ("a definition that counted the offsets instead of the positions they
+  land on would give 2").
+- Good checks are the edge cases (the empty pattern, a spacing of 0, the two
+  ends of a range), a case where two plausible definitions disagree, and a
+  case that ties the definition to a known value (the twin pattern's factor 2
+  at the wheel of size 2).
+- A check that needs a node's result takes it as a named hypothesis, as the
+  proof files do; the checks file imports claims only. It is not a node and
+  draws no arrows.
+- Adapted from the "Checks" blocks in the Tau Ceti roadmaps
+  (`rdeager/TauCetiRoadmap`).
 
 ## Where the network stands
 
