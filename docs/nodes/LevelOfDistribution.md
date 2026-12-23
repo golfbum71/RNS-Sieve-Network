@@ -20,7 +20,7 @@ Published work this node rests on or relates to; each entry says how.
 - [J. D. Lichtman, Primes in arithmetic progressions to large moduli, and Goldbach beyond the square-root barrier, arXiv 2309.08522](https://arxiv.org/abs/2309.08522) — fixed-column level 66/107, triply well-factorable weights
 - [A. Pascadi, On the exponents of distribution of primes and smooth numbers, arXiv 2505.00653](https://arxiv.org/abs/2505.00653) — fixed-column level 5/8, triply well-factorable weights, unconditionally; the current record cited as fixed_column_level
 - [D. A. Goldston, J. Pintz and C. Y. Yıldırım, Primes in tuples I, Ann. of Math. 170 (2009), arXiv math/0508185](https://arxiv.org/abs/math/0508185) — any level past one half gives bounded prime gaps
-- [J. Maynard, Small gaps between primes, Ann. of Math. 181 (2015), arXiv 1311.4600](https://arxiv.org/abs/1311.4600) — on Elliott-Halberstam, gaps of at most 12 infinitely often; cited as eh_bounded_gaps
+- [J. Maynard, Small gaps between primes, Ann. of Math. 181 (2015), arXiv 1311.4600](https://arxiv.org/abs/1311.4600) — Theorem 1.4 — on Elliott-Halberstam, gaps of at most 12 infinitely often; cited as eh_bounded_gaps
 - [D. H. J. Polymath, Variants of the Selberg sieve, and bounded intervals containing many primes, arXiv 1407.4897](https://arxiv.org/abs/1407.4897) — on the generalized Elliott-Halberstam conjecture, gaps of at most 6; cited as geh_bounded_gaps
 - [K. Ford, On Bombieri's asymptotic sieve, Trans. Amer. Math. Soc. 357 (2005), 1663-1674](https://ford126.web.illinois.edu/wwwpapers/asymsieve.pdf) — explains Bombieri's asymptotic sieve (1976): even the full conjecture does not let a sieve separate primes from products of two primes; cited as bombieri_asymptotic_sieve
 

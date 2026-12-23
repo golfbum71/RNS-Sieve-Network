@@ -94,7 +94,7 @@ sources:
 - title: G. H. Hardy and J. E. Littlewood, Some problems of 'Partitio numerorum' III, Acta Math. 44 (1923),
     1-70
   url: https://doi.org/10.1007/BF02403921
-  relationship: the singular series for prime pairs at a fixed gap
+  relationship: Conjecture B, p. 42 — the singular series for prime pairs at a fixed gap
 - title: K. Ford, Sieve Methods Lecture Notes, Spring 2023
   url: https://mail.ford126.web.illinois.edu/sieve2023.pdf
   relationship: 'Section 1.8: the gap-six constant is twice the twin constant'

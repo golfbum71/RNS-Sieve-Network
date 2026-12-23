@@ -2923,7 +2923,7 @@ Nodes that apply the RNS to published work: proven results, cited theorems, or s
 - [`SingularSeries`](docs/nodes/SingularSeries.md)
   - G. H. Hardy, J. E. Littlewood, [Some problems of 'Partitio numerorum'; III: On the expression of a number as a sum of primes, Acta Math. 44 (1923), 1-70](https://archive.ymsc.tsinghua.edu.cn/pacm_paperurl/20170108203038474495327) — defines the singular series whose convergence and positivity this node proves
 - [`TwinConstant`](docs/nodes/TwinConstant.md)
-  - G. H. Hardy, J. E. Littlewood, [Some problems of 'Partitio numerorum'; III: On the expression of a number as a sum of primes, Acta Math. 44 (1923), 1-70](https://archive.ymsc.tsinghua.edu.cn/pacm_paperurl/20170108203038474495327) — the twin-prime constant in its classical form
+  - G. H. Hardy, J. E. Littlewood, [Some problems of 'Partitio numerorum'; III: On the expression of a number as a sum of primes, Acta Math. 44 (1923), 1-70](https://archive.ymsc.tsinghua.edu.cn/pacm_paperurl/20170108203038474495327) — Conjecture B, p. 42 — the twin-prime constant in its classical form
   - [OEIS A005597, decimal expansion of the twin prime constant](https://oeis.org/A005597) — the constant's value, 0.66016...
 - [`Pruning`](docs/nodes/Pruning.md)
   - [Divisibility of Common Difference of Arithmetic Sequence of Primes (ProofWiki)](https://www.proofwiki.org/wiki/Divisibility_of_Common_Difference_of_Arithmetic_Sequence_of_Primes) — the condition this node starts from, classical
@@ -3099,7 +3099,7 @@ Nodes that apply the RNS to published work: proven results, cited theorems, or s
 - [`BrunTheorem`](docs/nodes/BrunTheorem.md)
   - [Brun's theorem (Wikipedia)](https://en.wikipedia.org/wiki/Brun%27s_theorem)
 - [`GapConstant`](docs/nodes/GapConstant.md)
-  - [G. H. Hardy and J. E. Littlewood, Some problems of 'Partitio numerorum' III, Acta Math. 44 (1923), 1-70](https://doi.org/10.1007/BF02403921) — the singular series for prime pairs at a fixed gap
+  - [G. H. Hardy and J. E. Littlewood, Some problems of 'Partitio numerorum' III, Acta Math. 44 (1923), 1-70](https://doi.org/10.1007/BF02403921) — Conjecture B, p. 42 — the singular series for prime pairs at a fixed gap
   - [K. Ford, Sieve Methods Lecture Notes, Spring 2023](https://mail.ford126.web.illinois.edu/sieve2023.pdf) — Section 1.8: the gap-six constant is twice the twin constant
   - [T. Tao, 254A Supplement 4: Probabilistic models and heuristics for the primes](https://terrytao.wordpress.com/2015/01/04/254a-supplement-4-probabilistic-models-and-heuristics-for-the-primes-optional/) — Exercise 12, the Goldbach constant
   - [OEIS A005597, decimal expansion of the twin prime constant](https://oeis.org/A005597) — comment giving the constant for prime pairs at any even gap as twice the twin prime constant times (p - 1)/(p - 2) for each odd prime p dividing the gap
@@ -3187,7 +3187,7 @@ Nodes that apply the RNS to published work: proven results, cited theorems, or s
 - [`SelbergBound`](docs/nodes/SelbergBound.md)
   - [PrimeNumberTheoremAnd, Mathlib/NumberTheory/Sieve/Selberg.lean (A. Mellendijk), selberg_bound_simple](https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/blob/127b50e33f6033e2147921167a117af96d9ba4ea/PrimeNumberTheoremAnd/Mathlib/NumberTheory/Sieve/Selberg.lean) — the Lean proof, ported here (with AuxResults.lean and Basic.lean) with only imports and one namespace name changed
   - [K. Ford, Sieve Methods Lecture Notes, Spring 2023](https://mail.ford126.web.illinois.edu/sieve2023.pdf) — Theorem 4.1, Selberg's sieve
-  - [D. R. Heath-Brown, Lectures on sieves (Bonn 2002), arXiv:math/0209360](https://arxiv.org/abs/math/0209360) — the treatment Mellendijk's formalization follows
+  - [D. R. Heath-Brown, Lectures on sieves (Bonn 2002), arXiv:math/0209360](https://arxiv.org/abs/math/0209360) — §2, the Fundamental Theorem for Selberg's sieve and its proof, pp. 11–12 of arXiv v1 — the treatment Mellendijk's formalization follows
   - [Mathlib, Mathlib.NumberTheory.SelbergSieve](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/SelbergSieve.html) — the sieve set-up, upper bound sieves, and the diagonalised main term this node builds on
 - [`PigeonholeWheel`](docs/nodes/PigeonholeWheel.md)
   - [Euclid, Elements, Book IX, Proposition 20 (D. E. Joyce's edition)](https://mathcs.clarku.edu/~djoyce/elements/bookIX/propIX20.html) — the theorem proved; this node's argument is a counting variant of Euclid's
@@ -3250,7 +3250,7 @@ Nodes that apply the RNS to published work: proven results, cited theorems, or s
   - [J. D. Lichtman, Primes in arithmetic progressions to large moduli, and Goldbach beyond the square-root barrier, arXiv 2309.08522](https://arxiv.org/abs/2309.08522) — fixed-column level 66/107, triply well-factorable weights
   - [A. Pascadi, On the exponents of distribution of primes and smooth numbers, arXiv 2505.00653](https://arxiv.org/abs/2505.00653) — fixed-column level 5/8, triply well-factorable weights, unconditionally; the current record cited as fixed_column_level
   - [D. A. Goldston, J. Pintz and C. Y. Yıldırım, Primes in tuples I, Ann. of Math. 170 (2009), arXiv math/0508185](https://arxiv.org/abs/math/0508185) — any level past one half gives bounded prime gaps
-  - [J. Maynard, Small gaps between primes, Ann. of Math. 181 (2015), arXiv 1311.4600](https://arxiv.org/abs/1311.4600) — on Elliott-Halberstam, gaps of at most 12 infinitely often; cited as eh_bounded_gaps
+  - [J. Maynard, Small gaps between primes, Ann. of Math. 181 (2015), arXiv 1311.4600](https://arxiv.org/abs/1311.4600) — Theorem 1.4 — on Elliott-Halberstam, gaps of at most 12 infinitely often; cited as eh_bounded_gaps
   - [D. H. J. Polymath, Variants of the Selberg sieve, and bounded intervals containing many primes, arXiv 1407.4897](https://arxiv.org/abs/1407.4897) — on the generalized Elliott-Halberstam conjecture, gaps of at most 6; cited as geh_bounded_gaps
   - [K. Ford, On Bombieri's asymptotic sieve, Trans. Amer. Math. Soc. 357 (2005), 1663-1674](https://ford126.web.illinois.edu/wwwpapers/asymsieve.pdf) — explains Bombieri's asymptotic sieve (1976): even the full conjecture does not let a sieve separate primes from products of two primes; cited as bombieri_asymptotic_sieve
 - [`SmoothLevel`](docs/nodes/SmoothLevel.md)

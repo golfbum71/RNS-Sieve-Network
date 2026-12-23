@@ -73,7 +73,7 @@ sources:
   relationship: Theorem 4.1, Selberg's sieve
 - title: D. R. Heath-Brown, Lectures on sieves (Bonn 2002), arXiv:math/0209360
   url: https://arxiv.org/abs/math/0209360
-  relationship: the treatment Mellendijk's formalization follows
+  relationship: §2, the Fundamental Theorem for Selberg's sieve and its proof, pp. 11–12 of arXiv v1 — the treatment Mellendijk's formalization follows
 - title: Mathlib, Mathlib.NumberTheory.SelbergSieve
   url: https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/SelbergSieve.html
   relationship: the sieve set-up, upper bound sieves, and the diagonalised main term this node builds on
