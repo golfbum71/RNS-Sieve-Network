@@ -8,7 +8,7 @@ For each claim the network records what it says, what other claims it rests
 on, and how it is justified. You can read off what any result depends on
 without opening a single proof.
 
-**Where things stand:** 120 of 137 nodes are built, holding 456 claims: 446 proved in Lean, 1 with a proof drafted but not yet built and 9 cited from a published paper. They are joined by 233 arrows, each a Lean-checked step. Of the other 17 nodes, drawn dashed or purple, 6 are planned citations of published results; 8 are new work, stated or scoped but not yet proved; 3 are outside sources, proved in Lean in other projects and cited here.
+**Where things stand:** 120 of 137 nodes are built, holding 456 claims: 447 proved in Lean and 9 cited from a published paper. They are joined by 233 arrows, each a Lean-checked step. Of the other 17 nodes, drawn dashed or purple, 6 are planned citations of published results; 8 are new work, stated or scoped but not yet proved; 3 are outside sources, proved in Lean in other projects and cited here.
 
 ## How to read the graph
 
@@ -711,9 +711,8 @@ graph LR
   classDef openconj fill:#fff8c5,stroke:#9a6700,color:#1f2328;
   classDef stub fill:#f6f8fa,stroke:#d0d7de,color:#57606a;
   class c1,c2,c3,c4,c5,c6,c7,c8,c9,c12,c14,c15,c16,c17,c18,c19,c24,c25,c26,c27,c28,c29,c30,c31,c32,c33,c34,c35,c37,c38,c39,c41,c42,c43,c44,c45,c46,c47,c48,c49,c50,c51,c52,c53,c54,c55,c56,c57 verified;
-  class c10,c11,c13,c20,c21,c36 conditional_built;
+  class c10,c11,c13,c20,c21,c22,c36 conditional_built;
   class c23,c40 cited_built;
-  class c22 draft;
   class p1 stub;
   class o1,o2,o3,o4,o5,o6,o7 openconj;
   click c43 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/SquareRootShield.md#square_root_shield" _blank
@@ -2343,7 +2342,7 @@ The results nothing else builds on, each with everything beneath it.
     - [`MertensThird.product_identity`](docs/nodes/MertensThird.md#product_identity) — proved in Lean
   - [`PrimeNumberTheorem.prime_number_theorem`](docs/nodes/PrimeNumberTheorem.md#prime_number_theorem) — proved in Lean
     - [`PrimeNumberTheorem.pnt_equivalent`](docs/nodes/PrimeNumberTheorem.md#pnt_equivalent) — proved in Lean
-- [`BirdseySchay.birdsey_schay_implies_infinite_twin_primes`](docs/nodes/BirdseySchay.md#birdsey_schay_implies_infinite_twin_primes) — proof drafted, not yet built
+- [`BirdseySchay.birdsey_schay_implies_infinite_twin_primes`](docs/nodes/BirdseySchay.md#birdsey_schay_implies_infinite_twin_primes) — proved in Lean, assuming open conjecture(s)
   - `birdsey_schay_heuristic` — open conjecture, taken as a hypothesis
   - [`BirdseySchay.birdsey_schay_implies_twin_asymptotic`](docs/nodes/BirdseySchay.md#birdsey_schay_implies_twin_asymptotic) — proved in Lean, assuming open conjecture(s)
     - `birdsey_schay_heuristic` — open conjecture, taken as a hypothesis
@@ -3402,7 +3401,7 @@ Nodes that apply the RNS to published work: proven results, cited theorems, or s
 | 29 | [`GapCertificate`](docs/nodes/GapCertificate.md) | the Lacampagne-Selfridge counterexample | proved in Lean |
 | 30 | [`BlockingRuns`](docs/nodes/BlockingRuns.md) | blocking runs and the largest survivor gap | proved in Lean |
 | 31 | [`CeilingOvershoot`](docs/nodes/CeilingOvershoot.md) | the wheel product overshoots the primes by about 12% | proved in Lean |
-| 32 | [`BirdseySchay`](docs/nodes/BirdseySchay.md) | the twin share carried below the ceiling | proof drafted, not yet built |
+| 32 | [`BirdseySchay`](docs/nodes/BirdseySchay.md) | the twin share carried below the ceiling | proved in Lean; rests on open conjectures as hypotheses |
 | 33 | [`LargestGap`](docs/nodes/LargestGap.md) | the largest gap from the proportional share | proved in Lean |
 | 34 | [`LehmerExcess`](docs/nodes/LehmerExcess.md) | Lehmer's closed form for the 6n-1 type | proved in Lean |
 | 35 | [`GermainCriterion`](docs/nodes/GermainCriterion.md) | Germain's exact criterion for an even split | proved in Lean |

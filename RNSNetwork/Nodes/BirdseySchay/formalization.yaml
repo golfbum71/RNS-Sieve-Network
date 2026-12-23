@@ -134,10 +134,12 @@ conclusions:
   open_inputs: ["birdsey_schay_heuristic"]  # open: hypothesis of the claim, never claimed
   justifications:
   - id: lean-proof
-    kind: lean-draft
+    kind: lean-noncompliant
     solution: RNSSolutions/BirdseySchay.lean
     declaration: RNS.BirdseySchay.birdsey_schay_implies_infinite_twin_primes_step
-    note: Lean step from its imports taken as named hypotheses; not yet built.
+    note: Lean step checked by `lake build RNSSolutions` (standard axioms only, 2026-12-23), from
+      its imports taken as named hypotheses. Recorded as noncompliant only because no Comparator
+      receipt exists yet.
   designated: lean-proof
 sources:
 - title: J. S. Birdsey and G. Schay, A Sieve for Twin Primes, arXiv:1906.09220 (2019)
