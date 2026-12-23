@@ -72,7 +72,7 @@ The prime-pattern count is stated to grow like the constant times the number div
 Published work this node rests on or relates to; each entry says how.
 
 - Geoffrey Fischer, [golfbum71/HardyLittlewood, twinPrimeConjectureImpliesInfiniteTwinPrimes](https://github.com/golfbum71/HardyLittlewood/tree/403c0fb30dd82e37345ac207c3a802bf01688f6b) — the tactic proof, adapted here with the positivity and admissibility facts taken as named hypotheses
-- G. H. Hardy, J. E. Littlewood, [Some problems of 'Partitio numerorum'; III: On the expression of a number as a sum of primes, Acta Math. 44 (1923), 1-70](https://archive.ymsc.tsinghua.edu.cn/pacm_paperurl/20170108203038474495327) — the prime k-tuple conjecture and its constant, stated here
+- G. H. Hardy, J. E. Littlewood, [Some problems of 'Partitio numerorum'; III: On the expression of a number as a sum of primes, Acta Math. 44 (1923), 1-70](https://archive.ymsc.tsinghua.edu.cn/pacm_paperurl/20170108203038474495327) — Theorem X1, p. 61, eqs. (5.663)-(5.664) (a consequence of their Hypothesis X) — the prime k-tuple conjecture and its constant, stated here. They write the main term with the integral of 1/(log u)^m from 2 to x; here it is N/(log N)^k, which has the same asymptotics, so the conjecture is the same statement
 
 ## History
 

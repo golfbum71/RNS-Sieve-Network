@@ -188,7 +188,7 @@ Each wheel's correction factor differs from 1 by an amount that shrinks like one
 
 Published work this node rests on or relates to; each entry says how.
 
-- G. H. Hardy, J. E. Littlewood, [Some problems of 'Partitio numerorum'; III: On the expression of a number as a sum of primes, Acta Math. 44 (1923), 1-70](https://archive.ymsc.tsinghua.edu.cn/pacm_paperurl/20170108203038474495327) — defines the singular series whose convergence and positivity this node proves
+- G. H. Hardy, J. E. Littlewood, [Some problems of 'Partitio numerorum'; III: On the expression of a number as a sum of primes, Acta Math. 44 (1923), 1-70](https://archive.ymsc.tsinghua.edu.cn/pacm_paperurl/20170108203038474495327) — Theorem X1, p. 61, eq. (5.664) — defines the singular series whose convergence and positivity this node proves; singular_series_factor is their factor (p/(p-1))^(m-1) (p-nu)/(p-1) term for term
 
 ## History
 

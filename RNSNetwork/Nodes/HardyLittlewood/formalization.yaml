@@ -61,7 +61,7 @@ sources:
     authors: ["G. H. Hardy", "J. E. Littlewood"]
     type: "paper"
     url: "https://archive.ymsc.tsinghua.edu.cn/pacm_paperurl/20170108203038474495327"
-    relationship: "the prime k-tuple conjecture and its constant, stated here"
+    relationship: "Theorem X1, p. 61, eqs. (5.663)-(5.664) (a consequence of their Hypothesis X) — the prime k-tuple conjecture and its constant, stated here. They write the main term with the integral of 1/(log u)^m from 2 to x; here it is N/(log N)^k, which has the same asymptotics, so the conjecture is the same statement"
 
 # How the node was found and built (seeded from the commit log, 2026-12-23;
 # add changes of approach and dead ends by hand).
