@@ -508,9 +508,18 @@ theorem birdsey_schay_implies_twin_asymptotic_step
   simp only [Pi.div_apply, hardy_littlewood_main_term, hcard, nratio]
   rw [div_div_eq_mul_div]
 
+/-- **Step:** the heuristic gives the Hardy–Littlewood count for twins, and that
+count gives infinitely many twin primes. -/
+theorem birdsey_schay_implies_infinite_twin_primes_step
+    (h_hl : birdsey_schay_implies_twin_asymptotic)
+    (h_inf : RNS.HardyLittlewood.twin_prime_conjecture_implies_infinite_twin_primes) :
+    birdsey_schay_implies_infinite_twin_primes :=
+  fun hBS => h_inf (h_hl hBS)
+
 end RNS.BirdseySchay
 
 #print axioms RNS.BirdseySchay.corrected_share_limit_step
 #print axioms RNS.BirdseySchay.next_prime_ratio_step
 #print axioms RNS.BirdseySchay.twin_count_at_squares_step
 #print axioms RNS.BirdseySchay.birdsey_schay_implies_twin_asymptotic_step
+#print axioms RNS.BirdseySchay.birdsey_schay_implies_infinite_twin_primes_step

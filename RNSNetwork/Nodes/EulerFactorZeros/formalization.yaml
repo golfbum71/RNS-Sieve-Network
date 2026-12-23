@@ -83,6 +83,7 @@ sources:
   url: "https://en.wikipedia.org/wiki/Euler_product"
   relationship: "the Euler factors 1 - p^(-s) whose zeros this node describes"
 - title: "A. M. Masullo, The Music of the Primes (preprint, 2026)"
+  url: "https://github.com/mccorvie/riemann-masullo/tree/5f9cf389faf18b67c328b6dc339207579ea33a0d/paper"
   relationship: "Theorem 1.7.1.1 (1) and (3) in the case of the rationals; this node proves that case"
 
 # How the node was found and built (seeded from the commit log, 2026-12-12;

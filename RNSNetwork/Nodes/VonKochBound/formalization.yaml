@@ -54,7 +54,7 @@ sources:
   relationship: "states von Koch's equivalence"
 related:
 - node: AlpogeRH
-  note: "the Riemann hypothesis, proved in Lean by Alpöge (2026), outside source"
+  note: "the Riemann hypothesis, proved in Lean by Alpöge (2026), outside source; the hypothesis of von_koch_bound is this node's claim"
 - node: PrimeGapCMS
   note: "the sharper explicit prime-gap bound from the same hypothesis"
 - node: PrimeNumberTheorem

@@ -43,7 +43,7 @@ def von_koch_bound : Prop :=
 
 **Terms used:**
 
-- `riemann_hypothesis` (this node) — The Riemann hypothesis, as stated in Mathlib (proved in Lean by Alpöge, 2026; see node `AlpogeRH`).
+- `riemann_hypothesis` (this node) — The Riemann hypothesis: the claim recorded in node `AlpogeRH` (Mathlib's statement, proved in Lean by Alpöge, 2026).
 - `log_integral` (this node) — The logarithmic integral from 2 (offset form).
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
@@ -97,7 +97,7 @@ Published work this node rests on or relates to; each entry says how.
 
 Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
 
-- [`AlpogeRH`](AlpogeRH.md) — the Riemann hypothesis, proved in Lean by Alpöge (2026), outside source
+- [`AlpogeRH`](AlpogeRH.md) — the Riemann hypothesis, proved in Lean by Alpöge (2026), outside source; the hypothesis of von_koch_bound is this node's claim
 - [`PrimeGapCMS`](PrimeGapCMS.md) — the sharper explicit prime-gap bound from the same hypothesis
 - [`PrimeNumberTheorem`](PrimeNumberTheorem.md) — the prime count's main term; von Koch gives its error under the Riemann hypothesis
 - [`BrocardWindowLength`](BrocardWindowLength.md) — the window length compared here

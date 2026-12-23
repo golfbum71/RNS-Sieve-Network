@@ -118,7 +118,7 @@ Published work this node rests on or relates to; each entry says how.
 
 - [Fundamental theorem of arithmetic (Wikipedia)](https://en.wikipedia.org/wiki/Fundamental_theorem_of_arithmetic) — unique factorization, which makes a power of one prime never a power of another
 - [Euler product (Wikipedia)](https://en.wikipedia.org/wiki/Euler_product) — the Euler factors 1 - p^(-s) whose zeros this node describes
-- A. M. Masullo, The Music of the Primes (preprint, 2026) — Theorem 1.7.1.1 (1) and (3) in the case of the rationals; this node proves that case
+- [A. M. Masullo, The Music of the Primes (preprint, 2026)](https://github.com/mccorvie/riemann-masullo/tree/5f9cf389faf18b67c328b6dc339207579ea33a0d/paper) — Theorem 1.7.1.1 (1) and (3) in the case of the rationals; this node proves that case
 
 ## Related nodes
 

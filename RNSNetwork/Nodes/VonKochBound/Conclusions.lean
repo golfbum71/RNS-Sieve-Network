@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Geoffrey Fischer
 -/
 import RNSNetwork.Vocabulary
+import RNSNetwork.Nodes.AlpogeRH.Conclusions
 import Mathlib.NumberTheory.LSeries.RiemannZeta
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import Mathlib.NumberTheory.PrimeCounting
@@ -30,9 +31,9 @@ namespace RNS.VonKochBound
 /-- The logarithmic integral from 2 (offset form). -/
 noncomputable def log_integral (x : ℝ) : ℝ := ∫ t in (2 : ℝ)..x, 1 / Real.log t
 
-/-- The Riemann hypothesis, as stated in Mathlib (proved in Lean by Alpöge,
-2026; see node `AlpogeRH`). -/
-def riemann_hypothesis : Prop := RiemannHypothesis
+/-- The Riemann hypothesis: the claim recorded in node `AlpogeRH` (Mathlib's
+statement, proved in Lean by Alpöge, 2026). -/
+def riemann_hypothesis : Prop := RNS.AlpogeRH.riemann_hypothesis
 
 /-- In plain words: If the Riemann hypothesis is true, then counting the primes up to any point from
 2 on misses the smooth estimate (the logarithmic integral) by at most a fixed constant times the

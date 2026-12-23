@@ -101,7 +101,7 @@ Published work this node rests on or relates to; each entry says how.
 
 - [Poisson summation formula (Wikipedia)](https://en.wikipedia.org/wiki/Poisson_summation_formula) — the classical formula this node applies on a loop of any length
 - [Mathlib, Poisson's summation formula (SchwartzMap.tsum_eq_tsum_fourier)](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/Fourier/PoissonSummation.html) — the Lean result for the loop of length 1, which this node rescales
-- A. M. Masullo, The Music of the Primes (preprint, 2026) — the toy example of §1.2.8; this node proves it
+- [A. M. Masullo, The Music of the Primes (preprint, 2026)](https://github.com/mccorvie/riemann-masullo/tree/5f9cf389faf18b67c328b6dc339207579ea33a0d/paper) — the toy example of §1.2.8; this node proves it
 
 ## Related nodes
 

@@ -105,4 +105,14 @@ holds, the Hardy–Littlewood conjecture holds for the twin pattern {0, 2}. -/
 def birdsey_schay_implies_twin_asymptotic : Prop :=
   birdsey_schay_heuristic → RNS.HardyLittlewood.hardy_littlewood_conjecture {0, 2}
 
+/-- In plain words: If the Birdsey–Schay heuristic holds, then there are infinitely many twin
+primes (a conditional result; the heuristic is not proved).
+
+**The heuristic would give infinitely many twin primes.** If the heuristic
+holds, infinitely many primes have their successor-but-one also prime. This
+joins `birdsey_schay_implies_twin_asymptotic` to Hardy and Littlewood's
+`twin_prime_conjecture_implies_infinite_twin_primes`. -/
+def birdsey_schay_implies_infinite_twin_primes : Prop :=
+  birdsey_schay_heuristic → {n : ℕ | n.Prime ∧ (n + 2).Prime}.Infinite
+
 end RNS.BirdseySchay

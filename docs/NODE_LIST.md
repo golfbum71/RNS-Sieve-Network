@@ -347,7 +347,7 @@ A setting of the wheels (one blocked position per wheel) is a shift of the ordin
 Birdsey and Schay's heuristic: the twin pairs below a prime's square are about
 e^γ/2 times the twin share for the wheels up to that prime (the product of
 (wheel − 2)/(wheel − 1), wheels from 3 up) times the number of primes below the
-square. The heuristic is open and stated only as the hypothesis of two claims.
+square. The heuristic is open and stated only as the hypothesis of three claims.
 Proved without it: the corrected share times log q tends to half the twin-prime
 constant (`corrected_share_limit`, from `TwinShare` and `ShareAsymptotics`), and
 neighbouring primes have ratio tending to 1 (`next_prime_ratio`, from the prime
@@ -355,14 +355,16 @@ number theorem). Proved from it: the twin count is Hardy and Littlewood's
 prediction at the prime squares (`twin_count_at_squares`) and then at every
 bound (`birdsey_schay_implies_twin_asymptotic`), by squeezing each bound
 between neighbouring prime squares. So the single Mertens correction lands
-exactly on Hardy and Littlewood's constant. Numerically, below 9973²: 438,192
+exactly on Hardy and Littlewood's constant. Joined to `HardyLittlewood`, the
+heuristic gives infinitely many twin primes
+(`birdsey_schay_implies_infinite_twin_primes`). Numerically, below 9973²: 438,192
 twin pairs against the heuristic's 410,353 (ratio 1.068) and the plain
 Hardy–Littlewood term's 387,236 (ratio 1.132).
 - Sources: [J. S. Birdsey and G. Schay, A Sieve for Twin Primes, arXiv:1906.09220](https://arxiv.org/abs/1906.09220) — the heuristic (Eq. 14) and Eq. 16; [OEIS A005597](https://oeis.org/A005597) — the twin-prime constant
-- Lean: `corrected_share_limit`, `next_prime_ratio`, `twin_count_at_squares`, `birdsey_schay_implies_twin_asymptotic`
-- Rests on: `TwinShare`, `ShareAsymptotics`, `PrimeNumberTheorem`, `TwinConstant`, `SingularSeries`, `Admissibility`
+- Lean: `corrected_share_limit`, `next_prime_ratio`, `twin_count_at_squares`, `birdsey_schay_implies_twin_asymptotic`, `birdsey_schay_implies_infinite_twin_primes`
+- Rests on: `TwinShare`, `ShareAsymptotics`, `PrimeNumberTheorem`, `TwinConstant`, `SingularSeries`, `Admissibility`, `HardyLittlewood`
 - Open inputs: `birdsey_schay_heuristic`
-- Status: Built clean 2026-11-09 (standard axioms only); conditional on the heuristic for the last two claims
+- Status: Built clean 2026-11-09 (standard axioms only); conditional on the heuristic for the last three claims (the third added 2026-12-23)
 
 ### 33. `LargestGap` — the largest gap from the proportional share
 Adding one wheel at most doubles the largest gap between the survivor count and its proportional share, minus one over the new prime (Codecà and Nair 1998, Theorem 1(i)). The gap bound is stated at the whole numbers: at most the bound at the top of each jump, at least minus the bound just before the next whole number, which is the same as a bound at every real point. Proof: by Meissel's identity the new gap is the old gap at the point minus the old gap at the point divided by the new prime; comparing with the first survivor above (or the last one below) the point divided by the new prime gives two bounds, and one of them always reaches twice the bound minus one over the new prime. Checked numerically beforehand on 156 cases (wheels from 2 to 13, cycles up to 100,000). As proved, differs from the plan: the bound is proved in this discrete form directly, with no supremum over real fractions. Still planned: the exact mean-square formula.

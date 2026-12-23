@@ -18,7 +18,7 @@ node:
     never claimed. Proved without it - the corrected share times the log tends to half the twin-prime
     constant, and neighbouring primes have ratio tending to 1. Proved from it - the twin count is the
     Hardy-Littlewood prediction at the prime squares and then at every bound, so the heuristic implies
-    the Hardy-Littlewood conjecture for twins. Numerically, below the square of 9973 there are 438,192
+    the Hardy-Littlewood conjecture for twins, and with it infinitely many twin primes. Numerically, below the square of 9973 there are 438,192
     twin pairs against the heuristic's 410,353 (ratio 1.068).
   key_step: "The squeeze lemma `sandwich`: a growing count whose ratio to the prediction tends to 1 along the prime squares also does so at every bound, because neighbouring prime squares have ratio tending to 1 and every bound sits between two of them."
   notation: |
@@ -121,6 +121,24 @@ conclusions:
       its imports taken as named hypotheses. Recorded as noncompliant only because no Comparator
       receipt exists yet.
   designated: lean-proof
+- id: birdsey_schay_implies_infinite_twin_primes
+  declaration: RNS.BirdseySchay.birdsey_schay_implies_infinite_twin_primes
+  summary: If the heuristic holds, there are infinitely many twin primes.
+  plain: "If the Birdsey–Schay heuristic holds, then there are infinitely many twin primes (a conditional result; the heuristic is not proved)."
+  math: |
+    If the Birdsey–Schay heuristic holds, then there are infinitely many $n$ with $n$ and $n+2$ both prime.
+  imports:
+  - BirdseySchay.v1.birdsey_schay_implies_twin_asymptotic
+  - HardyLittlewood.v1.twin_prime_conjecture_implies_infinite_twin_primes
+  imports_status: identified
+  open_inputs: ["birdsey_schay_heuristic"]  # open: hypothesis of the claim, never claimed
+  justifications:
+  - id: lean-proof
+    kind: lean-draft
+    solution: RNSSolutions/BirdseySchay.lean
+    declaration: RNS.BirdseySchay.birdsey_schay_implies_infinite_twin_primes_step
+    note: Lean step from its imports taken as named hypotheses; not yet built.
+  designated: lean-proof
 sources:
 - title: J. S. Birdsey and G. Schay, A Sieve for Twin Primes, arXiv:1906.09220 (2019)
   url: https://arxiv.org/abs/1906.09220
@@ -147,3 +165,5 @@ history:
     note: "BirdseySchay: restore ring in hfrac; drop unused ring"
   - date: "2026-11-09"
     note: "BirdseySchay: built clean (standard axioms); node list and graph"
+  - date: "2026-12-23"
+    note: "BirdseySchay: joined to HardyLittlewood, the heuristic gives infinitely many twin primes"
