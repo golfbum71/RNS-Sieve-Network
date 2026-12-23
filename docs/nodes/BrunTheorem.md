@@ -54,6 +54,7 @@ Adding one over p and one over p plus 2 for every twin prime pair gives a finite
 Published work this node rests on or relates to; each entry says how.
 
 - [Brun's theorem (Wikipedia)](https://en.wikipedia.org/wiki/Brun%27s_theorem)
+- [Tau Ceti, TauCeti/NumberTheory/SelbergSieve/Prime/Pairs.lean, summable_one_div_add_one_div_add_two_prime_and_prime_add_two](https://github.com/TauCetiProject/TauCeti/blob/0670fb5269bc23cb10717fced45ebb3c279a9910/TauCeti/NumberTheory/SelbergSieve/Prime/Pairs.lean) — an independent formalization of Brun's theorem (checked 2026-12-23). Theirs sums over the twin primes themselves (a subtype); this node sums over every number, with zero off the twins. The statements are equivalent but not identical, so moving one to the other needs an indicator-to-subtype step. Theirs is deduced from a version for any nonzero gap.
 
 ## Related nodes
 

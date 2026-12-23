@@ -108,6 +108,7 @@ Published work this node rests on or relates to; each entry says how.
 - [K. Ford, Sieve Methods Lecture Notes, Spring 2023](https://mail.ford126.web.illinois.edu/sieve2023.pdf) — Theorem 4.1, Selberg's sieve
 - [D. R. Heath-Brown, Lectures on sieves (Bonn 2002), arXiv:math/0209360](https://arxiv.org/abs/math/0209360) — the treatment Mellendijk's formalization follows
 - [Mathlib, Mathlib.NumberTheory.SelbergSieve](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/SelbergSieve.html) — the sieve set-up, upper bound sieves, and the diagonalised main term this node builds on
+- [Tau Ceti, TauCeti/NumberTheory/SelbergSieve/UpperBound.lean, BoundingSieve.siftedSum_le_totalMass_div_diagonalMass_add_sum_three_pow](https://github.com/TauCetiProject/TauCeti/blob/0670fb5269bc23cb10717fced45ebb3c279a9910/TauCeti/NumberTheory/SelbergSieve/UpperBound.lean) — an independent formalization of the same bound, also descended from Mellendijk's selberg_bound_simple (checked 2026-12-23). With this node's level set to the square of their cutoff, the two have the same shape (total mass over the diagonal sum, plus 3 to the number of prime factors times the error, summed over divisors). They differ at the two cutoffs, which are strict there (divisors below the cutoff and below its square) and inclusive here, so neither bound implies the other; they agree whenever no divisor of the sieving product sits exactly on a cutoff. Theirs is stated for any BoundingSieve with the cutoff above 1, a more general setting than SelbergSieve.
 
 ## Related nodes
 
