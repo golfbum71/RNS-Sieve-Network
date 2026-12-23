@@ -23,6 +23,10 @@ conclusions:
   declaration: RNS.PrimeGapCMS.cms_prime_gap
   summary: "If the Riemann hypothesis holds, every x from 4 on has a prime from x to x + (22/25) √x log x (cited)."
   plain: "If the Riemann hypothesis is true, then from 4 on there is always a prime between x and x plus 22/25 of the square root of x times log x (cited)."
+  math: |
+    If the Riemann hypothesis holds, then for every real $x \ge 4$ there is a prime $q$ with
+
+    $$x \le q \le x + 0.88\, \sqrt{x}\, \log x$$
   imports: []
   imports_status: none
   justifications:

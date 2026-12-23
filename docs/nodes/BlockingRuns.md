@@ -22,6 +22,12 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 
 - [`JacobsthalTightness`](JacobsthalTightness.md) — Jacobsthal's problem decides which lonely-runner speed sets are tight
 
+## Notation
+
+$`q`$ runs over the primes below the limit $`L`$ (the wheels).
+
+A choice of one blocked position $`b_q`$ on each wheel **blocks** $`n`$ when $`n \equiv b_q \pmod q`$ for some $`q < L`$.
+
 ## Claims
 
 <a id="blocked_run_is_shift"></a>
@@ -30,6 +36,15 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 Any stretch of numbers that some choice of one blocked position per wheel covers completely also shows up, shifted, as a stretch of ordinary numbers each divisible by one of the wheels.
 
 A run blocked by any setting of the wheels reappears, shifted, as a run of numbers each divisible by some wheel.
+
+**In mathematical notation:**
+
+If some choice of the $`b_q`$ blocks all of $`s, s+1, \dots, s+\ell-1`$, then there is $`s' \ge 1`$ such that
+
+
+```math
+\begin{aligned} &\text{each of } s', s'+1, \dots, s'+\ell-1 \\ &\text{is divisible by some prime } q < L \end{aligned}
+```
 
 ```lean
 /-- In plain words: Any stretch of numbers that some choice of one blocked position per wheel covers
@@ -61,6 +76,19 @@ def blocked_run_is_shift : Prop :=
 Some choice of blocked positions covers a stretch of a given length exactly when some gap between consecutive survivors is at least one longer than that stretch.
 
 Some setting blocks a run of a given length exactly when some gap between consecutive survivors is at least one longer.
+
+**In mathematical notation:**
+
+For every length $`\ell`$, these are equivalent:
+
+(1) some choice of the $`b_q`$ blocks $`\ell`$ consecutive numbers;
+
+(2) there are $`a < c`$, neither divisible by any prime $`q < L`$, with every number between them divisible by one, and
+
+
+```math
+c - a \ge \ell + 1
+```
 
 ```lean
 /-- In plain words: Some choice of blocked positions covers a stretch of a given length exactly when

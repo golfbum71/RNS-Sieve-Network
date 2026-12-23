@@ -17,6 +17,10 @@ Published work this node rests on or relates to; each entry says how.
 - [B. Ballenghien, Sophie Germain's Theorem (Isabelle Archive of Formal Proofs, 2025)](https://www.isa-afp.org/entries/Sophie_Germain.html) — the same two lemmas, formalized in Isabelle
 - [Sophie Germain's theorem, worked case p = 5 (MathPages)](https://mathpages.com/home/kmath367/kmath367.htm) — the fifth powers modulo 11 are 0, 1, -1, and the three-term argument
 
+## Notation
+
+$`p`$ is a prime with $`q = 2p+1`$ also prime.
+
 ## Claims
 
 <a id="pth_power_positions"></a>
@@ -25,6 +29,15 @@ Published work this node rests on or relates to; each entry says how.
 When p and 2p + 1 are both prime, any whole number raised to the p-th power lands on just three positions of the wheel of size 2p + 1: 0, 1 or −1.
 
 On the wheel of size 2p+1, every p-th power sits at position 0, 1 or -1.
+
+**In mathematical notation:**
+
+For every integer $`t`$:
+
+
+```math
+t^p \equiv 0,\ 1 \text{ or } -1 \pmod q
+```
 
 ```lean
 /-- In plain words: When p and 2p + 1 are both prime, any whole number raised to the p-th power
@@ -49,6 +62,15 @@ def pth_power_positions : Prop :=
 When p and 2p + 1 are both prime and the wheel of size 2p + 1 divides x^p + y^p + z^p, it must divide one of x, y or z.
 
 If the wheel of size 2p+1 divides x^p + y^p + z^p, it divides one of x, y, z.
+
+**In mathematical notation:**
+
+For all integers $`x, y, z`$:
+
+
+```math
+q \mid x^p + y^p + z^p \ \Longrightarrow \ q \mid x \ \text{ or } \ q \mid y \ \text{ or } \ q \mid z
+```
 
 ```lean
 /-- In plain words: When p and 2p + 1 are both prime and the wheel of size 2p + 1 divides x^p + y^p

@@ -13,12 +13,20 @@ node:
     (the survivor minus one) with the cycle length; the total is the number of survivors times two to
     the number of wheels. Menon's identity for a squarefree modulus, proved.
   key_step: "count_one_mod: for each divisor d of the cycle, the survivors leaving remainder 1 on division by d number φ(cycle/d); writing gcd(k − 1, cycle) as the sum of φ(d) over the divisors d of it and swapping the sums, every one of the 2^(number of wheels) divisors contributes the same total φ(cycle)."
+  notation: |
+    $W$ is a finite set of primes (the wheels), $|W|$ is how many there are, and $M = \prod_{q \in W} q$ is the cycle length.
+
+    $\Phi_W(x) = \#\{\,1 \le n \le x : q \nmid n \text{ for all } q \in W\,\}$ counts the survivors up to $x$.
 conclusions:
 - id: menon_wheel_sum
   declaration: RNS.MenonIdentity.menon_wheel_sum
   summary: Over the survivors of one cycle, the gcds of (survivor minus one) with the cycle length add up
     to the survivor count times two to the number of wheels.
   plain: "Over the survivors of one cycle, adding up the greatest common factor of (survivor − 1) with the cycle length gives the number of survivors times two to the number of wheels."
+  math: |
+    Adding over the survivors $k$ in one cycle:
+
+    $$\sum_{\substack{1 \le k \le M \\ q \nmid k \text{ for all } q \in W}} \gcd(k-1,\ M) = \Phi_W(M) \cdot 2^{|W|}$$
   imports: []
   imports_status: none
   justifications:

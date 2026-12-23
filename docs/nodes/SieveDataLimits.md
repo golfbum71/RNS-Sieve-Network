@@ -25,6 +25,14 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 - [`ParityBarrier`](ParityBarrier.md) — another limit on what sieve data can decide
 - [`BrunPureSieve`](BrunPureSieve.md) — the Bonferroni bounds, particular feasible sieves
 
+## Notation
+
+$`A`$ is a finite set of whole numbers. $`A_d`$ is how many members of $`A`$ are multiples of $`d`$.
+
+$`W`$ is a finite set of wheels. For $`D \subseteq W`$, $`A(D)`$ is how many members of $`A`$ are divisible by every $`q \in D`$, and $`\mathcal{S}`$ is how many are divisible by no $`q \in W`$.
+
+$`\mathcal{D}`$ is a collection of subsets $`D \subseteq W`$, each with a real weight $`\lambda_D`$.
+
 ## Claims
 
 <a id="two_three_bounds"></a>
@@ -33,6 +41,15 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 If 100 numbers include 60 even ones and 10 multiples of 3, then between 30 and 40 of them avoid both 2 and 3.
 
 If 100 numbers have 60 even and 10 divisible by 3, between 30 and 40 survive the wheels 2 and 3.
+
+**In mathematical notation:**
+
+If $`|A| = 100`$, $`A_2 = 60`$ and $`A_3 = 10`$:
+
+
+```math
+30 \le \#\{\,a \in A : 2 \nmid a,\ 3 \nmid a\,\} \le 40
+```
 
 ```lean
 /-- In plain words: If 100 numbers include 60 even ones and 10 multiples of 3, then between 30 and
@@ -62,6 +79,18 @@ Both ends really happen: some set with that data has exactly 30 numbers avoiding
 
 Sets with that data and exactly 30 survivors exist, and so do sets with exactly 40.
 
+**In mathematical notation:**
+
+Both ends happen. There are sets $`A`$ with $`|A| = 100`$, $`A_2 = 60`$ and $`A_3 = 10`$ for which
+
+
+```math
+\#\{\,a \in A : 2 \nmid a,\ 3 \nmid a\,\} = 30
+```
+
+
+and others for which it equals $`40`$.
+
 ```lean
 /-- In plain words: Both ends really happen: some set with that data has exactly 30 numbers avoiding
 2 and 3, and another has exactly 40.
@@ -89,6 +118,23 @@ def two_three_ends : Prop :=
 Any choice of weights that works as an upper sieve, using only how many numbers each set of wheels divides, gives a valid upper bound on the survivors (weak duality).
 
 Any upper sieve on the known multiple counts bounds the survivors from above (weak duality).
+
+**In mathematical notation:**
+
+Suppose that, for every $`S \subseteq W`$,
+
+
+```math
+\sum_{\substack{D \in \mathcal{D} \\ D \subseteq S}} \lambda_D \ \ge \ \begin{cases} 1 & \text{if } S \text{ is empty} \\ 0 & \text{if not} \end{cases}
+```
+
+
+Then
+
+
+```math
+\mathcal{S} \le \sum_{D \in \mathcal{D}} \lambda_D\, A(D)
+```
 
 ```lean
 /-- In plain words: Any choice of weights that works as an upper sieve, using only how many numbers
@@ -122,6 +168,23 @@ def upper_sieve_bound : Prop :=
 Any choice of weights that works as a lower sieve, using only those multiple counts, gives a valid lower bound on the survivors (weak duality).
 
 Any lower sieve on the known multiple counts bounds the survivors from below (weak duality).
+
+**In mathematical notation:**
+
+Suppose that, for every $`S \subseteq W`$,
+
+
+```math
+\sum_{\substack{D \in \mathcal{D} \\ D \subseteq S}} \lambda_D \ \le \ \begin{cases} 1 & \text{if } S \text{ is empty} \\ 0 & \text{if not} \end{cases}
+```
+
+
+Then
+
+
+```math
+\sum_{D \in \mathcal{D}} \lambda_D\, A(D) \le \mathcal{S}
+```
 
 ```lean
 /-- In plain words: Any choice of weights that works as a lower sieve, using only those multiple

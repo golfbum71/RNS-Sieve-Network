@@ -25,6 +25,10 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 - [`Infinitude`](Infinitude.md) — the weaker statement that primes never run out, without saying which column
 - [`RailBrunTitchmarsh`](RailBrunTitchmarsh.md) — the other side for the same two progressions modulo 6: an upper bound on a column's primes in a short window, where this node says each column holds infinitely many
 
+## Notation
+
+The $`6n-1`$ column is numbered from $`n = 0`$, so it is written $`6n+5`$.
+
 ## Claims
 
 <a id="col_minus_primes_infinite"></a>
@@ -33,6 +37,12 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 Infinitely many of the numbers one below a multiple of 6 are prime.
 
 Infinitely many 6n-1 entries are prime.
+
+**In mathematical notation:**
+
+```math
+\{\,n \ge 0 : 6n+5 \text{ is prime}\,\} \ \text{ is infinite}
+```
 
 ```lean
 /-- In plain words: Infinitely many of the numbers one below a multiple of 6 are prime.
@@ -57,6 +67,12 @@ Infinitely many of the numbers one above a multiple of 6 are prime.
 
 Infinitely many 6n+1 entries are prime.
 
+**In mathematical notation:**
+
+```math
+\{\,n \ge 0 : 6n+1 \text{ is prime}\,\} \ \text{ is infinite}
+```
+
 ```lean
 /-- In plain words: Infinitely many of the numbers one above a multiple of 6 are prime.
 
@@ -80,6 +96,12 @@ However far along the 6n−1 column you go, there is a prime further along.
 
 Past any position, a later 6n-1 entry is prime.
 
+**In mathematical notation:**
+
+```math
+\text{for every } N \text{ there is } n > N \text{ with } 6n+5 \text{ prime}
+```
+
 ```lean
 /-- In plain words: However far along the 6n−1 column you go, there is a prime further along.
 
@@ -102,6 +124,12 @@ def col_minus_primes_unbounded : Prop :=
 However far along the 6n+1 column you go, there is a prime further along.
 
 Past any position, a later 6n+1 entry is prime.
+
+**In mathematical notation:**
+
+```math
+\text{for every } N \text{ there is } n > N \text{ with } 6n+1 \text{ prime}
+```
 
 ```lean
 /-- In plain words: However far along the 6n+1 column you go, there is a prime further along.

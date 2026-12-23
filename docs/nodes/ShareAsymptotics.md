@@ -26,6 +26,30 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 - [`ShareBounds`](ShareBounds.md) — the elementary upper bounds these rates sharpen
 - [`TwinConstant`](TwinConstant.md) — the classical twin-prime constant, twice the odd twin product (odd_twin_product_eq_classical)
 
+## Notation
+
+$`T`$ is a pattern: any finite set of whole numbers $`t \ge 0`$ (the offsets).
+
+$`T`$ is **admissible** when, on the wheel of every prime $`p`$, its offsets leave at least one position uncovered.
+
+$`\rho_T(n)`$ is the share of the cycle of all primes $`q \le n`$ that survives $`T`$. With $`M = \prod_{q \le n} q`$:
+
+
+```math
+\rho_T(n) = \frac1M\,\#\{\,m \bmod M : q \nmid m+t \text{ for all } q \le n,\ t \in T\,\}
+```
+
+
+$`\gamma`$ is Euler's constant, $`\mathfrak{S}(T)`$ is the Hardy–Littlewood constant of $`T`$, and
+
+
+```math
+C_2 = \prod_{\substack{p > 2 \\ p \text{ prime}}} \left(1 - \frac{1}{(p-1)^2}\right)
+```
+
+
+In Lean, $`C_2`$ is written once as a product over all whole numbers, with factor $`1`$ at those that are not odd primes (`odd_twin_product`), and once as a product over the odd primes only.
+
 ## Claims
 
 <a id="survivor_share_asymptotic"></a>
@@ -34,6 +58,12 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 Sieving with all the primes up to n, the share of the cycle left over, times log n, gets closer and closer to e to the minus Euler's constant.
 
 With the wheels up to n, the survivor share of the cycle times log n tends to e to the minus Euler's constant.
+
+**In mathematical notation:**
+
+```math
+\lim_{n \to \infty} \rho_{\{0\}}(n) \log n = e^{-\gamma}
+```
 
 ```lean
 /-- In plain words: Sieving with all the primes up to n, the share of the cycle left over, times log
@@ -63,6 +93,12 @@ def survivor_share_asymptotic : Prop :=
 Sieving twin pairs with all the primes up to n, the share left over, times (log n)², tends to twice the odd twin product times e to the minus twice Euler's constant.
 
 With the wheels up to n, the twin share of the cycle times log n squared tends to twice the odd twin product times e to the minus twice Euler's constant.
+
+**In mathematical notation:**
+
+```math
+\lim_{n \to \infty} \rho_{\{0,2\}}(n)\, (\log n)^2 = 2\,C_2\, e^{-2\gamma}
+```
 
 ```lean
 /-- In plain words: Sieving twin pairs with all the primes up to n, the share left over, times (log
@@ -94,6 +130,18 @@ Twice the product over the odd primes of (1 − 1/(p − 1)²) is exactly the cl
 
 Twice the odd twin product is the classical twin-prime constant.
 
+**In mathematical notation:**
+
+The two ways of writing the product agree:
+
+
+```math
+2 \prod_{m \ge 0} c(m) = 2 \prod_{\substack{p > 2 \\ p \text{ prime}}} \left(1 - \frac{1}{(p-1)^2}\right)
+```
+
+
+where $`c(m) = 1 - \frac{1}{(m-1)^2}`$ if $`m`$ is an odd prime, and $`c(m) = 1`$ if not.
+
 ```lean
 /-- In plain words: Twice the product over the odd primes of (1 − 1/(p − 1)²) is exactly the
 classical twin-prime constant.
@@ -120,6 +168,15 @@ def odd_twin_product_eq_classical : Prop :=
 Sieving twin pairs with all the primes up to n, the share left over, times (log n)², tends to the twin-prime constant times e to the minus twice Euler's constant.
 
 With the wheels up to n, the twin share of the cycle times log n squared tends to the twin-prime constant times e to the minus twice Euler's constant.
+
+**In mathematical notation:**
+
+The same limit, with $`C_2`$ as the product over the odd primes only:
+
+
+```math
+\lim_{n \to \infty} \rho_{\{0,2\}}(n)\, (\log n)^2 = 2\,C_2\, e^{-2\gamma}
+```
 
 ```lean
 /-- In plain words: Sieving twin pairs with all the primes up to n, the share left over, times (log
@@ -151,6 +208,15 @@ def twin_share_asymptotic_classical : Prop :=
 For any admissible pattern you choose, sieving with all primes up to n, the share left over, times (log n) to the number of offsets, tends to the pattern's Hardy-Littlewood constant times e to the minus Euler's constant, raised to the number of offsets.
 
 For every nonempty admissible offset pattern, with the wheels up to n, the pattern's share of the cycle times log n to the number of offsets tends to its Hardy-Littlewood constant times e to the minus Euler's constant to the number of offsets.
+
+**In mathematical notation:**
+
+For every admissible $`T`$ with $`k = |T| \ge 1`$ offsets:
+
+
+```math
+\lim_{n \to \infty} \rho_T(n)\, (\log n)^k = \mathfrak{S}(T)\, e^{-k\gamma}
+```
 
 ```lean
 /-- In plain words: For any admissible pattern you choose, sieving with all primes up to n, the

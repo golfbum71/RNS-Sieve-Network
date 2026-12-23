@@ -28,6 +28,20 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 - [`Schatunowsky`](Schatunowsky.md) — the same ceiling argument, used there to force the wheels of a number whose survivors are all prime
 - [`SquareRootShield`](SquareRootShield.md) — trial division by the small wheels; the window claim used here is built on it
 
+## Notation
+
+$`M_L = \prod_{q < L} q`$ is the product of the primes below $`L`$ (the cycle length).
+
+$`p_0 = 2,\ p_1 = 3,\ p_2 = 5,\ \dots`$ are the primes in order, counted from $`0`$.
+
+$`p_n\# = p_0 p_1 \cdots p_n`$ is the primorial.
+
+$`F_n`$ is the smallest $`m > 1`$ with $`p_n\# + m`$ prime (the fortunate number).
+
+$`c_n`$ is the smallest composite $`c`$ with $`p_0 p_1 \cdots p_{n-1} + c`$ prime.
+
+A **semiprime** is a product of two primes, equal or different.
+
 ## Claims
 
 <a id="shift_avoids_wheels"></a>
@@ -36,6 +50,15 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 If adding a number m (above 1) to the cycle of the wheels below L gives a prime, then none of those wheels divides m.
 
 If a number above 1, added to the cycle of the wheels, gives a prime, no wheel divides it.
+
+**In mathematical notation:**
+
+For $`m > 1`$ with $`M_L + m`$ prime:
+
+
+```math
+q \nmid m \ \text{ for every prime } q < L
+```
 
 ```lean
 /-- In plain words: If adding a number m (above 1) to the cycle of the wheels below L gives a prime,
@@ -61,6 +84,15 @@ def shift_avoids_wheels : Prop :=
 If adding m to the cycle gives a prime and m is below L², then m itself is prime.
 
 Such a number below the next prime's square is prime.
+
+**In mathematical notation:**
+
+For $`m > 1`$ with $`M_L + m`$ prime:
+
+
+```math
+m < L^2 \ \Longrightarrow \ m \text{ is prime}
+```
 
 ```lean
 /-- In plain words: If adding m to the cycle gives a prime and m is below L², then m itself is
@@ -88,6 +120,15 @@ If adding a composite m to the cycle gives a prime, then m is at least L².
 
 Such a number that is composite is at least the next prime's square.
 
+**In mathematical notation:**
+
+For a composite $`m`$ with $`M_L + m`$ prime:
+
+
+```math
+m \ge L^2
+```
+
 ```lean
 /-- In plain words: If adding a composite m to the cycle gives a prime, then m is at least L².
 
@@ -111,6 +152,15 @@ def composite_shift_at_least_ceiling : Prop :=
 If adding a composite m below L³ to the cycle gives a prime, then m is a product of exactly two primes.
 
 Such a composite number below the next prime's cube is a product of exactly two primes.
+
+**In mathematical notation:**
+
+For a composite $`m`$ with $`M_L + m`$ prime:
+
+
+```math
+m < L^3 \ \Longrightarrow \ m \text{ is a semiprime}
+```
 
 ```lean
 /-- In plain words: If adding a composite m below L³ to the cycle gives a prime, then m is a product
@@ -139,6 +189,15 @@ The product of the first k primes is the cycle of the wheels below the (k + 1)-t
 
 The product of the first wheels is the cycle of the wheels below the next prime.
 
+**In mathematical notation:**
+
+For every $`k \ge 0`$:
+
+
+```math
+p_0 p_1 \cdots p_{k-1} = M_{p_k}
+```
+
 ```lean
 /-- In plain words: The product of the first k primes is the cycle of the wheels below the (k +
 1)-th prime.
@@ -164,6 +223,15 @@ def first_primes_eq_cycle : Prop :=
 Mathlib's primorial up to the n-th prime is the cycle of the wheels below the next prime.
 
 Mathlib's primorial up to a prime is the cycle of the wheels below the next prime.
+
+**In mathematical notation:**
+
+For every $`n \ge 0`$:
+
+
+```math
+p_n\# = M_{p_{n+1}}
+```
 
 ```lean
 /-- In plain words: Mathlib's primorial up to the n-th prime is the cycle of the wheels below the
@@ -191,6 +259,15 @@ Each Fortunate number is bigger than 1 and, added to the primorial, gives a prim
 
 The Fortunate number is above 1 and lands on a prime.
 
+**In mathematical notation:**
+
+For every $`n \ge 0`$:
+
+
+```math
+F_n > 1 \ \text{ and } \ p_n\# + F_n \text{ is prime}
+```
+
 ```lean
 /-- In plain words: Each Fortunate number is bigger than 1 and, added to the primorial, gives a
 prime.
@@ -215,6 +292,15 @@ def fortunate_spec : Prop :=
 Every Fortunate number is at least the next prime after the ones in the primorial.
 
 Every Fortunate number is at least the next prime.
+
+**In mathematical notation:**
+
+For every $`n \ge 0`$:
+
+
+```math
+F_n \ge p_{n+1}
+```
 
 ```lean
 /-- In plain words: Every Fortunate number is at least the next prime after the ones in the
@@ -241,6 +327,15 @@ A Fortunate number below the square of the next prime is prime.
 
 A Fortunate number below the next prime's square is prime.
 
+**In mathematical notation:**
+
+For every $`n \ge 0`$:
+
+
+```math
+F_n < p_{n+1}^2 \ \Longrightarrow \ F_n \text{ is prime}
+```
+
 ```lean
 /-- In plain words: A Fortunate number below the square of the next prime is prime.
 
@@ -264,6 +359,12 @@ def fortunate_prime_below_ceiling : Prop :=
 Fortune's conjecture (every Fortunate number is prime) would follow if every Fortunate number were below the square of the next prime.
 
 Fortune's conjecture holds if every Fortunate number lies below the next prime's square.
+
+**In mathematical notation:**
+
+```math
+\begin{aligned} & F_n < p_{n+1}^2 \ \text{ for every } n \\ &\qquad \Longrightarrow \ F_n \text{ is prime for every } n \end{aligned}
+```
 
 ```lean
 /-- In plain words: Fortune's conjecture (every Fortunate number is prime) would follow if every
@@ -291,6 +392,15 @@ The OEIS sequence A038771 (the smallest composite that, added to the product of 
 
 OEIS A038771 is well defined (Dirichlet's theorem gives a composite that lands on a prime).
 
+**In mathematical notation:**
+
+For every $`n \ge 0`$:
+
+
+```math
+c_n \text{ is composite and } p_0 \cdots p_{n-1} + c_n \text{ is prime}
+```
+
 ```lean
 /-- In plain words: The OEIS sequence A038771 (the smallest composite that, added to the product of
 the first n primes, gives a prime) is well defined: such a composite always exists.
@@ -317,6 +427,15 @@ Every value of A038771 is at least the square of the next prime.
 
 OEIS A038771 is never below the next prime's square, for every wheel count.
 
+**In mathematical notation:**
+
+For every $`n \ge 0`$:
+
+
+```math
+c_n \ge p_n^2
+```
+
 ```lean
 /-- In plain words: Every value of A038771 is at least the square of the next prime.
 
@@ -341,6 +460,15 @@ def smallest_composite_shift_floor : Prop :=
 An A038771 value below the cube of the next prime is a product of exactly two primes.
 
 An OEIS A038771 value below the next prime's cube is a product of exactly two primes.
+
+**In mathematical notation:**
+
+For every $`n \ge 0`$:
+
+
+```math
+c_n < p_n^3 \ \Longrightarrow \ c_n \text{ is a semiprime}
+```
 
 ```lean
 /-- In plain words: An A038771 value below the cube of the next prime is a product of exactly two
@@ -367,6 +495,12 @@ def smallest_composite_shift_semiprime_below_cube : Prop :=
 Kamenetsky's conjecture (every A038771 value has exactly two prime factors) would follow if every value were below the cube of the next prime.
 
 Kamenetsky's conjecture (every A038771 value has two prime factors) holds if every value lies below the next prime's cube.
+
+**In mathematical notation:**
+
+```math
+\begin{aligned} & c_n < p_n^3 \ \text{ for every } n \\ &\qquad \Longrightarrow \ c_n \text{ is a semiprime for every } n \end{aligned}
+```
 
 ```lean
 /-- In plain words: Kamenetsky's conjecture (every A038771 value has exactly two prime factors)

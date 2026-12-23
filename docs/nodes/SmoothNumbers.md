@@ -25,6 +25,12 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 - [`ShareBounds`](ShareBounds.md) — expands the reciprocal of the survivor share as a sum over the numbers built from the wheels, the alpha = 1 case
 - [`BuchstabIdentity`](BuchstabIdentity.md) — the same identity for survivors instead of smooth numbers
 
+## Notation
+
+$`W`$ is a finite set of primes.
+
+$`\Psi_W(x)`$ counts the numbers from $`1`$ to $`x`$ whose prime factors all lie in $`W`$.
+
 ## Claims
 
 <a id="rankin_upper"></a>
@@ -33,6 +39,15 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 For any prime wheels and any positive α, the numbers up to x built only from those wheels number at most x^α times the product over the wheels of 1/(1 − wheel^(−α)) (Rankin's trick).
 
 The smooth numbers up to x are at most x to the alpha times the product over the wheels of one over one minus the wheel to the minus alpha, for every positive alpha.
+
+**In mathematical notation:**
+
+For every real $`\alpha > 0`$ and every $`x \ge 0`$:
+
+
+```math
+\Psi_W(x) \le x^{\alpha} \prod_{p \in W} \frac{1}{1 - p^{-\alpha}}
+```
 
 ```lean
 /-- In plain words: For any prime wheels and any positive α, the numbers up to x built only from
@@ -60,6 +75,15 @@ If every wheel is at most y and y^u is at most x, then there are at least as man
 
 If every wheel is at most y and y to the u is at most x, there are at least as many smooth numbers up to x as sets of at most u wheels.
 
+**In mathematical notation:**
+
+If every $`p \in W`$ is at most $`y`$, $`y \ge 1`$ and $`y^u \le x`$ (with $`u`$ a whole number):
+
+
+```math
+\sum_{j=0}^{u} \binom{|W|}{j} \le \Psi_W(x)
+```
+
 ```lean
 /-- In plain words: If every wheel is at most y and y^u is at most x, then there are at least as
 many numbers up to x built only from the wheels as there are sets of at most u wheels.
@@ -86,6 +110,15 @@ def smooth_count_lower : Prop :=
 Adding one more prime wheel p adds exactly the numbers built from the enlarged set of wheels up to x divided by p.
 
 Adding a wheel p adds the smooth numbers (for the enlarged set) up to x divided by p.
+
+**In mathematical notation:**
+
+For a prime $`p \notin W`$, with $`W' = W \cup \{p\}`$:
+
+
+```math
+\Psi_{W'}(x) = \Psi_W(x) + \Psi_{W'}\!\left(\left\lfloor \tfrac{x}{p} \right\rfloor\right)
+```
 
 ```lean
 /-- In plain words: Adding one more prime wheel p adds exactly the numbers built from the enlarged

@@ -27,6 +27,20 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 - [`Wheel6`](Wheel6.md) — the bad wheels of the two columns are exactly 2 and 3
 - [`LinearForms`](LinearForms.md) — uses its encoding of a linear form as a pair (a, b); the blocked positions are those where form_blocked_at holds
 
+## Notation
+
+$`\mathcal{L}`$ is a finite set of forms $`an + b`$ with whole numbers $`a, b \ge 0`$, and $`|\mathcal{L}|`$ is how many there are.
+
+$`\rho(p)`$ is the number of $`r`$ with $`0 \le r < p`$ for which $`p`$ divides $`ar + b`$ for at least one form.
+
+
+```math
+B = \prod_{an+b\, \in \mathcal{L}} a \ \cdot \prod_{an+b\, \ne\, a'n+b'} (ab' - a'b)
+```
+
+
+The second product runs over ordered pairs of different forms.
+
 ## Claims
 
 <a id="blocked_le_card"></a>
@@ -35,6 +49,15 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 For a pattern of linear forms (each a·n + b with a and b sharing no factor), a prime wheel blocks at most one position per form.
 
 For forms whose two coefficients share no factor, a prime wheel blocks at most one position per form.
+
+**In mathematical notation:**
+
+If $`\gcd(a, b) = 1`$ for every form, then for every prime $`p`$:
+
+
+```math
+\rho(p) \le |\mathcal{L}|
+```
 
 ```lean
 /-- In plain words: For a pattern of linear forms (each a·n + b with a and b sharing no factor), a
@@ -60,6 +83,15 @@ def blocked_le_card : Prop :=
 A prime wheel blocks exactly one position per form unless it divides the pattern's bad product (the leading coefficients times all the cross differences a·b′ − a′·b).
 
 It blocks exactly one per form unless it divides the bad product (leading coefficients times cross differences).
+
+**In mathematical notation:**
+
+If $`\gcd(a, b) = 1`$ for every form, then for every prime $`p`$:
+
+
+```math
+\rho(p) = |\mathcal{L}| \iff p \nmid B
+```
 
 ```lean
 /-- In plain words: A prime wheel blocks exactly one position per form unless it divides the
@@ -87,6 +119,15 @@ For the two columns 6n − 1 and 6n + 1 (written as the forms 6n + 5 and 6n + 7)
 
 For the columns 6n-1 and 6n+1 (forms 6n+5 and 6n+7) the bad wheels are exactly 2 and 3.
 
+**In mathematical notation:**
+
+For the two forms $`6n+5`$ and $`6n+7`$ and every prime $`p`$:
+
+
+```math
+\rho(p) < 2 \iff p = 2 \text{ or } p = 3
+```
+
 ```lean
 /-- In plain words: For the two columns 6n − 1 and 6n + 1 (written as the forms 6n + 5 and 6n + 7),
 the only wheels that block fewer than two positions are 2 and 3.
@@ -112,6 +153,15 @@ def twin_columns_bad_wheels : Prop :=
 If at one position you pick a divisor of each form, and each divisor shares no factor with the bad product, then any two of those divisors share no factor (Ford, Lemma 7.7).
 
 Divisors of the forms at one position, each coprime to the bad product, are pairwise coprime (Ford Lemma 7.7).
+
+**In mathematical notation:**
+
+Fix $`n`$. For each form choose a divisor $`d`$ of its value $`an + b`$, with $`\gcd(d, B) = 1`$. Then for different forms
+
+
+```math
+\gcd(d, d') = 1
+```
 
 ```lean
 /-- In plain words: If at one position you pick a divisor of each form, and each divisor shares no

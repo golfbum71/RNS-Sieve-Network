@@ -23,6 +23,20 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 - [`ResidueReduction`](ResidueReduction.md) — the check this sieve speeds up; Trakulthongchai climbs the modulus up to the number of runners
 - [`CRT`](CRT.md) — a larger cycle built on a smaller one, as when one more wheel rotates in
 
+## Notation
+
+$`\|x\|`$ is the distance from $`x`$ to the nearest whole number.
+
+$`R`$ is a finite list of integers. $`R`$ is **good at $`d`$** when some integer $`t`$ has
+
+
+```math
+\left\| \frac{rt}{d} \right\| \ge \frac1n \ \text{ for every } r \in R
+```
+
+
+$`R \bmod d`$ is the list of remainders. Here $`n, d \ge 1`$.
+
 ## Claims
 
 <a id="far_scale"></a>
@@ -31,6 +45,15 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 Cutting a lap into more parts (c times as many) and moving c times as far lands you in the same place, so being far from the start is unchanged.
 
 The point c times y of a lap cut into c times d parts is the same place as the point y of a lap cut into d parts.
+
+**In mathematical notation:**
+
+For $`c \ge 1`$ and every integer $`y`$:
+
+
+```math
+\left\| \frac{cy}{cd} \right\| \ge \frac1n \iff \left\| \frac{y}{d} \right\| \ge \frac1n
+```
 
 ```lean
 /-- In plain words: Cutting a lap into more parts (c times as many) and moving c times as far lands
@@ -57,6 +80,15 @@ If a list of speeds has a lonely time when the lap is cut into some number of pa
 
 A list good at a denominator is good at every multiple of it.
 
+**In mathematical notation:**
+
+For $`d' \ge 1`$ with $`d \mid d'`$:
+
+
+```math
+R \text{ good at } d \ \Longrightarrow \ R \text{ good at } d'
+```
+
 ```lean
 /-- In plain words: If a list of speeds has a lonely time when the lap is cut into some number of
 parts, it still has one when the lap is cut into any multiple of that number.
@@ -81,6 +113,12 @@ Whether a list of speeds has a lonely time for a given number of parts depends o
 
 Whether a list is good at a denominator depends only on the speeds' remainders for it.
 
+**In mathematical notation:**
+
+```math
+R \bmod d \text{ good at } d \iff R \text{ good at } d
+```
+
 ```lean
 /-- In plain words: Whether a list of speeds has a lonely time for a given number of parts depends
 only on each speed's remainder for that number.
@@ -104,6 +142,15 @@ def good_residues : Prop :=
 If the speeds' remainders for one cycle have a lonely time, then their remainders for any multiple of that cycle have one too (Trakulthongchai's Lemma 7).
 
 If a list's remainders for a cycle are good, so are its remainders for every multiple of that cycle (Trakulthongchai's Lemma 7).
+
+**In mathematical notation:**
+
+For $`d' \ge 1`$ with $`d \mid d'`$:
+
+
+```math
+R \bmod d \text{ good at } d \ \Longrightarrow \ R \bmod d' \text{ good at } d'
+```
 
 ```lean
 /-- In plain words: If the speeds' remainders for one cycle have a lonely time, then their
@@ -131,6 +178,15 @@ def bad_lists_lift : Prop :=
 If a number shares a factor with a cycle length, it shares a factor with every multiple of that length.
 
 A number sharing a factor with a cycle shares one with every multiple of the cycle.
+
+**In mathematical notation:**
+
+For an integer $`A`$ and $`d \mid d'`$:
+
+
+```math
+\gcd(A, d) \ne 1 \ \Longrightarrow \ \gcd(A, d') \ne 1
+```
 
 ```lean
 /-- In plain words: If a number shares a factor with a cycle length, it shares a factor with every

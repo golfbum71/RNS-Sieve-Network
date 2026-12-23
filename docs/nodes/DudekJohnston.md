@@ -22,6 +22,10 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 
 - [`GapConjectures`](GapConjectures.md) — states Legendre's conjecture (a prime between consecutive squares); this node is its proven near-prime weakening
 
+## Notation
+
+$`\Omega(a)`$ is the number of prime factors of $`a`$, counted with repeats.
+
 ## Claims
 
 <a id="dudek_johnston_statement"></a>
@@ -30,6 +34,15 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 Between any two consecutive squares there is a number with at most four prime factors (cited).
 
 Between every two consecutive squares lies a number with at most four prime factors (cited).
+
+**In mathematical notation:**
+
+For every $`n \ge 1`$ there is a number $`a`$ with
+
+
+```math
+n^2 < a < (n+1)^2 \ \text{ and } \ \Omega(a) \le 4
+```
 
 ```lean
 /-- In plain words: Between any two consecutive squares there is a number with at most four prime

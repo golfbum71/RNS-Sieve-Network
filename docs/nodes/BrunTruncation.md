@@ -18,6 +18,15 @@ Published work this node rests on or relates to; each entry says how.
 
 - [Brun sieve (Wikipedia)](https://en.wikipedia.org/wiki/Brun_sieve)
 
+## Notation
+
+$`W`$ is a finite set, with a real number $`x_p`$ for each $`p \in W`$.
+
+
+```math
+\begin{aligned} e_k &= \sum_{\substack{D \subseteq W \\ |D| = k}} \ \prod_{p \in D} x_p \\ E_t &= e_0 - e_1 + e_2 - \dots + (-1)^t e_t \end{aligned}
+```
+
 ## Claims
 
 <a id="truncation_error"></a>
@@ -26,6 +35,15 @@ Published work this node rests on or relates to; each entry says how.
 Stopping the expansion of the product of (1 − share) after a fixed number of wheels makes an error with a known sign, no bigger than the next term (the sum over sets of one more wheel of the product of their shares).
 
 The signed error of stopping early lies between zero and the sum over the sets of one more wheel of the product of their shares.
+
+**In mathematical notation:**
+
+If $`0 \le x_p \le 1`$ for every $`p \in W`$:
+
+
+```math
+0 \ \le \ (-1)^t \left(E_t - \prod_{p \in W} (1 - x_p)\right) \le \ e_{t+1}
+```
 
 ```lean
 /-- In plain words: Stopping the expansion of the product of (1 − share) after a fixed number of
@@ -57,6 +75,15 @@ def truncation_error : Prop :=
 The sum over all sets of k wheels of the product of their shares is at most the total share raised to the k-th power, divided by k factorial.
 
 The sum over the sets of k wheels of the product of their shares is at most the total share to the k over k factorial.
+
+**In mathematical notation:**
+
+If $`x_p \ge 0`$ for every $`p \in W`$:
+
+
+```math
+e_k \le \frac{1}{k!} \left(\sum_{p \in W} x_p\right)^k
+```
 
 ```lean
 /-- In plain words: The sum over all sets of k wheels of the product of their shares is at most the

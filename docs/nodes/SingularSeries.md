@@ -16,6 +16,21 @@ Published work this node rests on or relates to; each entry says how.
 
 - G. H. Hardy, J. E. Littlewood, [Some problems of 'Partitio numerorum'; III: On the expression of a number as a sum of primes, Acta Math. 44 (1923), 1-70](https://archive.ymsc.tsinghua.edu.cn/pacm_paperurl/20170108203038474495327) — defines the singular series whose convergence and positivity this node proves
 
+## Notation
+
+$`L`$ is the limit, and $`q`$ runs over the primes below $`L`$ (the wheels).
+
+$`T`$ is a pattern: any finite set of whole numbers $`t \ge 0`$ (the offsets). It has $`k = |T| \ge 1`$ offsets.
+
+$`w_T(p) = \#\{\,t \bmod p : t \in T\,\}`$ is the number of positions $`T`$ covers on the wheel of size $`p`$.
+
+$`T`$ is **admissible** when $`w_T(p) < p`$ for every prime $`p`$.
+
+
+```math
+\mathfrak{S}_p(T) = \frac{p^{k-1}\,(p - w_T(p))}{(p-1)^k}, \qquad \mathfrak{S}(T) = \prod_{p \text{ prime}} \mathfrak{S}_p(T)
+```
+
 ## Claims
 
 <a id="delta_bound"></a>
@@ -24,6 +39,15 @@ Published work this node rests on or relates to; each entry says how.
 For any pattern you choose, once the wheel is bigger than every offset, its correction factor differs from 1 by at most a fixed constant (depending only on the number of offsets) divided by the wheel size squared.
 
 Each correction factor differs from 1 by at most a constant over the wheel size squared.
+
+**In mathematical notation:**
+
+For every pattern $`T`$ there is a constant $`C \ge 0`$ such that, for every prime $`p`$ larger than every offset in $`T`$:
+
+
+```math
+\bigl|\,\mathfrak{S}_p(T) - 1\,\bigr| \le \frac{C}{p^2}
+```
 
 ```lean
 /-- In plain words: For any pattern you choose, once the wheel is bigger than every offset, its
@@ -55,6 +79,15 @@ For any pattern with at least one offset, multiplying the correction factors ove
 
 The product of the correction factors over all primes converges.
 
+**In mathematical notation:**
+
+For every pattern $`T`$, in any order of the primes:
+
+
+```math
+\prod_{p \text{ prime}} \mathfrak{S}_p(T) \ \text{ converges}
+```
+
 ```lean
 /-- In plain words: For any pattern with at least one offset, multiplying the correction factors
 over all the primes converges to a finite value.
@@ -81,6 +114,12 @@ For any admissible pattern, the Hardy-Littlewood constant (that infinite product
 
 For an admissible pattern the Hardy-Littlewood constant is strictly positive.
 
+**In mathematical notation:**
+
+```math
+T \text{ admissible} \ \Longrightarrow \ \mathfrak{S}(T) > 0
+```
+
 ```lean
 /-- In plain words: For any admissible pattern, the Hardy-Littlewood constant (that infinite
 product) is strictly bigger than 0.
@@ -106,6 +145,15 @@ def hardy_littlewood_constant_pos : Prop :=
 For an admissible pattern, the share of the cycle where it survives equals the product of its correction factors times the naive guess (each wheel blocking independently, as if the offsets were random).
 
 The surviving fraction of the cycle equals the correction product times the naive independent-blocking guess.
+
+**In mathematical notation:**
+
+For an admissible $`T`$ and every limit $`L`$, with $`M = \prod_{q < L} q`$:
+
+
+```math
+\begin{aligned} &\frac1M\,\#\{\,n \bmod M : q \nmid n+t \text{ for all } q < L,\ t \in T\,\} \\[4pt] &\qquad = \prod_{q < L} \mathfrak{S}_q(T) \cdot \prod_{q < L} \left(1 - \frac1q\right)^{k} \end{aligned}
+```
 
 ```lean
 /-- In plain words: For an admissible pattern, the share of the cycle where it survives equals the

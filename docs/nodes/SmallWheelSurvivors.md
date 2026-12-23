@@ -24,6 +24,14 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 - [`FundamentalLemma`](FundamentalLemma.md) — the same conclusion for wheels up to a small power of x
 - [`CeilingOvershoot`](CeilingOvershoot.md) — the failure when the wheels reach the square root
 
+## Notation
+
+$`W`$ is a finite set of primes, and $`|W|`$ is how many there are.
+
+$`\Phi_W(x) = \#\{\,1 \le n \le x : q \nmid n \text{ for all } q \in W\,\}`$ counts the survivors up to $`x`$.
+
+$`\gamma`$ is Euler's constant ($`0.5772\ldots`$).
+
 ## Claims
 
 <a id="legendre_error"></a>
@@ -32,6 +40,15 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 For any set of prime wheels, the true number of survivors up to N differs from N times the surviving share by at most two raised to the number of wheels.
 
 The survivors of prime wheels up to N differ from N times the survivor share by at most 2 to the number of wheels.
+
+**In mathematical notation:**
+
+For every $`N \ge 0`$:
+
+
+```math
+\left|\ \Phi_W(N) - N \prod_{p \in W} \left(1 - \frac1p\right)\ \right| \le 2^{|W|}
+```
 
 ```lean
 /-- In plain words: For any set of prime wheels, the true number of survivors up to N differs from N
@@ -58,6 +75,15 @@ def legendre_error : Prop :=
 Counting the numbers up to x that no prime up to log x divides, and multiplying by log log x over x, the result tends to e to the minus Euler's constant.
 
 The numbers up to x that no prime up to log x divides, times log log x over x, tend to e to minus Euler's constant.
+
+**In mathematical notation:**
+
+Let $`W_x`$ be the set of primes up to $`\log x`$. Then
+
+
+```math
+\lim_{x \to \infty} \frac{\Phi_{W_x}(x) \cdot \log\log x}{x} = e^{-\gamma}
+```
 
 ```lean
 /-- In plain words: Counting the numbers up to x that no prime up to log x divides, and multiplying

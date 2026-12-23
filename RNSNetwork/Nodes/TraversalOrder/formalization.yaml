@@ -21,6 +21,8 @@ node:
     node (Legendre's survivor-count-minus-share). Original to this network; the three-gap structure
     of the run lengths is noted as motivation but not formalized here.
   key_step: "traversal_covers_holds: on a prime wheel the positions form a field, so \"start plus spacing times step number\" never repeats itself, and a map from a finite set to itself that never repeats hits everything."
+  notation: |
+    $b$ is the starting position, $s$ is the step, and $j$ counts the steps taken.
 conclusions:
 - id: traversal_stride
   declaration: RNS.TraversalOrder.traversal_stride
@@ -28,6 +30,8 @@ conclusions:
     Reading the rotating wheel at the survivor rungs base plus j times step, one rung up advances the
     reading by the fixed amount step-mod-the-wheel.
   plain: "Reading a rotating wheel at evenly spaced rungs, each step up the ladder moves the reading on the wheel forward by the same fixed amount (the spacing's remainder on that wheel)."
+  math: |
+    $$\begin{aligned} & \bigl(b + (j+1)s\bigr) \bmod p \\ &\quad = \bigl((b + js) \bmod p + s \bmod p\bigr) \bmod p \end{aligned}$$
   imports: []
   imports_status: none
   justifications:
@@ -43,6 +47,10 @@ conclusions:
     With positive spacing the rungs rise by a fixed step in size as the index rises, so rung order is
     size order and walking the index down decreases the value.
   plain: "With a positive spacing, each rung is bigger than the one before by exactly the spacing, so climbing the ladder means going up in size."
+  math: |
+    For $s \ge 1$:
+
+    $$\begin{aligned} & b + js < b + (j+1)s \\ & \bigl(b + (j+1)s\bigr) - (b + js) = s \end{aligned}$$
   imports: []
   imports_status: none
   justifications:
@@ -58,6 +66,12 @@ conclusions:
     When the spacing shares no factor with the rotating wheel, one full turn lands on every reading
     exactly once: the reading map on the wheel's cycle is a bijection.
   plain: "On a prime wheel, if the spacing is not a multiple of the wheel, one full turn of the ladder lands on every position of the wheel exactly once."
+  math: |
+    For a prime $p$ with $p \nmid s$, the map
+
+    $$j \bmod p \ \longmapsto \ b + sj \bmod p$$
+
+    hits every position mod $p$ exactly once.
   imports: []
   imports_status: none
   justifications:
@@ -73,6 +87,10 @@ conclusions:
     The stride has a multiplicative inverse on the wheel, the number of rungs one notch jumps, the
     winding number of the star polygon.
   plain: "On a prime wheel, a spacing that is not a multiple of the wheel can be undone: some number of steps lands exactly one position further on (the winding number of the star polygon)."
+  math: |
+    For a prime $p$ with $p \nmid s$ there is $y$ with
+
+    $$s\,y \equiv 1 \pmod p$$
   imports: []
   imports_status: none
   justifications:

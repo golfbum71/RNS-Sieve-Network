@@ -29,6 +29,18 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 - [`TwinLift`](TwinLift.md) — for each fixed x the form 6xy + x + y runs through one wheel's blockers in index space, one turn of that wheel per step of y
 - [`HardyLittlewood`](HardyLittlewood.md) — the twin prime conjecture restated here in index form
 
+## Notation
+
+$`m`$ is **in the forms** when, for some whole numbers $`x, y \ge 1`$, it equals one of
+
+
+```math
+6xy + x + y, \qquad 6xy - x - y, \qquad 6xy + x - y
+```
+
+
+Otherwise $`m`$ is a **free index**.
+
 ## Claims
 
 <a id="balanced_product"></a>
@@ -37,6 +49,15 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 Multiplying two numbers each written as (turns × cycle + remainder) gives turns x a b + a b1 + b a1 and remainder a1 b1, for any cycle length.
 
 For any cycle length, the product's turn count is x a b + a b1 + b a1 and its remainder a1 b1.
+
+**In mathematical notation:**
+
+For all integers $`x, a, b, a_1, b_1`$:
+
+
+```math
+\begin{aligned} &(xa + a_1)(xb + b_1) \\ &\quad = x\,(xab + ab_1 + ba_1) + a_1 b_1 \end{aligned}
+```
 
 ```lean
 /-- In plain words: Multiplying two numbers each written as (turns × cycle + remainder) gives turns
@@ -60,6 +81,15 @@ def balanced_product : Prop :=
 For any position m from 1 on, the numbers 6m − 1 and 6m + 1 are both prime exactly when m cannot be written as 6xy + x + y, 6xy − x − y or 6xy + x − y with x and y at least 1.
 
 For m from 1 on, 6m - 1 and 6m + 1 are both prime exactly when m is of none of the forms 6xy + x + y, 6xy - x - y, 6xy + x - y.
+
+**In mathematical notation:**
+
+For every $`m \ge 1`$:
+
+
+```math
+\begin{aligned} & 6m-1 \text{ and } 6m+1 \text{ are both prime} \\ &\quad \iff m \text{ is a free index} \end{aligned}
+```
 
 ```lean
 /-- In plain words: For any position m from 1 on, the numbers 6m − 1 and 6m + 1 are both prime
@@ -86,6 +116,12 @@ def twin_index_iff : Prop :=
 There are infinitely many twin primes exactly when infinitely many positions m avoid all three of those forms (Balestrieri, Theorem 1.1).
 
 The twin prime conjecture holds exactly when infinitely many indices avoid all three forms (Balestrieri, Theorem 1.1).
+
+**In mathematical notation:**
+
+```math
+\begin{aligned} & \text{there are infinitely many twin prime pairs} \\ &\quad \iff \text{there are infinitely many free indices} \end{aligned}
+```
 
 ```lean
 /-- In plain words: There are infinitely many twin primes exactly when infinitely many positions m
@@ -115,6 +151,12 @@ Written out exactly in `Conclusions.lean` so the claims above can refer to them;
 
 Twin primes exist beyond every bound.
 
+**In mathematical notation:**
+
+```math
+\text{for every } N \text{ there is } p \ge N \text{ with } p,\ p+2 \text{ both prime}
+```
+
 ```lean
 /-- The twin prime conjecture: twin pairs beyond every bound. Stated, never
 claimed. -/
@@ -126,6 +168,12 @@ def twin_prime_conjecture : Prop :=
 ### `infinitely_many_free_indices` (open)
 
 Indices avoiding all three forms exist beyond every bound.
+
+**In mathematical notation:**
+
+```math
+\text{for every } N \text{ there is a free index } m \ge N,\ m \ge 1
+```
 
 ```lean
 /-- Infinitely many indices avoid all three forms. Stated, never claimed. -/

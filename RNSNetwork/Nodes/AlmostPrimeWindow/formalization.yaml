@@ -19,12 +19,20 @@ node:
     theorem. In the window, a survivor is prime exactly when its number of prime factors is odd, which
     is where the parity problem sits for the wheels.
   key_step: "composite_split: every prime factor of a survivor is at least the cut-off, so three of them would already reach the cube; a composite survivor below the cube therefore has exactly two."
+  notation: |
+    $c$ is the cutoff. A number is **wheel-free** when no prime $q < c$ divides it.
+
+    $\Omega(n)$ is the number of prime factors of $n$, counted with repeats. A semiprime has $\Omega(n) = 2$.
+
+    All three claims are for $c \ge 2$ and $c \le n < c^3$.
 conclusions:
 - id: window_almost_prime
   declaration: RNS.AlmostPrimeWindow.window_almost_prime
   summary: From the cutoff up to its cube, a number no wheel divides is a prime or a product of two
     primes.
   plain: "Between the cut-off and its cube, any number that no prime below the cut-off divides is either prime or the product of exactly two primes."
+  math: |
+    $$n \text{ wheel-free} \ \Longrightarrow \ n \text{ is a prime or a semiprime}$$
   imports: []
   imports_status: none
   justifications:
@@ -40,6 +48,8 @@ conclusions:
   summary: In that window, the composite survivors are exactly the products of two primes each at least
     the cutoff.
   plain: "In that window, the survivors that are not prime are exactly the products of two primes that are each at least the cut-off."
+  math: |
+    $$\begin{aligned} & n \text{ is wheel-free and not prime} \\ &\quad \iff n = p\,r \ \text{ for some primes } p, r \ge c \end{aligned}$$
   imports: []
   imports_status: none
   justifications:
@@ -55,6 +65,10 @@ conclusions:
   summary: In that window, a survivor is prime exactly when its number of prime factors (with
     multiplicity) is odd.
   plain: "In that window, a survivor is prime exactly when it has an odd number of prime factors counted with repetition."
+  math: |
+    If $n$ is wheel-free:
+
+    $$n \text{ is prime} \iff \Omega(n) \text{ is odd}$$
   imports: []
   imports_status: none
   justifications:

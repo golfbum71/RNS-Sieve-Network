@@ -18,6 +18,20 @@ Published work this node rests on or relates to; each entry says how.
 
 - [Brun sieve (Wikipedia)](https://en.wikipedia.org/wiki/Brun_sieve)
 
+## Notation
+
+$`W`$ is a finite set of primes (the wheels), $`|W|`$ is how many there are, and $`M = \prod_{q \in W} q`$ is the cycle length.
+
+$`g(2) = \frac12`$ and $`g(p) = \frac2p`$ for primes $`p > 2`$: the share of the wheel that the twin pattern blocks.
+
+$`e_k = \sum_{D \subseteq W,\ |D| = k} \ \prod_{p \in D} g(p)`$.
+
+$`\omega(d)`$ is how many primes divide $`d`$, and $`\rho(d) = \prod_{p \mid d} \rho(p)`$ with $`\rho(2) = 1`$, $`\rho(p) = 2`$ for $`p > 2`$.
+
+$`S_W(N) = \#\{\,1 \le n \le N : q \nmid n(n+2) \text{ for all } q \in W\,\}`$.
+
+$`\pi_2(N) = \#\{\,1 \le n \le N : n,\ n+2 \text{ both prime}\,\}`$.
+
 ## Claims
 
 <a id="twin_sifted_bound"></a>
@@ -26,6 +40,15 @@ Published work this node rests on or relates to; each entry says how.
 For any prime wheels and any even cut-off on how many wheels to combine, the twin survivors up to N are at most N times (the twin product plus a truncation error), plus an error from each set of wheels used.
 
 The twin survivors up to N are at most N times the product of one minus the twin shares plus the truncation error, plus the twin roots over the sets used.
+
+**In mathematical notation:**
+
+For even $`t`$ and every $`N \ge 0`$:
+
+
+```math
+\begin{aligned} S_W(N) \le\ & N \left(\ \prod_{p \in W} \bigl(1 - g(p)\bigr) + e_{t+1}\right) \\ & + \sum_{\substack{d \mid M \\ \omega(d) \le t}} \rho(d) \end{aligned}
+```
 
 ```lean
 /-- In plain words: For any prime wheels and any even cut-off on how many wheels to combine, the
@@ -57,6 +80,15 @@ def twin_sifted_bound : Prop :=
 The twin prime pairs up to N number at most L plus the twin survivors of the wheels below L, for any L.
 
 The twin prime pairs up to N are at most L plus the twin survivors of the wheels below L.
+
+**In mathematical notation:**
+
+For every limit $`L`$, with $`W`$ the set of primes below $`L`$:
+
+
+```math
+\pi_2(N) \le L + S_W(N)
+```
 
 ```lean
 /-- In plain words: The twin prime pairs up to N number at most L plus the twin survivors of the

@@ -16,6 +16,14 @@ Published work this node rests on or relates to; each entry says how.
 
 - [D. H. Lehmer, The distribution of totatives, Canad. J. Math. 7 (1955), 347-357](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/A1B6054448396406512E4ECE51DC6ADD/S0008414X00030467a.pdf/distribution_of_totatives.pdf) — Theorems 9 and 10, the interval form
 
+## Notation
+
+$`W`$ is a finite set of primes (the wheels), and $`|W|`$ is how many there are.
+
+$`\Phi_W(x) = \#\{\,1 \le n \le x : q \nmid n \text{ for all } q \in W\,\}`$ counts the survivors up to $`x`$.
+
+$`\Phi^{r}_W(x)`$ counts only the survivors that leave remainder $`r`$ on division by $`6`$ (one column).
+
 ## Claims
 
 <a id="interval_spread_bound"></a>
@@ -24,6 +32,15 @@ Published work this node rests on or relates to; each entry says how.
 Any two stretches of the same length hold numbers of survivors that differ by at most two raised to the number of wheels.
 
 Two stretches of the same length hold survivor counts differing by at most two to the number of wheels.
+
+**In mathematical notation:**
+
+For all $`x, y, \ell \ge 0`$, two stretches of the same length $`\ell`$ hold nearly the same number of survivors:
+
+
+```math
+\begin{aligned} &\bigl[\Phi_W(x+\ell) - \Phi_W(x)\bigr] \\ &\quad \le \bigl[\Phi_W(y+\ell) - \Phi_W(y)\bigr] + 2^{|W|} \end{aligned}
+```
 
 ```lean
 /-- In plain words: Any two stretches of the same length hold numbers of survivors that differ by at
@@ -54,6 +71,15 @@ def interval_spread_bound : Prop :=
 With the wheels 2 and 3 included, the two columns' survivor counts up to any point differ by at most two raised to the number of other wheels.
 
 With wheels 2 and 3 frozen, the two columns' survivor counts up to any point differ by at most two to the number of remaining wheels.
+
+**In mathematical notation:**
+
+If $`2, 3 \in W`$, then for every $`x \ge 0`$:
+
+
+```math
+\bigl|\,\Phi^{5}_W(x) - \Phi^{1}_W(x)\,\bigr| \le 2^{|W| - 2}
+```
 
 ```lean
 /-- In plain words: With the wheels 2 and 3 included, the two columns' survivor counts up to any

@@ -17,6 +17,16 @@ Published work this node rests on or relates to; each entry says how.
 - D. H. Lehmer, [The distribution of totatives, Canad. J. Math. 7 (1955), 347-357, Theorem 4](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/A1B6054448396406512E4ECE51DC6ADD/S0008414X00030467a.pdf/distribution_of_totatives.pdf) — whole-count form is a special case
 - George F. Grob, Matthias Schmitt, [Cycles and Patterns in the Sieve of Eratosthenes (arXiv:1905.03117), Theorems 6-9](https://arxiv.org/abs/1905.03117) — restates the whole-count form
 
+## Notation
+
+$`W`$ is a finite set of primes (the wheels), $`|W|`$ is how many there are, and $`M = \prod_{q \in W} q`$ is the cycle length.
+
+$`\Phi_W(x) = \#\{\,1 \le n \le x : q \nmid n \text{ for all } q \in W\,\}`$ counts the survivors up to $`x`$.
+
+$`\Phi^{r}_W(x)`$ counts only the survivors that leave remainder $`r`$ on division by $`6`$ (one column).
+
+$`W + p`$ means $`W`$ with one more prime $`p \notin W`$ added.
+
 ## Claims
 
 <a id="frozen_wheels_repeat"></a>
@@ -25,6 +35,15 @@ Published work this node rests on or relates to; each entry says how.
 The survivors of a set of wheels repeat with the cycle: up to some number of full cycles plus a remainder, there are that many cycles' worth of survivors plus the survivors up to the remainder.
 
 Survivors of a set of wheels repeat with the cycle: up to some number of full cycles plus a remainder, the count is that many cycles' worth plus the count up to the remainder.
+
+**In mathematical notation:**
+
+For all $`m, r \ge 0`$:
+
+
+```math
+\Phi_W(mM + r) = m\,\Phi_W(M) + \Phi_W(r)
+```
 
 ```lean
 /-- In plain words: The survivors of a set of wheels repeat with the cycle: up to some number of
@@ -56,6 +75,15 @@ Adding a new prime wheel removes exactly its multiples among the old survivors, 
 
 Adding a new prime wheel removes exactly its multiples, which match one-for-one the old survivors up to the bound divided by the new prime (Meissel's identity).
 
+**In mathematical notation:**
+
+For every $`N \ge 0`$:
+
+
+```math
+\Phi_{W+p}(N) = \Phi_W(N) - \Phi_W\!\left(\left\lfloor \tfrac{N}{p} \right\rfloor\right)
+```
+
 ```lean
 /-- In plain words: Adding a new prime wheel removes exactly its multiples among the old survivors,
 and those match one-for-one the old survivors up to the bound divided by the new prime
@@ -84,6 +112,15 @@ def one_wheel_removed : Prop :=
 With one new wheel added, the full cycle splits into (new wheel − 1) equal pieces, and each piece holds exactly one old cycle's worth of survivors.
 
 With one wheel rotating, the full cycle splits into as many equal intervals as the rotating wheel's size minus one, each holding one frozen cycle's worth of survivors (a case of Lehmer 1955, Theorem 4).
+
+**In mathematical notation:**
+
+For every $`K \ge 0`$:
+
+
+```math
+\Phi_{W+p}\!\left(\left\lfloor \frac{K M p}{p-1} \right\rfloor\right) = K\,\Phi_W(M)
+```
 
 ```lean
 /-- In plain words: With one new wheel added, the full cycle splits into (new wheel − 1) equal
@@ -114,6 +151,15 @@ With 2 and 3 among the wheels and the new wheel one above a multiple of 6, each 
 
 For a rotating wheel on the 6n+1 side, with 2 and 3 frozen, each column gets exactly its share in every interval.
 
+**In mathematical notation:**
+
+If $`2, 3 \in W`$ and $`p \equiv 1 \pmod 6`$:
+
+
+```math
+\Phi^{r}_{W+p}\!\left(\left\lfloor \frac{K M p}{p-1} \right\rfloor\right) = K\,\Phi^{r}_W(M)
+```
+
 ```lean
 /-- In plain words: With 2 and 3 among the wheels and the new wheel one above a multiple of 6, each
 column gets exactly its fair share in every one of those pieces.
@@ -143,6 +189,15 @@ def uniform_subdivision_plus_side : Prop :=
 With 2 and 3 among the wheels and the new wheel one below a multiple of 6, each column's count in a piece differs from its fair share by the difference between the two columns in the overhang.
 
 For a rotating wheel on the 6n-1 side, with 2 and 3 frozen, each column's count differs from its share by the two columns' difference in the overhang.
+
+**In mathematical notation:**
+
+If $`2, 3 \in W`$ and $`p \equiv 5 \pmod 6`$, put $`x = \lfloor KM/(p-1) \rfloor`$. Then
+
+
+```math
+\begin{aligned} &\Phi^{r}_{W+p}\!\left(\left\lfloor \frac{K M p}{p-1} \right\rfloor\right) + \Phi^{6-r}_W(x) \\ &\qquad = K\,\Phi^{r}_W(M) + \Phi^{r}_W(x) \end{aligned}
+```
 
 ```lean
 /-- In plain words: With 2 and 3 among the wheels and the new wheel one below a multiple of 6, each
@@ -179,6 +234,15 @@ With 2 and 3 among the wheels, the survivors in each column repeat with the cycl
 
 With wheels 2 and 3 frozen, survivors in each column repeat with the cycle.
 
+**In mathematical notation:**
+
+If $`2, 3 \in W`$, then for all $`K, N \ge 0`$:
+
+
+```math
+\Phi^{r}_W(KM + N) = K\,\Phi^{r}_W(M) + \Phi^{r}_W(N)
+```
+
 ```lean
 /-- In plain words: With 2 and 3 among the wheels, the survivors in each column repeat with the
 cycle.
@@ -207,6 +271,15 @@ def column_frozen_repeat : Prop :=
 Meissel's identity within one column: the new prime's multiples in a column match the old survivors in the column that multiplying by the prime carries there.
 
 Meissel's identity within one column: the new prime's multiples in a column match the old survivors in the column it is carried from.
+
+**In mathematical notation:**
+
+Let $`r, r'`$ be such that $`pj \bmod 6 = r`$ exactly when $`j \bmod 6 = r'`$. Then
+
+
+```math
+\Phi^{r}_{W+p}(N) + \Phi^{r'}_W\!\left(\left\lfloor \tfrac{N}{p} \right\rfloor\right) = \Phi^{r}_W(N)
+```
 
 ```lean
 /-- In plain words: Meissel's identity within one column: the new prime's multiples in a column

@@ -19,12 +19,24 @@ node:
     2026, Definition 6 and Lemma 7: the sieve on the modulus that took the record to nine and ten runners.
     Uses only the vocabulary of PileUpLock.'
   key_step: "far_scale_holds: multiplying both the number of parts and the position by the same positive number multiplies every distance by it, so \"far\" is unchanged; everything else is bookkeeping on top."
+  notation: |
+    $\|x\|$ is the distance from $x$ to the nearest whole number.
+
+    $R$ is a finite list of integers. $R$ is **good at $d$** when some integer $t$ has
+
+    $$\left\| \frac{rt}{d} \right\| \ge \frac1n \ \text{ for every } r \in R$$
+
+    $R \bmod d$ is the list of remainders. Here $n, d \ge 1$.
 conclusions:
 - id: far_scale
   declaration: RNS.ModulusLift.far_scale
   summary: The point c times y of a lap cut into c times d parts is the same place as the point y of a
     lap cut into d parts.
   plain: "Cutting a lap into more parts (c times as many) and moving c times as far lands you in the same place, so being far from the start is unchanged."
+  math: |
+    For $c \ge 1$ and every integer $y$:
+
+    $$\left\| \frac{cy}{cd} \right\| \ge \frac1n \iff \left\| \frac{y}{d} \right\| \ge \frac1n$$
   imports: []
   imports_status: none
   justifications:
@@ -39,6 +51,10 @@ conclusions:
   declaration: RNS.ModulusLift.good_lifts
   summary: A list good at a denominator is good at every multiple of it.
   plain: "If a list of speeds has a lonely time when the lap is cut into some number of parts, it still has one when the lap is cut into any multiple of that number."
+  math: |
+    For $d' \ge 1$ with $d \mid d'$:
+
+    $$R \text{ good at } d \ \Longrightarrow \ R \text{ good at } d'$$
   imports:
   - ModulusLift.v1.far_scale
   imports_status: identified
@@ -55,6 +71,8 @@ conclusions:
   declaration: RNS.ModulusLift.good_residues
   summary: Whether a list is good at a denominator depends only on the speeds' remainders for it.
   plain: "Whether a list of speeds has a lonely time for a given number of parts depends only on each speed's remainder for that number."
+  math: |
+    $$R \bmod d \text{ good at } d \iff R \text{ good at } d$$
   imports: []
   imports_status: none
   justifications:
@@ -70,6 +88,10 @@ conclusions:
   summary: If a list's remainders for a cycle are good, so are its remainders for every multiple of that
     cycle (Trakulthongchai's Lemma 7).
   plain: "If the speeds' remainders for one cycle have a lonely time, then their remainders for any multiple of that cycle have one too (Trakulthongchai's Lemma 7)."
+  math: |
+    For $d' \ge 1$ with $d \mid d'$:
+
+    $$R \bmod d \text{ good at } d \ \Longrightarrow \ R \bmod d' \text{ good at } d'$$
   imports:
   - ModulusLift.v1.good_lifts
   - ModulusLift.v1.good_residues
@@ -87,6 +109,10 @@ conclusions:
   declaration: RNS.ModulusLift.proper_lifts
   summary: A number sharing a factor with a cycle shares one with every multiple of the cycle.
   plain: "If a number shares a factor with a cycle length, it shares a factor with every multiple of that length."
+  math: |
+    For an integer $A$ and $d \mid d'$:
+
+    $$\gcd(A, d) \ne 1 \ \Longrightarrow \ \gcd(A, d') \ne 1$$
   imports: []
   imports_status: none
   justifications:

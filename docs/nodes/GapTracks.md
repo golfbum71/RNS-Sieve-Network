@@ -27,6 +27,15 @@ Every pair of twin primes above 3 starts one below a multiple of 6 (like 5 and 7
 
 Twin primes above 3 start in the 6n-1 column.
 
+**In mathematical notation:**
+
+For $`p > 3`$:
+
+
+```math
+p,\ p+2 \text{ both prime} \ \Longrightarrow \ p \equiv 5 \pmod 6
+```
+
 ```lean
 /-- In plain words: Every pair of twin primes above 3 starts one below a multiple of 6 (like 5 and
 7, 11 and 13).
@@ -46,6 +55,15 @@ def twin_prime_mod_six : Prop :=
 Every pair of primes four apart, above 3, starts one above a multiple of 6 (like 7 and 11, 13 and 17).
 
 Cousin primes above 3 start in the 6n+1 column.
+
+**In mathematical notation:**
+
+For $`p > 3`$:
+
+
+```math
+p,\ p+4 \text{ both prime} \ \Longrightarrow \ p \equiv 1 \pmod 6
+```
 
 ```lean
 /-- In plain words: Every pair of primes four apart, above 3, starts one above a multiple of 6 (like
@@ -67,6 +85,12 @@ Adding 6 to a number never changes its remainder on division by 6, so it stays i
 
 Adding 6 never changes the column.
 
+**In mathematical notation:**
+
+```math
+p + 6 \equiv p \pmod 6
+```
+
 ```lean
 /-- In plain words: Adding 6 to a number never changes its remainder on division by 6, so it stays
 in the same column.
@@ -86,6 +110,15 @@ def sexy_prime_same_track : Prop :=
 It is false that the number halfway between two primes six apart is always composite: 5 and 11 have 7 in the middle.
 
 Refuted: the wheel number between primes six apart is not always composite.
+
+**In mathematical notation:**
+
+There is a prime $`p > 3`$ with $`p + 6`$ prime whose middle number is prime too:
+
+
+```math
+\begin{aligned} p \equiv 5 \pmod 6: &\quad p + 2 \text{ is prime} \\ \text{otherwise:} &\quad p + 4 \text{ is prime} \end{aligned}
+```
 
 ```lean
 /-- In plain words: It is false that the number halfway between two primes six apart is always
@@ -113,6 +146,15 @@ Starting from a prime one below a multiple of 6, the gap to any later prime neve
 
 From the 6n-1 column, no prime gap leaves remainder 4 on division by 6.
 
+**In mathematical notation:**
+
+For primes $`3 < p < q`$:
+
+
+```math
+p \equiv 5 \pmod 6 \ \Longrightarrow \ q - p \not\equiv 4 \pmod 6
+```
+
 ```lean
 /-- In plain words: Starting from a prime one below a multiple of 6, the gap to any later prime
 never leaves remainder 4 on division by 6.
@@ -133,6 +175,15 @@ Starting from a prime one above a multiple of 6, the gap to any later prime neve
 
 From the 6n+1 column, no prime gap leaves remainder 2 on division by 6.
 
+**In mathematical notation:**
+
+For primes $`3 < p < q`$:
+
+
+```math
+p \equiv 1 \pmod 6 \ \Longrightarrow \ q - p \not\equiv 2 \pmod 6
+```
+
 ```lean
 /-- In plain words: Starting from a prime one above a multiple of 6, the gap to any later prime
 never leaves remainder 2 on division by 6.
@@ -152,6 +203,15 @@ def prime_gap_forbidden_two_from_six_plus_one : Prop :=
 If the gap between two primes above 3 is a multiple of 6, both primes are in the same column.
 
 A prime gap that is a multiple of 6 keeps both primes in the same column.
+
+**In mathematical notation:**
+
+For primes $`3 < p < q`$:
+
+
+```math
+6 \mid q - p \ \Longrightarrow \ p \equiv q \pmod 6
+```
 
 ```lean
 /-- In plain words: If the gap between two primes above 3 is a multiple of 6, both primes are in the

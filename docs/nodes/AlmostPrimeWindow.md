@@ -27,6 +27,14 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 - [`ShieldCertificates`](ShieldCertificates.md) — the square window; this node is the cube window
 - [`FortunateCeiling`](FortunateCeiling.md) — its cube claim is the special case of a number added to the cycle
 
+## Notation
+
+$`c`$ is the cutoff. A number is **wheel-free** when no prime $`q < c`$ divides it.
+
+$`\Omega(n)`$ is the number of prime factors of $`n`$, counted with repeats. A semiprime has $`\Omega(n) = 2`$.
+
+All three claims are for $`c \ge 2`$ and $`c \le n < c^3`$.
+
 ## Claims
 
 <a id="window_almost_prime"></a>
@@ -35,6 +43,12 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 Between the cut-off and its cube, any number that no prime below the cut-off divides is either prime or the product of exactly two primes.
 
 From the cutoff up to its cube, a number no wheel divides is a prime or a product of two primes.
+
+**In mathematical notation:**
+
+```math
+n \text{ wheel-free} \ \Longrightarrow \ n \text{ is a prime or a semiprime}
+```
 
 ```lean
 /-- In plain words: Between the cut-off and its cube, any number that no prime below the cut-off
@@ -63,6 +77,12 @@ In that window, the survivors that are not prime are exactly the products of two
 
 In that window, the composite survivors are exactly the products of two primes each at least the cutoff.
 
+**In mathematical notation:**
+
+```math
+\begin{aligned} & n \text{ is wheel-free and not prime} \\ &\quad \iff n = p\,r \ \text{ for some primes } p, r \ge c \end{aligned}
+```
+
 ```lean
 /-- In plain words: In that window, the survivors that are not prime are exactly the products of two
 primes that are each at least the cut-off.
@@ -90,6 +110,15 @@ def window_composite_iff : Prop :=
 In that window, a survivor is prime exactly when it has an odd number of prime factors counted with repetition.
 
 In that window, a survivor is prime exactly when its number of prime factors (with multiplicity) is odd.
+
+**In mathematical notation:**
+
+If $`n`$ is wheel-free:
+
+
+```math
+n \text{ is prime} \iff \Omega(n) \text{ is odd}
+```
 
 ```lean
 /-- In plain words: In that window, a survivor is prime exactly when it has an odd number of prime

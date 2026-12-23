@@ -14,12 +14,18 @@ node:
     prime factors, counted with repetition. This is a proven, published
     weakening of Legendre's conjecture, which asks for a prime there.
   key_step: "Cited from Dudek and Johnston; recorded as a statement with its source, not proved in Lean here."
+  notation: |
+    $\Omega(a)$ is the number of prime factors of $a$, counted with repeats.
 
 conclusions:
   - id: dudek_johnston_statement
     declaration: RNS.DudekJohnston.dudek_johnston_statement
     summary: "Between every two consecutive squares lies a number with at most four prime factors (cited)."
     plain: "Between any two consecutive squares there is a number with at most four prime factors (cited)."
+    math: |
+      For every $n \ge 1$ there is a number $a$ with
+
+      $$n^2 < a < (n+1)^2 \ \text{ and } \ \Omega(a) \le 4$$
     imports: []
     imports_status: none
     justifications:

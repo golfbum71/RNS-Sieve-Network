@@ -24,6 +24,12 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 - [`Admissibility`](Admissibility.md) — the network's admissibility, here shown equal to PrimeGapsLib's
 - [`HardyLittlewood`](HardyLittlewood.md) — the conjecture whose admissible patterns PrimeGapsLib's conditional gap results address
 
+## Notation
+
+$`T`$ is a pattern: any finite set of whole numbers $`t \ge 0`$ (the offsets).
+
+$`w_T(p) = \#\{\,t \bmod p : t \in T\,\}`$ is the number of positions $`T`$ covers on the wheel of size $`p`$.
+
 ## Claims
 
 <a id="admissible_iff_primegaps"></a>
@@ -32,6 +38,15 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 For any offset pattern, the network's test "every wheel keeps a free position" and PrimeGapsLib's test "every wheel misses some remainder" give the same answer.
 
 An offset pattern is admissible in the network's sense exactly when it is admissible in PrimeGapsLib's sense.
+
+**In mathematical notation:**
+
+For every pattern $`T`$, these are equivalent:
+
+
+```math
+\begin{aligned} &(1)\ \ w_T(p) < p \ \text{ for every prime } p \\ &(2)\ \ \text{for every prime } p \text{ some } a \text{ has} \\ &\qquad t \not\equiv a \!\!\pmod p \ \text{ for all } t \in T \end{aligned}
+```
 
 ```lean
 /-- In plain words: For any offset pattern, the network's test "every wheel keeps a free position"

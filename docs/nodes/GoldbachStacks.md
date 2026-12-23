@@ -27,6 +27,24 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 - [`Schnirelmann`](Schnirelmann.md) — proves every number is a sum of boundedly many primes; this node restates the two-prime case as stacks
 - [`SelbergTwinRails`](SelbergTwinRails.md) — bounds the Goldbach pairs of one number from above; here they are the pairs of stacks building one target
 
+## Notation
+
+A **stack** is an $`h \ge 1`$ with $`2h+1`$ prime.
+
+**Goldbach:** every even $`n > 2`$ is a sum of two primes.
+
+**Odd Goldbach:** every even $`n \ge 6`$ is a sum of two odd primes.
+
+**No gap:** every $`T \ge 2`$ is a sum of two stacks.
+
+**Frontier ahead:** if $`h < h'`$ are neighbouring stacks, every $`T`$ with $`2 \le T \le h'`$ is $`a + b`$ with stacks $`a, b \le h`$.
+
+**Window no gap:** every $`T \ge 2`$ is $`a + b`$ with $`a, b \ge 1`$, where a prime $`p`$ with $`p^2 \le 2T+1`$ divides $`2a+1`$ only if $`p = 2a+1`$, and divides $`2b+1`$ only if $`p = 2b+1`$.
+
+$`\Lambda_h = \{\,h + b : b \text{ a stack},\ b \le h\,\}`$ is the layer of $`h`$.
+
+**Layers cover:** every $`T \ge 2`$ lies in $`\Lambda_h`$ for some stack $`h`$.
+
 ## Claims
 
 <a id="goldbach_iff_odd_goldbach"></a>
@@ -35,6 +53,12 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 Every even number above 2 is a sum of two primes exactly when every even number from 6 on is a sum of two odd primes.
 
 Every even number above 2 is a sum of two primes exactly when every even number from 6 on is a sum of two odd primes.
+
+**In mathematical notation:**
+
+```math
+\text{Goldbach} \iff \text{odd Goldbach}
+```
 
 ```lean
 /-- In plain words: Every even number above 2 is a sum of two primes exactly when every even number
@@ -60,6 +84,12 @@ def goldbach_iff_odd_goldbach : Prop := goldbach ↔ odd_goldbach
 Every target height from 2 on can be built from two prime stacks (a stack of height h stands for the odd prime 2h + 1) exactly when every even number from 6 on is a sum of two odd primes.
 
 Every target height from 2 on is built from two prime stacks exactly when every even number from 6 on is a sum of two odd primes.
+
+**In mathematical notation:**
+
+```math
+\text{no gap} \iff \text{odd Goldbach}
+```
 
 ```lean
 /-- In plain words: Every target height from 2 on can be built from two prime stacks (a stack of
@@ -88,6 +118,12 @@ The building frontier always stays ahead of each new stack exactly when the stac
 
 The frontier stays ahead of every new stack exactly when the stacks never leave a gap.
 
+**In mathematical notation:**
+
+```math
+\text{frontier ahead} \iff \text{no gap}
+```
+
 ```lean
 /-- In plain words: The building frontier always stays ahead of each new stack exactly when the
 stacks never leave a target unbuilt.
@@ -112,6 +148,12 @@ def frontier_ahead_iff_no_gap : Prop := frontier_ahead ↔ no_gap
 The building frontier always stays ahead of each new stack exactly when Goldbach's conjecture holds.
 
 The frontier stays ahead of every new stack exactly when every even number above 2 is a sum of two primes.
+
+**In mathematical notation:**
+
+```math
+\text{frontier ahead} \iff \text{Goldbach}
+```
 
 ```lean
 /-- In plain words: The building frontier always stays ahead of each new stack exactly when
@@ -139,6 +181,15 @@ Every prime stack taller than 1 has a height leaving remainder 0 or 2 on divisio
 
 Every prime stack taller than 1 has a height leaving remainder 0 or 2 on division by 3, never 1.
 
+**In mathematical notation:**
+
+For every stack $`h \ge 2`$:
+
+
+```math
+h \not\equiv 1 \pmod 3
+```
+
 ```lean
 /-- In plain words: Every prime stack taller than 1 has a height leaving remainder 0 or 2 on
 division by 3, never 1 (otherwise 2h + 1 would be a multiple of 3).
@@ -165,6 +216,15 @@ On any single prime wheel, the heights whose stacks survive the wheel, taken in 
 
 At any single wheel, the heights whose stacks survive it, taken in pairs, reach every remainder, so no wheel on its own leaves a target unbuilt.
 
+**In mathematical notation:**
+
+For every prime $`q`$ and every remainder $`r`$ there are $`a, b`$ with
+
+
+```math
+\begin{aligned} & a + b \equiv r \pmod q, \\ & q \nmid 2a+1, \quad q \nmid 2b+1 \end{aligned}
+```
+
 ```lean
 /-- In plain words: On any single prime wheel, the heights whose stacks survive the wheel, taken in
 pairs, reach every position, so no single wheel can leave a target unbuilt.
@@ -188,6 +248,15 @@ def wheel_no_gap : Prop :=
 For the combined cycle of all the wheels below any bound you pick, every target position is the sum of two positions whose stacks survive every one of those wheels, so no finite set of wheels can leave a gap.
 
 For the combined cycle of all the wheels below any bound, every target position is the sum of two positions whose stacks survive every one of those wheels, so no finite set of wheels forces a gap.
+
+**In mathematical notation:**
+
+Let $`M`$ be the product of all primes $`q`$ below a limit. For every remainder $`r`$ there are $`a, b`$ with
+
+
+```math
+\begin{aligned} & a + b \equiv r \pmod M, \\ & q \nmid 2a+1 \text{ and } q \nmid 2b+1 \ \text{ for all those } q \end{aligned}
+```
 
 ```lean
 /-- In plain words: For the combined cycle of all the wheels below any bound you pick, every target
@@ -224,6 +293,12 @@ The window statement (every target is two heights whose stacks survive every whe
 
 The window statement (open: every target is two heights whose stacks survive every wheel up to the square root of twice the target plus 1) holds exactly when the stacks never leave a gap.
 
+**In mathematical notation:**
+
+```math
+\text{window no gap} \iff \text{no gap}
+```
+
 ```lean
 /-- In plain words: The window statement (every target is two heights whose stacks survive every
 wheel up to the square root of twice the target plus 1) holds exactly when the stacks never
@@ -250,6 +325,12 @@ The window statement holds exactly when Goldbach's conjecture holds; the window 
 
 The window statement holds exactly when every even number above 2 is a sum of two primes; the window statement itself is open and not claimed.
 
+**In mathematical notation:**
+
+```math
+\text{window no gap} \iff \text{Goldbach}
+```
+
 ```lean
 /-- In plain words: The window statement holds exactly when Goldbach's conjecture holds; the window
 statement itself is open and not claimed.
@@ -275,6 +356,12 @@ The layer of a stack of height h (h plus each stack no taller than it) runs from
 
 The layer of the stack of height h (h plus every stack no taller than it) runs from one above h up to twice h.
 
+**In mathematical notation:**
+
+```math
+T \in \Lambda_h \ \Longrightarrow \ h + 1 \le T \le 2h
+```
+
 ```lean
 /-- In plain words: The layer of a stack of height h (h plus each stack no taller than it) runs from
 h + 1 up to 2h.
@@ -298,6 +385,15 @@ def layer_span : Prop := ∀ h T : ℕ, layer h T → h + 1 ≤ T ∧ T ≤ 2 * 
 Every target from 2 on lies in the span of some stack's layer: there is a stack between half the target and one less than it (Bertrand's postulate).
 
 Every target from 2 on lies in the span of some stack's layer (a stack from half the target up to one less than it), by Bertrand's postulate.
+
+**In mathematical notation:**
+
+For every $`T \ge 2`$ there is a stack $`h`$ with
+
+
+```math
+h + 1 \le T \le 2h
+```
 
 ```lean
 /-- In plain words: Every target from 2 on lies in the span of some stack's layer: there is a stack
@@ -325,6 +421,15 @@ A layer slid over by the difference in heights lies inside every later layer.
 
 A layer slid over by the difference in height lies inside every later layer.
 
+**In mathematical notation:**
+
+For $`h \le h'`$:
+
+
+```math
+T \in \Lambda_h \ \Longrightarrow \ T + (h' - h) \in \Lambda_{h'}
+```
+
 ```lean
 /-- In plain words: A layer slid over by the difference in heights lies inside every later layer.
 
@@ -349,6 +454,15 @@ def layer_shift : Prop :=
 For two stacks in a row, every target of the later layer is either the new top mark (twice the later height) or a target of the earlier layer slid over by the difference in heights.
 
 For two stacks in a row, every target of the later layer is the new mark (twice the later height) or a target of the earlier layer slid over by the difference in height.
+
+**In mathematical notation:**
+
+For neighbouring stacks $`h < h'`$ and $`T \in \Lambda_{h'}`$:
+
+
+```math
+T = 2h' \ \text{ or } \ T - (h' - h) \in \Lambda_h
+```
 
 ```lean
 /-- In plain words: For two stacks in a row, every target of the later layer is either the new top
@@ -382,6 +496,12 @@ The layers together cover every target from 2 on exactly when the stacks never l
 
 The layers cover every target from 2 on exactly when the stacks never leave a gap.
 
+**In mathematical notation:**
+
+```math
+\text{layers cover} \iff \text{no gap}
+```
+
 ```lean
 /-- In plain words: The layers together cover every target from 2 on exactly when the stacks never
 leave a gap.
@@ -407,6 +527,12 @@ The layers cover every target from 2 on exactly when Goldbach's conjecture holds
 
 The layers cover every target from 2 on exactly when every even number above 2 is a sum of two primes; the cover itself is open and not claimed.
 
+**In mathematical notation:**
+
+```math
+\text{layers cover} \iff \text{Goldbach}
+```
+
 ```lean
 /-- In plain words: The layers cover every target from 2 on exactly when Goldbach's conjecture
 holds; the cover itself is open and not claimed.
@@ -431,6 +557,15 @@ def layers_cover_iff_goldbach : Prop := layers_cover ↔ goldbach
 Two primes from 5 on that add to twice a stack count N are both on the 6n + 1 rail when N leaves remainder 1 on division by 3, both on the 6n − 1 rail when it leaves 2, and on different rails when it leaves 0.
 
 Two primes from 5 on that add to twice a stack count are both on the 6n+1 rail when the stack count leaves remainder 1 on division by 3, both on the 6n-1 rail for remainder 2, and one on each rail for remainder 0.
+
+**In mathematical notation:**
+
+For primes $`p, q \ge 5`$ with $`p + q = 2N`$:
+
+
+```math
+\begin{aligned} N \equiv 1 \pmod 3: &\quad p \equiv q \equiv 1 \pmod 6 \\ N \equiv 2 \pmod 3: &\quad p \equiv q \equiv 5 \pmod 6 \\ N \equiv 0 \pmod 3: &\quad \text{one is } 1, \text{ the other } 5 \pmod 6 \end{aligned}
+```
 
 ```lean
 /-- In plain words: Two primes from 5 on that add to twice a stack count N are both on the 6n + 1
@@ -459,6 +594,15 @@ When N − k and N + k are both primes from 5 on, the distance k is a multiple o
 
 When a stack count minus a distance and plus that distance are both primes from 5 on, the distance is a multiple of 3 exactly when the stack count is not.
 
+**In mathematical notation:**
+
+If $`N - k`$ and $`N + k`$ are primes with $`N - k \ge 5`$ and $`k \ge 0`$:
+
+
+```math
+3 \mid k \iff 3 \nmid N
+```
+
 ```lean
 /-- In plain words: When N − k and N + k are both primes from 5 on, the distance k is a multiple of
 3 exactly when N is not.
@@ -482,6 +626,15 @@ def distance_rule : Prop :=
 Rising from a number through a list, the start plus the gaps along the way is the last number reached, so the reach of a fill is the prime gaps added up.
 
 Rising from a number through a list, the start plus the gaps along the way is the last number reached; so the reach of a fill is the prime gaps added up over the shifts.
+
+**In mathematical notation:**
+
+For $`a_0 \le a_1 \le \dots \le a_n`$:
+
+
+```math
+a_0 + \sum_{i=1}^{n} (a_i - a_{i-1}) = a_n
+```
 
 ```lean
 /-- In plain words: Rising from a number through a list, the start plus the gaps along the way is
@@ -513,6 +666,12 @@ A wheel's comb counted up from 0 and its comb counted back from an even number p
 
 A wheel's comb counted from 0 and its comb counted back from an even number pick out the same split points exactly when the wheel divides the even number.
 
+**In mathematical notation:**
+
+```math
+\begin{aligned} & \bigl(w \mid x \iff w \mid T - x\bigr) \ \text{ for all } 0 \le x \le T \\ &\quad \iff \ w \mid T \end{aligned}
+```
+
 ```lean
 /-- In plain words: A wheel's comb counted up from 0 and its comb counted back from an even number
 pick out the same split points exactly when the wheel divides the even number.
@@ -539,6 +698,15 @@ def combs_coincide_iff : Prop :=
 When the wheel does not divide the even number, its two combs share no split point.
 
 When the wheel does not divide the even number, its two combs share no split point.
+
+**In mathematical notation:**
+
+For $`0 \le x \le T`$:
+
+
+```math
+w \nmid T \ \text{ and } \ w \mid x \ \Longrightarrow \ w \nmid T - x
+```
 
 ```lean
 /-- In plain words: When the wheel does not divide the even number, its two combs share no split
@@ -568,6 +736,15 @@ Written out exactly in `Conclusions.lean` so the claims above can refer to them;
 
 The window statement, which is Goldbach's conjecture: every target from 2 on is two heights, from 1 up to one less than the target, whose stacks survive every wheel up to the square root of twice the target plus 1.
 
+**In mathematical notation:**
+
+Every $`T \ge 2`$ is $`a + b`$ with $`a, b \ge 1`$ such that, for every prime $`p`$ with $`p^2 \le 2T + 1`$:
+
+
+```math
+\begin{aligned} p \mid 2a+1 &\ \Longrightarrow \ p = 2a+1 \\ p \mid 2b+1 &\ \Longrightarrow \ p = 2b+1 \end{aligned}
+```
+
 ```lean
 /-- **The window statement (open, never claimed; it is Goldbach's
 conjecture).** Every target `T` from 2 on is the sum of two heights `a` and
@@ -584,6 +761,12 @@ def window_no_gap : Prop :=
 ### `layers_cover` (open)
 
 The layer cover, which is Goldbach's conjecture: every target from 2 on is in the layer of some stack (that stack's height plus a stack no taller).
+
+**In mathematical notation:**
+
+```math
+\text{every } T \ge 2 \text{ lies in } \Lambda_h \text{ for some stack } h
+```
 
 ```lean
 /-- **The layers cover every target (open, never claimed; it is Goldbach's

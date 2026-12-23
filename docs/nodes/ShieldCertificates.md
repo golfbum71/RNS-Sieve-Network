@@ -24,6 +24,12 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 
 - [`Pruning`](Pruning.md) — Pruning counts the starting positions for a run whose spacing meets the Lagrange–Waring condition; the forward and backward certificates here prove the runs it finds are prime
 
+## Notation
+
+$`X`$ is the ceiling, $`L`$ is the limit, and $`q`$ always stands for a prime.
+
+The condition $`X < L^2`$ says the primes below $`L`$ reach past the square root of the ceiling.
+
 ## Claims
 
 <a id="prime_of_shield_cover"></a>
@@ -32,6 +38,15 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 A number up to a ceiling is proved prime if it survives a set of wheels that includes every prime whose square is at most the ceiling.
 
 Surviving a set of wheels that covers the square root of the ceiling proves primality.
+
+**In mathematical notation:**
+
+Let $`2 \le n \le X`$, and let $`P`$ be a finite set of numbers containing every prime $`q`$ with $`q^2 \le X`$. Then
+
+
+```math
+\begin{aligned} & r \nmid n \ \text{ for all } r \in P \text{ with } r < n \\ &\qquad \Longrightarrow \ n \text{ is prime} \end{aligned}
+```
 
 ```lean
 /-- In plain words: A number up to a ceiling is proved prime if it survives a set of wheels that
@@ -55,6 +70,12 @@ def prime_of_shield_cover : Prop :=
 If the ceiling is below the square of a bound, the wheels below that bound include every prime whose square is at most the ceiling.
 
 Below the square of the bound, the active wheels cover every prime up to the square root.
+
+**In mathematical notation:**
+
+```math
+X < L^2 \text{ and } q^2 \le X \ \Longrightarrow \ q < L
+```
 
 ```lean
 /-- In plain words: If the ceiling is below the square of a bound, the wheels below that bound
@@ -82,6 +103,15 @@ The same certificate works for any finite list of numbers at once: each one that
 
 The shield certificate for any finite family of numbers.
 
+**In mathematical notation:**
+
+Let $`P`$ be a finite set of numbers containing every prime $`q`$ with $`q^2 \le X`$, and let $`n_i`$ (for $`i`$ in a finite index set) satisfy $`2 \le n_i \le X`$. Then
+
+
+```math
+\begin{aligned} & r \nmid n_i \ \text{ for all } i \text{ and all } r \in P \text{ with } r < n_i \\ &\qquad \Longrightarrow \ \text{every } n_i \text{ is prime} \end{aligned}
+```
+
 ```lean
 /-- In plain words: The same certificate works for any finite list of numbers at once: each one that
 survives the covering wheels is prime.
@@ -103,6 +133,15 @@ def family_prime_of_shield_cover : Prop :=
 The certificate for an evenly spaced run going up: if each term survives the wheels below the bound and the last term is below the bound squared, every term is prime.
 
 Certifying an evenly spaced forward run.
+
+**In mathematical notation:**
+
+Let $`n_i = a + id`$ for $`0 \le i < k`$, with every $`n_i \ge 2`$, last term $`a + (k-1)d \le X`$, and $`X < L^2`$. Then
+
+
+```math
+\begin{aligned} & q \nmid n_i \ \text{ for all } i \text{ and all } q < L \text{ with } q < n_i \\ &\qquad \Longrightarrow \ \text{every } n_i \text{ is prime} \end{aligned}
+```
 
 ```lean
 /-- In plain words: The certificate for an evenly spaced run going up: if each term survives the
@@ -132,6 +171,15 @@ The certificate for an evenly spaced run going down from a top term below the bo
 
 Certifying an evenly spaced backward run.
 
+**In mathematical notation:**
+
+Let $`n_i = a - id`$ for $`0 \le i < k`$, with every $`n_i \ge 2`$, top term $`a \le X`$, and $`X < L^2`$. Then
+
+
+```math
+\begin{aligned} & q \nmid n_i \ \text{ for all } i \text{ and all } q < L \text{ with } q < n_i \\ &\qquad \Longrightarrow \ \text{every } n_i \text{ is prime} \end{aligned}
+```
+
 ```lean
 /-- In plain words: The certificate for an evenly spaced run going down from a top term below the
 bound squared.
@@ -160,6 +208,15 @@ The certificate for any pattern of offsets from a start: every member that survi
 
 Certifying an offset pattern.
 
+**In mathematical notation:**
+
+Let $`T`$ be a pattern (a finite set of offsets) with $`2 \le n + t \le X`$ for every $`t \in T`$, and $`X < L^2`$. Then
+
+
+```math
+\begin{aligned} & q \nmid n + t \ \text{ for all } t \in T,\ q < L \text{ with } q < n + t \\ &\qquad \Longrightarrow \ \text{every } n + t \text{ is prime} \end{aligned}
+```
+
 ```lean
 /-- In plain words: The certificate for any pattern of offsets from a start: every member that
 survives the wheels below the bound, and is below the bound squared, is prime.
@@ -187,6 +244,15 @@ A prime wheel that does not divide the spacing divides some term of any evenly s
 
 A prime wheel not dividing the spacing divides a term of any run as long as the wheel.
 
+**In mathematical notation:**
+
+For a prime $`q \nmid d`$ with $`q \le k`$:
+
+
+```math
+q \mid a + id \ \text{ for some } 0 \le i < k
+```
+
 ```lean
 /-- In plain words: A prime wheel that does not divide the spacing divides some term of any evenly
 spaced run at least as long as the wheel.
@@ -207,6 +273,15 @@ def ap_hits_wheel : Prop :=
 An evenly spaced run of primes that starts above such a wheel must be shorter than the wheel.
 
 An all-prime run starting above such a wheel is shorter than the wheel.
+
+**In mathematical notation:**
+
+For a prime $`q \nmid d`$ with $`q < a`$:
+
+
+```math
+a + id \text{ prime for all } 0 \le i < k \ \Longrightarrow \ k < q
+```
 
 ```lean
 /-- In plain words: An evenly spaced run of primes that starts above such a wheel must be shorter
@@ -230,6 +305,15 @@ If an evenly spaced run of primes starts above its own length, every prime up to
 
 An all-prime run starting above its length has every prime up to its length dividing the spacing.
 
+**In mathematical notation:**
+
+If $`k < a`$ and $`a + id`$ is prime for all $`0 \le i < k`$, then
+
+
+```math
+p \mid d \ \text{ for every prime } p \le k
+```
+
 ```lean
 /-- In plain words: If an evenly spaced run of primes starts above its own length, every prime up to
 that length divides the spacing.
@@ -252,6 +336,15 @@ def ap_prime_run_forces_divisibility : Prop :=
 Between a cut-off and just below its square, a number is prime exactly when no wheel below the cut-off divides it.
 
 From a cutoff to just below its square, prime means no wheel below the cutoff divides it.
+
+**In mathematical notation:**
+
+For $`L \le n < L^2`$:
+
+
+```math
+n \text{ is prime} \iff q \nmid n \ \text{ for all primes } q < L
+```
 
 ```lean
 /-- In plain words: Between a cut-off and just below its square, a number is prime exactly when no
@@ -279,6 +372,15 @@ In the same window, a pair n, n + 2 are both prime exactly when no wheel below t
 
 The two-way window for twin pairs.
 
+**In mathematical notation:**
+
+For $`L \le n`$ and $`n + 2 < L^2`$:
+
+
+```math
+\begin{aligned} &n \text{ and } n+2 \text{ are both prime} \\ &\quad \iff q \nmid n \text{ and } q \nmid n+2 \ \text{ for all primes } q < L \end{aligned}
+```
+
 ```lean
 /-- In plain words: In the same window, a pair n, n + 2 are both prime exactly when no wheel below
 the cut-off divides either one.
@@ -305,6 +407,15 @@ A prime wheel that does not divide the step divides some term of any evenly spac
 
 The wheel obstruction for backward runs.
 
+**In mathematical notation:**
+
+Let $`a`$ be the top term, $`d`$ the step and $`k`$ the count, with $`(k-1)d \le a`$. For a prime $`q \nmid d`$ with $`q \le k`$:
+
+
+```math
+q \mid a - id \ \text{ for some } 0 \le i < k
+```
+
 ```lean
 /-- In plain words: A prime wheel that does not divide the step divides some term of any evenly
 spaced run going down, at least as long as the wheel.
@@ -326,6 +437,15 @@ An evenly spaced run of primes going down, whose bottom term is above such a whe
 
 The run-length bound for backward runs.
 
+**In mathematical notation:**
+
+Let $`a`$ be the top term, $`d`$ the step and $`k`$ the count. For a prime $`q \nmid d`$ smaller than the last term $`a - (k-1)d`$:
+
+
+```math
+a - id \text{ prime for all } 0 \le i < k \ \Longrightarrow \ k < q
+```
+
 ```lean
 /-- In plain words: An evenly spaced run of primes going down, whose bottom term is above such a
 wheel, is shorter than the wheel.
@@ -346,6 +466,15 @@ def backward_ap_prime_run_length_lt_of_above : Prop :=
 If an evenly spaced run of primes going down has its bottom term above its length, every prime up to that length divides the step (Lagrange-Waring for backward runs).
 
 The Lagrange-Waring condition for backward runs.
+
+**In mathematical notation:**
+
+Let $`a`$ be the top term, $`d`$ the step and $`k`$ the count, with $`k < a - (k-1)d`$. If $`a - id`$ is prime for all $`0 \le i < k`$, then
+
+
+```math
+p \mid d \ \text{ for every prime } p \le k
+```
 
 ```lean
 /-- In plain words: If an evenly spaced run of primes going down has its bottom term above its

@@ -23,12 +23,26 @@ node:
     formula (mean_square_gap, their Theorem 3(i)) needs integration of sawtooth products and stays
     planned.
   key_step: "Meissel's identity (the new count is the old count minus the old count at n/p) turns the new gap at n into the old gap at n minus the old gap near n/p; comparing with the first old survivor past n/p (or the last one before it) bounds each side by 2D − 1/p."
+  notation: |
+    $W$ is a finite set of primes (the wheels), $|W|$ is how many there are, and $M = \prod_{q \in W} q$ is the cycle length.
+
+    $\Phi_W(x) = \#\{\,1 \le n \le x : q \nmid n \text{ for all } q \in W\,\}$ counts the survivors up to $x$.
+
+    $\rho_W = \Phi_W(M) / M$ is the share of the cycle that survives.
+
+    $D$ is a **gap bound** for $W$ when, for every $n \ge 0$,
+
+    $$\begin{aligned} \Phi_W(n) - n\,\rho_W &\le D \\ \Phi_W(n) - (n+1)\,\rho_W &\ge -D \end{aligned}$$
   improves: "Turns UniformSubdivision's one-wheel-removed count into a bound on how far the survivor count can stray from its share as wheels are added."
 conclusions:
 - id: largest_gap_add_wheel
   declaration: RNS.LargestGap.largest_gap_add_wheel
   summary: "If the gap between the survivor count of some prime wheels and its share stays within a bound, then with one more prime wheel it stays within twice the bound minus one over the new prime."
   plain: "If, for some set of prime wheels, the survivor count up to every point stays within D of its proportional share, then after adding one more prime wheel p it stays within 2D − 1/p."
+  math: |
+    For a prime $p \notin W$:
+
+    $$\begin{aligned} & D \text{ is a gap bound for } W \\ &\quad \Longrightarrow \ 2D - \tfrac1p \ \text{ is one for } W \cup \{p\} \end{aligned}$$
   imports:
   - UniformSubdivision.v1.frozen_wheels_repeat
   - UniformSubdivision.v1.one_wheel_removed

@@ -26,6 +26,10 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 - [`GapTracks`](GapTracks.md) — which gaps each column allows
 - [`DirichletColumns`](DirichletColumns.md) — the same two progressions modulo 6: each column holds infinitely many primes, the lower-bound side of this node's upper bound
 
+## Notation
+
+$`r`$ is a remainder mod $`6`$: $`r = 1`$ is the $`6n+1`$ column and $`r = 5`$ is the $`6n-1`$ column.
+
 ## Claims
 
 <a id="column_window_le_all"></a>
@@ -34,6 +38,15 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 In any window, one column holds no more primes than the whole window does.
 
 The primes of one column in a window are at most all the primes of the window.
+
+**In mathematical notation:**
+
+For all real $`a, b`$:
+
+
+```math
+\begin{aligned} &\#\{\text{primes } p \equiv r \!\!\pmod 6 : a \le p \le b\} \\ &\qquad \le \#\{\text{primes } p : a \le p \le b\} \end{aligned}
+```
 
 ```lean
 /-- In plain words: In any window, one column holds no more primes than the whole window does.
@@ -58,6 +71,15 @@ def column_window_le_all : Prop :=
 For any window length and any cut-off above 1, the primes of one column in the window number at most twice the length over the log of the cut-off, plus an error that depends only on the cut-off.
 
 The primes of one column in a window of length y number at most 2y / log z + 6z(1 + log z)^3.
+
+**In mathematical notation:**
+
+For all real $`x, y > 0`$ and $`z > 1`$:
+
+
+```math
+\begin{aligned} &\#\{\text{primes } p \equiv r \!\!\pmod 6 : x \le p \le x + y\} \\ &\qquad \le \frac{2y}{\log z} + 6z\,(1 + \log z)^3 \end{aligned}
+```
 
 ```lean
 /-- In plain words: For any window length and any cut-off above 1, the primes of one column in the

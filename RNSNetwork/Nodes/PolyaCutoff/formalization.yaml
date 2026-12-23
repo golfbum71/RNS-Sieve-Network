@@ -11,6 +11,16 @@ node:
   title: sifting to Polya's cutoff gives the Hardy-Littlewood constant exactly
   description: "If the wheels run only up to the power one over e to Euler's constant (about 0.56) of the range, the share of the cycle surviving an admissible pattern, times the logarithm of the range to the number of offsets, tends to the pattern's Hardy-Littlewood constant. So the conjectured constant comes out of the wheels alone, with no correction. For a single offset this matches the prime number theorem, in contrast to CeilingOvershoot, where wheels up to the square root overshoot by twice e to minus Euler's constant. Pólya's observation, made rigorous by Banks, Ford and Tao. As proved: matches the plan, for every nonempty admissible pattern, with the wheels up to the integer part of x to the power e to minus Euler's constant; joined to the PNT+ outside claim for Mertens' third theorem in Assemble."
   key_step: "ShareAsymptotics gives the share times (log of the cut-off) to the number of offsets tending to the constant times e^(γ·k); with the cut-off at x^c, log of the cut-off is c times log x, and the choice c = e^(−γ) cancels the extra factor."
+  notation: |
+    $T$ is a pattern: any finite set of whole numbers $t \ge 0$ (the offsets).
+
+    $T$ is **admissible** when, on the wheel of every prime $p$, its offsets leave at least one position uncovered.
+
+    $\rho_T(z)$ is the share of the cycle of all primes $q \le z$ that survives $T$. With $M = \prod_{q \le z} q$:
+
+    $$\rho_T(z) = \frac1M\,\#\{\,n \bmod M : q \nmid n+t \text{ for all } q \le z,\ t \in T\,\}$$
+
+    $\gamma$ is Euler's constant, so $e^{-\gamma} = 0.5614\ldots$, and $\mathfrak{S}(T)$ is the Hardy–Littlewood constant of $T$.
   improves: ShareAsymptotics leaves a factor e to minus Euler's constant per offset; at this cutoff it
     disappears.
 conclusions:
@@ -18,6 +28,10 @@ conclusions:
   declaration: RNS.PolyaCutoff.polya_cutoff_share
   summary: "With the wheels up to x to the power e to minus Euler's constant, the survivor share of an admissible pattern times (log x) to the number of offsets tends to its Hardy-Littlewood constant."
   plain: "If you sieve an admissible pattern with all primes up to x raised to the power e to the minus Euler's constant (about x^0.56), then the share of survivors times (log x) to the number of offsets tends to the pattern's Hardy-Littlewood constant exactly."
+  math: |
+    For every admissible $T$ with $k = |T| \ge 1$ offsets:
+
+    $$\lim_{x \to \infty} \rho_T\bigl(x^{e^{-\gamma}}\bigr)\, (\log x)^k = \mathfrak{S}(T)$$
   imports:
   - ShareAsymptotics.v1.pattern_share_asymptotic
   imports_status: identified

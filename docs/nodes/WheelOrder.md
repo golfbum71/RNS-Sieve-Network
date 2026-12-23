@@ -16,6 +16,10 @@ Published work this node rests on or relates to; each entry says how.
 
 - [Wheel factorization (Wikipedia)](https://en.wikipedia.org/wiki/Wheel_factorization) — the computing method of skipping blocked positions; this node's first-blocking count is the network's own form of it, and the digit-distance claims are original here
 
+## Notation
+
+$`g(n, b)`$ is the smallest step $`g`$ from $`1`$ to $`10`$ with $`n + g \equiv b \pmod{10}`$: the distance up to the next number ending in $`b`$.
+
 ## Claims
 
 <a id="wheel_marginal_new_formula"></a>
@@ -24,6 +28,15 @@ Published work this node rests on or relates to; each entry says how.
 When the wheels arrive one at a time, the number of positions a wheel blocks for the first time (not already blocked by earlier wheels) is the number of positions the earlier wheels left open, times the sizes of the wheels that come after it.
 
 The positions a wheel blocks first equal the open positions of the earlier wheels times the sizes of the later ones.
+
+**In mathematical notation:**
+
+Let $`q_1, \dots, q_r`$ be different primes (the wheels before), $`p`$ a prime not among them, and $`a_1, \dots, a_s`$ any whole numbers (the wheels after). With $`N = q_1 \cdots q_r \cdot p \cdot a_1 \cdots a_s`$:
+
+
+```math
+\begin{aligned} &\#\{\,0 \le x < N : p \mid x \text{ and no } q_i \text{ divides } x\,\} \\[4pt] &\qquad = \prod_{i=1}^{r} (q_i - 1) \cdot \prod_{j=1}^{s} a_j \end{aligned}
+```
 
 ```lean
 /-- In plain words: When the wheels arrive one at a time, the number of positions a wheel blocks for
@@ -54,6 +67,15 @@ Every prime bigger than 5 ends in 1, 3, 7 or 9.
 
 Every prime above 5 ends in 1, 3, 7 or 9.
 
+**In mathematical notation:**
+
+For every prime $`p > 5`$:
+
+
+```math
+p \bmod 10 \in \{1, 3, 7, 9\}
+```
+
 ```lean
 /-- In plain words: Every prime bigger than 5 ends in 1, 3, 7 or 9.
 
@@ -76,6 +98,15 @@ def prime_gt_five_digit_ok : Prop :=
 From any position in the 6n ± 1 columns, the next number ending in a chosen digit (1, 3, 7 or 9) that is also in a column is either the plain digit distance away or 10 more.
 
 From any 6n+-1 position, the next number with a chosen last digit is the raw digit distance away, or 10 more.
+
+**In mathematical notation:**
+
+If $`n \equiv \pm 1 \pmod 6`$ and $`b \in \{1, 3, 7, 9\}`$, then with $`g = g(n, b)`$:
+
+
+```math
+\begin{aligned} & n + g \equiv \pm 1 \pmod 6 \\ \text{or}\quad & n + g + 10 \equiv \pm 1 \pmod 6 \end{aligned}
+```
 
 ```lean
 /-- In plain words: From any position in the 6n ± 1 columns, the next number ending in a chosen

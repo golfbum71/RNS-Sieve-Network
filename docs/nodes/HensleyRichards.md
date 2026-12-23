@@ -24,6 +24,23 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 - [`HardyLittlewood`](HardyLittlewood.md) — states Conjecture A for one pattern at a time; this node shows the full Conjecture A clashes with Conjecture B
 - [`Admissibility`](Admissibility.md) — defines the admissible patterns whose dense packing causes the clash
 
+## Notation
+
+$`T`$ is a pattern: any finite set of whole numbers $`t \ge 0`$ (the offsets).
+
+$`T`$ is **admissible** when, on the wheel of every prime $`p`$, its offsets leave at least one position uncovered.
+
+$`\pi(x)`$ is the number of primes up to $`x`$.
+
+**Conjecture A:** for every nonempty admissible $`T`$, infinitely many $`n`$ make $`n + t`$ prime for all $`t \in T`$.
+
+**Conjecture B:** for all whole numbers $`x, y \ge 2`$,
+
+
+```math
+\pi(x + y) \le \pi(x) + \pi(y)
+```
+
 ## Claims
 
 <a id="hl_a_and_b_incompatible"></a>
@@ -32,6 +49,18 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 If you can find an admissible pattern that fits inside a window of some length and has more members than there are primes up to that length, then Hardy and Littlewood's two conjectures cannot both be true.
 
 Given a dense enough admissible pattern, Hardy-Littlewood Conjectures A and B cannot both hold.
+
+**In mathematical notation:**
+
+Suppose there is a nonempty admissible $`T`$ with every offset below some $`y \ge 2`$, and more offsets than there are primes up to $`y`$:
+
+
+```math
+|T| > \pi(y)
+```
+
+
+Then conjectures A and B are not both true.
 
 ```lean
 /-- In plain words: If you can find an admissible pattern that fits inside a window of some length

@@ -14,12 +14,26 @@ node:
     denominator, are minus a signed sum of remainders, one for each choice of wheels; so an even
     split is exactly the vanishing of that sum. The identity behind Germain's criterion.
   key_step: "survives_expand: \"survives every wheel\" as 1 or 0 is the product over the wheels of (1 − divides), and multiplying that product out gives the alternating sum over choices of wheels (inclusion-exclusion)."
+  notation: |
+    $W$ is a finite set of primes (the wheels), $|W|$ is how many there are, and $M = \prod_{q \in W} q$ is the cycle length.
+
+    $\Phi_W(x) = \#\{\,1 \le n \le x : q \nmid n \text{ for all } q \in W\,\}$ counts the survivors up to $x$.
+
+    $\Phi^{r}_W(x)$ counts only the survivors that leave remainder $r$ on division by $6$ (one column).
+
+    $\mu$ is the Möbius function: $\mu(d) = (-1)^j$ when $d$ is a product of $j$ different primes. The alternating sum of remainders is
+
+    $$R_{W,k}(a) = \sum_{d \mid M} \mu(d) \left(\frac{aM}{d} \bmod k\right)$$
 conclusions:
 - id: legendre_count
   declaration: RNS.Sawtooth.legendre_count
   summary: The survivors up to a bound are the signed sum, over choices of wheels, of the bound divided
     by the product of the chosen wheels (rounded down).
   plain: "The number of survivors up to any bound equals an alternating sum: take every choice of wheels, divide the bound by the product of the chosen wheels (rounding down), and add or subtract according to how many wheels were chosen."
+  math: |
+    For every $x \ge 0$:
+
+    $$\Phi_W(x) = \sum_{d \mid M} \mu(d) \left\lfloor \frac{x}{d} \right\rfloor$$
   imports: []
   imports_status: none
   justifications:
@@ -36,6 +50,10 @@ conclusions:
     denominator, are minus the signed sum of remainders of the numerator times the product of the
     wheels not chosen.
   plain: "At any fraction of the cycle, how far the survivor count is from its fair share is given exactly by an alternating sum of remainders, one for each choice of wheels."
+  math: |
+    For $k \ge 1$ and $a \ge 0$:
+
+    $$k\,\Phi_W\!\left(\left\lfloor \frac{aM}{k} \right\rfloor\right) - a\,\Phi_W(M) = -R_{W,k}(a)$$
   imports: []
   imports_status: none
   justifications:
@@ -51,6 +69,10 @@ conclusions:
   summary: The split at a given fraction of the cycle is even exactly when the signed sum of remainders
     is zero.
   plain: "The survivors split perfectly evenly at a given fraction of the cycle exactly when that alternating sum of remainders is zero."
+  math: |
+    For $k \ge 1$ and $a \ge 0$:
+
+    $$\begin{aligned} & k\,\Phi_W\!\left(\left\lfloor \frac{aM}{k} \right\rfloor\right) = a\,\Phi_W(M) \\ &\quad \iff R_{W,k}(a) = 0 \end{aligned}$$
   imports: []
   imports_status: none
   justifications:
@@ -67,6 +89,10 @@ conclusions:
     choices of the other wheels, of the multipliers up to the bound over their product that put the
     product's multiple in that column.
   plain: "With the wheels 2 and 3 in use, the survivors in one column up to any bound are an alternating sum over choices of the other wheels, counting only the multiples that land in that column."
+  math: |
+    If $2, 3 \in W$, then for $r = 1$ or $5$ and every $x \ge 0$:
+
+    $$\begin{aligned} \Phi^{r}_W(x) = \sum_{d \mid M/6} \mu(d) \cdot \#\{\,& 1 \le m \le \lfloor x/d \rfloor : \\ & dm \equiv r \!\!\pmod 6\,\} \end{aligned}$$
   imports: []
   imports_status: none
   justifications:

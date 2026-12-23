@@ -19,6 +19,10 @@ conclusions:
     declaration: RNS.SquareRootShield.square_root_shield
     summary: "Below a ceiling, a number is prime exactly when no smaller prime at or below the square root of the ceiling divides it."
     plain: "Up to any ceiling you pick, a number is prime exactly when none of the primes up to the square root of the ceiling divides it (other than the number itself)."
+    math: |
+      For all whole numbers $2 \le x \le X$:
+
+      $$\begin{aligned} &x \text{ is prime} \iff \text{ no prime } p < x \\ &\quad \text{with } p \le \lfloor \sqrt{X} \rfloor \text{ divides } x \end{aligned}$$
     imports: []           # rests on no other node
     imports_status: none  # basis: Mathlib's Nat.prime_def_le_sqrt
     justifications:

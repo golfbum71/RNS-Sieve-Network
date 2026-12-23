@@ -28,6 +28,10 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 - [`SophieGermainWheel`](SophieGermainWheel.md) — the Euler–Lagrange block is a statement about Sophie Germain pairs p, 2p + 1
 - [`Infinitude`](Infinitude.md) — Goldbach's coprimality of Fermat numbers is a second proof that primes are infinite
 
+## Notation
+
+$`F_j = 2^{2^j} + 1`$ is the $`j`$-th Fermat number, for $`j \ge 0`$.
+
 ## Claims
 
 <a id="fermat_column"></a>
@@ -36,6 +40,15 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 Every Fermat number from the second one on (5, 17, 257, ...) sits one below a multiple of 6.
 
 From j = 1 on, every Fermat number leaves 5 on division by 6 (the 6n - 1 column).
+
+**In mathematical notation:**
+
+For every $`j \ge 1`$:
+
+
+```math
+F_j \equiv 5 \pmod 6
+```
 
 ```lean
 /-- In plain words: Every Fermat number from the second one on (5, 17, 257, ...) sits one below a
@@ -57,6 +70,15 @@ def fermat_column : Prop :=
 If one Fermat number sits at position n of the 6n − 1 column, the next Fermat number sits at position 6n² − 4n + 1.
 
 If a Fermat number is 6n - 1, the next one is 6(6n² - 4n + 1) - 1.
+
+**In mathematical notation:**
+
+For $`j \ge 0`$ and an integer $`n`$:
+
+
+```math
+\begin{aligned} & 2^{2^j} + 2 = 6n \\ &\quad \Longrightarrow \ 2^{2^{j+1}} + 2 = 6\,(6n^2 - 4n + 1) \end{aligned}
+```
 
 ```lean
 /-- In plain words: If one Fermat number sits at position n of the 6n − 1 column, the next Fermat
@@ -80,6 +102,15 @@ Two to any odd power, minus 1, sits one above a multiple of 6.
 
 For every odd exponent, 2^(2k+1) - 1 leaves 1 on division by 6 (the 6n + 1 column).
 
+**In mathematical notation:**
+
+For every $`k \ge 0`$:
+
+
+```math
+2^{2k+1} - 1 \equiv 1 \pmod 6
+```
+
 ```lean
 /-- In plain words: Two to any odd power, minus 1, sits one above a multiple of 6.
 
@@ -99,6 +130,15 @@ def mersenne_column : Prop :=
 If 2^(2k+1) − 1 sits at position n of the 6n + 1 column, then 2^(2k+3) − 1 sits at position 4n + 1.
 
 If 2^(2k+1) - 1 is 6n + 1, then 2^(2k+3) - 1 is 6(4n + 1) + 1.
+
+**In mathematical notation:**
+
+For all $`k, n \ge 0`$:
+
+
+```math
+\begin{aligned} & 2^{2k+1} = 6n + 2 \\ &\quad \Longrightarrow \ 2^{2k+3} = 6\,(4n+1) + 2 \end{aligned}
+```
 
 ```lean
 /-- In plain words: If 2^(2k+1) − 1 sits at position n of the 6n + 1 column, then 2^(2k+3) − 1 sits
@@ -120,6 +160,15 @@ def mersenne_index_step : Prop :=
 A prime wheel can divide at most one Fermat number, because different Fermat numbers share no factor (Goldbach).
 
 A wheel blocks at most one Fermat number (Goldbach: distinct Fermat numbers share no factor).
+
+**In mathematical notation:**
+
+For every prime $`q`$:
+
+
+```math
+q \mid F_i \ \text{ and } \ q \mid F_j \ \Longrightarrow \ i = j
+```
 
 ```lean
 /-- In plain words: A prime wheel can divide at most one Fermat number, because different Fermat
@@ -143,6 +192,15 @@ A prime wheel can divide at most one Mersenne number 2^p − 1 with p prime.
 
 A wheel blocks at most one Mersenne number with a prime exponent.
 
+**In mathematical notation:**
+
+For primes $`q, p, p'`$:
+
+
+```math
+q \mid 2^p - 1 \ \text{ and } \ q \mid 2^{p'} - 1 \ \Longrightarrow \ p = p'
+```
+
 ```lean
 /-- In plain words: A prime wheel can divide at most one Mersenne number 2^p − 1 with p prime.
 
@@ -163,6 +221,15 @@ def mersenne_one_wheel : Prop :=
 Any prime dividing the j-th Fermat number (j at least 2) is one more than a multiple of 2^(j+2) (Euler, sharpened by Lucas).
 
 A wheel blocking the j-th Fermat number, j at least 2, is k·2^(j+2) + 1 (Euler, sharpened by Lucas).
+
+**In mathematical notation:**
+
+For $`j > 1`$ and a prime $`q \mid F_j`$:
+
+
+```math
+q = k \cdot 2^{j+2} + 1 \ \text{ for some } k
+```
 
 ```lean
 /-- In plain words: Any prime dividing the j-th Fermat number (j at least 2) is one more than a
@@ -186,6 +253,15 @@ For an odd prime p, any prime dividing 2^p − 1 is one more than a multiple of 
 
 For an odd prime p, a wheel blocking 2^p - 1 leaves 1 on division by 2p (Fermat).
 
+**In mathematical notation:**
+
+For primes $`p \ne 2`$ and $`q`$:
+
+
+```math
+q \mid 2^p - 1 \ \Longrightarrow \ q \equiv 1 \pmod{2p}
+```
+
 ```lean
 /-- In plain words: For an odd prime p, any prime dividing 2^p − 1 is one more than a multiple of 2p
 (Fermat).
@@ -206,6 +282,15 @@ def mersenne_wheel_form : Prop :=
 If p is a prime one below a multiple of 4 and 2p + 1 is also prime, then 2p + 1 divides 2^p − 1 (Euler 1750, Lagrange 1775).
 
 If p leaves 3 on division by 4 and 2p + 1 is prime, wheel 2p + 1 blocks 2^p - 1 (Euler 1750, Lagrange 1775).
+
+**In mathematical notation:**
+
+For a prime $`p \equiv 3 \pmod 4`$ with $`2p+1`$ prime:
+
+
+```math
+2p + 1 \mid 2^p - 1
+```
 
 ```lean
 /-- In plain words: If p is a prime one below a multiple of 4 and 2p + 1 is also prime, then 2p + 1

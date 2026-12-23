@@ -26,6 +26,22 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 - [`CeilingOvershoot`](CeilingOvershoot.md) — the same share with the wheels up to the square root, where it overshoots by about 12%
 - [`HardyLittlewood`](HardyLittlewood.md) — the constant the cutoff recovers
 
+## Notation
+
+$`T`$ is a pattern: any finite set of whole numbers $`t \ge 0`$ (the offsets).
+
+$`T`$ is **admissible** when, on the wheel of every prime $`p`$, its offsets leave at least one position uncovered.
+
+$`\rho_T(z)`$ is the share of the cycle of all primes $`q \le z`$ that survives $`T`$. With $`M = \prod_{q \le z} q`$:
+
+
+```math
+\rho_T(z) = \frac1M\,\#\{\,n \bmod M : q \nmid n+t \text{ for all } q \le z,\ t \in T\,\}
+```
+
+
+$`\gamma`$ is Euler's constant, so $`e^{-\gamma} = 0.5614\ldots`$, and $`\mathfrak{S}(T)`$ is the Hardy–Littlewood constant of $`T`$.
+
 ## Claims
 
 <a id="polya_cutoff_share"></a>
@@ -34,6 +50,15 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 If you sieve an admissible pattern with all primes up to x raised to the power e to the minus Euler's constant (about x^0.56), then the share of survivors times (log x) to the number of offsets tends to the pattern's Hardy-Littlewood constant exactly.
 
 With the wheels up to x to the power e to minus Euler's constant, the survivor share of an admissible pattern times (log x) to the number of offsets tends to its Hardy-Littlewood constant.
+
+**In mathematical notation:**
+
+For every admissible $`T`$ with $`k = |T| \ge 1`$ offsets:
+
+
+```math
+\lim_{x \to \infty} \rho_T\bigl(x^{e^{-\gamma}}\bigr)\, (\log x)^k = \mathfrak{S}(T)
+```
 
 ```lean
 /-- In plain words: If you sieve an admissible pattern with all primes up to x raised to the power e

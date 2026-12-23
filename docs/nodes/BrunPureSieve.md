@@ -27,6 +27,27 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 - [`TuranCycle`](TuranCycle.md) — the other elementary sieve bound on the same positions
 - [`BrunTwinSum`](BrunTwinSum.md) — Brun's theorem, the first application of his sieve (cited)
 
+## Notation
+
+$`W`$ is a finite set of primes (the wheels), $`|W|`$ is how many there are, and $`M = \prod_{q \in W} q`$ is the cycle length.
+
+$`\Phi_W(x) = \#\{\,1 \le n \le x : q \nmid n \text{ for all } q \in W\,\}`$ counts the survivors up to $`x`$.
+
+$`\mu`$ is the Möbius function, and $`\omega(d)`$ is how many primes divide $`d`$. The count cut off after $`t`$ wheels is
+
+
+```math
+\Sigma_W(N, t) = \sum_{\substack{d \mid M \\ \omega(d) \le t}} \mu(d) \left\lfloor \frac{N}{d} \right\rfloor
+```
+
+
+For a whole-number function $`g`$, the same two counts are
+
+
+```math
+\begin{aligned} \Phi^{g}_W(N) &= \#\{\,1 \le m \le N : q \nmid g(m) \text{ for all } q \in W\,\} \\ \Sigma^{g}_W(N, t) &= \sum_{\substack{d \mid M \\ \omega(d) \le t}} \mu(d) \cdot \#\{\,1 \le m \le N : d \mid g(m)\,\} \end{aligned}
+```
+
 ## Claims
 
 <a id="bonferroni_even"></a>
@@ -35,6 +56,15 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 If you run inclusion-exclusion over the wheels but stop after sets of an even size, you get at least the true number of survivors.
 
 Inclusion-exclusion stopped at an even number of wheels is at least the survivor count.
+
+**In mathematical notation:**
+
+For even $`t`$:
+
+
+```math
+\Phi_W(N) \le \Sigma_W(N, t)
+```
 
 ```lean
 /-- In plain words: If you run inclusion-exclusion over the wheels but stop after sets of an even
@@ -62,6 +92,15 @@ If you stop after sets of an odd size, you get at most the true number of surviv
 
 Inclusion-exclusion stopped at an odd number of wheels is at most the survivor count.
 
+**In mathematical notation:**
+
+For odd $`t`$:
+
+
+```math
+\Sigma_W(N, t) \le \Phi_W(N)
+```
+
 ```lean
 /-- In plain words: If you stop after sets of an odd size, you get at most the true number of
 survivors.
@@ -87,6 +126,15 @@ def bonferroni_odd : Prop :=
 If you keep every set of wheels, inclusion-exclusion gives the number of survivors exactly (Legendre).
 
 Inclusion-exclusion over all sets of wheels gives the survivor count exactly (Legendre).
+
+**In mathematical notation:**
+
+For $`t \ge |W|`$:
+
+
+```math
+\Phi_W(N) = \Sigma_W(N, t)
+```
 
 ```lean
 /-- In plain words: If you keep every set of wheels, inclusion-exclusion gives the number of
@@ -114,6 +162,15 @@ For any rule turning a position into a number, stopping inclusion-exclusion at a
 
 For any function of the position, inclusion-exclusion stopped at an even number of wheels is at least the number of positions where no wheel divides the function's value.
 
+**In mathematical notation:**
+
+For every $`g`$ and even $`t`$:
+
+
+```math
+\Phi^{g}_W(N) \le \Sigma^{g}_W(N, t)
+```
+
 ```lean
 /-- In plain words: For any rule turning a position into a number, stopping inclusion-exclusion at
 an even size gives at least the number of positions where no wheel divides that number.
@@ -140,6 +197,15 @@ For the same setup, stopping at an odd size gives at most that number of positio
 
 For any function of the position, inclusion-exclusion stopped at an odd number of wheels is at most that number.
 
+**In mathematical notation:**
+
+For every $`g`$ and odd $`t`$:
+
+
+```math
+\Sigma^{g}_W(N, t) \le \Phi^{g}_W(N)
+```
+
 ```lean
 /-- In plain words: For the same setup, stopping at an odd size gives at most that number of
 positions.
@@ -165,6 +231,15 @@ def bonferroni_odd_fn : Prop :=
 For the twin pattern (no wheel dividing n × (n + 2)), stopping inclusion-exclusion at an even size gives an upper bound on the twin survivors (Brun's upper bound).
 
 Brun's upper bound for the twin pattern - the positions n where no wheel divides n(n+2) are at most inclusion-exclusion stopped at an even number of wheels.
+
+**In mathematical notation:**
+
+For the twin function $`g(m) = m(m+2)`$ and even $`t`$:
+
+
+```math
+\Phi^{g}_W(N) \le \Sigma^{g}_W(N, t)
+```
 
 ```lean
 /-- In plain words: For the twin pattern (no wheel dividing n × (n + 2)), stopping inclusion-

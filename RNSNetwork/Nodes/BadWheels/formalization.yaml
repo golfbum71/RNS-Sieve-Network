@@ -12,11 +12,23 @@ node:
   title: which wheels block fewer positions for linear forms
   description: "For a pattern of linear forms whose two coefficients share no factor, a wheel blocks at most one position per form, and it blocks fewer exactly when it divides the bad product: the leading coefficients times the cross differences over ordered pairs of distinct forms. For the two columns 6n-1 and 6n+1 (forms 6n+5 and 6n+7) that product is -5184 = -2^6 3^4, so the wheels 2 and 3 are the only exceptions: the 6n±1 wheel is exactly the removal of the bad wheels. Ford, Theorem 2.5 (first part) and Lemma 7.7. As proved, differs from the plan: each form's two coefficients must share no factor (an added hypothesis); the bad product of the two columns is -5184, not 432 as first planned (the conclusion, wheels 2 and 3 only, is unchanged); and no claim of LinearForms is imported, only its encoding of a form as a pair of numbers, so the planned arrow from LinearForms is not drawn."
   key_step: "roots_subsingleton and root_transfer: a primitive form a·n + b has at most one root on a prime wheel (exactly one when the wheel does not divide a), and two forms can share a root only when the wheel divides their cross difference."
+  notation: |
+    $\mathcal{L}$ is a finite set of forms $an + b$ with whole numbers $a, b \ge 0$, and $|\mathcal{L}|$ is how many there are.
+
+    $\rho(p)$ is the number of $r$ with $0 \le r < p$ for which $p$ divides $ar + b$ for at least one form.
+
+    $$B = \prod_{an+b\, \in \mathcal{L}} a \ \cdot \prod_{an+b\, \ne\, a'n+b'} (ab' - a'b)$$
+
+    The second product runs over ordered pairs of different forms.
 conclusions:
 - id: blocked_le_card
   declaration: RNS.BadWheels.blocked_le_card
   summary: "For forms whose two coefficients share no factor, a prime wheel blocks at most one position per form."
   plain: "For a pattern of linear forms (each a·n + b with a and b sharing no factor), a prime wheel blocks at most one position per form."
+  math: |
+    If $\gcd(a, b) = 1$ for every form, then for every prime $p$:
+
+    $$\rho(p) \le |\mathcal{L}|$$
   imports: []
   imports_status: none
   justifications:
@@ -30,6 +42,10 @@ conclusions:
   declaration: RNS.BadWheels.blocked_eq_card_iff
   summary: "It blocks exactly one per form unless it divides the bad product (leading coefficients times cross differences)."
   plain: "A prime wheel blocks exactly one position per form unless it divides the pattern's bad product (the leading coefficients times all the cross differences a·b′ − a′·b)."
+  math: |
+    If $\gcd(a, b) = 1$ for every form, then for every prime $p$:
+
+    $$\rho(p) = |\mathcal{L}| \iff p \nmid B$$
   imports: []
   imports_status: none
   justifications:
@@ -43,6 +59,10 @@ conclusions:
   declaration: RNS.BadWheels.twin_columns_bad_wheels
   summary: "For the columns 6n-1 and 6n+1 (forms 6n+5 and 6n+7) the bad wheels are exactly 2 and 3."
   plain: "For the two columns 6n − 1 and 6n + 1 (written as the forms 6n + 5 and 6n + 7), the only wheels that block fewer than two positions are 2 and 3."
+  math: |
+    For the two forms $6n+5$ and $6n+7$ and every prime $p$:
+
+    $$\rho(p) < 2 \iff p = 2 \text{ or } p = 3$$
   imports: []
   imports_status: none
   justifications:
@@ -56,6 +76,10 @@ conclusions:
   declaration: RNS.BadWheels.divisors_pairwise_coprime
   summary: "Divisors of the forms at one position, each coprime to the bad product, are pairwise coprime (Ford Lemma 7.7)."
   plain: "If at one position you pick a divisor of each form, and each divisor shares no factor with the bad product, then any two of those divisors share no factor (Ford, Lemma 7.7)."
+  math: |
+    Fix $n$. For each form choose a divisor $d$ of its value $an + b$, with $\gcd(d, B) = 1$. Then for different forms
+
+    $$\gcd(d, d') = 1$$
   imports: []
   imports_status: none
   justifications:

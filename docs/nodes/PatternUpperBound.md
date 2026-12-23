@@ -28,6 +28,31 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 - [`LinearForms`](LinearForms.md) — the encoding of a form as a pair of numbers
 - [`GapConstant`](GapConstant.md) — the bad factor of a pair at gap h is its correction
 
+## Notation
+
+$`\mathcal{L}`$ is a set of $`k`$ forms $`am + b`$. It is **primitive** when every form has $`a \ge 1`$ and $`\gcd(a, b) = 1`$.
+
+$`F(m)`$ is the product of all the forms at $`m`$.
+
+$`\rho(p)`$ is the number of $`r`$ with $`0 \le r < p`$ and $`p \mid F(r)`$, and $`\rho(d) = \prod_{p \mid d} \rho(p)`$.
+
+$`Q_z`$ is the product of the primes $`p < z`$ with $`p > k`$ and $`\rho(p) > 0`$.
+
+$`\omega(d)`$ is how many primes divide $`d`$, and $`B`$ is the bad product of `BadWheels`:
+
+
+```math
+B = \prod_{am+b\, \in \mathcal{L}} a \ \cdot \prod_{am+b\, \ne\, a'm+b'} (ab' - a'b)
+```
+
+
+The Selberg sum and the bad factor, over primes $`p`$, are
+
+
+```math
+\begin{aligned} H(z, y) &= \sum_{\substack{l \mid Q_z \\ l^2 \le y}} \ \prod_{p \mid l} \frac{\rho(p)}{p - \rho(p)} \\ \beta &= \prod_{\substack{p \mid B \\ p > k}} \frac{p - \rho(p)}{p - k} \end{aligned}
+```
+
 ## Claims
 
 <a id="pattern_multiples_count"></a>
@@ -36,6 +61,15 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 For any set of prime wheels, the positions 1 to N where the product of the wheels divides the product of the forms number N times (the product of the blocked counts)/(the product of the wheels), give or take at most the product of the blocked counts.
 
 For any set of prime wheels, the positions 1 to N where their product divides the product of the forms number N times the product of their blocked counts over their product, off by at most that product of blocked counts.
+
+**In mathematical notation:**
+
+For $`d`$ a product of different primes and every $`N \ge 0`$:
+
+
+```math
+\left|\ \#\{\,1 \le m \le N : d \mid F(m)\,\} - N\,\frac{\rho(d)}{d}\ \right| \le \rho(d)
+```
 
 ```lean
 /-- In plain words: For any set of prime wheels, the positions 1 to N where the product of the
@@ -68,6 +102,15 @@ def pattern_multiples_count : Prop :=
 For a nonempty pattern of primitive forms and any level y ≥ 1, the positions 1 to N surviving every pattern wheel below the cut-off number at most N over Selberg's pattern sum, plus a sum over the divisors d of the wheel product up to y of (3k) to the number of prime factors of d, where k is the number of forms.
 
 For a nonempty pattern of primitive forms and any level at least 1, the survivors among the positions 1 to N number at most N over Selberg's pattern sum, plus, over the divisors d of the wheel product up to the level, 3k to the number of prime factors of d (k the number of forms).
+
+**In mathematical notation:**
+
+For primitive $`\mathcal{L}`$ with $`k \ge 1`$ forms, all $`N, z \ge 0`$ and real $`y \ge 1`$:
+
+
+```math
+\begin{aligned} &\#\{\,1 \le m \le N : \gcd(Q_z, F(m)) = 1\,\} \\ &\qquad \le \frac{N}{H(z, y)} + \sum_{\substack{d \mid Q_z \\ d \le y}} (3k)^{\omega(d)} \end{aligned}
+```
 
 ```lean
 /-- In plain words: For a nonempty pattern of primitive forms and any level y ≥ 1, the positions 1
@@ -108,6 +151,15 @@ For each number of forms k ≥ 1 there are a constant c > 0 and a starting level
 
 For every number of forms k at least 1 there are a constant c > 0 and a starting level, depending only on k, such that for every pattern of k primitive forms and every level from the start up to the square of the cut-off, c times log^k of the level is at most the bad factor times Selberg's pattern sum.
 
+**In mathematical notation:**
+
+For every $`k \ge 1`$ there are constants $`c > 0`$ and $`y_0 \ge 1`$ that work for every primitive $`\mathcal{L}`$ with $`k`$ forms. Whenever $`y_0 \le y < z^2`$:
+
+
+```math
+c\,(\log y)^k \le \beta \cdot H(z, y)
+```
+
 ```lean
 /-- In plain words: For each number of forms k ≥ 1 there are a constant c > 0 and a starting level,
 depending only on k, such that for every pattern of k primitive forms and every level y from
@@ -142,6 +194,15 @@ def pattern_selberg_sum_lower : Prop :=
 For each number of forms k ≥ 1 there are a constant and a starting point, depending only on k, such that for every pattern of k primitive forms, the positions up to N where every form is prime number at most the constant × the bad factor × N/(log N)^k.
 
 For every number of forms k at least 1 there are a constant and a start, depending only on k, such that for every pattern of k primitive forms the positions up to N where every form is prime number at most the constant times the bad factor times N / log^k N.
+
+**In mathematical notation:**
+
+For every $`k \ge 1`$ there are constants $`C`$ and $`N_0`$ that work for every primitive $`\mathcal{L}`$ with $`k`$ forms. For $`N \ge N_0`$:
+
+
+```math
+\begin{aligned} &\#\{\,1 \le n \le N : \text{every form is prime at } n\,\} \\ &\qquad \le C\, \beta\, \frac{N}{(\log N)^k} \end{aligned}
+```
 
 ```lean
 /-- In plain words: For each number of forms k ≥ 1 there are a constant and a starting point,

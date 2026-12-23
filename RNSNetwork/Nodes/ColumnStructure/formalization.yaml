@@ -15,12 +15,18 @@ node:
     column at exactly one position per cycle; every number in the 6n-1 column
     has a prime factor from that same column.
   key_step: "minus_factor_aux: if all prime factors of a 6n−1 number were 6n+1 primes, their product would leave remainder 1 on division by 6, not 5."
+  notation: |
+    The two columns are numbered from position $n = 0$: the $6n-1$ column is written $6n+5$ (5, 11, 17, …), and the $6n+1$ column is 1, 7, 13, ….
 
 conclusions:
   - id: columns_multiply
     declaration: RNS.ColumnStructure.columns_multiply
     summary: "How the 6n-1 and 6n+1 columns multiply into each other."
     plain: "Multiplying two numbers from the 6n−1 column gives a 6n+1 number; mixing the columns gives a 6n−1 number; two 6n+1 numbers give a 6n+1 number."
+    math: |
+      For all $a, b \ge 0$, each product lands in the column shown:
+
+      $$\begin{aligned} (6a+5)(6b+5) &\equiv 1 \pmod 6 \\ (6a+5)(6b+1) &\equiv 5 \pmod 6 \\ (6a+1)(6b+5) &\equiv 5 \pmod 6 \\ (6a+1)(6b+1) &\equiv 1 \pmod 6 \end{aligned}$$
     imports: []
     imports_status: none
     justifications:
@@ -36,6 +42,10 @@ conclusions:
     declaration: RNS.ColumnStructure.col_minus_periodicity
     summary: "Each prime other than 2 and 3 divides the 6n-1 column at exactly one position per cycle."
     plain: "Each prime other than 2 and 3 divides the 6n−1 column at exactly one position in every stretch of that prime's length."
+    math: |
+      For every prime $p \ne 2, 3$ there is one position $r$ with $0 \le r < p$ such that, for every $n \ge 0$:
+
+      $$p \mid 6n+5 \iff n \equiv r \pmod p$$
     imports: []
     imports_status: none
     justifications:
@@ -51,6 +61,10 @@ conclusions:
     declaration: RNS.ColumnStructure.col_minus_has_minus_prime_factor
     summary: "Every 6n-1 number has a 6n-1 prime factor."
     plain: "Every number in the 6n−1 column has at least one prime factor that is itself in the 6n−1 column."
+    math: |
+      For every $n \ge 0$ there is a prime $p$ with
+
+      $$p \mid 6n+5 \ \text{ and } \ p \equiv 5 \pmod 6$$
     imports: 
       - Wheel6.v1.prime_gt_three_is_candidate
     imports_status: identified
@@ -69,6 +83,10 @@ conclusions:
     declaration: RNS.ColumnStructure.col_minus_composite_has_proper_minus_factor
     summary: "A composite 6n-1 number has a smaller 6n-1 prime factor."
     plain: "A composite number in the 6n−1 column has a smaller prime factor in the 6n−1 column."
+    math: |
+      If $6n+5$ is not prime, there is a prime $p < 6n+5$ with
+
+      $$p \mid 6n+5 \ \text{ and } \ p \equiv 5 \pmod 6$$
     imports: 
       - Wheel6.v1.prime_gt_three_is_candidate
     imports_status: identified

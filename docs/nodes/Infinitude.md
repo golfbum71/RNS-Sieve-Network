@@ -32,6 +32,12 @@ However big a number you pick, there is a prime at least that big (Euclid: multi
 
 Above every bound there is a prime (Euclid, via the combined cycle plus one).
 
+**In mathematical notation:**
+
+```math
+\text{for every } N \text{ there is a prime } p \ge N
+```
+
 ```lean
 /-- In plain words: However big a number you pick, there is a prime at least that big (Euclid:
 multiply all the wheels below it and add one).
@@ -53,6 +59,12 @@ def euclid_primes_unbounded : Prop :=
 No number has all the primes below it; if it did, there would not be enough ways to build the numbers up to a big enough ceiling.
 
 No bound has all primes below it (square-free counting).
+
+**In mathematical notation:**
+
+```math
+\text{there is no } N \text{ with } p < N \text{ for every prime } p
+```
 
 ```lean
 /-- In plain words: No number has all the primes below it; if it did, there would not be enough ways

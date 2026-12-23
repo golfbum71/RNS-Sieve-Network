@@ -12,11 +12,23 @@ node:
   title: rotating every wheel at random
   description: "Turn each wheel to a position chosen uniformly at random, independently. The chance that every member of a given finite set of positions survives equals the product over the wheels of one minus the number of distinct positions the set occupies on that wheel over the wheel size: exactly the pattern's survivor share. By the Chinese Remainder Theorem each choice of rotations is a shift of the whole cycle, so this is a count of shifts. The random-sieve model of Banks, Ford and Tao and the starting point of the large-gap construction (Ford Lemma 8.4). As proved: matches the plan; the survival share is stated for the wheels below the limit, as the share of the cycle surviving the pattern."
   key_step: "The survivor count multiplies over the wheels (SurvivorCount), so dividing by the cycle length, which also multiplies, gives a product of per-wheel shares."
+  notation: |
+    $L$ is the limit, and $q$ runs over the primes below $L$ (the wheels).
+
+    $M = \prod_{q < L} q$ is the length of the combined cycle.
+
+    $T$ is a pattern: any finite set of whole numbers $t \ge 0$ (the offsets).
+
+    $w_T(p) = \#\{\,t \bmod p : t \in T\,\}$ is the number of positions $T$ covers on the wheel of size $p$.
 conclusions:
 - id: rotation_is_shift
   declaration: RNS.RandomRotation.rotation_is_shift
   summary: "Every choice of one position per active wheel is exactly one position of the combined cycle."
   plain: "Picking one position on each wheel up to the limit, in any way you like, always picks out exactly one position of the combined cycle."
+  math: |
+    For every choice of one remainder $s_q$ on each wheel $q < L$:
+
+    $$\begin{aligned} &\text{there is exactly one } n \bmod M \text{ with} \\ &\quad n \equiv s_q \pmod q \ \text{ for all } q < L \end{aligned}$$
   imports:
   - CRT.v1.crt_map_bijective
   imports_status: identified
@@ -31,6 +43,10 @@ conclusions:
   declaration: RNS.RandomRotation.random_rotation_survival
   summary: "Under random rotations the chance that a pattern survives is the product over the wheels of one minus w over the wheel size."
   plain: "The share of the combined cycle where a pattern you choose survives every wheel is the product, over the wheels, of the share of each wheel's positions the pattern leaves free."
+  math: |
+    For every pattern $T$ and every limit $L$:
+
+    $$\begin{aligned} &\frac{1}{M}\,\#\{\,n \bmod M : q \nmid n+t \text{ for all } q < L,\ t \in T\,\} \\[4pt] &\qquad = \prod_{q < L} \left(1 - \frac{w_T(q)}{q}\right) \end{aligned}$$
   imports:
   - SurvivorCount.v1.general_survivor_count
   imports_status: identified

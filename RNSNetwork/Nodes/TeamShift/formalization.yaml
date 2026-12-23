@@ -23,12 +23,22 @@ node:
     enough for the enlarged field of at least four runners. Uses only the vocabulary of PileUpLock (no
     claim of it).'
   key_step: "team_shift_holds: shifting the team's lonely time by whole multiples of 1/q (scaled) leaves every team runner in the same place, while the extra runner, whose speed q does not divide, steps through evenly spaced spots, one of which lies between a quarter and three quarters of the lap (spaced_quarter)."
+  notation: |
+    $\|x\|$ is the distance from $x$ to the nearest whole number.
+
+    $S$ is a finite set of integer speeds. A time $t = k/m$ is **lonely** for $S$ when $\|vt\| \ge \dfrac{1}{|S|+1}$ for every $v \in S$.
+
+    $\mathrm{LR}(c)$, the lonely runner statement up to $c$: every set of at most $c$ nonzero integer speeds has a lonely time.
 conclusions:
 - id: team_shift
   declaration: RNS.TeamShift.team_shift
   summary: A lonely team of at least two runners whose speeds share a factor that does not divide one
     more speed stays lonely with that runner added.
   plain: "If a team of at least two runners has a lonely moment and all their speeds share a factor that does not divide one more runner's speed, then the team together with that extra runner still has a lonely moment."
+  math: |
+    Let $T$ be a set of at least two integer speeds, all multiples of $q$, and $u \notin T$ with $q \nmid u$. Then
+
+    $$\begin{aligned} & T \text{ has a lonely time} \\ &\quad \Longrightarrow \ T \cup \{u\} \text{ has a lonely time} \end{aligned}$$
   imports: []
   imports_status: none
   justifications:
@@ -44,6 +54,10 @@ conclusions:
   summary: If the Lonely Runner Conjecture holds for one runner fewer, a team of nonzero speeds sharing
     a factor, plus a speed that factor does not divide, has a lonely moment.
   plain: "If the Lonely Runner Conjecture holds for one runner fewer, then any team of nonzero speeds sharing a factor, plus one speed that factor does not divide, has a lonely moment."
+  math: |
+    Suppose $\mathrm{LR}(c)$ holds. Let $T$ be a set of nonzero integer speeds, all multiples of $q$, with $2 \le |T| \le c$, and $u \notin T$ with $q \nmid u$. Then
+
+    $$T \cup \{u\} \text{ has a lonely time}$$
   imports:
   - TeamShift.v1.team_shift
   imports_status: identified

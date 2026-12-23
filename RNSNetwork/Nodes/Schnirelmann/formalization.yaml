@@ -34,12 +34,28 @@ node:
     here because Mathlib has the density and the case of total density at
     least one but not the inequality.
   key_step: "prime_pair_sums_density: by Cauchy–Schwarz, (the sum of Goldbach counts)² ≤ (the number of n with a Goldbach pair) × (the sum of squared counts); the first moment makes the left side about N²/(log N)², and the second moment makes the sum of squares at most C N³/(log N)⁴, so a positive share of numbers have a Goldbach pair."
+  notation: |
+    $\pi(N)$ is the number of primes up to $N$.
+
+    $r(n) = \#\{\,0 < m < n : m \text{ and } n-m \text{ both prime}\,\}$ counts Goldbach pairs.
+
+    $F(n) = \prod_{p \mid n,\ p \ge 5} \frac{p}{p-2}$, over primes $p$.
+
+    $\mathcal{P} = \{0, 1\} \cup \{\,p + q : p, q \text{ prime}\,\}$ is the set of prime-pair sums.
+
+    $A + B$ is the set of all sums $a + b$, and $hA = A + \dots + A$ ($h$ times). The **Schnirelmann density** is
+
+    $$\sigma(A) = \inf_{n \ge 1} \frac{\#\{\,a \in A : 1 \le a \le n\,\}}{n}$$
 
 conclusions:
   - id: goldbach_first_moment
     declaration: RNS.Schnirelmann.goldbach_first_moment
     summary: "The Goldbach pair counts of the numbers from 0 to twice N total at least the square of the number of primes up to N."
     plain: "Adding up the number of Goldbach pairs of every number from 0 to 2N gives at least (the number of primes up to N)²: each ordered pair of primes up to N is one Goldbach pair of its sum."
+    math: |
+      For every $N \ge 0$:
+
+      $$\pi(N)^2 \le \sum_{n=0}^{2N} r(n)$$
     imports: []
     imports_status: none
     justifications:
@@ -53,6 +69,10 @@ conclusions:
     declaration: RNS.Schnirelmann.pair_factor_second_moment
     summary: "There is a constant such that the squares of the Selberg factor of the numbers from 1 to N total at most the constant times N, for every N."
     plain: "There is a constant C such that, for every N, the squares of the Selberg factor of the numbers 1 to N add up to at most C × N."
+    math: |
+      There is a constant $C > 0$ such that for every $N \ge 0$:
+
+      $$\sum_{n=1}^{N} F(n)^2 \le C N$$
     imports: []
     imports_status: none
     justifications:
@@ -66,6 +86,10 @@ conclusions:
     declaration: RNS.Schnirelmann.goldbach_second_moment
     summary: "From some point on, the squares of the Goldbach pair counts of the numbers up to N, added up and multiplied by the fourth power of log N, are at most a constant times the cube of N."
     plain: "There is a constant C and a starting point such that, from there on, (the sum of the squared Goldbach counts of the numbers up to N) × (log N)⁴ is at most C × N³."
+    math: |
+      There are constants $C > 0$ and $N_0$ such that for every $N \ge N_0$:
+
+      $$(\log N)^4 \sum_{n=0}^{N} r(n)^2 \le C N^3$$
     imports:
       - SelbergTwinRails.v1.selberg_goldbach_bound
       - Schnirelmann.v1.pair_factor_second_moment
@@ -81,6 +105,8 @@ conclusions:
     declaration: RNS.Schnirelmann.prime_pair_sums_density
     summary: "The set of numbers that are 0, 1 or a sum of two primes has positive Schnirelmann density."
     plain: "The set of numbers that are 0, 1 or a sum of two primes has positive Schnirelmann density."
+    math: |
+      $$\sigma(\mathcal{P}) > 0$$
     imports:
       - Schnirelmann.v1.goldbach_first_moment
       - Schnirelmann.v1.goldbach_second_moment
@@ -96,6 +122,10 @@ conclusions:
     declaration: RNS.Schnirelmann.schnirelmann_inequality
     summary: "For two sets of numbers containing 0, the Schnirelmann density of the sumset is at least the sum of the two densities minus their product."
     plain: "For two sets of whole numbers that both contain 0, the Schnirelmann density of their sumset is at least the sum of the two densities minus their product."
+    math: |
+      For sets $A, B$ of whole numbers, both containing $0$:
+
+      $$\sigma(A) + \sigma(B) - \sigma(A)\,\sigma(B) \le \sigma(A + B)$$
     imports: []
     imports_status: none
     justifications:
@@ -109,6 +139,10 @@ conclusions:
     declaration: RNS.Schnirelmann.schnirelmann_basis
     summary: "A set of numbers containing 0 with positive Schnirelmann density reaches every number with some fixed number of summands."
     plain: "A set of whole numbers that contains 0 and has positive Schnirelmann density reaches every whole number as a sum of some fixed number of its members."
+    math: |
+      If $0 \in A$ and $\sigma(A) > 0$, then for some $h$
+
+      $$hA = \{0, 1, 2, 3, \dots\}$$
     imports:
       - Schnirelmann.v1.schnirelmann_inequality
     imports_status: identified
@@ -123,6 +157,10 @@ conclusions:
     declaration: RNS.Schnirelmann.schnirelmann_bounded_sum
     summary: "There is a number c such that every number from 2 on is the sum of at most c primes."
     plain: "There is a fixed number c such that every number from 2 on is a sum of at most c primes."
+    math: |
+      There is a number $c$ such that every $n \ge 2$ is a sum of at most $c$ primes:
+
+      $$n = p_1 + p_2 + \dots + p_j, \qquad j \le c$$
     imports:
       - Schnirelmann.v1.prime_pair_sums_density
       - Schnirelmann.v1.schnirelmann_basis

@@ -14,12 +14,30 @@ node:
     implies both Andrica's and Legendre's, giving Legendre two independent
     routes.
   key_step: "A composite number below (m + 1)² always has a prime factor at most m, so any number in the window that escapes every prime up to m must be prime; each bound on survivors therefore turns straight into a prime in the window."
+  notation: |
+    Each bound below is a property of the wheels alone. "Open past $n$" means divisible by no prime $p \le n$.
+
+    **J(n):** any $2n$ consecutive numbers contain one that is open past $n$.
+
+    **F(p):** any $4p+4$ consecutive numbers contain at least four that are open past $p$.
+
+    **O(n):** any $n-1$ consecutive numbers contain one that is open past $n-1$, and also one that is open past $n$.
+
+    **Legendre's conjecture:** for $n \ge 1$ there is a prime between $n^2$ and $(n+1)^2$.
+
+    **Brocard's conjecture:** for consecutive primes $p < q$ with $p \ge 3$ there are at least four primes between $p^2$ and $q^2$.
+
+    **Oppermann's conjecture:** for $n \ge 2$ there is a prime between $n^2 - n$ and $n^2$, and one between $n^2$ and $n^2 + n$.
+
+    **Andrica's conjecture**, in whole numbers: for consecutive primes $p < q$ with $p \ge 3$, $(q-p-1)^2 < 4p$.
 
 conclusions:
   - id: legendre_of_jacobsthal
     declaration: RNS.GapConjectures.legendre_of_jacobsthal
     summary: "The survivor bound gives Legendre's conjecture."
     plain: "If every run of numbers of the survivor-bound length just above n² contains one that no prime up to n divides, then there is always a prime between n² and (n + 1)²."
+    math: |
+      $$\begin{aligned} & \mathbf{J}(n) \text{ for all } n \ge 1 \\ &\qquad \Longrightarrow \ \text{Legendre's conjecture} \end{aligned}$$
     imports: []
     imports_status: none
     open_inputs: ["jacobsthal_bound_holds"]  # open conjectures: hypotheses of the claim, never claimed
@@ -36,6 +54,8 @@ conclusions:
     declaration: RNS.GapConjectures.brocard_of_four_survivors
     summary: "The four-survivor bound gives Brocard's conjecture."
     plain: "If the four-survivor bound holds (at least four numbers in the stretch of length 4p + 4 above p² escape every prime up to p), then at least four primes lie between the squares of any two consecutive primes from 3 on."
+    math: |
+      $$\begin{aligned} & \mathbf{F}(p) \text{ for all primes } p \ge 3 \\ &\qquad \Longrightarrow \ \text{Brocard's conjecture} \end{aligned}$$
     imports: []
     imports_status: none
     open_inputs: ["four_survivors_bound_holds"]  # open conjectures: hypotheses of the claim, never claimed
@@ -52,6 +72,8 @@ conclusions:
     declaration: RNS.GapConjectures.oppermann_of_bound
     summary: "The two-sided survivor bound gives Oppermann's conjecture."
     plain: "If the two-sided survivor bound holds, then for every n ≥ 2 there is a prime between n² − n and n², and another between n² and n² + n."
+    math: |
+      $$\begin{aligned} & \mathbf{O}(n) \text{ for all } n \ge 2 \\ &\qquad \Longrightarrow \ \text{Oppermann's conjecture} \end{aligned}$$
     imports: []
     imports_status: none
     open_inputs: ["oppermann_bound_holds"]  # open conjectures: hypotheses of the claim, never claimed
@@ -68,6 +90,8 @@ conclusions:
     declaration: RNS.GapConjectures.andrica_of_oppermann
     summary: "Oppermann's conjecture gives Andrica's."
     plain: "If Oppermann's conjecture holds, then the square roots of any two consecutive primes differ by less than 1."
+    math: |
+      $$\text{Oppermann} \ \Longrightarrow \ \text{Andrica } (p \ge 3)$$
     imports: []
     imports_status: none
     open_inputs: ["oppermann_conjecture"]  # open conjectures: hypotheses of the claim, never claimed
@@ -84,6 +108,8 @@ conclusions:
     declaration: RNS.GapConjectures.legendre_of_oppermann
     summary: "Oppermann's conjecture gives Legendre's."
     plain: "If Oppermann's conjecture holds, then so does Legendre's (a prime between each pair of consecutive squares)."
+    math: |
+      $$\text{Oppermann} \ \Longrightarrow \ \text{Legendre}$$
     imports: []
     imports_status: none
     open_inputs: ["oppermann_conjecture"]  # open conjectures: hypotheses of the claim, never claimed
@@ -101,6 +127,8 @@ conclusions:
     declaration: RNS.GapConjectures.brocard_of_oppermann
     summary: "Oppermann's conjecture gives Brocard's: its four intervals around the squares of the smaller prime, the next number and the one after each hold a prime inside the window."
     plain: "If Oppermann's conjecture holds, then at least four primes lie between the squares of any two consecutive primes from 3 on."
+    math: |
+      $$\text{Oppermann} \ \Longrightarrow \ \text{Brocard}$$
     imports: []
     imports_status: none
     open_inputs: ["oppermann_conjecture"]  # open conjectures: hypotheses of the claim, never claimed

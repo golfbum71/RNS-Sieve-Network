@@ -15,11 +15,21 @@ node:
     value up to the largest gap occurs; Erdős Problem 854). Erdős asked for large enough cycles, so that
     eventual form stays open. Every survivor gap is even.
   key_step: "gapM_iff_exists_lt: survivorship repeats with the cycle, so a gap occurs anywhere exactly when it starts at a survivor in the first cycle; then Lean's kernel checks all 30030 starting points (in 30 blocks) for the gap 20, and one witness each for the gaps that occur."
+  notation: |
+    $M_L$ is the product of the primes below $L$, so $M_{14} = 2 \cdot 3 \cdot 5 \cdot 7 \cdot 11 \cdot 13 = 30030$.
+
+    $g$ is a **gap of the cycle** $M$ when some $x$ has $\gcd(x, M) = \gcd(x+g, M) = 1$ and no number strictly between $x$ and $x+g$ shares no factor with $M$.
+
+    **De Polignac's gap guess:** for consecutive primes $r < q$, every even $g$ with $0 < g \le 2r$ is a gap of the cycle built from all primes up to $q$.
 conclusions:
 - id: survivor_gaps_even
   declaration: RNS.GapCertificate.survivor_gaps_even
   summary: Once the wheel 2 is in, every gap between consecutive survivors is even.
   plain: "Once the wheel 2 is included, every gap between consecutive survivors is even."
+  math: |
+    For every $L \ge 3$:
+
+    $$g \text{ is a gap of } M_L \ \Longrightarrow \ g \text{ is even}$$
   imports: []
   imports_status: none
   justifications:
@@ -33,6 +43,8 @@ conclusions:
   declaration: RNS.GapCertificate.survivor_gaps_30030_miss_20
   summary: For the wheels up to 13 (cycle 30030), the gap 20 never occurs.
   plain: "With the wheels up to 13 (cycle length 30030), two consecutive survivors are never exactly 20 apart."
+  math: |
+    $$20 \text{ is not a gap of } 30030$$
   imports: []
   imports_status: none
   justifications:
@@ -49,6 +61,10 @@ conclusions:
   summary: For the wheels up to 13, every other even gap up to 22 occurs, each with an explicit
     starting survivor.
   plain: "With the wheels up to 13, every other even gap up to 22 does occur, each shown by an explicit starting survivor."
+  math: |
+    Each of these is a gap of $30030$:
+
+    $$2,\ 4,\ 6,\ 8,\ 10,\ 12,\ 14,\ 16,\ 18,\ 22$$
   imports: []
   imports_status: none
   justifications:
@@ -63,6 +79,8 @@ conclusions:
   summary: de Polignac's 1849 guess (every even gap up to twice the second-largest wheel occurs) is
     false; it fails for the neighbouring wheels 11 and 13.
   plain: "De Polignac's 1849 guess, that every even gap up to twice the second-largest wheel appears, is false: it fails for the neighbouring wheels 11 and 13."
+  math: |
+    $$\text{de Polignac's gap guess is false}$$
   imports: []
   imports_status: none
   justifications:
@@ -76,6 +94,8 @@ conclusions:
   declaration: RNS.GapCertificate.erdos_first_guess_fails_at_13
   summary: For the wheels up to 13 the gap 22 occurs but the smaller even number 20 does not.
   plain: "With the wheels up to 13, the gap 22 occurs but the smaller even gap 20 does not."
+  math: |
+    $$22 \text{ is a gap of } 30030, \text{ but } 20 \text{ is not}$$
   imports: []
   imports_status: none
   justifications:

@@ -34,6 +34,15 @@ If the Riemann hypothesis is true, then from 4 on there is always a prime betwee
 
 If the Riemann hypothesis holds, every x from 4 on has a prime from x to x + (22/25) √x log x (cited).
 
+**In mathematical notation:**
+
+If the Riemann hypothesis holds, then for every real $`x \ge 4`$ there is a prime $`q`$ with
+
+
+```math
+x \le q \le x + 0.88\, \sqrt{x}\, \log x
+```
+
 ```lean
 /-- In plain words: If the Riemann hypothesis is true, then from 4 on there is always a prime
 between x and x plus 22/25 of the square root of x times log x (cited).

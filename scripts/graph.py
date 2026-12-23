@@ -812,6 +812,8 @@ def open_statements_section(n):
     for o in n["open_statements"]:
         md += (f'<a id="{o["id"].lower()}"></a>\n### `{o["id"]}` (open)\n\n'
                f'{" ".join(str(o.get("summary", "")).split())}\n\n')
+        if o.get("math"):
+            md += "**In mathematical notation:**\n\n" + math_md(o["math"])
         stmt = n["statements"].get(o["id"])
         if stmt:
             md += "```lean\n" + stmt + "\n```\n\n"

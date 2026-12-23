@@ -12,12 +12,22 @@ node:
   title: "three consecutive positions, and Hasse's bound for y² = x³ − x"
   description: "On an odd prime wheel, multiply three consecutive positions together and ask whether the product is a square. Shifted by one, that product is x³ − x, so its quadratic character counts the points of the elliptic curve y² = x³ − x on the wheel. When the wheel size leaves remainder 3 on dividing by 4, the character sum is exactly 0 and the curve has exactly the wheel size many points (the supersingular case). On every odd prime wheel the squared character sum is at most four times the wheel size: Hasse's theorem (1933) for this curve, proved unconditionally by Jacobsthal's method (1907): twist the curve by every position of the wheel, add the squares of the twisted sums using only the two-offset sums of QuadraticCharSum, and compare with the twists by squares. The same Jacobsthal also gave the Jacobsthal function of the survivor gaps."
   key_step: "jacobsthal_second_moment_step: expanding the square and summing over the twist first turns each pair of positions into a two-offset character sum (QuadraticCharSum), which is −1 except when the squares agree; then the bound follows because the untwisted sum appears among the twists by squares, about (wheel − 1)/2 times each counted twice."
+  notation: |
+    $p$ is a prime, and $\left(\frac{x}{p}\right)$ is $0$ if $p \mid x$, $1$ if $x$ is a nonzero square mod $p$, and $-1$ if not.
+
+    The Jacobsthal sum is
+
+    $$J(n) = \sum_{x \bmod p} \left(\frac{x^3 - nx}{p}\right)$$
   improves: "QuadraticCharSum settles two offsets exactly; this node uses it to bound three consecutive offsets with Hasse's sharp constant, with no input from Weil. An earlier version took Hasse's bound from the cited Weil bound; that step is kept as a second justification."
 conclusions:
 - id: three_consecutive_sum_zero
   declaration: RNS.HasseCurve.three_consecutive_sum_zero
   summary: "On a prime wheel of size 3 more than a multiple of 4, the character of the product of three consecutive positions adds up to 0."
   plain: "On a prime wheel whose size is 3 more than a multiple of 4, scoring each position by whether the product of three consecutive positions there is a square (+1), a non-square (−1) or zero (0), the scores add up to exactly 0."
+  math: |
+    For $p \equiv 3 \pmod 4$:
+
+    $$\sum_{x \bmod p} \left(\frac{x(x+1)(x+2)}{p}\right) = 0$$
   imports: []
   imports_status: none
   justifications:
@@ -31,6 +41,10 @@ conclusions:
   declaration: RNS.HasseCurve.three_consecutive_point_count
   summary: "On a prime wheel of size 3 more than a multiple of 4, the curve y² = x(x + 1)(x + 2) has exactly the wheel size many points."
   plain: "On such a wheel, the curve y² = x(x + 1)(x + 2) has exactly as many points as the wheel has positions."
+  math: |
+    For $p \equiv 3 \pmod 4$:
+
+    $$\#\{\,(x, y) \bmod p : y^2 \equiv x(x+1)(x+2)\,\} = p$$
   imports:
   - HasseCurve.v1.three_consecutive_sum_zero
   imports_status: identified
@@ -45,6 +59,10 @@ conclusions:
   declaration: RNS.HasseCurve.jacobsthal_twist
   summary: "Multiplying the twist by the square of a nonzero position multiplies Jacobsthal's sum by that position's character."
   plain: "Multiplying the twist of Jacobsthal's sum by the square of a nonzero position multiplies the sum by that position's character (+1 or −1)."
+  math: |
+    For every $n$ and every $t \not\equiv 0 \pmod p$:
+
+    $$J(nt^2) = \left(\frac{t}{p}\right) J(n)$$
   imports: []
   imports_status: none
   justifications:
@@ -58,6 +76,10 @@ conclusions:
   declaration: RNS.HasseCurve.jacobsthal_second_moment
   summary: "On an odd prime wheel, the squares of Jacobsthal's sums over all twists add up to the wheel size times the wheel size minus 1 times (1 plus the character of −1)."
   plain: "On an odd prime wheel, the squares of Jacobsthal's sums over all twists add up to wheel × (wheel − 1) × (1 + the character of −1)."
+  math: |
+    For $p \ne 2$:
+
+    $$\sum_{n \bmod p} J(n)^2 = p\,(p-1) \left(1 + \left(\frac{-1}{p}\right)\right)$$
   imports:
   - QuadraticCharSum.v1.pair_char_sum_distinct
   - QuadraticCharSum.v1.pair_char_sum_equal
@@ -73,6 +95,10 @@ conclusions:
   declaration: RNS.HasseCurve.hasse_bound
   summary: "On every odd prime wheel, the squared character sum of the product of three consecutive positions is at most four times the wheel size."
   plain: "On every odd prime wheel, the character sum of the product of three consecutive positions, squared, is at most four times the wheel size (Hasse's bound for this curve)."
+  math: |
+    For $p \ne 2$:
+
+    $$\left(\ \sum_{x \bmod p} \left(\frac{x(x+1)(x+2)}{p}\right)\right)^2 \le 4p$$
   imports:
   - HasseCurve.v1.jacobsthal_twist
   - HasseCurve.v1.jacobsthal_second_moment

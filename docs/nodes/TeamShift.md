@@ -23,6 +23,14 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 
 - [`PileUpLock`](PileUpLock.md) — the pile-up holds the pack at one point; this shift only needs the team at a good spread
 
+## Notation
+
+$`\|x\|`$ is the distance from $`x`$ to the nearest whole number.
+
+$`S`$ is a finite set of integer speeds. A time $`t = k/m`$ is **lonely** for $`S`$ when $`\|vt\| \ge \dfrac{1}{|S|+1}`$ for every $`v \in S`$.
+
+$`\mathrm{LR}(c)`$, the lonely runner statement up to $`c`$: every set of at most $`c`$ nonzero integer speeds has a lonely time.
+
 ## Claims
 
 <a id="team_shift"></a>
@@ -31,6 +39,15 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 If a team of at least two runners has a lonely moment and all their speeds share a factor that does not divide one more runner's speed, then the team together with that extra runner still has a lonely moment.
 
 A lonely team of at least two runners whose speeds share a factor that does not divide one more speed stays lonely with that runner added.
+
+**In mathematical notation:**
+
+Let $`T`$ be a set of at least two integer speeds, all multiples of $`q`$, and $`u \notin T`$ with $`q \nmid u`$. Then
+
+
+```math
+\begin{aligned} & T \text{ has a lonely time} \\ &\quad \Longrightarrow \ T \cup \{u\} \text{ has a lonely time} \end{aligned}
+```
 
 ```lean
 /-- In plain words: If a team of at least two runners has a lonely moment and all their speeds share
@@ -60,6 +77,15 @@ def team_shift : Prop :=
 If the Lonely Runner Conjecture holds for one runner fewer, then any team of nonzero speeds sharing a factor, plus one speed that factor does not divide, has a lonely moment.
 
 If the Lonely Runner Conjecture holds for one runner fewer, a team of nonzero speeds sharing a factor, plus a speed that factor does not divide, has a lonely moment.
+
+**In mathematical notation:**
+
+Suppose $`\mathrm{LR}(c)`$ holds. Let $`T`$ be a set of nonzero integer speeds, all multiples of $`q`$, with $`2 \le |T| \le c`$, and $`u \notin T`$ with $`q \nmid u`$. Then
+
+
+```math
+T \cup \{u\} \text{ has a lonely time}
+```
 
 ```lean
 /-- In plain words: If the Lonely Runner Conjecture holds for one runner fewer, then any team of

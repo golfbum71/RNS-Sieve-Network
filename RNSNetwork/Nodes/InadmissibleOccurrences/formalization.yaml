@@ -14,12 +14,20 @@ node:
     block 2, 4, 2, 4, 2 occurs only at 5, 7, 11, 13, 17, 19. Proved directly from the definition
     of w; Admissibility''s claims are not needed.'
   key_step: "inadmissible_occurrence_contains_prime_holds: when the pattern fills the wheel, one member lands on the position that is a multiple of the prime, and a prime that is a multiple of p is p itself."
+  notation: |
+    $T$ is a pattern: any finite set of whole numbers $t \ge 0$ (the offsets).
+
+    $w_T(p) = \#\{\,t \bmod p : t \in T\,\}$ is the number of positions $T$ covers on the wheel of size $p$.
 conclusions:
 - id: inadmissible_occurrence_contains_prime
   declaration: RNS.InadmissibleOccurrences.inadmissible_occurrence_contains_prime
   summary: If a pattern covers every position on a prime's wheel, every all-prime occurrence has
     that prime as a member.
   plain: "If a pattern fills every position of some prime's wheel, then any place where the whole pattern is prime must have that prime itself as one of its members."
+  math: |
+    Let $p$ be a prime with $w_T(p) = p$, so $T$ covers the whole wheel. If $n + t$ is prime for every $t \in T$, then
+
+    $$n + t = p \ \text{ for some } t \in T$$
   imports: []
   imports_status: none
   justifications:
@@ -34,6 +42,8 @@ conclusions:
   declaration: RNS.InadmissibleOccurrences.gap_block_24242_unique
   summary: The numbers at offsets 0, 2, 6, 8, 12, 14 are all prime only from the start 5.
   plain: "The only place where six numbers spaced by gaps 2, 4, 2, 4, 2 are all prime is starting from 5 (5, 7, 11, 13, 17, 19)."
+  math: |
+    $$\begin{aligned} & n,\ n+2,\ n+6,\ n+8,\ n+12,\ n+14 \ \text{ all prime} \\ &\qquad \Longrightarrow \ n = 5 \end{aligned}$$
   imports: []
   imports_status: none
   justifications:

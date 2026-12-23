@@ -22,6 +22,12 @@ node:
     Claude in a discussion with Geoffrey Fischer on 2026-12-09. It restates the
     conjecture; it does not prove it.
   key_step: "open_below_next_square_step: below the next prime's square, any composite number would have a prime factor below that next prime, so at most the current prime; a number avoiding all of those must be prime (SquareRootShield)."
+  notation: |
+    $p < q$ are neighbouring numbers in this sense: $q$ is the first prime after $p$.
+
+    "Open to $p$" means divisible by no prime $\le p$.
+
+    **A twin in the window of $p$** is an $n$ with $p < n$, $n + 2 < q^2$, and both $n$ and $n+2$ open to $p$.
   improves: >-
     SquareRootShield certifies one number at a time; this node turns it into the
     window where the frozen wheels alone decide primality, and states the twin prime
@@ -32,6 +38,10 @@ conclusions:
     declaration: RNS.TwinSquareWindow.open_below_next_square
     summary: "A number above p and below the next prime's square, open on every wheel up to p, is prime."
     plain: "Between a prime and the square of the next prime, any number that no prime up to the first prime divides is itself prime."
+    math: |
+      For $n \ge 2$ with $p < n < q^2$:
+
+      $$n \text{ is open to } p \ \Longrightarrow \ n \text{ is prime}$$
     imports:
       - SquareRootShield.v1.square_root_shield
     imports_status: identified
@@ -47,6 +57,8 @@ conclusions:
     declaration: RNS.TwinSquareWindow.twin_window_iff
     summary: "The twin prime conjecture holds exactly when, beyond every bound, some prime p has an open twin pair between p and the next prime's square."
     plain: "There are infinitely many twin primes exactly when, however far out you go, some prime has a twin pair between itself and the square of the next prime, with neither member divisible by any prime up to it."
+    math: |
+      $$\begin{aligned} & \text{there are infinitely many twin primes} \\ &\quad \iff \text{infinitely many primes } p \text{ have} \\ &\qquad\quad\ \ \text{a twin in their window} \end{aligned}$$
     imports:
       - SquareRootShield.v1.square_root_shield
     imports_status: identified
@@ -62,6 +74,8 @@ conclusions:
 open_statements:
   - id: twin_prime_conjecture
     summary: "Twin primes exist beyond every bound."
+    math: |
+      $$\text{for every } N \text{ there is } t \ge N \text{ with } t,\ t+2 \text{ both prime}$$
 
 sources:
   - title: "Sieve of Eratosthenes (Wikipedia)"

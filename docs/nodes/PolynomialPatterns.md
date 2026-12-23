@@ -26,6 +26,27 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 - [`HardyLittlewood`](HardyLittlewood.md) — the linear case
 - [`LinearForms`](LinearForms.md) — the linear-forms case of admissibility
 
+## Notation
+
+$`\mathcal{F}`$ is a finite set of polynomials with integer coefficients.
+
+$`\rho(p)`$ is the number of $`r`$ with $`0 \le r < p`$ for which $`p`$ divides $`f(r)`$ for at least one $`f \in \mathcal{F}`$. The set is **admissible** when $`\rho(p) < p`$ for every prime $`p`$.
+
+For the single polynomial $`n^2 + 1`$, put
+
+
+```math
+C(z) = \prod_{\substack{p < z \\ p \text{ prime}}} \frac{1 - \rho(p)/p}{1 - 1/p}
+```
+
+
+**The Bateman–Horn conjecture for $`n^2+1`$:** if $`C(z) \to C`$, then as $`x \to \infty`$
+
+
+```math
+\#\{\,1 \le n \le x : n^2 + 1 \text{ prime}\,\} \ \sim \ \frac{C}{2} \cdot \frac{x}{\log x}
+```
+
 ## Claims
 
 <a id="poly_admissible_iff"></a>
@@ -34,6 +55,15 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 For whole-number polynomials whose coefficients share no common prime, checking whether together they leave a free position on every prime wheel only requires checking the wheels up to their total degree.
 
 For polynomials with no prime dividing all their coefficients, admissibility needs checking only on the wheels up to the total degree.
+
+**In mathematical notation:**
+
+Suppose no prime divides every coefficient of any one $`f \in \mathcal{F}`$. Then
+
+
+```math
+\begin{aligned} & \mathcal{F} \text{ is admissible} \\ &\quad \iff \rho(p) < p \ \text{ for all primes } p \le \sum_{f \in \mathcal{F}} \deg f \end{aligned}
+```
 
 ```lean
 /-- In plain words: For whole-number polynomials whose coefficients share no common prime, checking
@@ -66,6 +96,15 @@ The polynomial n² + 1 leaves a free position on every prime wheel, so nothing l
 
 The square plus one leaves a free position on every prime wheel.
 
+**In mathematical notation:**
+
+For the polynomial $`n^2 + 1`$:
+
+
+```math
+\rho(p) < p \ \text{ for every prime } p
+```
+
 ```lean
 /-- In plain words: The polynomial n² + 1 leaves a free position on every prime wheel, so nothing
 local stops it from being prime infinitely often.
@@ -89,6 +128,15 @@ def sq_add_one_admissible : Prop :=
 If the Bateman-Horn constant for n² + 1 exists and is positive, and the Bateman-Horn prediction for n² + 1 holds, then infinitely many primes are one more than a square.
 
 If the constant for n^2 + 1 exists and is positive and the Bateman-Horn conjecture holds for n^2 + 1, infinitely many primes are a square plus one.
+
+**In mathematical notation:**
+
+If $`C(z)`$ converges to some $`C > 0`$ and the Bateman–Horn conjecture holds for $`n^2 + 1`$, then
+
+
+```math
+n^2 + 1 \text{ is prime for infinitely many } n
+```
 
 ```lean
 /-- In plain words: If the Bateman-Horn constant for n² + 1 exists and is positive, and the Bateman-

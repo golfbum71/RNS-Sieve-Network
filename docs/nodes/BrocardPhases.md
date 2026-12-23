@@ -33,6 +33,29 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 - [`QuadraticCharSum`](QuadraticCharSum.md) — character sums of the kind the residue condition leads to
 - [`ParityBarrier`](ParityBarrier.md) — why bounding the phase error with wheel counting alone is expected to stall
 
+## Notation
+
+In the window claims, $`p`$ is a prime and $`P > p`$. "$`P`$ is next" means every prime below $`P`$ is at most $`p`$.
+
+$`N(p, P)`$ is the number of primes strictly between $`p^2`$ and $`P^2`$.
+
+$`\mu`$ is the Möbius function, $`D_p = \prod_{q \le p} q`$ and $`D_p' = \prod_{5 \le q \le p} q`$, over primes $`q`$.
+
+**All numbers.** The main term and the error are
+
+
+```math
+\begin{aligned} \mathcal{M} &= (P^2 - 1 - p^2) \prod_{q \le p} \left(1 - \tfrac1q\right) \\ \mathcal{E} &= \sum_{d \mid D_p} \mu(d)\, \frac{(P^2 - 1) \bmod d \;-\; p^2 \bmod d}{d} \end{aligned}
+```
+
+
+**One column**, $`r = 1`$ or $`5`$. Between $`p^2`$ and $`P^2`$, $`N_r`$ counts the primes $`\equiv r \pmod 6`$, $`s_r`$ counts all numbers $`\equiv r \pmod 6`$, and $`s_r(d)`$ counts the multiples of $`d`$ that are $`\equiv r \pmod 6`$.
+
+
+```math
+\begin{aligned} \mathcal{M}_r &= s_r \prod_{5 \le q \le p} \left(1 - \tfrac1q\right) \\ \mathcal{E}_r &= \sum_{d \mid D_p'} \mu(d) \left(\frac{s_r}{d} - s_r(d)\right) \end{aligned}
+```
+
 ## Claims
 
 <a id="hit_rule"></a>
@@ -41,6 +64,15 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 A wheel q divides (q + d)² + k exactly when it divides d² + k: only the distance d past the wheel matters.
 
 A wheel divides the base prime's square plus an offset exactly when it divides its distance below the base prime, squared, plus the offset.
+
+**In mathematical notation:**
+
+For all $`q, d, k \ge 0`$:
+
+
+```math
+q \mid (q+d)^2 + k \iff q \mid d^2 + k
+```
 
 ```lean
 /-- In plain words: A wheel q divides (q + d)² + k exactly when it divides d² + k: only the distance
@@ -64,6 +96,15 @@ If a prime wheel q divides p² + k, then minus the offset k is a square on that 
 
 A prime wheel that divides the base prime's square plus an offset makes minus the offset a square on that wheel.
 
+**In mathematical notation:**
+
+For a prime $`q`$ and all $`p, k \ge 0`$:
+
+
+```math
+q \mid p^2 + k \ \Longrightarrow \ -k \text{ is a square mod } q
+```
+
 ```lean
 /-- In plain words: If a prime wheel q divides p² + k, then minus the offset k is a square on that
 wheel.
@@ -84,6 +125,15 @@ def residue_condition : Prop :=
 If the prime wheel q divides p² + k but not k, then the Legendre symbol of minus k at q is 1.
 
 When the wheel does not divide the offset, the same condition says the Legendre symbol of minus the offset at the wheel is 1.
+
+**In mathematical notation:**
+
+For a prime $`q \nmid k`$ and any $`p \ge 0`$, with the Legendre symbol:
+
+
+```math
+q \mid p^2 + k \ \Longrightarrow \ \left(\frac{-k}{q}\right) = 1
+```
 
 ```lean
 /-- In plain words: If the prime wheel q divides p² + k but not k, then the Legendre symbol of minus
@@ -108,6 +158,15 @@ A prime wheel leaving 3 on division by 4 that divides p² + j² must divide both
 
 A wheel that leaves 3 on division by 4 never hits a slot whose offset is a square, unless it divides both the base prime and the square root of the offset.
 
+**In mathematical notation:**
+
+For a prime $`q \equiv 3 \pmod 4`$ and all $`p, j \ge 0`$:
+
+
+```math
+q \mid p^2 + j^2 \ \Longrightarrow \ q \mid p \ \text{ and } \ q \mid j
+```
+
 ```lean
 /-- In plain words: A prime wheel leaving 3 on division by 4 that divides p² + j² must divide both p
 and j; so it never hits a slot whose offset is a square j² unless it divides j (and p).
@@ -128,6 +187,15 @@ def two_square_slots : Prop :=
 For a base prime p from 5 on, the slot p² + k is on the 6n±1 tracks exactly when the offset k leaves 0 or 4 on division by 6.
 
 For a base prime from 5 on, the slot is on the 6n±1 tracks exactly when the offset leaves 0 or 4 on division by 6.
+
+**In mathematical notation:**
+
+For a prime $`p \ge 5`$:
+
+
+```math
+\begin{aligned} & 2 \nmid p^2 + k \ \text{ and } \ 3 \nmid p^2 + k \\ &\quad \iff k \equiv 0 \text{ or } 4 \pmod 6 \end{aligned}
+```
 
 ```lean
 /-- In plain words: For a base prime p from 5 on, the slot p² + k is on the 6n±1 tracks exactly when
@@ -152,6 +220,15 @@ For a base prime p from 5 on, p² + k leaves the same remainder on division by 2
 
 For a base prime from 5 on, the slot leaves the same remainder on division by 24 as the offset plus one.
 
+**In mathematical notation:**
+
+For a prime $`p \ge 5`$:
+
+
+```math
+p^2 + k \equiv k + 1 \pmod{24}
+```
+
 ```lean
 /-- In plain words: For a base prime p from 5 on, p² + k leaves the same remainder on division by 24
 as k + 1 (because p² leaves 1).
@@ -172,6 +249,15 @@ def slot_mod_24 : Prop :=
 If two wheels q₁ ≤ q₂ (both at most p) hit the same slot q₁ q₂ m above p² and below N, and every prime factor of m is at least q₁, then q₁² q₂ is below N.
 
 When two wheels share a slot above the base prime's square and every prime factor of the rest is at least the smaller wheel, the smaller wheel squared times the larger is below the window's top.
+
+**In mathematical notation:**
+
+Let $`q_1`$ be prime, $`q_1, q_2 \le p`$, and every prime factor of $`m`$ at least $`q_1`$. Then
+
+
+```math
+p^2 < q_1 q_2 m < N \ \Longrightarrow \ q_1^2 q_2 < N
+```
 
 ```lean
 /-- In plain words: If two wheels q₁ ≤ q₂ (both at most p) hit the same slot q₁ q₂ m above p² and
@@ -196,6 +282,15 @@ def collision_floor : Prop :=
 For consecutive primes p < P, the number of primes in the window between p² and P² equals exactly the main term (window length less one times the product of 1 − 1/q over primes q up to p) minus the phase error.
 
 The primes in the window number exactly the main term (window length less one, times the product of one minus each reciprocal of the primes up to the base prime) minus the phase error (the signed sum, over every set of those primes, of the two ends' remainders on the set's product, over that product).
+
+**In mathematical notation:**
+
+If $`P`$ is next after $`p`$:
+
+
+```math
+N(p, P) = \mathcal{M} - \mathcal{E}
+```
 
 ```lean
 /-- In plain words: For consecutive primes p < P, the number of primes in the window between p² and
@@ -227,6 +322,15 @@ The window between p² and P² holds at least four primes exactly when the phase
 
 The window at one base prime holds at least four primes exactly when the phase error is at most the main term minus 4.
 
+**In mathematical notation:**
+
+If $`P`$ is next after $`p`$:
+
+
+```math
+N(p, P) \ge 4 \iff \mathcal{E} \le \mathcal{M} - 4
+```
+
 ```lean
 /-- In plain words: The window between p² and P² holds at least four primes exactly when the phase
 error is at most the main term minus 4.
@@ -255,6 +359,15 @@ def brocard_at_iff : Prop :=
 Assuming the cited Carneiro–Milinovich–Soundararajan prime gap bound (which rests on the Riemann hypothesis): a window longer than 4 × (22/25 × P × log P²) + 4 holds at least four primes.
 
 A window longer than four times (22/25 times the next prime times the log of its square), plus 4, holds at least four primes; given the cited Carneiro-Milinovich-Soundararajan bound and the Riemann hypothesis.
+
+**In mathematical notation:**
+
+For a prime $`p`$ and any $`P > p`$:
+
+
+```math
+\begin{aligned} & P^2 - p^2 > 4 \cdot 0.88\, P \log(P^2) + 4 \\ &\qquad \Longrightarrow \ N(p, P) \ge 4 \end{aligned}
+```
 
 ```lean
 /-- In plain words: Assuming the cited Carneiro–Milinovich–Soundararajan prime gap bound (which
@@ -285,6 +398,15 @@ For primes 5 ≤ p < P, the window has (P² − p²)/6 slots on the 6n − 1 tra
 
 The window has (next square minus base square)/6 slots on the 6n-1 track and one fewer on the 6n+1 track.
 
+**In mathematical notation:**
+
+For primes $`5 \le p < P`$:
+
+
+```math
+s_5 = \frac{P^2 - p^2}{6}, \qquad s_1 = \frac{P^2 - p^2}{6} - 1
+```
+
 ```lean
 /-- In plain words: For primes 5 ≤ p < P, the window has (P² − p²)/6 slots on the 6n − 1 track and
 one fewer on the 6n + 1 track.
@@ -312,6 +434,15 @@ Every track slot in the window is counted by the divisor 1, so the empty set's t
 
 Every track slot in the window is covered by 1, so the empty set's term in the track error is zero.
 
+**In mathematical notation:**
+
+For $`p < P`$:
+
+
+```math
+s_r(1) = s_r
+```
+
 ```lean
 /-- In plain words: Every track slot in the window is counted by the divisor 1, so the empty set's
 term in the track error is zero.
@@ -336,6 +467,12 @@ def empty_set_hits : Prop :=
 The window's primes are its primes on the 6n + 1 track plus its primes on the 6n − 1 track.
 
 The window's primes are its 6n+1 primes plus its 6n-1 primes.
+
+**In mathematical notation:**
+
+```math
+N(p, P) = N_1 + N_5
+```
 
 ```lean
 /-- In plain words: The window's primes are its primes on the 6n + 1 track plus its primes on the 6n
@@ -362,6 +499,15 @@ def window_two_columns : Prop :=
 For primes 5 ≤ p < P, the primes on one track in the window number exactly the track's slots times the product of 1 − 1/q over the wheels q from 5 to p, minus the track error.
 
 The primes on one track number exactly the track's slots times the product of one minus each reciprocal of the wheels from 5 to the base prime, minus the track error (the signed sum, over every set of those wheels, of the slots over the set's product less the slots the product covers).
+
+**In mathematical notation:**
+
+If $`p \ge 5`$ and $`P`$ is next after $`p`$, then for $`r = 1`$ and $`r = 5`$:
+
+
+```math
+N_r = \mathcal{M}_r - \mathcal{E}_r
+```
 
 ```lean
 /-- In plain words: For primes 5 ≤ p < P, the primes on one track in the window number exactly the
@@ -392,6 +538,15 @@ def column_step_c : Prop :=
 The window holds at least four primes exactly when the two track errors together are at most the two track main terms together minus 4.
 
 The window holds at least four primes exactly when the two track errors together are at most the two track main terms together minus 4.
+
+**In mathematical notation:**
+
+If $`p \ge 5`$ and $`P`$ is next after $`p`$:
+
+
+```math
+\begin{aligned} & N(p, P) \ge 4 \\ &\quad \iff \mathcal{E}_1 + \mathcal{E}_5 \le \mathcal{M}_1 + \mathcal{M}_5 - 4 \end{aligned}
+```
 
 ```lean
 /-- In plain words: The window holds at least four primes exactly when the two track errors together

@@ -25,6 +25,10 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 - [`VonKochBound`](VonKochBound.md) — von Koch's error term, which the Riemann hypothesis gives
 - [`PrimeGapCMS`](PrimeGapCMS.md) — the explicit prime-gap bound proved from the Riemann hypothesis
 
+## Notation
+
+$`\zeta`$ is the Riemann zeta function. Its trivial zeros are $`-2, -4, -6, \dots`$
+
 ## Claims
 
 <a id="riemann_hypothesis"></a>
@@ -33,6 +37,15 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 Every nontrivial zero of the Riemann zeta function lies on the line where the real part is one half (taken from Alpöge's outside Lean proof, 2026).
 
 Every nontrivial zero of the Riemann zeta function has real part one half (Mathlib's RiemannHypothesis; outside Lean proof by Alpöge, 2026).
+
+**In mathematical notation:**
+
+For every complex $`s`$ that is not a trivial zero:
+
+
+```math
+\zeta(s) = 0 \ \Longrightarrow \ \operatorname{Re}(s) = \tfrac12
+```
 
 ```lean
 /-- In plain words: Every nontrivial zero of the Riemann zeta function lies on the line where the

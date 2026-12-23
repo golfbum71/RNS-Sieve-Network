@@ -24,6 +24,12 @@ node:
     framework; reading it as the index doing the carrying is this network's. The
     equivalence restates the conjecture; it does not prove it.
   key_step: "plus_composite and minus_composite: a composite 6m ± 1 splits into two factors from the 6n ± 1 columns, and the products (6a + 1)(6b + 1), (6a − 1)(6b − 1), (6a + 1)(6b − 1) are exactly what the three forms describe."
+  notation: |
+    $m$ is **in the forms** when, for some whole numbers $x, y \ge 1$, it equals one of
+
+    $$6xy + x + y, \qquad 6xy - x - y, \qquad 6xy + x - y$$
+
+    Otherwise $m$ is a **free index**.
   improves: >-
     ColumnStructure shows each column product lands in a column; this node names the
     index it lands at and turns that into an exact test for twin indices.
@@ -33,6 +39,10 @@ conclusions:
     declaration: RNS.TwinIndexForms.balanced_product
     summary: "For any cycle length, the product's turn count is x a b + a b1 + b a1 and its remainder a1 b1."
     plain: "Multiplying two numbers each written as (turns × cycle + remainder) gives turns x a b + a b1 + b a1 and remainder a1 b1, for any cycle length."
+    math: |
+      For all integers $x, a, b, a_1, b_1$:
+
+      $$\begin{aligned} &(xa + a_1)(xb + b_1) \\ &\quad = x\,(xab + ab_1 + ba_1) + a_1 b_1 \end{aligned}$$
     imports: []
     imports_status: none
     justifications:
@@ -46,6 +56,10 @@ conclusions:
     declaration: RNS.TwinIndexForms.twin_index_iff
     summary: "For m from 1 on, 6m - 1 and 6m + 1 are both prime exactly when m is of none of the forms 6xy + x + y, 6xy - x - y, 6xy + x - y."
     plain: "For any position m from 1 on, the numbers 6m − 1 and 6m + 1 are both prime exactly when m cannot be written as 6xy + x + y, 6xy − x − y or 6xy + x − y with x and y at least 1."
+    math: |
+      For every $m \ge 1$:
+
+      $$\begin{aligned} & 6m-1 \text{ and } 6m+1 \text{ are both prime} \\ &\quad \iff m \text{ is a free index} \end{aligned}$$
     imports: []
     imports_status: none
     justifications:
@@ -59,6 +73,8 @@ conclusions:
     declaration: RNS.TwinIndexForms.twin_conjecture_iff
     summary: "The twin prime conjecture holds exactly when infinitely many indices avoid all three forms (Balestrieri, Theorem 1.1)."
     plain: "There are infinitely many twin primes exactly when infinitely many positions m avoid all three of those forms (Balestrieri, Theorem 1.1)."
+    math: |
+      $$\begin{aligned} & \text{there are infinitely many twin prime pairs} \\ &\quad \iff \text{there are infinitely many free indices} \end{aligned}$$
     imports: []
     imports_status: none
     justifications:
@@ -72,8 +88,12 @@ conclusions:
 open_statements:
   - id: twin_prime_conjecture
     summary: "Twin primes exist beyond every bound."
+    math: |
+      $$\text{for every } N \text{ there is } p \ge N \text{ with } p,\ p+2 \text{ both prime}$$
   - id: infinitely_many_free_indices
     summary: "Indices avoiding all three forms exist beyond every bound."
+    math: |
+      $$\text{for every } N \text{ there is a free index } m \ge N,\ m \ge 1$$
 
 sources:
   - title: "OEIS A002822, Numbers m such that 6m-1, 6m+1 are twin primes (comment by Jon Perry, 2002)"

@@ -26,6 +26,10 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 - [`SophieGermainTheorem`](SophieGermainTheorem.md) — Sophie Germain primes in the conditional Hardy-Littlewood setting
 - [`LinearForms`](LinearForms.md) — the same encoding of a form as a pair of numbers
 
+## Notation
+
+$`p`$ is a **Sophie Germain prime** when $`p`$ and $`2p+1`$ are both prime.
+
 ## Claims
 
 <a id="germain_count_le"></a>
@@ -34,6 +38,15 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 From some point on, the Sophie Germain primes up to N number at most a constant times N divided by the square of log N.
 
 From some start on, the Sophie Germain primes up to N number at most a constant times N / log^2 N.
+
+**In mathematical notation:**
+
+There are constants $`C`$ and $`N_0`$ such that for every $`N \ge N_0`$:
+
+
+```math
+\begin{aligned} &\#\{\,1 \le p \le N : p,\ 2p+1 \text{ both prime}\,\} \\ &\qquad \le \frac{C\,N}{(\log N)^2} \end{aligned}
+```
 
 ```lean
 /-- In plain words: From some point on, the Sophie Germain primes up to N number at most a constant
@@ -61,6 +74,12 @@ def germain_count_le : Prop :=
 Adding up 1 over each Sophie Germain prime gives a finite total.
 
 The reciprocals of the Sophie Germain primes add up to a finite total.
+
+**In mathematical notation:**
+
+```math
+\sum_{\substack{p,\ 2p+1 \\ \text{both prime}}} \frac1p < \infty
+```
 
 ```lean
 /-- In plain words: Adding up 1 over each Sophie Germain prime gives a finite total.

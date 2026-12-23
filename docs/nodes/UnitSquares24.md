@@ -33,6 +33,15 @@ For any cycle length you pick (other than 0), every open position on the cycle s
 
 For a cycle length other than 0, every unit of the cycle squares to 1 exactly when the length divides 24.
 
+**In mathematical notation:**
+
+For every $`m \ge 1`$:
+
+
+```math
+\begin{aligned} & u^2 \equiv 1 \pmod m \ \text{ for every } u \text{ with } \gcd(u, m) = 1 \\ &\quad \iff m \mid 24 \end{aligned}
+```
+
 ```lean
 /-- In plain words: For any cycle length you pick (other than 0), every open position on the cycle
 squares back to 1 exactly when the length divides 24.
@@ -54,6 +63,15 @@ def units_square_one_iff : Prop :=
 The square of any prime from 5 on is one more than a multiple of 24.
 
 Every prime from 5 on squares to one more than a multiple of 24.
+
+**In mathematical notation:**
+
+For every prime $`p \ge 5`$:
+
+
+```math
+p^2 \equiv 1 \pmod{24}
+```
 
 ```lean
 /-- In plain words: The square of any prime from 5 on is one more than a multiple of 24.

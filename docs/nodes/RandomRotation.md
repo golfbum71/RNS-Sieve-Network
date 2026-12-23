@@ -27,6 +27,16 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 - [`BlockingRuns`](BlockingRuns.md) — a setting of the wheels is a shift of the cycle; blocked runs are the worst rotations
 - [`PolyaCutoff`](PolyaCutoff.md) — the Banks-Ford-Tao model sifts at Polya's cutoff
 
+## Notation
+
+$`L`$ is the limit, and $`q`$ runs over the primes below $`L`$ (the wheels).
+
+$`M = \prod_{q < L} q`$ is the length of the combined cycle.
+
+$`T`$ is a pattern: any finite set of whole numbers $`t \ge 0`$ (the offsets).
+
+$`w_T(p) = \#\{\,t \bmod p : t \in T\,\}`$ is the number of positions $`T`$ covers on the wheel of size $`p`$.
+
 ## Claims
 
 <a id="rotation_is_shift"></a>
@@ -35,6 +45,15 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 Picking one position on each wheel up to the limit, in any way you like, always picks out exactly one position of the combined cycle.
 
 Every choice of one position per active wheel is exactly one position of the combined cycle.
+
+**In mathematical notation:**
+
+For every choice of one remainder $`s_q`$ on each wheel $`q < L`$:
+
+
+```math
+\begin{aligned} &\text{there is exactly one } n \bmod M \text{ with} \\ &\quad n \equiv s_q \pmod q \ \text{ for all } q < L \end{aligned}
+```
 
 ```lean
 /-- In plain words: Picking one position on each wheel up to the limit, in any way you like, always
@@ -64,6 +83,15 @@ def rotation_is_shift : Prop :=
 The share of the combined cycle where a pattern you choose survives every wheel is the product, over the wheels, of the share of each wheel's positions the pattern leaves free.
 
 Under random rotations the chance that a pattern survives is the product over the wheels of one minus w over the wheel size.
+
+**In mathematical notation:**
+
+For every pattern $`T`$ and every limit $`L`$:
+
+
+```math
+\begin{aligned} &\frac{1}{M}\,\#\{\,n \bmod M : q \nmid n+t \text{ for all } q < L,\ t \in T\,\} \\[4pt] &\qquad = \prod_{q < L} \left(1 - \frac{w_T(q)}{q}\right) \end{aligned}
+```
 
 ```lean
 /-- In plain words: The share of the combined cycle where a pattern you choose survives every wheel

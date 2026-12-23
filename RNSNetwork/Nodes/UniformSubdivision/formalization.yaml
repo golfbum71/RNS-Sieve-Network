@@ -15,6 +15,14 @@ node:
     share exact; one on the 6n-1 side swaps columns, so each interval is off by the two columns'
     difference in the overhang.
   key_step: "floor_facts: with the new wheel p = (p − 1) + 1, the end of the K-th piece is exactly K old cycles plus an overhang whose survivors, after removing p's multiples (Meissel), come out to exactly 0 extra, so each piece holds one old cycle's survivors."
+  notation: |
+    $W$ is a finite set of primes (the wheels), $|W|$ is how many there are, and $M = \prod_{q \in W} q$ is the cycle length.
+
+    $\Phi_W(x) = \#\{\,1 \le n \le x : q \nmid n \text{ for all } q \in W\,\}$ counts the survivors up to $x$.
+
+    $\Phi^{r}_W(x)$ counts only the survivors that leave remainder $r$ on division by $6$ (one column).
+
+    $W + p$ means $W$ with one more prime $p \notin W$ added.
 conclusions:
 - id: frozen_wheels_repeat
   declaration: RNS.UniformSubdivision.frozen_wheels_repeat
@@ -22,6 +30,10 @@ conclusions:
     cycles plus a remainder, the count is that many cycles'' worth plus the count up to the
     remainder.'
   plain: "The survivors of a set of wheels repeat with the cycle: up to some number of full cycles plus a remainder, there are that many cycles' worth of survivors plus the survivors up to the remainder."
+  math: |
+    For all $m, r \ge 0$:
+
+    $$\Phi_W(mM + r) = m\,\Phi_W(M) + \Phi_W(r)$$
   imports: []
   imports_status: none
   justifications:
@@ -37,6 +49,10 @@ conclusions:
   summary: Adding a new prime wheel removes exactly its multiples, which match one-for-one
     the old survivors up to the bound divided by the new prime (Meissel's identity).
   plain: "Adding a new prime wheel removes exactly its multiples among the old survivors, and those match one-for-one the old survivors up to the bound divided by the new prime (Meissel's identity)."
+  math: |
+    For every $N \ge 0$:
+
+    $$\Phi_{W+p}(N) = \Phi_W(N) - \Phi_W\!\left(\left\lfloor \tfrac{N}{p} \right\rfloor\right)$$
   imports: []
   imports_status: none
   justifications:
@@ -53,6 +69,10 @@ conclusions:
     the rotating wheel's size minus one, each holding one frozen cycle's worth of survivors
     (a case of Lehmer 1955, Theorem 4).
   plain: "With one new wheel added, the full cycle splits into (new wheel − 1) equal pieces, and each piece holds exactly one old cycle's worth of survivors."
+  math: |
+    For every $K \ge 0$:
+
+    $$\Phi_{W+p}\!\left(\left\lfloor \frac{K M p}{p-1} \right\rfloor\right) = K\,\Phi_W(M)$$
   imports: []
   imports_status: none
   justifications:
@@ -68,6 +88,10 @@ conclusions:
   summary: For a rotating wheel on the 6n+1 side, with 2 and 3 frozen, each column gets exactly
     its share in every interval.
   plain: "With 2 and 3 among the wheels and the new wheel one above a multiple of 6, each column gets exactly its fair share in every one of those pieces."
+  math: |
+    If $2, 3 \in W$ and $p \equiv 1 \pmod 6$:
+
+    $$\Phi^{r}_{W+p}\!\left(\left\lfloor \frac{K M p}{p-1} \right\rfloor\right) = K\,\Phi^{r}_W(M)$$
   imports: []
   imports_status: none
   justifications:
@@ -83,6 +107,10 @@ conclusions:
   summary: For a rotating wheel on the 6n-1 side, with 2 and 3 frozen, each column's count
     differs from its share by the two columns' difference in the overhang.
   plain: "With 2 and 3 among the wheels and the new wheel one below a multiple of 6, each column's count in a piece differs from its fair share by the difference between the two columns in the overhang."
+  math: |
+    If $2, 3 \in W$ and $p \equiv 5 \pmod 6$, put $x = \lfloor KM/(p-1) \rfloor$. Then
+
+    $$\begin{aligned} &\Phi^{r}_{W+p}\!\left(\left\lfloor \frac{K M p}{p-1} \right\rfloor\right) + \Phi^{6-r}_W(x) \\ &\qquad = K\,\Phi^{r}_W(M) + \Phi^{r}_W(x) \end{aligned}$$
   imports: []
   imports_status: none
   justifications:
@@ -97,6 +125,10 @@ conclusions:
   declaration: RNS.UniformSubdivision.column_frozen_repeat
   summary: With wheels 2 and 3 frozen, survivors in each column repeat with the cycle.
   plain: "With 2 and 3 among the wheels, the survivors in each column repeat with the cycle."
+  math: |
+    If $2, 3 \in W$, then for all $K, N \ge 0$:
+
+    $$\Phi^{r}_W(KM + N) = K\,\Phi^{r}_W(M) + \Phi^{r}_W(N)$$
   imports: []
   imports_status: none
   justifications:
@@ -112,6 +144,10 @@ conclusions:
   summary: 'Meissel''s identity within one column: the new prime''s multiples in a column
     match the old survivors in the column it is carried from.'
   plain: "Meissel's identity within one column: the new prime's multiples in a column match the old survivors in the column that multiplying by the prime carries there."
+  math: |
+    Let $r, r'$ be such that $pj \bmod 6 = r$ exactly when $j \bmod 6 = r'$. Then
+
+    $$\Phi^{r}_{W+p}(N) + \Phi^{r'}_W\!\left(\left\lfloor \tfrac{N}{p} \right\rfloor\right) = \Phi^{r}_W(N)$$
   imports: []
   imports_status: none
   justifications:

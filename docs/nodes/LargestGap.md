@@ -24,6 +24,21 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 
 - [`JacobsthalTightness`](JacobsthalTightness.md) — Jacobsthal's problem decides which lonely-runner speed sets are tight
 
+## Notation
+
+$`W`$ is a finite set of primes (the wheels), $`|W|`$ is how many there are, and $`M = \prod_{q \in W} q`$ is the cycle length.
+
+$`\Phi_W(x) = \#\{\,1 \le n \le x : q \nmid n \text{ for all } q \in W\,\}`$ counts the survivors up to $`x`$.
+
+$`\rho_W = \Phi_W(M) / M`$ is the share of the cycle that survives.
+
+$`D`$ is a **gap bound** for $`W`$ when, for every $`n \ge 0`$,
+
+
+```math
+\begin{aligned} \Phi_W(n) - n\,\rho_W &\le D \\ \Phi_W(n) - (n+1)\,\rho_W &\ge -D \end{aligned}
+```
+
 ## Claims
 
 <a id="largest_gap_add_wheel"></a>
@@ -32,6 +47,15 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 If, for some set of prime wheels, the survivor count up to every point stays within D of its proportional share, then after adding one more prime wheel p it stays within 2D − 1/p.
 
 If the gap between the survivor count of some prime wheels and its share stays within a bound, then with one more prime wheel it stays within twice the bound minus one over the new prime.
+
+**In mathematical notation:**
+
+For a prime $`p \notin W`$:
+
+
+```math
+\begin{aligned} & D \text{ is a gap bound for } W \\ &\quad \Longrightarrow \ 2D - \tfrac1p \ \text{ is one for } W \cup \{p\} \end{aligned}
+```
 
 ```lean
 /-- In plain words: If, for some set of prime wheels, the survivor count up to every point stays

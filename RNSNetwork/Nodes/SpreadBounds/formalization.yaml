@@ -14,12 +14,22 @@ node:
     point differ by at most two to the number of remaining wheels. Both checked numerically beforehand
     (4,761 cases; the column imbalance reaches 18 at the wheels up to 23, against a bound of 128).
   key_step: "window_bounds: a stretch of fixed length holds either the rounded-down share of multiples of a number or one more, so each term of Legendre's alternating sum moves by at most 1, and there are 2^(number of wheels) terms."
+  notation: |
+    $W$ is a finite set of primes (the wheels), and $|W|$ is how many there are.
+
+    $\Phi_W(x) = \#\{\,1 \le n \le x : q \nmid n \text{ for all } q \in W\,\}$ counts the survivors up to $x$.
+
+    $\Phi^{r}_W(x)$ counts only the survivors that leave remainder $r$ on division by $6$ (one column).
 conclusions:
 - id: interval_spread_bound
   declaration: RNS.SpreadBounds.interval_spread_bound
   summary: Two stretches of the same length hold survivor counts differing by at most two to the
     number of wheels.
   plain: "Any two stretches of the same length hold numbers of survivors that differ by at most two raised to the number of wheels."
+  math: |
+    For all $x, y, \ell \ge 0$, two stretches of the same length $\ell$ hold nearly the same number of survivors:
+
+    $$\begin{aligned} &\bigl[\Phi_W(x+\ell) - \Phi_W(x)\bigr] \\ &\quad \le \bigl[\Phi_W(y+\ell) - \Phi_W(y)\bigr] + 2^{|W|} \end{aligned}$$
   imports:
   - Sawtooth.v1.legendre_count
   imports_status: identified
@@ -38,6 +48,10 @@ conclusions:
   summary: With wheels 2 and 3 frozen, the two columns' survivor counts up to any point differ by
     at most two to the number of remaining wheels.
   plain: "With the wheels 2 and 3 included, the two columns' survivor counts up to any point differ by at most two raised to the number of other wheels."
+  math: |
+    If $2, 3 \in W$, then for every $x \ge 0$:
+
+    $$\bigl|\,\Phi^{5}_W(x) - \Phi^{1}_W(x)\,\bigr| \le 2^{|W| - 2}$$
   imports:
   - Sawtooth.v1.column_legendre_count
   imports_status: identified

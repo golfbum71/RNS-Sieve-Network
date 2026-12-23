@@ -12,11 +12,19 @@ node:
   title: numbers built only from the wheels
   description: "The numbers up to x whose prime factors are all wheels up to y. Rankin's bound: their count is at most x to a power alpha times the product over the wheels of one over one minus the wheel to the minus alpha, for any alpha between 0 and 1; at alpha = 1 that product is the reciprocal of the survivor share. A lower bound counts the products of the wheels directly, and a Buchstab-type identity removes the largest wheel. Ford Chapter 5. As proved, differs from the plan: the wheels may be any finite set of primes, not only all primes up to y. Rankin's bound holds for every positive alpha, not only alpha between 0 and 1. The lower bound is weaker than Ford's: it counts only products of distinct wheels, at most u of them where y to the u is at most x, whereas Ford counts products with repetition."
   key_step: "sum_le_prod: every number built from the wheels splits uniquely into a power of the new wheel times a number built from the old ones, so the sum of n^(−α) is at most the geometric series in p^(−α) times the old sum; that is the product formula."
+  notation: |
+    $W$ is a finite set of primes.
+
+    $\Psi_W(x)$ counts the numbers from $1$ to $x$ whose prime factors all lie in $W$.
 conclusions:
 - id: rankin_upper
   declaration: RNS.SmoothNumbers.rankin_upper
   summary: "The smooth numbers up to x are at most x to the alpha times the product over the wheels of one over one minus the wheel to the minus alpha, for every positive alpha."
   plain: "For any prime wheels and any positive α, the numbers up to x built only from those wheels number at most x^α times the product over the wheels of 1/(1 − wheel^(−α)) (Rankin's trick)."
+  math: |
+    For every real $\alpha > 0$ and every $x \ge 0$:
+
+    $$\Psi_W(x) \le x^{\alpha} \prod_{p \in W} \frac{1}{1 - p^{-\alpha}}$$
   imports: []
   imports_status: none
   justifications:
@@ -30,6 +38,10 @@ conclusions:
   declaration: RNS.SmoothNumbers.smooth_count_lower
   summary: "If every wheel is at most y and y to the u is at most x, there are at least as many smooth numbers up to x as sets of at most u wheels."
   plain: "If every wheel is at most y and y^u is at most x, then there are at least as many numbers up to x built only from the wheels as there are sets of at most u wheels."
+  math: |
+    If every $p \in W$ is at most $y$, $y \ge 1$ and $y^u \le x$ (with $u$ a whole number):
+
+    $$\sum_{j=0}^{u} \binom{|W|}{j} \le \Psi_W(x)$$
   imports: []
   imports_status: none
   justifications:
@@ -43,6 +55,10 @@ conclusions:
   declaration: RNS.SmoothNumbers.smooth_buchstab
   summary: "Adding a wheel p adds the smooth numbers (for the enlarged set) up to x divided by p."
   plain: "Adding one more prime wheel p adds exactly the numbers built from the enlarged set of wheels up to x divided by p."
+  math: |
+    For a prime $p \notin W$, with $W' = W \cup \{p\}$:
+
+    $$\Psi_{W'}(x) = \Psi_W(x) + \Psi_{W'}\!\left(\left\lfloor \tfrac{x}{p} \right\rfloor\right)$$
   imports: []
   imports_status: none
   justifications:

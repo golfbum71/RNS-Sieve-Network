@@ -18,12 +18,22 @@ node:
     inequality then bounds the survivors, since a survivor has no hits. Weak (about 15,100 against the
     true 5760 for the wheels up to 13 on one cycle) but exact in every ingredient.
   key_step: "turan_inequality_holds: each position with count zero contributes the full (average)² to the sum of squared distances from the average, and that whole sum is the variance expression; so the zero-count positions cannot be too many."
+  notation: |
+    $W$ is a finite set of whole numbers (the wheel sizes).
+
+    $\omega_W(m) = \#\{\,q \in W : q \mid m\,\}$ counts how many wheels hit $m$.
+
+    $\Phi_W(x) = \#\{\,1 \le n \le x : q \nmid n \text{ for all } q \in W\,\}$ counts the survivors up to $x$.
 conclusions:
 - id: hits_sum
   declaration: RNS.TuranCycle.hits_sum
   summary: Over the positions 1 to N, the wheel hits total the sum over the wheels of N divided by the
     wheel.
   plain: "Adding up, over the positions 1 to N, how many wheels hit each position gives the same total as adding up, over the wheels, how many multiples each wheel has up to N."
+  math: |
+    For every $N \ge 0$:
+
+    $$\sum_{m=1}^{N} \omega_W(m) = \sum_{q \in W} \left\lfloor \frac{N}{q} \right\rfloor$$
   imports: []
   imports_status: none
   justifications:
@@ -39,6 +49,10 @@ conclusions:
   summary: Over the positions 1 to N, the squared hits total the sum over ordered pairs of wheels of N
     divided by their least common multiple.
   plain: "Adding up the squares of the hit counts over the positions 1 to N gives the sum, over all ordered pairs of wheels, of how many common multiples each pair has up to N."
+  math: |
+    For every $N \ge 0$:
+
+    $$\sum_{m=1}^{N} \omega_W(m)^2 = \sum_{q \in W} \sum_{r \in W} \left\lfloor \frac{N}{\mathrm{lcm}(q, r)} \right\rfloor$$
   imports: []
   imports_status: none
   justifications:
@@ -53,6 +67,10 @@ conclusions:
   declaration: RNS.TuranCycle.turan_inequality
   summary: Turán's second-moment inequality for any counting function on a finite set.
   plain: "For any way of giving each position in a finite set a count, the number of positions with count zero is controlled by how much the counts spread out around their average (Turán's inequality)."
+  math: |
+    For a finite set $s$ with $n$ members and any whole-number function $f \ge 0$ on it, put $A = \sum_{m \in s} f(m)$ and $B = \sum_{m \in s} f(m)^2$. Then
+
+    $$\#\{\,m \in s : f(m) = 0\,\} \cdot A^2 \le n\,(nB - A^2)$$
   imports: []
   imports_status: none
   justifications:
@@ -67,6 +85,14 @@ conclusions:
   declaration: RNS.TuranCycle.turan_wheels
   summary: Turán's sieve for the wheels, with both moments exact.
   plain: "Turán's inequality applied to the wheels: the survivors up to N are bounded using only the number of multiples of each wheel and of each pair of wheels, both counted exactly."
+  math: |
+    For every $N \ge 0$, put
+
+    $$A = \sum_{q \in W} \left\lfloor \frac{N}{q} \right\rfloor, \qquad B = \sum_{q, r \in W} \left\lfloor \frac{N}{\mathrm{lcm}(q, r)} \right\rfloor$$
+
+    Then
+
+    $$\Phi_W(N) \cdot A^2 \le N\,(NB - A^2)$$
   imports: []
   imports_status: none
   justifications:

@@ -27,6 +27,17 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 
 - [`StepanovWeil`](StepanovWeil.md) — the general square-root bound; the earlier, now secondary, route to Hasse's bound here
 
+## Notation
+
+$`p`$ is a prime, and $`\left(\frac{x}{p}\right)`$ is $`0`$ if $`p \mid x`$, $`1`$ if $`x`$ is a nonzero square mod $`p`$, and $`-1`$ if not.
+
+The Jacobsthal sum is
+
+
+```math
+J(n) = \sum_{x \bmod p} \left(\frac{x^3 - nx}{p}\right)
+```
+
 ## Claims
 
 <a id="three_consecutive_sum_zero"></a>
@@ -35,6 +46,15 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 On a prime wheel whose size is 3 more than a multiple of 4, scoring each position by whether the product of three consecutive positions there is a square (+1), a non-square (−1) or zero (0), the scores add up to exactly 0.
 
 On a prime wheel of size 3 more than a multiple of 4, the character of the product of three consecutive positions adds up to 0.
+
+**In mathematical notation:**
+
+For $`p \equiv 3 \pmod 4`$:
+
+
+```math
+\sum_{x \bmod p} \left(\frac{x(x+1)(x+2)}{p}\right) = 0
+```
 
 ```lean
 /-- In plain words: On a prime wheel whose size is 3 more than a multiple of 4, scoring each
@@ -59,6 +79,15 @@ def three_consecutive_sum_zero : Prop :=
 On such a wheel, the curve y² = x(x + 1)(x + 2) has exactly as many points as the wheel has positions.
 
 On a prime wheel of size 3 more than a multiple of 4, the curve y² = x(x + 1)(x + 2) has exactly the wheel size many points.
+
+**In mathematical notation:**
+
+For $`p \equiv 3 \pmod 4`$:
+
+
+```math
+\#\{\,(x, y) \bmod p : y^2 \equiv x(x+1)(x+2)\,\} = p
+```
 
 ```lean
 /-- In plain words: On such a wheel, the curve y² = x(x + 1)(x + 2) has exactly as many points as
@@ -85,6 +114,15 @@ Multiplying the twist of Jacobsthal's sum by the square of a nonzero position mu
 
 Multiplying the twist by the square of a nonzero position multiplies Jacobsthal's sum by that position's character.
 
+**In mathematical notation:**
+
+For every $`n`$ and every $`t \not\equiv 0 \pmod p`$:
+
+
+```math
+J(nt^2) = \left(\frac{t}{p}\right) J(n)
+```
+
 ```lean
 /-- In plain words: Multiplying the twist of Jacobsthal's sum by the square of a nonzero position
 multiplies the sum by that position's character (+1 or −1).
@@ -110,6 +148,15 @@ def jacobsthal_twist : Prop :=
 On an odd prime wheel, the squares of Jacobsthal's sums over all twists add up to wheel × (wheel − 1) × (1 + the character of −1).
 
 On an odd prime wheel, the squares of Jacobsthal's sums over all twists add up to the wheel size times the wheel size minus 1 times (1 plus the character of −1).
+
+**In mathematical notation:**
+
+For $`p \ne 2`$:
+
+
+```math
+\sum_{n \bmod p} J(n)^2 = p\,(p-1) \left(1 + \left(\frac{-1}{p}\right)\right)
+```
 
 ```lean
 /-- In plain words: On an odd prime wheel, the squares of Jacobsthal's sums over all twists add up
@@ -138,6 +185,15 @@ def jacobsthal_second_moment : Prop :=
 On every odd prime wheel, the character sum of the product of three consecutive positions, squared, is at most four times the wheel size (Hasse's bound for this curve).
 
 On every odd prime wheel, the squared character sum of the product of three consecutive positions is at most four times the wheel size.
+
+**In mathematical notation:**
+
+For $`p \ne 2`$:
+
+
+```math
+\left(\ \sum_{x \bmod p} \left(\frac{x(x+1)(x+2)}{p}\right)\right)^2 \le 4p
+```
 
 ```lean
 /-- In plain words: On every odd prime wheel, the character sum of the product of three consecutive

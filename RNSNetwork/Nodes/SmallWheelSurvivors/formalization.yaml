@@ -11,11 +11,21 @@ node:
   title: survivors match the share when the wheels stay below log x
   description: "With the wheels up to about log x, the numbers up to x surviving every wheel number e to minus Euler's constant times x over the logarithm of the largest wheel, asymptotically. The proof is Legendre's exact identity, whose 2 to the number of wheels error terms are small in this range, plus Mertens' third theorem. Heath-Brown, Corollary 1.2. As proved, differs from the plan: the wheels are the primes up to the integer part of log x, and the limit is stated with log log x in place of the logarithm of the largest wheel (the same limit, since that wheel is about log x). Legendre's error bound (at most 2 to the number of wheels) is added as its own claim, legendre_error."
   key_step: "two_pow_card_le: with wheels only up to log x there are at most log x + 1 of them, so Legendre's error 2^(number of wheels) is at most 2·x^(log 2), much smaller than x; then Mertens' third theorem gives the main term."
+  notation: |
+    $W$ is a finite set of primes, and $|W|$ is how many there are.
+
+    $\Phi_W(x) = \#\{\,1 \le n \le x : q \nmid n \text{ for all } q \in W\,\}$ counts the survivors up to $x$.
+
+    $\gamma$ is Euler's constant ($0.5772\ldots$).
 conclusions:
 - id: legendre_error
   declaration: RNS.SmallWheelSurvivors.legendre_error
   summary: "The survivors of prime wheels up to N differ from N times the survivor share by at most 2 to the number of wheels."
   plain: "For any set of prime wheels, the true number of survivors up to N differs from N times the surviving share by at most two raised to the number of wheels."
+  math: |
+    For every $N \ge 0$:
+
+    $$\left|\ \Phi_W(N) - N \prod_{p \in W} \left(1 - \frac1p\right)\ \right| \le 2^{|W|}$$
   imports:
   - BrunPureSieve.v1.legendre_exact
   imports_status: identified
@@ -30,6 +40,10 @@ conclusions:
   declaration: RNS.SmallWheelSurvivors.small_wheel_survivors
   summary: "The numbers up to x that no prime up to log x divides, times log log x over x, tend to e to minus Euler's constant."
   plain: "Counting the numbers up to x that no prime up to log x divides, and multiplying by log log x over x, the result tends to e to the minus Euler's constant."
+  math: |
+    Let $W_x$ be the set of primes up to $\log x$. Then
+
+    $$\lim_{x \to \infty} \frac{\Phi_{W_x}(x) \cdot \log\log x}{x} = e^{-\gamma}$$
   imports:
   - SmallWheelSurvivors.v1.legendre_error
   - MertensThird.v1.mertens_third

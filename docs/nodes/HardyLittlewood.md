@@ -16,6 +16,18 @@ Published work this node rests on or relates to; each entry says how.
 
 - G. H. Hardy, J. E. Littlewood, [Some problems of 'Partitio numerorum'; III: On the expression of a number as a sum of primes, Acta Math. 44 (1923), 1-70](https://archive.ymsc.tsinghua.edu.cn/pacm_paperurl/20170108203038474495327) — the prime k-tuple conjecture and its constant, stated here
 
+## Notation
+
+**The Hardy–Littlewood conjecture** for a pattern $`T`$ with $`k = |T|`$ offsets says that, as $`N \to \infty`$,
+
+
+```math
+\#\{\,n < N : n + t \text{ prime for all } t \in T\,\} \ \sim \ \mathfrak{S}(T)\, \frac{N}{(\log N)^k}
+```
+
+
+where $`\mathfrak{S}(T)`$ is the product of the wheel correction factors of `SingularSeries`, and $`\sim`$ means the ratio tends to $`1`$.
+
 ## Claims
 
 <a id="twin_prime_conjecture_implies_infinite_twin_primes"></a>
@@ -24,6 +36,12 @@ Published work this node rests on or relates to; each entry says how.
 If the Hardy-Littlewood prediction for twin primes is true, there are infinitely many twin primes.
 
 If the Hardy-Littlewood conjecture holds for the twin pattern, there are infinitely many twin primes.
+
+**In mathematical notation:**
+
+```math
+\begin{aligned} & \text{the conjecture for } T = \{0, 2\} \\ &\qquad \Longrightarrow \ \text{infinitely many primes } n \text{ with } n+2 \text{ prime} \end{aligned}
+```
 
 ```lean
 /-- In plain words: If the Hardy-Littlewood prediction for twin primes is true, there are infinitely

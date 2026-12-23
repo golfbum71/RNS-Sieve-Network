@@ -26,6 +26,12 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 - [`PatternUpperBound`](PatternUpperBound.md) — the bound for every pattern at its full conjectured order; not needed here
 - [`GermainReciprocals`](GermainReciprocals.md) — reuses the general fact for the Sophie Germain pairs
 
+## Notation
+
+$`P`$ is any property of whole numbers, and $`\log`$ is the natural logarithm.
+
+$`T`$ is a pattern: any finite set of whole numbers $`t \ge 0`$ (the offsets).
+
 ## Claims
 
 <a id="summable_of_count_bound"></a>
@@ -34,6 +40,23 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 If, from some point on, the positions up to N with some property number at most a constant times N divided by (log N)², then adding up 1 over each such position gives a finite total.
 
 If, from some start on, the positions with a property up to N number at most a constant times N / log^2 N, then the reciprocals of those positions add up to a finite total.
+
+**In mathematical notation:**
+
+Suppose there are constants $`C`$ and $`N_0`$ with, for all $`N \ge N_0`$,
+
+
+```math
+\#\{\,1 \le n \le N : P(n)\,\} \le \frac{C\,N}{(\log N)^2}
+```
+
+
+Then
+
+
+```math
+\sum_{\substack{n \ge 1 \\ P(n)}} \frac1n < \infty
+```
 
 ```lean
 /-- In plain words: If, from some point on, the positions up to N with some property number at most
@@ -65,6 +88,15 @@ For any pattern of two or more offsets, the positions up to N where the whole pa
 
 For every pattern of two or more offsets, the positions up to N fitting it number at most a constant (depending on the pattern) times N / log^2 N from some start on.
 
+**In mathematical notation:**
+
+For every pattern $`T`$ with at least two offsets there are constants $`C`$ and $`N_0`$ such that for all $`N \ge N_0`$:
+
+
+```math
+\begin{aligned} &\#\{\,1 \le n \le N : n+t \text{ prime for all } t \in T\,\} \\ &\qquad \le \frac{C\,N}{(\log N)^2} \end{aligned}
+```
+
 ```lean
 /-- In plain words: For any pattern of two or more offsets, the positions up to N where the whole
 pattern is prime number at most a constant (depending on the pattern) times N divided by (log
@@ -94,6 +126,15 @@ def pattern_count_bound : Prop :=
 For any pattern of two or more offsets, adding up 1 over each position where the whole pattern is prime gives a finite total.
 
 For every pattern of two or more offsets, the reciprocals of the positions fitting it add up to a finite total.
+
+**In mathematical notation:**
+
+For every pattern $`T`$ with at least two offsets:
+
+
+```math
+\sum_{\substack{n \ge 1 \\ n+t \text{ prime for all } t \in T}} \frac1n < \infty
+```
 
 ```lean
 /-- In plain words: For any pattern of two or more offsets, adding up 1 over each position where the

@@ -24,6 +24,12 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 - [`BlockingRuns`](BlockingRuns.md) — the largest survivor gap, the extreme case of the gaps whose powers this node sums
 - [`GapCertificate`](GapCertificate.md) — which gap sizes occur at all for the wheels up to 13
 
+## Notation
+
+$`W`$ is a finite set of primes, and $`M = \prod_{q \in W} q`$ is the cycle length.
+
+$`s_1 < s_2 < \dots < s_{\Phi}`$ are the survivors in one cycle: the numbers from $`1`$ to $`M`$ that no $`q \in W`$ divides. There are $`\Phi`$ of them.
+
 ## Claims
 
 <a id="gap_moment_bound"></a>
@@ -32,6 +38,15 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 For any positive power, adding up the gaps between survivors of one cycle raised to that power gives at most a constant times what perfectly even spacing would give (cited).
 
 For each positive power, the survivor gaps of one cycle raised to that power add up to at most a constant times the cycle length times the survivor share to one minus the power (cited).
+
+**In mathematical notation:**
+
+For every real $`e > 0`$ there is a constant $`C > 0`$, the same for every $`W`$, with
+
+
+```math
+\sum_{i=1}^{\Phi - 1} (s_{i+1} - s_i)^e \ \le \ C\, M \left(\frac{\Phi}{M}\right)^{1-e}
+```
 
 ```lean
 /-- In plain words: For any positive power, adding up the gaps between survivors of one cycle raised

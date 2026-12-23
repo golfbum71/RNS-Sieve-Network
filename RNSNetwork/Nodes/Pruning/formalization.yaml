@@ -15,12 +15,22 @@ node:
     over the wheels: one fewer than the wheel size where the wheel divides the
     spacing, and the run length fewer elsewhere.
   key_step: "w_ap_offsets_of_gt_not_dvd: on a wheel bigger than the run that does not divide the spacing, the run's terms all land on different positions, so it covers exactly as many positions as it has terms."
+  notation: |
+    $q$ runs over the primes below the limit $L$ (the wheels).
+
+    $M = \prod_{q < L} q$ is the length of the combined cycle.
+
+    $d$ is the spacing and $k$ is the length of the evenly spaced run $n,\ n+d,\ \dots,\ n+(k-1)d$.
 
 conclusions:
   - id: valid_starting_residues_card_formula
     declaration: RNS.Pruning.valid_starting_residues_card_formula
     summary: "Once the Lagrange-Waring condition holds, the starting positions worth testing number exactly a product over the wheels."
     plain: "Once every prime up to the run's length divides the spacing, the number of starting positions worth testing for an evenly spaced run of primes is a product over the wheels: wheel − 1 for wheels that divide the spacing, wheel − (run length) for the others."
+    math: |
+      For $d \ge 1$ and $k \ge 1$, if every prime $p \le k$ divides $d$, then
+
+      $$\begin{aligned} &\#\{\,n \bmod M : q \nmid n + id \text{ for all } q < L,\ 0 \le i < k\,\} \\[4pt] &\qquad = \prod_{q < L} \begin{cases} q - 1 & \text{if } q \mid d \\ q - k & \text{if } q \nmid d \end{cases} \end{aligned}$$
     imports: 
       - SurvivorCount.v1.general_survivor_count
     imports_status: identified

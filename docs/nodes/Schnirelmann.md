@@ -29,6 +29,23 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 - [`RomanoffTheorem`](RomanoffTheorem.md) — the same second-moment argument
 - [`GapConjectures`](GapConjectures.md) — Goldbach's conjecture would give three summands; this node gives a fixed number without it
 
+## Notation
+
+$`\pi(N)`$ is the number of primes up to $`N`$.
+
+$`r(n) = \#\{\,0 < m < n : m \text{ and } n-m \text{ both prime}\,\}`$ counts Goldbach pairs.
+
+$`F(n) = \prod_{p \mid n,\ p \ge 5} \frac{p}{p-2}`$, over primes $`p`$.
+
+$`\mathcal{P} = \{0, 1\} \cup \{\,p + q : p, q \text{ prime}\,\}`$ is the set of prime-pair sums.
+
+$`A + B`$ is the set of all sums $`a + b`$, and $`hA = A + \dots + A`$ ($`h`$ times). The **Schnirelmann density** is
+
+
+```math
+\sigma(A) = \inf_{n \ge 1} \frac{\#\{\,a \in A : 1 \le a \le n\,\}}{n}
+```
+
 ## Claims
 
 <a id="goldbach_first_moment"></a>
@@ -37,6 +54,15 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 Adding up the number of Goldbach pairs of every number from 0 to 2N gives at least (the number of primes up to N)²: each ordered pair of primes up to N is one Goldbach pair of its sum.
 
 The Goldbach pair counts of the numbers from 0 to twice N total at least the square of the number of primes up to N.
+
+**In mathematical notation:**
+
+For every $`N \ge 0`$:
+
+
+```math
+\pi(N)^2 \le \sum_{n=0}^{2N} r(n)
+```
 
 ```lean
 /-- In plain words: Adding up the number of Goldbach pairs of every number from 0 to 2N gives at
@@ -65,6 +91,15 @@ There is a constant C such that, for every N, the squares of the Selberg factor 
 
 There is a constant such that the squares of the Selberg factor of the numbers from 1 to N total at most the constant times N, for every N.
 
+**In mathematical notation:**
+
+There is a constant $`C > 0`$ such that for every $`N \ge 0`$:
+
+
+```math
+\sum_{n=1}^{N} F(n)^2 \le C N
+```
+
 ```lean
 /-- In plain words: There is a constant C such that, for every N, the squares of the Selberg factor
 of the numbers 1 to N add up to at most C × N.
@@ -90,6 +125,15 @@ def pair_factor_second_moment : Prop :=
 There is a constant C and a starting point such that, from there on, (the sum of the squared Goldbach counts of the numbers up to N) × (log N)⁴ is at most C × N³.
 
 From some point on, the squares of the Goldbach pair counts of the numbers up to N, added up and multiplied by the fourth power of log N, are at most a constant times the cube of N.
+
+**In mathematical notation:**
+
+There are constants $`C > 0`$ and $`N_0`$ such that for every $`N \ge N_0`$:
+
+
+```math
+(\log N)^4 \sum_{n=0}^{N} r(n)^2 \le C N^3
+```
 
 ```lean
 /-- In plain words: There is a constant C and a starting point such that, from there on, (the sum of
@@ -120,6 +164,12 @@ The set of numbers that are 0, 1 or a sum of two primes has positive Schnirelman
 
 The set of numbers that are 0, 1 or a sum of two primes has positive Schnirelmann density.
 
+**In mathematical notation:**
+
+```math
+\sigma(\mathcal{P}) > 0
+```
+
 ```lean
 /-- In plain words: The set of numbers that are 0, 1 or a sum of two primes has positive
 Schnirelmann density.
@@ -145,6 +195,15 @@ For two sets of whole numbers that both contain 0, the Schnirelmann density of t
 
 For two sets of numbers containing 0, the Schnirelmann density of the sumset is at least the sum of the two densities minus their product.
 
+**In mathematical notation:**
+
+For sets $`A, B`$ of whole numbers, both containing $`0`$:
+
+
+```math
+\sigma(A) + \sigma(B) - \sigma(A)\,\sigma(B) \le \sigma(A + B)
+```
+
 ```lean
 /-- In plain words: For two sets of whole numbers that both contain 0, the Schnirelmann density of
 their sumset is at least the sum of the two densities minus their product.
@@ -168,6 +227,15 @@ def schnirelmann_inequality : Prop :=
 A set of whole numbers that contains 0 and has positive Schnirelmann density reaches every whole number as a sum of some fixed number of its members.
 
 A set of numbers containing 0 with positive Schnirelmann density reaches every number with some fixed number of summands.
+
+**In mathematical notation:**
+
+If $`0 \in A`$ and $`\sigma(A) > 0`$, then for some $`h`$
+
+
+```math
+hA = \{0, 1, 2, 3, \dots\}
+```
 
 ```lean
 /-- In plain words: A set of whole numbers that contains 0 and has positive Schnirelmann density
@@ -193,6 +261,15 @@ def schnirelmann_basis : Prop :=
 There is a fixed number c such that every number from 2 on is a sum of at most c primes.
 
 There is a number c such that every number from 2 on is the sum of at most c primes.
+
+**In mathematical notation:**
+
+There is a number $`c`$ such that every $`n \ge 2`$ is a sum of at most $`c`$ primes:
+
+
+```math
+n = p_1 + p_2 + \dots + p_j, \qquad j \le c
+```
 
 ```lean
 /-- In plain words: There is a fixed number c such that every number from 2 on is a sum of at most c

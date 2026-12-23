@@ -16,6 +16,10 @@ Published work this node rests on or relates to; each entry says how.
 
 - [Safe and Sophie Germain primes (Wikipedia)](https://en.wikipedia.org/wiki/Safe_and_Sophie_Germain_primes) — states that a Sophie Germain prime above 3 leaves remainder 2 on division by 3, and remainder 3, 9 or 11 on division by 20; this node's column and last-digit claims follow from those
 
+## Notation
+
+$`p`$ is a **Sophie Germain prime** when $`p`$ and $`2p+1`$ are both prime.
+
 ## Claims
 
 <a id="sophie_germain_mod_six"></a>
@@ -24,6 +28,15 @@ Published work this node rests on or relates to; each entry says how.
 Every Sophie Germain prime bigger than 3 sits one below a multiple of 6.
 
 Every Sophie Germain prime above 3 lies in the 6n-1 column.
+
+**In mathematical notation:**
+
+For every Sophie Germain prime $`p > 3`$:
+
+
+```math
+p \equiv 5 \pmod 6
+```
 
 ```lean
 /-- In plain words: Every Sophie Germain prime bigger than 3 sits one below a multiple of 6.
@@ -49,6 +62,15 @@ No Sophie Germain prime ends in the digit 7.
 
 No Sophie Germain prime ends in 7.
 
+**In mathematical notation:**
+
+For every Sophie Germain prime $`p`$:
+
+
+```math
+p \not\equiv 7 \pmod{10}
+```
+
 ```lean
 /-- In plain words: No Sophie Germain prime ends in the digit 7.
 
@@ -72,6 +94,15 @@ def sophie_germain_not_ends_in_seven : Prop :=
 Every Sophie Germain prime bigger than 5 ends in 1, 3 or 9.
 
 A Sophie Germain prime above 5 ends in 1, 3 or 9.
+
+**In mathematical notation:**
+
+For every Sophie Germain prime $`p > 5`$:
+
+
+```math
+p \bmod 10 \in \{1, 3, 9\}
+```
 
 ```lean
 /-- In plain words: Every Sophie Germain prime bigger than 5 ends in 1, 3 or 9.

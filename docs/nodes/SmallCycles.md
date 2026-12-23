@@ -27,6 +27,17 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 - [`TerrasStoppingTime`](TerrasStoppingTime.md) — the paradox and finite-block laws use the same gap between powers of 2 and 3
 - [`CollatzHub`](CollatzHub.md) — its PowerGap hypothesis is the same kind of outside bound on 2 against 3
 
+## Notation
+
+**The shortcut map** is $`S(x) = x/2`$ for even $`x`$ and $`S(x) = (3x+1)/2`$ for odd $`x`$; $`S^m`$ applies it $`m`$ times.
+
+**Ellison's bound**, taken as a hypothesis: for $`a \ge 12`$ other than $`13, 14, 16, 19, 27`$, and any $`b`$ with $`3^b < 2^a`$,
+
+
+```math
+2^a - 3^b > 1.8^a
+```
+
 ## Claims
 
 <a id="no_small_cycles"></a>
@@ -35,6 +46,15 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 Assuming a weakened form of Ellison's bound, no positive number comes back to itself after m halving-style Collatz steps, for any m from 1 up to the number of binary digits of the number (Sterin-Woods Open Problem 3.2).
 
 Conditional on Ellison's bound (weakened form), no x returns to itself after m one-digit steps with 0 < m at most the ceiling of log2 x (Sterin-Woods Open Problem 3.2).
+
+**In mathematical notation:**
+
+If Ellison's bound holds, then for every $`x`$:
+
+
+```math
+1 \le m \le \lceil \log_2 x \rceil \ \Longrightarrow \ S^m(x) \ne x
+```
 
 ```lean
 /-- In plain words: Assuming a weakened form of Ellison's bound, no positive number comes back to

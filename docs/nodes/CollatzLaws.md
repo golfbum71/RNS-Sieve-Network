@@ -23,6 +23,14 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 - [`CollatzHub`](CollatzHub.md) — its one-digit step, carry law and ending law are the inputs
 - [`TerrasStoppingTime`](TerrasStoppingTime.md) — the coefficient stopping time and the finite-block law use the same carry law
 
+## Notation
+
+**The shortcut map** is $`S(x) = x/2`$ for even $`x`$ and $`S(x) = (3x+1)/2`$ for odd $`x`$; $`S^k`$ applies it $`k`$ times.
+
+$`t_k(x)`$ is how many of $`x, S(x), \dots, S^{k-1}(x)`$ are odd.
+
+$`P`$ is the **peak** of $`x`$ when it is the largest number on the path $`x, S(x), S^2(x), \dots`$. The start $`x`$ is a **pioneer** when no smaller start has the same peak.
+
 ## Claims
 
 <a id="same_quotient"></a>
@@ -31,6 +39,15 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 After any number of halving-style Collatz steps, the number you reach divided by 3 to the number of odd steps (rounded down) equals the starting number divided by 2 to the number of steps (rounded down).
 
 After k one-digit steps with u odd, the number reached divided by 3^u (rounded down) equals the start divided by 2^k (rounded down).
+
+**In mathematical notation:**
+
+For all $`x, k \ge 0`$:
+
+
+```math
+\left\lfloor \frac{S^k(x)}{3^{t_k(x)}} \right\rfloor = \left\lfloor \frac{x}{2^k} \right\rfloor
+```
 
 ```lean
 /-- In plain words: After any number of halving-style Collatz steps, the number you reach divided by
@@ -60,6 +77,15 @@ If two pioneers (each the smallest starting number whose path tops out at its pe
 
 Two pioneers (each the smallest number whose path tops out at its peak) whose climbs to their peaks share a value are the same number.
 
+**In mathematical notation:**
+
+Let $`a`$ and $`b`$ be pioneers with peaks $`P_a`$ and $`P_b`$. If some number $`v`$ lies on both paths, on each one at or before its peak, then
+
+
+```math
+a = b
+```
+
 ```lean
 /-- In plain words: If two pioneers (each the smallest starting number whose path tops out at its
 peak) pass through a common value on the way up to their peaks, they are the same number.
@@ -88,6 +114,15 @@ def pioneer_peaks : Prop :=
 
 3^(2^(j+1)) leaves remainder 1 on division by 2^(j+3): powers of 3 repeat modulo powers of 2.
 
+**In mathematical notation:**
+
+For every $`j \ge 0`$:
+
+
+```math
+3^{2^{j+1}} \equiv 1 \pmod{2^{j+3}}
+```
+
 ```lean
 /-- In plain words: 3 raised to the power 2^(j+1) leaves remainder 1 on division by 2^(j+3), so
 powers of 3 repeat their pattern on each binary cycle.
@@ -108,6 +143,15 @@ def three_pow_period : Prop :=
 Starting just below 3^d times m, the first j + 3 steps go odd or even in exactly the same pattern whether the run length is d or d + 2^(j+1).
 
 After the top 3^d m - 1 of a run, the first j + 3 steps take the same odd/even pattern for run lengths d and d + 2^(j+1).
+
+**In mathematical notation:**
+
+For $`m \ge 1`$, $`d \ge 0`$ and $`i < j + 3`$:
+
+
+```math
+S^i\bigl(3^{\,d + 2^{j+1}} m - 1\bigr) \equiv S^i\bigl(3^d m - 1\bigr) \pmod 2
+```
 
 ```lean
 /-- In plain words: Starting just below 3^d times m, the first j + 3 steps go odd or even in exactly

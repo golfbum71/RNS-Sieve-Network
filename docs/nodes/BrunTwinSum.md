@@ -27,6 +27,10 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 - [`ShareBounds`](ShareBounds.md) — its wheel-level twin share is the sieve heart of Brun's argument; the cited proof does not use the Lean claim
 - [`TwinConstant`](TwinConstant.md) — the twin-prime constant that sets the size of the twin count Brun's sum adds up
 
+## Notation
+
+The sum runs over all twin prime pairs $`p,\ p+2`$.
+
 ## Claims
 
 <a id="brun_sum_finite"></a>
@@ -35,6 +39,12 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 Adding up 1 over each twin prime gives a finite total, even though there may be infinitely many twin primes.
 
 The twin-prime reciprocals have a finite sum.
+
+**In mathematical notation:**
+
+```math
+\sum_{\substack{p,\ p+2 \\ \text{both prime}}} \left(\frac1p + \frac{1}{p+2}\right) < \infty
+```
 
 ```lean
 /-- In plain words: Adding up 1 over each twin prime gives a finite total, even though there may be

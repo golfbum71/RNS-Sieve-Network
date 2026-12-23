@@ -36,6 +36,15 @@ For any two primes from 5 on, the gap between their squares is a multiple of 24.
 
 For primes from 5 on, the larger square minus the smaller square is divisible by 24.
 
+**In mathematical notation:**
+
+For primes $`5 \le p < q`$:
+
+
+```math
+24 \mid q^2 - p^2
+```
+
 ```lean
 /-- In plain words: For any two primes from 5 on, the gap between their squares is a multiple of 24.
 
@@ -55,6 +64,15 @@ def window_length_mod_24 : Prop :=
 For any two primes from 3 on, the gap between their squares is at least four times the smaller prime plus 4.
 
 For primes from 3 on, the larger square minus the smaller square is at least four times the smaller prime plus 4.
+
+**In mathematical notation:**
+
+For primes $`3 \le p < q`$:
+
+
+```math
+q^2 - p^2 \ge 4p + 4
+```
 
 ```lean
 /-- In plain words: For any two primes from 3 on, the gap between their squares is at least four

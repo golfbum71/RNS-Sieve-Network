@@ -12,11 +12,17 @@ node:
   title: "on one wheel, the residue character of a pair pattern adds up to −1"
   description: "On a prime wheel, give each position +1 if it is a nonzero square, −1 if it is not a square, and 0 at 0 (the quadratic character). For two offsets, multiply a position's distances from them and add the character of the product around the wheel: the total is −1 when the offsets sit on different positions of the wheel, and the wheel size minus 1 when they coincide. The same −1 holds for any quadratic whose discriminant is not 0, split or not. This is the exact degree-two case of the square-root bounds of Hasse and Weil (nodes HasseCurve, StepanovWeil); the proof goes through Mathlib's Jacobi sums. A classical fact, not new here."
   key_step: "sum_mul_add_eq: rescaling turns the sum for x(x + d) into the sum for t(t + 1), which is a Jacobi sum of the quadratic character with itself; Mathlib evaluates that as minus the character of −1, and the two factors of the character of −1 multiply to 1."
+  notation: |
+    $p$ is a prime, and $\left(\frac{x}{p}\right)$ is $0$ if $p \mid x$, $1$ if $x$ is a nonzero square mod $p$, and $-1$ if not.
 conclusions:
 - id: pair_char_sum_distinct
   declaration: RNS.QuadraticCharSum.pair_char_sum_distinct
   summary: "On an odd prime wheel, the character of the product of the distances to two different offsets adds up to −1."
   plain: "On an odd prime wheel, go round every position and score +1 when the product of its distances to two different offsets is a nonzero square, −1 when it is a non-square, 0 when it is zero; the total is always −1."
+  math: |
+    For $p \ne 2$ and $a \not\equiv b \pmod p$:
+
+    $$\sum_{x \bmod p} \left(\frac{(x+a)(x+b)}{p}\right) = -1$$
   imports: []
   imports_status: none
   justifications:
@@ -30,6 +36,10 @@ conclusions:
   declaration: RNS.QuadraticCharSum.pair_char_sum_equal
   summary: "On any prime wheel, the character of the squared distance to one offset adds up to the wheel size minus 1."
   plain: "On any prime wheel, the same scoring for the square of the distance to one offset totals the wheel size minus 1."
+  math: |
+    For every $a$:
+
+    $$\sum_{x \bmod p} \left(\frac{(x+a)^2}{p}\right) = p - 1$$
   imports: []
   imports_status: none
   justifications:
@@ -43,6 +53,10 @@ conclusions:
   declaration: RNS.QuadraticCharSum.quadratic_char_sum
   summary: "On an odd prime wheel, the character of a quadratic with nonzero discriminant adds up to −1."
   plain: "On an odd prime wheel, scoring a quadratic whose discriminant is not zero (+1 for nonzero squares, −1 for non-squares, 0 for zero) round every position always totals −1."
+  math: |
+    For $p \ne 2$ and $b^2 - 4c \not\equiv 0 \pmod p$:
+
+    $$\sum_{x \bmod p} \left(\frac{x^2 + bx + c}{p}\right) = -1$$
   imports: []
   imports_status: none
   justifications:

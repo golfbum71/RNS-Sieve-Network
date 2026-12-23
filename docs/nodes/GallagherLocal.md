@@ -22,6 +22,19 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 
 - [`GallagherAverage`](GallagherAverage.md) — the full theorem over all wheels, cited; this proves its first step
 
+## Notation
+
+$`T`$ is a pattern: any finite set of whole numbers $`t \ge 0`$ (the offsets). It has $`k = |T|`$ offsets.
+
+$`w_T(p) = \#\{\,t \bmod p : t \in T\,\}`$ is the number of positions $`T`$ covers on the wheel of size $`p`$.
+
+The factor of one wheel is
+
+
+```math
+\mathfrak{S}_p(T) = \frac{1 - w_T(p)/p}{(1 - 1/p)^k}
+```
+
 ## Claims
 
 <a id="one_wheel_average"></a>
@@ -30,6 +43,15 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 For a single prime wheel, the correction factor of a pattern, averaged over all sets of k offsets below h, gets closer and closer to 1 as h grows.
 
 For one prime wheel, the correction factor averaged over all sets of k offsets below h tends to 1 as h grows.
+
+**In mathematical notation:**
+
+For every prime $`p`$ and every $`k \ge 1`$, averaging over all patterns of $`k`$ offsets chosen from $`0, \dots, h-1`$:
+
+
+```math
+\lim_{h \to \infty} \binom{h}{k}^{-1} \sum_{\substack{T \subseteq \{0, \dots, h-1\} \\ |T| = k}} \mathfrak{S}_p(T) = 1
+```
 
 ```lean
 /-- In plain words: For a single prime wheel, the correction factor of a pattern, averaged over all

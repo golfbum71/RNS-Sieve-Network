@@ -26,6 +26,15 @@ Up to any ceiling you pick, a number is prime exactly when none of the primes up
 
 Below a ceiling, a number is prime exactly when no smaller prime at or below the square root of the ceiling divides it.
 
+**In mathematical notation:**
+
+For all whole numbers $`2 \le x \le X`$:
+
+
+```math
+\begin{aligned} &x \text{ is prime} \iff \text{ no prime } p < x \\ &\quad \text{with } p \le \lfloor \sqrt{X} \rfloor \text{ divides } x \end{aligned}
+```
+
 ```lean
 /-- In plain words: Up to any ceiling you pick, a number is prime exactly when none of the primes up
 to the square root of the ceiling divides it (other than the number itself).

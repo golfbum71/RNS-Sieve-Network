@@ -26,6 +26,15 @@ For every prime from 11 on, its square is smaller than the product of all the pr
 
 For every prime from 11 on, its square is smaller than the product of the primes below it (Bonse's inequality).
 
+**In mathematical notation:**
+
+For every prime $`p \ge 11`$:
+
+
+```math
+p^2 < \prod_{\substack{q < p \\ q \text{ prime}}} q
+```
+
 ```lean
 /-- In plain words: For every prime from 11 on, its square is smaller than the product of all the
 primes below it (Bonse's inequality).

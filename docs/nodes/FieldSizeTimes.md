@@ -24,6 +24,12 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 - [`SmallDivisorPulse`](SmallDivisorPulse.md) — the same kind of time, one over a number; here the number is the number of runners
 - [`JacobsthalTightness`](JacobsthalTightness.md) — which speed sets are tight, and why that waits on Jacobsthal's problem
 
+## Notation
+
+$`\|x\|`$ is the distance from $`x`$ to the nearest whole number.
+
+$`S`$ is a finite set of integer speeds. A time $`t = k/m`$ is **lonely** for $`S`$ when $`\|vt\| \ge \dfrac{1}{|S|+1}`$ for every $`v \in S`$.
+
 ## Claims
 
 <a id="field_size_far_iff"></a>
@@ -32,6 +38,15 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 When the lap is cut into as many parts as there are runners, a point is far enough from the start exactly when it is not the start itself.
 
 With as many parts to the lap as runners, a point is far enough from the start exactly when it is not at the start.
+
+**In mathematical notation:**
+
+For $`N \ge 1`$ and every integer $`y`$:
+
+
+```math
+\left\| \frac{y}{N} \right\| \ge \frac1N \iff N \nmid y
+```
 
 ```lean
 /-- In plain words: When the lap is cut into as many parts as there are runners, a point is far
@@ -58,6 +73,15 @@ def field_size_far_iff : Prop :=
 At a time whose denominator is the number of runners (counting the one standing still), the runner standing still is lonely exactly when no speed times the numerator is a multiple of that number.
 
 The runner standing still is lonely at a time with the number of runners as denominator exactly when no speed times the numerator is a multiple of the number of runners.
+
+**In mathematical notation:**
+
+For every integer $`s`$, with $`N = |S| + 1`$:
+
+
+```math
+\begin{aligned} & \frac{s}{N} \text{ is a lonely time for } S \\ &\quad \iff N \nmid vs \ \text{ for every } v \in S \end{aligned}
+```
 
 ```lean
 /-- In plain words: At a time whose denominator is the number of runners (counting the one standing
@@ -86,6 +110,15 @@ def field_size_lonely_iff : Prop :=
 When the number of runners is prime and the speeds are 1, 2, ..., k, the runner standing still is lonely at a numerator over that prime exactly when the numerator is not a multiple of the prime.
 
 If the number of runners is prime, the consecutive speeds are lonely at a numerator over the number of runners exactly when the numerator is not a multiple of it.
+
+**In mathematical notation:**
+
+Let $`k+1`$ be prime. For every integer $`s`$:
+
+
+```math
+\begin{aligned} & \frac{s}{k+1} \text{ is a lonely time for } \{1, 2, \dots, k\} \\ &\quad \iff k + 1 \nmid s \end{aligned}
+```
 
 ```lean
 /-- In plain words: When the number of runners is prime and the speeds are 1, 2, ..., k, the runner

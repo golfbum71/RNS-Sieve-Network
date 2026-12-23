@@ -30,12 +30,22 @@ node:
     pile_up_frees_iff; the pack is any finite family of speeds, so the same claims cover the empty pack
     and packs with repeated speeds.'
   key_step: "pile_up_frees_iff_holds: if the target's speed u is not a multiple of the pack's factor g, write d = gcd(u, g) and g = d × e with e ≥ 2; Bézout's identity gives a time when the pack is at the start and the target sits at c/e of a lap with c = e/2 rounded down, which is at least a third from the start."
+  notation: |
+    $\|x\|$ is the distance from $x$ to the nearest whole number.
+
+    $S$ is a finite set of integer speeds. A time $t = k/m$ is **lonely** for $S$ when $\|vt\| \ge \dfrac{1}{|S|+1}$ for every $v \in S$.
+
+    $P$ is a finite pack of runners with integer speeds $s_i$, $g$ is the greatest common divisor of those speeds, and $u$ is an integer speed of one more runner.
 conclusions:
 - id: pack_together_iff
   declaration: RNS.PileUpLock.pack_together_iff
   summary: All the pack is at the start at a fractional time exactly when the denominator divides the
     greatest common factor of the pack's speeds times the numerator.
   plain: "A group of runners (the pack) are all at the start at a time with a given denominator exactly when that denominator divides the pack's greatest common factor of speeds times the numerator."
+  math: |
+    At time $k/m$ the whole pack is at the start exactly when
+
+    $$m \mid s_i k \ \text{ for all } i \in P \iff m \mid gk$$
   imports: []
   imports_status: none
   justifications:
@@ -51,6 +61,10 @@ conclusions:
   summary: If the target's speed is a multiple of the pack's greatest common factor, the target is at
     the start whenever the whole pack is.
   plain: "If a target runner's speed is a multiple of the pack's greatest common factor of speeds, the target is at the start whenever the whole pack is."
+  math: |
+    If $m \ge 1$, $m \mid s_i k$ for all $i \in P$, and $g \mid u$:
+
+    $$uk \equiv 0 \pmod m$$
   imports: []
   imports_status: none
   justifications:
@@ -66,6 +80,10 @@ conclusions:
   summary: Some moment has the whole pack at the start and the target at least a third of a lap away exactly
     when the target's speed is not a multiple of the pack's greatest common factor.
   plain: "There is a moment when the whole pack is at the start and the target runner is at least a third of a lap away exactly when the target's speed is not a multiple of the pack's greatest common factor of speeds."
+  math: |
+    $$\begin{aligned} & \text{at some time } k/m \text{ the pack is at the start} \\ & \text{and } \left\| \frac{uk}{m} \right\| \ge \frac13 \\ &\quad \iff g \nmid u \end{aligned}$$
+
+    "At the start" means $m \mid s_i k$ for all $i \in P$.
   imports: []
   imports_status: none
   justifications:
@@ -82,6 +100,10 @@ conclusions:
     the target is freed exactly when its relative speed is not a multiple of the greatest common factor
     of the pack''s relative speeds.'
   plain: "The same holds with the pack together at any shared point instead of the start: measure all speeds relative to one speed, and the target is freed exactly when its relative speed is not a multiple of the pack's relative greatest common factor."
+  math: |
+    Let $a$ be an integer, and $g_a$ the greatest common divisor of the differences $s_i - a$. Then
+
+    $$\begin{aligned} & \text{some } k/m \text{ has } \ m \mid (s_i - a)k \ \text{ for all } i \in P \\ & \text{and } \left\| \frac{(u-a)k}{m} \right\| \ge \frac13 \\ &\quad \iff g_a \nmid u - a \end{aligned}$$
   imports:
   - PileUpLock.v1.pile_up_frees_iff
   imports_status: identified

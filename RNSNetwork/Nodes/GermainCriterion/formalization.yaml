@@ -18,6 +18,22 @@ node:
     of L-functions, with the Hurwitz zeta value at 0 from HurwitzZetaZero. Everything rests on Mathlib
     alone.
   key_step: "The character transform: weighting the signed remainder sum by an odd character χ gives (product over wheels of χ(wheel) − 1) times a sum that equals a multiple of L(χ, 0), which is not zero; so the remainders cancel exactly when every odd character is 1 at some wheel."
+  notation: |
+    $W$ is a finite set of primes (the wheels), $|W|$ is how many there are, and $M = \prod_{q \in W} q$ is the cycle length.
+
+    $\Phi_W(x) = \#\{\,1 \le n \le x : q \nmid n \text{ for all } q \in W\,\}$ counts the survivors up to $x$.
+
+    $\mu$ is the Möbius function: $\mu(d) = (-1)^j$ when $d$ is a product of $j$ different primes. The alternating sum of remainders is
+
+    $$R_{W,k}(a) = \sum_{d \mid M} \mu(d) \left(\frac{aM}{d} \bmod k\right)$$
+
+     "The remainders cancel for $(W, k)$" means $R_{W,k}(a) = 0$ for every $a \ge 0$.
+
+    $W$ **splits evenly into $k$ parts** when, for every $a \ge 0$,
+
+    $$k\,\Phi_W\!\left(\left\lfloor \frac{aM}{k} \right\rfloor\right) = a\,\Phi_W(M)$$
+
+    $\chi$ and $\psi$ are Dirichlet characters, $\bar\chi$ is the inverse character, and $\chi$ is **odd** when $\chi(-1) = -1$. $L(s, \chi)$ is the L-function, and $\chi^{*}$ is the primitive character that $\chi$ comes from.
   improves: LehmerSplit gives an even split when one wheel leaves remainder 1, for any number of
     wheels. For two wheels this node adds the second sufficient case (the second wheel the negative of
     the first, with the first wheel's square leaving remainder 1), which LehmerSplit does not cover.
@@ -28,6 +44,14 @@ conclusions:
     remainder 1 on division by k, or the first wheel's square leaves remainder 1 and the two wheels
     add up to a multiple of k.
   plain: "For two different prime wheels p and q, the survivors split evenly into k equal parts if p leaves remainder 1 on division by k, or q does, or p² leaves remainder 1 and p + q is a multiple of k."
+  math: |
+    Let $W = \{p, q\}$ with $p \ne q$ and $k \ge 1$. If one of
+
+    $$\begin{aligned} & p \equiv 1 \pmod k \\ & q \equiv 1 \pmod k \\ & p^2 \equiv 1 \ \text{ and } \ p + q \equiv 0 \pmod k \end{aligned}$$
+
+    holds, then for every $a \ge 0$:
+
+    $$k\,\Phi_W\!\left(\left\lfloor \frac{apq}{k} \right\rfloor\right) = a\,\Phi_W(pq)$$
   imports:
   - Sawtooth.v1.even_split_iff_remainders_cancel
   imports_status: identified
@@ -46,6 +70,10 @@ conclusions:
   summary: For an odd primitive Dirichlet character, the L-function does not vanish at 0 (from
     Mathlib's functional equation and the nonvanishing at 1).
   plain: "For an odd primitive Dirichlet character, its L-function is not zero at 0."
+  math: |
+    For every odd primitive character $\chi$:
+
+    $$L(0, \chi) \ne 0$$
   imports: []
   imports_status: none
   justifications:
@@ -61,6 +89,10 @@ conclusions:
   summary: For an odd primitive Dirichlet character, the sum of each residue of the cycle weighted by
     the character is not zero.
   plain: "For an odd primitive Dirichlet character χ modulo N, the sum of χ(j) × j over the residues j is not zero."
+  math: |
+    For every odd primitive character $\chi$ mod $N$:
+
+    $$\sum_{j=0}^{N-1} \chi(j)\, j \ne 0$$
   imports:
   - HurwitzZetaZero.v1.hurwitz_zeta_at_zero
   imports_status: identified
@@ -80,6 +112,10 @@ conclusions:
     all residues gives the product over the wheels of (character at the wheel minus 1), times the
     character-weighted residue sum (Germain's (3.1), in remainder form).
   plain: "Weighting Sawtooth's signed remainder sum by the inverse of a Dirichlet character and adding over all residues gives the product over the wheels of (χ(wheel) − 1), times the sum of χ⁻¹(j) × j."
+  math: |
+    If no $p \in W$ divides $k$, then for every character $\chi$ mod $k$:
+
+    $$\begin{aligned} &\sum_{j=0}^{k-1} \bar\chi(j)\, R_{W,k}(j) \\ &\qquad = \prod_{p \in W} \bigl(\chi(p) - 1\bigr) \cdot \sum_{i=0}^{k-1} \bar\chi(i)\, i \end{aligned}$$
   imports: []
   imports_status: none
   justifications:
@@ -96,6 +132,10 @@ conclusions:
   summary: For a nontrivial Dirichlet character of modulus N other than 1, the character-weighted
     residue sum equals minus N times the L-function at 0.
   plain: "For a nontrivial Dirichlet character ψ of modulus N other than 1, the sum of ψ(j) × j over the residues equals −N times the L-function of ψ at 0."
+  math: |
+    For $N \ne 1$ and a character $\psi$ mod $N$ other than the trivial one:
+
+    $$\sum_{j=0}^{N-1} \psi(j)\, j = -N\, L(0, \psi)$$
   imports:
   - HurwitzZetaZero.v1.hurwitz_zeta_at_zero
   imports_status: identified
@@ -114,6 +154,10 @@ conclusions:
     nonzero exactly when the primitive character behind it differs from 1 at every prime of the
     modulus (Germain's (3.2)).
   plain: "For an odd Dirichlet character ψ, the sum of ψ(j) × j is nonzero exactly when the primitive character behind ψ is not 1 at any prime dividing the modulus."
+  math: |
+    For an odd character $\psi$ mod $k$:
+
+    $$\begin{aligned} & \sum_{j=0}^{k-1} \psi(j)\, j \ne 0 \\ &\quad \iff \psi^{*}(p) \ne 1 \ \text{ for every prime } p \mid k \end{aligned}$$
   imports:
   - HurwitzZetaZero.v1.hurwitz_zeta_at_zero
   imports_status: identified
@@ -133,6 +177,14 @@ conclusions:
     coprime to k exactly when every odd character mod k equals 1 at a wheel, or has its inverse's
     primitive character equal to 1 at a prime of k (Germain's Proposition 3.1).
   plain: "For prime wheels not dividing k, the signed remainder sum is 0 at every residue coprime to k exactly when every odd character modulo k is 1 at some wheel, or its inverse's primitive character is 1 at some prime of k."
+  math: |
+    Let $W$ be nonempty with no $p \in W$ dividing $k$. Then these are equivalent:
+
+    (1) $R_{W,k}(j) = 0$ for every $j$ with $\gcd(j, k) = 1$;
+
+    (2) every odd character $\chi$ mod $k$ has
+
+    $$\begin{aligned} & \chi(p) = 1 \ \text{ for some } p \in W, \\ \text{or}\quad & \bar\chi^{*}(p) = 1 \ \text{ for some prime } p \mid k \end{aligned}$$
   imports:
   - HurwitzZetaZero.v1.hurwitz_zeta_at_zero
   imports_status: identified
@@ -151,6 +203,14 @@ conclusions:
   summary: For prime wheels not dividing k, Sawtooth's signed remainder sum vanishes at every starting
     residue exactly when every odd character mod k equals 1 at some wheel (Germain's Corollary 3.2).
   plain: "For prime wheels not dividing k, the signed remainder sum is 0 at every starting residue exactly when every odd character modulo k equals 1 at some wheel."
+  math: |
+    Let $W$ be nonempty with no $p \in W$ dividing $k$. Then these are equivalent:
+
+    (1) $R_{W,k}(a) = 0$ for every $a \ge 0$;
+
+    (2) every odd character $\chi$ mod $k$ has
+
+    $$\chi(p) = 1 \ \text{ for some } p \in W$$
   imports:
   - HurwitzZetaZero.v1.hurwitz_zeta_at_zero
   imports_status: identified
@@ -169,6 +229,10 @@ conclusions:
   declaration: RNS.GermainCriterion.split_add_wheel
   summary: If the survivors of the wheels split evenly into k parts, so do the survivors with one more wheel added (Germain's Proposition 2.1 (c)), in remainder form.
   plain: "If the survivors of some wheels split evenly into k parts, they still do after adding one more wheel."
+  math: |
+    For $q \notin W$:
+
+    $$\begin{aligned} & \text{the remainders cancel for } (W, k) \\ &\quad \Longrightarrow \ \text{they cancel for } (W \cup \{q\}, k) \end{aligned}$$
   imports: []
   imports_status: identified
   justifications:
@@ -182,6 +246,10 @@ conclusions:
   declaration: RNS.GermainCriterion.split_fewer_parts
   summary: An even split into k parts gives an even split into h parts for every h dividing k (Germain's Proposition 2.1 (d)), in remainder form.
   plain: "An even split into k parts gives an even split into h parts for every h dividing k."
+  math: |
+    For $k \ge 1$ and $h \mid k$:
+
+    $$\begin{aligned} & \text{the remainders cancel for } (W, k) \\ &\quad \Longrightarrow \ \text{they cancel for } (W, h) \end{aligned}$$
   imports: []
   imports_status: identified
   justifications:
@@ -195,6 +263,10 @@ conclusions:
   declaration: RNS.GermainCriterion.split_remove_dividing_wheel
   summary: For prime wheels, removing a wheel that divides the number of parts keeps an even split, provided a wheel remains (Germain's Proposition 2.1 (e)), in remainder form.
   plain: "For prime wheels, a wheel that divides the number of parts can be removed without breaking an even split, as long as some wheel remains."
+  math: |
+    For $W$ nonempty, $k \ge 1$ and a prime $p \notin W$ with $p \mid k$:
+
+    $$\begin{aligned} & \text{the remainders cancel for } (W \cup \{p\}, k) \\ &\quad \Longrightarrow \ \text{they cancel for } (W, k) \end{aligned}$$
   imports: []
   imports_status: identified
   justifications:
@@ -208,6 +280,8 @@ conclusions:
   declaration: RNS.GermainCriterion.two_parts_exception
   summary: The single wheel 2 does not split evenly into 2 parts although no odd character modulo 2 exists, so Germain's Theorem 1.1 as printed fails for 2 parts with every wheel dividing 2.
   plain: "The single wheel 2 does not split evenly into 2 parts, even though there is no odd character modulo 2; so Germain's Theorem 1.1 as printed needs the condition that some wheel does not divide k."
+  math: |
+    $$\begin{aligned} & \text{the remainders do not cancel for } (\{2\}, 2), \\ & \text{and no character mod } 2 \text{ is odd} \end{aligned}$$
   imports: []
   imports_status: identified
   justifications:
@@ -221,6 +295,10 @@ conclusions:
   declaration: RNS.GermainCriterion.split_iff_nondividing_wheels
   summary: For prime wheels with at least one not dividing k, the survivors split evenly into k parts exactly when the survivors of the wheels not dividing k do (Proposition 2.1 (c) and (e) applied one wheel at a time), in remainder form.
   plain: "For prime wheels with at least one not dividing k, the survivors split evenly into k parts exactly when the survivors of just the wheels not dividing k do."
+  math: |
+    Let $k \ge 1$, and suppose some $p \in W$ does not divide $k$. Let $W'$ be the set of all $p \in W$ with $p \nmid k$. Then
+
+    $$\begin{aligned} & \text{the remainders cancel for } (W, k) \\ &\quad \iff \text{they cancel for } (W', k) \end{aligned}$$
   imports: []
   imports_status: identified
   justifications:
@@ -234,6 +312,10 @@ conclusions:
   declaration: RNS.GermainCriterion.germain_theorem
   summary: Germain's Theorem 1.1 for distinct prime wheels with at least one not dividing k. The survivors split evenly into k parts exactly when every odd Dirichlet character mod k equals 1 at some wheel.
   plain: "For distinct prime wheels with at least one not dividing k, the survivors split evenly into k parts exactly when every odd Dirichlet character modulo k equals 1 at some wheel."
+  math: |
+    Suppose some $p \in W$ does not divide $k$. Then $W$ splits evenly into $k$ parts exactly when every odd character $\chi$ mod $k$ has
+
+    $$\chi(p) = 1 \ \text{ for some } p \in W$$
   imports:
   - Sawtooth.v1.even_split_iff_remainders_cancel
   - HurwitzZetaZero.v1.hurwitz_zeta_at_zero
@@ -250,6 +332,10 @@ conclusions:
   declaration: RNS.GermainCriterion.eq_one_of_odd_characters
   summary: A unit residue mod k at which every odd Dirichlet character equals 1 is the residue 1 (character separation through odd characters; mod 1 and 2 the only unit is 1).
   plain: "A unit residue modulo k at which every odd Dirichlet character equals 1 is the residue 1."
+  math: |
+    For $\gcd(u, k) = 1$:
+
+    $$\begin{aligned} & \chi(u) = 1 \ \text{ for every odd } \chi \text{ mod } k \\ &\qquad \Longrightarrow \ u \equiv 1 \pmod k \end{aligned}$$
   imports: []
   imports_status: identified
   justifications:
@@ -263,6 +349,10 @@ conclusions:
   declaration: RNS.GermainCriterion.two_wheel_remainders_of_split
   summary: Erdős's conjecture on Lehmer's even split (Hall and Shiu 2002). If the survivors of two prime wheels split evenly into k parts, one wheel leaves remainder 1 on division by k, or the first wheel's square leaves remainder 1 and the two wheels add up to a multiple of k.
   plain: "If the survivors of two prime wheels p and q split evenly into k parts, then p leaves remainder 1 on division by k, or q does, or p² leaves remainder 1 and p + q is a multiple of k (Erdős's conjecture, proved by Hall and Shiu)."
+  math: |
+    Let $W = \{p, q\}$ with $p \ne q$ and $k \ge 1$. If $W$ splits evenly into $k$ parts, then one of these holds:
+
+    $$\begin{aligned} & p \equiv 1 \pmod k \\ & q \equiv 1 \pmod k \\ & p^2 \equiv 1 \ \text{ and } \ p + q \equiv 0 \pmod k \end{aligned}$$
   imports:
   - Sawtooth.v1.even_split_iff_remainders_cancel
   - HurwitzZetaZero.v1.hurwitz_zeta_at_zero
@@ -279,6 +369,10 @@ conclusions:
   declaration: RNS.GermainCriterion.two_wheel_split_iff
   summary: Germain's Corollary 1.4. The survivors of two prime wheels split evenly into k parts exactly when one wheel leaves remainder 1 on division by k, or the first wheel's square leaves remainder 1 and the two wheels add up to a multiple of k.
   plain: "The survivors of two prime wheels p and q split evenly into k parts exactly when p leaves remainder 1 on division by k, or q does, or p² leaves remainder 1 and p + q is a multiple of k."
+  math: |
+    Let $W = \{p, q\}$ with $p \ne q$ and $k \ge 1$. Then $W$ splits evenly into $k$ parts exactly when one of these holds:
+
+    $$\begin{aligned} & p \equiv 1 \pmod k \\ & q \equiv 1 \pmod k \\ & p^2 \equiv 1 \ \text{ and } \ p + q \equiv 0 \pmod k \end{aligned}$$
   imports:
   - Sawtooth.v1.even_split_iff_remainders_cancel
   - HurwitzZetaZero.v1.hurwitz_zeta_at_zero

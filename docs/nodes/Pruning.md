@@ -23,6 +23,14 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 - [`Admissibility`](Admissibility.md) — the Lagrange–Waring condition this node assumes is exactly admissibility of the run's offset pattern (ap_offsets_admissible_iff)
 - [`ShieldCertificates`](ShieldCertificates.md) — ShieldCertificates forces the Lagrange–Waring condition on real prime runs, and its forward and backward certificates prove that a run found among these starting positions is prime
 
+## Notation
+
+$`q`$ runs over the primes below the limit $`L`$ (the wheels).
+
+$`M = \prod_{q < L} q`$ is the length of the combined cycle.
+
+$`d`$ is the spacing and $`k`$ is the length of the evenly spaced run $`n,\ n+d,\ \dots,\ n+(k-1)d`$.
+
 ## Claims
 
 <a id="valid_starting_residues_card_formula"></a>
@@ -31,6 +39,15 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 Once every prime up to the run's length divides the spacing, the number of starting positions worth testing for an evenly spaced run of primes is a product over the wheels: wheel − 1 for wheels that divide the spacing, wheel − (run length) for the others.
 
 Once the Lagrange-Waring condition holds, the starting positions worth testing number exactly a product over the wheels.
+
+**In mathematical notation:**
+
+For $`d \ge 1`$ and $`k \ge 1`$, if every prime $`p \le k`$ divides $`d`$, then
+
+
+```math
+\begin{aligned} &\#\{\,n \bmod M : q \nmid n + id \text{ for all } q < L,\ 0 \le i < k\,\} \\[4pt] &\qquad = \prod_{q < L} \begin{cases} q - 1 & \text{if } q \mid d \\ q - k & \text{if } q \nmid d \end{cases} \end{aligned}
+```
 
 ```lean
 /-- In plain words: Once every prime up to the run's length divides the spacing, the number of

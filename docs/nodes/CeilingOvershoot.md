@@ -27,6 +27,12 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 - [`AlmostPrimeWindow`](AlmostPrimeWindow.md) — the parity obstruction, the other reason the wheels alone cannot count primes
 - [`ShieldCertificates`](ShieldCertificates.md) — below the ceiling the survivors are exactly the primes
 
+## Notation
+
+$`V(y) = \prod_{p \le y} \left(1 - \frac1p\right)`$, over primes $`p`$, is the share that survives the wheels up to $`y`$.
+
+$`\pi(x)`$ is the number of primes up to $`x`$, and $`\gamma`$ is Euler's constant ($`0.5772\ldots`$).
+
 ## Claims
 
 <a id="ceiling_overshoot"></a>
@@ -35,6 +41,12 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 Sieving with all the primes up to the square root of a point leaves about 12% more survivors than there are primes: the ratio tends to twice e to the minus Euler's constant, about 1.123.
 
 With the wheels up to the square root, x times the survivor share over the prime count tends to twice e to the minus Euler's constant.
+
+**In mathematical notation:**
+
+```math
+\lim_{x \to \infty} \frac{x\, V(\sqrt{x})}{\pi(x)} = 2e^{-\gamma} = 1.1229\ldots
+```
 
 ```lean
 /-- In plain words: Sieving with all the primes up to the square root of a point leaves about 12%

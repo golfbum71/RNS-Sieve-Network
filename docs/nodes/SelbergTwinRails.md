@@ -28,6 +28,19 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 - [`HardyLittlewood`](HardyLittlewood.md) — the conjectured count, one quarter of this bound
 - [`BrunSharp`](BrunSharp.md) — the combinatorial route, weaker by log log N squared
 
+## Notation
+
+$`Q_z = \prod_{5 \le p < z} p`$, over primes $`p`$, and $`\omega(d)`$ is how many primes divide $`d`$.
+
+$`\pi_h(N) = \#\{\,1 \le n \le N : n,\ n+h \text{ both prime}\,\}`$, so $`\pi_2`$ counts twin primes.
+
+$`r(N) = \#\{\,0 < n < N : n,\ N-n \text{ both prime}\,\}`$ counts Goldbach pairs.
+
+
+```math
+\begin{aligned} H(z, y) &= \sum_{\substack{l \mid Q_z \\ l^2 \le y}} \ \prod_{p \mid l} \frac{2}{p-2} \\ F(h) &= \prod_{\substack{p \mid h \\ p \ge 5}} \frac{p}{p-2} \end{aligned}
+```
+
 ## Claims
 
 <a id="selberg_twin_columns_bound"></a>
@@ -36,6 +49,15 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 For any level y ≥ 1, the positions 1 to N that survive every twin wheel from 5 up to the cut-off number at most N over Selberg's twin sum, plus the sum over the divisors d of the wheel product up to y of 6 to the number of prime factors of d.
 
 For any level y at least 1, the survivors of the twin columns (wheels from 5 up) among the positions 1 to N number at most N over Selberg's twin sum plus the sum, over divisors d of the wheel product up to y, of 6 to the number of prime factors of d.
+
+**In mathematical notation:**
+
+For all $`N, z \ge 0`$ and real $`y \ge 1`$:
+
+
+```math
+\begin{aligned} &\#\{\,1 \le m \le N : \gcd(Q_z,\ m(m+2)) = 1\,\} \\ &\qquad \le \frac{N}{H(z, y)} + \sum_{\substack{d \mid Q_z \\ d \le y}} 6^{\omega(d)} \end{aligned}
+```
 
 ```lean
 /-- In plain words: For any level y ≥ 1, the positions 1 to N that survive every twin wheel from 5
@@ -70,6 +92,15 @@ When the level y is at least 6⁴ and below the square of the cut-off, Selberg's
 
 When the level y is at least 6^4 and below the square of the cut-off, Selberg's twin sum is at least (log y - 4 log 6)^2 / 576, the order log^2 y of Ford's Theorem 4.4 with a crude constant.
 
+**In mathematical notation:**
+
+For $`6^4 \le y < z^2`$:
+
+
+```math
+\frac{(\log y - 4 \log 6)^2}{576} \le H(z, y)
+```
+
 ```lean
 /-- In plain words: When the level y is at least 6⁴ and below the square of the cut-off, Selberg's
 twin sum is at least (log y − 4 log 6)²/576: it grows like (log y)², as in Ford's Theorem 4.4,
@@ -98,6 +129,15 @@ From N = 5184⁸ on, the twin prime pairs up to N number at most 40000 × N/(log
 
 From N at least 5184^8 on, the twin prime pairs up to N number at most 40000 N / log^2 N (level t^2, cut-off t^2 + 1, t the eighth root of N rounded down). The right order, against Brun's N / log^(3/2) N; the constant is crude.
 
+**In mathematical notation:**
+
+For $`N \ge 5184^8`$:
+
+
+```math
+\pi_2(N) \le \frac{40000\, N}{(\log N)^2}
+```
+
 ```lean
 /-- In plain words: From N = 5184⁸ on, the twin prime pairs up to N number at most 40000 × N/(log
 N)²: the right order (Brun's method gives only N/(log N)^(3/2)), with a crude constant.
@@ -124,6 +164,15 @@ def selberg_twin_bound : Prop :=
 For any gap h above 0 and N from 5184⁸ on, the prime pairs up to N with difference h number at most 40000 × (the product over primes p ≥ 5 dividing h of p/(p − 2)) × N/(log N)².
 
 For a gap h > 0 and N at least 5184^8, the prime pairs up to N at gap h number at most 40000 times the product, over the primes p from 5 up dividing h, of p/(p - 2), times N / log^2 N.
+
+**In mathematical notation:**
+
+For $`h \ge 1`$ and $`N \ge 5184^8`$:
+
+
+```math
+\pi_h(N) \le 40000\, F(h)\, \frac{N}{(\log N)^2}
+```
 
 ```lean
 /-- In plain words: For any gap h above 0 and N from 5184⁸ on, the prime pairs up to N with
@@ -153,6 +202,15 @@ def selberg_gap_bound : Prop :=
 For N from 5184⁸ on, the ways of writing N as a sum of two primes number at most 40000 × (the product over primes p ≥ 5 dividing N of p/(p − 2)) × N/(log N)².
 
 For N at least 5184^8, the ways of writing N as a sum of two primes number at most 40000 times the product, over the primes p from 5 up dividing N, of p/(p - 2), times N / log^2 N.
+
+**In mathematical notation:**
+
+For $`N \ge 5184^8`$:
+
+
+```math
+r(N) \le 40000\, F(N)\, \frac{N}{(\log N)^2}
+```
 
 ```lean
 /-- In plain words: For N from 5184⁸ on, the ways of writing N as a sum of two primes number at most

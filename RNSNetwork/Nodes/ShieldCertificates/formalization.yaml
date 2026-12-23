@@ -21,6 +21,10 @@ node:
     Admissibility (a prime run's offset pattern is admissible); the other
     obstruction claims rest on no other node.
   key_step: "cover_aux: by the square-root shield a composite number up to X has a prime factor whose square is at most X; if all such primes are wheels the number survived, it has none, so it is prime. Everything else is this certificate applied to particular families of numbers."
+  notation: |
+    $X$ is the ceiling, $L$ is the limit, and $q$ always stands for a prime.
+
+    The condition $X < L^2$ says the primes below $L$ reach past the square root of the ceiling.
   improves: >-
     Over Admissibility: the Lagrange–Waring condition there is about offset
     patterns; here it is forced on actual runs of primes, in both directions,
@@ -32,6 +36,10 @@ conclusions:
     declaration: RNS.ShieldCertificates.prime_of_shield_cover
     summary: "Surviving a set of wheels that covers the square root of the ceiling proves primality."
     plain: "A number up to a ceiling is proved prime if it survives a set of wheels that includes every prime whose square is at most the ceiling."
+    math: |
+      Let $2 \le n \le X$, and let $P$ be a finite set of numbers containing every prime $q$ with $q^2 \le X$. Then
+
+      $$\begin{aligned} & r \nmid n \ \text{ for all } r \in P \text{ with } r < n \\ &\qquad \Longrightarrow \ n \text{ is prime} \end{aligned}$$
     imports: 
       - SquareRootShield.v1.square_root_shield
     imports_status: identified
@@ -50,6 +58,8 @@ conclusions:
     declaration: RNS.ShieldCertificates.active_primes_cover
     summary: "Below the square of the bound, the active wheels cover every prime up to the square root."
     plain: "If the ceiling is below the square of a bound, the wheels below that bound include every prime whose square is at most the ceiling."
+    math: |
+      $$X < L^2 \text{ and } q^2 \le X \ \Longrightarrow \ q < L$$
     imports: []
     imports_status: none
     justifications:
@@ -65,6 +75,10 @@ conclusions:
     declaration: RNS.ShieldCertificates.family_prime_of_shield_cover
     summary: "The shield certificate for any finite family of numbers."
     plain: "The same certificate works for any finite list of numbers at once: each one that survives the covering wheels is prime."
+    math: |
+      Let $P$ be a finite set of numbers containing every prime $q$ with $q^2 \le X$, and let $n_i$ (for $i$ in a finite index set) satisfy $2 \le n_i \le X$. Then
+
+      $$\begin{aligned} & r \nmid n_i \ \text{ for all } i \text{ and all } r \in P \text{ with } r < n_i \\ &\qquad \Longrightarrow \ \text{every } n_i \text{ is prime} \end{aligned}$$
     imports: 
       - SquareRootShield.v1.square_root_shield
     imports_status: identified
@@ -83,6 +97,10 @@ conclusions:
     declaration: RNS.ShieldCertificates.forward_ap_prime_of_active_shield
     summary: "Certifying an evenly spaced forward run."
     plain: "The certificate for an evenly spaced run going up: if each term survives the wheels below the bound and the last term is below the bound squared, every term is prime."
+    math: |
+      Let $n_i = a + id$ for $0 \le i < k$, with every $n_i \ge 2$, last term $a + (k-1)d \le X$, and $X < L^2$. Then
+
+      $$\begin{aligned} & q \nmid n_i \ \text{ for all } i \text{ and all } q < L \text{ with } q < n_i \\ &\qquad \Longrightarrow \ \text{every } n_i \text{ is prime} \end{aligned}$$
     imports: 
       - SquareRootShield.v1.square_root_shield
     imports_status: identified
@@ -101,6 +119,10 @@ conclusions:
     declaration: RNS.ShieldCertificates.backward_ap_prime_of_active_shield
     summary: "Certifying an evenly spaced backward run."
     plain: "The certificate for an evenly spaced run going down from a top term below the bound squared."
+    math: |
+      Let $n_i = a - id$ for $0 \le i < k$, with every $n_i \ge 2$, top term $a \le X$, and $X < L^2$. Then
+
+      $$\begin{aligned} & q \nmid n_i \ \text{ for all } i \text{ and all } q < L \text{ with } q < n_i \\ &\qquad \Longrightarrow \ \text{every } n_i \text{ is prime} \end{aligned}$$
     imports: 
       - SquareRootShield.v1.square_root_shield
     imports_status: identified
@@ -119,6 +141,10 @@ conclusions:
     declaration: RNS.ShieldCertificates.tuple_prime_of_active_shield
     summary: "Certifying an offset pattern."
     plain: "The certificate for any pattern of offsets from a start: every member that survives the wheels below the bound, and is below the bound squared, is prime."
+    math: |
+      Let $T$ be a pattern (a finite set of offsets) with $2 \le n + t \le X$ for every $t \in T$, and $X < L^2$. Then
+
+      $$\begin{aligned} & q \nmid n + t \ \text{ for all } t \in T,\ q < L \text{ with } q < n + t \\ &\qquad \Longrightarrow \ \text{every } n + t \text{ is prime} \end{aligned}$$
     imports: 
       - SquareRootShield.v1.square_root_shield
     imports_status: identified
@@ -137,6 +163,10 @@ conclusions:
     declaration: RNS.ShieldCertificates.ap_hits_wheel
     summary: "A prime wheel not dividing the spacing divides a term of any run as long as the wheel."
     plain: "A prime wheel that does not divide the spacing divides some term of any evenly spaced run at least as long as the wheel."
+    math: |
+      For a prime $q \nmid d$ with $q \le k$:
+
+      $$q \mid a + id \ \text{ for some } 0 \le i < k$$
     imports: []
     imports_status: none
     justifications:
@@ -152,6 +182,10 @@ conclusions:
     declaration: RNS.ShieldCertificates.ap_prime_run_length_lt_of_lt_start
     summary: "An all-prime run starting above such a wheel is shorter than the wheel."
     plain: "An evenly spaced run of primes that starts above such a wheel must be shorter than the wheel."
+    math: |
+      For a prime $q \nmid d$ with $q < a$:
+
+      $$a + id \text{ prime for all } 0 \le i < k \ \Longrightarrow \ k < q$$
     imports: []
     imports_status: none
     justifications:
@@ -167,6 +201,10 @@ conclusions:
     declaration: RNS.ShieldCertificates.ap_prime_run_forces_divisibility
     summary: "An all-prime run starting above its length has every prime up to its length dividing the spacing."
     plain: "If an evenly spaced run of primes starts above its own length, every prime up to that length divides the spacing."
+    math: |
+      If $k < a$ and $a + id$ is prime for all $0 \le i < k$, then
+
+      $$p \mid d \ \text{ for every prime } p \le k$$
     imports:
       - Admissibility.v1.ap_offsets_admissible_iff
     imports_status: identified
@@ -186,6 +224,10 @@ conclusions:
     declaration: RNS.ShieldCertificates.window_prime_iff
     summary: "From a cutoff to just below its square, prime means no wheel below the cutoff divides it."
     plain: "Between a cut-off and just below its square, a number is prime exactly when no wheel below the cut-off divides it."
+    math: |
+      For $L \le n < L^2$:
+
+      $$n \text{ is prime} \iff q \nmid n \ \text{ for all primes } q < L$$
     imports: 
       - SquareRootShield.v1.square_root_shield
     imports_status: identified
@@ -204,6 +246,10 @@ conclusions:
     declaration: RNS.ShieldCertificates.window_twin_iff
     summary: "The two-way window for twin pairs."
     plain: "In the same window, a pair n, n + 2 are both prime exactly when no wheel below the cut-off divides either one."
+    math: |
+      For $L \le n$ and $n + 2 < L^2$:
+
+      $$\begin{aligned} &n \text{ and } n+2 \text{ are both prime} \\ &\quad \iff q \nmid n \text{ and } q \nmid n+2 \ \text{ for all primes } q < L \end{aligned}$$
     imports: 
       - SquareRootShield.v1.square_root_shield
     imports_status: identified
@@ -222,6 +268,10 @@ conclusions:
     declaration: RNS.ShieldCertificates.backward_ap_hits_wheel
     summary: "The wheel obstruction for backward runs."
     plain: "A prime wheel that does not divide the step divides some term of any evenly spaced run going down, at least as long as the wheel."
+    math: |
+      Let $a$ be the top term, $d$ the step and $k$ the count, with $(k-1)d \le a$. For a prime $q \nmid d$ with $q \le k$:
+
+      $$q \mid a - id \ \text{ for some } 0 \le i < k$$
     imports: []
     imports_status: none
     justifications:
@@ -237,6 +287,10 @@ conclusions:
     declaration: RNS.ShieldCertificates.backward_ap_prime_run_length_lt_of_above
     summary: "The run-length bound for backward runs."
     plain: "An evenly spaced run of primes going down, whose bottom term is above such a wheel, is shorter than the wheel."
+    math: |
+      Let $a$ be the top term, $d$ the step and $k$ the count. For a prime $q \nmid d$ smaller than the last term $a - (k-1)d$:
+
+      $$a - id \text{ prime for all } 0 \le i < k \ \Longrightarrow \ k < q$$
     imports: []
     imports_status: none
     justifications:
@@ -252,6 +306,10 @@ conclusions:
     declaration: RNS.ShieldCertificates.backward_ap_prime_run_forces_divisibility
     summary: "The Lagrange-Waring condition for backward runs."
     plain: "If an evenly spaced run of primes going down has its bottom term above its length, every prime up to that length divides the step (Lagrange-Waring for backward runs)."
+    math: |
+      Let $a$ be the top term, $d$ the step and $k$ the count, with $k < a - (k-1)d$. If $a - id$ is prime for all $0 \le i < k$, then
+
+      $$p \mid d \ \text{ for every prime } p \le k$$
     imports:
       - Admissibility.v1.ap_offsets_admissible_iff
     imports_status: identified

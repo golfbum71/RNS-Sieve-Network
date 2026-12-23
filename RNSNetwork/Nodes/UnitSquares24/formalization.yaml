@@ -17,6 +17,10 @@ conclusions:
   declaration: RNS.UnitSquares24.units_square_one_iff
   summary: "For a cycle length other than 0, every unit of the cycle squares to 1 exactly when the length divides 24."
   plain: "For any cycle length you pick (other than 0), every open position on the cycle squares back to 1 exactly when the length divides 24."
+  math: |
+    For every $m \ge 1$:
+
+    $$\begin{aligned} & u^2 \equiv 1 \pmod m \ \text{ for every } u \text{ with } \gcd(u, m) = 1 \\ &\quad \iff m \mid 24 \end{aligned}$$
   imports: []
   imports_status: none
   justifications:
@@ -30,6 +34,10 @@ conclusions:
   declaration: RNS.UnitSquares24.prime_sq_mod_24
   summary: "Every prime from 5 on squares to one more than a multiple of 24."
   plain: "The square of any prime from 5 on is one more than a multiple of 24."
+  math: |
+    For every prime $p \ge 5$:
+
+    $$p^2 \equiv 1 \pmod{24}$$
   imports:
   - UnitSquares24.v1.units_square_one_iff
   imports_status: identified

@@ -20,6 +20,14 @@ conclusions:
   summary: Multiplying by a number leaving remainder 1 on division by 6 keeps the column; by one
     leaving remainder 5, swaps the 6n+1 and 6n-1 columns.
   plain: "Multiplying a number by something one above a multiple of 6 leaves it in the same column; multiplying by something one below a multiple of 6 moves it to the other column (6n+1 to 6n−1 and back)."
+  math: |
+    For all whole numbers $p, n$:
+
+    $$p \equiv 1 \pmod 6 \ \Longrightarrow \ pn \equiv n \pmod 6$$
+
+    and if $p \equiv 5 \pmod 6$:
+
+    $$\begin{aligned} n \equiv 1 \pmod 6 &\ \Longrightarrow \ pn \equiv 5 \pmod 6 \\ n \equiv 5 \pmod 6 &\ \Longrightarrow \ pn \equiv 1 \pmod 6 \end{aligned}$$
   imports: []
   imports_status: none
   justifications:

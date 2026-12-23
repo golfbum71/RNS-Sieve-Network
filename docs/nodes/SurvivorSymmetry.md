@@ -18,6 +18,12 @@ Published work this node rests on or relates to; each entry says how.
 - [D. H. Lehmer, The distribution of totatives, Canad. J. Math. 7 (1955), 347-357](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/A1B6054448396406512E4ECE51DC6ADD/S0008414X00030467a.pdf/distribution_of_totatives.pdf) — Theorem 1
 - [G. F. Grob and M. Schmitt, Cycles and Patterns in the Sieve of Eratosthenes, arXiv:1905.03117, Theorem 2](https://arxiv.org/abs/1905.03117) — restates it
 
+## Notation
+
+$`W`$ is a finite set of whole numbers (the wheel sizes), and $`M = \prod_{q \in W} q`$ is the cycle length.
+
+$`\Phi_W(x) = \#\{\,1 \le n \le x : q \nmid n \text{ for all } q \in W\,\}`$ counts the survivors up to $`x`$.
+
 ## Claims
 
 <a id="survivor_reflection"></a>
@@ -26,6 +32,15 @@ Published work this node rests on or relates to; each entry says how.
 Within one full cycle of the wheels, a position survives exactly when its mirror image (the cycle length minus the position) survives.
 
 A position at or below the cycle length survives exactly when the cycle length minus the position survives.
+
+**In mathematical notation:**
+
+For $`0 \le k \le M`$:
+
+
+```math
+\begin{aligned} & q \nmid k \ \text{ for all } q \in W \\ &\quad \iff q \nmid M - k \ \text{ for all } q \in W \end{aligned}
+```
 
 ```lean
 /-- In plain words: Within one full cycle of the wheels, a position survives exactly when its mirror
@@ -49,6 +64,15 @@ def survivor_reflection : Prop :=
 For a nonempty set of wheels and any point before the end of the cycle, the survivors up to that point and the survivors up to its mirror point together make up exactly one cycle's worth of survivors.
 
 For nonempty wheels and a point t before the end of the cycle, the survivors up to t and up to the cycle length minus t minus 1 together number one full cycle's survivors.
+
+**In mathematical notation:**
+
+If $`W`$ is not empty and $`0 \le t < M`$:
+
+
+```math
+\Phi_W(t) + \Phi_W(M - t - 1) = \Phi_W(M)
+```
 
 ```lean
 /-- In plain words: For a nonempty set of wheels and any point before the end of the cycle, the

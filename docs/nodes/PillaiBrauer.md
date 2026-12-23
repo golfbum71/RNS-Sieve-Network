@@ -33,6 +33,15 @@ In any run of 1 to 16 consecutive positive numbers, some member shares no factor
 
 Any run of 1 to 16 consecutive positive integers has a member coprime to every other member (Pillai's theorem).
 
+**In mathematical notation:**
+
+Among any $`k \le 16`$ consecutive numbers $`n, n+1, \dots, n+k-1`$ (with $`n, k \ge 1`$), one is coprime to all the others: for some $`i < k`$,
+
+
+```math
+\gcd(n+i,\ n+j) = 1 \ \text{ for all } j < k,\ j \ne i
+```
+
 ```lean
 /-- In plain words: In any run of 1 to 16 consecutive positive numbers, some member shares no factor
 with any other member (Pillai's theorem).
@@ -54,6 +63,15 @@ def pillai_sixteen : Prop :=
 In the run 2184, ..., 2200 of 17 numbers, every member shares one of the wheels 2, 3, 5, 7, 11, 13 with some other member.
 
 Each of 2184, ..., 2200 shares one of the wheels 2, 3, 5, 7, 11, 13 with another member of the run.
+
+**In mathematical notation:**
+
+The 17 numbers $`2184, \dots, 2200`$ have no such member. For every $`i < 17`$ there is $`j \ne i`$, $`j < 17`$, with
+
+
+```math
+\begin{aligned} & p \mid 2184 + i \ \text{ and } \ p \mid 2184 + j \\ &\text{for some } p \in \{2, 3, 5, 7, 11, 13\} \end{aligned}
+```
 
 ```lean
 /-- In plain words: In the run 2184, ..., 2200 of 17 numbers, every member shares one of the wheels
@@ -79,6 +97,15 @@ def pillai_witness_17 : Prop :=
 Moving that run up by any whole number of cycles of 30030 gives another run of 17 where no member is free of all the others.
 
 Shifting the run from 2184 by any multiple of the cycle 30030 gives a run of 17 where no member is coprime to all the others.
+
+**In mathematical notation:**
+
+For every $`m \ge 0`$, put $`s = 30030m + 2184`$. For every $`i < 17`$ there is $`j \ne i`$, $`j < 17`$, with
+
+
+```math
+\gcd(s + i,\ s + j) > 1
+```
 
 ```lean
 /-- In plain words: Moving that run up by any whole number of cycles of 30030 gives another run of

@@ -13,12 +13,20 @@ node:
     survives. Counting form (Legendre's mirror for phi(x, a)): the survivors up to a point and up to its
     mirror point together number one full cycle's survivors."
   key_step: "dvd_reflection_iff: every wheel divides the cycle length, so a wheel divides a position exactly when it divides the cycle length minus that position."
+  notation: |
+    $W$ is a finite set of whole numbers (the wheel sizes), and $M = \prod_{q \in W} q$ is the cycle length.
+
+    $\Phi_W(x) = \#\{\,1 \le n \le x : q \nmid n \text{ for all } q \in W\,\}$ counts the survivors up to $x$.
 conclusions:
 - id: survivor_reflection
   declaration: RNS.SurvivorSymmetry.survivor_reflection
   summary: A position at or below the cycle length survives exactly when the cycle length minus the
     position survives.
   plain: "Within one full cycle of the wheels, a position survives exactly when its mirror image (the cycle length minus the position) survives."
+  math: |
+    For $0 \le k \le M$:
+
+    $$\begin{aligned} & q \nmid k \ \text{ for all } q \in W \\ &\quad \iff q \nmid M - k \ \text{ for all } q \in W \end{aligned}$$
   imports: []
   imports_status: none
   justifications:
@@ -34,6 +42,10 @@ conclusions:
   summary: For nonempty wheels and a point t before the end of the cycle, the survivors up to t and up to
     the cycle length minus t minus 1 together number one full cycle's survivors.
   plain: "For a nonempty set of wheels and any point before the end of the cycle, the survivors up to that point and the survivors up to its mirror point together make up exactly one cycle's worth of survivors."
+  math: |
+    If $W$ is not empty and $0 \le t < M$:
+
+    $$\Phi_W(t) + \Phi_W(M - t - 1) = \Phi_W(M)$$
   imports:
   - SurvivorSymmetry.v1.survivor_reflection
   imports_status: identified

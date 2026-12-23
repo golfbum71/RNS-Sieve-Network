@@ -13,12 +13,18 @@ node:
     (the product of every wheel's correction factor) tends to 1 as h grows, so on average the wheels block
     as if independently. Gallagher's theorem, cited.
   key_step: "Cited from Gallagher; recorded as a statement with its source, not proved in Lean here."
+  notation: |
+    $\mathfrak{S}(T)$ is the Hardy–Littlewood constant of the pattern $T$ (see `SingularSeries`).
 conclusions:
 - id: singular_series_average_one
   declaration: RNS.GallagherAverage.singular_series_average_one
   summary: For each number of offsets, the average Hardy-Littlewood constant over offset sets from 1 to h
     tends to 1 as h grows (cited).
   plain: "For any fixed number of offsets, the Hardy-Littlewood constant averaged over all offset sets from 1 to h gets closer and closer to 1 as h grows (cited)."
+  math: |
+    For every $k \ge 1$, averaging over all patterns of $k$ offsets chosen from $1, \dots, h$:
+
+    $$\lim_{h \to \infty} \binom{h}{k}^{-1} \sum_{\substack{T \subseteq \{1, \dots, h\} \\ |T| = k}} \mathfrak{S}(T) = 1$$
   imports: []
   imports_status: none
   justifications:

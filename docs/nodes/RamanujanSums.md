@@ -23,6 +23,10 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 - [`CRT`](CRT.md) — the wheel-by-wheel product is the Chinese Remainder Theorem acting on frequencies
 - [`MenonIdentity`](MenonIdentity.md) — another sum over the survivors of one cycle that splits wheel by wheel
 
+## Notation
+
+$`W`$ is a finite set of primes (the wheels), $`|W|`$ is how many there are, and $`M = \prod_{q \in W} q`$ is the cycle length.
+
 ## Claims
 
 <a id="ramanujan_wheel_product"></a>
@@ -31,6 +35,15 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 For a set of prime wheels, adding up the survivors of one full cycle turned by any frequency gives a product over the wheels: (wheel size − 1) for a wheel dividing the frequency and −1 for a wheel that does not.
 
 For prime wheels, Ramanujan's sum of the cycle at any frequency is the product over the wheels of (wheel size minus 1) when the wheel divides the frequency and minus 1 when it does not.
+
+**In mathematical notation:**
+
+For every $`n \ge 0`$, adding over the survivors $`k`$ in one cycle:
+
+
+```math
+\begin{aligned} &\sum_{\substack{1 \le k \le M \\ q \nmid k \text{ for all } q \in W}} e^{2\pi i k n / M} \\ &\qquad = \prod_{q \in W} \begin{cases} q - 1 & \text{if } q \mid n \\ -1 & \text{if } q \nmid n \end{cases} \end{aligned}
+```
 
 ```lean
 /-- In plain words: For a set of prime wheels, adding up the survivors of one full cycle turned by

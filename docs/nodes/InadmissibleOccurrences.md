@@ -22,6 +22,12 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 
 - [`Admissibility`](Admissibility.md) — the other side of the same definition: there the patterns that pass every wheel, here the ones that fail one; proved directly from w, so Admissibility's claims are not needed
 
+## Notation
+
+$`T`$ is a pattern: any finite set of whole numbers $`t \ge 0`$ (the offsets).
+
+$`w_T(p) = \#\{\,t \bmod p : t \in T\,\}`$ is the number of positions $`T`$ covers on the wheel of size $`p`$.
+
 ## Claims
 
 <a id="inadmissible_occurrence_contains_prime"></a>
@@ -30,6 +36,15 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 If a pattern fills every position of some prime's wheel, then any place where the whole pattern is prime must have that prime itself as one of its members.
 
 If a pattern covers every position on a prime's wheel, every all-prime occurrence has that prime as a member.
+
+**In mathematical notation:**
+
+Let $`p`$ be a prime with $`w_T(p) = p`$, so $`T`$ covers the whole wheel. If $`n + t`$ is prime for every $`t \in T`$, then
+
+
+```math
+n + t = p \ \text{ for some } t \in T
+```
 
 ```lean
 /-- In plain words: If a pattern fills every position of some prime's wheel, then any place where
@@ -58,6 +73,12 @@ def inadmissible_occurrence_contains_prime : Prop :=
 The only place where six numbers spaced by gaps 2, 4, 2, 4, 2 are all prime is starting from 5 (5, 7, 11, 13, 17, 19).
 
 The numbers at offsets 0, 2, 6, 8, 12, 14 are all prime only from the start 5.
+
+**In mathematical notation:**
+
+```math
+\begin{aligned} & n,\ n+2,\ n+6,\ n+8,\ n+12,\ n+14 \ \text{ all prime} \\ &\qquad \Longrightarrow \ n = 5 \end{aligned}
+```
 
 ```lean
 /-- In plain words: The only place where six numbers spaced by gaps 2, 4, 2, 4, 2 are all prime is

@@ -13,12 +13,16 @@ node:
     PrimeNumberTheoremAnd and copied here word for word as a named hypothesis (PNT+ builds on a
     different toolchain); the limit form used by other nodes is proved here from it.
   key_step: "\"Asymptotically equivalent\" means the ratio tends to 1 (Mathlib's isEquivalent_iff_tendsto_one); the ratio is the claimed expression after one rearrangement of fractions."
+  notation: |
+    $\pi(x)$ is the number of primes up to $x$, $\log$ is the natural logarithm, and $\sim$ means the ratio tends to $1$.
 conclusions:
 - id: pnt_equivalent
   declaration: RNS.PrimeNumberTheorem.pnt_equivalent
   summary: The number of primes up to x is asymptotically equivalent to x over log x (outside source;
     word for word PNT+ pi_alt').
   plain: "The number of primes up to a point grows like the point divided by its logarithm, in the sense that their ratio tends to 1 (outside source)."
+  math: |
+    $$\pi(x) \ \sim \ \frac{x}{\log x} \qquad (x \to \infty)$$
   imports: []
   imports_status: none
   justifications:
@@ -36,6 +40,8 @@ conclusions:
   declaration: RNS.PrimeNumberTheorem.prime_number_theorem
   summary: The number of primes up to x times log x over x tends to 1.
   plain: "The number of primes up to a point, times the logarithm of the point, divided by the point, gets closer and closer to 1 as the point grows."
+  math: |
+    $$\lim_{x \to \infty} \frac{\pi(x) \log x}{x} = 1$$
   imports:
   - PrimeNumberTheorem.v1.pnt_equivalent
   imports_status: identified

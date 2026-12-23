@@ -41,6 +41,15 @@ The place where a wheel marks a row is a difference of two squares: wheel × row
 
 The wheel times its row, plus the half-gap squared, is the center squared (the mark is a difference of two squares).
 
+**In mathematical notation:**
+
+For all $`q, d, i \ge 0`$:
+
+
+```math
+q\,(q + 2d + 2i) + (d+i)^2 = (q + d + i)^2
+```
+
 ```lean
 /-- In plain words: The place where a wheel marks a row is a difference of two squares: wheel × row
 plus the half-gap squared equals the center squared.
@@ -61,6 +70,15 @@ def mark_formula : Prop :=
 A wheel's mark lands inside the window between two squares exactly when twice the step times the wheel lies strictly between the distance squared and the distance squared plus the window length.
 
 The mark lies inside the window exactly when twice the step times the wheel is strictly between the distance squared and the distance squared plus the window length.
+
+**In mathematical notation:**
+
+For all $`q, d, i, g \ge 0`$:
+
+
+```math
+\begin{aligned} & (q+d)^2 < q(q + 2d + 2i) < (q+d+g)^2 \\ &\quad \iff d^2 < 2iq < d^2 + 2(q+d)g + g^2 \end{aligned}
+```
 
 ```lean
 /-- In plain words: A wheel's mark lands inside the window between two squares exactly when twice
@@ -88,6 +106,15 @@ A place marked by two different prime wheels is a multiple of both, and so of th
 
 A slot marked by two different wheels is a multiple of their product.
 
+**In mathematical notation:**
+
+For different primes $`q_1, q_2`$:
+
+
+```math
+q_1 \mid n \text{ and } q_2 \mid n \ \Longrightarrow \ q_1 q_2 \mid n
+```
+
 ```lean
 /-- In plain words: A place marked by two different prime wheels is a multiple of both, and so of
 their product.
@@ -108,6 +135,15 @@ def collision_product : Prop :=
 If two wheels share a place above the base prime's square, and that place is in the 6n±1 columns, the remaining factor is at least 5.
 
 When two wheels share a slot above the base prime's square, the remaining factor is at least 5.
+
+**In mathematical notation:**
+
+If $`2 \nmid t`$ and $`3 \nmid t`$:
+
+
+```math
+q_1 q_2 < p^2 < q_1 q_2 t \ \Longrightarrow \ t \ge 5
+```
 
 ```lean
 /-- In plain words: If two wheels share a place above the base prime's square, and that place is in
@@ -132,6 +168,15 @@ Two wheels whose product is at least a fifth of the next prime's square cannot s
 
 Two wheels whose product is at least a fifth of the next prime's square share no slot in the window.
 
+**In mathematical notation:**
+
+If $`N \le 5 q_1 q_2`$, $`2 \nmid t`$ and $`3 \nmid t`$:
+
+
+```math
+q_1 q_2 < p^2 < q_1 q_2 t \ \Longrightarrow \ q_1 q_2 t \ge N
+```
+
 ```lean
 /-- In plain words: Two wheels whose product is at least a fifth of the next prime's square cannot
 share a place inside the window.
@@ -155,6 +200,12 @@ If a wheel's cube reaches the next prime's square, a row that splits into two fa
 
 For a wheel whose cube reaches the next prime's square, a row made of two factors each at least the wheel puts the mark outside the window.
 
+**In mathematical notation:**
+
+```math
+N \le q^3 \ \text{ and } \ a, b \ge q \ \Longrightarrow \ N \le q\,ab
+```
+
 ```lean
 /-- In plain words: If a wheel's cube reaches the next prime's square, a row that splits into two
 factors each at least the wheel puts that wheel's mark beyond the window.
@@ -177,6 +228,12 @@ def large_wheel_row : Prop :=
 If a wheel's fourth power reaches the next prime's square, a row that splits into three factors each at least the wheel puts that wheel's mark beyond the window.
 
 For a wheel whose fourth power reaches the next prime's square, a row made of three factors each at least the wheel puts the mark outside the window.
+
+**In mathematical notation:**
+
+```math
+N \le q^4 \ \text{ and } \ a, b, e \ge q \ \Longrightarrow \ N \le q\,abe
+```
 
 ```lean
 /-- In plain words: If a wheel's fourth power reaches the next prime's square, a row that splits

@@ -26,6 +26,14 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 - [`KanoldBound`](KanoldBound.md) — bounds the largest survivor gap by two to the number of wheels; for the wheels up to 13 that is 64, against the actual 22
 - [`GapMoments`](GapMoments.md) — how the survivor gaps are spread on average; this node records which gap sizes occur at all
 
+## Notation
+
+$`M_L`$ is the product of the primes below $`L`$, so $`M_{14} = 2 \cdot 3 \cdot 5 \cdot 7 \cdot 11 \cdot 13 = 30030`$.
+
+$`g`$ is a **gap of the cycle** $`M`$ when some $`x`$ has $`\gcd(x, M) = \gcd(x+g, M) = 1`$ and no number strictly between $`x`$ and $`x+g`$ shares no factor with $`M`$.
+
+**De Polignac's gap guess:** for consecutive primes $`r < q`$, every even $`g`$ with $`0 < g \le 2r`$ is a gap of the cycle built from all primes up to $`q`$.
+
 ## Claims
 
 <a id="survivor_gaps_even"></a>
@@ -34,6 +42,15 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 Once the wheel 2 is included, every gap between consecutive survivors is even.
 
 Once the wheel 2 is in, every gap between consecutive survivors is even.
+
+**In mathematical notation:**
+
+For every $`L \ge 3`$:
+
+
+```math
+g \text{ is a gap of } M_L \ \Longrightarrow \ g \text{ is even}
+```
 
 ```lean
 /-- In plain words: Once the wheel 2 is included, every gap between consecutive survivors is even.
@@ -57,6 +74,12 @@ def survivor_gaps_even : Prop :=
 With the wheels up to 13 (cycle length 30030), two consecutive survivors are never exactly 20 apart.
 
 For the wheels up to 13 (cycle 30030), the gap 20 never occurs.
+
+**In mathematical notation:**
+
+```math
+20 \text{ is not a gap of } 30030
+```
 
 ```lean
 /-- In plain words: With the wheels up to 13 (cycle length 30030), two consecutive survivors are
@@ -82,6 +105,15 @@ With the wheels up to 13, every other even gap up to 22 does occur, each shown b
 
 For the wheels up to 13, every other even gap up to 22 occurs, each with an explicit starting survivor.
 
+**In mathematical notation:**
+
+Each of these is a gap of $`30030`$:
+
+
+```math
+2,\ 4,\ 6,\ 8,\ 10,\ 12,\ 14,\ 16,\ 18,\ 22
+```
+
 ```lean
 /-- In plain words: With the wheels up to 13, every other even gap up to 22 does occur, each shown
 by an explicit starting survivor.
@@ -105,6 +137,12 @@ def survivor_gaps_30030_present : Prop :=
 De Polignac's 1849 guess, that every even gap up to twice the second-largest wheel appears, is false: it fails for the neighbouring wheels 11 and 13.
 
 de Polignac's 1849 guess (every even gap up to twice the second-largest wheel occurs) is false; it fails for the neighbouring wheels 11 and 13.
+
+**In mathematical notation:**
+
+```math
+\text{de Polignac's gap guess is false}
+```
 
 ```lean
 /-- In plain words: De Polignac's 1849 guess, that every even gap up to twice the second-largest
@@ -130,6 +168,12 @@ def de_polignac_gap_guess_false : Prop :=
 With the wheels up to 13, the gap 22 occurs but the smaller even gap 20 does not.
 
 For the wheels up to 13 the gap 22 occurs but the smaller even number 20 does not.
+
+**In mathematical notation:**
+
+```math
+22 \text{ is a gap of } 30030, \text{ but } 20 \text{ is not}
+```
 
 ```lean
 /-- In plain words: With the wheels up to 13, the gap 22 occurs but the smaller even gap 20 does

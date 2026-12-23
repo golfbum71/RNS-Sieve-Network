@@ -29,6 +29,12 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 - [`GapCertificate`](GapCertificate.md) — the exact gaps for the wheels up to 13 (largest 22, against Kanold's 64)
 - [`JacobsthalTightness`](JacobsthalTightness.md) — Jacobsthal's problem decides which lonely-runner speed sets are tight
 
+## Notation
+
+$`W`$ is a finite set of primes (the wheels), and $`|W|`$ is how many there are.
+
+A **survivor** of $`W`$ is a number that no $`q \in W`$ divides.
+
 ## Claims
 
 <a id="stretch_holds_survivor"></a>
@@ -37,6 +43,12 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 For any set of prime wheels, every run of consecutive numbers as long as two raised to the number of wheels contains a number none of the wheels divides (cited).
 
 For any set of prime wheels, every stretch of two to the number of wheels consecutive numbers contains a survivor (cited).
+
+**In mathematical notation:**
+
+```math
+\begin{aligned} &\text{any } 2^{|W|} \text{ consecutive numbers} \\ &\text{contain a survivor of } W \end{aligned}
+```
 
 ```lean
 /-- In plain words: For any set of prime wheels, every run of consecutive numbers as long as two
@@ -60,6 +72,15 @@ def stretch_holds_survivor : Prop :=
 If every run of some length you choose holds a survivor of a set of prime wheels, then so does every evenly spaced run of that many terms, as long as no wheel divides the spacing.
 
 If every stretch of a given length holds a survivor of some prime wheels, so does every progression of that many terms whose step no wheel divides.
+
+**In mathematical notation:**
+
+Suppose any $`\ell`$ consecutive numbers contain a survivor of $`W`$. If no $`q \in W`$ divides $`d`$, then for every $`a`$
+
+
+```math
+\begin{aligned} & a,\ a+d,\ \dots,\ a+(\ell-1)d \\ &\text{contain a survivor of } W \end{aligned}
+```
 
 ```lean
 /-- In plain words: If every run of some length you choose holds a survivor of a set of prime
@@ -85,6 +106,15 @@ def progression_holds_survivor : Prop :=
 If every run of some length holds a survivor of a set of prime wheels, then after adding one more prime wheel every run of length (new wheel × (old length − 1)) + 2 holds a survivor.
 
 If every stretch of a given length holds a survivor of some prime wheels, then with one more prime wheel every stretch of the new wheel times (that length minus 1), plus 2, holds a survivor.
+
+**In mathematical notation:**
+
+Suppose any $`\ell`$ consecutive numbers contain a survivor of $`W`$, and let $`r \notin W`$ be a prime. Then
+
+
+```math
+\begin{aligned} &\text{any } r(\ell - 1) + 2 \text{ consecutive numbers} \\ &\text{contain a survivor of } W \cup \{r\} \end{aligned}
+```
 
 ```lean
 /-- In plain words: If every run of some length holds a survivor of a set of prime wheels, then

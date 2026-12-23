@@ -11,12 +11,24 @@ node:
   title: prime pairs at any gap, and Goldbach pairs, by the gap's own constant
   description: "Prime pairs up to N a fixed gap apart, and the ways of writing a number as a sum of two primes, number at most 40000 N over log N squared, times the gap's own correction from GapConstant (the product, over the odd wheels dividing the gap, of the wheel minus 1 over the wheel minus 2), times one extra factor: the gap over Euler's phi of the gap. In terms of the totient alone the bound is 40000 N over log N squared times the cube of the gap over its totient. These first claims rest on SelbergTwinRails, which leaves the wheels dividing the gap out of the sieve. Added 2026-11-15 from PatternUpperBound, which keeps those wheels in at their smaller share: the pairs at gap h number at most a fixed constant times the gap's correction alone times N over log N squared, and since the correction is at most twice the gap over its totient (a product that telescopes below 2), at most a fixed constant times the gap over its totient times N over log N squared: Ford's Corollary 2.6. The Goldbach pairs keep the earlier form (their forms n and N minus n have a negative coefficient, outside the encoding of PatternUpperBound)."
   key_step: "Every prime factor's piece (p − 1)/(p − 2) of the gap correction is p/(p − 1) times the telescoping factor (p − 1)²/(p(p − 2)), and the telescoping factors over all numbers from 3 to h multiply to 2(h − 1)/h, below 2."
+  notation: |
+    $\pi_h(N) = \#\{\,1 \le n \le N : n \text{ and } n+h \text{ both prime}\,\}$ counts prime pairs with gap $h$.
+
+    $r(N) = \#\{\,0 < n < N : n \text{ and } N-n \text{ both prime}\,\}$ counts Goldbach pairs.
+
+    $\varphi$ is Euler's totient, and $\log$ is the natural logarithm. Products run over primes $p$:
+
+    $$D(h) = \prod_{\substack{p \mid h \\ p \ne 2}} \frac{p-1}{p-2}, \qquad F(h) = \prod_{\substack{p \mid h \\ p \ge 5}} \frac{p}{p-2}$$
   improves: "SelbergTwinRails states its bound with its own factor (the wheels from 5 up dividing the gap, each as the wheel over the wheel minus 2). This node compares that factor with the conjectured correction of GapConstant and with the gap over its totient, the forms used in the literature and by the nodes downstream (Schnirelmann, RomanoffTheorem)."
 conclusions:
 - id: pair_factor_le_correction
   declaration: RNS.GapPairs.pair_factor_le_correction
   summary: "For a positive number, the factor of SelbergTwinRails is at most the correction of GapConstant times the number over its totient."
   plain: "For every positive number h, the factor from SelbergTwinRails is at most the gap correction from GapConstant times h over its totient."
+  math: |
+    For every $h \ge 1$:
+
+    $$F(h) \le D(h)\,\frac{h}{\varphi(h)}$$
   imports: []
   imports_status: none
   justifications:
@@ -30,6 +42,10 @@ conclusions:
   declaration: RNS.GapPairs.correction_le_totient_ratio_sq
   summary: "For a positive number, the correction of GapConstant is at most the square of the number over its totient."
   plain: "For every positive number h, the gap correction from GapConstant is at most the square of h over its totient."
+  math: |
+    For every $h \ge 1$:
+
+    $$D(h) \le \left(\frac{h}{\varphi(h)}\right)^2$$
   imports: []
   imports_status: none
   justifications:
@@ -43,6 +59,10 @@ conclusions:
   declaration: RNS.GapPairs.gap_pair_bound
   summary: "For a gap h > 0 and N at least 5184^8, the prime pairs up to N at gap h number at most 40000 times the gap's correction times the gap over its totient, times N / log^2 N."
   plain: "For any gap h above 0 and any N at least 5184⁸, the prime pairs up to N with difference h number at most 40000 × (the gap correction × h over its totient) × N / (log N)²."
+  math: |
+    For $h \ge 1$ and $N \ge 5184^8$:
+
+    $$\pi_h(N) \le 40000\, D(h)\, \frac{h}{\varphi(h)} \cdot \frac{N}{(\log N)^2}$$
   imports:
   - SelbergTwinRails.v1.selberg_gap_bound
   - GapPairs.v1.pair_factor_le_correction
@@ -58,6 +78,10 @@ conclusions:
   declaration: RNS.GapPairs.goldbach_pair_bound
   summary: "For N at least 5184^8, the ways of writing N as a sum of two primes number at most 40000 times the correction of N times N over its totient, times N / log^2 N."
   plain: "For any N at least 5184⁸, the ways of writing N as a sum of two primes number at most 40000 × (the correction of N × N over its totient) × N / (log N)²."
+  math: |
+    For $N \ge 5184^8$:
+
+    $$r(N) \le 40000\, D(N)\, \frac{N}{\varphi(N)} \cdot \frac{N}{(\log N)^2}$$
   imports:
   - SelbergTwinRails.v1.selberg_goldbach_bound
   - GapPairs.v1.pair_factor_le_correction
@@ -73,6 +97,10 @@ conclusions:
   declaration: RNS.GapPairs.gap_pair_bound_totient
   summary: "The prime pairs up to N at gap h number at most 40000 times the cube of the gap over its totient, times N / log^2 N."
   plain: "For any gap h above 0 and N at least 5184⁸, the prime pairs up to N at gap h number at most 40000 × (h over its totient)³ × N / (log N)²."
+  math: |
+    For $h \ge 1$ and $N \ge 5184^8$:
+
+    $$\pi_h(N) \le 40000 \left(\frac{h}{\varphi(h)}\right)^3 \frac{N}{(\log N)^2}$$
   imports:
   - SelbergTwinRails.v1.selberg_gap_bound
   - GapPairs.v1.pair_factor_le_correction
@@ -89,6 +117,10 @@ conclusions:
   declaration: RNS.GapPairs.goldbach_pair_bound_totient
   summary: "The ways of writing N as a sum of two primes number at most 40000 times the cube of N over its totient, times N / log^2 N."
   plain: "For N at least 5184⁸, the ways of writing N as a sum of two primes number at most 40000 × (N over its totient)³ × N / (log N)²."
+  math: |
+    For $N \ge 5184^8$:
+
+    $$r(N) \le 40000 \left(\frac{N}{\varphi(N)}\right)^3 \frac{N}{(\log N)^2}$$
   imports:
   - SelbergTwinRails.v1.selberg_goldbach_bound
   - GapPairs.v1.pair_factor_le_correction
@@ -105,6 +137,10 @@ conclusions:
   declaration: RNS.GapPairs.gap_pair_bound_ford
   summary: "There are a constant and a start such that for every gap h > 0 and N from the start, the prime pairs up to N at gap h number at most the constant times the gap's own correction times N / log^2 N."
   plain: "There is one constant and one starting point such that, for every gap h above 0 and every N from that start, the prime pairs up to N at gap h number at most the constant × the gap's own correction × N / (log N)²."
+  math: |
+    There are constants $C$ and $N_0$, the same for every $h \ge 1$, such that for all $N \ge N_0$:
+
+    $$\pi_h(N) \le C\, D(h)\, \frac{N}{(\log N)^2}$$
   imports:
   - PatternUpperBound.v1.pattern_count_le
   - BadWheels.v1.blocked_le_card
@@ -121,6 +157,10 @@ conclusions:
   declaration: RNS.GapPairs.correction_le_two_totient_ratio
   summary: "For a positive number, the correction of GapConstant is at most twice the number over its totient."
   plain: "For every positive number h, the gap correction from GapConstant is at most twice h over its totient."
+  math: |
+    For every $h \ge 1$:
+
+    $$D(h) \le 2\,\frac{h}{\varphi(h)}$$
   imports: []
   imports_status: none
   justifications:
@@ -134,6 +174,10 @@ conclusions:
   declaration: RNS.GapPairs.gap_pair_bound_ford_totient
   summary: "Ford's form: there are a constant and a start such that for every gap h > 0 and N from the start, the prime pairs up to N at gap h number at most the constant times the gap over its totient times N / log^2 N."
   plain: "Ford's form: one constant and one start work for every gap h above 0, with the prime pairs up to N at gap h at most the constant × (h over its totient) × N / (log N)²."
+  math: |
+    There are constants $C$ and $N_0$, the same for every $h \ge 1$, such that for all $N \ge N_0$:
+
+    $$\pi_h(N) \le C\, \frac{h}{\varphi(h)} \cdot \frac{N}{(\log N)^2}$$
   imports:
   - GapPairs.v1.gap_pair_bound_ford
   - GapPairs.v1.correction_le_two_totient_ratio

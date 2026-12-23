@@ -26,6 +26,32 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 - [`LehmerSplit`](LehmerSplit.md) — the case where one wheel leaves remainder 1, for any number of wheels; this node's first case is its two-wheel instance, reproved here from Sawtooth
 - [`SurvivorSymmetry`](SurvivorSymmetry.md) — the mirror symmetry of the survivors; the second sufficient case is a mirror-type cancellation in the remainders
 
+## Notation
+
+$`W`$ is a finite set of primes (the wheels), $`|W|`$ is how many there are, and $`M = \prod_{q \in W} q`$ is the cycle length.
+
+$`\Phi_W(x) = \#\{\,1 \le n \le x : q \nmid n \text{ for all } q \in W\,\}`$ counts the survivors up to $`x`$.
+
+$`\mu`$ is the Möbius function: $`\mu(d) = (-1)^j`$ when $`d`$ is a product of $`j`$ different primes. The alternating sum of remainders is
+
+
+```math
+R_{W,k}(a) = \sum_{d \mid M} \mu(d) \left(\frac{aM}{d} \bmod k\right)
+```
+
+
+ "The remainders cancel for $`(W, k)`$" means $`R_{W,k}(a) = 0`$ for every $`a \ge 0`$.
+
+$`W`$ **splits evenly into $`k`$ parts** when, for every $`a \ge 0`$,
+
+
+```math
+k\,\Phi_W\!\left(\left\lfloor \frac{aM}{k} \right\rfloor\right) = a\,\Phi_W(M)
+```
+
+
+$`\chi`$ and $`\psi`$ are Dirichlet characters, $`\bar\chi`$ is the inverse character, and $`\chi`$ is **odd** when $`\chi(-1) = -1`$. $`L(s, \chi)`$ is the L-function, and $`\chi^{*}`$ is the primitive character that $`\chi`$ comes from.
+
 ## Claims
 
 <a id="two_wheel_split_of_remainders"></a>
@@ -34,6 +60,23 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 For two different prime wheels p and q, the survivors split evenly into k equal parts if p leaves remainder 1 on division by k, or q does, or p² leaves remainder 1 and p + q is a multiple of k.
 
 For two prime wheels, the survivors split evenly into k equal parts when one wheel leaves remainder 1 on division by k, or the first wheel's square leaves remainder 1 and the two wheels add up to a multiple of k.
+
+**In mathematical notation:**
+
+Let $`W = \{p, q\}`$ with $`p \ne q`$ and $`k \ge 1`$. If one of
+
+
+```math
+\begin{aligned} & p \equiv 1 \pmod k \\ & q \equiv 1 \pmod k \\ & p^2 \equiv 1 \ \text{ and } \ p + q \equiv 0 \pmod k \end{aligned}
+```
+
+
+holds, then for every $`a \ge 0`$:
+
+
+```math
+k\,\Phi_W\!\left(\left\lfloor \frac{apq}{k} \right\rfloor\right) = a\,\Phi_W(pq)
+```
 
 ```lean
 /-- In plain words: For two different prime wheels p and q, the survivors split evenly into k equal
@@ -67,6 +110,15 @@ For an odd primitive Dirichlet character, its L-function is not zero at 0.
 
 For an odd primitive Dirichlet character, the L-function does not vanish at 0 (from Mathlib's functional equation and the nonvanishing at 1).
 
+**In mathematical notation:**
+
+For every odd primitive character $`\chi`$:
+
+
+```math
+L(0, \chi) \ne 0
+```
+
 ```lean
 /-- In plain words: For an odd primitive Dirichlet character, its L-function is not zero at 0.
 
@@ -90,6 +142,15 @@ For an odd primitive Dirichlet character χ modulo N, the sum of χ(j) × j over
 
 For an odd primitive Dirichlet character, the sum of each residue of the cycle weighted by the character is not zero.
 
+**In mathematical notation:**
+
+For every odd primitive character $`\chi`$ mod $`N`$:
+
+
+```math
+\sum_{j=0}^{N-1} \chi(j)\, j \ne 0
+```
+
 ```lean
 /-- In plain words: For an odd primitive Dirichlet character χ modulo N, the sum of χ(j) × j over
 the residues j is not zero.
@@ -112,6 +173,15 @@ def odd_primitive_weighted_sum_ne_zero : Prop :=
 Weighting Sawtooth's signed remainder sum by the inverse of a Dirichlet character and adding over all residues gives the product over the wheels of (χ(wheel) − 1), times the sum of χ⁻¹(j) × j.
 
 Weighting Sawtooth's signed remainder sum by a conjugate Dirichlet character and adding over all residues gives the product over the wheels of (character at the wheel minus 1), times the character-weighted residue sum (Germain's (3.1), in remainder form).
+
+**In mathematical notation:**
+
+If no $`p \in W`$ divides $`k`$, then for every character $`\chi`$ mod $`k`$:
+
+
+```math
+\begin{aligned} &\sum_{j=0}^{k-1} \bar\chi(j)\, R_{W,k}(j) \\ &\qquad = \prod_{p \in W} \bigl(\chi(p) - 1\bigr) \cdot \sum_{i=0}^{k-1} \bar\chi(i)\, i \end{aligned}
+```
 
 ```lean
 /-- In plain words: Weighting Sawtooth's signed remainder sum by the inverse of a Dirichlet
@@ -144,6 +214,15 @@ For a nontrivial Dirichlet character ψ of modulus N other than 1, the sum of ψ
 
 For a nontrivial Dirichlet character of modulus N other than 1, the character-weighted residue sum equals minus N times the L-function at 0.
 
+**In mathematical notation:**
+
+For $`N \ne 1`$ and a character $`\psi`$ mod $`N`$ other than the trivial one:
+
+
+```math
+\sum_{j=0}^{N-1} \psi(j)\, j = -N\, L(0, \psi)
+```
+
 ```lean
 /-- In plain words: For a nontrivial Dirichlet character ψ of modulus N other than 1, the sum of
 ψ(j) × j over the residues equals −N times the L-function of ψ at 0.
@@ -166,6 +245,15 @@ def weighted_sum_eq_LFunction_zero : Prop :=
 For an odd Dirichlet character ψ, the sum of ψ(j) × j is nonzero exactly when the primitive character behind ψ is not 1 at any prime dividing the modulus.
 
 For any odd Dirichlet character, primitive or not, the character-weighted residue sum is nonzero exactly when the primitive character behind it differs from 1 at every prime of the modulus (Germain's (3.2)).
+
+**In mathematical notation:**
+
+For an odd character $`\psi`$ mod $`k`$:
+
+
+```math
+\begin{aligned} & \sum_{j=0}^{k-1} \psi(j)\, j \ne 0 \\ &\quad \iff \psi^{*}(p) \ne 1 \ \text{ for every prime } p \mid k \end{aligned}
+```
 
 ```lean
 /-- In plain words: For an odd Dirichlet character ψ, the sum of ψ(j) × j is nonzero exactly when
@@ -191,6 +279,19 @@ def odd_weighted_sum_ne_zero_iff : Prop :=
 For prime wheels not dividing k, the signed remainder sum is 0 at every residue coprime to k exactly when every odd character modulo k is 1 at some wheel, or its inverse's primitive character is 1 at some prime of k.
 
 For prime wheels not dividing k, Sawtooth's signed remainder sum vanishes at every residue coprime to k exactly when every odd character mod k equals 1 at a wheel, or has its inverse's primitive character equal to 1 at a prime of k (Germain's Proposition 3.1).
+
+**In mathematical notation:**
+
+Let $`W`$ be nonempty with no $`p \in W`$ dividing $`k`$. Then these are equivalent:
+
+(1) $`R_{W,k}(j) = 0`$ for every $`j`$ with $`\gcd(j, k) = 1`$;
+
+(2) every odd character $`\chi`$ mod $`k`$ has
+
+
+```math
+\begin{aligned} & \chi(p) = 1 \ \text{ for some } p \in W, \\ \text{or}\quad & \bar\chi^{*}(p) = 1 \ \text{ for some prime } p \mid k \end{aligned}
+```
 
 ```lean
 /-- In plain words: For prime wheels not dividing k, the signed remainder sum is 0 at every residue
@@ -224,6 +325,19 @@ For prime wheels not dividing k, the signed remainder sum is 0 at every starting
 
 For prime wheels not dividing k, Sawtooth's signed remainder sum vanishes at every starting residue exactly when every odd character mod k equals 1 at some wheel (Germain's Corollary 3.2).
 
+**In mathematical notation:**
+
+Let $`W`$ be nonempty with no $`p \in W`$ dividing $`k`$. Then these are equivalent:
+
+(1) $`R_{W,k}(a) = 0`$ for every $`a \ge 0`$;
+
+(2) every odd character $`\chi`$ mod $`k`$ has
+
+
+```math
+\chi(p) = 1 \ \text{ for some } p \in W
+```
+
 ```lean
 /-- In plain words: For prime wheels not dividing k, the signed remainder sum is 0 at every starting
 residue exactly when every odd character modulo k equals 1 at some wheel.
@@ -252,6 +366,15 @@ If the survivors of some wheels split evenly into k parts, they still do after a
 
 If the survivors of the wheels split evenly into k parts, so do the survivors with one more wheel added (Germain's Proposition 2.1 (c)), in remainder form.
 
+**In mathematical notation:**
+
+For $`q \notin W`$:
+
+
+```math
+\begin{aligned} & \text{the remainders cancel for } (W, k) \\ &\quad \Longrightarrow \ \text{they cancel for } (W \cup \{q\}, k) \end{aligned}
+```
+
 ```lean
 /-- In plain words: If the survivors of some wheels split evenly into k parts, they still do after
 adding one more wheel.
@@ -278,6 +401,15 @@ An even split into k parts gives an even split into h parts for every h dividing
 
 An even split into k parts gives an even split into h parts for every h dividing k (Germain's Proposition 2.1 (d)), in remainder form.
 
+**In mathematical notation:**
+
+For $`k \ge 1`$ and $`h \mid k`$:
+
+
+```math
+\begin{aligned} & \text{the remainders cancel for } (W, k) \\ &\quad \Longrightarrow \ \text{they cancel for } (W, h) \end{aligned}
+```
+
 ```lean
 /-- In plain words: An even split into k parts gives an even split into h parts for every h dividing
 k.
@@ -302,6 +434,15 @@ def split_fewer_parts : Prop :=
 For prime wheels, a wheel that divides the number of parts can be removed without breaking an even split, as long as some wheel remains.
 
 For prime wheels, removing a wheel that divides the number of parts keeps an even split, provided a wheel remains (Germain's Proposition 2.1 (e)), in remainder form.
+
+**In mathematical notation:**
+
+For $`W`$ nonempty, $`k \ge 1`$ and a prime $`p \notin W`$ with $`p \mid k`$:
+
+
+```math
+\begin{aligned} & \text{the remainders cancel for } (W \cup \{p\}, k) \\ &\quad \Longrightarrow \ \text{they cancel for } (W, k) \end{aligned}
+```
 
 ```lean
 /-- In plain words: For prime wheels, a wheel that divides the number of parts can be removed
@@ -330,6 +471,12 @@ def split_remove_dividing_wheel : Prop :=
 The single wheel 2 does not split evenly into 2 parts, even though there is no odd character modulo 2; so Germain's Theorem 1.1 as printed needs the condition that some wheel does not divide k.
 
 The single wheel 2 does not split evenly into 2 parts although no odd character modulo 2 exists, so Germain's Theorem 1.1 as printed fails for 2 parts with every wheel dividing 2.
+
+**In mathematical notation:**
+
+```math
+\begin{aligned} & \text{the remainders do not cancel for } (\{2\}, 2), \\ & \text{and no character mod } 2 \text{ is odd} \end{aligned}
+```
 
 ```lean
 /-- In plain words: The single wheel 2 does not split evenly into 2 parts, even though there is no
@@ -361,6 +508,15 @@ For prime wheels with at least one not dividing k, the survivors split evenly in
 
 For prime wheels with at least one not dividing k, the survivors split evenly into k parts exactly when the survivors of the wheels not dividing k do (Proposition 2.1 (c) and (e) applied one wheel at a time), in remainder form.
 
+**In mathematical notation:**
+
+Let $`k \ge 1`$, and suppose some $`p \in W`$ does not divide $`k`$. Let $`W'`$ be the set of all $`p \in W`$ with $`p \nmid k`$. Then
+
+
+```math
+\begin{aligned} & \text{the remainders cancel for } (W, k) \\ &\quad \iff \text{they cancel for } (W', k) \end{aligned}
+```
+
 ```lean
 /-- In plain words: For prime wheels with at least one not dividing k, the survivors split evenly
 into k parts exactly when the survivors of just the wheels not dividing k do.
@@ -389,6 +545,15 @@ def split_iff_nondividing_wheels : Prop :=
 For distinct prime wheels with at least one not dividing k, the survivors split evenly into k parts exactly when every odd Dirichlet character modulo k equals 1 at some wheel.
 
 Germain's Theorem 1.1 for distinct prime wheels with at least one not dividing k. The survivors split evenly into k parts exactly when every odd Dirichlet character mod k equals 1 at some wheel.
+
+**In mathematical notation:**
+
+Suppose some $`p \in W`$ does not divide $`k`$. Then $`W`$ splits evenly into $`k`$ parts exactly when every odd character $`\chi`$ mod $`k`$ has
+
+
+```math
+\chi(p) = 1 \ \text{ for some } p \in W
+```
 
 ```lean
 /-- In plain words: For distinct prime wheels with at least one not dividing k, the survivors split
@@ -422,6 +587,15 @@ A unit residue modulo k at which every odd Dirichlet character equals 1 is the r
 
 A unit residue mod k at which every odd Dirichlet character equals 1 is the residue 1 (character separation through odd characters; mod 1 and 2 the only unit is 1).
 
+**In mathematical notation:**
+
+For $`\gcd(u, k) = 1`$:
+
+
+```math
+\begin{aligned} & \chi(u) = 1 \ \text{ for every odd } \chi \text{ mod } k \\ &\qquad \Longrightarrow \ u \equiv 1 \pmod k \end{aligned}
+```
+
 ```lean
 /-- In plain words: A unit residue modulo k at which every odd Dirichlet character equals 1 is the
 residue 1.
@@ -445,6 +619,15 @@ def eq_one_of_odd_characters : Prop :=
 If the survivors of two prime wheels p and q split evenly into k parts, then p leaves remainder 1 on division by k, or q does, or p² leaves remainder 1 and p + q is a multiple of k (Erdős's conjecture, proved by Hall and Shiu).
 
 Erdős's conjecture on Lehmer's even split (Hall and Shiu 2002). If the survivors of two prime wheels split evenly into k parts, one wheel leaves remainder 1 on division by k, or the first wheel's square leaves remainder 1 and the two wheels add up to a multiple of k.
+
+**In mathematical notation:**
+
+Let $`W = \{p, q\}`$ with $`p \ne q`$ and $`k \ge 1`$. If $`W`$ splits evenly into $`k`$ parts, then one of these holds:
+
+
+```math
+\begin{aligned} & p \equiv 1 \pmod k \\ & q \equiv 1 \pmod k \\ & p^2 \equiv 1 \ \text{ and } \ p + q \equiv 0 \pmod k \end{aligned}
+```
 
 ```lean
 /-- In plain words: If the survivors of two prime wheels p and q split evenly into k parts, then p
@@ -478,6 +661,15 @@ def two_wheel_remainders_of_split : Prop :=
 The survivors of two prime wheels p and q split evenly into k parts exactly when p leaves remainder 1 on division by k, or q does, or p² leaves remainder 1 and p + q is a multiple of k.
 
 Germain's Corollary 1.4. The survivors of two prime wheels split evenly into k parts exactly when one wheel leaves remainder 1 on division by k, or the first wheel's square leaves remainder 1 and the two wheels add up to a multiple of k.
+
+**In mathematical notation:**
+
+Let $`W = \{p, q\}`$ with $`p \ne q`$ and $`k \ge 1`$. Then $`W`$ splits evenly into $`k`$ parts exactly when one of these holds:
+
+
+```math
+\begin{aligned} & p \equiv 1 \pmod k \\ & q \equiv 1 \pmod k \\ & p^2 \equiv 1 \ \text{ and } \ p + q \equiv 0 \pmod k \end{aligned}
+```
 
 ```lean
 /-- In plain words: The survivors of two prime wheels p and q split evenly into k parts exactly when

@@ -28,6 +28,10 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 - [`Admissibility`](Admissibility.md) — a viable twin position exists at every level because the twin pattern is admissible
 - [`HardyLittlewood`](HardyLittlewood.md) — the open statement that viable twin positions land on twin primes infinitely often; this node is only the local half
 
+## Notation
+
+$`q \ge 5`$ is a prime with $`q \nmid M`$. The $`q`$ lifts of $`r`$ are the numbers $`n_k = r + kM`$ for $`0 \le k < q`$.
+
 ## Claims
 
 <a id="twin_lift_two_blocked"></a>
@@ -36,6 +40,15 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 When a new prime wheel q (5 or more) is added, the q copies of a frozen twin position under the new wheel include exactly two, at different copies, where q blocks the twin pair.
 
 Of the q copies of a frozen position, the new wheel q blocks the twin pair at exactly two, and they are different copies.
+
+**In mathematical notation:**
+
+For every $`r \ge 0`$ there are two different positions $`k_0, k_1`$ with, for $`0 \le k < q`$:
+
+
+```math
+\begin{aligned} & q \mid n_k \ \text{ or } \ q \mid n_k + 2 \\ &\quad \iff k = k_0 \ \text{ or } \ k = k_1 \end{aligned}
+```
 
 ```lean
 /-- In plain words: When a new prime wheel q (5 or more) is added, the q copies of a frozen twin
@@ -63,6 +76,15 @@ def twin_lift_two_blocked : Prop :=
 Exactly q − 2 of those q copies stay open for the twin pair on the new wheel.
 
 Exactly q - 2 of the q copies stay viable for the twin pair on the new wheel.
+
+**In mathematical notation:**
+
+For every $`r \ge 0`$:
+
+
+```math
+\#\{\,0 \le k < q : q \nmid n_k \text{ and } q \nmid n_k + 2\,\} = q - 2
+```
 
 ```lean
 /-- In plain words: Exactly q − 2 of those q copies stay open for the twin pair on the new wheel.

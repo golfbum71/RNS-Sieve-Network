@@ -23,6 +23,12 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 - [`SophieGermainWheel`](SophieGermainWheel.md) — the wheel-by-wheel narrowing of Sophie Germain candidates; this node gives the conditional infinitude
 - [`Admissibility`](Admissibility.md) — the single-pattern admissibility that the linear-forms version extends
 
+## Notation
+
+A system is a finite set of forms $`an + b`$ with whole numbers $`a, b \ge 0`$. It is **admissible** when, for every prime $`p`$, some $`r`$ with $`0 \le r < p`$ has $`p \nmid ar + b`$ for every form.
+
+**The linear forms conjecture:** if every $`a > 0`$ and the system is admissible, infinitely many $`n`$ make every form $`an + b`$ prime.
+
 ## Claims
 
 <a id="sophiegermainsystem_admissible"></a>
@@ -31,6 +37,12 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 The pair "a number, and twice it plus one" never has both members blocked at every position of any prime wheel, so nothing local stops both from being prime.
 
 The pair 'a number and twice it plus one' passes linear-forms admissibility.
+
+**In mathematical notation:**
+
+```math
+\text{the system } \{\,n,\ 2n+1\,\} \text{ is admissible}
+```
 
 ```lean
 /-- In plain words: The pair "a number, and twice it plus one" never has both members blocked at
@@ -56,6 +68,12 @@ def sophieGermainSystem_admissible : Prop :=
 If Dickson's conjecture is true, there are infinitely many Sophie Germain primes.
 
 Dickson's conjecture would give infinitely many Sophie Germain primes.
+
+**In mathematical notation:**
+
+```math
+\begin{aligned} & \text{the linear forms conjecture} \\ &\qquad \Longrightarrow \ \text{infinitely many primes } p \text{ with } 2p+1 \text{ prime} \end{aligned}
+```
 
 ```lean
 /-- In plain words: If Dickson's conjecture is true, there are infinitely many Sophie Germain

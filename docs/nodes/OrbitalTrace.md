@@ -26,6 +26,19 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 
 - [`EulerFactorZeros`](EulerFactorZeros.md) — the eigenvalue points of this trace, for a prime wheel, are the zeros of that wheel's Euler factor
 
+## Notation
+
+$`g > 1`$ is a real number (called $`\gamma`$ in the Lean).
+
+$`\varphi`$ is a complex function on the reals for which $`\psi(u) = \varphi(e^u)`$ is a Schwartz function (smooth and rapidly decreasing).
+
+The Fourier transform is
+
+
+```math
+\hat\psi(\xi) = \int_{-\infty}^{\infty} \psi(u)\, e^{-2\pi i u \xi}\, du
+```
+
 ## Claims
 
 <a id="orbital_trace_poisson"></a>
@@ -34,6 +47,12 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 For a scaling number above 1 and a smooth test function, adding up its Fourier transform at evenly spaced points (spacing one over the log of the scaling number) gives the log of the scaling number times the sum of the test function at every whole power of the scaling number (Poisson summation on one wheel's loop).
 
 For a scaling number above 1 and a test function whose logarithmic form is a Schwartz function, the sum of its Fourier transform at the whole numbers divided by the loop's length equals the loop's length times the sum of the test function at every power of the scaling number.
+
+**In mathematical notation:**
+
+```math
+\sum_{m \in \mathbb{Z}} \hat\psi\!\left(\frac{m}{\log g}\right) = \log g \sum_{k \in \mathbb{Z}} \varphi(g^k)
+```
 
 ```lean
 /-- In plain words: For a scaling number above 1 and a smooth test function, adding up its Fourier
@@ -62,6 +81,15 @@ def orbital_trace_poisson : Prop :=
 If the test function is also zero outside the stretch from 1 to the scaling number, that sum of Fourier values is exactly zero.
 
 If the test function also vanishes outside the open interval from 1 to the scaling number, the sum of the eigenvalues is zero.
+
+**In mathematical notation:**
+
+If $`\varphi(t) = 0`$ for every $`t`$ outside $`1 < t < g`$:
+
+
+```math
+\sum_{m \in \mathbb{Z}} \hat\psi\!\left(\frac{m}{\log g}\right) = 0
+```
 
 ```lean
 /-- In plain words: If the test function is also zero outside the stretch from 1 to the scaling

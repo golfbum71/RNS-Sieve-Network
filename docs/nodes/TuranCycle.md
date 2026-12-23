@@ -26,6 +26,14 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 - [`SurvivorCount`](SurvivorCount.md) — the exact survivor count that Turán's bound is compared with
 - [`SpreadBounds`](SpreadBounds.md) — another exact bound on how survivors distribute over intervals
 
+## Notation
+
+$`W`$ is a finite set of whole numbers (the wheel sizes).
+
+$`\omega_W(m) = \#\{\,q \in W : q \mid m\,\}`$ counts how many wheels hit $`m`$.
+
+$`\Phi_W(x) = \#\{\,1 \le n \le x : q \nmid n \text{ for all } q \in W\,\}`$ counts the survivors up to $`x`$.
+
 ## Claims
 
 <a id="hits_sum"></a>
@@ -34,6 +42,15 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 Adding up, over the positions 1 to N, how many wheels hit each position gives the same total as adding up, over the wheels, how many multiples each wheel has up to N.
 
 Over the positions 1 to N, the wheel hits total the sum over the wheels of N divided by the wheel.
+
+**In mathematical notation:**
+
+For every $`N \ge 0`$:
+
+
+```math
+\sum_{m=1}^{N} \omega_W(m) = \sum_{q \in W} \left\lfloor \frac{N}{q} \right\rfloor
+```
 
 ```lean
 /-- In plain words: Adding up, over the positions 1 to N, how many wheels hit each position gives
@@ -59,6 +76,15 @@ def hits_sum : Prop :=
 Adding up the squares of the hit counts over the positions 1 to N gives the sum, over all ordered pairs of wheels, of how many common multiples each pair has up to N.
 
 Over the positions 1 to N, the squared hits total the sum over ordered pairs of wheels of N divided by their least common multiple.
+
+**In mathematical notation:**
+
+For every $`N \ge 0`$:
+
+
+```math
+\sum_{m=1}^{N} \omega_W(m)^2 = \sum_{q \in W} \sum_{r \in W} \left\lfloor \frac{N}{\mathrm{lcm}(q, r)} \right\rfloor
+```
 
 ```lean
 /-- In plain words: Adding up the squares of the hit counts over the positions 1 to N gives the sum,
@@ -87,6 +113,15 @@ For any way of giving each position in a finite set a count, the number of posit
 
 Turán's second-moment inequality for any counting function on a finite set.
 
+**In mathematical notation:**
+
+For a finite set $`s`$ with $`n`$ members and any whole-number function $`f \ge 0`$ on it, put $`A = \sum_{m \in s} f(m)`$ and $`B = \sum_{m \in s} f(m)^2`$. Then
+
+
+```math
+\#\{\,m \in s : f(m) = 0\,\} \cdot A^2 \le n\,(nB - A^2)
+```
+
 ```lean
 /-- In plain words: For any way of giving each position in a finite set a count, the number of
 positions with count zero is controlled by how much the counts spread out around their average
@@ -112,6 +147,23 @@ def turan_inequality : Prop :=
 Turán's inequality applied to the wheels: the survivors up to N are bounded using only the number of multiples of each wheel and of each pair of wheels, both counted exactly.
 
 Turán's sieve for the wheels, with both moments exact.
+
+**In mathematical notation:**
+
+For every $`N \ge 0`$, put
+
+
+```math
+A = \sum_{q \in W} \left\lfloor \frac{N}{q} \right\rfloor, \qquad B = \sum_{q, r \in W} \left\lfloor \frac{N}{\mathrm{lcm}(q, r)} \right\rfloor
+```
+
+
+Then
+
+
+```math
+\Phi_W(N) \cdot A^2 \le N\,(NB - A^2)
+```
 
 ```lean
 /-- In plain words: Turán's inequality applied to the wheels: the survivors up to N are bounded

@@ -22,12 +22,22 @@ node:
     elementary proof of it. Notes section 50 has the proof on paper and the
     independent reviewer's checks.
   key_step: "no_small_cycles_step: a cycle forces (2^m − 3^u) × x to equal the offset, which is at most about 2^m × (3/2)^u; with x above 2^(m−1) that squeezes 3^u between 2^m/2 and 2^m. For large m Ellison's bound breaks the squeeze, and for m below 28 a finite kernel check leaves only m = 8, u = 5, x = 129, which is not a cycle."
+  notation: |
+    **The shortcut map** is $S(x) = x/2$ for even $x$ and $S(x) = (3x+1)/2$ for odd $x$; $S^m$ applies it $m$ times.
+
+    **Ellison's bound**, taken as a hypothesis: for $a \ge 12$ other than $13, 14, 16, 19, 27$, and any $b$ with $3^b < 2^a$,
+
+    $$2^a - 3^b > 1.8^a$$
 
 conclusions:
   - id: no_small_cycles
     declaration: RNS.SmallCycles.no_small_cycles
     summary: "Conditional on Ellison's bound (weakened form), no x returns to itself after m one-digit steps with 0 < m at most the ceiling of log2 x (Sterin-Woods Open Problem 3.2)."
     plain: "Assuming a weakened form of Ellison's bound, no positive number comes back to itself after m halving-style Collatz steps, for any m from 1 up to the number of binary digits of the number (Sterin-Woods Open Problem 3.2)."
+    math: |
+      If Ellison's bound holds, then for every $x$:
+
+      $$1 \le m \le \lceil \log_2 x \rceil \ \Longrightarrow \ S^m(x) \ne x$$
     imports:
       - CollatzHub.v1.syr_landing
     imports_status: identified  # every input is drawn as an edge

@@ -24,6 +24,16 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 
 - [`CollatzHub`](CollatzHub.md) — its one-digit step, carry law and certificate for Terras's conjecture; this node states Terras's own results
 
+## Notation
+
+**The shortcut map** is $`S(x) = x/2`$ for even $`x`$ and $`S(x) = (3x+1)/2`$ for odd $`x`$; $`S^k`$ applies it $`k`$ times.
+
+$`t_k(x)`$ is how many of $`x, S(x), \dots, S^{k-1}(x)`$ are odd.
+
+$`\kappa(x)`$, the **coefficient stopping time**, is the first $`k \ge 1`$ with $`3^{t_k(x)} < 2^k`$, if there is one.
+
+$`\tau(x)`$, the **stopping time**, is the first $`k \ge 1`$ with $`S^k(x) < x`$, if there is one.
+
 ## Claims
 
 <a id="shape_realized"></a>
@@ -32,6 +42,15 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 Every pattern of odd and even Collatz steps of length n is followed by some starting number below 2^n (the existence half of Terras's Theorem 1.2).
 
 Every pattern of odd and even steps of length n is taken by some number below 2^n (the existence half of Terras's Theorem 1.2).
+
+**In mathematical notation:**
+
+For every choice of odd or even at each of $`n`$ steps, there is a start $`0 \le r < 2^n`$ that follows it:
+
+
+```math
+S^i(r) \text{ is odd exactly at the chosen steps } i < n
+```
 
 ```lean
 /-- In plain words: Every pattern of odd and even Collatz steps of length n is followed by some
@@ -59,6 +78,15 @@ def shape_realized : Prop :=
 A step count k is the coefficient stopping time of some number exactly when k is 1, or the largest power of 3 not above 2^k is bigger than 2^(k−1) (Terras, Theorem 2.1 and Corollary 2.5).
 
 A step count k is a coefficient stopping time exactly when k is 1 or the largest power of 3 not above 2^k is above 2^(k-1) (Terras, Theorem 2.1 and Corollary 2.5).
+
+**In mathematical notation:**
+
+For every $`k \ge 1`$:
+
+
+```math
+\begin{aligned} & k = \kappa(x) \ \text{ for some } x \\ &\quad \iff k = 1 \ \text{ or } \ 2^{k-1} < 3^{\lfloor \log_3 2^k \rfloor} \end{aligned}
+```
 
 ```lean
 /-- In plain words: A step count k is the coefficient stopping time of some number exactly when k is
@@ -89,6 +117,15 @@ If k is the coefficient stopping time of a number, it is also the coefficient st
 
 If k is the coefficient stopping time of x, it is also that of every number with the same remainder on division by 2^k (Terras, Proposition 1.6).
 
+**In mathematical notation:**
+
+For every $`q \ge 0`$:
+
+
+```math
+\kappa(x) = k \ \Longrightarrow \ \kappa(x + 2^k q) = k
+```
+
 ```lean
 /-- In plain words: If k is the coefficient stopping time of a number, it is also the coefficient
 stopping time of every number with the same remainder on division by 2^k (Terras, Proposition
@@ -116,6 +153,15 @@ The coefficient stopping time never comes after the stopping time (Terras, Propo
 
 The coefficient stopping time never comes after the stopping time (Terras, Proposition 1.8).
 
+**In mathematical notation:**
+
+When both exist:
+
+
+```math
+\kappa(x) \le \tau(x)
+```
+
 ```lean
 /-- In plain words: The coefficient stopping time never comes after the stopping time (Terras,
 Proposition 1.8).
@@ -140,6 +186,15 @@ def coeff_stop_le_stop : Prop :=
 Along a residue class modulo 2^j whose step pattern shrinks (3^(odd steps) below 2^j), the members that come back up to at least their start after j steps are exactly an initial block of the class, so there are only finitely many.
 
 Along a residue class modulo 2^j, a pattern whose growth factor is below 1 comes back up to its start exactly on an initial block of the class: member t qualifies when r + (2^j - 3^u) t is at most where r lands, so there are finitely many.
+
+**In mathematical notation:**
+
+If $`3^{t_j(r)} < 2^j`$, then for every $`t \ge 0`$, with $`x = r + 2^j t`$:
+
+
+```math
+S^j(x) \ge x \iff S^j(r) \ge r + \bigl(2^j - 3^{t_j(r)}\bigr)\, t
+```
 
 ```lean
 /-- In plain words: Along a residue class modulo 2^j whose step pattern shrinks (3^(odd steps) below
@@ -175,6 +230,15 @@ Written out exactly in `Conclusions.lean` so the claims above can refer to them;
 ### `terras_coefficient_conjecture` (open)
 
 Terras's Conjecture 2.9: from 2 on, every number is below its start at its coefficient stopping time, so the two stopping times agree.
+
+**In mathematical notation:**
+
+For every $`x \ge 2`$ that has a coefficient stopping time $`k = \kappa(x)`$:
+
+
+```math
+S^k(x) < x
+```
 
 ```lean
 /-- **Terras's conjecture** (his Conjecture 2.9, the coefficient stopping time

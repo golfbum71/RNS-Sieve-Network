@@ -25,6 +25,43 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 
 - [`BrunTwinBound`](BrunTwinBound.md) — Brun's single truncation for the twin pattern; this sieve truncates per range
 
+## Notation
+
+The wheels come in finitely many groups $`P_i`$, for $`i \in I`$; each $`P_i`$ is a finite set.
+
+**Weights.** Each group has real weights $`\lambda_i(D)`$ for $`D \subseteq P_i`$, and the sieve sum
+
+
+```math
+\theta_i(n) = \sum_{\substack{D \subseteq P_i \\ q \mid n \text{ for all } q \in D}} \lambda_i(D)
+```
+
+
+$`\lambda_i`$ is an **upper sieve** when, for every $`n`$, $`\theta_i(n) \ge 0`$, and $`\theta_i(n) \ge 1`$ whenever no $`q \in P_i`$ divides $`n`$.
+
+A **choice** $`c`$ picks one set $`D_i \subseteq P_i`$ from every group. The combined sieve sum is
+
+
+```math
+\Theta(n) = \sum_{\substack{c = (D_i) \\ \text{every chosen } q \,\mid\, n}} \ \prod_{i \in I} \lambda_i(D_i)
+```
+
+
+**Counting.** $`S`$ is a finite set of positions $`n`$ with values $`a(n)`$, and $`X \ge 0`$ and $`g(q)`$ are real numbers. Put
+
+
+```math
+V_i = \prod_{q \in P_i} \bigl(1 - g(q)\bigr), \qquad G_i = \sum_{q \in P_i} g(q)
+```
+
+
+$`\mathcal{S}`$ is the number of $`n \in S`$ whose value $`a(n)`$ is divisible by no $`q`$ in any group. Each group has a cut-off $`b_i`$, and the total error is
+
+
+```math
+\begin{aligned} \mathcal{R} = \sum_{\substack{c = (D_i) \\ |D_i| \le b_i}} \Bigl|\ & \#\{\,n \in S : \text{every chosen } q \mid a(n)\,\} \\ & - X \prod_{i \in I} \prod_{q \in D_i} g(q)\ \Bigr| \end{aligned}
+```
+
 ## Claims
 
 <a id="combined_eq_product"></a>
@@ -33,6 +70,15 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 Combining one sieve per range of wheels, the total over all choices (one set of wheels from each range) equals the product of the separate sieve totals.
 
 The combined sieve sum over one choice of a set of wheels from each range is the product of the ranges' sieve sums.
+
+**In mathematical notation:**
+
+For every $`n`$:
+
+
+```math
+\Theta(n) = \prod_{i \in I} \theta_i(n)
+```
 
 ```lean
 /-- In plain words: Combining one sieve per range of wheels, the total over all choices (one set of
@@ -60,6 +106,15 @@ def combined_eq_product : Prop :=
 Multiplying together upper sieves, one for each range of wheels, gives an upper sieve for all the wheels together (Ford, Lemma 2.1).
 
 The product of upper sieves over ranges of wheels is an upper sieve for all the wheels (Ford, Lemma 2.1).
+
+**In mathematical notation:**
+
+If every $`\lambda_i`$ is an upper sieve, then for every $`n`$
+
+
+```math
+\Theta(n) \ge \begin{cases} 1 & \text{if no } q \text{ in any group divides } n \\ 0 & \text{otherwise} \end{cases}
+```
 
 ```lean
 /-- In plain words: Multiplying together upper sieves, one for each range of wheels, gives an upper
@@ -89,6 +144,15 @@ def product_upper_sieve : Prop :=
 Splitting the wheels into ranges and stopping Brun's sieve at an even number of wheels in each range, the survivors are at most X times the product over the ranges of (the range's survival product plus a truncation error), plus the remainders of all the choices used (Ford, Theorem 2.3).
 
 The Brun-Hooley bound (Ford Thm 2.3): survivors at most X times the product over the ranges of (product of one minus the shares plus total share to the b+1 over (b+1)!), plus the absolute remainders of the choices.
+
+**In mathematical notation:**
+
+If the $`q`$ are prime, every $`b_i`$ is even and $`0 \le g(q) \le 1`$:
+
+
+```math
+\mathcal{S} \le X \prod_{i \in I} \left(V_i + \frac{G_i^{\,b_i+1}}{(b_i+1)!}\right) + \mathcal{R}
+```
 
 ```lean
 /-- In plain words: Splitting the wheels into ranges and stopping Brun's sieve at an even number of
@@ -130,6 +194,15 @@ A product of (V + E) terms is at most the product of the V's times e raised to t
 
 A product of V plus E is at most the product of V times e to the sum of E over V.
 
+**In mathematical notation:**
+
+For any real numbers $`V_i > 0`$ and $`E_i \ge 0`$:
+
+
+```math
+\prod_{i \in I} (V_i + E_i) \le \left(\prod_{i \in I} V_i\right) \exp\left(\sum_{i \in I} \frac{E_i}{V_i}\right)
+```
+
 ```lean
 /-- In plain words: A product of (V + E) terms is at most the product of the V's times e raised to
 the sum of E/V.
@@ -152,6 +225,15 @@ def product_exp_bound : Prop :=
 The Brun-Hooley bound in exponential form: the survivors are at most X times the full survival product times e raised to the sum of each range's truncation error divided by its product, plus the remainders.
 
 The Brun-Hooley bound in exponential form: X times V times e to the sum of each range's error over its product, plus the remainders.
+
+**In mathematical notation:**
+
+If the $`q`$ are prime, every $`b_i`$ is even and $`0 \le g(q) < 1`$:
+
+
+```math
+\begin{aligned} \mathcal{S} \le\ & X \left(\prod_{i \in I} V_i\right) \exp\left(\sum_{i \in I} \frac{G_i^{\,b_i+1}}{(b_i+1)!\; V_i}\right) \\ & + \mathcal{R} \end{aligned}
+```
 
 ```lean
 /-- In plain words: The Brun-Hooley bound in exponential form: the survivors are at most X times the
@@ -192,6 +274,15 @@ If the even stopping points are all different, each range's total share is at mo
 
 With distinct even stopping points, each range's total share at most L and product at least v, the survivors are at most X V e^(e^L / v) plus the remainders.
 
+**In mathematical notation:**
+
+Suppose the $`q`$ are prime, the $`b_i`$ are even and all different, and $`0 \le g(q) < 1`$. If $`\ell \ge 0`$ and $`v > 0`$ satisfy $`G_i \le \ell`$ and $`V_i \ge v`$ for every group:
+
+
+```math
+\mathcal{S} \le X \left(\prod_{i \in I} V_i\right) \exp\left(\frac{e^{\ell}}{v}\right) + \mathcal{R}
+```
+
 ```lean
 /-- In plain words: If the even stopping points are all different, each range's total share is at
 most L and each range's survival product is at least v, then the survivors are at most X times
@@ -230,6 +321,15 @@ def brun_hooley_order : Prop :=
 A choice of at most b_i wheels from each range, with each wheel in range i at most y_i, has a product of at most the product of y_i^(b_i).
 
 A choice of at most b_i wheels from each range, each wheel at most y_i, has product at most the product of y_i^(b_i).
+
+**In mathematical notation:**
+
+If $`y_i \ge 1`$ and every $`q \in P_i`$ is at most $`y_i`$, then for every choice with $`|D_i| \le b_i`$
+
+
+```math
+\prod_{i \in I} \prod_{q \in D_i} q \le \prod_{i \in I} y_i^{\,b_i}
+```
 
 ```lean
 /-- In plain words: A choice of at most b_i wheels from each range, with each wheel in range i at

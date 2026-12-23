@@ -14,6 +14,8 @@ node:
   description: The sum of one over each prime up to x is log log x plus a constant plus a remainder at most
     a constant over log x (outside claim, from PNT+); so it is at most log log x plus a constant.
   key_step: "The remainder in Mertens' theorem is at most a constant over log x, and log x is at least log 2, so the remainder is at most a constant; fold it into the constant."
+  notation: |
+    Sums run over primes $p$, and $\log$ is the natural logarithm.
 conclusions:
 - id: mertens_second_remainder
   declaration: RNS.MertensSecond.mertens_second_remainder
@@ -21,6 +23,10 @@ conclusions:
     constant over log x, for x at least 2 (outside source; PNT+ Mertens.sum_prime_div_eq with
     Mertens.E₂p.abs_le, the two explicit constants replaced by some constant).
   plain: "Adding 1 over each prime up to any point from 2 on gives the log of the log of that point plus a fixed constant, off by at most another constant divided by the log of the point (outside source)."
+  math: |
+    There are constants $m$ and $C$ such that for every real $x \ge 2$:
+
+    $$\left|\ \sum_{p \le x} \frac1p - \log\log x - m\ \right| \le \frac{C}{\log x}$$
   imports: []
   imports_status: none
   justifications:
@@ -39,6 +45,10 @@ conclusions:
   declaration: RNS.MertensSecond.prime_reciprocal_upper
   summary: The sum of the prime reciprocals up to x is at most log log x plus a constant, for x at least 2.
   plain: "Adding 1 over each prime up to any point from 2 on gives at most the log of the log of that point plus some fixed constant."
+  math: |
+    There is a constant $B \ge 0$ such that for every real $x \ge 2$:
+
+    $$\sum_{p \le x} \frac1p \le \log\log x + B$$
   imports:
   - MertensSecond.v1.mertens_second_remainder
   imports_status: identified

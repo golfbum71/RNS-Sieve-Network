@@ -15,12 +15,16 @@ node:
     Dirichlet's theorem on primes in arithmetic progressions, which Mathlib
     proves, applied to the two columns.
   key_step: "Mathlib's Dirichlet theorem gives infinitely many primes with remainder 5 (and with remainder 1) on division by 6; each such prime is the column entry at position p/6."
+  notation: |
+    The $6n-1$ column is numbered from $n = 0$, so it is written $6n+5$.
 
 conclusions:
   - id: col_minus_primes_infinite
     declaration: RNS.DirichletColumns.col_minus_primes_infinite
     summary: "Infinitely many 6n-1 entries are prime."
     plain: "Infinitely many of the numbers one below a multiple of 6 are prime."
+    math: |
+      $$\{\,n \ge 0 : 6n+5 \text{ is prime}\,\} \ \text{ is infinite}$$
     imports: []
     imports_status: none
     justifications:
@@ -36,6 +40,8 @@ conclusions:
     declaration: RNS.DirichletColumns.col_plus_primes_infinite
     summary: "Infinitely many 6n+1 entries are prime."
     plain: "Infinitely many of the numbers one above a multiple of 6 are prime."
+    math: |
+      $$\{\,n \ge 0 : 6n+1 \text{ is prime}\,\} \ \text{ is infinite}$$
     imports: []
     imports_status: none
     justifications:
@@ -51,6 +57,8 @@ conclusions:
     declaration: RNS.DirichletColumns.col_minus_primes_unbounded
     summary: "Past any position, a later 6n-1 entry is prime."
     plain: "However far along the 6n−1 column you go, there is a prime further along."
+    math: |
+      $$\text{for every } N \text{ there is } n > N \text{ with } 6n+5 \text{ prime}$$
     imports: []
     imports_status: none
     justifications:
@@ -66,6 +74,8 @@ conclusions:
     declaration: RNS.DirichletColumns.col_plus_primes_unbounded
     summary: "Past any position, a later 6n+1 entry is prime."
     plain: "However far along the 6n+1 column you go, there is a prime further along."
+    math: |
+      $$\text{for every } N \text{ there is } n > N \text{ with } 6n+1 \text{ prime}$$
     imports: []
     imports_status: none
     justifications:

@@ -16,6 +16,21 @@ Published work this node rests on or relates to; each entry says how.
 
 - [J. Germain, The distribution of totatives, Canad. Math. Bull. 48 (2005), 211-220](https://doi.org/10.4153/CMB-2005-019-9) — The identity behind Theorem 1.1, stated over choices of wheels rather than divisors and remainders rather than fractional parts
 
+## Notation
+
+$`W`$ is a finite set of primes (the wheels), $`|W|`$ is how many there are, and $`M = \prod_{q \in W} q`$ is the cycle length.
+
+$`\Phi_W(x) = \#\{\,1 \le n \le x : q \nmid n \text{ for all } q \in W\,\}`$ counts the survivors up to $`x`$.
+
+$`\Phi^{r}_W(x)`$ counts only the survivors that leave remainder $`r`$ on division by $`6`$ (one column).
+
+$`\mu`$ is the Möbius function: $`\mu(d) = (-1)^j`$ when $`d`$ is a product of $`j`$ different primes. The alternating sum of remainders is
+
+
+```math
+R_{W,k}(a) = \sum_{d \mid M} \mu(d) \left(\frac{aM}{d} \bmod k\right)
+```
+
 ## Claims
 
 <a id="legendre_count"></a>
@@ -24,6 +39,15 @@ Published work this node rests on or relates to; each entry says how.
 The number of survivors up to any bound equals an alternating sum: take every choice of wheels, divide the bound by the product of the chosen wheels (rounding down), and add or subtract according to how many wheels were chosen.
 
 The survivors up to a bound are the signed sum, over choices of wheels, of the bound divided by the product of the chosen wheels (rounded down).
+
+**In mathematical notation:**
+
+For every $`x \ge 0`$:
+
+
+```math
+\Phi_W(x) = \sum_{d \mid M} \mu(d) \left\lfloor \frac{x}{d} \right\rfloor
+```
 
 ```lean
 /-- In plain words: The number of survivors up to any bound equals an alternating sum: take every
@@ -54,6 +78,15 @@ def legendre_count : Prop :=
 At any fraction of the cycle, how far the survivor count is from its fair share is given exactly by an alternating sum of remainders, one for each choice of wheels.
 
 At a fraction of the cycle, the survivors minus their proportional share, times the fraction's denominator, are minus the signed sum of remainders of the numerator times the product of the wheels not chosen.
+
+**In mathematical notation:**
+
+For $`k \ge 1`$ and $`a \ge 0`$:
+
+
+```math
+k\,\Phi_W\!\left(\left\lfloor \frac{aM}{k} \right\rfloor\right) - a\,\Phi_W(M) = -R_{W,k}(a)
+```
 
 ```lean
 /-- In plain words: At any fraction of the cycle, how far the survivor count is from its fair share
@@ -87,6 +120,15 @@ The survivors split perfectly evenly at a given fraction of the cycle exactly wh
 
 The split at a given fraction of the cycle is even exactly when the signed sum of remainders is zero.
 
+**In mathematical notation:**
+
+For $`k \ge 1`$ and $`a \ge 0`$:
+
+
+```math
+\begin{aligned} & k\,\Phi_W\!\left(\left\lfloor \frac{aM}{k} \right\rfloor\right) = a\,\Phi_W(M) \\ &\quad \iff R_{W,k}(a) = 0 \end{aligned}
+```
+
 ```lean
 /-- In plain words: The survivors split perfectly evenly at a given fraction of the cycle exactly
 when that alternating sum of remainders is zero.
@@ -116,6 +158,15 @@ def even_split_iff_remainders_cancel : Prop :=
 With the wheels 2 and 3 in use, the survivors in one column up to any bound are an alternating sum over choices of the other wheels, counting only the multiples that land in that column.
 
 With wheels 2 and 3 in use, a column's survivors up to a bound are the signed sum, over choices of the other wheels, of the multipliers up to the bound over their product that put the product's multiple in that column.
+
+**In mathematical notation:**
+
+If $`2, 3 \in W`$, then for $`r = 1`$ or $`5`$ and every $`x \ge 0`$:
+
+
+```math
+\begin{aligned} \Phi^{r}_W(x) = \sum_{d \mid M/6} \mu(d) \cdot \#\{\,& 1 \le m \le \lfloor x/d \rfloor : \\ & dm \equiv r \!\!\pmod 6\,\} \end{aligned}
+```
 
 ```lean
 /-- In plain words: With the wheels 2 and 3 in use, the survivors in one column up to any bound are

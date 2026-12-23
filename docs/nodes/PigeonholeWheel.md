@@ -38,6 +38,15 @@ When a new prime wheel does not divide the old cycle length, exactly one of the 
 
 For a new wheel not dividing the product of the earlier wheels, exactly one copy of any position lands on the blocked slot.
 
+**In mathematical notation:**
+
+For a prime $`q \nmid M`$ and any start $`s \ge 0`$, exactly one $`i`$ with $`0 \le i < q`$ has
+
+
+```math
+q \mid s + iM
+```
+
 ```lean
 /-- In plain words: When a new prime wheel does not divide the old cycle length, exactly one of the
 new wheel's copies of any old position lands on the new wheel's blocked slot.
@@ -64,6 +73,15 @@ So exactly (new wheel size − 1) of those copies stay open on the new wheel.
 
 The copies left open on the new wheel number exactly one fewer than the wheel size.
 
+**In mathematical notation:**
+
+For a prime $`q \nmid M`$ and any start $`s \ge 0`$:
+
+
+```math
+\#\{\,0 \le i < q : q \nmid s + iM\,\} = q - 1
+```
+
 ```lean
 /-- In plain words: So exactly (new wheel size − 1) of those copies stay open on the new wheel.
 
@@ -88,6 +106,15 @@ def open_copies : Prop :=
 For any wheels of size 5 or more, the cycle of 6 times their product always has two different positions that survive every wheel, including 2 and 3.
 
 For any wheels of size at least 5, the cycle of 6 times their product has two different positions open on every wheel, including 2 and 3.
+
+**In mathematical notation:**
+
+Let $`W`$ be any finite set of primes $`\ge 5`$, and $`M = 6 \prod_{p \in W} p`$. Then
+
+
+```math
+\begin{aligned} &\text{there are } 0 \le x, y < M \text{ with } x \ne y, \\ &\text{neither divisible by } 2,\ 3 \text{ or any } p \in W \end{aligned}
+```
 
 ```lean
 /-- In plain words: For any wheels of size 5 or more, the cycle of 6 times their product always has
@@ -116,6 +143,12 @@ def two_survivors_persist : Prop :=
 However big a number you pick, there is a prime at least that big: with finitely many primes, two different survivors would both have to sit at the one safe position, 1.
 
 Above every bound there is a prime: two survivors cannot both sit on the one safe position.
+
+**In mathematical notation:**
+
+```math
+\text{for every } N \text{ there is a prime } p \ge N
+```
 
 ```lean
 /-- In plain words: However big a number you pick, there is a prime at least that big: with finitely

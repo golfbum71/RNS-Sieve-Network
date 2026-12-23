@@ -17,6 +17,10 @@ Published work this node rests on or relates to; each entry says how.
 - [Modular arithmetic (Wikipedia)](https://en.wikipedia.org/wiki/Modular_arithmetic) — remainders multiply, which gives the four column products; the column form and the per-cycle hit position are the network's own
 - [Primality test (Wikipedia), simple methods](https://en.wikipedia.org/wiki/Primality_test) — the 6n-1 and 6n+1 columns as the only places primes above 3 can sit
 
+## Notation
+
+The two columns are numbered from position $`n = 0`$: the $`6n-1`$ column is written $`6n+5`$ (5, 11, 17, …), and the $`6n+1`$ column is 1, 7, 13, ….
+
 ## Claims
 
 <a id="columns_multiply"></a>
@@ -25,6 +29,15 @@ Published work this node rests on or relates to; each entry says how.
 Multiplying two numbers from the 6n−1 column gives a 6n+1 number; mixing the columns gives a 6n−1 number; two 6n+1 numbers give a 6n+1 number.
 
 How the 6n-1 and 6n+1 columns multiply into each other.
+
+**In mathematical notation:**
+
+For all $`a, b \ge 0`$, each product lands in the column shown:
+
+
+```math
+\begin{aligned} (6a+5)(6b+5) &\equiv 1 \pmod 6 \\ (6a+5)(6b+1) &\equiv 5 \pmod 6 \\ (6a+1)(6b+5) &\equiv 5 \pmod 6 \\ (6a+1)(6b+1) &\equiv 1 \pmod 6 \end{aligned}
+```
 
 ```lean
 /-- In plain words: Multiplying two numbers from the 6n−1 column gives a 6n+1 number; mixing the
@@ -56,6 +69,15 @@ Each prime other than 2 and 3 divides the 6n−1 column at exactly one position 
 
 Each prime other than 2 and 3 divides the 6n-1 column at exactly one position per cycle.
 
+**In mathematical notation:**
+
+For every prime $`p \ne 2, 3`$ there is one position $`r`$ with $`0 \le r < p`$ such that, for every $`n \ge 0`$:
+
+
+```math
+p \mid 6n+5 \iff n \equiv r \pmod p
+```
+
 ```lean
 /-- In plain words: Each prime other than 2 and 3 divides the 6n−1 column at exactly one position in
 every stretch of that prime's length.
@@ -84,6 +106,15 @@ Every number in the 6n−1 column has at least one prime factor that is itself i
 
 Every 6n-1 number has a 6n-1 prime factor.
 
+**In mathematical notation:**
+
+For every $`n \ge 0`$ there is a prime $`p`$ with
+
+
+```math
+p \mid 6n+5 \ \text{ and } \ p \equiv 5 \pmod 6
+```
+
 ```lean
 /-- In plain words: Every number in the 6n−1 column has at least one prime factor that is itself in
 the 6n−1 column.
@@ -107,6 +138,15 @@ def col_minus_has_minus_prime_factor : Prop :=
 A composite number in the 6n−1 column has a smaller prime factor in the 6n−1 column.
 
 A composite 6n-1 number has a smaller 6n-1 prime factor.
+
+**In mathematical notation:**
+
+If $`6n+5`$ is not prime, there is a prime $`p < 6n+5`$ with
+
+
+```math
+p \mid 6n+5 \ \text{ and } \ p \equiv 5 \pmod 6
+```
 
 ```lean
 /-- In plain words: A composite number in the 6n−1 column has a smaller prime factor in the 6n−1

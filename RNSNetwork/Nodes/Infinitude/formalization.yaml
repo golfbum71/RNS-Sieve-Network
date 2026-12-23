@@ -20,6 +20,8 @@ conclusions:
     declaration: RNS.Infinitude.euclid_primes_unbounded
     summary: "Above every bound there is a prime (Euclid, via the combined cycle plus one)."
     plain: "However big a number you pick, there is a prime at least that big (Euclid: multiply all the wheels below it and add one)."
+    math: |
+      $$\text{for every } N \text{ there is a prime } p \ge N$$
     imports: []
     imports_status: none
     justifications:
@@ -39,6 +41,8 @@ conclusions:
     declaration: RNS.Infinitude.squarefree_counting_no_finite_supply
     summary: "No bound has all primes below it (square-free counting)."
     plain: "No number has all the primes below it; if it did, there would not be enough ways to build the numbers up to a big enough ceiling."
+    math: |
+      $$\text{there is no } N \text{ with } p < N \text{ for every prime } p$$
     imports: []
     imports_status: none
     justifications:

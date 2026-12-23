@@ -24,6 +24,10 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 
 - [`BrunTwinSum`](BrunTwinSum.md) — the same statement, cited earlier; now proved from this node
 
+## Notation
+
+The sum runs over all twin prime pairs $`p,\ p+2`$.
+
 ## Claims
 
 <a id="brun_theorem"></a>
@@ -32,6 +36,12 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 Adding up 1/p + 1/(p + 2) over all twin prime pairs gives a finite total (Brun's theorem).
 
 The sum over the twin prime pairs p, p plus 2 of one over p plus one over p plus 2 converges.
+
+**In mathematical notation:**
+
+```math
+\sum_{\substack{p,\ p+2 \\ \text{both prime}}} \left(\frac1p + \frac{1}{p+2}\right) < \infty
+```
 
 ```lean
 /-- In plain words: Adding up 1/p + 1/(p + 2) over all twin prime pairs gives a finite total (Brun's

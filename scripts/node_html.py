@@ -93,7 +93,14 @@ def math_html(text):
     """`math:` / `notation:` text as paragraphs. KaTeX (docs/katex) turns the
     `$...$` and `$$...$$` parts into formulas when the page opens."""
     paras = [p for p in re.split(r"\n\s*\n", str(text or "").strip()) if p]
-    return "".join("<p>" + re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", esc(p)) + "</p>" for p in paras)
+    marks = [(r"\*\*(.+?)\*\*", r"<b>\1</b>"), (r"`(.+?)`", r"<code>\1</code>")]
+    out = ""
+    for p in paras:
+        p = esc(p)
+        for mark, tag in marks:
+            p = re.sub(mark, tag, p)
+        out += f"<p>{p}</p>"
+    return out
 
 
 def node_link(name, data, claim=None):
@@ -196,6 +203,8 @@ def write_page(n, data, nodes):
             for o in n["open_statements"]:
                 body += (f'<div class="claim" id="{esc(o["id"].lower())}"><div class="cid">'
                          f'{esc(o["id"])}</div><div class="cst">open</div><div>{esc(o["summary"])}</div>')
+                if o["math"]:
+                    body += f'<div class="math formula">{math_html(o["math"])}</div>'
                 if o["statement"]:
                     body += f'<pre><code>{esc(o["statement"])}</code></pre>'
                 stmt_path = f"RNSNetwork/Nodes/{name}/Conclusions.lean"

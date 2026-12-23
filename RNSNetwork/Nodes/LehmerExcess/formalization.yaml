@@ -15,6 +15,10 @@ node:
     distance of the fraction from one half. The 6n-1 side of Lehmer's picture, and the natural partner
     to UniformSubdivision's 6n-1-side claim. Checked numerically beforehand on 1,479 cases.
   key_step: "prod_mod: a product of wheels each one short of k leaves remainder 1 on division by k for an even number of wheels and k − 1 for an odd number; feeding that into the Sawtooth identity turns every term into the same two-valued pattern."
+  notation: |
+    $W$ is a finite set of primes (the wheels), $|W|$ is how many there are, and $M = \prod_{q \in W} q$ is the cycle length.
+
+    $\Phi_W(x) = \#\{\,1 \le n \le x : q \nmid n \text{ for all } q \in W\,\}$ counts the survivors up to $x$.
 conclusions:
 - id: lehmer_excess_closed_form
   declaration: RNS.LehmerExcess.lehmer_excess_closed_form
@@ -22,6 +26,10 @@ conclusions:
     the excess at the end of each interval is minus (minus one to the number of wheels) times two
     to the number of wheels times (twice the count of intervals minus their number).
   plain: "When every wheel leaves remainder (k − 1) on division by k, the count of survivors at the end of each of the k equal pieces of the cycle differs from its fair share by an exact formula: plus or minus two to the number of wheels, scaled by how far the piece is from the middle."
+  math: |
+    Let $W$ be nonempty with $q \equiv -1 \pmod k$ for every $q \in W$, and $0 < a < k$. Then
+
+    $$2k\,\Phi_W\!\left(\left\lfloor \frac{aM}{k} \right\rfloor\right) - 2a\,\Phi_W(M) = -(-2)^{|W|}\,(2a - k)$$
   imports:
   - Sawtooth.v1.sawtooth_identity
   imports_status: identified

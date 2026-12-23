@@ -17,6 +17,10 @@ Published work this node rests on or relates to; each entry says how.
 - [B. Ballenghien, Sophie Germain's Theorem (Isabelle Archive of Formal Proofs, 2025)](https://www.isa-afp.org/entries/Sophie_Germain.html) — the same theorem formalized in Isabelle; no Lean formalization was found
 - [Sophie Germain's theorem, worked case p = 5 (MathPages)](https://mathpages.com/home/kmath367/kmath367.htm) — the classical argument followed here
 
+## Notation
+
+$`p`$ is a prime with $`2p+1`$ also prime, and $`x, y, z`$ are integers.
+
 ## Claims
 
 <a id="sophie_germain_theorem"></a>
@@ -25,6 +29,12 @@ Published work this node rests on or relates to; each entry says how.
 If p and 2p + 1 are both prime and three whole numbers satisfy x^p + y^p + z^p = 0, then p divides one of them.
 
 For a prime p with 2p+1 prime, any integer solution of x^p + y^p + z^p = 0 has p dividing x y z.
+
+**In mathematical notation:**
+
+```math
+x^p + y^p + z^p = 0 \ \Longrightarrow \ p \mid xyz
+```
 
 ```lean
 /-- In plain words: If p and 2p + 1 are both prime and three whole numbers satisfy x^p + y^p + z^p =
@@ -47,6 +57,15 @@ def sophie_germain_theorem : Prop :=
 If p is an odd prime and 2p + 1 is also prime, then any whole-number solution of x^p + y^p = z^p has p dividing one of x, y, z (the first case of Fermat's Last Theorem for Sophie Germain primes).
 
 For an odd prime p with 2p+1 prime, any integer solution of x^p + y^p = z^p has p dividing x y z.
+
+**In mathematical notation:**
+
+For $`p \ne 2`$:
+
+
+```math
+x^p + y^p = z^p \ \Longrightarrow \ p \mid xyz
+```
 
 ```lean
 /-- In plain words: If p is an odd prime and 2p + 1 is also prime, then any whole-number solution of

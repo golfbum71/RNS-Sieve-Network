@@ -20,11 +20,27 @@ node:
     ceiling, so Fortune's conjecture follows from the ceiling bound; applied to OEIS A038771 it proves
     the ceiling floor for every wheel count and Kamenetsky's two-factor conjecture below the cube.
   key_step: "shift_avoids_wheels_holds: a wheel dividing m also divides the cycle, so it would divide the prime cycle + m, which is bigger than the wheel. So every prime factor of m is at least L, and the square and cube bounds follow."
+  notation: |
+    $M_L = \prod_{q < L} q$ is the product of the primes below $L$ (the cycle length).
+
+    $p_0 = 2,\ p_1 = 3,\ p_2 = 5,\ \dots$ are the primes in order, counted from $0$.
+
+    $p_n\# = p_0 p_1 \cdots p_n$ is the primorial.
+
+    $F_n$ is the smallest $m > 1$ with $p_n\# + m$ prime (the fortunate number).
+
+    $c_n$ is the smallest composite $c$ with $p_0 p_1 \cdots p_{n-1} + c$ prime.
+
+    A **semiprime** is a product of two primes, equal or different.
 conclusions:
 - id: shift_avoids_wheels
   declaration: RNS.FortunateCeiling.shift_avoids_wheels
   summary: If a number above 1, added to the cycle of the wheels, gives a prime, no wheel divides it.
   plain: "If adding a number m (above 1) to the cycle of the wheels below L gives a prime, then none of those wheels divides m."
+  math: |
+    For $m > 1$ with $M_L + m$ prime:
+
+    $$q \nmid m \ \text{ for every prime } q < L$$
   imports: []
   imports_status: none
   justifications:
@@ -39,6 +55,10 @@ conclusions:
   declaration: RNS.FortunateCeiling.shift_prime_below_ceiling
   summary: Such a number below the next prime's square is prime.
   plain: "If adding m to the cycle gives a prime and m is below L², then m itself is prime."
+  math: |
+    For $m > 1$ with $M_L + m$ prime:
+
+    $$m < L^2 \ \Longrightarrow \ m \text{ is prime}$$
   imports:
   - ShieldCertificates.v1.window_prime_iff
   imports_status: identified
@@ -55,6 +75,10 @@ conclusions:
   declaration: RNS.FortunateCeiling.composite_shift_at_least_ceiling
   summary: Such a number that is composite is at least the next prime's square.
   plain: "If adding a composite m to the cycle gives a prime, then m is at least L²."
+  math: |
+    For a composite $m$ with $M_L + m$ prime:
+
+    $$m \ge L^2$$
   imports: []
   imports_status: none
   justifications:
@@ -69,6 +93,10 @@ conclusions:
   declaration: RNS.FortunateCeiling.composite_shift_semiprime_below_cube
   summary: Such a composite number below the next prime's cube is a product of exactly two primes.
   plain: "If adding a composite m below L³ to the cycle gives a prime, then m is a product of exactly two primes."
+  math: |
+    For a composite $m$ with $M_L + m$ prime:
+
+    $$m < L^3 \ \Longrightarrow \ m \text{ is a semiprime}$$
   imports: []
   imports_status: none
   justifications:
@@ -83,6 +111,10 @@ conclusions:
   declaration: RNS.FortunateCeiling.first_primes_eq_cycle
   summary: The product of the first wheels is the cycle of the wheels below the next prime.
   plain: "The product of the first k primes is the cycle of the wheels below the (k + 1)-th prime."
+  math: |
+    For every $k \ge 0$:
+
+    $$p_0 p_1 \cdots p_{k-1} = M_{p_k}$$
   imports: []
   imports_status: none
   justifications:
@@ -97,6 +129,10 @@ conclusions:
   declaration: RNS.FortunateCeiling.primorial_eq_cycle
   summary: Mathlib's primorial up to a prime is the cycle of the wheels below the next prime.
   plain: "Mathlib's primorial up to the n-th prime is the cycle of the wheels below the next prime."
+  math: |
+    For every $n \ge 0$:
+
+    $$p_n\# = M_{p_{n+1}}$$
   imports: []
   imports_status: none
   justifications:
@@ -111,6 +147,10 @@ conclusions:
   declaration: RNS.FortunateCeiling.fortunate_spec
   summary: The Fortunate number is above 1 and lands on a prime.
   plain: "Each Fortunate number is bigger than 1 and, added to the primorial, gives a prime."
+  math: |
+    For every $n \ge 0$:
+
+    $$F_n > 1 \ \text{ and } \ p_n\# + F_n \text{ is prime}$$
   imports: []
   imports_status: none
   justifications:
@@ -125,6 +165,10 @@ conclusions:
   declaration: RNS.FortunateCeiling.fortunate_at_least_next_prime
   summary: Every Fortunate number is at least the next prime.
   plain: "Every Fortunate number is at least the next prime after the ones in the primorial."
+  math: |
+    For every $n \ge 0$:
+
+    $$F_n \ge p_{n+1}$$
   imports: []
   imports_status: none
   justifications:
@@ -139,6 +183,10 @@ conclusions:
   declaration: RNS.FortunateCeiling.fortunate_prime_below_ceiling
   summary: A Fortunate number below the next prime's square is prime.
   plain: "A Fortunate number below the square of the next prime is prime."
+  math: |
+    For every $n \ge 0$:
+
+    $$F_n < p_{n+1}^2 \ \Longrightarrow \ F_n \text{ is prime}$$
   imports:
   - ShieldCertificates.v1.window_prime_iff
   imports_status: identified
@@ -155,6 +203,8 @@ conclusions:
   declaration: RNS.FortunateCeiling.fortune_of_ceiling
   summary: Fortune's conjecture holds if every Fortunate number lies below the next prime's square.
   plain: "Fortune's conjecture (every Fortunate number is prime) would follow if every Fortunate number were below the square of the next prime."
+  math: |
+    $$\begin{aligned} & F_n < p_{n+1}^2 \ \text{ for every } n \\ &\qquad \Longrightarrow \ F_n \text{ is prime for every } n \end{aligned}$$
   imports:
   - ShieldCertificates.v1.window_prime_iff
   imports_status: identified
@@ -171,6 +221,10 @@ conclusions:
   declaration: RNS.FortunateCeiling.smallest_composite_shift_spec
   summary: OEIS A038771 is well defined (Dirichlet's theorem gives a composite that lands on a prime).
   plain: "The OEIS sequence A038771 (the smallest composite that, added to the product of the first n primes, gives a prime) is well defined: such a composite always exists."
+  math: |
+    For every $n \ge 0$:
+
+    $$c_n \text{ is composite and } p_0 \cdots p_{n-1} + c_n \text{ is prime}$$
   imports: []
   imports_status: none
   justifications:
@@ -185,6 +239,10 @@ conclusions:
   declaration: RNS.FortunateCeiling.smallest_composite_shift_floor
   summary: OEIS A038771 is never below the next prime's square, for every wheel count.
   plain: "Every value of A038771 is at least the square of the next prime."
+  math: |
+    For every $n \ge 0$:
+
+    $$c_n \ge p_n^2$$
   imports: []
   imports_status: none
   justifications:
@@ -199,6 +257,10 @@ conclusions:
   declaration: RNS.FortunateCeiling.smallest_composite_shift_semiprime_below_cube
   summary: An OEIS A038771 value below the next prime's cube is a product of exactly two primes.
   plain: "An A038771 value below the cube of the next prime is a product of exactly two primes."
+  math: |
+    For every $n \ge 0$:
+
+    $$c_n < p_n^3 \ \Longrightarrow \ c_n \text{ is a semiprime}$$
   imports: []
   imports_status: none
   justifications:
@@ -214,6 +276,8 @@ conclusions:
   summary: Kamenetsky's conjecture (every A038771 value has two prime factors) holds if every value
     lies below the next prime's cube.
   plain: "Kamenetsky's conjecture (every A038771 value has exactly two prime factors) would follow if every value were below the cube of the next prime."
+  math: |
+    $$\begin{aligned} & c_n < p_n^3 \ \text{ for every } n \\ &\qquad \Longrightarrow \ c_n \text{ is a semiprime for every } n \end{aligned}$$
   imports: []
   imports_status: none
   justifications:

@@ -16,6 +16,16 @@ Published work this node rests on or relates to; each entry says how.
 
 - [D. H. Lehmer, The distribution of totatives, Canad. J. Math. 7 (1955), 347-357](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/A1B6054448396406512E4ECE51DC6ADD/S0008414X00030467a.pdf/distribution_of_totatives.pdf) — Theorem 4 is the whole-count form
 
+## Notation
+
+$`W`$ is a finite set of primes (the wheels), $`|W|`$ is how many there are, and $`M = \prod_{q \in W} q`$ is the cycle length.
+
+$`\Phi_W(x) = \#\{\,1 \le n \le x : q \nmid n \text{ for all } q \in W\,\}`$ counts the survivors up to $`x`$.
+
+$`\Phi^{r}_W(x)`$ counts only the survivors that leave remainder $`r`$ on division by $`6`$ (one column).
+
+$`W + p`$ means $`W`$ with one more prime $`p \notin W`$ added; its cycle length is $`Mp`$.
+
 ## Claims
 
 <a id="lehmer_even_split"></a>
@@ -24,6 +34,15 @@ Published work this node rests on or relates to; each entry says how.
 If one of the wheels leaves remainder 1 on division by some number k, then the survivors are spread perfectly evenly across the k equal pieces of the cycle.
 
 If one wheel leaves remainder 1 on division by k, the survivors split evenly across k equal intervals.
+
+**In mathematical notation:**
+
+If $`p \bmod k = 1`$, then for every $`a \ge 0`$:
+
+
+```math
+k\,\Phi_{W+p}\!\left(\left\lfloor \frac{a M p}{k} \right\rfloor\right) = a\,\Phi_{W+p}(Mp)
+```
 
 ```lean
 /-- In plain words: If one of the wheels leaves remainder 1 on division by some number k, then the
@@ -53,6 +72,15 @@ def lehmer_even_split : Prop :=
 With the wheels 2 and 3 included, if that wheel also leaves remainder 1 on division by 6, each column (6n+1 and 6n−1) on its own is spread perfectly evenly across the k pieces.
 
 With 2 and 3 frozen, if that wheel also leaves remainder 1 on division by 6, each column splits evenly.
+
+**In mathematical notation:**
+
+If $`2, 3 \in W`$, $`p \bmod k = 1`$ and $`p \equiv 1 \pmod 6`$, then for every $`a \ge 0`$:
+
+
+```math
+k\,\Phi^{r}_{W+p}\!\left(\left\lfloor \frac{a M p}{k} \right\rfloor\right) = a\,\Phi^{r}_{W+p}(Mp)
+```
 
 ```lean
 /-- In plain words: With the wheels 2 and 3 included, if that wheel also leaves remainder 1 on

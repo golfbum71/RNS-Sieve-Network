@@ -23,6 +23,14 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 - [`BrunHooley`](BrunHooley.md) — the small sieve, for wheels that block few positions; this is for wheels that leave few
 - [`ArithmeticLargeSieve`](ArithmeticLargeSieve.md) — the large sieve, the other tool for many blocked positions
 
+## Notation
+
+$`A`$ is a finite set of whole numbers inside a stretch of length $`N`$: $`m \le a < m + N`$ for every $`a \in A`$. $`|A|`$ is its size.
+
+$`Q`$ is any finite set of moduli $`q`$, and $`\nu(q)`$ is how many different remainders mod $`q`$ the members of $`A`$ leave.
+
+$`\Lambda(q)`$ is the von Mangoldt function: $`\log p`$ if $`q`$ is a power of a prime $`p`$, and $`0`$ if not.
+
 ## Claims
 
 <a id="larger_sieve"></a>
@@ -31,6 +39,15 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 A set of numbers inside a window of length N that sits on only a few positions of each wheel (weighted by the log of the wheel) has at most (total weight − log N) divided by (weight spread over the occupied positions − log N) members (Gallagher's larger sieve).
 
 A set in a window of length N occupying few positions on weighted wheels has at most (total weight - log N)/(sum of weight over occupied positions - log N) members.
+
+**In mathematical notation:**
+
+If $`\sum_{q \in Q} \Lambda(q)/\nu(q) > \log N`$:
+
+
+```math
+|A| \le \frac{\displaystyle\sum_{q \in Q} \Lambda(q) - \log N}{\displaystyle\sum_{q \in Q} \frac{\Lambda(q)}{\nu(q)} - \log N}
+```
 
 ```lean
 /-- In plain words: A set of numbers inside a window of length N that sits on only a few positions
@@ -63,6 +80,15 @@ def larger_sieve : Prop :=
 If the set sits on at most G positions of every wheel, it has at most (total weight − log N) divided by (total weight / G − log N) members.
 
 If every wheel leaves at most G positions open, the set has at most (total weight - log N)/(total weight/G - log N) members.
+
+**In mathematical notation:**
+
+If $`\nu(q) \le G`$ for every $`q \in Q`$, with $`G \ge 1`$, and $`\frac1G \sum_{q \in Q} \Lambda(q) > \log N`$:
+
+
+```math
+|A| \le \frac{\displaystyle\sum_{q \in Q} \Lambda(q) - \log N}{\displaystyle\frac1G \sum_{q \in Q} \Lambda(q) - \log N}
+```
 
 ```lean
 /-- In plain words: If the set sits on at most G positions of every wheel, it has at most (total

@@ -17,11 +17,27 @@ node:
     odd number undercounts (the Bonferroni inequalities), and going all the way is exact (Legendre's
     identity). Exact and finite; the starting point of Brun's sieve.
   key_step: "point_even and point_odd: for one position hit by k wheels, the truncated signed count is the alternating binomial sum, which equals ±(k − 1 choose t); so it is at least 1-or-0 when t is even and at most it when t is odd. Summing over positions gives the bounds."
+  notation: |
+    $W$ is a finite set of primes (the wheels), $|W|$ is how many there are, and $M = \prod_{q \in W} q$ is the cycle length.
+
+    $\Phi_W(x) = \#\{\,1 \le n \le x : q \nmid n \text{ for all } q \in W\,\}$ counts the survivors up to $x$.
+
+    $\mu$ is the Möbius function, and $\omega(d)$ is how many primes divide $d$. The count cut off after $t$ wheels is
+
+    $$\Sigma_W(N, t) = \sum_{\substack{d \mid M \\ \omega(d) \le t}} \mu(d) \left\lfloor \frac{N}{d} \right\rfloor$$
+
+    For a whole-number function $g$, the same two counts are
+
+    $$\begin{aligned} \Phi^{g}_W(N) &= \#\{\,1 \le m \le N : q \nmid g(m) \text{ for all } q \in W\,\} \\ \Sigma^{g}_W(N, t) &= \sum_{\substack{d \mid M \\ \omega(d) \le t}} \mu(d) \cdot \#\{\,1 \le m \le N : d \mid g(m)\,\} \end{aligned}$$
 conclusions:
 - id: bonferroni_even
   declaration: RNS.BrunPureSieve.bonferroni_even
   summary: Inclusion-exclusion stopped at an even number of wheels is at least the survivor count.
   plain: "If you run inclusion-exclusion over the wheels but stop after sets of an even size, you get at least the true number of survivors."
+  math: |
+    For even $t$:
+
+    $$\Phi_W(N) \le \Sigma_W(N, t)$$
   imports: []
   imports_status: none
   justifications:
@@ -36,6 +52,10 @@ conclusions:
   declaration: RNS.BrunPureSieve.bonferroni_odd
   summary: Inclusion-exclusion stopped at an odd number of wheels is at most the survivor count.
   plain: "If you stop after sets of an odd size, you get at most the true number of survivors."
+  math: |
+    For odd $t$:
+
+    $$\Sigma_W(N, t) \le \Phi_W(N)$$
   imports: []
   imports_status: none
   justifications:
@@ -50,6 +70,10 @@ conclusions:
   declaration: RNS.BrunPureSieve.legendre_exact
   summary: Inclusion-exclusion over all sets of wheels gives the survivor count exactly (Legendre).
   plain: "If you keep every set of wheels, inclusion-exclusion gives the number of survivors exactly (Legendre)."
+  math: |
+    For $t \ge |W|$:
+
+    $$\Phi_W(N) = \Sigma_W(N, t)$$
   imports: []
   imports_status: none
   justifications:
@@ -65,6 +89,10 @@ conclusions:
   summary: For any function of the position, inclusion-exclusion stopped at an even number of wheels is at
     least the number of positions where no wheel divides the function's value.
   plain: "For any rule turning a position into a number, stopping inclusion-exclusion at an even size gives at least the number of positions where no wheel divides that number."
+  math: |
+    For every $g$ and even $t$:
+
+    $$\Phi^{g}_W(N) \le \Sigma^{g}_W(N, t)$$
   imports: []
   imports_status: none
   justifications:
@@ -80,6 +108,10 @@ conclusions:
   summary: For any function of the position, inclusion-exclusion stopped at an odd number of wheels is at
     most that number.
   plain: "For the same setup, stopping at an odd size gives at most that number of positions."
+  math: |
+    For every $g$ and odd $t$:
+
+    $$\Sigma^{g}_W(N, t) \le \Phi^{g}_W(N)$$
   imports: []
   imports_status: none
   justifications:
@@ -95,6 +127,10 @@ conclusions:
   summary: Brun's upper bound for the twin pattern - the positions n where no wheel divides n(n+2) are at
     most inclusion-exclusion stopped at an even number of wheels.
   plain: "For the twin pattern (no wheel dividing n × (n + 2)), stopping inclusion-exclusion at an even size gives an upper bound on the twin survivors (Brun's upper bound)."
+  math: |
+    For the twin function $g(m) = m(m+2)$ and even $t$:
+
+    $$\Phi^{g}_W(N) \le \Sigma^{g}_W(N, t)$$
   imports: []
   imports_status: none
   justifications:

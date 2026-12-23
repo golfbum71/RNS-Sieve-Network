@@ -12,12 +12,18 @@ node:
   improves: "BrunTitchmarshPNT bounds the primes of a short window; this node carries the bound to one column of the 6n±1 wheel."
   description: "Each column, 6n-1 or 6n+1, holds at most about the window's length over the logarithm of five sixths of that length primes in any window, uniformly in where the window sits (Brun-Titchmarsh with modulus 6, constant 2 of Montgomery and Vaughan). A first, weaker form follows at once from the window bound for all primes. As proved, differs from the plan: only the first, weaker form is proved: the primes of one column in a window are among the window's primes, so PNT+'s window bound (twice the length over the logarithm of the sieve level, plus an error) bounds each column. The sharper bound for one column (about the length over the logarithm of five sixths of it, a Selberg sieve for the modulus 6) is not proved and stays planned. The column is any remainder on division by 6, not only 5 and 1; Wheel6 is not used, so the planned arrow from it is not drawn."
   key_step: "A column's primes are some of the window's primes, so the window bound from BrunTitchmarshPNT applies to them directly."
+  notation: |
+    $r$ is a remainder mod $6$: $r = 1$ is the $6n+1$ column and $r = 5$ is the $6n-1$ column.
   improves: The window bound counts both columns together; this halves it per column.
 conclusions:
 - id: column_window_le_all
   declaration: RNS.RailBrunTitchmarsh.column_window_le_all
   summary: "The primes of one column in a window are at most all the primes of the window."
   plain: "In any window, one column holds no more primes than the whole window does."
+  math: |
+    For all real $a, b$:
+
+    $$\begin{aligned} &\#\{\text{primes } p \equiv r \!\!\pmod 6 : a \le p \le b\} \\ &\qquad \le \#\{\text{primes } p : a \le p \le b\} \end{aligned}$$
   imports: []
   imports_status: none
   justifications:
@@ -31,6 +37,10 @@ conclusions:
   declaration: RNS.RailBrunTitchmarsh.column_window_weak
   summary: "The primes of one column in a window of length y number at most 2y / log z + 6z(1 + log z)^3."
   plain: "For any window length and any cut-off above 1, the primes of one column in the window number at most twice the length over the log of the cut-off, plus an error that depends only on the cut-off."
+  math: |
+    For all real $x, y > 0$ and $z > 1$:
+
+    $$\begin{aligned} &\#\{\text{primes } p \equiv r \!\!\pmod 6 : x \le p \le x + y\} \\ &\qquad \le \frac{2y}{\log z} + 6z\,(1 + \log z)^3 \end{aligned}$$
   imports:
   - BrunTitchmarshPNT.v1.primes_between_le
   imports_status: identified

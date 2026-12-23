@@ -19,6 +19,10 @@ Published work this node rests on or relates to; each entry says how.
 - [Mertens' theorems (Wikipedia)](https://en.wikipedia.org/wiki/Mertens%27_theorems)
 - [PrimeNumberTheoremAnd, Mertens.lean](https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/blob/main/PrimeNumberTheoremAnd/IEANTN/Mertens.lean)
 
+## Notation
+
+Sums run over primes $`p`$, and $`\log`$ is the natural logarithm.
+
 ## Claims
 
 <a id="mertens_second_remainder"></a>
@@ -27,6 +31,15 @@ Published work this node rests on or relates to; each entry says how.
 Adding 1 over each prime up to any point from 2 on gives the log of the log of that point plus a fixed constant, off by at most another constant divided by the log of the point (outside source).
 
 The sum of the prime reciprocals up to x is log log x plus a constant, with remainder at most a constant over log x, for x at least 2 (outside source; PNT+ Mertens.sum_prime_div_eq with Mertens.E₂p.abs_le, the two explicit constants replaced by some constant).
+
+**In mathematical notation:**
+
+There are constants $`m`$ and $`C`$ such that for every real $`x \ge 2`$:
+
+
+```math
+\left|\ \sum_{p \le x} \frac1p - \log\log x - m\ \right| \le \frac{C}{\log x}
+```
 
 ```lean
 /-- In plain words: Adding 1 over each prime up to any point from 2 on gives the log of the log of
@@ -50,6 +63,15 @@ def mertens_second_remainder : Prop :=
 Adding 1 over each prime up to any point from 2 on gives at most the log of the log of that point plus some fixed constant.
 
 The sum of the prime reciprocals up to x is at most log log x plus a constant, for x at least 2.
+
+**In mathematical notation:**
+
+There is a constant $`B \ge 0`$ such that for every real $`x \ge 2`$:
+
+
+```math
+\sum_{p \le x} \frac1p \le \log\log x + B
+```
 
 ```lean
 /-- In plain words: Adding 1 over each prime up to any point from 2 on gives at most the log of the

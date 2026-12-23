@@ -25,6 +25,18 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 - [`BlockingRuns`](BlockingRuns.md) — the blocked run here is a run of positions blocked by the wheels of r
 - [`FieldSizeTimes`](FieldSizeTimes.md) — the lonely time one over the number of runners
 
+## Notation
+
+$`\|x\|`$ is the distance from $`x`$ to the nearest whole number.
+
+$`S`$ is a finite set of integer speeds. A time $`t = k/m`$ is **lonely** for $`S`$ when $`\|vt\| \ge \dfrac{1}{|S|+1}`$ for every $`v \in S`$.
+
+A set $`V`$ of integer speeds is **never strictly lonely** (for $`n`$) when at every time $`t = k/M`$ some $`v \in V`$ has $`\|vt\| \le \frac1n`$.
+
+**Blocked run** $`\mathrm{BR}(r, m)`$: no $`b`$ with $`n - r \le b \le m(n-r) - 1`$ is coprime to $`r`$.
+
+$`A(r, m)`$ is the set $`\{1, 2, \dots, n-1\}`$ with $`r`$ replaced by $`mr`$.
+
 ## Claims
 
 <a id="consecutive_covered"></a>
@@ -33,6 +45,15 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 For n ≥ 2 runners, the speeds 1, 2, …, n − 1 are never strictly lonely: at every fractional time one of them is within one n-th of a lap of the start (Dirichlet's box argument).
 
 The consecutive speeds are never strictly lonely: at every fractional time one of them is at most one part of a lap from the start (Dirichlet).
+
+**In mathematical notation:**
+
+For $`n \ge 2`$:
+
+
+```math
+\{1, 2, \dots, n-1\} \text{ is never strictly lonely}
+```
 
 ```lean
 /-- In plain words: For n ≥ 2 runners, the speeds 1, 2, …, n − 1 are never strictly lonely: at every
@@ -57,6 +78,22 @@ def consecutive_covered : Prop :=
 Replacing one speed r by m × r keeps a set never strictly lonely, provided r / p is still in the set for every prime p dividing r, and every remainder coprime to r is matched by an unchanged speed in the right range.
 
 Replacing one speed r by m times it keeps a set never strictly lonely, if the wheels of r and the inverse remainders for r are covered by unchanged speeds in the right range (Goddyn and Wong, Lemma 3.2).
+
+**In mathematical notation:**
+
+Let $`n \ge 2`$, $`1 \le r \le n`$, $`m \ge 2`$, and let $`X`$ be never strictly lonely. Let $`X'`$ be $`X`$ with $`r`$ taken out and $`mr`$ put in. Suppose
+
+(1) $`r/p \in X'`$ for every prime $`p \mid r`$;
+
+(2) for every integer $`q`$ coprime to $`r`$, some $`b \in X'`$ has
+
+
+```math
+b \equiv q \!\!\pmod r, \qquad m(n-r) \le b \le n + r
+```
+
+
+Then $`X'`$ is never strictly lonely.
 
 ```lean
 /-- In plain words: Replacing one speed r by m × r keeps a set never strictly lonely, provided r / p
@@ -92,6 +129,15 @@ A run of consecutive numbers all sharing a factor with r has fewer than r member
 
 A run of numbers all sharing a factor with r is shorter than r.
 
+**In mathematical notation:**
+
+Let $`r \ge 1`$. If no integer $`b`$ with $`\alpha \le b \le \beta`$ is coprime to $`r`$:
+
+
+```math
+\beta - \alpha + 1 \le r - 1
+```
+
 ```lean
 /-- In plain words: A run of consecutive numbers all sharing a factor with r has fewer than r
 members.
@@ -116,6 +162,15 @@ def blocked_run_short : Prop :=
 If every number from n − r up to m(n − r) − 1 shares a factor with r, then speeding up r to m × r in the consecutive speeds gives a tight set: n − 1 speeds, lonely at time 1/n, but never strictly lonely.
 
 If the numbers from (number of runners minus r) to m times that, minus one, are all blocked by the wheels of r, the consecutive speeds with r sped up to m times r are tight: lonely at one over the number of runners and never strictly lonely.
+
+**In mathematical notation:**
+
+For $`n \ge 2`$, $`1 \le r \le n-1`$ and $`m \ge 2`$, if $`\mathrm{BR}(r, m)`$ holds then $`A(r, m)`$
+
+
+```math
+\begin{aligned} & \text{has } n - 1 \text{ members,} \\ & \text{has the lonely time } t = \tfrac1n, \\ & \text{and is never strictly lonely} \end{aligned}
+```
 
 ```lean
 /-- In plain words: If every number from n − r up to m(n − r) − 1 shares a factor with r, then
@@ -151,6 +206,15 @@ A speed r that can be sped up is more than half the field: 2r ≥ n + 1, and m(n
 
 A sped-up runner is more than half the field: twice its speed is at least the number of runners plus one, and m times (number of runners minus r) is at most the number of runners minus one.
 
+**In mathematical notation:**
+
+For $`1 \le r \le n`$ and $`m \ge 2`$, if $`\mathrm{BR}(r, m)`$ holds:
+
+
+```math
+n + 1 \le 2r \ \text{ and } \ m(n - r) \le n - 1
+```
+
 ```lean
 /-- In plain words: A speed r that can be sped up is more than half the field: 2r ≥ n + 1, and m(n −
 r) ≤ n − 1.
@@ -180,6 +244,15 @@ A speed r that can be sped up is even: its blocked run contains a power of 2.
 
 A sped-up runner has even speed: its blocked run contains a power of 2.
 
+**In mathematical notation:**
+
+For $`1 \le r \le n-1`$ and $`m \ge 2`$:
+
+
+```math
+\mathrm{BR}(r, m) \ \Longrightarrow \ r \text{ is even}
+```
+
 ```lean
 /-- In plain words: A speed r that can be sped up is even: its blocked run contains a power of 2.
 
@@ -203,6 +276,15 @@ def accelerated_even : Prop :=
 If every sped-up speed r has its own blocked run (from n − r to its multiplier times n − r, minus one), then speeding up all of them at once still gives a tight set.
 
 If every sped-up speed r has the numbers from (number of runners minus r) to (its multiplier times that) minus one blocked by its wheels, the speeds are distinct, lonely at one over the number of runners and never strictly lonely (Goddyn and Wong, Theorem 3.1).
+
+**In mathematical notation:**
+
+Let $`n \ge 2`$ and choose a multiplier $`m_j \ge 1`$ for each $`j`$. If $`\mathrm{BR}(r, m_r)`$ holds for every $`1 \le r \le n-1`$ with $`m_r \ge 2`$, then the set $`\{\,m_j\, j : 1 \le j \le n-1\,\}`$
+
+
+```math
+\begin{aligned} & \text{has } n - 1 \text{ members,} \\ & \text{has the lonely time } t = \tfrac1n, \\ & \text{and is never strictly lonely} \end{aligned}
+```
 
 ```lean
 /-- In plain words: If every sped-up speed r has its own blocked run (from n − r to its multiplier

@@ -14,12 +14,20 @@ node:
     length times the survivor share to one minus the power). Erdős's conjecture, proved by Montgomery and
     Vaughan; cited.
   key_step: "Cited; recorded as a statement with its source, not proved in Lean here."
+  notation: |
+    $W$ is a finite set of primes, and $M = \prod_{q \in W} q$ is the cycle length.
+
+    $s_1 < s_2 < \dots < s_{\Phi}$ are the survivors in one cycle: the numbers from $1$ to $M$ that no $q \in W$ divides. There are $\Phi$ of them.
 conclusions:
 - id: gap_moment_bound
   declaration: RNS.GapMoments.gap_moment_bound
   summary: For each positive power, the survivor gaps of one cycle raised to that power add up to at most
     a constant times the cycle length times the survivor share to one minus the power (cited).
   plain: "For any positive power, adding up the gaps between survivors of one cycle raised to that power gives at most a constant times what perfectly even spacing would give (cited)."
+  math: |
+    For every real $e > 0$ there is a constant $C > 0$, the same for every $W$, with
+
+    $$\sum_{i=1}^{\Phi - 1} (s_{i+1} - s_i)^e \ \le \ C\, M \left(\frac{\Phi}{M}\right)^{1-e}$$
   imports: []
   imports_status: none
   justifications:

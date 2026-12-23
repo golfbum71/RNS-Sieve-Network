@@ -26,6 +26,18 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 - [`SmoothNumbers`](SmoothNumbers.md) — numbers built only from the wheels; this node is about how a squarefree one factors
 - [`CRT`](CRT.md) — a factorisation of the cycle is a splitting of the wheels, and the Chinese Remainder Theorem splits each column the same way
 
+## Notation
+
+$`n`$ is **$`y`$-densely divisible** when, for every whole number $`R`$ with $`1 \le R \le n`$, some divisor $`d`$ of $`n`$ has
+
+
+```math
+\frac{R}{y} \le d \le R
+```
+
+
+Below, $`y \ge 1`$ and $`n`$ is a product of different primes, each at most $`y`$.
+
 ## Claims
 
 <a id="smooth_densely_divisible"></a>
@@ -34,6 +46,12 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 If you multiply together different primes, each at most some bound you choose, then for any target from 1 up to the product there is a factor of the product at most the target but at least the target divided by the bound.
 
 A product of distinct prime wheels, each at most a positive bound, has a factor between any target from 1 up to the product divided by the bound and the target itself.
+
+**In mathematical notation:**
+
+```math
+n \text{ is } y\text{-densely divisible}
+```
 
 ```lean
 /-- In plain words: If you multiply together different primes, each at most some bound you choose,
@@ -61,6 +79,15 @@ def smooth_densely_divisible : Prop :=
 Such a product of small primes can be split into two factors, one close to any target you choose (within a factor of the bound) and the other making up the rest.
 
 Such a product splits as a factor between the target over the bound and the target, times a cofactor between the product over the target and the bound times that.
+
+**In mathematical notation:**
+
+For every whole number $`R`$ with $`1 \le R \le n`$ there are $`d, e`$ with $`de = n`$ and
+
+
+```math
+\begin{aligned} & d \le R \le yd \\ & n \le Re \le yn \end{aligned}
+```
 
 ```lean
 /-- In plain words: Such a product of small primes can be split into two factors, one close to any

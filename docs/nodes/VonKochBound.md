@@ -26,6 +26,10 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 - [`BrocardWindowLength`](BrocardWindowLength.md) — the window length compared here
 - [`GapConjectures`](GapConjectures.md) — Brocard's and Legendre's conjectures, which this size comparison does not settle
 
+## Notation
+
+$`\pi(x)`$ is the number of primes up to $`x`$, and $`\operatorname{Li}(x) = \int_2^x \frac{dt}{\log t}`$.
+
 ## Claims
 
 <a id="von_koch_bound"></a>
@@ -34,6 +38,15 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 If the Riemann hypothesis is true, then counting the primes up to any point from 2 on misses the smooth estimate (the logarithmic integral) by at most a fixed constant times the square root of the point times its logarithm (cited, not proved here).
 
 If the Riemann hypothesis holds, the prime count up to x is within a constant times √x log x of the logarithmic integral, for x from 2 on (cited).
+
+**In mathematical notation:**
+
+If the Riemann hypothesis holds, there is a constant $`C`$ such that for every real $`x \ge 2`$:
+
+
+```math
+|\pi(x) - \operatorname{Li}(x)| \le C \sqrt{x}\, \log x
+```
 
 ```lean
 /-- In plain words: If the Riemann hypothesis is true, then counting the primes up to any point from
@@ -63,6 +76,15 @@ def von_koch_bound : Prop :=
 Once a number is bigger than e to the fourth (about 54.6), four times its square root is smaller than its square root times its logarithm.
 
 Past e⁴, four times √x is smaller than √x log x.
+
+**In mathematical notation:**
+
+For every real $`x > e^4`$:
+
+
+```math
+4\sqrt{x} < \sqrt{x}\, \log x
+```
 
 ```lean
 /-- In plain words: Once a number is bigger than e to the fourth (about 54.6), four times its square

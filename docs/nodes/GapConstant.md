@@ -28,6 +28,18 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 - [`GapTracks`](GapTracks.md) — the column fact behind the factor 2 at the wheel 3: a gap divisible by 6 stays in one column
 - [`ShareAsymptotics`](ShareAsymptotics.md) — the same constants appear as the limits of the pattern shares
 
+## Notation
+
+$`\mathfrak{S}(T)`$ is the Hardy–Littlewood constant of the pattern $`T`$ (see `SingularSeries`). Products run over primes $`p`$:
+
+
+```math
+\begin{aligned} D(g) &= \prod_{\substack{p \mid g \\ p \ne 2}} \frac{p-1}{p-2} \\ \mathfrak{G}(N) &= \prod_{p} \frac{p\,\bigl(p - \#\{0,\ N \bmod p\}\bigr)}{(p-1)^2} \end{aligned}
+```
+
+
+Here $`\#\{0, N \bmod p\}`$ is $`1`$ if $`p \mid N`$ and $`2`$ if not.
+
 ## Claims
 
 <a id="gap_constant_eq_twin_mul"></a>
@@ -36,6 +48,15 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 For any even gap, the Hardy-Littlewood constant for primes that far apart is the twin-prime constant times a correction: the product, over the odd primes dividing the gap, of (prime − 1) over (prime − 2).
 
 For an even gap, the Hardy-Littlewood constant of {0, gap} is the twin constant times, over the odd primes dividing the gap, the prime minus one over the prime minus two.
+
+**In mathematical notation:**
+
+For every even $`g \ge 2`$:
+
+
+```math
+\mathfrak{S}(\{0, g\}) = \mathfrak{S}(\{0, 2\}) \cdot D(g)
+```
 
 ```lean
 /-- In plain words: For any even gap, the Hardy-Littlewood constant for primes that far apart is the
@@ -66,6 +87,15 @@ The same statement written with the classical twin-prime constant.
 
 The same with the classical twin-prime constant.
 
+**In mathematical notation:**
+
+For every even $`g \ge 2`$:
+
+
+```math
+\mathfrak{S}(\{0, g\}) = 2 \prod_{p > 2} \left(1 - \frac{1}{(p-1)^2}\right) \cdot D(g)
+```
+
 ```lean
 /-- In plain words: The same statement written with the classical twin-prime constant.
 
@@ -93,6 +123,12 @@ Primes six apart have exactly twice the twin-prime constant, because the only od
 
 The gap of six has exactly twice the twin constant.
 
+**In mathematical notation:**
+
+```math
+\mathfrak{S}(\{0, 6\}) = 2\, \mathfrak{S}(\{0, 2\})
+```
+
 ```lean
 /-- In plain words: Primes six apart have exactly twice the twin-prime constant, because the only
 odd prime dividing 6 is 3, and (3 − 1)/(3 − 2) = 2.
@@ -116,6 +152,15 @@ def sexy_constant_eq_two_twin : Prop :=
 For an even number N, the constant for writing N as a sum of two primes is the twin-prime constant times the same correction for the odd primes dividing N.
 
 The constant for the pair n, N - n is the twin constant times the same correction for the odd primes dividing N.
+
+**In mathematical notation:**
+
+For every even $`N \ge 2`$:
+
+
+```math
+\mathfrak{G}(N) = \mathfrak{S}(\{0, 2\}) \cdot D(N)
+```
 
 ```lean
 /-- In plain words: For an even number N, the constant for writing N as a sum of two primes is the

@@ -14,11 +14,15 @@ node:
     Proved stretch by stretch between powers of 2, each stretch adding at most a constant over k to the
     three halves once it is past the starting point of BrunAnalytic's bound.
   key_step: "block_le_tail: split the numbers into stretches from 2^k to 2^(k+1); each stretch adds at most (twin count up to 2^(k+1)) × 2/2^k, and Brun's count bound N/(log N)^(3/2) makes that at most a constant over (k + 1)^(3/2), whose sum is finite."
+  notation: |
+    The sum runs over all twin prime pairs $p,\ p+2$.
 conclusions:
 - id: brun_theorem
   declaration: RNS.BrunTheorem.brun_theorem
   summary: The sum over the twin prime pairs p, p plus 2 of one over p plus one over p plus 2 converges.
   plain: "Adding up 1/p + 1/(p + 2) over all twin prime pairs gives a finite total (Brun's theorem)."
+  math: |
+    $$\sum_{\substack{p,\ p+2 \\ \text{both prime}}} \left(\frac1p + \frac{1}{p+2}\right) < \infty$$
   imports:
   - BrunAnalytic.v1.twin_prime_count_bound
   imports_status: identified

@@ -27,6 +27,10 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 - [`CRT`](CRT.md) — the same independence of the wheels, on the remainder side; here it appears as the incommensurable periods log p and log q
 - [`OrbitalTrace`](OrbitalTrace.md) — the zeros of one wheel's Euler factor are the eigenvalue points of the trace on that wheel's loop
 
+## Notation
+
+$`s`$ is a complex number, and $`p`$, $`q`$ are primes.
+
 ## Claims
 
 <a id="euler_factor_zeros"></a>
@@ -35,6 +39,12 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 For a prime p, the factor 1 − p^(−s) from the zeta function's product is zero exactly at whole-number multiples of 2πi divided by log p.
 
 For a prime p, the Euler factor 1 - p^(-s) vanishes exactly at the whole multiples of 2πi / log p.
+
+**In mathematical notation:**
+
+```math
+1 - p^{-s} = 0 \iff s = \frac{2\pi i k}{\log p} \ \text{ for some integer } k
+```
 
 ```lean
 /-- In plain words: For a prime p, the factor 1 − p^(−s) from the zeta function's product is zero
@@ -59,6 +69,15 @@ For two different primes, a whole-number multiple of the log of one can equal a 
 
 For different primes p and q, a whole multiple of log p equals a whole multiple of log q only when both multiples are zero.
 
+**In mathematical notation:**
+
+For $`p \ne q`$ and integers $`a, b`$:
+
+
+```math
+a \log p = b \log q \ \Longrightarrow \ a = b = 0
+```
+
 ```lean
 /-- In plain words: For two different primes, a whole-number multiple of the log of one can equal a
 whole-number multiple of the log of the other only when both multiples are zero.
@@ -81,6 +100,15 @@ def log_periods_independent : Prop :=
 For two different primes, the factors 1 − p^(−s) and 1 − q^(−s) are both zero only at s = 0.
 
 For different primes p and q, the only common zero of 1 - p^(-s) and 1 - q^(-s) is s = 0.
+
+**In mathematical notation:**
+
+For $`p \ne q`$:
+
+
+```math
+1 - p^{-s} = 0 \ \text{ and } \ 1 - q^{-s} = 0 \ \Longrightarrow \ s = 0
+```
 
 ```lean
 /-- In plain words: For two different primes, the factors 1 − p^(−s) and 1 − q^(−s) are both zero

@@ -24,6 +24,17 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 
 - [`ShareBounds`](ShareBounds.md) — the elementary bound on the same share (at most one over the logarithm), proved here
 
+## Notation
+
+$`V(x) = \prod_{p \le x} \left(1 - \frac1p\right)`$, over primes $`p`$, is the share that survives the wheels up to $`x`$, and $`\gamma`$ is Euler's constant ($`0.5772\ldots`$).
+
+The error term is
+
+
+```math
+E(x) = \sum_{p \le x} \log\left(1 - \frac1p\right) + \log\log x + \gamma
+```
+
 ## Claims
 
 <a id="mertens_third_remainder"></a>
@@ -32,6 +43,15 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 The leftover term in Mertens' third theorem is at most a constant divided by the log of the point, from 2 on (outside source).
 
 The remainder in Mertens' third theorem is at most a constant over log x, for x at least 2 (outside source; word for word PNT+ Mertens.E₃.abs_le).
+
+**In mathematical notation:**
+
+There is a constant $`C`$ such that for every real $`x \ge 2`$:
+
+
+```math
+|E(x)| \le \frac{C}{\log x}
+```
 
 ```lean
 /-- In plain words: The leftover term in Mertens' third theorem is at most a constant divided by the
@@ -59,6 +79,15 @@ def mertens_third_remainder : Prop :=
 For any point above 1, the share of numbers left after sieving by every prime up to that point equals e to the minus Euler's constant, times e to the leftover term, divided by the log of the point.
 
 The survivor share equals e to the minus Euler's constant times e to the remainder over log x (blueprint Theorem 7.1.7).
+
+**In mathematical notation:**
+
+For every real $`x > 1`$:
+
+
+```math
+V(x) = \frac{e^{-\gamma}\, e^{E(x)}}{\log x}
+```
 
 ```lean
 /-- In plain words: For any point above 1, the share of numbers left after sieving by every prime up
@@ -90,6 +119,12 @@ def product_identity : Prop :=
 The share left after sieving by every prime up to a point, times the log of the point, gets closer and closer to e to the minus Euler's constant (about 0.561).
 
 The survivor share times log x tends to e to the minus Euler's constant.
+
+**In mathematical notation:**
+
+```math
+\lim_{x \to \infty} V(x) \log x = e^{-\gamma}
+```
 
 ```lean
 /-- In plain words: The share left after sieving by every prime up to a point, times the log of the

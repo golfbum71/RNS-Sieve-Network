@@ -17,6 +17,12 @@ Published work this node rests on or relates to; each entry says how.
 - [P. Codecà and M. Nair, Extremal values of Delta(x,N), Canad. Math. Bull. 41 (1998), 335-347](https://doi.org/10.4153/CMB-1998-046-3) — Theorem 2 and the identity in its proof (read from the paper)
 - [D. H. Lehmer, The distribution of totatives, Canad. J. Math. 7 (1955), 347-357](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/A1B6054448396406512E4ECE51DC6ADD/S0008414X00030467a.pdf/distribution_of_totatives.pdf) — Theorem 8, as recorded in the node list; not yet checked against the paper
 
+## Notation
+
+$`W`$ is a finite set of primes (the wheels), $`|W|`$ is how many there are, and $`M = \prod_{q \in W} q`$ is the cycle length.
+
+$`\Phi_W(x) = \#\{\,1 \le n \le x : q \nmid n \text{ for all } q \in W\,\}`$ counts the survivors up to $`x`$.
+
 ## Claims
 
 <a id="lehmer_excess_closed_form"></a>
@@ -25,6 +31,15 @@ Published work this node rests on or relates to; each entry says how.
 When every wheel leaves remainder (k − 1) on division by k, the count of survivors at the end of each of the k equal pieces of the cycle differs from its fair share by an exact formula: plus or minus two to the number of wheels, scaled by how far the piece is from the middle.
 
 With every wheel one short of the number of intervals, twice the number of intervals times the excess at the end of each interval is minus (minus one to the number of wheels) times two to the number of wheels times (twice the count of intervals minus their number).
+
+**In mathematical notation:**
+
+Let $`W`$ be nonempty with $`q \equiv -1 \pmod k`$ for every $`q \in W`$, and $`0 < a < k`$. Then
+
+
+```math
+2k\,\Phi_W\!\left(\left\lfloor \frac{aM}{k} \right\rfloor\right) - 2a\,\Phi_W(M) = -(-2)^{|W|}\,(2a - k)
+```
 
 ```lean
 /-- In plain words: When every wheel leaves remainder (k − 1) on division by k, the count of

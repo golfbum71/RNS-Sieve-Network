@@ -31,6 +31,23 @@ Multiplying a number by something one above a multiple of 6 leaves it in the sam
 
 Multiplying by a number leaving remainder 1 on division by 6 keeps the column; by one leaving remainder 5, swaps the 6n+1 and 6n-1 columns.
 
+**In mathematical notation:**
+
+For all whole numbers $`p, n`$:
+
+
+```math
+p \equiv 1 \pmod 6 \ \Longrightarrow \ pn \equiv n \pmod 6
+```
+
+
+and if $`p \equiv 5 \pmod 6`$:
+
+
+```math
+\begin{aligned} n \equiv 1 \pmod 6 &\ \Longrightarrow \ pn \equiv 5 \pmod 6 \\ n \equiv 5 \pmod 6 &\ \Longrightarrow \ pn \equiv 1 \pmod 6 \end{aligned}
+```
+
 ```lean
 /-- In plain words: Multiplying a number by something one above a multiple of 6 leaves it in the
 same column; multiplying by something one below a multiple of 6 moves it to the other column

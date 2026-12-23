@@ -11,11 +11,23 @@ node:
   title: one wheel's correction averages to 1
   description: "For a single wheel, its correction factor for a pattern of k offsets (one minus the occupied positions over the wheel, divided by one minus one over the wheel to the k), averaged over all patterns of k distinct offsets up to h, tends to 1 as h grows. This is the one-wheel step of Gallagher's theorem, which GallagherAverage currently cites. As proved, differs from the plan: the offsets run below h (0 to h - 1) rather than up to h, and at least one offset is required; the proof needs only Mathlib, so the planned arrow from SingularSeries is not drawn."
   key_step: "sum_avoid: swapping the sums, the total of (free positions) over all k-sets is a sum over the positions c of the number of k-sets avoiding c; each of those is a binomial coefficient, and its ratio to all k-sets tends to (1 − 1/p)^k, which the correction factor's denominator exactly cancels."
+  notation: |
+    $T$ is a pattern: any finite set of whole numbers $t \ge 0$ (the offsets). It has $k = |T|$ offsets.
+
+    $w_T(p) = \#\{\,t \bmod p : t \in T\,\}$ is the number of positions $T$ covers on the wheel of size $p$.
+
+    The factor of one wheel is
+
+    $$\mathfrak{S}_p(T) = \frac{1 - w_T(p)/p}{(1 - 1/p)^k}$$
 conclusions:
 - id: one_wheel_average
   declaration: RNS.GallagherLocal.one_wheel_average
   summary: "For one prime wheel, the correction factor averaged over all sets of k offsets below h tends to 1 as h grows."
   plain: "For a single prime wheel, the correction factor of a pattern, averaged over all sets of k offsets below h, gets closer and closer to 1 as h grows."
+  math: |
+    For every prime $p$ and every $k \ge 1$, averaging over all patterns of $k$ offsets chosen from $0, \dots, h-1$:
+
+    $$\lim_{h \to \infty} \binom{h}{k}^{-1} \sum_{\substack{T \subseteq \{0, \dots, h-1\} \\ |T| = k}} \mathfrak{S}_p(T) = 1$$
   imports: []
   imports_status: none
   justifications:

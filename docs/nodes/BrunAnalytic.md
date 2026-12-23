@@ -18,6 +18,12 @@ Published work this node rests on or relates to; each entry says how.
 
 - [Brun's theorem (Wikipedia)](https://en.wikipedia.org/wiki/Brun%27s_theorem)
 
+## Notation
+
+$`g(2) = \frac12`$ and $`g(p) = \frac2p`$ for primes $`p > 2`$: the share of the wheel that the twin pattern blocks.
+
+$`\pi_2(N) = \#\{\,1 \le n \le N : n,\ n+2 \text{ both prime}\,\}`$.
+
 ## Claims
 
 <a id="twin_product_bound"></a>
@@ -26,6 +32,15 @@ Published work this node rests on or relates to; each entry says how.
 For the wheels below L (with L at least 2), the product over those wheels of one minus the twin share is at most 2 × (1 / log L)².
 
 For the wheels below L, the product of one minus each twin share is at most twice one over log L, squared.
+
+**In mathematical notation:**
+
+For every $`L \ge 2`$:
+
+
+```math
+\prod_{\substack{p < L \\ p \text{ prime}}} \bigl(1 - g(p)\bigr) \le \frac{2}{(\log L)^2}
+```
 
 ```lean
 /-- In plain words: For the wheels below L (with L at least 2), the product over those wheels of one
@@ -51,6 +66,15 @@ def twin_product_bound : Prop :=
 From some point on, the number of twin prime pairs up to N is at most a fixed constant times N divided by (log N) to the power three halves; this is Brun's bound in a weaker form, enough to make the sum of twin reciprocals converge.
 
 From some point on, the twin prime pairs up to N are at most a constant times N over log N to the three halves.
+
+**In mathematical notation:**
+
+There are constants $`C`$ and $`N_0`$ such that for every $`N \ge N_0`$:
+
+
+```math
+\pi_2(N) \le \frac{C\,N}{(\log N)^{3/2}}
+```
 
 ```lean
 /-- In plain words: From some point on, the number of twin prime pairs up to N is at most a fixed

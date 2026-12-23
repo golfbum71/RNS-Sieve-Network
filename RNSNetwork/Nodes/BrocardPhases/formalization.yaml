@@ -36,6 +36,20 @@ node:
     error has one term per set of wheels from 5 to the base prime. The arrangement is original to this project (Geoffrey Fischer,
     2026-12-02); the facts are classical.
   key_step: "step_c_identity: Legendre's exact count (Sawtooth) at P² − 1 minus the same count at p² gives the window's primes; writing each rounded-down quotient as the exact quotient minus its remainder splits it into the main term and the phase error."
+  notation: |
+    In the window claims, $p$ is a prime and $P > p$. "$P$ is next" means every prime below $P$ is at most $p$.
+
+    $N(p, P)$ is the number of primes strictly between $p^2$ and $P^2$.
+
+    $\mu$ is the Möbius function, $D_p = \prod_{q \le p} q$ and $D_p' = \prod_{5 \le q \le p} q$, over primes $q$.
+
+    **All numbers.** The main term and the error are
+
+    $$\begin{aligned} \mathcal{M} &= (P^2 - 1 - p^2) \prod_{q \le p} \left(1 - \tfrac1q\right) \\ \mathcal{E} &= \sum_{d \mid D_p} \mu(d)\, \frac{(P^2 - 1) \bmod d \;-\; p^2 \bmod d}{d} \end{aligned}$$
+
+    **One column**, $r = 1$ or $5$. Between $p^2$ and $P^2$, $N_r$ counts the primes $\equiv r \pmod 6$, $s_r$ counts all numbers $\equiv r \pmod 6$, and $s_r(d)$ counts the multiples of $d$ that are $\equiv r \pmod 6$.
+
+    $$\begin{aligned} \mathcal{M}_r &= s_r \prod_{5 \le q \le p} \left(1 - \tfrac1q\right) \\ \mathcal{E}_r &= \sum_{d \mid D_p'} \mu(d) \left(\frac{s_r}{d} - s_r(d)\right) \end{aligned}$$
   improves: >-
     BrocardWindow places each mark and BrocardPrediction counts with the
     rounding dropped; this node keeps the rounding, so the count of primes in
@@ -47,6 +61,10 @@ conclusions:
   declaration: RNS.BrocardPhases.hit_rule
   summary: "A wheel divides the base prime's square plus an offset exactly when it divides its distance below the base prime, squared, plus the offset."
   plain: "A wheel q divides (q + d)² + k exactly when it divides d² + k: only the distance d past the wheel matters."
+  math: |
+    For all $q, d, k \ge 0$:
+
+    $$q \mid (q+d)^2 + k \iff q \mid d^2 + k$$
   imports: []
   imports_status: none
   justifications:
@@ -60,6 +78,10 @@ conclusions:
   declaration: RNS.BrocardPhases.residue_condition
   summary: "A prime wheel that divides the base prime's square plus an offset makes minus the offset a square on that wheel."
   plain: "If a prime wheel q divides p² + k, then minus the offset k is a square on that wheel."
+  math: |
+    For a prime $q$ and all $p, k \ge 0$:
+
+    $$q \mid p^2 + k \ \Longrightarrow \ -k \text{ is a square mod } q$$
   imports: []
   imports_status: none
   justifications:
@@ -73,6 +95,10 @@ conclusions:
   declaration: RNS.BrocardPhases.residue_legendre
   summary: "When the wheel does not divide the offset, the same condition says the Legendre symbol of minus the offset at the wheel is 1."
   plain: "If the prime wheel q divides p² + k but not k, then the Legendre symbol of minus k at q is 1."
+  math: |
+    For a prime $q \nmid k$ and any $p \ge 0$, with the Legendre symbol:
+
+    $$q \mid p^2 + k \ \Longrightarrow \ \left(\frac{-k}{q}\right) = 1$$
   imports: []
   imports_status: none
   justifications:
@@ -86,6 +112,10 @@ conclusions:
   declaration: RNS.BrocardPhases.two_square_slots
   summary: "A wheel that leaves 3 on division by 4 never hits a slot whose offset is a square, unless it divides both the base prime and the square root of the offset."
   plain: "A prime wheel leaving 3 on division by 4 that divides p² + j² must divide both p and j; so it never hits a slot whose offset is a square j² unless it divides j (and p)."
+  math: |
+    For a prime $q \equiv 3 \pmod 4$ and all $p, j \ge 0$:
+
+    $$q \mid p^2 + j^2 \ \Longrightarrow \ q \mid p \ \text{ and } \ q \mid j$$
   imports: []
   imports_status: none
   justifications:
@@ -99,6 +129,10 @@ conclusions:
   declaration: RNS.BrocardPhases.slot_classes
   summary: "For a base prime from 5 on, the slot is on the 6n±1 tracks exactly when the offset leaves 0 or 4 on division by 6."
   plain: "For a base prime p from 5 on, the slot p² + k is on the 6n±1 tracks exactly when the offset k leaves 0 or 4 on division by 6."
+  math: |
+    For a prime $p \ge 5$:
+
+    $$\begin{aligned} & 2 \nmid p^2 + k \ \text{ and } \ 3 \nmid p^2 + k \\ &\quad \iff k \equiv 0 \text{ or } 4 \pmod 6 \end{aligned}$$
   imports: 
   - UnitSquares24.v1.prime_sq_mod_24
   imports_status: identified
@@ -113,6 +147,10 @@ conclusions:
   declaration: RNS.BrocardPhases.slot_mod_24
   summary: "For a base prime from 5 on, the slot leaves the same remainder on division by 24 as the offset plus one."
   plain: "For a base prime p from 5 on, p² + k leaves the same remainder on division by 24 as k + 1 (because p² leaves 1)."
+  math: |
+    For a prime $p \ge 5$:
+
+    $$p^2 + k \equiv k + 1 \pmod{24}$$
   imports: 
   - UnitSquares24.v1.prime_sq_mod_24
   imports_status: identified
@@ -127,6 +165,10 @@ conclusions:
   declaration: RNS.BrocardPhases.collision_floor
   summary: "When two wheels share a slot above the base prime's square and every prime factor of the rest is at least the smaller wheel, the smaller wheel squared times the larger is below the window's top."
   plain: "If two wheels q₁ ≤ q₂ (both at most p) hit the same slot q₁ q₂ m above p² and below N, and every prime factor of m is at least q₁, then q₁² q₂ is below N."
+  math: |
+    Let $q_1$ be prime, $q_1, q_2 \le p$, and every prime factor of $m$ at least $q_1$. Then
+
+    $$p^2 < q_1 q_2 m < N \ \Longrightarrow \ q_1^2 q_2 < N$$
   imports: []
   imports_status: none
   justifications:
@@ -140,6 +182,10 @@ conclusions:
   declaration: RNS.BrocardPhases.step_c_identity
   summary: "The primes in the window number exactly the main term (window length less one, times the product of one minus each reciprocal of the primes up to the base prime) minus the phase error (the signed sum, over every set of those primes, of the two ends' remainders on the set's product, over that product)."
   plain: "For consecutive primes p < P, the number of primes in the window between p² and P² equals exactly the main term (window length less one times the product of 1 − 1/q over primes q up to p) minus the phase error."
+  math: |
+    If $P$ is next after $p$:
+
+    $$N(p, P) = \mathcal{M} - \mathcal{E}$$
   imports: 
   - Sawtooth.v1.legendre_count
   imports_status: identified
@@ -154,6 +200,10 @@ conclusions:
   declaration: RNS.BrocardPhases.brocard_at_iff
   summary: "The window at one base prime holds at least four primes exactly when the phase error is at most the main term minus 4."
   plain: "The window between p² and P² holds at least four primes exactly when the phase error is at most the main term minus 4."
+  math: |
+    If $P$ is next after $p$:
+
+    $$N(p, P) \ge 4 \iff \mathcal{E} \le \mathcal{M} - 4$$
   imports: 
   - Sawtooth.v1.legendre_count
   imports_status: identified
@@ -168,6 +218,10 @@ conclusions:
   declaration: RNS.BrocardPhases.large_gap_windows
   summary: "A window longer than four times (22/25 times the next prime times the log of its square), plus 4, holds at least four primes; given the cited Carneiro-Milinovich-Soundararajan bound and the Riemann hypothesis."
   plain: "Assuming the cited Carneiro–Milinovich–Soundararajan prime gap bound (which rests on the Riemann hypothesis): a window longer than 4 × (22/25 × P × log P²) + 4 holds at least four primes."
+  math: |
+    For a prime $p$ and any $P > p$:
+
+    $$\begin{aligned} & P^2 - p^2 > 4 \cdot 0.88\, P \log(P^2) + 4 \\ &\qquad \Longrightarrow \ N(p, P) \ge 4 \end{aligned}$$
   imports:
   - PrimeGapCMS.v1.cms_prime_gap
   - AlpogeRH.v1.riemann_hypothesis
@@ -183,6 +237,10 @@ conclusions:
   declaration: RNS.BrocardPhases.column_slot_count
   summary: "The window has (next square minus base square)/6 slots on the 6n-1 track and one fewer on the 6n+1 track."
   plain: "For primes 5 ≤ p < P, the window has (P² − p²)/6 slots on the 6n − 1 track and one fewer on the 6n + 1 track."
+  math: |
+    For primes $5 \le p < P$:
+
+    $$s_5 = \frac{P^2 - p^2}{6}, \qquad s_1 = \frac{P^2 - p^2}{6} - 1$$
   imports: 
   - UnitSquares24.v1.prime_sq_mod_24
   imports_status: identified
@@ -197,6 +255,10 @@ conclusions:
   declaration: RNS.BrocardPhases.empty_set_hits
   summary: "Every track slot in the window is covered by 1, so the empty set's term in the track error is zero."
   plain: "Every track slot in the window is counted by the divisor 1, so the empty set's term in the track error is zero."
+  math: |
+    For $p < P$:
+
+    $$s_r(1) = s_r$$
   imports: []
   imports_status: none
   justifications:
@@ -210,6 +272,8 @@ conclusions:
   declaration: RNS.BrocardPhases.window_two_columns
   summary: "The window's primes are its 6n+1 primes plus its 6n-1 primes."
   plain: "The window's primes are its primes on the 6n + 1 track plus its primes on the 6n − 1 track."
+  math: |
+    $$N(p, P) = N_1 + N_5$$
   imports: []
   imports_status: none
   justifications:
@@ -223,6 +287,10 @@ conclusions:
   declaration: RNS.BrocardPhases.column_step_c
   summary: "The primes on one track number exactly the track's slots times the product of one minus each reciprocal of the wheels from 5 to the base prime, minus the track error (the signed sum, over every set of those wheels, of the slots over the set's product less the slots the product covers)."
   plain: "For primes 5 ≤ p < P, the primes on one track in the window number exactly the track's slots times the product of 1 − 1/q over the wheels q from 5 to p, minus the track error."
+  math: |
+    If $p \ge 5$ and $P$ is next after $p$, then for $r = 1$ and $r = 5$:
+
+    $$N_r = \mathcal{M}_r - \mathcal{E}_r$$
   imports: 
   - Sawtooth.v1.column_legendre_count
   imports_status: identified
@@ -237,6 +305,10 @@ conclusions:
   declaration: RNS.BrocardPhases.brocard_at_iff_columns
   summary: "The window holds at least four primes exactly when the two track errors together are at most the two track main terms together minus 4."
   plain: "The window holds at least four primes exactly when the two track errors together are at most the two track main terms together minus 4."
+  math: |
+    If $p \ge 5$ and $P$ is next after $p$:
+
+    $$\begin{aligned} & N(p, P) \ge 4 \\ &\quad \iff \mathcal{E}_1 + \mathcal{E}_5 \le \mathcal{M}_1 + \mathcal{M}_5 - 4 \end{aligned}$$
   imports: 
   - Sawtooth.v1.column_legendre_count
   imports_status: identified

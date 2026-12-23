@@ -16,11 +16,19 @@ node:
     and dominated convergence show sinZeta x at 1 is the sum of its series, and Abel's limit theorem
     sums the series to π(1/2 - x). It is the analytic input GermainCriterion needs beyond Mathlib.
   key_step: "sawtooth_partial_sums_holds: the series is the imaginary part of −log(1 − e^(2πix)); Dirichlet's test makes it converge, Abel's limit theorem identifies the limit with −log(1 − w), and the argument of 1 − w is πx − π/2."
+  notation: |
+    $\zeta(s, x)$ is the Hurwitz zeta function: the sum of $1/(n+x)^s$ over $n \ge 0$, continued to all $s \ne 1$.
+
+    $S(s, x)$ is the sine zeta function: the sum of $\sin(2\pi n x)/n^s$ over $n \ge 1$, continued to all $s$.
 conclusions:
 - id: hurwitz_zeta_at_zero
   declaration: RNS.HurwitzZetaZero.hurwitz_zeta_at_zero
   summary: For 0 < x ≤ 1, the Hurwitz zeta function at 0 equals 1/2 - x.
   plain: "For any x with 0 < x ≤ 1, the Hurwitz zeta function at the input 0 equals 1/2 − x."
+  math: |
+    For $0 < x \le 1$:
+
+    $$\zeta(0, x) = \tfrac12 - x$$
   imports: []
   imports_status: none
   justifications:
@@ -42,6 +50,10 @@ conclusions:
   declaration: RNS.HurwitzZetaZero.sin_zeta_at_one
   summary: For 0 < x < 1, Mathlib's sinZeta x at 1 equals π(1/2 - x), the sum of the sawtooth's Fourier series.
   plain: "For any x strictly between 0 and 1, Mathlib's sine zeta function of x at the input 1 equals π × (1/2 − x), the sum of the sawtooth wave's Fourier series."
+  math: |
+    For $0 < x < 1$:
+
+    $$S(1, x) = \pi \left(\tfrac12 - x\right)$$
   imports: []
   imports_status: none
   justifications:
@@ -61,6 +73,10 @@ conclusions:
   declaration: RNS.HurwitzZetaZero.sawtooth_partial_sums
   summary: For 0 < x < 1, the partial sums of the sawtooth series, sin(2πnx)/n summed over n, tend to π(1/2 - x).
   plain: "For any x strictly between 0 and 1, adding up sin(2πnx)/n for n = 1, 2, 3, ... gets closer and closer to π × (1/2 − x)."
+  math: |
+    For $0 < x < 1$:
+
+    $$\lim_{N \to \infty} \sum_{n=1}^{N} \frac{\sin(2\pi n x)}{n} = \pi \left(\tfrac12 - x\right)$$
   imports: []
   imports_status: none
   justifications:
@@ -74,6 +90,10 @@ conclusions:
   declaration: RNS.HurwitzZetaZero.sin_zeta_at_one_eq_series
   summary: For 0 < x < 1, the partial sums of the sawtooth series tend to Mathlib's sinZeta x at 1. Mathlib has the series for sinZeta only where it converges absolutely.
   plain: "For any x strictly between 0 and 1, those partial sums tend to Mathlib's sine zeta function at 1, even though Mathlib only has that series where it converges absolutely."
+  math: |
+    For $0 < x < 1$:
+
+    $$\lim_{N \to \infty} \sum_{n=1}^{N} \frac{\sin(2\pi n x)}{n} = S(1, x)$$
   imports: []
   imports_status: none
   justifications:

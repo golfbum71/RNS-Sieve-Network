@@ -25,6 +25,10 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 - [`SurvivorCount`](SurvivorCount.md) — the same wheel and the same offset pattern, counted by blocked positions instead of by the character
 - [`PolynomialPatterns`](PolynomialPatterns.md) — quadratic patterns such as the square plus one, counted wheel by wheel
 
+## Notation
+
+$`p`$ is a prime, and $`\left(\frac{x}{p}\right)`$ is $`0`$ if $`p \mid x`$, $`1`$ if $`x`$ is a nonzero square mod $`p`$, and $`-1`$ if not.
+
 ## Claims
 
 <a id="pair_char_sum_distinct"></a>
@@ -33,6 +37,15 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 On an odd prime wheel, go round every position and score +1 when the product of its distances to two different offsets is a nonzero square, −1 when it is a non-square, 0 when it is zero; the total is always −1.
 
 On an odd prime wheel, the character of the product of the distances to two different offsets adds up to −1.
+
+**In mathematical notation:**
+
+For $`p \ne 2`$ and $`a \not\equiv b \pmod p`$:
+
+
+```math
+\sum_{x \bmod p} \left(\frac{(x+a)(x+b)}{p}\right) = -1
+```
 
 ```lean
 /-- In plain words: On an odd prime wheel, go round every position and score +1 when the product of
@@ -57,6 +70,15 @@ On any prime wheel, the same scoring for the square of the distance to one offse
 
 On any prime wheel, the character of the squared distance to one offset adds up to the wheel size minus 1.
 
+**In mathematical notation:**
+
+For every $`a`$:
+
+
+```math
+\sum_{x \bmod p} \left(\frac{(x+a)^2}{p}\right) = p - 1
+```
+
 ```lean
 /-- In plain words: On any prime wheel, the same scoring for the square of the distance to one
 offset totals the wheel size minus 1.
@@ -78,6 +100,15 @@ def pair_char_sum_equal : Prop :=
 On an odd prime wheel, scoring a quadratic whose discriminant is not zero (+1 for nonzero squares, −1 for non-squares, 0 for zero) round every position always totals −1.
 
 On an odd prime wheel, the character of a quadratic with nonzero discriminant adds up to −1.
+
+**In mathematical notation:**
+
+For $`p \ne 2`$ and $`b^2 - 4c \not\equiv 0 \pmod p`$:
+
+
+```math
+\sum_{x \bmod p} \left(\frac{x^2 + bx + c}{p}\right) = -1
+```
 
 ```lean
 /-- In plain words: On an odd prime wheel, scoring a quadratic whose discriminant is not zero (+1

@@ -32,6 +32,21 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 - [`GapConjectures`](GapConjectures.md) — states Brocard's conjecture, which this prediction estimates but does not prove
 - [`ParityBarrier`](ParityBarrier.md) — why wheel counting alone cannot turn the prediction into a guaranteed floor
 
+## Notation
+
+$`\mathcal{W}_q`$ is the set of primes $`r`$ with $`5 \le r < q`$. For a finite set $`D`$ of primes, $`|D|`$ is its size and $`\Pi D`$ its product.
+
+$`s_{A,B}(n) = \#\{\,t : 2 \nmid t,\ 3 \nmid t,\ A < nt < B\,\}`$ counts the slots of $`n`$ between $`A`$ and $`B`$.
+
+$`f_{A,B}(q)`$ counts the $`m`$ with $`A < m < B`$ and $`2, 3 \nmid m`$ that $`q`$ divides but no $`r \in \mathcal{W}_q`$ divides: $`q`$ is the first wheel to block $`m`$.
+
+For a window of length $`\ell`$ ($`\mu`$ is the Möbius function):
+
+
+```math
+\begin{aligned} B(p, \ell) &= \sum_{\substack{5 \le q \le p \\ q \text{ prime}}} \ \sum_{\substack{D \subseteq \mathcal{W}_q \\ q\,\Pi D \le \ell}} (-1)^{|D|}\, \frac{\ell}{3q\,\Pi D} \\ R(p, \ell) &= \sum_{\substack{p < r \le \ell \\ r \text{ prime}}} \frac1r \\ m(\ell) &= \sum_{\substack{1 \le n \le \ell \\ 2 \nmid n,\ 3 \nmid n}} \frac{\mu(n)}{n} \end{aligned}
+```
+
 ## Claims
 
 <a id="window_exact_count"></a>
@@ -40,6 +55,15 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 For any window (from A to B) and any prime wheel q from 5 on, the track slots that q is the first wheel to block number exactly the alternating sum, over the sets of smaller wheels, of the slots shared by q and that set.
 
 For any window and any wheel from 5 up, the slots the wheel is the first to block number the alternating sum, over the sets of smaller wheels, of the shared slots of the wheel times the product of the set.
+
+**In mathematical notation:**
+
+For every prime $`q \ge 5`$ and all $`A, B`$:
+
+
+```math
+f_{A,B}(q) = \sum_{D \subseteq \mathcal{W}_q} (-1)^{|D|}\, s_{A,B}(q\,\Pi D)
+```
 
 ```lean
 /-- In plain words: For any window (from A to B) and any prime wheel q from 5 on, the track slots
@@ -72,6 +96,15 @@ def window_exact_count : Prop :=
 Between the square of a prime p ≥ 5 and the square of the next prime, the primes plus the slots first blocked by each wheel from 5 to p add up exactly to the number of track slots in the window.
 
 Between a base prime's square and the next prime's square, the primes plus the slots first blocked by each wheel up to the base prime number exactly the slots.
+
+**In mathematical notation:**
+
+Let $`p \ge 5`$ be prime with every prime below $`P`$ at most $`p`$. With $`A = p^2`$ and $`B = P^2`$:
+
+
+```math
+\begin{aligned} &\#\{\text{primes between } p^2 \text{ and } P^2\} \\ &\qquad = s_{A,B}(1) - \sum_{\substack{5 \le q \le p \\ q \text{ prime}}} f_{A,B}(q) \end{aligned}
+```
 
 ```lean
 /-- In plain words: Between the square of a prime p ≥ 5 and the square of the next prime, the primes
@@ -106,6 +139,15 @@ For a base p ≥ 3 and a window length L from p up to below 5(p + 1), the cyclin
 
 For a base of at least 3 and a window length from the base up to five times the base plus four, the cycling-only count of blocked slots is a third of the window length times (one, minus the prime reciprocals above the base up to the window length, minus the Möbius sum up to the window length).
 
+**In mathematical notation:**
+
+For $`3 \le p \le \ell < 5(p+1)`$:
+
+
+```math
+B(p, \ell) = \frac{\ell}{3}\,\bigl(1 - R(p, \ell) - m(\ell)\bigr)
+```
+
 ```lean
 /-- In plain words: For a base p ≥ 3 and a window length L from p up to below 5(p + 1), the cycling-
 only count of blocked slots equals L/3 × (1 − the sum of 1/r over primes r from p to L − the
@@ -136,6 +178,15 @@ def cycling_blocked_closed_form : Prop :=
 For a base p ≥ 5, the twin prediction equals (4p + 4)/3 × (the sum of prime reciprocals from p to 4p + 4 + the Möbius sum up to 4p + 4), minus 1.
 
 For a base of at least 5, the twin prediction is a third of the window length (four times the base plus four) times (the prime reciprocals plus the Möbius sum), minus one.
+
+**In mathematical notation:**
+
+For $`p \ge 5`$, with $`\ell = 4p + 4`$:
+
+
+```math
+\frac{\ell}{3} - 1 - B(p, \ell) = \frac{\ell}{3}\,\bigl(R(p, \ell) + m(\ell)\bigr) - 1
+```
 
 ```lean
 /-- In plain words: For a base p ≥ 5, the twin prediction equals (4p + 4)/3 × (the sum of prime

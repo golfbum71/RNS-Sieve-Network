@@ -26,6 +26,15 @@ In any window of length y, the number of primes is at most twice the length divi
 
 Primes in a window of length y starting at x number at most 2y / log z + 6z(1 + log z)^3 for any sieve level z > 1 (outside source; word for word PNT+ BrunTitchmarsh.primesBetween_le).
 
+**In mathematical notation:**
+
+For all real $`x, y > 0`$ and $`z > 1`$:
+
+
+```math
+\begin{aligned} &\#\{\text{primes } p : x \le p \le x + y\} \\ &\qquad \le \frac{2y}{\log z} + 6z\,(1 + \log z)^3 \end{aligned}
+```
+
 ```lean
 /-- In plain words: In any window of length y, the number of primes is at most twice the length
 divided by the log of any sieve level above 1, plus an error that depends only on that level

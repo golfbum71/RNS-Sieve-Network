@@ -23,6 +23,10 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 
 - [`SingularSeries`](SingularSeries.md) — defines the Hardy-Littlewood constant whose average over patterns this node says is 1
 
+## Notation
+
+$`\mathfrak{S}(T)`$ is the Hardy–Littlewood constant of the pattern $`T`$ (see `SingularSeries`).
+
 ## Claims
 
 <a id="singular_series_average_one"></a>
@@ -31,6 +35,15 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 For any fixed number of offsets, the Hardy-Littlewood constant averaged over all offset sets from 1 to h gets closer and closer to 1 as h grows (cited).
 
 For each number of offsets, the average Hardy-Littlewood constant over offset sets from 1 to h tends to 1 as h grows (cited).
+
+**In mathematical notation:**
+
+For every $`k \ge 1`$, averaging over all patterns of $`k`$ offsets chosen from $`1, \dots, h`$:
+
+
+```math
+\lim_{h \to \infty} \binom{h}{k}^{-1} \sum_{\substack{T \subseteq \{1, \dots, h\} \\ |T| = k}} \mathfrak{S}(T) = 1
+```
 
 ```lean
 /-- In plain words: For any fixed number of offsets, the Hardy-Littlewood constant averaged over all

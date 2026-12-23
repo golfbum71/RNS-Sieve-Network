@@ -17,6 +17,16 @@ Published work this node rests on or relates to; each entry says how.
 - [B. Ballenghien, Sophie Germain's Theorem (Isabelle Archive of Formal Proofs, 2025), section 5, auxiliary primes](https://www.isa-afp.org/browser_info/current/AFP/Sophie_Germain/document.pdf) — the definitions (NC, PPP, aux-prime) and the generalized theorem, formalized in Isabelle
 - [R. Laubenbacher and D. Pengelley, "Voici ce que j'ai trouvé" Sophie Germain's grand plan to prove Fermat's Last Theorem (arXiv:0801.1809)](https://arxiv.org/abs/0801.1809) — history of Germain's auxiliary primes and her result for every odd prime below 100
 
+## Notation
+
+$`q`$ is an **auxiliary prime** for $`p`$ when both are prime and
+
+(1) $`a^p \not\equiv 1 + b^p \pmod q`$ for all $`a, b \not\equiv 0 \pmod q`$;
+
+(2) $`a^p \not\equiv p \pmod q`$ for all $`a`$.
+
+$`x, y, z`$ are integers.
+
 ## Claims
 
 <a id="auxiliary_prime_theorem"></a>
@@ -25,6 +35,15 @@ Published work this node rests on or relates to; each entry says how.
 For an odd prime p that has an auxiliary prime (a wheel on which no two nonzero p-th powers are neighbours and p itself is not a p-th power), any whole-number solution of x^p + y^p + z^p = 0 has p dividing one of x, y, z.
 
 For an odd prime p with an auxiliary prime, any integer solution of x^p + y^p + z^p = 0 has p dividing x y z.
+
+**In mathematical notation:**
+
+If $`p \ne 2`$ has an auxiliary prime $`q`$:
+
+
+```math
+x^p + y^p + z^p = 0 \ \Longrightarrow \ p \mid xyz
+```
 
 ```lean
 /-- In plain words: For an odd prime p that has an auxiliary prime (a wheel on which no two nonzero
@@ -54,6 +73,15 @@ For an odd Sophie Germain prime p, the wheel of size 2p + 1 is an auxiliary prim
 
 For an odd Sophie Germain prime p, the wheel of size 2p+1 is auxiliary for p.
 
+**In mathematical notation:**
+
+For a prime $`p \ne 2`$ with $`2p+1`$ prime:
+
+
+```math
+2p + 1 \text{ is an auxiliary prime for } p
+```
+
 ```lean
 /-- In plain words: For an odd Sophie Germain prime p, the wheel of size 2p + 1 is an auxiliary
 prime for p.
@@ -79,6 +107,12 @@ The wheel of size 29 is an auxiliary prime for 7 (checked position by position).
 
 The wheel of size 29 is auxiliary for 7 (checked position by position).
 
+**In mathematical notation:**
+
+```math
+29 \text{ is an auxiliary prime for } 7
+```
+
 ```lean
 /-- In plain words: The wheel of size 29 is an auxiliary prime for 7 (checked position by position).
 
@@ -100,6 +134,12 @@ def auxiliary_seven : Prop := auxiliary_prime 7 29
 The wheel of size 53 is an auxiliary prime for 13 (checked position by position).
 
 The wheel of size 53 is auxiliary for 13 (checked position by position).
+
+**In mathematical notation:**
+
+```math
+53 \text{ is an auxiliary prime for } 13
+```
 
 ```lean
 /-- In plain words: The wheel of size 53 is an auxiliary prime for 13 (checked position by
@@ -124,6 +164,12 @@ Any whole-number solution of x^7 + y^7 = z^7 has 7 dividing one of x, y, z.
 
 Any integer solution of x^7 + y^7 = z^7 has 7 dividing x y z.
 
+**In mathematical notation:**
+
+```math
+x^7 + y^7 = z^7 \ \Longrightarrow \ 7 \mid xyz
+```
+
 ```lean
 /-- In plain words: Any whole-number solution of x^7 + y^7 = z^7 has 7 dividing one of x, y, z.
 
@@ -142,6 +188,12 @@ def fermat_first_case_seven : Prop :=
 Any whole-number solution of x^13 + y^13 = z^13 has 13 dividing one of x, y, z.
 
 Any integer solution of x^13 + y^13 = z^13 has 13 dividing x y z.
+
+**In mathematical notation:**
+
+```math
+x^{13} + y^{13} = z^{13} \ \Longrightarrow \ 13 \mid xyz
+```
 
 ```lean
 /-- In plain words: Any whole-number solution of x^13 + y^13 = z^13 has 13 dividing one of x, y, z.

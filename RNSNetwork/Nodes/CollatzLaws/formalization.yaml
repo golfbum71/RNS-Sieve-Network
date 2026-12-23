@@ -19,12 +19,22 @@ node:
     number. Powers of 3 repeat modulo powers of 2 (3^(2^(j+1)) leaves remainder 1
     on division by 2^(j+3)), so what follows a run is periodic in the run length.
   key_step: "below_window: a start below 2^k ends below 3^(number of odd steps) after k steps; combined with CollatzHub's carry law (the top part of a number just gets multiplied by 3 per odd step), the top part survives as the whole quotient."
+  notation: |
+    **The shortcut map** is $S(x) = x/2$ for even $x$ and $S(x) = (3x+1)/2$ for odd $x$; $S^k$ applies it $k$ times.
+
+    $t_k(x)$ is how many of $x, S(x), \dots, S^{k-1}(x)$ are odd.
+
+    $P$ is the **peak** of $x$ when it is the largest number on the path $x, S(x), S^2(x), \dots$. The start $x$ is a **pioneer** when no smaller start has the same peak.
 
 conclusions:
   - id: same_quotient
     declaration: RNS.CollatzLaws.same_quotient
     summary: "After k one-digit steps with u odd, the number reached divided by 3^u (rounded down) equals the start divided by 2^k (rounded down)."
     plain: "After any number of halving-style Collatz steps, the number you reach divided by 3 to the number of odd steps (rounded down) equals the starting number divided by 2 to the number of steps (rounded down)."
+    math: |
+      For all $x, k \ge 0$:
+
+      $$\left\lfloor \frac{S^k(x)}{3^{t_k(x)}} \right\rfloor = \left\lfloor \frac{x}{2^k} \right\rfloor$$
     imports:
       - CollatzHub.v1.syr_carry
       - CollatzHub.v1.ending_decides
@@ -41,6 +51,10 @@ conclusions:
     declaration: RNS.CollatzLaws.pioneer_peaks
     summary: "Two pioneers (each the smallest number whose path tops out at its peak) whose climbs to their peaks share a value are the same number."
     plain: "If two pioneers (each the smallest starting number whose path tops out at its peak) pass through a common value on the way up to their peaks, they are the same number."
+    math: |
+      Let $a$ and $b$ be pioneers with peaks $P_a$ and $P_b$. If some number $v$ lies on both paths, on each one at or before its peak, then
+
+      $$a = b$$
     imports: []
     imports_status: none
     justifications:
@@ -54,6 +68,10 @@ conclusions:
     declaration: RNS.CollatzLaws.three_pow_period
     summary: "3^(2^(j+1)) leaves remainder 1 on division by 2^(j+3): powers of 3 repeat modulo powers of 2."
     plain: "3 raised to the power 2^(j+1) leaves remainder 1 on division by 2^(j+3), so powers of 3 repeat their pattern on each binary cycle."
+    math: |
+      For every $j \ge 0$:
+
+      $$3^{2^{j+1}} \equiv 1 \pmod{2^{j+3}}$$
     imports: []
     imports_status: none
     justifications:
@@ -67,6 +85,10 @@ conclusions:
     declaration: RNS.CollatzLaws.run_periodic
     summary: "After the top 3^d m - 1 of a run, the first j + 3 steps take the same odd/even pattern for run lengths d and d + 2^(j+1)."
     plain: "Starting just below 3^d times m, the first j + 3 steps go odd or even in exactly the same pattern whether the run length is d or d + 2^(j+1)."
+    math: |
+      For $m \ge 1$, $d \ge 0$ and $i < j + 3$:
+
+      $$S^i\bigl(3^{\,d + 2^{j+1}} m - 1\bigr) \equiv S^i\bigl(3^d m - 1\bigr) \pmod 2$$
     imports:
       - CollatzHub.v1.syr_carry
     imports_status: identified  # every input is drawn as an edge

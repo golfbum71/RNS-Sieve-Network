@@ -20,11 +20,17 @@ node:
     Riemann hypothesis take this claim as a named hypothesis; the arrow from
     here records which nodes those are.
   key_step: "Outside source: the claim is Mathlib's RiemannHypothesis word for word, proved in Lean outside this repository; nothing is proved here."
+  notation: |
+    $\zeta$ is the Riemann zeta function. Its trivial zeros are $-2, -4, -6, \dots$
 conclusions:
 - id: riemann_hypothesis
   declaration: RNS.AlpogeRH.riemann_hypothesis
   summary: "Every nontrivial zero of the Riemann zeta function has real part one half (Mathlib's RiemannHypothesis; outside Lean proof by Alpöge, 2026)."
   plain: "Every nontrivial zero of the Riemann zeta function lies on the line where the real part is one half (taken from Alpöge's outside Lean proof, 2026)."
+  math: |
+    For every complex $s$ that is not a trivial zero:
+
+    $$\zeta(s) = 0 \ \Longrightarrow \ \operatorname{Re}(s) = \tfrac12$$
   imports: []
   imports_status: none
   justifications:

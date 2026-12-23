@@ -14,12 +14,18 @@ node:
     of admissibility; so Dickson's conjecture would give infinitely many
     Sophie Germain primes.
   key_step: "sophieGermainSystem_admissible_holds: on the wheel of 3 the position 2 is free (2 and 5 are not multiples of 3); on any other wheel the position 1 is free (1 and 3 are not multiples of it)."
+  notation: |
+    A system is a finite set of forms $an + b$ with whole numbers $a, b \ge 0$. It is **admissible** when, for every prime $p$, some $r$ with $0 \le r < p$ has $p \nmid ar + b$ for every form.
+
+    **The linear forms conjecture:** if every $a > 0$ and the system is admissible, infinitely many $n$ make every form $an + b$ prime.
 
 conclusions:
   - id: sophieGermainSystem_admissible
     declaration: RNS.LinearForms.sophieGermainSystem_admissible
     summary: "The pair 'a number and twice it plus one' passes linear-forms admissibility."
     plain: "The pair \"a number, and twice it plus one\" never has both members blocked at every position of any prime wheel, so nothing local stops both from being prime."
+    math: |
+      $$\text{the system } \{\,n,\ 2n+1\,\} \text{ is admissible}$$
     imports: []
     imports_status: none
     justifications:
@@ -35,6 +41,8 @@ conclusions:
     declaration: RNS.LinearForms.sophie_germain_of_LinearForms_conjecture
     summary: "Dickson's conjecture would give infinitely many Sophie Germain primes."
     plain: "If Dickson's conjecture is true, there are infinitely many Sophie Germain primes."
+    math: |
+      $$\begin{aligned} & \text{the linear forms conjecture} \\ &\qquad \Longrightarrow \ \text{infinitely many primes } p \text{ with } 2p+1 \text{ prime} \end{aligned}$$
     imports: []
     imports_status: none
     open_inputs: ["LinearForms_conjecture"]  # open conjectures: hypotheses of the claim, never claimed

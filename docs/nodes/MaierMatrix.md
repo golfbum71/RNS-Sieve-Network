@@ -25,6 +25,14 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 - [`UniformSubdivision`](UniformSubdivision.md) — equal shares in equal intervals of the whole cycle; Maier windows are much shorter
 - [`CeilingOvershoot`](CeilingOvershoot.md) — the same e to minus Euler's constant
 
+## Notation
+
+$`W`$ is a finite set of wheels, and $`M = \prod_{q \in W} q`$.
+
+$`c`$ runs over the survivors up to $`U`$: the numbers $`1 \le c \le U`$ that no $`q \in W`$ divides.
+
+$`P_A(x)`$ is the number of primes in $`(x,\ x + (\log x)^A\,]`$.
+
 ## Claims
 
 <a id="maier_column_identity"></a>
@@ -33,6 +41,15 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 In Maier's table of numbers, counting the primes row by row gives the same total as counting them column by column.
 
 The prime entries of Maier's matrix counted by rows equal those counted by columns.
+
+**In mathematical notation:**
+
+For any finite set $`\mathcal{R}`$ of rows, counting by rows or by columns gives the same total:
+
+
+```math
+\begin{aligned} &\sum_{r \in \mathcal{R}} \#\{\,c : rM + c \text{ is prime}\,\} \\ &\qquad = \sum_{c} \#\{\,r \in \mathcal{R} : rM + c \text{ is prime}\,\} \end{aligned}
+```
 
 ```lean
 /-- In plain words: In Maier's table of numbers, counting the primes row by row gives the same total
@@ -63,6 +80,15 @@ In any row from the first on, the primes in the row are exactly all the primes i
 
 From the first row on, a row's prime entries are exactly the primes of its window.
 
+**In mathematical notation:**
+
+If every $`q \in W`$ is prime and $`r \ge 1`$:
+
+
+```math
+\begin{aligned} &\#\{\,c : rM + c \text{ is prime}\,\} \\ &\qquad = \#\{\text{primes in } (rM,\ rM + U\,]\} \end{aligned}
+```
+
 ```lean
 /-- In plain words: In any row from the first on, the primes in the row are exactly all the primes
 in that row's window, because the sieved-out positions are multiples of a small prime and so
@@ -91,6 +117,15 @@ def maier_row_count : Prop :=
 For any window length a little bigger than the log of the starting point, there are windows holding noticeably more primes than expected and windows holding noticeably fewer, infinitely often (cited).
 
 Windows of length a power above 1 of log x hold infinitely often noticeably more, and infinitely often noticeably fewer, primes than their length over log x (cited).
+
+**In mathematical notation:**
+
+For every $`A > 1`$ there is $`\delta > 0`$ such that each of these happens for arbitrarily large $`x`$:
+
+
+```math
+\begin{aligned} P_A(x) &\ge (1 + \delta)\,(\log x)^{A-1} \\ P_A(x) &\le (1 - \delta)\,(\log x)^{A-1} \end{aligned}
+```
 
 ```lean
 /-- In plain words: For any window length a little bigger than the log of the starting point, there

@@ -303,6 +303,7 @@ def node_data(n, nodes, edges, par, depth, angle, vocab_used):
         "open_statements": [{
             "id": o["id"],
             "summary": " ".join(str(o.get("summary", "")).split()),
+            "math": str(o.get("math", "") or "").strip(),
             "statement": n["statements"].get(o["id"], ""),
             "line": line_of(f"RNSNetwork/Nodes/{n['name']}/Conclusions.lean", o["id"], ["def"]),
         } for o in n.get("open_statements") or []] if n["built"] else [],

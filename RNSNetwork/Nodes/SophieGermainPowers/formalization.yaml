@@ -13,11 +13,17 @@ node:
     size 2p+1 (Fermat's little theorem). So if the wheel blocks a sum of three p-th powers, it blocks one
     of the three numbers. The two wheel facts behind Sophie Germain's theorem.
   key_step: "pow_cases: by Fermat's little theorem a nonzero position raised to the 2p-th power is 1, so its p-th power squares to 1 and is 1 or −1. Three numbers each 1 or −1 never add to 0 on a wheel bigger than 3."
+  notation: |
+    $p$ is a prime with $q = 2p+1$ also prime.
 conclusions:
 - id: pth_power_positions
   declaration: RNS.SophieGermainPowers.pth_power_positions
   summary: On the wheel of size 2p+1, every p-th power sits at position 0, 1 or -1.
   plain: "When p and 2p + 1 are both prime, any whole number raised to the p-th power lands on just three positions of the wheel of size 2p + 1: 0, 1 or −1."
+  math: |
+    For every integer $t$:
+
+    $$t^p \equiv 0,\ 1 \text{ or } -1 \pmod q$$
   imports: []
   imports_status: none
   justifications:
@@ -33,6 +39,10 @@ conclusions:
   declaration: RNS.SophieGermainPowers.three_powers_blocked
   summary: If the wheel of size 2p+1 divides x^p + y^p + z^p, it divides one of x, y, z.
   plain: "When p and 2p + 1 are both prime and the wheel of size 2p + 1 divides x^p + y^p + z^p, it must divide one of x, y or z."
+  math: |
+    For all integers $x, y, z$:
+
+    $$q \mid x^p + y^p + z^p \ \Longrightarrow \ q \mid x \ \text{ or } \ q \mid y \ \text{ or } \ q \mid z$$
   imports: []
   imports_status: none
   justifications:

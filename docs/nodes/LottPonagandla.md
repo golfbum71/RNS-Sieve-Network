@@ -34,6 +34,15 @@ Some gap b from 1 to 246 works for every finite list of whole-number polynomials
 
 Some gap b from 1 to 246 works for every finite list of integer polynomials vanishing at 0: all x + P(y) and x + P(y) + b are prime for some x, y (cited).
 
+**In mathematical notation:**
+
+There is one gap $`b`$ with $`1 \le b \le 246`$ that works for every finite list of integer polynomials $`P_1, \dots, P_t`$ with $`P_j(0) = 0`$. For each list there are whole numbers $`x, y \ge 1`$ with
+
+
+```math
+\begin{aligned} & x + P_j(y) \ \text{ and } \ x + P_j(y) + b \\ & \text{both prime, for every } j \end{aligned}
+```
+
 ```lean
 /-- In plain words: Some gap b from 1 to 246 works for every finite list of whole-number polynomials
 that are 0 at 0: for some positive x and y, every x + P(y) and x + P(y) + b is prime (cited).

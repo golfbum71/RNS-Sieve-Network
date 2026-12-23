@@ -24,6 +24,21 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 - [`SmallDivisorPulse`](SmallDivisorPulse.md) — Lemma 4 supplies the small divisors the residue checks add to
 - [`CRT`](CRT.md) — remainders modulo the field size times a wheel, the RNS picture
 
+## Notation
+
+$`\|x\|`$ is the distance from $`x`$ to the nearest whole number.
+
+$`S`$ is a finite set of integer speeds. A time $`t = k/m`$ is **lonely** for $`S`$ when $`\|vt\| \ge \dfrac{1}{|S|+1}`$ for every $`v \in S`$.
+
+$`\mathrm{LR}(c)`$, the lonely runner statement up to $`c`$: every set of at most $`c`$ nonzero integer speeds has a lonely time.
+
+**The residue check** $`\mathrm{RC}(k, p)`$, with $`m = (k+1)p`$: take any list $`r_1, \dots, r_k`$ with $`0 \le r_i < m`$ and $`p \nmid r_i`$, where for each $`i`$ the other entries together with $`m`$ have greatest common divisor $`1`$. Then some integer $`t`$ has
+
+
+```math
+\left\| \frac{r_i t}{m} \right\| \ge \frac{1}{k+1} \ \text{ for every } i
+```
+
 ## Claims
 
 <a id="far_mod"></a>
@@ -32,6 +47,15 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 Whether a runner is at least one n-th of a lap from the start depends only on the remainder of its position for the denominator m.
 
 Being at least one n-th of a lap from the start depends only on the remainder of the position for the denominator.
+
+**In mathematical notation:**
+
+For integers $`n, y`$ with $`n, m \ge 1`$, only the remainder of $`y`$ matters:
+
+
+```math
+\left\| \frac{y \bmod m}{m} \right\| \ge \frac1n \iff \left\| \frac{y}{m} \right\| \ge \frac1n
+```
 
 ```lean
 /-- In plain words: Whether a runner is at least one n-th of a lap from the start depends only on
@@ -57,6 +81,15 @@ def far_mod : Prop :=
 For at least three moving runners: if the lonely runner conjecture holds for one runner fewer and the residue check passes for the wheel p, then every set of speeds with no common factor that never has a lonely time must contain a speed divisible by p.
 
 For at least three moving runners, if the conjecture holds for one runner fewer and the residue check for a wheel passes, every never-lonely set of speeds with no common factor has a speed divisible by that wheel.
+
+**In mathematical notation:**
+
+Let $`k \ge 3`$ and $`p \ge 1`$, and suppose $`\mathrm{LR}(k-1)`$ and $`\mathrm{RC}(k, p)`$ hold. If $`S`$ is a set of $`k`$ nonzero integer speeds with greatest common divisor $`1`$ and no lonely time, then
+
+
+```math
+p \mid v \ \text{ for some } v \in S
+```
 
 ```lean
 /-- In plain words: For at least three moving runners: if the lonely runner conjecture holds for one
@@ -92,6 +125,15 @@ def residue_check_forces_divisor : Prop :=
 The residue check passes for four runners (three speeds) with the wheels 2, 3, 7, 11 and 13, and for five runners (four speeds) with the wheel 5; checked by a finite computation the Lean kernel runs.
 
 The residue check passes for four runners with the wheels 2, 3, 7, 11 and 13, and for five runners with the wheel 5.
+
+**In mathematical notation:**
+
+These residue checks all hold:
+
+
+```math
+\begin{aligned} & \mathrm{RC}(3, 2),\ \mathrm{RC}(3, 3),\ \mathrm{RC}(3, 7), \\ & \mathrm{RC}(3, 11),\ \mathrm{RC}(3, 13),\ \mathrm{RC}(4, 5) \end{aligned}
+```
 
 ```lean
 /-- In plain words: The residue check passes for four runners (three speeds) with the wheels 2, 3,

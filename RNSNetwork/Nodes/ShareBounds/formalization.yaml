@@ -14,12 +14,22 @@ node:
     beforehand for wheels up to 200,000; the share times the logarithm approaches 0.5615, the constant
     in MertensThird.
   key_step: "harmonic_le_prod: every number up to N factors into primes up to N, so 1 + 1/2 + ... + 1/N is at most the product over those primes of (1 + 1/q + 1/q² + ...) = q/(q − 1); and the harmonic sum is at least log N."
+  notation: |
+    $L$ is the limit, and $q$ runs over the primes below $L$ (the wheels).
+
+    $M = \prod_{q < L} q$ is the length of the combined cycle.
+
+    $\log$ is the natural logarithm.
 conclusions:
 - id: survivor_share_le_inv_log
   declaration: RNS.ShareBounds.survivor_share_le_inv_log
   summary: With the wheels below a bound, the surviving share is at most one over the logarithm of
     the bound.
   plain: "Sieving with every prime below a bound (from 2 on) leaves at most a share of one over the logarithm of the bound."
+  math: |
+    For every $L \ge 2$:
+
+    $$\frac{\#\{\,n \bmod M : q \nmid n \text{ for all } q < L\,\}}{M} \le \frac{1}{\log L}$$
   imports:
   - SurvivorCount.v1.general_survivor_count
   imports_status: identified
@@ -37,6 +47,10 @@ conclusions:
   declaration: RNS.ShareBounds.twin_share_le_two_inv_log_sq
   summary: The twin share is at most twice the square of one over the logarithm of the bound.
   plain: "Sieving twin pairs with every prime below a bound leaves at most a share of twice one over the logarithm of the bound, squared."
+  math: |
+    For every $L \ge 2$:
+
+    $$\begin{aligned} &\frac{\#\{\,n \bmod M : q \nmid n \text{ and } q \nmid n+2 \text{ for all } q < L\,\}}{M} \\[4pt] &\qquad \le \frac{2}{(\log L)^2} \end{aligned}$$
   imports:
   - SurvivorCount.v1.twin_survivor_count
   - SurvivorCount.v1.general_survivor_count

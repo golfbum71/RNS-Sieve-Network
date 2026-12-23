@@ -18,6 +18,14 @@ Published work this node rests on or relates to; each entry says how.
 
 - [Brun sieve (Wikipedia)](https://en.wikipedia.org/wiki/Brun_sieve)
 
+## Notation
+
+$`d`$ is a product of different primes.
+
+$`\rho(d) = \prod_{p \mid d} \rho(p)`$ with $`\rho(2) = 1`$ and $`\rho(p) = 2`$ for $`p > 2`$.
+
+$`\rho_c(d) = \prod_{p \mid d} \rho_c(p)`$ with $`\rho_c(p) = 1`$ if $`p \mid c`$, and $`2`$ if not.
+
 ## Claims
 
 <a id="twin_multiples_count"></a>
@@ -26,6 +34,15 @@ Published work this node rests on or relates to; each entry says how.
 For a product of different prime wheels, the positions m up to N where the product divides m × (m + 2) number N times (the number of twin roots) divided by the product, off by at most the number of twin roots.
 
 Up to N, the twin multiples of a product of distinct prime wheels number N times twin_rho over the product, off by at most twin_rho.
+
+**In mathematical notation:**
+
+For every $`N \ge 0`$:
+
+
+```math
+\left|\ \#\{\,1 \le m \le N : d \mid m(m+2)\,\} - N\,\frac{\rho(d)}{d}\ \right| \le \rho(d)
+```
 
 ```lean
 /-- In plain words: For a product of different prime wheels, the positions m up to N where the
@@ -56,6 +73,15 @@ def twin_multiples_count : Prop :=
 The same for m × (m + c) with any shift c: the count is N times (the number of roots) over the product, off by at most the number of roots (one root for a wheel dividing c, two otherwise).
 
 Up to N, the positions m where a product of distinct prime wheels divides m (m + c) number N times shift_rho over the product, off by at most shift_rho (one root for a wheel dividing c, two otherwise).
+
+**In mathematical notation:**
+
+For all $`c, N \ge 0`$:
+
+
+```math
+\left|\ \#\{\,1 \le m \le N : d \mid m(m+c)\,\} - N\,\frac{\rho_c(d)}{d}\ \right| \le \rho_c(d)
+```
 
 ```lean
 /-- In plain words: The same for m × (m + c) with any shift c: the count is N times (the number of

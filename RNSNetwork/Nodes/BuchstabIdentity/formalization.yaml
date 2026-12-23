@@ -12,11 +12,19 @@ node:
   title: adding one wheel, counted by the first wheel that blocks
   description: "The survivors of the wheels up to a larger prime equal the survivors of the wheels up to a smaller one, minus, for each wheel in between, the positions it is the first to block. With the plain pattern this is Legendre's recurrence for phi(x, a): bringing in the next wheel removes the survivors of the earlier wheels among the multiples of the new prime. Buchstab's identity, Ford Lemma 3.8. As proved: matches the plan (all three claims, for any finite sets of prime wheels)."
   key_step: "legendre_phi_recurrence_holds: the old survivors that q removes are exactly q times the old survivors up to N/q, because q shares no factor with the old wheels."
+  notation: |
+    $W$ is a finite set of primes (the wheels).
+
+    $\Phi_W(x) = \#\{\,1 \le n \le x : q \nmid n \text{ for all } q \in W\,\}$ counts the survivors up to $x$.
 conclusions:
 - id: legendre_phi_recurrence
   declaration: RNS.BuchstabIdentity.legendre_phi_recurrence
   summary: "Adding a prime wheel q removes the survivors of the earlier wheels up to N divided by q."
   plain: "Adding one more prime wheel q to a set of wheels removes, from the survivors up to N, exactly as many numbers as there are survivors of the old wheels up to N divided by q."
+  math: |
+    For a prime $q \notin W$ and every $N \ge 0$:
+
+    $$\Phi_{W \cup \{q\}}(N) + \Phi_W\!\left(\left\lfloor \tfrac{N}{q} \right\rfloor\right) = \Phi_W(N)$$
   imports: []
   imports_status: none
   justifications:
@@ -30,6 +38,10 @@ conclusions:
   declaration: RNS.BuchstabIdentity.buchstab_identity
   summary: "Survivors of old and new wheels = survivors of the old wheels minus, per new wheel, the positions it is the first new wheel to block."
   plain: "The survivors of old and new wheels together are the survivors of the old wheels, minus, for each new wheel, the positions where it is the first new wheel to block."
+  math: |
+    Let $E$ be a finite set of primes sharing none with $W$, and let $E_{<q}$ be its members below $q$. For every $N \ge 0$:
+
+    $$\begin{aligned} &\Phi_{W \cup E}(N) \\ &\quad = \Phi_W(N) - \sum_{q \in E} \Phi_{W \cup E_{<q}}\!\left(\left\lfloor \tfrac{N}{q} \right\rfloor\right) \end{aligned}$$
   imports: []
   imports_status: none
   justifications:
@@ -43,6 +55,10 @@ conclusions:
   declaration: RNS.BuchstabIdentity.buchstab_product_identity
   summary: "The product of one minus each share is one minus the sum of each share times the product for the smaller wheels."
   plain: "The product of (1 − each share) equals 1 minus the sum, over each share, of that share times the product of (1 − share) for all the smaller ones."
+  math: |
+    For any finite set $E$ of whole numbers and real numbers $x_q$:
+
+    $$\begin{aligned} &\prod_{q \in E} (1 - x_q) \\ &\quad = 1 - \sum_{q \in E} x_q \prod_{\substack{r \in E \\ r < q}} (1 - x_r) \end{aligned}$$
   imports: []
   imports_status: none
   justifications:

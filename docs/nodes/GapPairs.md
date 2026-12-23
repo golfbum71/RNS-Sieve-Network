@@ -26,6 +26,19 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 - [`GapTracks`](GapTracks.md) — which gaps each column allows
 - [`GapConjectures`](GapConjectures.md) — the gap conjectures these upper bounds sit under
 
+## Notation
+
+$`\pi_h(N) = \#\{\,1 \le n \le N : n \text{ and } n+h \text{ both prime}\,\}`$ counts prime pairs with gap $`h`$.
+
+$`r(N) = \#\{\,0 < n < N : n \text{ and } N-n \text{ both prime}\,\}`$ counts Goldbach pairs.
+
+$`\varphi`$ is Euler's totient, and $`\log`$ is the natural logarithm. Products run over primes $`p`$:
+
+
+```math
+D(h) = \prod_{\substack{p \mid h \\ p \ne 2}} \frac{p-1}{p-2}, \qquad F(h) = \prod_{\substack{p \mid h \\ p \ge 5}} \frac{p}{p-2}
+```
+
 ## Claims
 
 <a id="pair_factor_le_correction"></a>
@@ -34,6 +47,15 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 For every positive number h, the factor from SelbergTwinRails is at most the gap correction from GapConstant times h over its totient.
 
 For a positive number, the factor of SelbergTwinRails is at most the correction of GapConstant times the number over its totient.
+
+**In mathematical notation:**
+
+For every $`h \ge 1`$:
+
+
+```math
+F(h) \le D(h)\,\frac{h}{\varphi(h)}
+```
 
 ```lean
 /-- In plain words: For every positive number h, the factor from SelbergTwinRails is at most the gap
@@ -63,6 +85,15 @@ For every positive number h, the gap correction from GapConstant is at most the 
 
 For a positive number, the correction of GapConstant is at most the square of the number over its totient.
 
+**In mathematical notation:**
+
+For every $`h \ge 1`$:
+
+
+```math
+D(h) \le \left(\frac{h}{\varphi(h)}\right)^2
+```
+
 ```lean
 /-- In plain words: For every positive number h, the gap correction from GapConstant is at most the
 square of h over its totient.
@@ -88,6 +119,15 @@ def correction_le_totient_ratio_sq : Prop :=
 For any gap h above 0 and any N at least 5184⁸, the prime pairs up to N with difference h number at most 40000 × (the gap correction × h over its totient) × N / (log N)².
 
 For a gap h > 0 and N at least 5184^8, the prime pairs up to N at gap h number at most 40000 times the gap's correction times the gap over its totient, times N / log^2 N.
+
+**In mathematical notation:**
+
+For $`h \ge 1`$ and $`N \ge 5184^8`$:
+
+
+```math
+\pi_h(N) \le 40000\, D(h)\, \frac{h}{\varphi(h)} \cdot \frac{N}{(\log N)^2}
+```
 
 ```lean
 /-- In plain words: For any gap h above 0 and any N at least 5184⁸, the prime pairs up to N with
@@ -119,6 +159,15 @@ For any N at least 5184⁸, the ways of writing N as a sum of two primes number 
 
 For N at least 5184^8, the ways of writing N as a sum of two primes number at most 40000 times the correction of N times N over its totient, times N / log^2 N.
 
+**In mathematical notation:**
+
+For $`N \ge 5184^8`$:
+
+
+```math
+r(N) \le 40000\, D(N)\, \frac{N}{\varphi(N)} \cdot \frac{N}{(\log N)^2}
+```
+
 ```lean
 /-- In plain words: For any N at least 5184⁸, the ways of writing N as a sum of two primes number at
 most 40000 × (the correction of N × N over its totient) × N / (log N)².
@@ -149,6 +198,15 @@ For any gap h above 0 and N at least 5184⁸, the prime pairs up to N at gap h n
 
 The prime pairs up to N at gap h number at most 40000 times the cube of the gap over its totient, times N / log^2 N.
 
+**In mathematical notation:**
+
+For $`h \ge 1`$ and $`N \ge 5184^8`$:
+
+
+```math
+\pi_h(N) \le 40000 \left(\frac{h}{\varphi(h)}\right)^3 \frac{N}{(\log N)^2}
+```
+
 ```lean
 /-- In plain words: For any gap h above 0 and N at least 5184⁸, the prime pairs up to N at gap h
 number at most 40000 × (h over its totient)³ × N / (log N)².
@@ -176,6 +234,15 @@ For N at least 5184⁸, the ways of writing N as a sum of two primes number at m
 
 The ways of writing N as a sum of two primes number at most 40000 times the cube of N over its totient, times N / log^2 N.
 
+**In mathematical notation:**
+
+For $`N \ge 5184^8`$:
+
+
+```math
+r(N) \le 40000 \left(\frac{N}{\varphi(N)}\right)^3 \frac{N}{(\log N)^2}
+```
+
 ```lean
 /-- In plain words: For N at least 5184⁸, the ways of writing N as a sum of two primes number at
 most 40000 × (N over its totient)³ × N / (log N)².
@@ -201,6 +268,15 @@ def goldbach_pair_bound_totient : Prop :=
 There is one constant and one starting point such that, for every gap h above 0 and every N from that start, the prime pairs up to N at gap h number at most the constant × the gap's own correction × N / (log N)².
 
 There are a constant and a start such that for every gap h > 0 and N from the start, the prime pairs up to N at gap h number at most the constant times the gap's own correction times N / log^2 N.
+
+**In mathematical notation:**
+
+There are constants $`C`$ and $`N_0`$, the same for every $`h \ge 1`$, such that for all $`N \ge N_0`$:
+
+
+```math
+\pi_h(N) \le C\, D(h)\, \frac{N}{(\log N)^2}
+```
 
 ```lean
 /-- In plain words: There is one constant and one starting point such that, for every gap h above 0
@@ -232,6 +308,15 @@ For every positive number h, the gap correction from GapConstant is at most twic
 
 For a positive number, the correction of GapConstant is at most twice the number over its totient.
 
+**In mathematical notation:**
+
+For every $`h \ge 1`$:
+
+
+```math
+D(h) \le 2\,\frac{h}{\varphi(h)}
+```
+
 ```lean
 /-- In plain words: For every positive number h, the gap correction from GapConstant is at most
 twice h over its totient.
@@ -257,6 +342,15 @@ def correction_le_two_totient_ratio : Prop :=
 Ford's form: one constant and one start work for every gap h above 0, with the prime pairs up to N at gap h at most the constant × (h over its totient) × N / (log N)².
 
 Ford's form: there are a constant and a start such that for every gap h > 0 and N from the start, the prime pairs up to N at gap h number at most the constant times the gap over its totient times N / log^2 N.
+
+**In mathematical notation:**
+
+There are constants $`C`$ and $`N_0`$, the same for every $`h \ge 1`$, such that for all $`N \ge N_0`$:
+
+
+```math
+\pi_h(N) \le C\, \frac{h}{\varphi(h)} \cdot \frac{N}{(\log N)^2}
+```
 
 ```lean
 /-- In plain words: Ford's form: one constant and one start work for every gap h above 0, with the

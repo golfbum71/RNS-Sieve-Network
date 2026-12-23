@@ -24,12 +24,26 @@ node:
     differs from the plan: Rosenfeld''s Corollary 3 size bound is not done and stays planned; times are
     fractions, as in PileUpLock.'
   key_step: "Reduce every speed modulo (k + 1)p: only remainders matter for being far from the start, so if no speed is divisible by p the remainders satisfy the residue check's conditions, and the check hands back a lonely time."
+  notation: |
+    $\|x\|$ is the distance from $x$ to the nearest whole number.
+
+    $S$ is a finite set of integer speeds. A time $t = k/m$ is **lonely** for $S$ when $\|vt\| \ge \dfrac{1}{|S|+1}$ for every $v \in S$.
+
+    $\mathrm{LR}(c)$, the lonely runner statement up to $c$: every set of at most $c$ nonzero integer speeds has a lonely time.
+
+    **The residue check** $\mathrm{RC}(k, p)$, with $m = (k+1)p$: take any list $r_1, \dots, r_k$ with $0 \le r_i < m$ and $p \nmid r_i$, where for each $i$ the other entries together with $m$ have greatest common divisor $1$. Then some integer $t$ has
+
+    $$\left\| \frac{r_i t}{m} \right\| \ge \frac{1}{k+1} \ \text{ for every } i$$
 conclusions:
 - id: far_mod
   declaration: RNS.ResidueReduction.far_mod
   summary: Being at least one n-th of a lap from the start depends only on the remainder of the position
     for the denominator.
   plain: "Whether a runner is at least one n-th of a lap from the start depends only on the remainder of its position for the denominator m."
+  math: |
+    For integers $n, y$ with $n, m \ge 1$, only the remainder of $y$ matters:
+
+    $$\left\| \frac{y \bmod m}{m} \right\| \ge \frac1n \iff \left\| \frac{y}{m} \right\| \ge \frac1n$$
   imports: []
   imports_status: none
   justifications:
@@ -46,6 +60,10 @@ conclusions:
     check for a wheel passes, every never-lonely set of speeds with no common factor has a speed divisible
     by that wheel.
   plain: "For at least three moving runners: if the lonely runner conjecture holds for one runner fewer and the residue check passes for the wheel p, then every set of speeds with no common factor that never has a lonely time must contain a speed divisible by p."
+  math: |
+    Let $k \ge 3$ and $p \ge 1$, and suppose $\mathrm{LR}(k-1)$ and $\mathrm{RC}(k, p)$ hold. If $S$ is a set of $k$ nonzero integer speeds with greatest common divisor $1$ and no lonely time, then
+
+    $$p \mid v \ \text{ for some } v \in S$$
   imports:
   - TeamShift.v1.team_shift
   imports_status: identified
@@ -65,6 +83,10 @@ conclusions:
   summary: The residue check passes for four runners with the wheels 2, 3, 7, 11 and 13, and for five
     runners with the wheel 5.
   plain: "The residue check passes for four runners (three speeds) with the wheels 2, 3, 7, 11 and 13, and for five runners (four speeds) with the wheel 5; checked by a finite computation the Lean kernel runs."
+  math: |
+    These residue checks all hold:
+
+    $$\begin{aligned} & \mathrm{RC}(3, 2),\ \mathrm{RC}(3, 3),\ \mathrm{RC}(3, 7), \\ & \mathrm{RC}(3, 11),\ \mathrm{RC}(3, 13),\ \mathrm{RC}(4, 5) \end{aligned}$$
   imports: []
   imports_status: none
   justifications:

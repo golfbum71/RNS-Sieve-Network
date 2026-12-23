@@ -12,12 +12,16 @@ node:
   title: "24 times ζ(−1) is −2"
   description: "The Riemann zeta function at −1 is −1/12 (from Mathlib's Bernoulli values). The largest cycle on which every open position squares to 1 is 24 (UnitSquares24), and 24 times ζ(−1) is −2. This is the numerical side of the Birch–Tate formula for the rational numbers: the order of K₂ of the integers, 2, equals the size of w₂ times ζ(−1). K₂ is not in Mathlib, so only the numbers are stated. Deligne and Ribet (1980) proved that w₂ times ζ(−1) is a whole number for every totally real field; this node is the rational case of that, in numbers. Classical; the link from the wheel side (open positions squaring to 1) is the point here."
   key_step: "Mathlib gives zeta at negative whole numbers through Bernoulli numbers; at −1 that is −B₂/2 = −1/12, and UnitSquares24 supplies the 24."
+  notation: |
+    $\zeta$ is the Riemann zeta function.
   improves: "UnitSquares24 finds the 24 on the wheels; this node shows it is the same 24 that clears the denominator of ζ(−1)."
 conclusions:
 - id: zeta_neg_one
   declaration: RNS.BirchTateRational.zeta_neg_one
   summary: "ζ(−1) = −1/12."
   plain: "The Riemann zeta function, extended to the input −1, gives exactly −1/12."
+  math: |
+    $$\zeta(-1) = -\frac{1}{12}$$
   imports: []
   imports_status: none
   justifications:
@@ -31,6 +35,10 @@ conclusions:
   declaration: RNS.BirchTateRational.w2_times_zeta
   summary: "The largest cycle length on which every open position squares to 1 is 24, and it times ζ(−1) is −2."
   plain: "The biggest cycle length on which every open position squares to 1 is 24, and 24 times the zeta value at −1 is exactly −2."
+  math: |
+    The largest $m \ge 1$ for which $u^2 \equiv 1 \pmod m$ for every $u$ with $\gcd(u, m) = 1$ is $m = 24$, and
+
+    $$24 \cdot \zeta(-1) = -2$$
   imports:
   - UnitSquares24.v1.units_square_one_iff
   - BirchTateRational.v1.zeta_neg_one

@@ -20,6 +20,10 @@ Published work this node rests on or relates to; each entry says how.
 - [V. Pambuccian, Schatunowsky's theorem, Bonse's inequality, and Chebyshev's theorem in weak fragments of Peano arithmetic, Math. Log. Quart. 61 (2015)](https://doi.org/10.1002/malq.201400064) — shows Schatunowsky follows from Bonse's inequality, the route taken here
 - [H. King and V. Pambuccian, Generalized Schatunowsky theorem in a weak arithmetic (2025)](https://arxiv.org/abs/2506.08256) — the generalization (Kaneko–Nakai) for survivors of the wheels above a fixed prime
 
+## Notation
+
+$`N`$ has **all survivors prime** when every $`m`$ with $`1 < m < N`$ and $`\gcd(m, N) = 1`$ is prime.
+
 ## Claims
 
 <a id="ceiling_forces_wheels"></a>
@@ -28,6 +32,15 @@ Published work this node rests on or relates to; each entry says how.
 If every number below N that shares no factor with N is prime, then every prime whose square is below N must divide N.
 
 If every survivor of a number is prime, every prime whose square lies below the number divides it.
+
+**In mathematical notation:**
+
+If $`N`$ has all survivors prime, then for every prime $`p`$:
+
+
+```math
+p^2 < N \ \Longrightarrow \ p \mid N
+```
 
 ```lean
 /-- In plain words: If every number below N that shares no factor with N is prime, then every prime
@@ -54,6 +67,12 @@ Every number below 30 that shares no factor with 30, other than 1, is prime.
 
 Every survivor of 30 other than 1 is prime.
 
+**In mathematical notation:**
+
+```math
+1 < m < 30,\ \gcd(m, 30) = 1 \ \Longrightarrow \ m \text{ is prime}
+```
+
 ```lean
 /-- In plain words: Every number below 30 that shares no factor with 30, other than 1, is prime.
 
@@ -76,6 +95,12 @@ def thirty_survivors_all_prime : Prop :=
 30 is the biggest number for which every smaller number sharing no factor with it (other than 1) is prime (Schatunowsky's theorem).
 
 A number whose survivors are all prime is at most 30 (Schatunowsky's theorem).
+
+**In mathematical notation:**
+
+```math
+N \text{ has all survivors prime} \ \Longrightarrow \ N \le 30
+```
 
 ```lean
 /-- In plain words: 30 is the biggest number for which every smaller number sharing no factor with

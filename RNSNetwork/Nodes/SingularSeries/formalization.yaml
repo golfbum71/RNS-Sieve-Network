@@ -16,12 +16,26 @@ node:
     The exact surviving fraction equals the correction product times the naive
     independent-blocking guess.
   key_step: "delta_bound_aux: once the wheel exceeds every offset the pattern covers exactly k positions, and the factor's distance from 1 is a polynomial gap ((p − 1)^k − p^(k−1)(p − k)) over (p − 1)^k, which is of size k²/p²; summable over primes, so the product converges, and with no factor 0 its value is positive."
+  notation: |
+    $L$ is the limit, and $q$ runs over the primes below $L$ (the wheels).
+
+    $T$ is a pattern: any finite set of whole numbers $t \ge 0$ (the offsets). It has $k = |T| \ge 1$ offsets.
+
+    $w_T(p) = \#\{\,t \bmod p : t \in T\,\}$ is the number of positions $T$ covers on the wheel of size $p$.
+
+    $T$ is **admissible** when $w_T(p) < p$ for every prime $p$.
+
+    $$\mathfrak{S}_p(T) = \frac{p^{k-1}\,(p - w_T(p))}{(p-1)^k}, \qquad \mathfrak{S}(T) = \prod_{p \text{ prime}} \mathfrak{S}_p(T)$$
 
 conclusions:
   - id: delta_bound
     declaration: RNS.SingularSeries.delta_bound
     summary: "Each correction factor differs from 1 by at most a constant over the wheel size squared."
     plain: "For any pattern you choose, once the wheel is bigger than every offset, its correction factor differs from 1 by at most a fixed constant (depending only on the number of offsets) divided by the wheel size squared."
+    math: |
+      For every pattern $T$ there is a constant $C \ge 0$ such that, for every prime $p$ larger than every offset in $T$:
+
+      $$\bigl|\,\mathfrak{S}_p(T) - 1\,\bigr| \le \frac{C}{p^2}$$
     imports: []
     imports_status: none  # no inputs beyond Mathlib and the Vocabulary
     justifications:
@@ -37,6 +51,10 @@ conclusions:
     declaration: RNS.SingularSeries.factor_multipliable
     summary: "The product of the correction factors over all primes converges."
     plain: "For any pattern with at least one offset, multiplying the correction factors over all the primes converges to a finite value."
+    math: |
+      For every pattern $T$, in any order of the primes:
+
+      $$\prod_{p \text{ prime}} \mathfrak{S}_p(T) \ \text{ converges}$$
     imports: []
     imports_status: none  # no inputs beyond Mathlib and the Vocabulary
     justifications:
@@ -52,6 +70,8 @@ conclusions:
     declaration: RNS.SingularSeries.hardy_littlewood_constant_pos
     summary: "For an admissible pattern the Hardy-Littlewood constant is strictly positive."
     plain: "For any admissible pattern, the Hardy-Littlewood constant (that infinite product) is strictly bigger than 0."
+    math: |
+      $$T \text{ admissible} \ \Longrightarrow \ \mathfrak{S}(T) > 0$$
     imports: []
     imports_status: none  # no inputs beyond Mathlib and the Vocabulary
     justifications:
@@ -67,6 +87,10 @@ conclusions:
     declaration: RNS.SingularSeries.local_density_factorization
     summary: "The surviving fraction of the cycle equals the correction product times the naive independent-blocking guess."
     plain: "For an admissible pattern, the share of the cycle where it survives equals the product of its correction factors times the naive guess (each wheel blocking independently, as if the offsets were random)."
+    math: |
+      For an admissible $T$ and every limit $L$, with $M = \prod_{q < L} q$:
+
+      $$\begin{aligned} &\frac1M\,\#\{\,n \bmod M : q \nmid n+t \text{ for all } q < L,\ t \in T\,\} \\[4pt] &\qquad = \prod_{q < L} \mathfrak{S}_q(T) \cdot \prod_{q < L} \left(1 - \frac1q\right)^{k} \end{aligned}$$
     imports: 
       - SurvivorCount.v1.general_survivor_count
     imports_status: identified  # every input is drawn as an edge

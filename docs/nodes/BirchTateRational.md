@@ -25,6 +25,10 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 
 - [`HurwitzZetaZero`](HurwitzZetaZero.md) — another special value of a zeta function on the network
 
+## Notation
+
+$`\zeta`$ is the Riemann zeta function.
+
 ## Claims
 
 <a id="zeta_neg_one"></a>
@@ -33,6 +37,12 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 The Riemann zeta function, extended to the input −1, gives exactly −1/12.
 
 ζ(−1) = −1/12.
+
+**In mathematical notation:**
+
+```math
+\zeta(-1) = -\frac{1}{12}
+```
 
 ```lean
 /-- In plain words: The Riemann zeta function, extended to the input −1, gives exactly −1/12.
@@ -51,6 +61,15 @@ def zeta_neg_one : Prop := riemannZeta (-1) = -1 / 12
 The biggest cycle length on which every open position squares to 1 is 24, and 24 times the zeta value at −1 is exactly −2.
 
 The largest cycle length on which every open position squares to 1 is 24, and it times ζ(−1) is −2.
+
+**In mathematical notation:**
+
+The largest $`m \ge 1`$ for which $`u^2 \equiv 1 \pmod m`$ for every $`u`$ with $`\gcd(u, m) = 1`$ is $`m = 24`$, and
+
+
+```math
+24 \cdot \zeta(-1) = -2
+```
 
 ```lean
 /-- In plain words: The biggest cycle length on which every open position squares to 1 is 24, and 24

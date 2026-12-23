@@ -27,6 +27,25 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 - [`ShareAsymptotics`](ShareAsymptotics.md) — the twin share of the whole cycle, which the heuristic carries below the ceiling
 - [`CeilingOvershoot`](CeilingOvershoot.md) — the same Mertens factor for plain survivors below the ceiling
 
+## Notation
+
+$`p_n`$ is the $`n`$-th prime, $`\pi(x)`$ is the number of primes up to $`x`$, and $`\gamma`$ is Euler's constant ($`0.5772\ldots`$).
+
+$`\pi_2(x) = \#\{\,n < x : n,\ n+2 \text{ both prime}\,\}`$.
+
+
+```math
+\begin{aligned} s(q) &= \prod_{\substack{2 < p \le q \\ p \text{ prime}}} \frac{p-2}{p-1} \\ \mathfrak{S}_2 &= 2 \prod_{\substack{p > 2 \\ p \text{ prime}}} \left(1 - \frac{1}{(p-1)^2}\right) \end{aligned}
+```
+
+
+$`\sim`$ means the ratio tends to $`1`$. **The Birdsey–Schay heuristic** says, as $`n \to \infty`$,
+
+
+```math
+\pi_2(p_n^2) \ \sim \ \frac{e^{\gamma}}{2}\, s(p_n)\, \pi(p_n^2)
+```
+
 ## Claims
 
 <a id="corrected_share_limit"></a>
@@ -35,6 +54,12 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 The share of twin survivors for the wheels up to q, times e to the Euler constant over 2, times log q, tends to half the twin-prime constant as q grows.
 
 The twin share for the wheels up to q, times e to the Euler constant over 2, times log q, tends to half the twin-prime constant.
+
+**In mathematical notation:**
+
+```math
+\lim_{q \to \infty} \frac{e^{\gamma}}{2}\, s(q) \log q = \frac{\mathfrak{S}_2}{2}
+```
 
 ```lean
 /-- In plain words: The share of twin survivors for the wheels up to q, times e to the Euler
@@ -65,6 +90,12 @@ The ratio of each prime to the one before it tends to 1.
 
 The ratio of neighbouring primes tends to 1.
 
+**In mathematical notation:**
+
+```math
+\lim_{n \to \infty} \frac{p_{n+1}}{p_n} = 1
+```
+
 ```lean
 /-- In plain words: The ratio of each prime to the one before it tends to 1.
 
@@ -84,6 +115,15 @@ def next_prime_ratio : Prop :=
 If the Birdsey–Schay heuristic holds, then the number of twin pairs below the square of the n-th prime is asymptotically the Hardy–Littlewood prediction at that square (a conditional result; the heuristic is not proved).
 
 If the heuristic holds, the twin pairs below a prime's square are asymptotically the Hardy-Littlewood prediction there.
+
+**In mathematical notation:**
+
+If the Birdsey–Schay heuristic holds, then as $`n \to \infty`$
+
+
+```math
+\pi_2(p_n^2) \ \sim \ \mathfrak{S}_2\, \frac{p_n^2}{\bigl(\log p_n^2\bigr)^2}
+```
 
 ```lean
 /-- In plain words: If the Birdsey–Schay heuristic holds, then the number of twin pairs below the
@@ -118,6 +158,15 @@ def twin_count_at_squares : Prop :=
 If the Birdsey–Schay heuristic holds, then the Hardy–Littlewood twin-prime asymptotic holds at every bound, not only at prime squares (a conditional result).
 
 If the heuristic holds, the Hardy-Littlewood conjecture holds for the twin pattern.
+
+**In mathematical notation:**
+
+If the Birdsey–Schay heuristic holds, then as $`N \to \infty`$
+
+
+```math
+\pi_2(N) \ \sim \ \mathfrak{S}_2\, \frac{N}{(\log N)^2}
+```
 
 ```lean
 /-- In plain words: If the Birdsey–Schay heuristic holds, then the Hardy–Littlewood twin-prime

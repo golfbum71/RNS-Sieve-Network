@@ -25,6 +25,12 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 - [`HasseCurve`](HasseCurve.md) — Hasse's bound for three consecutive offsets, the three-offset case; proved there by Jacobsthal's method without this citation
 - [`Admissibility`](Admissibility.md) — the same offset patterns; the condition that no two offsets share a position is the pattern having its full count of blocked positions on the wheel
 
+## Notation
+
+$`T`$ is a pattern: any finite set of whole numbers $`t \ge 0`$ (the offsets). It has $`k = |T| \ge 1`$ offsets.
+
+$`\left(\frac{x}{p}\right)`$ is $`0`$ if $`p \mid x`$, $`1`$ if $`x`$ is a nonzero square mod $`p`$, and $`-1`$ if not.
+
 ## Claims
 
 <a id="weil_pattern_bound"></a>
@@ -33,6 +39,15 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 On an odd prime wheel, for a pattern whose offsets all sit on different positions, the character sum of the product of distances, squared, is at most (number of offsets − 1)² times the wheel size (cited).
 
 On an odd prime wheel, for a pattern of at least one offset with no two on the same position, the squared character sum of the product of distances is at most (pattern size − 1)² times the wheel size (cited).
+
+**In mathematical notation:**
+
+For a prime $`p \ne 2`$ at which the $`k`$ offsets leave $`k`$ different remainders:
+
+
+```math
+\left(\ \sum_{x \bmod p} \left(\frac{\prod_{t \in T} (x + t)}{p}\right)\right)^2 \le (k-1)^2\, p
+```
 
 ```lean
 /-- In plain words: On an odd prime wheel, for a pattern whose offsets all sit on different

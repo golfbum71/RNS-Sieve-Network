@@ -21,12 +21,24 @@ node:
     the Hardy-Littlewood conjecture for twins. Numerically, below the square of 9973 there are 438,192
     twin pairs against the heuristic's 410,353 (ratio 1.068).
   key_step: "The squeeze lemma `sandwich`: a growing count whose ratio to the prediction tends to 1 along the prime squares also does so at every bound, because neighbouring prime squares have ratio tending to 1 and every bound sits between two of them."
+  notation: |
+    $p_n$ is the $n$-th prime, $\pi(x)$ is the number of primes up to $x$, and $\gamma$ is Euler's constant ($0.5772\ldots$).
+
+    $\pi_2(x) = \#\{\,n < x : n,\ n+2 \text{ both prime}\,\}$.
+
+    $$\begin{aligned} s(q) &= \prod_{\substack{2 < p \le q \\ p \text{ prime}}} \frac{p-2}{p-1} \\ \mathfrak{S}_2 &= 2 \prod_{\substack{p > 2 \\ p \text{ prime}}} \left(1 - \frac{1}{(p-1)^2}\right) \end{aligned}$$
+
+    $\sim$ means the ratio tends to $1$. **The Birdsey–Schay heuristic** says, as $n \to \infty$,
+
+    $$\pi_2(p_n^2) \ \sim \ \frac{e^{\gamma}}{2}\, s(p_n)\, \pi(p_n^2)$$
 conclusions:
 - id: corrected_share_limit
   declaration: RNS.BirdseySchay.corrected_share_limit
   summary: The twin share for the wheels up to q, times e to the Euler constant over 2, times log q,
     tends to half the twin-prime constant.
   plain: "The share of twin survivors for the wheels up to q, times e to the Euler constant over 2, times log q, tends to half the twin-prime constant as q grows."
+  math: |
+    $$\lim_{q \to \infty} \frac{e^{\gamma}}{2}\, s(q) \log q = \frac{\mathfrak{S}_2}{2}$$
   imports:
   - TwinShare.v1.twin_share_eq_prod
   - ShareAsymptotics.v1.survivor_share_asymptotic
@@ -45,6 +57,8 @@ conclusions:
   declaration: RNS.BirdseySchay.next_prime_ratio
   summary: The ratio of neighbouring primes tends to 1.
   plain: "The ratio of each prime to the one before it tends to 1."
+  math: |
+    $$\lim_{n \to \infty} \frac{p_{n+1}}{p_n} = 1$$
   imports:
   - PrimeNumberTheorem.v1.prime_number_theorem
   imports_status: identified
@@ -62,6 +76,10 @@ conclusions:
   summary: If the heuristic holds, the twin pairs below a prime's square are asymptotically the
     Hardy-Littlewood prediction there.
   plain: "If the Birdsey–Schay heuristic holds, then the number of twin pairs below the square of the n-th prime is asymptotically the Hardy–Littlewood prediction at that square (a conditional result; the heuristic is not proved)."
+  math: |
+    If the Birdsey–Schay heuristic holds, then as $n \to \infty$
+
+    $$\pi_2(p_n^2) \ \sim \ \mathfrak{S}_2\, \frac{p_n^2}{\bigl(\log p_n^2\bigr)^2}$$
   imports:
   - BirdseySchay.v1.corrected_share_limit
   - PrimeNumberTheorem.v1.prime_number_theorem
@@ -83,6 +101,10 @@ conclusions:
   declaration: RNS.BirdseySchay.birdsey_schay_implies_twin_asymptotic
   summary: If the heuristic holds, the Hardy-Littlewood conjecture holds for the twin pattern.
   plain: "If the Birdsey–Schay heuristic holds, then the Hardy–Littlewood twin-prime asymptotic holds at every bound, not only at prime squares (a conditional result)."
+  math: |
+    If the Birdsey–Schay heuristic holds, then as $N \to \infty$
+
+    $$\pi_2(N) \ \sim \ \mathfrak{S}_2\, \frac{N}{(\log N)^2}$$
   imports:
   - BirdseySchay.v1.twin_count_at_squares
   - BirdseySchay.v1.next_prime_ratio

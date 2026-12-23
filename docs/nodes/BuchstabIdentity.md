@@ -27,6 +27,12 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 - [`WheelOrder`](WheelOrder.md) — the same first-blocker count over one whole cycle
 - [`SurvivorCount`](SurvivorCount.md) — the cycle form of the survivor count
 
+## Notation
+
+$`W`$ is a finite set of primes (the wheels).
+
+$`\Phi_W(x) = \#\{\,1 \le n \le x : q \nmid n \text{ for all } q \in W\,\}`$ counts the survivors up to $`x`$.
+
 ## Claims
 
 <a id="legendre_phi_recurrence"></a>
@@ -35,6 +41,15 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 Adding one more prime wheel q to a set of wheels removes, from the survivors up to N, exactly as many numbers as there are survivors of the old wheels up to N divided by q.
 
 Adding a prime wheel q removes the survivors of the earlier wheels up to N divided by q.
+
+**In mathematical notation:**
+
+For a prime $`q \notin W`$ and every $`N \ge 0`$:
+
+
+```math
+\Phi_{W \cup \{q\}}(N) + \Phi_W\!\left(\left\lfloor \tfrac{N}{q} \right\rfloor\right) = \Phi_W(N)
+```
 
 ```lean
 /-- In plain words: Adding one more prime wheel q to a set of wheels removes, from the survivors up
@@ -63,6 +78,15 @@ def legendre_phi_recurrence : Prop :=
 The survivors of old and new wheels together are the survivors of the old wheels, minus, for each new wheel, the positions where it is the first new wheel to block.
 
 Survivors of old and new wheels = survivors of the old wheels minus, per new wheel, the positions it is the first new wheel to block.
+
+**In mathematical notation:**
+
+Let $`E`$ be a finite set of primes sharing none with $`W`$, and let $`E_{<q}`$ be its members below $`q`$. For every $`N \ge 0`$:
+
+
+```math
+\begin{aligned} &\Phi_{W \cup E}(N) \\ &\quad = \Phi_W(N) - \sum_{q \in E} \Phi_{W \cup E_{<q}}\!\left(\left\lfloor \tfrac{N}{q} \right\rfloor\right) \end{aligned}
+```
 
 ```lean
 /-- In plain words: The survivors of old and new wheels together are the survivors of the old
@@ -94,6 +118,15 @@ def buchstab_identity : Prop :=
 The product of (1 − each share) equals 1 minus the sum, over each share, of that share times the product of (1 − share) for all the smaller ones.
 
 The product of one minus each share is one minus the sum of each share times the product for the smaller wheels.
+
+**In mathematical notation:**
+
+For any finite set $`E`$ of whole numbers and real numbers $`x_q`$:
+
+
+```math
+\begin{aligned} &\prod_{q \in E} (1 - x_q) \\ &\quad = 1 - \sum_{q \in E} x_q \prod_{\substack{r \in E \\ r < q}} (1 - x_r) \end{aligned}
+```
 
 ```lean
 /-- In plain words: The product of (1 − each share) equals 1 minus the sum, over each share, of that

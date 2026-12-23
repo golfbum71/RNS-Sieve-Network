@@ -20,6 +20,10 @@ conclusions:
   summary: For every prime from 11 on, its square is smaller than the product of the primes below it
     (Bonse's inequality).
   plain: "For every prime from 11 on, its square is smaller than the product of all the primes below it (Bonse's inequality)."
+  math: |
+    For every prime $p \ge 11$:
+
+    $$p^2 < \prod_{\substack{q < p \\ q \text{ prime}}} q$$
   imports: []
   imports_status: none
   justifications:

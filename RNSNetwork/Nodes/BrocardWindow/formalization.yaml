@@ -40,6 +40,10 @@ conclusions:
     declaration: RNS.BrocardWindow.mark_formula
     summary: "The wheel times its row, plus the half-gap squared, is the center squared (the mark is a difference of two squares)."
     plain: "The place where a wheel marks a row is a difference of two squares: wheel × row plus the half-gap squared equals the center squared."
+    math: |
+      For all $q, d, i \ge 0$:
+
+      $$q\,(q + 2d + 2i) + (d+i)^2 = (q + d + i)^2$$
     imports: []
     imports_status: none
     justifications:
@@ -55,6 +59,10 @@ conclusions:
     declaration: RNS.BrocardWindow.mark_in_window_iff
     summary: "The mark lies inside the window exactly when twice the step times the wheel is strictly between the distance squared and the distance squared plus the window length."
     plain: "A wheel's mark lands inside the window between two squares exactly when twice the step times the wheel lies strictly between the distance squared and the distance squared plus the window length."
+    math: |
+      For all $q, d, i, g \ge 0$:
+
+      $$\begin{aligned} & (q+d)^2 < q(q + 2d + 2i) < (q+d+g)^2 \\ &\quad \iff d^2 < 2iq < d^2 + 2(q+d)g + g^2 \end{aligned}$$
     imports: []
     imports_status: none
     justifications:
@@ -70,6 +78,10 @@ conclusions:
     declaration: RNS.BrocardWindow.collision_product
     summary: "A slot marked by two different wheels is a multiple of their product."
     plain: "A place marked by two different prime wheels is a multiple of both, and so of their product."
+    math: |
+      For different primes $q_1, q_2$:
+
+      $$q_1 \mid n \text{ and } q_2 \mid n \ \Longrightarrow \ q_1 q_2 \mid n$$
     imports: []
     imports_status: none
     justifications:
@@ -85,6 +97,10 @@ conclusions:
     declaration: RNS.BrocardWindow.collision_cofactor
     summary: "When two wheels share a slot above the base prime's square, the remaining factor is at least 5."
     plain: "If two wheels share a place above the base prime's square, and that place is in the 6n±1 columns, the remaining factor is at least 5."
+    math: |
+      If $2 \nmid t$ and $3 \nmid t$:
+
+      $$q_1 q_2 < p^2 < q_1 q_2 t \ \Longrightarrow \ t \ge 5$$
     imports: []
     imports_status: none
     justifications:
@@ -100,6 +116,10 @@ conclusions:
     declaration: RNS.BrocardWindow.no_collision_large_product
     summary: "Two wheels whose product is at least a fifth of the next prime's square share no slot in the window."
     plain: "Two wheels whose product is at least a fifth of the next prime's square cannot share a place inside the window."
+    math: |
+      If $N \le 5 q_1 q_2$, $2 \nmid t$ and $3 \nmid t$:
+
+      $$q_1 q_2 < p^2 < q_1 q_2 t \ \Longrightarrow \ q_1 q_2 t \ge N$$
     imports: []
     imports_status: none
     justifications:
@@ -115,6 +135,8 @@ conclusions:
     declaration: RNS.BrocardWindow.large_wheel_row
     summary: "For a wheel whose cube reaches the next prime's square, a row made of two factors each at least the wheel puts the mark outside the window."
     plain: "If a wheel's cube reaches the next prime's square, a row that splits into two factors each at least the wheel puts that wheel's mark beyond the window."
+    math: |
+      $$N \le q^3 \ \text{ and } \ a, b \ge q \ \Longrightarrow \ N \le q\,ab$$
     imports: []
     imports_status: none
     justifications:
@@ -130,6 +152,8 @@ conclusions:
     declaration: RNS.BrocardWindow.middle_wheel_row
     summary: "For a wheel whose fourth power reaches the next prime's square, a row made of three factors each at least the wheel puts the mark outside the window."
     plain: "If a wheel's fourth power reaches the next prime's square, a row that splits into three factors each at least the wheel puts that wheel's mark beyond the window."
+    math: |
+      $$N \le q^4 \ \text{ and } \ a, b, e \ge q \ \Longrightarrow \ N \le q\,abe$$
     imports: []
     imports_status: none
     justifications:

@@ -26,6 +26,16 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 - [`LowerBoundSieve`](LowerBoundSieve.md) — the lower sieve these weights feed
 - [`ParityBarrier`](ParityBarrier.md) — why weights cannot remove the semiprimes
 
+## Notation
+
+$`\Omega(n)`$ is the number of prime factors of $`n`$, counted with repeats. For a cutoff $`y`$:
+
+$`\alpha(n)`$ is the number of primes $`p < y`$ with $`p \mid n`$.
+
+$`\beta(n)`$ is the number of primes $`p < y`$ with $`p^2 \mid n`$.
+
+$`\tau(n)`$ is the number of ways to write $`n = p_1 p_2 p_3`$ with primes $`p_1 < y \le p_2 \le p_3`$.
+
 ## Claims
 
 <a id="chen_weight_le"></a>
@@ -34,6 +44,15 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 For any number below the cube of the cut-off, Chen's weight (1 minus half its small prime factors, minus half its splittings as small prime × two large primes, minus half its squared small prime factors) is at most 1 if the number has at most two prime factors, and at most 0 otherwise.
 
 Below the cube of the cutoff, one minus half the wheel factors, half the wheel-times-two-large-primes splittings and half the squared wheel factors is at most the indicator of having at most two prime factors.
+
+**In mathematical notation:**
+
+For $`1 \le n < y^3`$:
+
+
+```math
+\begin{aligned} & 1 - \frac{\alpha(n)}{2} - \frac{\tau(n)}{2} - \frac{\beta(n)}{2} \\ &\qquad \le \begin{cases} 1 & \text{if } \Omega(n) \le 2 \\ 0 & \text{if not} \end{cases} \end{aligned}
+```
 
 ```lean
 /-- In plain words: For any number below the cube of the cut-off, Chen's weight (1 minus half its

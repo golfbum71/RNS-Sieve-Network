@@ -14,12 +14,18 @@ node:
     textbook value: 2 times the product, over odd primes, of one minus one
     over (the prime minus one) squared.
   key_step: "singular_series_factor_odd_eq_classical: on every odd wheel the twin pattern covers 2 positions, so the wheel's factor is exactly 1 − 1/(p − 1)²; the wheel 2 contributes the factor 2, which is pulled out of the infinite product."
+  notation: |
+    $\mathfrak{S}(T)$ is the Hardy–Littlewood constant of the pattern $T$. For the twin pattern each prime $p$ contributes
+
+    $$\frac{p\,(p - w(p))}{(p-1)^2}, \qquad w(2) = 1, \quad w(p) = 2 \text{ for } p > 2$$
 
 conclusions:
   - id: twin_prime_constant_eq_classical
     declaration: RNS.TwinConstant.twin_prime_constant_eq_classical
     summary: "The wheel-built constant of the twin pattern equals the classical twin-prime constant."
     plain: "The twin-prime constant built from the wheels (2 times the product over the odd wheels of the share each leaves the twin pattern, compared with random numbers) equals the classical twin-prime constant, 2 times the product of (1 − 1/(p − 1)²)."
+    math: |
+      $$\mathfrak{S}(\{0, 2\}) = 2 \prod_{\substack{p > 2 \\ p \text{ prime}}} \left(1 - \frac{1}{(p-1)^2}\right)$$
     imports: 
       - SingularSeries.v1.factor_multipliable
     imports_status: identified  # every input is drawn as an edge

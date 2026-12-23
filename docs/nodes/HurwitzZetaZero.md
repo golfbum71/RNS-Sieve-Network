@@ -17,6 +17,12 @@ Published work this node rests on or relates to; each entry says how.
 - [Hurwitz zeta function (Wikipedia), values at nonpositive integers](https://en.wikipedia.org/wiki/Hurwitz_zeta_function) — states the value at 0 through the Bernoulli polynomial B1
 - [Mathlib, Hurwitz zeta values (hurwitzZeta_neg_nat)](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/LSeries/HurwitzZetaValues.html) — the Lean result for the negative integers, which this node extends to 0 (the TODO in hurwitzZeta_neg_nat)
 
+## Notation
+
+$`\zeta(s, x)`$ is the Hurwitz zeta function: the sum of $`1/(n+x)^s`$ over $`n \ge 0`$, continued to all $`s \ne 1`$.
+
+$`S(s, x)`$ is the sine zeta function: the sum of $`\sin(2\pi n x)/n^s`$ over $`n \ge 1`$, continued to all $`s`$.
+
 ## Claims
 
 <a id="hurwitz_zeta_at_zero"></a>
@@ -25,6 +31,15 @@ Published work this node rests on or relates to; each entry says how.
 For any x with 0 < x ≤ 1, the Hurwitz zeta function at the input 0 equals 1/2 − x.
 
 For 0 < x ≤ 1, the Hurwitz zeta function at 0 equals 1/2 - x.
+
+**In mathematical notation:**
+
+For $`0 < x \le 1`$:
+
+
+```math
+\zeta(0, x) = \tfrac12 - x
+```
 
 ```lean
 /-- In plain words: For any x with 0 < x ≤ 1, the Hurwitz zeta function at the input 0 equals 1/2 −
@@ -46,6 +61,15 @@ def hurwitz_zeta_at_zero : Prop :=
 For any x strictly between 0 and 1, Mathlib's sine zeta function of x at the input 1 equals π × (1/2 − x), the sum of the sawtooth wave's Fourier series.
 
 For 0 < x < 1, Mathlib's sinZeta x at 1 equals π(1/2 - x), the sum of the sawtooth's Fourier series.
+
+**In mathematical notation:**
+
+For $`0 < x < 1`$:
+
+
+```math
+S(1, x) = \pi \left(\tfrac12 - x\right)
+```
 
 ```lean
 /-- In plain words: For any x strictly between 0 and 1, Mathlib's sine zeta function of x at the
@@ -71,6 +95,15 @@ For any x strictly between 0 and 1, adding up sin(2πnx)/n for n = 1, 2, 3, ... 
 
 For 0 < x < 1, the partial sums of the sawtooth series, sin(2πnx)/n summed over n, tend to π(1/2 - x).
 
+**In mathematical notation:**
+
+For $`0 < x < 1`$:
+
+
+```math
+\lim_{N \to \infty} \sum_{n=1}^{N} \frac{\sin(2\pi n x)}{n} = \pi \left(\tfrac12 - x\right)
+```
+
 ```lean
 /-- In plain words: For any x strictly between 0 and 1, adding up sin(2πnx)/n for n = 1, 2, 3, ...
 gets closer and closer to π × (1/2 − x).
@@ -94,6 +127,15 @@ def sawtooth_partial_sums : Prop :=
 For any x strictly between 0 and 1, those partial sums tend to Mathlib's sine zeta function at 1, even though Mathlib only has that series where it converges absolutely.
 
 For 0 < x < 1, the partial sums of the sawtooth series tend to Mathlib's sinZeta x at 1. Mathlib has the series for sinZeta only where it converges absolutely.
+
+**In mathematical notation:**
+
+For $`0 < x < 1`$:
+
+
+```math
+\lim_{N \to \infty} \sum_{n=1}^{N} \frac{\sin(2\pi n x)}{n} = S(1, x)
+```
 
 ```lean
 /-- In plain words: For any x strictly between 0 and 1, those partial sums tend to Mathlib's sine

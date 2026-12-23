@@ -34,6 +34,24 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 - [`BrocardWindow`](BrocardWindow.md) — the exact position of every wheel's marks in the Brocard window, the rule for two wheels sharing a slot, and the row rules for large and middle wheels
 - [`ShieldCertificates`](ShieldCertificates.md) — zero means prime below the next prime's square, the starting fact of the Brocard window picture
 
+## Notation
+
+Each bound below is a property of the wheels alone. "Open past $`n`$" means divisible by no prime $`p \le n`$.
+
+**J(n):** any $`2n`$ consecutive numbers contain one that is open past $`n`$.
+
+**F(p):** any $`4p+4`$ consecutive numbers contain at least four that are open past $`p`$.
+
+**O(n):** any $`n-1`$ consecutive numbers contain one that is open past $`n-1`$, and also one that is open past $`n`$.
+
+**Legendre's conjecture:** for $`n \ge 1`$ there is a prime between $`n^2`$ and $`(n+1)^2`$.
+
+**Brocard's conjecture:** for consecutive primes $`p < q`$ with $`p \ge 3`$ there are at least four primes between $`p^2`$ and $`q^2`$.
+
+**Oppermann's conjecture:** for $`n \ge 2`$ there is a prime between $`n^2 - n`$ and $`n^2`$, and one between $`n^2`$ and $`n^2 + n`$.
+
+**Andrica's conjecture**, in whole numbers: for consecutive primes $`p < q`$ with $`p \ge 3`$, $`(q-p-1)^2 < 4p`$.
+
 ## Claims
 
 <a id="legendre_of_jacobsthal"></a>
@@ -42,6 +60,12 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 If every run of numbers of the survivor-bound length just above n² contains one that no prime up to n divides, then there is always a prime between n² and (n + 1)².
 
 The survivor bound gives Legendre's conjecture.
+
+**In mathematical notation:**
+
+```math
+\begin{aligned} & \mathbf{J}(n) \text{ for all } n \ge 1 \\ &\qquad \Longrightarrow \ \text{Legendre's conjecture} \end{aligned}
+```
 
 ```lean
 /-- In plain words: If every run of numbers of the survivor-bound length just above n² contains one
@@ -69,6 +93,12 @@ def legendre_of_jacobsthal : Prop :=
 If the four-survivor bound holds (at least four numbers in the stretch of length 4p + 4 above p² escape every prime up to p), then at least four primes lie between the squares of any two consecutive primes from 3 on.
 
 The four-survivor bound gives Brocard's conjecture.
+
+**In mathematical notation:**
+
+```math
+\begin{aligned} & \mathbf{F}(p) \text{ for all primes } p \ge 3 \\ &\qquad \Longrightarrow \ \text{Brocard's conjecture} \end{aligned}
+```
 
 ```lean
 /-- In plain words: If the four-survivor bound holds (at least four numbers in the stretch of length
@@ -98,6 +128,12 @@ If the two-sided survivor bound holds, then for every n ≥ 2 there is a prime b
 
 The two-sided survivor bound gives Oppermann's conjecture.
 
+**In mathematical notation:**
+
+```math
+\begin{aligned} & \mathbf{O}(n) \text{ for all } n \ge 2 \\ &\qquad \Longrightarrow \ \text{Oppermann's conjecture} \end{aligned}
+```
+
 ```lean
 /-- In plain words: If the two-sided survivor bound holds, then for every n ≥ 2 there is a prime
 between n² − n and n², and another between n² and n² + n.
@@ -124,6 +160,12 @@ def oppermann_of_bound : Prop :=
 If Oppermann's conjecture holds, then the square roots of any two consecutive primes differ by less than 1.
 
 Oppermann's conjecture gives Andrica's.
+
+**In mathematical notation:**
+
+```math
+\text{Oppermann} \ \Longrightarrow \ \text{Andrica } (p \ge 3)
+```
 
 ```lean
 /-- In plain words: If Oppermann's conjecture holds, then the square roots of any two consecutive
@@ -152,6 +194,12 @@ If Oppermann's conjecture holds, then so does Legendre's (a prime between each p
 
 Oppermann's conjecture gives Legendre's.
 
+**In mathematical notation:**
+
+```math
+\text{Oppermann} \ \Longrightarrow \ \text{Legendre}
+```
+
 ```lean
 /-- In plain words: If Oppermann's conjecture holds, then so does Legendre's (a prime between each
 pair of consecutive squares).
@@ -178,6 +226,12 @@ def legendre_of_oppermann : Prop :=
 If Oppermann's conjecture holds, then at least four primes lie between the squares of any two consecutive primes from 3 on.
 
 Oppermann's conjecture gives Brocard's: its four intervals around the squares of the smaller prime, the next number and the one after each hold a prime inside the window.
+
+**In mathematical notation:**
+
+```math
+\text{Oppermann} \ \Longrightarrow \ \text{Brocard}
+```
 
 ```lean
 /-- In plain words: If Oppermann's conjecture holds, then at least four primes lie between the

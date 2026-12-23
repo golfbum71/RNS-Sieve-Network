@@ -17,6 +17,10 @@ Published work this node rests on or relates to; each entry says how.
 - [PrimeNumberTheoremAnd, the prime number theorem (Lean)](https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/blob/127b50e33f6033e2147921167a117af96d9ba4ea/PrimeNumberTheoremAnd/Consequences.lean#L900) — the outside Lean proof this node cites
 - [Prime number theorem (Wikipedia)](https://en.wikipedia.org/wiki/Prime_number_theorem) — the classical statement
 
+## Notation
+
+$`\pi(x)`$ is the number of primes up to $`x`$, $`\log`$ is the natural logarithm, and $`\sim`$ means the ratio tends to $`1`$.
+
 ## Claims
 
 <a id="pnt_equivalent"></a>
@@ -25,6 +29,12 @@ Published work this node rests on or relates to; each entry says how.
 The number of primes up to a point grows like the point divided by its logarithm, in the sense that their ratio tends to 1 (outside source).
 
 The number of primes up to x is asymptotically equivalent to x over log x (outside source; word for word PNT+ pi_alt').
+
+**In mathematical notation:**
+
+```math
+\pi(x) \ \sim \ \frac{x}{\log x} \qquad (x \to \infty)
+```
 
 ```lean
 /-- In plain words: The number of primes up to a point grows like the point divided by its
@@ -47,6 +57,12 @@ def pnt_equivalent : Prop :=
 The number of primes up to a point, times the logarithm of the point, divided by the point, gets closer and closer to 1 as the point grows.
 
 The number of primes up to x times log x over x tends to 1.
+
+**In mathematical notation:**
+
+```math
+\lim_{x \to \infty} \frac{\pi(x) \log x}{x} = 1
+```
 
 ```lean
 /-- In plain words: The number of primes up to a point, times the logarithm of the point, divided by

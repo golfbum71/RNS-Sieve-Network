@@ -28,6 +28,14 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 - [`TwinIndexForms`](TwinIndexForms.md) — a second exact restatement of the twin prime conjecture, in index form
 - [`HardyLittlewood`](HardyLittlewood.md) — the twin prime conjecture and its quantitative form
 
+## Notation
+
+$`p < q`$ are neighbouring numbers in this sense: $`q`$ is the first prime after $`p`$.
+
+"Open to $`p`$" means divisible by no prime $`\le p`$.
+
+**A twin in the window of $`p`$** is an $`n`$ with $`p < n`$, $`n + 2 < q^2`$, and both $`n`$ and $`n+2`$ open to $`p`$.
+
 ## Claims
 
 <a id="open_below_next_square"></a>
@@ -36,6 +44,15 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 Between a prime and the square of the next prime, any number that no prime up to the first prime divides is itself prime.
 
 A number above p and below the next prime's square, open on every wheel up to p, is prime.
+
+**In mathematical notation:**
+
+For $`n \ge 2`$ with $`p < n < q^2`$:
+
+
+```math
+n \text{ is open to } p \ \Longrightarrow \ n \text{ is prime}
+```
 
 ```lean
 /-- In plain words: Between a prime and the square of the next prime, any number that no prime up to
@@ -64,6 +81,12 @@ def open_below_next_square : Prop :=
 There are infinitely many twin primes exactly when, however far out you go, some prime has a twin pair between itself and the square of the next prime, with neither member divisible by any prime up to it.
 
 The twin prime conjecture holds exactly when, beyond every bound, some prime p has an open twin pair between p and the next prime's square.
+
+**In mathematical notation:**
+
+```math
+\begin{aligned} & \text{there are infinitely many twin primes} \\ &\quad \iff \text{infinitely many primes } p \text{ have} \\ &\qquad\quad\ \ \text{a twin in their window} \end{aligned}
+```
 
 ```lean
 /-- In plain words: There are infinitely many twin primes exactly when, however far out you go, some
@@ -94,6 +117,12 @@ Written out exactly in `Conclusions.lean` so the claims above can refer to them;
 ### `twin_prime_conjecture` (open)
 
 Twin primes exist beyond every bound.
+
+**In mathematical notation:**
+
+```math
+\text{for every } N \text{ there is } t \ge N \text{ with } t,\ t+2 \text{ both prime}
+```
 
 ```lean
 /-- The twin prime conjecture: twin pairs beyond every bound. Stated, never

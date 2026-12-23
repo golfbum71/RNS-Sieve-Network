@@ -17,6 +17,14 @@ Published work this node rests on or relates to; each entry says how.
 - [Mertens' theorems (Wikipedia)](https://en.wikipedia.org/wiki/Mertens%27_theorems) — Mertens' third theorem gives the limit 0.5615 that the survivor share times the logarithm approaches
 - [J. B. Rosser and L. Schoenfeld, Approximate formulas for some functions of prime numbers, Illinois J. Math. 6 (1962), 64-94](https://projecteuclid.org/download/pdf_1/euclid.ijm/1255631807) — a sharper explicit bound of the same kind, proved analytically; this node's bound is weaker and proved directly
 
+## Notation
+
+$`L`$ is the limit, and $`q`$ runs over the primes below $`L`$ (the wheels).
+
+$`M = \prod_{q < L} q`$ is the length of the combined cycle.
+
+$`\log`$ is the natural logarithm.
+
 ## Claims
 
 <a id="survivor_share_le_inv_log"></a>
@@ -25,6 +33,15 @@ Published work this node rests on or relates to; each entry says how.
 Sieving with every prime below a bound (from 2 on) leaves at most a share of one over the logarithm of the bound.
 
 With the wheels below a bound, the surviving share is at most one over the logarithm of the bound.
+
+**In mathematical notation:**
+
+For every $`L \ge 2`$:
+
+
+```math
+\frac{\#\{\,n \bmod M : q \nmid n \text{ for all } q < L\,\}}{M} \le \frac{1}{\log L}
+```
 
 ```lean
 /-- In plain words: Sieving with every prime below a bound (from 2 on) leaves at most a share of one
@@ -54,6 +71,15 @@ def survivor_share_le_inv_log : Prop :=
 Sieving twin pairs with every prime below a bound leaves at most a share of twice one over the logarithm of the bound, squared.
 
 The twin share is at most twice the square of one over the logarithm of the bound.
+
+**In mathematical notation:**
+
+For every $`L \ge 2`$:
+
+
+```math
+\begin{aligned} &\frac{\#\{\,n \bmod M : q \nmid n \text{ and } q \nmid n+2 \text{ for all } q < L\,\}}{M} \\[4pt] &\qquad \le \frac{2}{(\log L)^2} \end{aligned}
+```
 
 ```lean
 /-- In plain words: Sieving twin pairs with every prime below a bound leaves at most a share of

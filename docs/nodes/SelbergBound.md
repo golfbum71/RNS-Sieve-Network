@@ -28,6 +28,20 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 - [`SelbergTwinRails`](SelbergTwinRails.md) — applies this bound to the twin columns with the wheels from 5 up
 - [`BrunTitchmarshPNT`](BrunTitchmarshPNT.md) — PrimeNumberTheoremAnd's Brun-Titchmarsh bound rests on the same Selberg sieve
 
+## Notation
+
+A Selberg sieve problem, as set up in Mathlib, has:
+
+numbers $`n`$ with weights $`a_n \ge 0`$; a product $`Q`$ of different primes to sieve by; a level $`y \ge 1`$; a total mass $`X`$; and a density $`\nu(d)`$, multiplicative, with $`0 < \nu(p) < 1`$ for primes $`p \mid Q`$.
+
+
+```math
+\begin{aligned} R_d &= \sum_{d \mid n} a_n - \nu(d)\,X \\ g(l) &= \nu(l) \prod_{p \mid l} \frac{1}{1 - \nu(p)} \\ H &= \sum_{\substack{l \mid Q \\ l^2 \le y}} g(l) \end{aligned}
+```
+
+
+$`\omega(d)`$ is how many primes divide $`d`$.
+
 ## Claims
 
 <a id="bounding_sum_pos"></a>
@@ -36,6 +50,12 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 For any sieve set up in Selberg's way, his bounding sum is a positive number.
 
 Selberg's bounding sum is positive.
+
+**In mathematical notation:**
+
+```math
+H > 0
+```
 
 ```lean
 /-- In plain words: For any sieve set up in Selberg's way, his bounding sum is a positive number.
@@ -59,6 +79,12 @@ def bounding_sum_pos : Prop :=
 For any sieve set up in Selberg's way, the number of survivors is at most the total size divided by Selberg's bounding sum, plus an error collected from the divisors up to the level you set.
 
 The sifted sum is at most X over Selberg's bounding sum plus the sum over divisors d up to the level of 3 to the number of prime factors of d times the error at d.
+
+**In mathematical notation:**
+
+```math
+\sum_{\gcd(n, Q) = 1} a_n \ \le \ \frac{X}{H} + \sum_{\substack{d \mid Q \\ d \le y}} 3^{\omega(d)}\, |R_d|
+```
 
 ```lean
 /-- In plain words: For any sieve set up in Selberg's way, the number of survivors is at most the

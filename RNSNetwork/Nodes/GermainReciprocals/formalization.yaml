@@ -11,12 +11,18 @@ node:
   title: the Sophie Germain primes' reciprocals add up to a finite total
   description: "Primes p with 2p + 1 also prime number at most a constant times N over log N squared from some start on, so the sum of their reciprocals is finite. The Sophie Germain pair is the pattern of the two linear forms n and 2n + 1; on every wheel from 3 up they block two different positions (0, and half of the wheel minus one), so no odd wheel is bad and the bad factor of PatternUpperBound is 1. The reciprocal sum then follows from the general fact of PatternReciprocals. As proved, differs from the plan: no arrow from LinearForms is drawn (the pattern is written directly in the encoding of BadWheels, which LinearForms shares)."
   key_step: "germain_bad_factor: for the pair n and 2n + 1 every odd wheel blocks two different positions (0 and (q − 1)/2), so no wheel is bad and the bad factor in PatternUpperBound's count is exactly 1."
+  notation: |
+    $p$ is a **Sophie Germain prime** when $p$ and $2p+1$ are both prime.
   improves: "SophieGermainWheel says where Sophie Germain primes can sit on the wheel; this node bounds how many there are and shows their reciprocals add up to a finite total."
 conclusions:
 - id: germain_count_le
   declaration: RNS.GermainReciprocals.germain_count_le
   summary: "From some start on, the Sophie Germain primes up to N number at most a constant times N / log^2 N."
   plain: "From some point on, the Sophie Germain primes up to N number at most a constant times N divided by the square of log N."
+  math: |
+    There are constants $C$ and $N_0$ such that for every $N \ge N_0$:
+
+    $$\begin{aligned} &\#\{\,1 \le p \le N : p,\ 2p+1 \text{ both prime}\,\} \\ &\qquad \le \frac{C\,N}{(\log N)^2} \end{aligned}$$
   imports:
   - PatternUpperBound.v1.pattern_count_le
   - BadWheels.v1.blocked_le_card
@@ -33,6 +39,8 @@ conclusions:
   declaration: RNS.GermainReciprocals.germain_reciprocal_summable
   summary: "The reciprocals of the Sophie Germain primes add up to a finite total."
   plain: "Adding up 1 over each Sophie Germain prime gives a finite total."
+  math: |
+    $$\sum_{\substack{p,\ 2p+1 \\ \text{both prime}}} \frac1p < \infty$$
   imports:
   - PatternReciprocals.v1.summable_of_count_bound
   - GermainReciprocals.v1.germain_count_le

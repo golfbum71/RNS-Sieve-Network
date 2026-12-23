@@ -14,12 +14,20 @@ node:
     number divided by its logarithm raised to the number of offsets. Proved:
     if that holds for the twin pattern, there are infinitely many twin primes.
   key_step: "main_term_tendsto_atTop: the predicted count, a positive constant times N over (log N) squared, grows without bound; a count that matches it cannot stay below a fixed finite number."
+  notation: |
+    **The Hardy–Littlewood conjecture** for a pattern $T$ with $k = |T|$ offsets says that, as $N \to \infty$,
+
+    $$\#\{\,n < N : n + t \text{ prime for all } t \in T\,\} \ \sim \ \mathfrak{S}(T)\, \frac{N}{(\log N)^k}$$
+
+    where $\mathfrak{S}(T)$ is the product of the wheel correction factors of `SingularSeries`, and $\sim$ means the ratio tends to $1$.
 
 conclusions:
   - id: twin_prime_conjecture_implies_infinite_twin_primes
     declaration: RNS.HardyLittlewood.twin_prime_conjecture_implies_infinite_twin_primes
     summary: "If the Hardy-Littlewood conjecture holds for the twin pattern, there are infinitely many twin primes."
     plain: "If the Hardy-Littlewood prediction for twin primes is true, there are infinitely many twin primes."
+    math: |
+      $$\begin{aligned} & \text{the conjecture for } T = \{0, 2\} \\ &\qquad \Longrightarrow \ \text{infinitely many primes } n \text{ with } n+2 \text{ prime} \end{aligned}$$
     imports: 
       - SingularSeries.v1.hardy_littlewood_constant_pos
       - Admissibility.v1.zero_two_admissible

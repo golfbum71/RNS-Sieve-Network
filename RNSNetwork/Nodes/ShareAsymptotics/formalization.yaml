@@ -19,12 +19,28 @@ node:
     Hardy-Littlewood constant times e to the minus Euler's constant to that power. Numerically 0.56144,
     0.41618, and 0.50583 for the pattern 0, 2, 6 (limit 0.50589), at n a million.
   key_step: "The share for any pattern factors as (the partial product of its correction factors) × (the plain survivor share) raised to the number of offsets (local_density_factorization); the first tends to the Hardy-Littlewood constant and the second, by Mertens' third theorem, to e^(−γ)/log n."
+  notation: |
+    $T$ is a pattern: any finite set of whole numbers $t \ge 0$ (the offsets).
+
+    $T$ is **admissible** when, on the wheel of every prime $p$, its offsets leave at least one position uncovered.
+
+    $\rho_T(n)$ is the share of the cycle of all primes $q \le n$ that survives $T$. With $M = \prod_{q \le n} q$:
+
+    $$\rho_T(n) = \frac1M\,\#\{\,m \bmod M : q \nmid m+t \text{ for all } q \le n,\ t \in T\,\}$$
+
+    $\gamma$ is Euler's constant, $\mathfrak{S}(T)$ is the Hardy–Littlewood constant of $T$, and
+
+    $$C_2 = \prod_{\substack{p > 2 \\ p \text{ prime}}} \left(1 - \frac{1}{(p-1)^2}\right)$$
+
+    In Lean, $C_2$ is written once as a product over all whole numbers, with factor $1$ at those that are not odd primes (`odd_twin_product`), and once as a product over the odd primes only.
 conclusions:
 - id: survivor_share_asymptotic
   declaration: RNS.ShareAsymptotics.survivor_share_asymptotic
   summary: With the wheels up to n, the survivor share of the cycle times log n tends to e to the minus
     Euler's constant.
   plain: "Sieving with all the primes up to n, the share of the cycle left over, times log n, gets closer and closer to e to the minus Euler's constant."
+  math: |
+    $$\lim_{n \to \infty} \rho_{\{0\}}(n) \log n = e^{-\gamma}$$
   imports:
   - SurvivorCount.v1.general_survivor_count
   - MertensThird.v1.mertens_third
@@ -43,6 +59,8 @@ conclusions:
   summary: With the wheels up to n, the twin share of the cycle times log n squared tends to twice the
     odd twin product times e to the minus twice Euler's constant.
   plain: "Sieving twin pairs with all the primes up to n, the share left over, times (log n)², tends to twice the odd twin product times e to the minus twice Euler's constant."
+  math: |
+    $$\lim_{n \to \infty} \rho_{\{0,2\}}(n)\, (\log n)^2 = 2\,C_2\, e^{-2\gamma}$$
   imports:
   - SurvivorCount.v1.general_survivor_count
   - TwinShare.v1.twin_share_eq_prod
@@ -62,6 +80,12 @@ conclusions:
   declaration: RNS.ShareAsymptotics.odd_twin_product_eq_classical
   summary: Twice the odd twin product is the classical twin-prime constant.
   plain: "Twice the product over the odd primes of (1 − 1/(p − 1)²) is exactly the classical twin-prime constant."
+  math: |
+    The two ways of writing the product agree:
+
+    $$2 \prod_{m \ge 0} c(m) = 2 \prod_{\substack{p > 2 \\ p \text{ prime}}} \left(1 - \frac{1}{(p-1)^2}\right)$$
+
+    where $c(m) = 1 - \frac{1}{(m-1)^2}$ if $m$ is an odd prime, and $c(m) = 1$ if not.
   imports: []
   imports_status: none
   justifications:
@@ -78,6 +102,10 @@ conclusions:
   summary: With the wheels up to n, the twin share of the cycle times log n squared tends to the
     twin-prime constant times e to the minus twice Euler's constant.
   plain: "Sieving twin pairs with all the primes up to n, the share left over, times (log n)², tends to the twin-prime constant times e to the minus twice Euler's constant."
+  math: |
+    The same limit, with $C_2$ as the product over the odd primes only:
+
+    $$\lim_{n \to \infty} \rho_{\{0,2\}}(n)\, (\log n)^2 = 2\,C_2\, e^{-2\gamma}$$
   imports:
   - SurvivorCount.v1.general_survivor_count
   - TwinShare.v1.twin_share_eq_prod
@@ -99,6 +127,10 @@ conclusions:
     the cycle times log n to the number of offsets tends to its Hardy-Littlewood constant times e to the
     minus Euler's constant to the number of offsets.
   plain: "For any admissible pattern you choose, sieving with all primes up to n, the share left over, times (log n) to the number of offsets, tends to the pattern's Hardy-Littlewood constant times e to the minus Euler's constant, raised to the number of offsets."
+  math: |
+    For every admissible $T$ with $k = |T| \ge 1$ offsets:
+
+    $$\lim_{n \to \infty} \rho_T(n)\, (\log n)^k = \mathfrak{S}(T)\, e^{-k\gamma}$$
   imports:
   - SingularSeries.v1.local_density_factorization
   - SingularSeries.v1.factor_multipliable

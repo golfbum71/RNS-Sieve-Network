@@ -356,7 +356,7 @@ const nodeLinks = names => names.length
 
 // `math:` / `notation:` text as paragraphs; KaTeX then draws the $...$ parts.
 const mathHtml = t => t.split(/\n\s*\n/).filter(Boolean)
-  .map(p => `<p>${esc(p).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")}</p>`).join("");
+  .map(p => `<p>${esc(p).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/`(.+?)`/g, "<code>$1</code>")}</p>`).join("");
 function drawMath(root) {
   if (!window.renderMathInElement) return;
   root.querySelectorAll(".math").forEach(el => renderMathInElement(el, {throwOnError: false, delimiters: [

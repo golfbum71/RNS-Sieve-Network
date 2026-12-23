@@ -25,6 +25,14 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 - [`SmallDivisorPulse`](SmallDivisorPulse.md) — the even/odd pulse in general form: times one over a small number
 - [`TeamShift`](TeamShift.md) — the working form of the team idea: shift by steps of one over a shared factor
 
+## Notation
+
+$`\|x\|`$ is the distance from $`x`$ to the nearest whole number.
+
+$`S`$ is a finite set of integer speeds. A time $`t = k/m`$ is **lonely** for $`S`$ when $`\|vt\| \ge \dfrac{1}{|S|+1}`$ for every $`v \in S`$.
+
+$`P`$ is a finite pack of runners with integer speeds $`s_i`$, $`g`$ is the greatest common divisor of those speeds, and $`u`$ is an integer speed of one more runner.
+
 ## Claims
 
 <a id="pack_together_iff"></a>
@@ -33,6 +41,15 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 A group of runners (the pack) are all at the start at a time with a given denominator exactly when that denominator divides the pack's greatest common factor of speeds times the numerator.
 
 All the pack is at the start at a fractional time exactly when the denominator divides the greatest common factor of the pack's speeds times the numerator.
+
+**In mathematical notation:**
+
+At time $`k/m`$ the whole pack is at the start exactly when
+
+
+```math
+m \mid s_i k \ \text{ for all } i \in P \iff m \mid gk
+```
 
 ```lean
 /-- In plain words: A group of runners (the pack) are all at the start at a time with a given
@@ -58,6 +75,15 @@ If a target runner's speed is a multiple of the pack's greatest common factor of
 
 If the target's speed is a multiple of the pack's greatest common factor, the target is at the start whenever the whole pack is.
 
+**In mathematical notation:**
+
+If $`m \ge 1`$, $`m \mid s_i k`$ for all $`i \in P`$, and $`g \mid u`$:
+
+
+```math
+uk \equiv 0 \pmod m
+```
+
 ```lean
 /-- In plain words: If a target runner's speed is a multiple of the pack's greatest common factor of
 speeds, the target is at the start whenever the whole pack is.
@@ -80,6 +106,15 @@ def locked_never_separated : Prop :=
 There is a moment when the whole pack is at the start and the target runner is at least a third of a lap away exactly when the target's speed is not a multiple of the pack's greatest common factor of speeds.
 
 Some moment has the whole pack at the start and the target at least a third of a lap away exactly when the target's speed is not a multiple of the pack's greatest common factor.
+
+**In mathematical notation:**
+
+```math
+\begin{aligned} & \text{at some time } k/m \text{ the pack is at the start} \\ & \text{and } \left\| \frac{uk}{m} \right\| \ge \frac13 \\ &\quad \iff g \nmid u \end{aligned}
+```
+
+
+"At the start" means $`m \mid s_i k`$ for all $`i \in P`$.
 
 ```lean
 /-- In plain words: There is a moment when the whole pack is at the start and the target runner is
@@ -111,6 +146,15 @@ def pile_up_frees_iff : Prop :=
 The same holds with the pack together at any shared point instead of the start: measure all speeds relative to one speed, and the target is freed exactly when its relative speed is not a multiple of the pack's relative greatest common factor.
 
 The same with the pack together at any shared point: speeds measured relative to one speed, the target is freed exactly when its relative speed is not a multiple of the greatest common factor of the pack's relative speeds.
+
+**In mathematical notation:**
+
+Let $`a`$ be an integer, and $`g_a`$ the greatest common divisor of the differences $`s_i - a`$. Then
+
+
+```math
+\begin{aligned} & \text{some } k/m \text{ has } \ m \mid (s_i - a)k \ \text{ for all } i \in P \\ & \text{and } \left\| \frac{(u-a)k}{m} \right\| \ge \frac13 \\ &\quad \iff g_a \nmid u - a \end{aligned}
+```
 
 ```lean
 /-- In plain words: The same holds with the pack together at any shared point instead of the start:

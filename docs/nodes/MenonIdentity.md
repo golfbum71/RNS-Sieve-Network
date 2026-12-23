@@ -24,6 +24,12 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 - [`SurvivorCount`](SurvivorCount.md) — counts the survivors of one cycle, the factor in front of Menon's total
 - [`RamanujanSums`](RamanujanSums.md) — another sum over the survivors of one cycle that splits wheel by wheel
 
+## Notation
+
+$`W`$ is a finite set of primes (the wheels), $`|W|`$ is how many there are, and $`M = \prod_{q \in W} q`$ is the cycle length.
+
+$`\Phi_W(x) = \#\{\,1 \le n \le x : q \nmid n \text{ for all } q \in W\,\}`$ counts the survivors up to $`x`$.
+
 ## Claims
 
 <a id="menon_wheel_sum"></a>
@@ -32,6 +38,15 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 Over the survivors of one cycle, adding up the greatest common factor of (survivor − 1) with the cycle length gives the number of survivors times two to the number of wheels.
 
 Over the survivors of one cycle, the gcds of (survivor minus one) with the cycle length add up to the survivor count times two to the number of wheels.
+
+**In mathematical notation:**
+
+Adding over the survivors $`k`$ in one cycle:
+
+
+```math
+\sum_{\substack{1 \le k \le M \\ q \nmid k \text{ for all } q \in W}} \gcd(k-1,\ M) = \Phi_W(M) \cdot 2^{|W|}
+```
 
 ```lean
 /-- In plain words: Over the survivors of one cycle, adding up the greatest common factor of

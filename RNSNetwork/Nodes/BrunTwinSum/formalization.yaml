@@ -14,11 +14,15 @@ node:
     of ShareBounds. Brun's theorem; proved in this network through BrunTheorem, resting on one outside
     claim (Mertens' second theorem, from PNT+).
   key_step: "Nothing new is proved here: the node checks that its own definition of the twin reciprocals is the same function as BrunTheorem's, then takes Brun's theorem as its named hypothesis."
+  notation: |
+    The sum runs over all twin prime pairs $p,\ p+2$.
 conclusions:
 - id: brun_sum_finite
   declaration: RNS.BrunTwinSum.brun_sum_finite
   summary: The twin-prime reciprocals have a finite sum.
   plain: "Adding up 1 over each twin prime gives a finite total, even though there may be infinitely many twin primes."
+  math: |
+    $$\sum_{\substack{p,\ p+2 \\ \text{both prime}}} \left(\frac1p + \frac{1}{p+2}\right) < \infty$$
   imports:
   - BrunTheorem.v1.brun_theorem
   imports_status: identified

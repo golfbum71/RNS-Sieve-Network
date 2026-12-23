@@ -24,6 +24,10 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 - [`Sawtooth`](Sawtooth.md) — name clash only: Sawtooth is Legendre's survivor-count-minus-share; this is the single-wheel visiting-order sawtooth
 - [`WheelOrder`](WheelOrder.md) — WheelOrder is the order wheels are brought in one at a time; this is the order one rotating wheel visits positions
 
+## Notation
+
+$`b`$ is the starting position, $`s`$ is the step, and $`j`$ counts the steps taken.
+
 ## Claims
 
 <a id="traversal_stride"></a>
@@ -32,6 +36,12 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 Reading a rotating wheel at evenly spaced rungs, each step up the ladder moves the reading on the wheel forward by the same fixed amount (the spacing's remainder on that wheel).
 
 Reading the rotating wheel at the survivor rungs base plus j times step, one rung up advances the reading by the fixed amount step-mod-the-wheel.
+
+**In mathematical notation:**
+
+```math
+\begin{aligned} & \bigl(b + (j+1)s\bigr) \bmod p \\ &\quad = \bigl((b + js) \bmod p + s \bmod p\bigr) \bmod p \end{aligned}
+```
 
 ```lean
 /-- In plain words: Reading a rotating wheel at evenly spaced rungs, each step up the ladder moves
@@ -57,6 +67,15 @@ With a positive spacing, each rung is bigger than the one before by exactly the 
 
 With positive spacing the rungs rise by a fixed step in size as the index rises, so rung order is size order and walking the index down decreases the value.
 
+**In mathematical notation:**
+
+For $`s \ge 1`$:
+
+
+```math
+\begin{aligned} & b + js < b + (j+1)s \\ & \bigl(b + (j+1)s\bigr) - (b + js) = s \end{aligned}
+```
+
 ```lean
 /-- In plain words: With a positive spacing, each rung is bigger than the one before by exactly the
 spacing, so climbing the ladder means going up in size.
@@ -81,6 +100,18 @@ On a prime wheel, if the spacing is not a multiple of the wheel, one full turn o
 
 When the spacing shares no factor with the rotating wheel, one full turn lands on every reading exactly once: the reading map on the wheel's cycle is a bijection.
 
+**In mathematical notation:**
+
+For a prime $`p`$ with $`p \nmid s`$, the map
+
+
+```math
+j \bmod p \ \longmapsto \ b + sj \bmod p
+```
+
+
+hits every position mod $`p`$ exactly once.
+
 ```lean
 /-- In plain words: On a prime wheel, if the spacing is not a multiple of the wheel, one full turn
 of the ladder lands on every position of the wheel exactly once.
@@ -103,6 +134,15 @@ def traversal_covers : Prop :=
 On a prime wheel, a spacing that is not a multiple of the wheel can be undone: some number of steps lands exactly one position further on (the winding number of the star polygon).
 
 The stride has a multiplicative inverse on the wheel, the number of rungs one notch jumps, the winding number of the star polygon.
+
+**In mathematical notation:**
+
+For a prime $`p`$ with $`p \nmid s`$ there is $`y`$ with
+
+
+```math
+s\,y \equiv 1 \pmod p
+```
 
 ```lean
 /-- In plain words: On a prime wheel, a spacing that is not a multiple of the wheel can be undone:

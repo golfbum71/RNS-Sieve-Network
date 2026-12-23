@@ -21,12 +21,20 @@ node:
     only lonely times of the consecutive speeds, and their polynomial method over the remainders for a
     prime (Proposition 4.1).'
   key_step: "field_size_far_iff_holds: with N parts, \"far\" means at least one part away on both sides, and any point other than the start is at least one whole part away from it."
+  notation: |
+    $\|x\|$ is the distance from $x$ to the nearest whole number.
+
+    $S$ is a finite set of integer speeds. A time $t = k/m$ is **lonely** for $S$ when $\|vt\| \ge \dfrac{1}{|S|+1}$ for every $v \in S$.
 conclusions:
 - id: field_size_far_iff
   declaration: RNS.FieldSizeTimes.field_size_far_iff
   summary: With as many parts to the lap as runners, a point is far enough from the start exactly when
     it is not at the start.
   plain: "When the lap is cut into as many parts as there are runners, a point is far enough from the start exactly when it is not the start itself."
+  math: |
+    For $N \ge 1$ and every integer $y$:
+
+    $$\left\| \frac{y}{N} \right\| \ge \frac1N \iff N \nmid y$$
   imports: []
   imports_status: none
   justifications:
@@ -42,6 +50,10 @@ conclusions:
   summary: The runner standing still is lonely at a time with the number of runners as denominator exactly
     when no speed times the numerator is a multiple of the number of runners.
   plain: "At a time whose denominator is the number of runners (counting the one standing still), the runner standing still is lonely exactly when no speed times the numerator is a multiple of that number."
+  math: |
+    For every integer $s$, with $N = |S| + 1$:
+
+    $$\begin{aligned} & \frac{s}{N} \text{ is a lonely time for } S \\ &\quad \iff N \nmid vs \ \text{ for every } v \in S \end{aligned}$$
   imports:
   - FieldSizeTimes.v1.field_size_far_iff
   imports_status: identified
@@ -59,6 +71,10 @@ conclusions:
   summary: If the number of runners is prime, the consecutive speeds are lonely at a numerator over the
     number of runners exactly when the numerator is not a multiple of it.
   plain: "When the number of runners is prime and the speeds are 1, 2, ..., k, the runner standing still is lonely at a numerator over that prime exactly when the numerator is not a multiple of the prime."
+  math: |
+    Let $k+1$ be prime. For every integer $s$:
+
+    $$\begin{aligned} & \frac{s}{k+1} \text{ is a lonely time for } \{1, 2, \dots, k\} \\ &\quad \iff k + 1 \nmid s \end{aligned}$$
   imports:
   - FieldSizeTimes.v1.field_size_lonely_iff
   imports_status: identified

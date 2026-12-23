@@ -23,6 +23,8 @@ node:
     Theorem with the twin factor q - 2 of Brun and Hardy-Littlewood; stating it
     as the lift of one frozen position to the next wheel is this network's.
   key_step: "twin_lift_two_blocked_holds: on the new prime wheel the cycle step M is invertible, so \"q divides r + kM\" pins down exactly one copy k, and \"q divides r + kM + 2\" pins down exactly one other; they differ because 2 is not 0 on a wheel of 5 or more."
+  notation: |
+    $q \ge 5$ is a prime with $q \nmid M$. The $q$ lifts of $r$ are the numbers $n_k = r + kM$ for $0 \le k < q$.
   improves: >-
     SurvivorCount counts the twin survivors of a whole cycle as a product of
     (p - 2) factors; this node follows a single frozen position up one wheel and
@@ -33,6 +35,10 @@ conclusions:
     declaration: RNS.TwinLift.twin_lift_two_blocked
     summary: "Of the q copies of a frozen position, the new wheel q blocks the twin pair at exactly two, and they are different copies."
     plain: "When a new prime wheel q (5 or more) is added, the q copies of a frozen twin position under the new wheel include exactly two, at different copies, where q blocks the twin pair."
+    math: |
+      For every $r \ge 0$ there are two different positions $k_0, k_1$ with, for $0 \le k < q$:
+
+      $$\begin{aligned} & q \mid n_k \ \text{ or } \ q \mid n_k + 2 \\ &\quad \iff k = k_0 \ \text{ or } \ k = k_1 \end{aligned}$$
     imports: []
     imports_status: none
     justifications:
@@ -46,6 +52,10 @@ conclusions:
     declaration: RNS.TwinLift.twin_lift_count
     summary: "Exactly q - 2 of the q copies stay viable for the twin pair on the new wheel."
     plain: "Exactly q − 2 of those q copies stay open for the twin pair on the new wheel."
+    math: |
+      For every $r \ge 0$:
+
+      $$\#\{\,0 \le k < q : q \nmid n_k \text{ and } q \nmid n_k + 2\,\} = q - 2$$
     imports: []
     imports_status: none
     justifications:
