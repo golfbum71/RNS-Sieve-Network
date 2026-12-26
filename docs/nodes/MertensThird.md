@@ -53,7 +53,7 @@ def mertens_third_remainder : Prop :=
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
-**Proof:** `None` in [`None`](../../None)
+**Justification:** outside source — PrimeNumberTheoremAnd (PNT+), Mertens.E₃.abs_le in PrimeNumberTheoremAnd/IEANTN/Mertens.lean, commit 127b50e33f6033e2147921167a117af96d9ba4ea (2026-10-19), Lean v4.35.0; blueprint Theorem 7.1.8, `Mertens.E₃.abs_le`. Proved in Lean there; taken here as a named hypothesis.
 
 <a id="product_identity"></a>
 ### `product_identity`

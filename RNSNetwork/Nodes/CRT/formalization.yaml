@@ -43,6 +43,9 @@ conclusions:
           as noncompliant only because no Comparator receipt exists yet.
     designated: lean-proof
 
+related:
+- node: AdmissibleTuplesTauCeti
+  note: "Tau Ceti uses the Chinese Remainder Theorem to prove the W-trick: one open position per prime wheel, combined into one starting point (admissible_exists_coprime_shift)"
 sources:
   - title: "Chinese remainder theorem (Wikipedia)"
     url: "https://en.wikipedia.org/wiki/Chinese_remainder_theorem"

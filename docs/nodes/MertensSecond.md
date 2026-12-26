@@ -42,7 +42,7 @@ def mertens_second_remainder : Prop :=
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
-**Proof:** `None` in [`None`](../../None)
+**Justification:** outside source — PrimeNumberTheoremAnd (PNT+), Mertens.sum_prime_div_eq and Mertens.E₂p.abs_le in PrimeNumberTheoremAnd/IEANTN/Mertens.lean, commit 127b50e33f6033e2147921167a117af96d9ba4ea (2026-10-19), Lean v4.35.0, `Mertens.E₂p.abs_le`. Proved in Lean there; taken here as a named hypothesis.
 
 <a id="prime_reciprocal_upper"></a>
 ### `prime_reciprocal_upper`

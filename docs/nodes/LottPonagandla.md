@@ -66,6 +66,7 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 - [`TwinLift`](TwinLift.md) — the frozen-wheel step their W-trick uses; the paper replaces wheel-by-wheel tracking of the larger wheels with averaging
 - [`PolynomialPatterns`](PolynomialPatterns.md) — polynomial patterns and Bateman-Horn in the network; this node is a proved polynomial-progression result
 - [`LevelOfDistribution`](LevelOfDistribution.md) — Maynard and Polymath's bounded gaps, the source of the bound 246
+- [`AdmissibleTuplesTauCeti`](AdmissibleTuplesTauCeti.md) — the W-trick described here in words (freeze the small wheels at a position open for every offset) is proved in Lean in Tau Ceti (admissible_exists_coprime_shift)
 
 ## History
 

@@ -112,6 +112,8 @@ sources:
 related:
 - node: Pruning
   note: "counts the starting positions for an evenly spaced run once the Lagrange–Waring condition (ap_offsets_admissible_iff) holds"
+- node: AdmissibleTuplesTauCeti
+  note: "Tau Ceti proves the same check in residue language (isAdmissible_iff_card_image_mod_lt, both directions); admissible_of_large_primes here is its wheel-position form. The Lagrange–Waring claim here has no Tau Ceti counterpart"
 
 # How the node was found and built (seeded from the commit log, 2026-12-12;
 # add changes of approach and dead ends by hand).

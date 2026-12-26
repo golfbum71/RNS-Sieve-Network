@@ -73,6 +73,12 @@ Published work this node rests on or relates to; each entry says how.
 
 - [Chinese remainder theorem (Wikipedia)](https://en.wikipedia.org/wiki/Chinese_remainder_theorem) — the classical theorem this node restates for the wheels: one position in the combined cycle is the same as one position on each wheel
 
+## Related nodes
+
+Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
+
+- [`AdmissibleTuplesTauCeti`](AdmissibleTuplesTauCeti.md) — Tau Ceti uses the Chinese Remainder Theorem to prove the W-trick: one open position per prime wheel, combined into one starting point (admissible_exists_coprime_shift)
+
 ## History
 
 How this node was found and built, including changes of approach that the final proof does not show.

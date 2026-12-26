@@ -164,6 +164,11 @@ def is_cited(c):
     return designated(c).get("kind") == "literature"
 
 
+def is_external(c):
+    """A claim proved in Lean in another project and copied here as a named hypothesis."""
+    return designated(c).get("kind") == "external"
+
+
 def is_draft(c):
     """A proof written but not yet built: shown as a draft, never as proved."""
     return designated(c).get("kind") == "lean-draft"
@@ -266,7 +271,7 @@ GROUPS = [
     ("patterns", "Patterns, admissibility and the Hardy-Littlewood constants", [
         "Admissibility", "SingularSeries", "TwinConstant", "HardyLittlewood", "HensleyRichards",
         "LinearForms", "InadmissibleOccurrences", "TwinShare", "GallagherAverage", "PrimeGapsBridge",
-        "BirdseySchay", "GapConstant", "PolyaCutoff", "BadWheels", "PolynomialPatterns", "GallagherLocal"]),
+        "BirdseySchay", "GapConstant", "PolyaCutoff", "BadWheels", "PolynomialPatterns", "GallagherLocal", "AdmissibleTuplesTauCeti"]),
     ("spread", "How survivors spread across the cycle", [
         "UniformSubdivision", "TraversalOrder", "LehmerSplit", "SurvivorSymmetry", "SpreadBounds", "Sawtooth",
         "LehmerExcess", "GermainCriterion", "HurwitzZetaZero", "LargestGap", "MenonIdentity",
@@ -340,6 +345,7 @@ def claim_kind(c):
     """Colour class of one claim of a built node."""
     return ("cited_built" if is_cited(c) else
             "draft" if is_draft(c) else
+            "external" if is_external(c) else
             "conditional_built" if c.get("open_inputs") else "verified")
 
 
@@ -348,6 +354,8 @@ def node_kind(n):
     if n["built"]:
         if any(is_draft(c) for c in n["conclusions"]):
             return "draft"
+        if n["conclusions"] and all(is_external(c) for c in n["conclusions"]):
+            return "external"
         if any(is_cited(c) for c in n["conclusions"]):
             return "cited_built"
         if opens_of(n):
@@ -379,6 +387,9 @@ def claim_word(c):
         return "cited"
     if is_draft(c):
         return "proof drafted, not yet built"
+    if is_external(c):
+        return "outside source, proved in Lean in another project" + (
+            ", assuming open conjecture(s)" if c.get("open_inputs") else "")
     if c.get("open_inputs"):
         return "proved in Lean, assuming open conjecture(s)"
     return "proved in Lean"
@@ -641,7 +652,9 @@ def write_graph(nodes, order, edges):
     built = [nm for nm in order if nodes[nm]["built"]]
     planned = [nm for nm in order if not nodes[nm]["built"]]
     all_claims = [(nm, c) for nm in built for c in nodes[nm]["conclusions"]]
-    n_lean = sum(1 for _, c in all_claims if not is_cited(c) and not is_draft(c))
+    n_lean = sum(1 for _, c in all_claims
+                 if not is_cited(c) and not is_draft(c) and not is_external(c))
+    n_ext = sum(1 for _, c in all_claims if is_external(c))
     n_draft = sum(1 for _, c in all_claims if is_draft(c))
     n_cited = sum(1 for _, c in all_claims if is_cited(c))
     n_arrows = sum(len(p) for p in edges.values())
@@ -654,6 +667,8 @@ def write_graph(nodes, order, edges):
     standing = (f"**Where things stand:** {len(built)} of {len(nodes)} nodes are built, holding "
                 f"{len(all_claims)} claims: {n_lean} proved in Lean"
                 + (f", {n_draft} with a proof drafted but not yet built" if n_draft else "")
+                + (f", {n_ext} taken from outside sources proved in Lean in other projects"
+                   if n_ext else "")
                 + (f" and {n_cited} cited from a published paper" if n_cited else "")
                 + f". They are joined by {n_arrows} arrows, each a Lean-checked step.")
     if planned:
@@ -757,7 +772,9 @@ exactly the following, each recorded as such rather than claimed:
     if externals:
         md += "**Outside sources, proved in Lean elsewhere and cited here:**\n\n"
         for nm in externals:
-            e = nodes[nm]["planned"].get("external", {})
+            e = nodes[nm]["planned"].get("external") or next(
+                ({"project": src.get("title", ""), "url": src.get("url", "")}
+                 for src in nodes[nm]["sources"] if src.get("url")), {})
             users = [m for m in by_order(nodes) if nm in (nodes[m]["planned"].get("rests_on") or [])]
             decl = f"`{e['declaration']}` in " if e.get("declaration") else ""
             md += f"- [`{nm}`](docs/nodes/{nm}.md) — {decl}[{e.get('project', '')}]({e.get('url', '')})"
@@ -892,6 +909,10 @@ def write_node_page(n, nodes, edges):
             if j.get("kind") == "literature":
                 md += (f"**Justification:** cited — {j.get('source', '')}, "
                        f"{j.get('locator', '')}. Not proved in Lean.\n\n")
+            elif j.get("kind") == "external":
+                md += (f"**Justification:** outside source — {j.get('source', '')}, "
+                       f"`{j.get('locator', '')}`. Proved in Lean there; taken here as a "
+                       f"named hypothesis.\n\n")
             elif j:
                 md += (f"**Proof:** `{j.get('declaration')}` in "
                        f"[`{j.get('solution')}`](../../{j.get('solution')})")

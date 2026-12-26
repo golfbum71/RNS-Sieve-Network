@@ -120,3 +120,4 @@ import RNSNetwork.Nodes.FermatMersenneWheels.Conclusions
 import RNSNetwork.Nodes.LottPonagandla.Conclusions
 import RNSNetwork.Nodes.TwinSquareWindow.Conclusions
 import RNSNetwork.Nodes.RationalPyramid.Conclusions
+import RNSNetwork.Nodes.AdmissibleTuplesTauCeti.Conclusions

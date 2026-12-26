@@ -97,6 +97,7 @@ Published work this node rests on or relates to; each entry says how.
 Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
 
 - [`Admissibility`](Admissibility.md) — the other side of the same definition: there the patterns that pass every wheel, here the ones that fail one; proved directly from w, so Admissibility's claims are not needed
+- [`AdmissibleTuplesTauCeti`](AdmissibleTuplesTauCeti.md) — Tau Ceti proves the matching general fact: a pattern with infinitely many all-prime starting points is admissible (admissible_of_infinite_prime_translates)
 
 ## History
 

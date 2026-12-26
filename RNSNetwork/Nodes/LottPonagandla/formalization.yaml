@@ -61,6 +61,8 @@ related:
     note: "polynomial patterns and Bateman-Horn in the network; this node is a proved polynomial-progression result"
   - node: LevelOfDistribution
     note: "Maynard and Polymath's bounded gaps, the source of the bound 246"
+  - node: AdmissibleTuplesTauCeti
+    note: "the W-trick described here in words (freeze the small wheels at a position open for every offset) is proved in Lean in Tau Ceti (admissible_exists_coprime_shift)"
 
 # How the node was found and built (seeded from the commit log, 2026-12-12;
 # add changes of approach and dead ends by hand).

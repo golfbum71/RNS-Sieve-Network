@@ -47,6 +47,9 @@ conclusions:
           receipt exists yet.
     designated: lean-proof
 
+related:
+- node: AdmissibleTuplesTauCeti
+  note: "the same step from a pattern conjecture to infinitely many twin primes, in Tau Ceti from the qualitative prime k-tuples conjecture; here from the Hardy-Littlewood count for {0, 2}"
 sources:
   - title: "golfbum71/HardyLittlewood, twinPrimeConjectureImpliesInfiniteTwinPrimes"
     authors: ["Geoffrey Fischer"]

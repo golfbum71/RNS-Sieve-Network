@@ -80,7 +80,7 @@
 | 78 | [`GermainReciprocals`](GermainReciprocals.md) | the Sophie Germain primes' reciprocals add up to a finite total | proved in Lean |
 | 79 | [`BrunSharp`](BrunSharp.md) | Brun's twin bound with log log squared | planned: new, not yet proved |
 | 80 | [`RomanoffTheorem`](RomanoffTheorem.md) | a positive share of numbers are a prime plus a power of 2 | planned: new, not yet proved |
-| 81 | [`BrunTitchmarshPNT`](BrunTitchmarshPNT.md) | primes in a short window (PNT+) | proved in Lean |
+| 81 | [`BrunTitchmarshPNT`](BrunTitchmarshPNT.md) | primes in a short window (PNT+) | outside source: proved in Lean in another project |
 | 82 | [`RailBrunTitchmarsh`](RailBrunTitchmarsh.md) | how many primes one column can hold in a window | proved in Lean |
 | 83 | [`BuchstabIdentity`](BuchstabIdentity.md) | adding one wheel, counted by the first wheel that blocks | proved in Lean |
 | 84 | [`FundamentalLemma`](FundamentalLemma.md) | the survivor count matches its share while the wheels stay small | planned: new, not yet proved |
@@ -134,7 +134,7 @@
 | 131 | [`SmallCycles`](SmallCycles.md) | no small positive Collatz cycles | proved in Lean |
 | 132 | [`CollatzLaws`](CollatzLaws.md) | exact laws from the Collatz notes | proved in Lean |
 | 133 | [`BrocardPhases`](BrocardPhases.md) | what the square start fixes in a Brocard window, and the exact error term | proved in Lean |
-| 134 | [`AlpogeRH`](AlpogeRH.md) | the Riemann hypothesis (Alpöge, 2026, Lean) | proved in Lean |
+| 134 | [`AlpogeRH`](AlpogeRH.md) | the Riemann hypothesis (Alpöge, 2026, Lean) | outside source: proved in Lean in another project |
 | 135 | [`PrimeGapCMS`](PrimeGapCMS.md) | a prime within 22/25 of the square root times the log (cited) | cited from a published paper; not proved in Lean |
 | 137 | [`TwinLift`](TwinLift.md) | every viable twin position survives the next wheel | proved in Lean |
 | 138 | [`TwinIndexForms`](TwinIndexForms.md) | the twin index and the forms 6xy ± x ± y | proved in Lean |
@@ -142,5 +142,6 @@
 | 140 | [`LottPonagandla`](LottPonagandla.md) | polynomial progressions in the generalized twin primes (cited) | cited from a published paper; not proved in Lean |
 | 141 | [`TwinSquareWindow`](TwinSquareWindow.md) | twin primes as open pairs below the next prime's square | proved in Lean |
 | 142 | [`RationalPyramid`](RationalPyramid.md) | rooms, pairs, the pyramid of fractions, and the trails to the reals | proved in Lean |
+| 143 | [`AdmissibleTuplesTauCeti`](AdmissibleTuplesTauCeti.md) | admissible patterns and the W-trick (Tau Ceti) | outside source: proved in Lean in another project |
 
 See [`GRAPH.md`](../../GRAPH.md) for the diagrams.

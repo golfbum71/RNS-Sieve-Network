@@ -61,6 +61,8 @@ sources:
 related:
 - node: Admissibility
   note: "the other side of the same definition: there the patterns that pass every wheel, here the ones that fail one; proved directly from w, so Admissibility's claims are not needed"
+- node: AdmissibleTuplesTauCeti
+  note: "Tau Ceti proves the matching general fact: a pattern with infinitely many all-prime starting points is admissible (admissible_of_infinite_prime_translates)"
 
 # How the node was found and built (seeded from the commit log, 2026-12-12;
 # add changes of approach and dead ends by hand).

@@ -38,7 +38,7 @@ def pnt_equivalent : Prop :=
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
-**Proof:** `None` in [`None`](../../None)
+**Justification:** outside source — PrimeNumberTheoremAnd (PNT+), pi_alt' in PrimeNumberTheoremAnd/Consequences.lean, commit 127b50e33f6033e2147921167a117af96d9ba4ea (2026-10-19), Lean v4.35.0, `pi_alt'`. Proved in Lean there; taken here as a named hypothesis.
 
 <a id="prime_number_theorem"></a>
 ### `prime_number_theorem`
