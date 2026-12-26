@@ -171,6 +171,8 @@ The wheel part of the Westzynthius-Erdős-Rankin construction (Ford Section 8.2.
 
 **What it adds:** Makes the combinatorial heart of every long-gap construction a proved statement on the wheel, with the analytic inputs isolated as one inequality between counts.
 
+**Key step:** erdos_rankin_cover_holds: a number of the stretch with a factor among the zero-position wheels is blocked there; otherwise survivor_structure makes it a prime or a number built from the middle wheels; the primes are blocked by the greedy middle positions or are leftovers, and every leftover gets its own wheel above a quarter of x.
+
 ## Published sources
 
 Published work this node rests on or relates to; each entry says how.
