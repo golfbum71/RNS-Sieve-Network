@@ -115,3 +115,4 @@ import RNSSolutions.RationalPyramid
 import RNSSolutions.VocabularyChecks
 import RNSSolutions.BrunSharp
 import RNSSolutions.ErdosSmallGaps
+import RNSSolutions.ErdosRankin

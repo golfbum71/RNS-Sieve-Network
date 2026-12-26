@@ -1,0 +1,124 @@
+# Node metadata, following the shape of IEANTN's formalization.yaml.
+# See docs/NODE_LIST.md for the plain-language list of all nodes.
+
+node:
+  id: ErdosRankin.v1
+  family: ErdosRankin
+  version: v1
+  order: 148
+  kind: paper
+  status: active
+  title: blocking a long run with one position per wheel (Erdős-Rankin, stage 1)
+  description: >-
+    The wheel part of the Westzynthius-Erdős-Rankin construction (Ford Section 8.2.1). For the
+    wheels up to x and the stretch from x + 1 to y: position 0 on the wheels up to w and on those
+    from just above z to a quarter of x leaves only primes and numbers built from the wheels between
+    w and z; the busiest position on each wheel between w and z clears all but a product share of
+    the primes; and each leftover gets one wheel above a quarter of x. If the counts fit, some
+    setting of the wheels blocks the whole stretch. All finite counting. Stage 2 (planned) supplies
+    the counts and gives Rankin's bound.
+  improves: >-
+    Makes the combinatorial heart of every long-gap construction a proved statement on the wheel,
+    with the analytic inputs isolated as one inequality between counts.
+conclusions:
+- id: best_position
+  declaration: RNS.ErdosRankin.best_position
+  summary: On any wheel, some position holds at least its share of any finite set of numbers.
+  plain: "On any wheel, some position holds at least its share (one over the wheel size) of any finite set of numbers."
+  math: |
+    For every finite set $A$ and $p \ge 1$ there is $r < p$ with $|A| \le p\,\#\{n \in A : n \equiv r \pmod p\}$.
+  imports: []
+  justifications:
+  - id: lean-proof
+    kind: lean-draft
+    solution: RNSSolutions/ErdosRankin.lean
+    declaration: RNS.ErdosRankin.best_position_holds
+    note: Draft (2026-12-26), awaiting the GitHub build.
+  designated: lean-proof
+- id: greedy_sieve
+  declaration: RNS.ErdosRankin.greedy_sieve
+  summary: Taking the busiest position wheel by wheel leaves at most the set's size times the product of
+    one minus one over each wheel.
+  plain: "Choosing the busiest position on each wheel in turn leaves at most the set's size times the product over the wheels of (1 − 1/wheel) uncovered."
+  math: |
+    For finite sets $S$ (of positive numbers) and $A$ there are positions $a$ with
+    $\#\{n \in A : n \not\equiv a_p \ (p) \text{ for all } p \in S\} \le |A| \prod_{p \in S} (1 - 1/p)$.
+  imports: []
+  justifications:
+  - id: lean-proof
+    kind: lean-draft
+    solution: RNSSolutions/ErdosRankin.lean
+    declaration: RNS.ErdosRankin.greedy_sieve_holds
+    note: Draft (2026-12-26), awaiting the GitHub build.
+  designated: lean-proof
+- id: survivor_structure
+  declaration: RNS.ErdosRankin.survivor_structure
+  summary: A number with no prime factor up to w and none from above z to a quarter of x, with 4n below
+    (x + 1)(w + 1), is a prime or built from primes between w and z.
+  plain: "A positive number with no prime factor up to w and none from just above z to a quarter of x, and with 4n below (x + 1)(w + 1), is either a prime or built only from primes above w and at most z."
+  math: |
+    If $n > 0$, every prime $p \mid n$ has $p > w$ and ($p \le z$ or $4p > x$), and $4n < (x+1)(w+1)$,
+    then $n$ is prime or every prime factor of $n$ lies in $(w, z]$.
+  imports: []
+  justifications:
+  - id: lean-proof
+    kind: lean-draft
+    solution: RNSSolutions/ErdosRankin.lean
+    declaration: RNS.ErdosRankin.survivor_structure_holds
+    note: Draft (2026-12-26), awaiting the GitHub build.
+  designated: lean-proof
+- id: cover_leftovers
+  declaration: RNS.ErdosRankin.cover_leftovers
+  summary: Any set of leftovers no bigger than a set of wheels can be covered, one leftover per wheel.
+  plain: "Any set of leftover numbers no bigger than a set of wheels can be covered, each leftover by the blocked position of its own wheel."
+  math: |
+    If $|U| \le |P|$ there are positions $a$ such that every $u \in U$ has $u \equiv a_p \pmod p$ for some $p \in P$.
+  imports: []
+  justifications:
+  - id: lean-proof
+    kind: lean-draft
+    solution: RNSSolutions/ErdosRankin.lean
+    declaration: RNS.ErdosRankin.cover_leftovers_holds
+    note: Draft (2026-12-26), awaiting the GitHub build.
+  designated: lean-proof
+- id: erdos_rankin_cover
+  declaration: RNS.ErdosRankin.erdos_rankin_cover
+  summary: If the counts fit, some setting of the wheels up to x blocks every number from x + 1 to y.
+  plain: "If the primes from x + 1 to y, times the product over the wheels above w up to z of (1 − 1/wheel), plus the numbers from x + 1 to y built only from those wheels, are at most the number of primes above a quarter of x up to x, then some choice of one blocked position per wheel up to x blocks every number from x + 1 to y (given w < z, 4z ≤ x and 4y < (x + 1)(w + 1))."
+  math: |
+    If $w < z$, $4z \le x$, $4y < (x+1)(w+1)$ and
+    $$\pi(x, y] \prod_{w < p \le z} \Bigl(1 - \tfrac1p\Bigr) + \#\{x < n \le y : p \mid n \Rightarrow w < p \le z\} \le \pi(x/4, x],$$
+    then some choice of one residue class per prime $p \le x$ covers every integer in $(x, y]$.
+  imports: []
+  justifications:
+  - id: lean-proof
+    kind: lean-draft
+    solution: RNSSolutions/ErdosRankin.lean
+    declaration: RNS.ErdosRankin.erdos_rankin_cover_holds
+    note: Draft (2026-12-26), awaiting the GitHub build. Uses the node's other four claims directly.
+  designated: lean-proof
+planned:
+  claims:
+  - erdos_rankin_bound
+  plan: "Stage 2: with w = (log x)^20, z = x^(log log log x / (5 log log x)) and y about c x log x log log log x / (log log x)^2, show the count inequality from the prime number theorem (both prime counts), Mertens' third theorem (the product over (w, z]) and a strong count of the numbers built from the wheels in (w, z] (sharper than SmoothNumbers' Rankin bound as now stated). Then the longest blocked run for the wheels up to x is at least a constant times x log x log log log x / (log log x)^2."
+sources:
+- title: K. Ford, Sieve Methods Lecture Notes, Spring 2023
+  url: https://mail.ford126.web.illinois.edu/sieve2023.pdf
+  relationship: Section 8.2.1, the Westzynthius-Erdős-Rankin argument (the residue choices and the
+    counting used here)
+- title: P. Erdős, On the difference of consecutive primes, Quart. J. Math. 6 (1935)
+  url: https://old.renyi.hu/~p_erdos/1935-07.pdf
+  relationship: the original construction
+related:
+- node: BlockingRuns
+  note: the stretch is stated as a blocked run in BlockingRuns' form; BlockingRuns turns it into a gap
+    between survivors
+- node: LongGaps
+  note: OpenAI's stronger long-gap result, cited as an outside source
+- node: SmoothNumbers
+  note: Rankin's bound for numbers built from given wheels, the starting point for stage 2
+- node: RandomRotation
+  note: the random-rotation version of the same covering idea (Banks-Ford-Tao, FGKMT)
+history:
+  - date: "2026-12-26"
+    note: "ErdosRankin stage 1: the wheel part of the construction, with the counts isolated as one inequality (draft)."
