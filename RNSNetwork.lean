@@ -126,3 +126,4 @@ import RNSNetwork.Nodes.BrunSieveTauCeti.Conclusions
 import RNSNetwork.Nodes.BrunTitchmarshTauCeti.Conclusions
 import RNSNetwork.Nodes.MertensTauCeti.Conclusions
 import RNSNetwork.Nodes.BrunSharp.Conclusions
+import RNSNetwork.Nodes.ErdosSmallGaps.Conclusions

@@ -1,5 +1,5 @@
 # Node metadata, following the shape of IEANTN's formalization.yaml.
-# Planned node (2026-11-08, from Ford's notes Ch. 5-9 and other lecture notes): scoped, no Lean yet. See docs/NODE_LIST.md.
+# See docs/NODE_LIST.md for the plain-language list of all nodes.
 
 node:
   id: ErdosSmallGaps.v1
@@ -7,30 +7,54 @@ node:
   version: v1
   order: 92
   kind: paper
-  status: planned
+  status: active
   title: some prime gaps are well below average
-  description: If prime pairs at every even gap up to twice the logarithm obey an upper bound of B times
-    their conjectured count, then infinitely often the gap to the next prime is at most one minus one
-    over 2B times the average gap. Selberg's bound gives B = 4, so infinitely often a gap is at most 7/8
-    of the average (Erdős 1940, in this form Ford Theorem 7.1).
-conclusions: []
-planned:
-  source_status: New
-  rests_on:
-  - SelbergTwinRails
-  - PrimeNumberTheorem
-  claims:
-  - small_gap_step
-  - erdos_small_gaps
-  tier: 'small_gap_step: Tier 2 (counting). erdos_small_gaps: Tier 3, needs the Selberg bound uniform
-    in the gap.'
-  plan: 'Count primes in (x/2, x] two ways: each has a next prime; if all gaps were at least (1 - delta)
-    log x, the pairs at gaps up to 2 log x would exceed what the pair bound allows, using the average
-    of the gap constant (GapConstant) over even gaps.'
+  description: >-
+    There is a fixed positive c such that, past any starting point, some prime p has its next prime
+    closer than (1 - c) log p: infinitely often a gap between consecutive primes is below a fixed
+    fraction of the average gap (Erdős 1940; Ford Theorem 7.1). Proof in Erdős' original form:
+    among the primes between X and 2X, if every next prime were at least (1 - c) log X away, the
+    gaps would add up to more than X unless many of them fell in the narrow band of sizes from
+    (1 - c) log X to (1 + c) log 2X; Selberg's pair bound, added over that band, shows few do.
+  improves: >-
+    Uses Selberg's crude pair bound (constant 40000) through a narrow band of gap sizes, so the
+    size of the constant does not matter; Ford's sharper constant 4 would give the explicit
+    fraction 7/8.
+  key_step: >-
+    no_small_gaps_false: with c = t squared and t = 1/(4000000 (C + 3)), C the second-moment
+    constant of the pair factor, the separated-sum count gives (1 + c/2) X at most X + 2 log 2X +
+    0.08 c X, which fails once log 2X is at most c X / 32.
+conclusions:
+- id: erdos_small_gaps
+  declaration: RNS.ErdosSmallGaps.erdos_small_gaps
+  summary: Infinitely often, the gap from a prime p to the next prime is below (1 - c) log p, for a
+    fixed positive c.
+  plain: "There is a fixed positive c such that, past any starting point, some prime p has its next prime q closer than (1 − c) times log p: infinitely often a gap between consecutive primes is below a fixed fraction of the average gap."
+  math: |
+    There is $c > 0$ such that for every $M$ there are consecutive primes $p < q$ with $p \ge M$ and
+
+    $$q - p < (1 - c) \log p$$
+  imports:
+  - PrimeNumberTheorem.v1.prime_number_theorem
+  - SelbergTwinRails.v1.selberg_gap_bound
+  - Schnirelmann.v1.pair_factor_second_moment
+  imports_status: identified
+  justifications:
+  - id: lean-proof
+    kind: lean-draft
+    solution: RNSSolutions/ErdosSmallGaps.lean
+    declaration: RNS.ErdosSmallGaps.erdos_small_gaps_step
+    note: Draft Lean proof (2026-12-26), awaiting the GitHub build. The step takes its imports as
+      named hypotheses; in RNSSolutions/Assemble.lean every arrow inside the network is joined
+      (`erdos_small_gaps_of_pnt`), leaving only the outside claim PrimeNumberTheorem.pnt_equivalent.
+  designated: lean-proof
 sources:
 - title: K. Ford, Sieve Methods Lecture Notes, Spring 2023
   url: https://mail.ford126.web.illinois.edu/sieve2023.pdf
-  relationship: Theorem 7.1 and the remark that Theorem 4.5 gives B = 4
+  relationship: Theorem 7.1 and its proof
+- title: P. Erdős, The difference of consecutive primes, Duke Math. J. 6 (1940), 438-441
+  url: https://doi.org/10.1215/S0012-7094-40-00635-4
+  relationship: the original theorem and the band argument followed here
 related:
 - node: GapPairs
   note: the pair bound at each gap
@@ -38,3 +62,8 @@ related:
   note: the gap constant averaged over even gaps
 - node: GallagherAverage
   note: the same averaging of the constant
+history:
+  - date: "2026-11-08"
+    note: "Scoped from Ford's notes, Theorem 7.1"
+  - date: "2026-12-26"
+    note: "ErdosSmallGaps: draft. As proved, differs from the plan: one claim instead of two (the conditional small_gap_step is folded into the proof); rests on Schnirelmann's second moment of the pair factor instead of an average of the gap constant; c is explicit but tiny, not 1/8."

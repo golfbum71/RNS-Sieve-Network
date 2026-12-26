@@ -82,6 +82,8 @@ import RNSSolutions.BrocardPhases
 import RNSSolutions.LargestGap
 import RNSSolutions.TwinSquareWindow
 import RNSSolutions.BrunSharp
+import RNSSolutions.ErdosSmallGaps
+import RNSSolutions.PrimeNumberTheorem
 
 /-!
 # Assembling the network
@@ -915,3 +917,13 @@ theorem RNS.BrunSharp.twin_count_loglog_of_mertens_second
     RNS.BrunAnalytic.twin_product_bound_holds (RNS.MertensSecond.prime_reciprocal_upper_step h)
 
 #print axioms RNS.BrunSharp.twin_count_loglog_of_mertens_second
+
+/-- `PrimeNumberTheorem`, `SelbergTwinRails`, `Schnirelmann` → `ErdosSmallGaps`: gaps below the
+average infinitely often, with every arrow inside the network joined. The one remaining hypothesis is
+the outside claim `PrimeNumberTheorem.pnt_equivalent` (from PNT+). -/
+theorem RNS.ErdosSmallGaps.erdos_small_gaps_of_pnt (h : RNS.PrimeNumberTheorem.pnt_equivalent) :
+    RNS.ErdosSmallGaps.erdos_small_gaps :=
+  RNS.ErdosSmallGaps.erdos_small_gaps_step (RNS.PrimeNumberTheorem.prime_number_theorem_step h)
+    RNS.SelbergTwinRails.selberg_gap_bound_holds RNS.Schnirelmann.pair_factor_second_moment_holds
+
+#print axioms RNS.ErdosSmallGaps.erdos_small_gaps_of_pnt
