@@ -109,6 +109,7 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 
 - [`FundamentalLemma`](FundamentalLemma.md) — the same conclusion for wheels up to a small power of x
 - [`CeilingOvershoot`](CeilingOvershoot.md) — the failure when the wheels reach the square root
+- [`MertensTauCeti`](MertensTauCeti.md) — the Mertens input to the e^(-gamma) claim here is proved in Tau Ceti (MertensTauCeti) as well as in PNT+ (MertensThird)
 
 ## History
 

@@ -93,6 +93,8 @@ sources:
 related:
 - node: ShareBounds
   note: "the elementary bound on the same share (at most one over the logarithm), proved here"
+- node: MertensTauCeti
+  note: "Tau Ceti proves the same limit (mertens_third_limit) and an error on the product itself within a constant over log squared x (mertens_third_uniform)"
 
 # How the node was found and built (seeded from the commit log, 2026-12-12;
 # add changes of approach and dead ends by hand).

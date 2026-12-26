@@ -1691,3 +1691,10 @@ Tau Ceti proves the Brun-Titchmarsh bound for primes in arithmetic progressions:
 - Lean (outside claims): `prime_count_ap_le`; word for word from Tau Ceti at tag main-2026-12-25
 - Rests on: Mathlib only (related: `BrunTitchmarshPNT`, `RailBrunTitchmarsh`)
 - Status: Outside source, proved in Lean in Tau Ceti (no sorry, no axiom by text search); taken as named hypotheses.
+
+### 147. `MertensTauCeti` — Mertens' third theorem, uniform (Tau Ceti)
+Tau Ceti proves Mertens' third theorem in two forms: the share of numbers escaping every prime wheel up to x, times log x, tends to e to the minus Euler's constant; and, uniformly from x = 2 on, that share differs from e^(-gamma) / log x by at most a constant over log squared x. The share here is the product of (1 - 1/p) over the primes up to x. Statements are copied here word for word as named hypotheses.
+- Sources: [Tau Ceti, Mertens/Basic.lean](https://github.com/TauCetiProject/TauCeti/blob/main-2026-12-25/TauCeti/NumberTheory/Mertens/Basic.lean); [Mertens' theorems](https://en.wikipedia.org/wiki/Mertens%27_theorems)
+- Lean (outside claims): `mertens_third_limit`, `mertens_third_uniform`; word for word from Tau Ceti at tag main-2026-12-25
+- Rests on: Mathlib only (related: `MertensThird`, `SmallWheelSurvivors`)
+- Status: Outside source, proved in Lean in Tau Ceti (no sorry, no axiom by text search); taken as named hypotheses.

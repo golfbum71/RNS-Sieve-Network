@@ -1,0 +1,90 @@
+# Node metadata, following the shape of IEANTN's formalization.yaml.
+# See docs/NODE_LIST.md for the plain-language list of all nodes.
+
+node:
+  id: MertensTauCeti.v1
+  family: MertensTauCeti
+  version: v1
+  order: 147
+  kind: external
+  status: active
+  title: Mertens' third theorem, uniform (Tau Ceti)
+  description: 'Tau Ceti proves Mertens'' third theorem in two forms: the share of numbers escaping every
+    prime wheel up to x, times log x, tends to e to the minus Euler''s constant; and, uniformly from x
+    = 2 on, that share differs from e^(-gamma) / log x by at most a constant over log squared x. The share
+    here is the product of (1 - 1/p) over the primes up to x. Statements are copied here word for word
+    as named hypotheses.'
+  key_step: 'Outside source: word for word Tau Ceti''s Mertens product theorems (Mertens/Basic.lean);
+    nothing is proved here.'
+  notation: '$\gamma$ is Euler''s constant (Mathlib''s `Real.eulerMascheroniConstant`); the share is $\prod_{p
+    \le x} (1 - 1/p)$.
+
+    '
+conclusions:
+- id: mertens_third_limit
+  declaration: RNS.MertensTauCeti.mertens_third_limit
+  summary: The product of (1 - 1/p) over the primes up to x, times log x, tends to e^(-gamma) (outside
+    source; word for word Tau Ceti tendsto_prod_primesLE_one_sub_inv_mul_log).
+  plain: as the bound x grows, the share of numbers escaping every prime wheel up to x, times log x, tends
+    to e to the minus Euler's constant.
+  math: '$$\lim_{x \to \infty} \Big(\prod_{p \le x} \big(1 - \tfrac1p\big)\Big) \log x = e^{-\gamma}$$
+
+    '
+  imports: []
+  imports_status: none
+  justifications:
+  - id: outside-lean
+    kind: external
+    source: Tau Ceti, TauCeti.tendsto_prod_primesLE_one_sub_inv_mul_log in TauCeti/NumberTheory/Mertens/Basic.lean,
+      tag main-2026-12-25 (commit f4d86a5ada6bf2f8ccef9ea25041e6aafa12a58b), Lean v4.38.0-rc2
+    locator: TauCeti.tendsto_prod_primesLE_one_sub_inv_mul_log
+    note: 'Statement copied word for word. A text search of the file at that tag found no sorry, axiom
+      or native_decide (2026-12-26); Tau Ceti''s CI forbids sorry and any axiom beyond the standard three,
+      and the tag is security-audited. Not rebuilt here, so #print axioms has not been run on it from
+      this repository.'
+  designated: outside-lean
+- id: mertens_third_uniform
+  declaration: RNS.MertensTauCeti.mertens_third_uniform
+  summary: From x = 2 on, the product of (1 - 1/p) over the primes up to x differs from e^(-gamma) / log
+    x by at most a constant over log^2 x (outside source; word for word Tau Ceti exists_abs_prod_primesLE_one_sub_inv_sub_exp_neg_div_log_le).
+  plain: there is one constant such that, for any x at least 2 you pick, the share of numbers escaping
+    every prime wheel up to x differs from e to the minus Euler's constant over log x by at most that
+    constant over log squared x.
+  math: 'There is $C$ such that for every real $x \ge 2$:
+
+
+    $$\Big|\prod_{p \le x} \big(1 - \tfrac1p\big) - \frac{e^{-\gamma}}{\log x}\Big| \le \frac{C}{\log^2
+    x}$$
+
+    '
+  imports: []
+  imports_status: none
+  justifications:
+  - id: outside-lean
+    kind: external
+    source: Tau Ceti, TauCeti.exists_abs_prod_primesLE_one_sub_inv_sub_exp_neg_div_log_le in TauCeti/NumberTheory/Mertens/Basic.lean,
+      tag main-2026-12-25 (commit f4d86a5ada6bf2f8ccef9ea25041e6aafa12a58b), Lean v4.38.0-rc2
+    locator: TauCeti.exists_abs_prod_primesLE_one_sub_inv_sub_exp_neg_div_log_le
+    note: 'Statement copied word for word. A text search of the file at that tag found no sorry, axiom
+      or native_decide (2026-12-26); Tau Ceti''s CI forbids sorry and any axiom beyond the standard three,
+      and the tag is security-audited. Not rebuilt here, so #print axioms has not been run on it from
+      this repository.'
+  designated: outside-lean
+related:
+- node: MertensThird
+  note: 'the same theorem from PNT+: there the limit and a remainder within a constant over log x in the
+    exponent; Tau Ceti''s error is stated on the product itself, within a constant over log squared x'
+- node: SmallWheelSurvivors
+  note: its e^(-gamma) claim about the numbers escaping the wheels up to log x rests on Mertens' third
+    theorem, which Tau Ceti proves
+sources:
+- title: Tau Ceti, Mertens/Basic.lean (Mertens' theorems)
+  url: https://github.com/TauCetiProject/TauCeti/blob/main-2026-12-25/TauCeti/NumberTheory/Mertens/Basic.lean
+  relationship: the Lean proofs
+- title: Mertens' theorems (Wikipedia)
+  url: https://en.wikipedia.org/wiki/Mertens%27_theorems
+  relationship: the classical statement
+history:
+- date: '2026-12-26'
+  note: Part of citing Tau Ceti's results as outside-source nodes linked into the wheel, after the AdmissibleTuplesTauCeti
+    pilot.

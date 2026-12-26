@@ -67,6 +67,8 @@ related:
   note: the same conclusion for wheels up to a small power of x
 - node: CeilingOvershoot
   note: the failure when the wheels reach the square root
+- node: MertensTauCeti
+  note: "the Mertens input to the e^(-gamma) claim here is proved in Tau Ceti (MertensTauCeti) as well as in PNT+ (MertensThird)"
 
 # How the node was found and built (seeded from the commit log, 2026-12-12;
 # add changes of approach and dead ends by hand).
