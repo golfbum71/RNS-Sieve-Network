@@ -192,6 +192,8 @@ related:
   note: the same second-moment argument
 - node: GapConjectures
   note: Goldbach's conjecture would give three summands; this node gives a fixed number without it
+- node: PrimePairsTauCeti
+  note: "Tau Ceti's uniform pair bound (prime_pairs_le) covers the Goldbach pairs used here, as the shift N"
 
 # How the node was found and built (seeded from the commit log, 2026-12-12;
 # add changes of approach and dead ends by hand).

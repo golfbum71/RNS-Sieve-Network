@@ -185,6 +185,7 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 
 - [`GapTracks`](GapTracks.md) — the column fact behind the factor 2 at the wheel 3: a gap divisible by 6 stays in one column
 - [`ShareAsymptotics`](ShareAsymptotics.md) — the same constants appear as the limits of the pattern shares
+- [`PrimePairsTauCeti`](PrimePairsTauCeti.md) — the correction factor here is the one in Tau Ceti's uniform pair bound (prime_pairs_le)
 
 ## History
 

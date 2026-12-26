@@ -143,5 +143,6 @@
 | 141 | [`TwinSquareWindow`](TwinSquareWindow.md) | twin primes as open pairs below the next prime's square | proved in Lean |
 | 142 | [`RationalPyramid`](RationalPyramid.md) | rooms, pairs, the pyramid of fractions, and the trails to the reals | proved in Lean |
 | 143 | [`AdmissibleTuplesTauCeti`](AdmissibleTuplesTauCeti.md) | admissible patterns and the W-trick (Tau Ceti) | outside source: proved in Lean in another project |
+| 144 | [`PrimePairsTauCeti`](PrimePairsTauCeti.md) | prime pairs at any shift, uniformly (Tau Ceti) | outside source: proved in Lean in another project |
 
 See [`GRAPH.md`](../../GRAPH.md) for the diagrams.

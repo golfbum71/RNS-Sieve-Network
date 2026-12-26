@@ -109,6 +109,8 @@ related:
   note: 'the column fact behind the factor 2 at the wheel 3: a gap divisible by 6 stays in one column'
 - node: ShareAsymptotics
   note: the same constants appear as the limits of the pattern shares
+- node: PrimePairsTauCeti
+  note: "the correction factor here is the one in Tau Ceti's uniform pair bound (prime_pairs_le)"
 
 # How the node was found and built (seeded from the commit log, 2026-12-12;
 # add changes of approach and dead ends by hand).

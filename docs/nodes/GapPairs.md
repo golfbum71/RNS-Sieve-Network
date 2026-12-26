@@ -375,6 +375,7 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 - [`GapConstant`](GapConstant.md) — uses its correction for the odd wheels dividing the gap (the definition only; no claim of GapConstant is taken as a hypothesis)
 - [`GapTracks`](GapTracks.md) — which gaps each column allows
 - [`GapConjectures`](GapConjectures.md) — the gap conjectures these upper bounds sit under
+- [`PrimePairsTauCeti`](PrimePairsTauCeti.md) — gap_pair_bound_ford here is Tau Ceti's prime_pairs_le restricted to positive gaps and large N; Tau Ceti's statement covers every shift and every x
 
 ## History
 

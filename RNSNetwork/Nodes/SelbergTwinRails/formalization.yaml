@@ -187,6 +187,8 @@ related:
   note: the conjectured count, one quarter of this bound
 - node: BrunSharp
   note: the combinatorial route, weaker by log log N squared
+- node: PrimePairsTauCeti
+  note: "Tau Ceti proves the same bound for every nonzero shift and every x in one statement (prime_pairs_le), with a constant only shown to exist; the explicit 40000 and 5184^8 here are this network's"
 
 # How the node was found and built (seeded from the commit log, 2026-12-12;
 # add changes of approach and dead ends by hand).

@@ -200,6 +200,8 @@ related:
   note: which gaps each column allows
 - node: GapConjectures
   note: the gap conjectures these upper bounds sit under
+- node: PrimePairsTauCeti
+  note: "gap_pair_bound_ford here is Tau Ceti's prime_pairs_le restricted to positive gaps and large N; Tau Ceti's statement covers every shift and every x"
 
 # How the node was found and built (seeded from the commit log, 2026-12-12;
 # add changes of approach and dead ends by hand).

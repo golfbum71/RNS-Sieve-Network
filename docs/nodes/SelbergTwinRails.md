@@ -235,6 +235,7 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 
 - [`HardyLittlewood`](HardyLittlewood.md) — the conjectured count, one quarter of this bound
 - [`BrunSharp`](BrunSharp.md) — the combinatorial route, weaker by log log N squared
+- [`PrimePairsTauCeti`](PrimePairsTauCeti.md) — Tau Ceti proves the same bound for every nonzero shift and every x in one statement (prime_pairs_le), with a constant only shown to exist; the explicit 40000 and 5184^8 here are this network's
 
 ## History
 

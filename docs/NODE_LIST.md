@@ -1670,3 +1670,10 @@ Tau Ceti, the AI-written Lean library of the Tau Ceti project, proves the basic 
 - Lean (outside claims): `admissible_iff_card_image_mod_lt`, `admissible_of_infinite_prime_translates`, `prime_tuples_infinite_twins`, `admissible_exists_coprime_shift`, `coprime_primorial_iff` (with `IsAdmissible`, `primeTranslates`); open statement `PrimeTuplesConjecture`; word for word from Tau Ceti at tag main-2026-12-25
 - Rests on: Mathlib only (related: `Admissibility`, `HardyLittlewood`, `InadmissibleOccurrences`, `LottPonagandla`, `CRT`)
 - Status: Outside source, proved in Lean in Tau Ceti (no sorry, no axiom by text search); taken as named hypotheses.
+
+### 144. `PrimePairsTauCeti` — prime pairs at any shift, uniformly (Tau Ceti)
+Tau Ceti proves Selberg's upper bound for prime pairs in one uniform statement: there is one constant C such that, for every nonzero shift c and every bound x, the numbers n up to x with n and |n - c| both prime number at most C times the shift's correction factor (the product of (p - 1)/(p - 2) over the odd primes dividing c) times x over log squared x. One statement covers twin primes (shift 2), every even gap, and Goldbach pairs (shift N). The constant is shown only to exist. The statement is copied here word for word as a named hypothesis.
+- Sources: [Tau Ceti, SelbergSieve/Prime/Pairs.lean](https://github.com/TauCetiProject/TauCeti/blob/main-2026-12-25/TauCeti/NumberTheory/SelbergSieve/Prime/Pairs.lean); [K. Ford, Sieve Methods Lecture Notes, Spring 2023](https://mail.ford126.web.illinois.edu/sieve2023.pdf)
+- Lean (outside claims): `prime_pairs_le`; word for word from Tau Ceti at tag main-2026-12-25
+- Rests on: Mathlib only (related: `SelbergTwinRails`, `GapPairs`, `GapConstant`, `Schnirelmann`)
+- Status: Outside source, proved in Lean in Tau Ceti (no sorry, no axiom by text search); taken as named hypotheses.

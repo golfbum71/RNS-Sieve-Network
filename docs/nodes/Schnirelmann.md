@@ -287,6 +287,7 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 - [`GapPairs`](GapPairs.md) — the same Selberg bound for Goldbach pairs compared with the totient; not used here, because the factor of SelbergTwinRails is averaged directly
 - [`RomanoffTheorem`](RomanoffTheorem.md) — the same second-moment argument
 - [`GapConjectures`](GapConjectures.md) — Goldbach's conjecture would give three summands; this node gives a fixed number without it
+- [`PrimePairsTauCeti`](PrimePairsTauCeti.md) — Tau Ceti's uniform pair bound (prime_pairs_le) covers the Goldbach pairs used here, as the shift N
 
 ## History
 
