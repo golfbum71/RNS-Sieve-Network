@@ -5,16 +5,19 @@ Authors: Geoffrey Fischer
 -/
 import Mathlib.Basic.Real.Basic
 import Mathlib.NumberTheory.Real.Irrational
-import Mathlib.Order.Interval.Set.Defs
+import Mathlib.Order.Interval.Set.UnorderedInterval
 import RNSNetwork.Vocabulary
 
 /-!
 # RationalPyramid — rooms, pairs, the pyramid of fractions, and the trails to the reals
 
-Sizes of infinity by filling rooms with none left over. The real numbers from 0 up to a start
-pair off two to a room by adding to that start, with 0 and the lonely half
-sharing the last room (`pairs_fill`), and no room belongs to two starts
-(`room_has_one_start`). In the pyramid of all fractions every spot is one
+Sizes of infinity by filling rooms with none left over. The real numbers from
+one point of the number line to another, keeping the first and leaving out the
+second, pair off two to a room as mirror images across the middle, with the
+kept end and the lonely middle sharing the last room (`pairs_fill`). Measured
+from 0 in either direction, no room belongs to two starts
+(`room_has_one_start`); between any two points, a mirror pair still tells where
+the middle is (`pair_has_one_middle`). In the pyramid of all fractions every spot is one
 start and one multiple (`start_and_multiple`), the skipped spots of each start
 never end although their set of values has one member (`endless_skips`), and
 the whole pyramid fits on one path while the reals do not (`pyramid_listed`).
@@ -24,42 +27,61 @@ Stern-Brocot tree, the trail of a positive irrational closes in on it
 right turns (`trail_is_unique`).
 
 The sizes of infinity are Cantor's and the tree is Stern's and Brocot's. The
-arrangement, and closing the pairing by giving 0 and the half one room, are
-Geoffrey Fischer's.
+arrangement, closing the pairing by giving the kept end and the middle one room,
+and pairing at any point of the number line, are Geoffrey Fischer's.
 
 Proof: `RNSSolutions/RationalPyramid.lean`. Metadata: `formalization.yaml`.
 -/
 
 namespace RNS.RationalPyramid
 
+/-- The numbers from a kept end to a left-out end, in either direction: the kept
+end is in, the left-out end is not. -/
+def stretch (kept left_out : ℝ) : Set ℝ := Set.uIcc kept left_out \ {left_out}
+
 open Classical in
-/-- The room-mate of a number under a start: the number that adds with it to
-the start, except that 0 and half the start share a room. -/
-noncomputable def partner (start x : ℝ) : ℝ :=
-  if x = 0 then start / 2 else if x = start / 2 then 0 else start - x
+/-- The room-mate of a number on a stretch: its mirror image across the middle,
+except that the kept end and the middle share a room. -/
+noncomputable def partner (kept left_out x : ℝ) : ℝ :=
+  if x = kept then (kept + left_out) / 2
+  else if x = (kept + left_out) / 2 then kept
+  else kept + left_out - x
 
-/-- In plain words: Pick any positive start; the real numbers from 0 up to it, leaving out the start
-itself, pair off exactly two to a room with none left over, and every pair adds to the start except
-the room shared by 0 and the half.
+/-- In plain words: Pick any two different points on the number line, keep one and leave out the
+other; the real numbers from one to the other pair off exactly two to a room with none left over,
+and every pair adds to the two ends added together, except the room shared by the kept end and the
+middle.
 
-**The pairs fill the rooms.** Each number's partner is in the same range, is a
-different number, and has the first number as its own partner; apart from 0 and
-the half, the two add to the start. -/
+**The pairs fill the rooms.** Each number's partner is on the same stretch, is
+a different number, and has the first number as its own partner; apart from the
+kept end and the middle, the two add to the sum of the ends. -/
 def pairs_fill : Prop :=
-  ∀ start : ℝ, 0 < start → ∀ x ∈ Set.Ico 0 start,
-    partner start x ∈ Set.Ico 0 start ∧ partner start x ≠ x ∧
-    partner start (partner start x) = x ∧
-    (x ≠ 0 → x ≠ start / 2 → x + partner start x = start)
+  ∀ kept left_out : ℝ, kept ≠ left_out → ∀ x ∈ stretch kept left_out,
+    partner kept left_out x ∈ stretch kept left_out ∧ partner kept left_out x ≠ x ∧
+    partner kept left_out (partner kept left_out x) = x ∧
+    (x ≠ kept → x ≠ (kept + left_out) / 2 → x + partner kept left_out x = kept + left_out)
 
-/-- In plain words: The same two numbers never share a room under two different starts, so a pair
-tells you the start it came from.
+/-- In plain words: Measure from 0 to any start except 0 itself, positive or negative; the same two
+numbers never share a room under two different starts, so a pair tells you the start it came from.
 
-**Every room has one start.** If a room under one start holds the same two
-numbers as a room under another, the starts are equal. -/
+**Every room has one start.** If a room on the stretch from 0 to one start
+holds the same two numbers as a room on the stretch from 0 to another, the
+starts are equal. -/
 def room_has_one_start : Prop :=
-  ∀ start₁ start₂ : ℝ, 0 < start₁ → 0 < start₂ →
-    ∀ x ∈ Set.Ico 0 start₁, ∀ y ∈ Set.Ico 0 start₂,
-      ({x, partner start₁ x} : Set ℝ) = {y, partner start₂ y} → start₁ = start₂
+  ∀ start₁ start₂ : ℝ, start₁ ≠ 0 → start₂ ≠ 0 →
+    ∀ x ∈ stretch 0 start₁, ∀ y ∈ stretch 0 start₂,
+      ({x, partner 0 start₁ x} : Set ℝ) = {y, partner 0 start₂ y} → start₁ = start₂
+
+/-- In plain words: Between any two points on the number line, a mirror pair tells you where the
+middle is: if two stretches share such a pair, they have the same middle.
+
+**Every mirror pair has one middle.** The kept end and the middle, whose room
+is not a mirror pair, are set aside on both stretches. -/
+def pair_has_one_middle : Prop :=
+  ∀ kept₁ left_out₁ kept₂ left_out₂ x y : ℝ,
+    x ≠ kept₁ → x ≠ (kept₁ + left_out₁) / 2 → y ≠ kept₂ → y ≠ (kept₂ + left_out₂) / 2 →
+      ({x, partner kept₁ left_out₁ x} : Set ℝ) = {y, partner kept₂ left_out₂ y} →
+        (kept₁ + left_out₁) / 2 = (kept₂ + left_out₂) / 2
 
 /-- In plain words: Every spot in the pyramid of fractions comes from exactly one fraction in lowest
 terms and exactly one multiple of it.

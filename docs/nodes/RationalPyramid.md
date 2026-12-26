@@ -8,7 +8,9 @@
 
 ## Notation
 
-$`P_s(x)`$ is the **partner** of $`x`$ under the start $`s`$: $`P_s(0) = s/2`$, $`P_s(s/2) = 0`$, and otherwise $`P_s(x) = s - x`$.
+$`S(a, b)`$ is the **stretch** from the kept end $`a`$ to the left-out end $`b`$, in either direction: every real between them, with $`a`$ in and $`b`$ out.
+
+$`P_{a,b}(x)`$ is the **partner** of $`x`$ on that stretch: $`P_{a,b}(a) = \tfrac{a+b}{2}`$, $`P_{a,b}(\tfrac{a+b}{2}) = a`$, and otherwise the mirror image $`a + b - x`$.
 
 $`T_n(x)`$ is the **trail** of $`x`$: the fraction reached after $`n`$ steps in the Stern-Brocot tree from $`1/1`$, going left when $`x`$ is smaller than the fraction stood on and right otherwise.
 
@@ -17,37 +19,39 @@ $`T_n(x)`$ is the **trail** of $`x`$: the fraction reached after $`n`$ steps in 
 <a id="pairs_fill"></a>
 ### `pairs_fill`
 
-Pick any positive start; the real numbers from 0 up to it, leaving out the start itself, pair off exactly two to a room with none left over, and every pair adds to the start except the room shared by 0 and the half.
+Pick any two different points on the number line, keep one and leave out the other; the real numbers from one to the other pair off exactly two to a room with none left over, and every pair adds to the two ends added together, except the room shared by the kept end and the middle.
 
-For any positive start, sending a number to its partner pairs off the reals from 0 up to the start two to a room, adding to the start except for 0 with the half.
+For any two different ends, sending a number to its partner pairs off the reals from the kept end to the left-out end two to a room, adding to the sum of the ends except for the kept end with the middle.
 
 **In mathematical notation:**
 
-For every real $`s > 0`$ and every $`x`$ with $`0 \le x < s`$:
+For all real $`a \ne b`$ and every $`x \in S(a, b)`$:
 
 
 ```math
-\begin{aligned} & 0 \le P_s(x) < s, \quad P_s(x) \ne x, \quad P_s(P_s(x)) = x, \\ & x + P_s(x) = s \text{ unless } x = 0 \text{ or } x = s/2 \end{aligned}
+\begin{aligned} & P_{a,b}(x) \in S(a, b), \quad P_{a,b}(x) \ne x, \quad P_{a,b}(P_{a,b}(x)) = x, \\ & x + P_{a,b}(x) = a + b \text{ unless } x = a \text{ or } x = \tfrac{a+b}{2} \end{aligned}
 ```
 
 ```lean
-/-- In plain words: Pick any positive start; the real numbers from 0 up to it, leaving out the start
-itself, pair off exactly two to a room with none left over, and every pair adds to the start except
-the room shared by 0 and the half.
+/-- In plain words: Pick any two different points on the number line, keep one and leave out the
+other; the real numbers from one to the other pair off exactly two to a room with none left over,
+and every pair adds to the two ends added together, except the room shared by the kept end and the
+middle.
 
-**The pairs fill the rooms.** Each number's partner is in the same range, is a
-different number, and has the first number as its own partner; apart from 0 and
-the half, the two add to the start. -/
+**The pairs fill the rooms.** Each number's partner is on the same stretch, is
+a different number, and has the first number as its own partner; apart from the
+kept end and the middle, the two add to the sum of the ends. -/
 def pairs_fill : Prop :=
-  ∀ start : ℝ, 0 < start → ∀ x ∈ Set.Ico 0 start,
-    partner start x ∈ Set.Ico 0 start ∧ partner start x ≠ x ∧
-    partner start (partner start x) = x ∧
-    (x ≠ 0 → x ≠ start / 2 → x + partner start x = start)
+  ∀ kept left_out : ℝ, kept ≠ left_out → ∀ x ∈ stretch kept left_out,
+    partner kept left_out x ∈ stretch kept left_out ∧ partner kept left_out x ≠ x ∧
+    partner kept left_out (partner kept left_out x) = x ∧
+    (x ≠ kept → x ≠ (kept + left_out) / 2 → x + partner kept left_out x = kept + left_out)
 ```
 
 **Terms used:**
 
-- `partner` (this node) — The room-mate of a number under a start: the number that adds with it to the start, except that 0 and half the start share a room.
+- `stretch` (this node) — The numbers from a kept end to a left-out end, in either direction: the kept end is in, the left-out end is not.
+- `partner` (this node) — The room-mate of a number on a stretch: its mirror image across the middle, except that the kept end and the middle share a room.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
@@ -56,38 +60,77 @@ def pairs_fill : Prop :=
 <a id="room_has_one_start"></a>
 ### `room_has_one_start`
 
-The same two numbers never share a room under two different starts, so a pair tells you the start it came from.
+Measure from 0 to any start except 0 itself, positive or negative; the same two numbers never share a room under two different starts, so a pair tells you the start it came from.
 
-If a room under one positive start holds the same two numbers as a room under another, the two starts are equal.
+If a room on the stretch from 0 to one nonzero start holds the same two numbers as a room on the stretch from 0 to another, the two starts are equal.
 
 **In mathematical notation:**
 
-For all real $`s, t > 0`$, $`0 \le x < s`$ and $`0 \le y < t`$:
+For all real $`s, t \ne 0`$, $`x \in S(0, s)`$ and $`y \in S(0, t)`$:
 
 
 ```math
-\{x, P_s(x)\} = \{y, P_t(y)\} \implies s = t
+\{x, P_{0,s}(x)\} = \{y, P_{0,t}(y)\} \implies s = t
 ```
 
 ```lean
-/-- In plain words: The same two numbers never share a room under two different starts, so a pair
-tells you the start it came from.
+/-- In plain words: Measure from 0 to any start except 0 itself, positive or negative; the same two
+numbers never share a room under two different starts, so a pair tells you the start it came from.
 
-**Every room has one start.** If a room under one start holds the same two
-numbers as a room under another, the starts are equal. -/
+**Every room has one start.** If a room on the stretch from 0 to one start
+holds the same two numbers as a room on the stretch from 0 to another, the
+starts are equal. -/
 def room_has_one_start : Prop :=
-  ∀ start₁ start₂ : ℝ, 0 < start₁ → 0 < start₂ →
-    ∀ x ∈ Set.Ico 0 start₁, ∀ y ∈ Set.Ico 0 start₂,
-      ({x, partner start₁ x} : Set ℝ) = {y, partner start₂ y} → start₁ = start₂
+  ∀ start₁ start₂ : ℝ, start₁ ≠ 0 → start₂ ≠ 0 →
+    ∀ x ∈ stretch 0 start₁, ∀ y ∈ stretch 0 start₂,
+      ({x, partner 0 start₁ x} : Set ℝ) = {y, partner 0 start₂ y} → start₁ = start₂
 ```
 
 **Terms used:**
 
-- `partner` (this node) — The room-mate of a number under a start: the number that adds with it to the start, except that 0 and half the start share a room.
+- `stretch` (this node) — The numbers from a kept end to a left-out end, in either direction: the kept end is in, the left-out end is not.
+- `partner` (this node) — The room-mate of a number on a stretch: its mirror image across the middle, except that the kept end and the middle share a room.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.RationalPyramid.room_has_one_start_holds` in [`RNSSolutions/RationalPyramid.lean`](../../RNSSolutions/RationalPyramid.lean)
+
+<a id="pair_has_one_middle"></a>
+### `pair_has_one_middle`
+
+Between any two points on the number line, a mirror pair tells you where the middle is: if two stretches share such a pair, they have the same middle.
+
+If a mirror pair for one pair of ends is also a mirror pair for another, the two pairs of ends have the same middle.
+
+**In mathematical notation:**
+
+For all real $`a, b, c, d, x, y`$ with $`x \ne a, \tfrac{a+b}{2}`$ and $`y \ne c, \tfrac{c+d}{2}`$:
+
+
+```math
+\{x, P_{a,b}(x)\} = \{y, P_{c,d}(y)\} \implies \tfrac{a+b}{2} = \tfrac{c+d}{2}
+```
+
+```lean
+/-- In plain words: Between any two points on the number line, a mirror pair tells you where the
+middle is: if two stretches share such a pair, they have the same middle.
+
+**Every mirror pair has one middle.** The kept end and the middle, whose room
+is not a mirror pair, are set aside on both stretches. -/
+def pair_has_one_middle : Prop :=
+  ∀ kept₁ left_out₁ kept₂ left_out₂ x y : ℝ,
+    x ≠ kept₁ → x ≠ (kept₁ + left_out₁) / 2 → y ≠ kept₂ → y ≠ (kept₂ + left_out₂) / 2 →
+      ({x, partner kept₁ left_out₁ x} : Set ℝ) = {y, partner kept₂ left_out₂ y} →
+        (kept₁ + left_out₁) / 2 = (kept₂ + left_out₂) / 2
+```
+
+**Terms used:**
+
+- `partner` (this node) — The room-mate of a number on a stretch: its mirror image across the middle, except that the kept end and the middle share a room.
+
+**Rests on:** no other node (Mathlib and the Vocabulary only)
+
+**Proof:** `RNS.RationalPyramid.pair_has_one_middle_holds` in [`RNSSolutions/RationalPyramid.lean`](../../RNSSolutions/RationalPyramid.lean)
 
 <a id="start_and_multiple"></a>
 ### `start_and_multiple`
@@ -255,7 +298,7 @@ def trail_is_unique : Prop :=
 
 ## Explanation
 
-Sizes of infinity by filling rooms with none left over. The reals from 0 up to any positive start pair off two to a room by adding to the start, and no room belongs to two starts. In the pyramid of all fractions every spot is one start (the fraction in lowest terms) and one multiple; the repeats of each start never end though their set of values has one member. The pyramid fits on one path and the reals do not, yet each positive irrational has its own endless trail of fractions in the Stern-Brocot tree. The mathematics is classical (Cantor; Stern; Brocot; lowest terms). The arrangement, reading the pairs and the pyramid by their starts, and closing the pairing by giving 0 and the half one room are Geoffrey Fischer's; the tree and the Lean were supplied by Claude in a discussion with him on 2026-12-26. It stands alone: it uses no wheels and no other node, and nothing here is a statement about primes.
+Sizes of infinity by filling rooms with none left over. The reals from any point of the number line to any other, keeping the first end and leaving out the second, pair off two to a room as mirror images across the middle; the kept end and the lonely middle share the last room. Measured from 0 in either direction, no room belongs to two starts; between any two points a mirror pair still tells where the middle is. In the pyramid of all fractions every spot is one start (the fraction in lowest terms) and one multiple; the repeats of each start never end though their set of values has one member. The pyramid fits on one path and the reals do not, yet each positive irrational has its own endless trail of fractions in the Stern-Brocot tree. The mathematics is classical (Cantor; Stern; Brocot; lowest terms; mirror images across a midpoint). The arrangement, reading the pairs and the pyramid by their starts, closing the pairing by giving the kept end and the middle one room, and pairing at any point of the number line are Geoffrey Fischer's; the tree and the Lean were supplied by Claude in a discussion with him on 2026-12-26. It stands alone: it uses no wheels and no other node, and nothing here is a statement about primes.
 
 **Key step:** straddles_walk and trail_close: the walk's two neighbors always enclose the number and their cross products differ by exactly 1, which, once the right neighbor is no longer 1/0, puts the number within one part in the bottom of the fraction being stood on.
 
@@ -275,6 +318,7 @@ How this node was found and built, including changes of approach that the final 
 - 2026-12-26: Written from a discussion of sizes of infinity: hotel rooms, pairs adding to 1, and the pyramid of fractions. The first pairing left the half alone; Geoffrey Fischer closed it by leaving out the start and pairing the half with 0.
 - 2026-12-26: Built clean on the first compile (standard axioms). An independent review then narrowed the wording to positive irrationals and to steps after the right neighbor leaves 1/0; no Lean statement changed.
 - 2026-12-26: Removed the claim two_per_room (listing the 6n - 1 and 6n + 1 numbers one per room): no other claim used it, and it suggested a link to primes that is not there.
+- 2026-12-26: Geoffrey Fischer pointed out that the start need not be positive and the pairing works at any point of the number line. pairs_fill now covers any two different ends, room_has_one_start any start except 0, and pair_has_one_middle is new.
 
 ## Files
 

@@ -27,43 +27,66 @@ namespace RNS.RationalPyramid
 
 /-! ## Pairs -/
 
-/-- **Routine.** The partner of 0 is the half. -/
-private theorem partner_zero (start : ℝ) : partner start 0 = start / 2 := by
+/-- **Routine.** The partner of the kept end is the middle. -/
+private theorem partner_kept (a b : ℝ) : partner a b a = (a + b) / 2 := by
   unfold partner
   rw [if_pos rfl]
 
-/-- **Routine.** The partner of the half is 0. -/
-private theorem partner_half {start : ℝ} (h : 0 < start) : partner start (start / 2) = 0 := by
-  unfold partner
-  rw [if_neg (half_pos h).ne', if_pos rfl]
+/-- **Routine.** The middle is not the kept end. -/
+private theorem middle_ne_kept {a b : ℝ} (h : a ≠ b) : (a + b) / 2 ≠ a :=
+  fun hm => h (by linarith)
 
-/-- **Routine.** Any other number's partner is what is missing from the start. -/
-private theorem partner_other {start x : ℝ} (h0 : x ≠ 0) (h1 : x ≠ start / 2) :
-    partner start x = start - x := by
+/-- **Routine.** The partner of the middle is the kept end. -/
+private theorem partner_middle {a b : ℝ} (h : a ≠ b) : partner a b ((a + b) / 2) = a := by
+  unfold partner
+  rw [if_neg (middle_ne_kept h), if_pos rfl]
+
+/-- **Routine.** Any other number's partner is its mirror image. -/
+private theorem partner_mirror {a b x : ℝ} (h0 : x ≠ a) (h1 : x ≠ (a + b) / 2) :
+    partner a b x = a + b - x := by
   unfold partner
   rw [if_neg h0, if_neg h1]
 
+/-- **Routine.** The middle is on the stretch. -/
+private theorem middle_mem {a b : ℝ} (h : a ≠ b) : (a + b) / 2 ∈ stretch a b := by
+  refine ⟨Set.mem_uIcc.mpr ?_, fun hm => h ?_⟩
+  -- It lies between the ends, whichever end is the larger,
+  · rcases le_total a b with hab | hab
+    · exact Or.inl ⟨by linarith, by linarith⟩
+    · exact Or.inr ⟨by linarith, by linarith⟩
+  -- and it is not the left-out end.
+  · have hm' : (a + b) / 2 = b := hm
+    linarith
+
+/-- **Step.** The mirror image of a number on the stretch, other than the kept
+end, is on the stretch. -/
+private theorem mirror_mem {a b x : ℝ} (hx : x ∈ stretch a b) (h0 : x ≠ a) :
+    a + b - x ∈ stretch a b := by
+  refine ⟨Set.mem_uIcc.mpr ?_, fun hm => h0 ?_⟩
+  -- Mirroring swaps the distances to the two ends,
+  · rcases Set.mem_uIcc.mp hx.1 with ⟨h1, h2⟩ | ⟨h1, h2⟩
+    · exact Or.inl ⟨by linarith, by linarith⟩
+    · exact Or.inr ⟨by linarith, by linarith⟩
+  -- and only the kept end mirrors to the left-out end.
+  · have hm' : a + b - x = b := hm
+    linarith
+
 /-- The claim `pairs_fill`. -/
 theorem pairs_fill_holds : pairs_fill := by
-  intro start hs x hx
-  obtain ⟨hx0, hxs⟩ := hx
-  -- Three cases: the number is 0, the half, or anything else.
-  by_cases h0 : x = 0
-  · subst h0
-    rw [partner_zero, partner_half hs]
-    exact ⟨⟨by linarith, by linarith⟩, (half_pos hs).ne', rfl, fun h => absurd rfl h⟩
-  by_cases h1 : x = start / 2
-  · subst h1
-    rw [partner_half hs, partner_zero]
-    exact ⟨⟨le_refl _, hs⟩, (half_pos hs).ne, rfl, fun _ h => absurd rfl h⟩
-  -- Otherwise what is missing from the start is again neither 0 nor the half.
-  have hpos : 0 < x := lt_of_le_of_ne hx0 (Ne.symm h0)
-  have h0' : start - x ≠ 0 := by
-    intro h
-    linarith
-  have h1' : start - x ≠ start / 2 := fun h => h1 (by linarith)
-  rw [partner_other h0 h1, partner_other h0' h1']
-  exact ⟨⟨by linarith, by linarith⟩, fun h => h1 (by linarith), by ring, fun _ _ => by ring⟩
+  intro a b hab x hx
+  -- Three cases: the number is the kept end, the middle, or anything else.
+  by_cases h0 : x = a
+  · rw [h0, partner_kept, partner_middle hab]
+    exact ⟨middle_mem hab, middle_ne_kept hab, rfl, fun h => absurd rfl h⟩
+  by_cases h1 : x = (a + b) / 2
+  · rw [h1, partner_middle hab, partner_kept]
+    exact ⟨⟨Set.left_mem_uIcc, hab⟩, (middle_ne_kept hab).symm, rfl, fun _ h => absurd rfl h⟩
+  -- Otherwise the mirror image is again neither the kept end nor the middle.
+  have hxb : x ≠ b := hx.2
+  have h0' : a + b - x ≠ a := fun h => hxb (by linarith)
+  have h1' : a + b - x ≠ (a + b) / 2 := fun h => h1 (by linarith)
+  rw [partner_mirror h0 h1, partner_mirror h0' h1']
+  exact ⟨mirror_mem hx h0, fun h => h1 (by linarith), by ring, fun _ _ => by ring⟩
 
 open Classical in
 /-- The start read back from the two numbers in a room: twice the other one if
@@ -77,24 +100,20 @@ private theorem start_of_comm (a b : ℝ) : start_of a b = start_of b a := by
   by_cases ha : a = 0 <;> by_cases hb : b = 0 <;> simp [ha, hb, add_comm]
 
 /-- **Key.** The two numbers in a room give back its start. -/
-private theorem start_of_partner {start x : ℝ} (hs : 0 < start) (hx : x ∈ Set.Ico 0 start) :
-    start_of x (partner start x) = start := by
-  obtain ⟨-, hxs⟩ := hx
+private theorem start_of_partner {start x : ℝ} (hs : start ≠ 0) (hx : x ∈ stretch 0 start) :
+    start_of x (partner 0 start x) = start := by
+  have hxs : x ≠ start := hx.2
   unfold start_of
   -- The room of 0 and the half gives twice the half.
   by_cases h0 : x = 0
-  · subst h0
-    rw [if_pos rfl, partner_zero]
+  · rw [if_pos h0, h0, partner_kept]
     ring
-  by_cases h1 : x = start / 2
-  · subst h1
-    rw [if_neg h0, partner_half hs, if_pos rfl]
+  by_cases h1 : x = (0 + start) / 2
+  · rw [if_neg h0, h1, partner_middle hs.symm, if_pos rfl]
     ring
   -- Any other room gives the sum, which is the start.
-  have h2 : start - x ≠ 0 := by
-    intro h
-    linarith
-  rw [if_neg h0, partner_other h0 h1, if_neg h2]
+  have h2 : 0 + start - x ≠ 0 := fun h => hxs (by linarith)
+  rw [if_neg h0, partner_mirror h0 h1, if_neg h2]
   ring
 
 /-- The claim `room_has_one_start`. -/
@@ -108,6 +127,13 @@ theorem room_has_one_start_holds : room_has_one_start := by
     exact h1.symm.trans h2
   · rw [hb, ha, start_of_comm] at h1
     exact h1.symm.trans h2
+
+/-- The claim `pair_has_one_middle`. -/
+theorem pair_has_one_middle_holds : pair_has_one_middle := by
+  intro a b c d x y hxa hxm hyc hym hroom
+  -- A mirror pair adds to the sum of the ends, whichever number comes first.
+  rw [partner_mirror hxa hxm, partner_mirror hyc hym] at hroom
+  rcases Set.pair_eq_pair_iff.mp hroom with ⟨h1, h2⟩ | ⟨h1, h2⟩ <;> linarith
 
 /-! ## The pyramid -/
 
@@ -366,6 +392,7 @@ end RNS.RationalPyramid
 
 #print axioms RNS.RationalPyramid.pairs_fill_holds
 #print axioms RNS.RationalPyramid.room_has_one_start_holds
+#print axioms RNS.RationalPyramid.pair_has_one_middle_holds
 #print axioms RNS.RationalPyramid.start_and_multiple_holds
 #print axioms RNS.RationalPyramid.endless_skips_holds
 #print axioms RNS.RationalPyramid.pyramid_listed_holds
