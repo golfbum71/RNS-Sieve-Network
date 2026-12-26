@@ -104,7 +104,6 @@ For a sieve problem in Mathlib's form (weighted finite set, wheel product, multi
 
 Published work this node rests on or relates to; each entry says how.
 
-- [Tau Ceti, SelbergSieve/UpperBound.lean, siftedSum_le_totalMass_div_diagonalMass_add_sum_three_pow (tag main-2026-12-25)](https://github.com/TauCetiProject/TauCeti/blob/main-2026-12-25/TauCeti/NumberTheory/SelbergSieve/UpperBound.lean) — an independent Lean proof of the same bound, built on Mathlib's BoundingSieve: its remainder runs over divisors below z squared (strict), where this node's runs over divisors up to the level y, so its z squared plays the role of y here
 - [PrimeNumberTheoremAnd, Mathlib/NumberTheory/Sieve/Selberg.lean (A. Mellendijk), selberg_bound_simple](https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/blob/127b50e33f6033e2147921167a117af96d9ba4ea/PrimeNumberTheoremAnd/Mathlib/NumberTheory/Sieve/Selberg.lean) — the Lean proof, ported here (with AuxResults.lean and Basic.lean) with only imports and one namespace name changed
 - [K. Ford, Sieve Methods Lecture Notes, Spring 2023](https://mail.ford126.web.illinois.edu/sieve2023.pdf) — Theorem 4.1, Selberg's sieve
 - [D. R. Heath-Brown, Lectures on sieves (Bonn 2002), arXiv:math/0209360](https://arxiv.org/abs/math/0209360) — §2, the Fundamental Theorem for Selberg's sieve and its proof, pp. 11–12 of arXiv v1 — the treatment Mellendijk's formalization follows
