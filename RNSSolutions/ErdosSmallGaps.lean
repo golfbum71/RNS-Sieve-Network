@@ -149,7 +149,7 @@ theorem pnt_window (hpnt : prime_number_theorem) (δ : ℝ) (hδ : 0 < δ) (hδ1
     linarith
   have hx0X : x0 ≤ (X : ℝ) := le_trans (le_max_left _ _) hXc
   have hexpX : Real.exp (1 / δ) ≤ (X : ℝ) := le_trans (le_max_right _ _) hXc
-  have hX1 : (1 : ℝ) < X := lt_of_lt_of_le (Real.one_lt_exp.mpr (one_div_pos.mpr hδ)) hexpX
+  have hX1 : (1 : ℝ) < X := lt_of_lt_of_le (Real.one_lt_exp_iff.mpr (one_div_pos.mpr hδ)) hexpX
   have hX0 : (0 : ℝ) < X := by linarith
   have h2X : ((2 * X : ℕ) : ℝ) = 2 * (X : ℝ) := by push_cast; ring
   have hx02X : x0 ≤ ((2 * X : ℕ) : ℝ) := by rw [h2X]; linarith
@@ -224,7 +224,7 @@ theorem no_small_gaps_false (hsel : selberg_gap_bound) {C : ℝ} (hC0 : 0 < C)
   have hc1 : c ≤ 1 := by rw [hcdef]; nlinarith
   have hct : c < 1 := by rw [hcdef]; nlinarith
   -- X and the logarithms
-  have hX1 : (1 : ℝ) < X := lt_of_lt_of_le (Real.one_lt_exp.mpr (div_pos two_pos hc0)) hXexp
+  have hX1 : (1 : ℝ) < X := lt_of_lt_of_le (Real.one_lt_exp_iff.mpr (div_pos two_pos hc0)) hXexp
   have hX0 : (0 : ℝ) < X := by linarith
   have h2X : ((2 * X : ℕ) : ℝ) = 2 * (X : ℝ) := by push_cast; ring
   set L := Real.log ((2 * X : ℕ) : ℝ) with hLdef
