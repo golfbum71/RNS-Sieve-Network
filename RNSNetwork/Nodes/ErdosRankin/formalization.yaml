@@ -30,10 +30,10 @@ conclusions:
   imports: []
   justifications:
   - id: lean-proof
-    kind: lean-draft
+    kind: lean-noncompliant
     solution: RNSSolutions/ErdosRankin.lean
     declaration: RNS.ErdosRankin.best_position_holds
-    note: Draft (2026-12-26), awaiting the GitHub build.
+    note: Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-26). Recorded as noncompliant only because no Comparator receipt exists yet.
   designated: lean-proof
 - id: greedy_sieve
   declaration: RNS.ErdosRankin.greedy_sieve
@@ -46,10 +46,10 @@ conclusions:
   imports: []
   justifications:
   - id: lean-proof
-    kind: lean-draft
+    kind: lean-noncompliant
     solution: RNSSolutions/ErdosRankin.lean
     declaration: RNS.ErdosRankin.greedy_sieve_holds
-    note: Draft (2026-12-26), awaiting the GitHub build.
+    note: Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-26). Recorded as noncompliant only because no Comparator receipt exists yet.
   designated: lean-proof
 - id: survivor_structure
   declaration: RNS.ErdosRankin.survivor_structure
@@ -62,10 +62,10 @@ conclusions:
   imports: []
   justifications:
   - id: lean-proof
-    kind: lean-draft
+    kind: lean-noncompliant
     solution: RNSSolutions/ErdosRankin.lean
     declaration: RNS.ErdosRankin.survivor_structure_holds
-    note: Draft (2026-12-26), awaiting the GitHub build.
+    note: Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-26). Recorded as noncompliant only because no Comparator receipt exists yet.
   designated: lean-proof
 - id: cover_leftovers
   declaration: RNS.ErdosRankin.cover_leftovers
@@ -76,10 +76,10 @@ conclusions:
   imports: []
   justifications:
   - id: lean-proof
-    kind: lean-draft
+    kind: lean-noncompliant
     solution: RNSSolutions/ErdosRankin.lean
     declaration: RNS.ErdosRankin.cover_leftovers_holds
-    note: Draft (2026-12-26), awaiting the GitHub build.
+    note: Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-26). Recorded as noncompliant only because no Comparator receipt exists yet.
   designated: lean-proof
 - id: erdos_rankin_cover
   declaration: RNS.ErdosRankin.erdos_rankin_cover
@@ -92,10 +92,10 @@ conclusions:
   imports: []
   justifications:
   - id: lean-proof
-    kind: lean-draft
+    kind: lean-noncompliant
     solution: RNSSolutions/ErdosRankin.lean
     declaration: RNS.ErdosRankin.erdos_rankin_cover_holds
-    note: Draft (2026-12-26), awaiting the GitHub build. Uses the node's other four claims directly.
+    note: Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-26); uses the node's other four claims directly. Recorded as noncompliant only because no Comparator receipt exists yet.
   designated: lean-proof
 planned:
   claims:
@@ -122,3 +122,5 @@ related:
 history:
   - date: "2026-12-26"
     note: "ErdosRankin stage 1: the wheel part of the construction, with the counts isolated as one inequality (draft)."
+  - date: "2026-12-26"
+    note: "Stage 1 built clean on the first GitHub build (standard axioms)."

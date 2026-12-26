@@ -17,7 +17,8 @@ import Mathlib.Tactic.Push
 /-!
 # Proofs for ErdosRankin
 
-Draft (2026-12-26).
+Built clean by `lake build RNSSolutions` on 2026-12-26; `#print axioms` shows only
+the standard three.
 
 Imports claims only. All five claims are proved outright (no hypotheses):
 `erdos_rankin_cover` uses the other four directly, so it needs no line in

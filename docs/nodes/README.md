@@ -147,5 +147,6 @@
 | 145 | [`BrunSieveTauCeti`](BrunSieveTauCeti.md) | Brun's combinatorial sieve brackets (Tau Ceti) | outside source: proved in Lean in another project |
 | 146 | [`BrunTitchmarshTauCeti`](BrunTitchmarshTauCeti.md) | Brun-Titchmarsh in progressions (Tau Ceti) | outside source: proved in Lean in another project |
 | 147 | [`MertensTauCeti`](MertensTauCeti.md) | Mertens' third theorem, uniform (Tau Ceti) | outside source: proved in Lean in another project |
+| 148 | [`ErdosRankin`](ErdosRankin.md) | blocking a long run with one position per wheel (Erdős-Rankin, stage 1) | proved in Lean |
 
 See [`GRAPH.md`](../../GRAPH.md) for the diagrams.
