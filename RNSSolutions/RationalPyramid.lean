@@ -16,7 +16,7 @@ import RNSNetwork.Nodes.RationalPyramid.Conclusions
 
 Imports claims only; this node rests on no other node.
 
-The rooms, pairs and pyramid claims are short case checks. The trails turn on
+The pairs and pyramid claims are short case checks. The trails turn on
 one invariant (`Straddles`): the number always lies strictly between its two
 neighbors, whose cross products differ by exactly 1. Once the right neighbor is
 no longer 1/0, that puts the number within one part in the bottom of the
@@ -24,35 +24,6 @@ fraction being stood on, and the bottoms grow without end (`bottom_grows`).
 -/
 
 namespace RNS.RationalPyramid
-
-/-! ## Rooms -/
-
-/-- The claim `two_per_room`. -/
-theorem two_per_room_holds : two_per_room := by
-  constructor
-  -- Every guest is a column number from 5 up.
-  · intro room
-    unfold column_guest col_minus col_plus
-    split_ifs <;> omega
-  -- Every column number has a room, read off from its turn count, and only one.
-  · intro m hm hcol
-    rcases hcol with h | h
-    -- The 6n - 1 column goes to the even rooms.
-    · refine ⟨2 * (m / 6), ?_, ?_⟩
-      · change column_guest (2 * (m / 6)) = m
-        unfold column_guest col_minus col_plus
-        split_ifs <;> omega
-      · intro room hroom
-        unfold column_guest col_minus col_plus at hroom
-        split_ifs at hroom <;> omega
-    -- The 6n + 1 column goes to the odd rooms.
-    · refine ⟨2 * (m / 6 - 1) + 1, ?_, ?_⟩
-      · change column_guest (2 * (m / 6 - 1) + 1) = m
-        unfold column_guest col_minus col_plus
-        split_ifs <;> omega
-      · intro room hroom
-        unfold column_guest col_minus col_plus at hroom
-        split_ifs at hroom <;> omega
 
 /-! ## Pairs -/
 
@@ -393,7 +364,6 @@ theorem trail_is_unique_holds : trail_is_unique := by
 
 end RNS.RationalPyramid
 
-#print axioms RNS.RationalPyramid.two_per_room_holds
 #print axioms RNS.RationalPyramid.pairs_fill_holds
 #print axioms RNS.RationalPyramid.room_has_one_start_holds
 #print axioms RNS.RationalPyramid.start_and_multiple_holds

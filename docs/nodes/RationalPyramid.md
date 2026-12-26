@@ -14,42 +14,6 @@ $`T_n(x)`$ is the **trail** of $`x`$: the fraction reached after $`n`$ steps in 
 
 ## Claims
 
-<a id="two_per_room"></a>
-### `two_per_room`
-
-The two numbers 6n − 1 and 6n + 1 that share a room can be spread out to one per room, with nobody left over and nobody in two rooms.
-
-The list 5, 7, 11, 13, ... puts every 6n - 1 and 6n + 1 number from 5 up in exactly one room, one per room.
-
-**In mathematical notation:**
-
-With $`g(r) = 6\lfloor r/2\rfloor + 5`$ for even $`r`$ and $`g(r) = 6\lfloor r/2\rfloor + 7`$ for odd $`r`$:
-
-
-```math
-\begin{aligned} & g(r) \ge 5 \text{ and } g(r) \equiv \pm 1 \pmod 6 \text{ for every } r \ge 0, \\ & \text{and every } m \ge 5 \text{ with } m \equiv \pm 1 \pmod 6 \\ &\quad \text{is } g(r) \text{ for exactly one } r \end{aligned}
-```
-
-```lean
-/-- In plain words: The two numbers 6n − 1 and 6n + 1 that share a room can be spread out to one per
-room, with nobody left over and nobody in two rooms.
-
-**Two per room is one per room.** Every number from 5 up in the 6n-1 or 6n+1
-column is the guest of exactly one room, and every guest is such a number. -/
-def two_per_room : Prop :=
-  (∀ room : Nat, 5 ≤ column_guest room ∧
-    (column_guest room % 6 = 5 ∨ column_guest room % 6 = 1)) ∧
-  ∀ m : Nat, 5 ≤ m → (m % 6 = 5 ∨ m % 6 = 1) → ∃! room : Nat, column_guest room = m
-```
-
-**Terms used:**
-
-- `column_guest` (this node) — The one-guest-per-room list of the two columns: even rooms take the 6n-1 column and odd rooms the 6n+1 column, giving 5, 7, 11, 13, 17, 19, ...
-
-**Rests on:** no other node (Mathlib and the Vocabulary only)
-
-**Proof:** `RNS.RationalPyramid.two_per_room_holds` in [`RNSSolutions/RationalPyramid.lean`](../../RNSSolutions/RationalPyramid.lean)
-
 <a id="pairs_fill"></a>
 ### `pairs_fill`
 
@@ -291,7 +255,7 @@ def trail_is_unique : Prop :=
 
 ## Explanation
 
-Sizes of infinity by filling rooms with none left over. The 6n - 1 and 6n + 1 numbers that share a room spread out to one per room. The reals from 0 up to any positive start pair off two to a room by adding to the start, and no room belongs to two starts. In the pyramid of all fractions every spot is one start (the fraction in lowest terms) and one multiple; the repeats of each start never end though their set of values has one member. The pyramid fits on one path and the reals do not, yet each positive irrational has its own endless trail of fractions in the Stern-Brocot tree. The mathematics is classical (Cantor; Stern; Brocot; lowest terms). The arrangement, reading the pairs and the pyramid by their starts, and closing the pairing by giving 0 and the half one room are Geoffrey Fischer's; the tree and the Lean were supplied by Claude in a discussion with him on 2026-12-26. Only two_per_room is about the wheels' columns; nothing here is a statement about primes.
+Sizes of infinity by filling rooms with none left over. The reals from 0 up to any positive start pair off two to a room by adding to the start, and no room belongs to two starts. In the pyramid of all fractions every spot is one start (the fraction in lowest terms) and one multiple; the repeats of each start never end though their set of values has one member. The pyramid fits on one path and the reals do not, yet each positive irrational has its own endless trail of fractions in the Stern-Brocot tree. The mathematics is classical (Cantor; Stern; Brocot; lowest terms). The arrangement, reading the pairs and the pyramid by their starts, and closing the pairing by giving 0 and the half one room are Geoffrey Fischer's; the tree and the Lean were supplied by Claude in a discussion with him on 2026-12-26. It stands alone: it uses no wheels and no other node, and nothing here is a statement about primes.
 
 **Key step:** straddles_walk and trail_close: the walk's two neighbors always enclose the number and their cross products differ by exactly 1, which, once the right neighbor is no longer 1/0, puts the number within one part in the bottom of the fraction being stood on.
 
@@ -304,19 +268,13 @@ Published work this node rests on or relates to; each entry says how.
 - [Stern-Brocot tree (Wikipedia)](https://en.wikipedia.org/wiki/Stern%E2%80%93Brocot_tree) — the tree and its walk, the cross-product rule and the closing in on a real number, proved here as trail_closes_in and trail_is_unique
 - [Hilbert's paradox of the Grand Hotel (Wikipedia)](https://en.wikipedia.org/wiki/Hilbert%27s_paradox_of_the_Grand_Hotel) — the picture of rooms and guests
 
-## Related nodes
-
-Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
-
-- [`ColumnStructure`](ColumnStructure.md) — the same two columns, whose numbers two_per_room lists one per room
-- [`Wheel6`](Wheel6.md) — every prime above 3 is one of the guests listed by two_per_room
-
 ## History
 
 How this node was found and built, including changes of approach that the final proof does not show.
 
 - 2026-12-26: Written from a discussion of sizes of infinity: hotel rooms, pairs adding to 1, and the pyramid of fractions. The first pairing left the half alone; Geoffrey Fischer closed it by leaving out the start and pairing the half with 0.
 - 2026-12-26: Built clean on the first compile (standard axioms). An independent review then narrowed the wording to positive irrationals and to steps after the right neighbor leaves 1/0; no Lean statement changed.
+- 2026-12-26: Removed the claim two_per_room (listing the 6n - 1 and 6n + 1 numbers one per room): no other claim used it, and it suggested a link to primes that is not there.
 
 ## Files
 

@@ -11,8 +11,7 @@ node:
   group: foundations
   title: "rooms, pairs, the pyramid of fractions, and the trails to the reals"
   description: >-
-    Sizes of infinity by filling rooms with none left over. The 6n - 1 and 6n + 1
-    numbers that share a room spread out to one per room. The reals from 0 up to any
+    Sizes of infinity by filling rooms with none left over. The reals from 0 up to any
     positive start pair off two to a room by adding to the start, and no room belongs
     to two starts. In the pyramid of all fractions every spot is one start (the
     fraction in lowest terms) and one multiple; the repeats of each start never end
@@ -22,8 +21,8 @@ node:
     lowest terms). The arrangement, reading the pairs and the pyramid by their
     starts, and closing the pairing by giving 0 and the half one room are Geoffrey
     Fischer's; the tree and the Lean were supplied by Claude in a discussion with him
-    on 2026-12-26. Only two_per_room is about the wheels' columns; nothing here is a
-    statement about primes.
+    on 2026-12-26. It stands alone: it uses no wheels and no
+    other node, and nothing here is a statement about primes.
   key_step: "straddles_walk and trail_close: the walk's two neighbors always enclose the number and their cross products differ by exactly 1, which, once the right neighbor is no longer 1/0, puts the number within one part in the bottom of the fraction being stood on."
   notation: |
     $P_s(x)$ is the **partner** of $x$ under the start $s$: $P_s(0) = s/2$, $P_s(s/2) = 0$, and otherwise $P_s(x) = s - x$.
@@ -31,23 +30,6 @@ node:
     $T_n(x)$ is the **trail** of $x$: the fraction reached after $n$ steps in the Stern-Brocot tree from $1/1$, going left when $x$ is smaller than the fraction stood on and right otherwise.
 
 conclusions:
-  - id: two_per_room
-    declaration: RNS.RationalPyramid.two_per_room
-    summary: "The list 5, 7, 11, 13, ... puts every 6n - 1 and 6n + 1 number from 5 up in exactly one room, one per room."
-    plain: "The two numbers 6n − 1 and 6n + 1 that share a room can be spread out to one per room, with nobody left over and nobody in two rooms."
-    math: |
-      With $g(r) = 6\lfloor r/2\rfloor + 5$ for even $r$ and $g(r) = 6\lfloor r/2\rfloor + 7$ for odd $r$:
-
-      $$\begin{aligned} & g(r) \ge 5 \text{ and } g(r) \equiv \pm 1 \pmod 6 \text{ for every } r \ge 0, \\ & \text{and every } m \ge 5 \text{ with } m \equiv \pm 1 \pmod 6 \\ &\quad \text{is } g(r) \text{ for exactly one } r \end{aligned}$$
-    imports: []
-    imports_status: none
-    justifications:
-      - id: lean-proof
-        kind: lean-noncompliant
-        solution: RNSSolutions/RationalPyramid.lean
-        declaration: RNS.RationalPyramid.two_per_room_holds
-        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-26). Recorded as noncompliant only because no Comparator receipt exists yet."
-    designated: lean-proof
   - id: pairs_fill
     declaration: RNS.RationalPyramid.pairs_fill
     summary: "For any positive start, sending a number to its partner pairs off the reals from 0 up to the start two to a room, adding to the start except for 0 with the half."
@@ -179,14 +161,10 @@ sources:
   - title: "Hilbert's paradox of the Grand Hotel (Wikipedia)"
     url: "https://en.wikipedia.org/wiki/Hilbert%27s_paradox_of_the_Grand_Hotel"
     relationship: "the picture of rooms and guests"
-related:
-  - node: ColumnStructure
-    note: "the same two columns, whose numbers two_per_room lists one per room"
-  - node: Wheel6
-    note: "every prime above 3 is one of the guests listed by two_per_room"
-
 history:
   - date: "2026-12-26"
     note: "Written from a discussion of sizes of infinity: hotel rooms, pairs adding to 1, and the pyramid of fractions. The first pairing left the half alone; Geoffrey Fischer closed it by leaving out the start and pairing the half with 0."
   - date: "2026-12-26"
     note: "Built clean on the first compile (standard axioms). An independent review then narrowed the wording to positive irrationals and to steps after the right neighbor leaves 1/0; no Lean statement changed."
+  - date: "2026-12-26"
+    note: "Removed the claim two_per_room (listing the 6n - 1 and 6n + 1 numbers one per room): no other claim used it, and it suggested a link to primes that is not there."

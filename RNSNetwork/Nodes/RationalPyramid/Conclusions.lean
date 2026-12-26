@@ -11,8 +11,7 @@ import RNSNetwork.Vocabulary
 /-!
 # RationalPyramid — rooms, pairs, the pyramid of fractions, and the trails to the reals
 
-Sizes of infinity by filling rooms with none left over. The two columns fill
-whole-numbered rooms (`two_per_room`). The real numbers from 0 up to a start
+Sizes of infinity by filling rooms with none left over. The real numbers from 0 up to a start
 pair off two to a room by adding to that start, with 0 and the lonely half
 sharing the last room (`pairs_fill`), and no room belongs to two starts
 (`room_has_one_start`). In the pyramid of all fractions every spot is one
@@ -32,22 +31,6 @@ Proof: `RNSSolutions/RationalPyramid.lean`. Metadata: `formalization.yaml`.
 -/
 
 namespace RNS.RationalPyramid
-
-/-- The one-guest-per-room list of the two columns: even rooms take the 6n-1
-column and odd rooms the 6n+1 column, giving 5, 7, 11, 13, 17, 19, ... from
-room 0 on. -/
-def column_guest (room : Nat) : Nat :=
-  if room % 2 = 0 then col_minus (room / 2) else col_plus (room / 2 + 1)
-
-/-- In plain words: The two numbers 6n − 1 and 6n + 1 that share a room can be spread out to one per
-room, with nobody left over and nobody in two rooms.
-
-**Two per room is one per room.** Every number from 5 up in the 6n-1 or 6n+1
-column is the guest of exactly one room, and every guest is such a number. -/
-def two_per_room : Prop :=
-  (∀ room : Nat, 5 ≤ column_guest room ∧
-    (column_guest room % 6 = 5 ∨ column_guest room % 6 = 1)) ∧
-  ∀ m : Nat, 5 ≤ m → (m % 6 = 5 ∨ m % 6 = 1) → ∃! room : Nat, column_guest room = m
 
 open Classical in
 /-- The room-mate of a number under a start: the number that adds with it to
