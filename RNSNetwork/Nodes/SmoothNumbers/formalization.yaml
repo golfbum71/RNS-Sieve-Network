@@ -69,6 +69,9 @@ conclusions:
     note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-08). Recorded as noncompliant only because no Comparator receipt exists yet."
   designated: lean-proof
 sources:
+- title: Tau Ceti, SmoothNumbers/Rankin.lean, Nat.smoothNumbersUpTo_card_le_rpow_mul_prod (tag main-2026-12-25)
+  url: https://github.com/TauCetiProject/TauCeti/blob/main-2026-12-25/TauCeti/NumberTheory/SmoothNumbers/Rankin.lean
+  relationship: "the special case of Rankin's bound (rankin_upper) for all the primes below k, proved in Lean; this node's version holds for any finite set of prime wheels, and its lower bound has no Tau Ceti counterpart"
 - title: K. Ford, Sieve Methods Lecture Notes, Spring 2023
   url: https://mail.ford126.web.illinois.edu/sieve2023.pdf
   relationship: Chapter 5, Theorem 5.1 (upper bound (5.4)) and its lower-bound argument

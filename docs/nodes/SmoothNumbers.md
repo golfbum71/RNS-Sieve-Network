@@ -134,6 +134,7 @@ The numbers up to x whose prime factors are all wheels up to y. Rankin's bound: 
 
 Published work this node rests on or relates to; each entry says how.
 
+- [Tau Ceti, SmoothNumbers/Rankin.lean, Nat.smoothNumbersUpTo_card_le_rpow_mul_prod (tag main-2026-12-25)](https://github.com/TauCetiProject/TauCeti/blob/main-2026-12-25/TauCeti/NumberTheory/SmoothNumbers/Rankin.lean) — the special case of Rankin's bound (rankin_upper) for all the primes below k, proved in Lean; this node's version holds for any finite set of prime wheels, and its lower bound has no Tau Ceti counterpart
 - [K. Ford, Sieve Methods Lecture Notes, Spring 2023](https://mail.ford126.web.illinois.edu/sieve2023.pdf) — Chapter 5, Theorem 5.1 (upper bound (5.4)) and its lower-bound argument
 
 ## Related nodes

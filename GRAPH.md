@@ -3250,6 +3250,7 @@ Nodes that apply the RNS to published work: proven results, cited theorems, or s
   - [P. T. Bateman and R. A. Horn, A heuristic asymptotic formula concerning the distribution of prime numbers, Math. Comp. 16 (1962), 363-367](https://www.ams.org/journals/mcom/1962-16-079/S0025-5718-1962-0148632-7/home.html) — states the conjecture
   - [K. Ford, Sieve Methods Lecture Notes, Spring 2023](https://mail.ford126.web.illinois.edu/sieve2023.pdf) — Conjecture 1.1 and Theorem 3.5
 - [`SmoothNumbers`](docs/nodes/SmoothNumbers.md)
+  - [Tau Ceti, SmoothNumbers/Rankin.lean, Nat.smoothNumbersUpTo_card_le_rpow_mul_prod (tag main-2026-12-25)](https://github.com/TauCetiProject/TauCeti/blob/main-2026-12-25/TauCeti/NumberTheory/SmoothNumbers/Rankin.lean) — the special case of Rankin's bound (rankin_upper) for all the primes below k, proved in Lean; this node's version holds for any finite set of prime wheels, and its lower bound has no Tau Ceti counterpart
   - [K. Ford, Sieve Methods Lecture Notes, Spring 2023](https://mail.ford126.web.illinois.edu/sieve2023.pdf) — Chapter 5, Theorem 5.1 (upper bound (5.4)) and its lower-bound argument
 - [`RandomRotation`](docs/nodes/RandomRotation.md)
   - [K. Ford, Sieve Methods Lecture Notes, Spring 2023](https://mail.ford126.web.illinois.edu/sieve2023.pdf) — Lemma 8.4
@@ -3281,6 +3282,7 @@ Nodes that apply the RNS to published work: proven results, cited theorems, or s
 - [`ChenWeights`](docs/nodes/ChenWeights.md)
   - [T. Tao, 254A Supplement 5: The linear sieve and Chen's theorem](https://terrytao.wordpress.com/2015/01/29/254a-supplement-5-the-linear-sieve-and-chens-theorem-optional/) — Lemma 11
 - [`SelbergBound`](docs/nodes/SelbergBound.md)
+  - [Tau Ceti, SelbergSieve/UpperBound.lean, siftedSum_le_totalMass_div_diagonalMass_add_sum_three_pow (tag main-2026-12-25)](https://github.com/TauCetiProject/TauCeti/blob/main-2026-12-25/TauCeti/NumberTheory/SelbergSieve/UpperBound.lean) — an independent Lean proof of the same bound, built on Mathlib's BoundingSieve: its remainder runs over divisors below z squared (strict), where this node's runs over divisors up to the level y, so its z squared plays the role of y here
   - [PrimeNumberTheoremAnd, Mathlib/NumberTheory/Sieve/Selberg.lean (A. Mellendijk), selberg_bound_simple](https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/blob/127b50e33f6033e2147921167a117af96d9ba4ea/PrimeNumberTheoremAnd/Mathlib/NumberTheory/Sieve/Selberg.lean) — the Lean proof, ported here (with AuxResults.lean and Basic.lean) with only imports and one namespace name changed
   - [K. Ford, Sieve Methods Lecture Notes, Spring 2023](https://mail.ford126.web.illinois.edu/sieve2023.pdf) — Theorem 4.1, Selberg's sieve
   - [D. R. Heath-Brown, Lectures on sieves (Bonn 2002), arXiv:math/0209360](https://arxiv.org/abs/math/0209360) — §2, the Fundamental Theorem for Selberg's sieve and its proof, pp. 11–12 of arXiv v1 — the treatment Mellendijk's formalization follows
