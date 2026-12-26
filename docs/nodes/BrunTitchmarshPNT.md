@@ -58,6 +58,12 @@ Published work this node rests on or relates to; each entry says how.
 - [PrimeNumberTheoremAnd, BrunTitchmarsh (primesBetween_le)](https://math-inc.github.io/strongpnt/docs/PrimeNumberTheoremAnd/BrunTitchmarsh.html) — the Lean proof
 - [K. Ford, Sieve Methods Lecture Notes, Spring 2023](https://mail.ford126.web.illinois.edu/sieve2023.pdf) — Theorem 2.7
 
+## Related nodes
+
+Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
+
+- [`BrunTitchmarshTauCeti`](BrunTitchmarshTauCeti.md) — Tau Ceti proves the progression form (prime_count_ap_le): any cycle length k and position a, with a constant only shown to exist
+
 ## History
 
 How this node was found and built, including changes of approach that the final proof does not show.

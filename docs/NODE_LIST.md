@@ -1684,3 +1684,10 @@ Tau Ceti proves Brun's combinatorial sieve inequalities: truncate inclusion-excl
 - Lean (outside claims): `brun_upper`, `brun_lower`, `brun_support`; word for word from Tau Ceti at tag main-2026-12-25
 - Rests on: Mathlib only (related: `BrunPureSieve`, `BrunTruncation`, `FundamentalLemma`)
 - Status: Outside source, proved in Lean in Tau Ceti (no sorry, no axiom by text search); taken as named hypotheses.
+
+### 146. `BrunTitchmarshTauCeti` — Brun-Titchmarsh in progressions (Tau Ceti)
+Tau Ceti proves the Brun-Titchmarsh bound for primes in arithmetic progressions: there is one constant C such that for every cycle length k, every position a on that cycle and every x above k, the primes up to x at position a number at most C x divided by the totient of k times log(x/k). The position need not be coprime to k. With k = 6 it bounds each column 6n - 1 and 6n + 1. The constant is shown only to exist. The definition and statement are copied here word for word as a named hypothesis.
+- Sources: [Tau Ceti, SelbergSieve/BrunTitchmarsh.lean](https://github.com/TauCetiProject/TauCeti/blob/main-2026-12-25/TauCeti/NumberTheory/SelbergSieve/BrunTitchmarsh.lean); [Tau Ceti, Chebyshev/ResidueClass.lean](https://github.com/TauCetiProject/TauCeti/blob/main-2026-12-25/TauCeti/NumberTheory/Chebyshev/ResidueClass.lean); [Brun-Titchmarsh theorem](https://en.wikipedia.org/wiki/Brun%E2%80%93Titchmarsh_theorem)
+- Lean (outside claims): `prime_count_ap_le`; word for word from Tau Ceti at tag main-2026-12-25
+- Rests on: Mathlib only (related: `BrunTitchmarshPNT`, `RailBrunTitchmarsh`)
+- Status: Outside source, proved in Lean in Tau Ceti (no sorry, no axiom by text search); taken as named hypotheses.

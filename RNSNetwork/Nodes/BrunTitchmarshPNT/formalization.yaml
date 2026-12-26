@@ -29,6 +29,9 @@ conclusions:
     locator: "BrunTitchmarsh.primesBetween_le"
     note: "Statement and the definition primesBetween copied word for word, with the section variables 0 < x and 0 < y written out. Checked 2026-11-09 by text search that BrunTitchmarsh.lean and its non-Mathlib imports (Mathlib/NumberTheory/Sieve/*, Mathlib/Analysis/Asymptotics/Asymptotics.lean in PNT+) contain no sorry and no axiom at that commit; not rebuilt here (toolchain differs), so #print axioms has not been run on it from this repository."
   designated: outside-lean
+related:
+- node: BrunTitchmarshTauCeti
+  note: "Tau Ceti proves the progression form (prime_count_ap_le): any cycle length k and position a, with a constant only shown to exist"
 sources:
 - title: PrimeNumberTheoremAnd, BrunTitchmarsh (primesBetween_le)
   url: https://math-inc.github.io/strongpnt/docs/PrimeNumberTheoremAnd/BrunTitchmarsh.html

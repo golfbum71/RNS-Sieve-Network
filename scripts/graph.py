@@ -295,7 +295,7 @@ GROUPS = [
         "BrunTheorem", "BrunTwinSum", "BrunSharp", "BrunHooley", "PatternUpperBound",
         "PatternReciprocals", "BuchstabIdentity", "FundamentalLemma", "LowerBoundSieve", "PetiteSieve",
         "SelbergBound", "SelbergTwinRails", "ParityBarrier", "BrunTitchmarshPNT", "RailBrunTitchmarsh",
-        "SieveDataLimits", "LargerSieve", "ArithmeticLargeSieve", "ChenWeights", "PrimePairsTauCeti", "BrunSieveTauCeti"]),
+        "SieveDataLimits", "LargerSieve", "ArithmeticLargeSieve", "ChenWeights", "PrimePairsTauCeti", "BrunSieveTauCeti", "BrunTitchmarshTauCeti"]),
     ("distribution", "Primes in the columns of large cycles: level of distribution and Elliott-Halberstam", [
         "ProgressionPNT", "DenseDivisibility", "LevelOfDistribution", "SmoothLevel"]),
     ("lonely", "The Lonely Runner: pile-ups, shifts and residue sieves", [

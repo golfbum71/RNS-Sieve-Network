@@ -145,5 +145,6 @@
 | 143 | [`AdmissibleTuplesTauCeti`](AdmissibleTuplesTauCeti.md) | admissible patterns and the W-trick (Tau Ceti) | outside source: proved in Lean in another project |
 | 144 | [`PrimePairsTauCeti`](PrimePairsTauCeti.md) | prime pairs at any shift, uniformly (Tau Ceti) | outside source: proved in Lean in another project |
 | 145 | [`BrunSieveTauCeti`](BrunSieveTauCeti.md) | Brun's combinatorial sieve brackets (Tau Ceti) | outside source: proved in Lean in another project |
+| 146 | [`BrunTitchmarshTauCeti`](BrunTitchmarshTauCeti.md) | Brun-Titchmarsh in progressions (Tau Ceti) | outside source: proved in Lean in another project |
 
 See [`GRAPH.md`](../../GRAPH.md) for the diagrams.
