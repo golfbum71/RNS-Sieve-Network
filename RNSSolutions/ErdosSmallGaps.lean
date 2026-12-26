@@ -12,6 +12,7 @@ import Mathlib.Data.Finset.Max
 import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Analysis.Complex.ExponentialBounds          -- `Real.log_two_lt_d9`
 import Mathlib.Analysis.Asymptotics.Defs
 import Mathlib.Topology.Order.OrderClosed
 import Mathlib.Tactic.Ring
@@ -381,7 +382,7 @@ theorem no_small_gaps_false (hsel : selberg_gap_bound) {C : ℝ} (hC0 : 0 < C)
       rw [this, Nat.cast_zero]; linarith
   have hband := band_sum_le hC t ht0 H ⌊g1⌋₊ hHsub
   have hfl : (⌊g1⌋₊ : ℝ) ≤ g1 := Nat.floor_le hg1nn
-  have hΣ : ∑ h ∈ H, pair_factor h ≤ (C + 5 / 2) * t * L := by
+  have hSig : ∑ h ∈ H, pair_factor h ≤ (C + 5 / 2) * t * L := by
     have h1 : t / 2 * (C * ⌊g1⌋₊) ≤ t * C * L := by
       have : t / 2 * C * ⌊g1⌋₊ ≤ t / 2 * C * (2 * L) :=
         mul_le_mul_of_nonneg_left (hfl.trans hg1le)
@@ -398,7 +399,7 @@ theorem no_small_gaps_false (hsel : selberg_gap_bound) {C : ℝ} (hC0 : 0 < C)
   -- |S| · L ≤ 80000 (C + 5/2) t X
   have hSL : ((P.filter (near_next g1)).card : ℝ) * L ≤ 80000 * ((C + 5 / 2) * t) * X := by
     have h1 : ((P.filter (near_next g1)).card : ℝ) ≤ 80000 * X / L ^ 2 * ((C + 5 / 2) * t * L) := by
-      have := mul_le_mul_of_nonneg_left hΣ (by positivity : (0 : ℝ) ≤ 80000 * X / L ^ 2)
+      have := mul_le_mul_of_nonneg_left hSig (by positivity : (0 : ℝ) ≤ 80000 * X / L ^ 2)
       linarith [hScard, hpairs]
     have hLne : L ≠ 0 := hL0.ne'
     have e : 80000 * X / L ^ 2 * ((C + 5 / 2) * t * L) * L = 80000 * ((C + 5 / 2) * t) * X := by
