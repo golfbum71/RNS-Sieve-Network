@@ -153,11 +153,6 @@ def start_and_multiple : Prop :=
       top = t.2.2 * t.1 ∧ bottom = t.2.2 * t.2.1
 ```
 
-**Terms used:**
-
-- `top` (this node) — The nearest fractions on each side while walking the Stern-Brocot tree, each kept as a top and a bottom.
-- `bottom` (this node) — Bottom of the fraction being stood on: the two neighbors' bottoms added.
-
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.RationalPyramid.start_and_multiple_holds` in [`RNSSolutions/RationalPyramid.lean`](../../RNSSolutions/RationalPyramid.lean)
@@ -193,8 +188,6 @@ def endless_skips : Prop :=
 
 **Terms used:**
 
-- `top` (this node) — The nearest fractions on each side while walking the Stern-Brocot tree, each kept as a top and a bottom.
-- `bottom` (this node) — Bottom of the fraction being stood on: the two neighbors' bottoms added.
 - `line_of_spots` (this node) — The spots of the pyramid holding a multiple of one fraction, such as 1/2, 2/4, 3/6, ...
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
@@ -223,12 +216,6 @@ def pyramid_listed : Prop :=
   (∃ path : Nat → Nat × Nat, ∀ top bottom : Nat, ∃ step : Nat, path step = (top, bottom)) ∧
   ∀ rooms : Nat → ℝ, ∃ x ∈ Set.Ioo (0 : ℝ) 1, ∀ n : Nat, rooms n ≠ x
 ```
-
-**Terms used:**
-
-- `top` (this node) — The nearest fractions on each side while walking the Stern-Brocot tree, each kept as a top and a bottom.
-- `bottom` (this node) — Bottom of the fraction being stood on: the two neighbors' bottoms added.
-- `step` (this node) — One step down the tree.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 

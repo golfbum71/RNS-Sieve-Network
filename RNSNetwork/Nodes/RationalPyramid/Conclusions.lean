@@ -125,32 +125,32 @@ structure Neighbors where
   right_bottom : Nat
 
 /-- Top of the fraction being stood on: the two neighbors' tops added. -/
-def Neighbors.top (s : Neighbors) : Nat := s.left_top + s.right_top
+def Neighbors.standing_top (s : Neighbors) : Nat := s.left_top + s.right_top
 
 /-- Bottom of the fraction being stood on: the two neighbors' bottoms added. -/
-def Neighbors.bottom (s : Neighbors) : Nat := s.left_bottom + s.right_bottom
+def Neighbors.standing_bottom (s : Neighbors) : Nat := s.left_bottom + s.right_bottom
 
 open Classical in
 /-- One step down the tree. Going left, the fraction being stood on becomes the
 right neighbor; going right, it becomes the left neighbor. -/
-noncomputable def Neighbors.step (s : Neighbors) (go_left : Prop) : Neighbors :=
-  if go_left then ⟨s.left_top, s.left_bottom, s.top, s.bottom⟩
-  else ⟨s.top, s.bottom, s.right_top, s.right_bottom⟩
+noncomputable def Neighbors.take_turn (s : Neighbors) (go_left : Prop) : Neighbors :=
+  if go_left then ⟨s.left_top, s.left_bottom, s.standing_top, s.standing_bottom⟩
+  else ⟨s.standing_top, s.standing_bottom, s.right_top, s.right_bottom⟩
 
 /-- The walk toward a real number: start between 0/1 and 1/0, standing on 1/1,
 and at each step go left when the number is smaller than the fraction being
 stood on. (The comparison is multiplied out by the bottom.) -/
 noncomputable def walk (x : ℝ) : Nat → Neighbors
   | 0 => ⟨0, 1, 1, 0⟩
-  | n + 1 => (walk x n).step (x * ((walk x n).bottom : ℝ) < ((walk x n).top : ℝ))
+  | n + 1 => (walk x n).take_turn (x * ((walk x n).standing_bottom : ℝ) < ((walk x n).standing_top : ℝ))
 
 /-- The number turns left at a step of its walk. -/
 def turns_left (x : ℝ) (n : Nat) : Prop :=
-  x * ((walk x n).bottom : ℝ) < ((walk x n).top : ℝ)
+  x * ((walk x n).standing_bottom : ℝ) < ((walk x n).standing_top : ℝ)
 
 /-- The fraction the walk stands on after a number of steps. -/
 noncomputable def trail (x : ℝ) (n : Nat) : ℚ :=
-  ((walk x n).top : ℚ) / ((walk x n).bottom : ℚ)
+  ((walk x n).standing_top : ℚ) / ((walk x n).standing_bottom : ℚ)
 
 /-- In plain words: For any positive irrational number, the fractions on its trail get as close to
 it as you like and stay that close.

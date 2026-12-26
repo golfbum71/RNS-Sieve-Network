@@ -38,10 +38,6 @@ def traversal_stride : Prop :=
     (base + (j + 1) * step) % p = ((base + j * step) % p + step % p) % p
 ```
 
-**Terms used:**
-
-- `step` ([`RationalPyramid`](RationalPyramid.md)) — One step down the tree.
-
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.TraversalOrder.traversal_stride_holds` in [`RNSSolutions/TraversalOrder.lean`](../../RNSSolutions/TraversalOrder.lean)
@@ -74,10 +70,6 @@ def traversal_monotone : Prop :=
     base + j * step < base + (j + 1) * step ∧
       (base + (j + 1) * step) - (base + j * step) = step
 ```
-
-**Terms used:**
-
-- `step` ([`RationalPyramid`](RationalPyramid.md)) — One step down the tree.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
@@ -114,10 +106,6 @@ def traversal_covers : Prop :=
     Function.Bijective (fun j : ZMod p => base + step * j)
 ```
 
-**Terms used:**
-
-- `step` ([`RationalPyramid`](RationalPyramid.md)) — One step down the tree.
-
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.TraversalOrder.traversal_covers_holds` in [`RNSSolutions/TraversalOrder.lean`](../../RNSSolutions/TraversalOrder.lean)
@@ -150,10 +138,6 @@ def traversal_winding : Prop :=
   ∀ (p : Nat), p.Prime → ∀ (step : ZMod p), step ≠ 0 →
     ∃ y : ZMod p, step * y = 1
 ```
-
-**Terms used:**
-
-- `step` ([`RationalPyramid`](RationalPyramid.md)) — One step down the tree.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 

@@ -217,13 +217,13 @@ private theorem left_bottom_pos {x : ℝ} {s : Neighbors} (h : Straddles x s) :
   exact absurd hb (not_lt.mpr (Nat.cast_nonneg _))
 
 /-- **Step.** An irrational number is never equal to the fraction being stood on. -/
-private theorem never_lands {x : ℝ} (hx : Irrational x) {s : Neighbors} (hb : 0 < s.bottom) :
-    (s.top : ℝ) ≠ x * (s.bottom : ℝ) := by
+private theorem never_lands {x : ℝ} (hx : Irrational x) {s : Neighbors} (hb : 0 < s.standing_bottom) :
+    (s.standing_top : ℝ) ≠ x * (s.standing_bottom : ℝ) := by
   intro he
   apply hx
-  have hb' : (s.bottom : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr hb.ne'
+  have hb' : (s.standing_bottom : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr hb.ne'
   -- Otherwise the number would be that fraction.
-  refine ⟨(s.top : ℚ) / (s.bottom : ℚ), ?_⟩
+  refine ⟨(s.standing_top : ℚ) / (s.standing_bottom : ℚ), ?_⟩
   rw [Rat.cast_div, Rat.cast_natCast, Rat.cast_natCast, div_eq_iff hb']
   exact he
 
@@ -234,19 +234,19 @@ private theorem straddles_walk {x : ℝ} (h0 : 0 < x) (hx : Irrational x) :
   | n + 1 => by
     have ih := straddles_walk h0 hx n
     have hunit := ih.unit
-    change Straddles x ((walk x n).step (turns_left x n))
+    change Straddles x ((walk x n).take_turn (turns_left x n))
     by_cases h : turns_left x n
     -- Going left, the fraction stood on becomes the right neighbor.
-    · rw [Neighbors.step, if_pos h]
+    · rw [Neighbors.take_turn, if_pos h]
       refine ⟨ih.below, h, ?_⟩
-      dsimp only [Neighbors.top, Neighbors.bottom]
+      dsimp only [Neighbors.standing_top, Neighbors.standing_bottom]
       rw [Nat.add_mul, Nat.mul_add]
       omega
     -- Going right, it becomes the left neighbor, and it is never the number itself.
-    · have hbot : 0 < (walk x n).bottom := Nat.add_pos_left (left_bottom_pos ih) _
-      rw [Neighbors.step, if_neg h]
+    · have hbot : 0 < (walk x n).standing_bottom := Nat.add_pos_left (left_bottom_pos ih) _
+      rw [Neighbors.take_turn, if_neg h]
       refine ⟨lt_of_le_of_ne (not_lt.mp h) (never_lands hx hbot), ih.above, ?_⟩
-      dsimp only [Neighbors.top, Neighbors.bottom]
+      dsimp only [Neighbors.standing_top, Neighbors.standing_bottom]
       rw [Nat.add_mul, Nat.mul_add]
       omega
 
@@ -260,18 +260,18 @@ private theorem count_up {x : ℝ} (h0 : 0 < x) (hx : Irrational x) :
     have ih := count_up h0 hx n
     have hs := straddles_walk h0 hx n
     have hpos := left_bottom_pos hs
-    change ((walk x n).step (turns_left x n)).right_bottom = 0 →
-      ((walk x n).step (turns_left x n)).left_top = n + 1 ∧
-      ((walk x n).step (turns_left x n)).left_bottom = 1
+    change ((walk x n).take_turn (turns_left x n)).right_bottom = 0 →
+      ((walk x n).take_turn (turns_left x n)).left_top = n + 1 ∧
+      ((walk x n).take_turn (turns_left x n)).left_bottom = 1
     by_cases h : turns_left x n
     -- A left turn gives the right neighbor a real bottom.
-    · rw [Neighbors.step, if_pos h]
-      dsimp only [Neighbors.top, Neighbors.bottom]
+    · rw [Neighbors.take_turn, if_pos h]
+      dsimp only [Neighbors.standing_top, Neighbors.standing_bottom]
       intro hz
       omega
     -- A right turn adds 1 to the left neighbor's top.
-    · rw [Neighbors.step, if_neg h]
-      dsimp only [Neighbors.top, Neighbors.bottom]
+    · rw [Neighbors.take_turn, if_neg h]
+      dsimp only [Neighbors.standing_top, Neighbors.standing_bottom]
       intro hz
       obtain ⟨h1, h2⟩ := ih hz
       have hu := hs.unit
@@ -291,11 +291,11 @@ private theorem right_bottom_pos {x : ℝ} (h0 : 0 < x) (hx : Irrational x) {n :
 
 /-- **Key.** From then on the bottoms grow by at least 1 at every step. -/
 private theorem bottom_grows {x : ℝ} (h0 : 0 < x) (hx : Irrational x) :
-    ∀ k : Nat, k + 2 ≤ (walk x (⌈x⌉₊ + k)).bottom
+    ∀ k : Nat, k + 2 ≤ (walk x (⌈x⌉₊ + k)).standing_bottom
   | 0 => by
     have h1 := left_bottom_pos (straddles_walk h0 hx (⌈x⌉₊ + 0))
     have h2 := right_bottom_pos h0 hx (n := ⌈x⌉₊ + 0) (Nat.le_ceil x)
-    unfold Neighbors.bottom
+    unfold Neighbors.standing_bottom
     omega
   | k + 1 => by
     have ih := bottom_grows h0 hx k
@@ -304,22 +304,22 @@ private theorem bottom_grows {x : ℝ} (h0 : 0 < x) (hx : Irrational x) :
       le_trans (Nat.le_ceil x) (Nat.cast_le.mpr (Nat.le_add_right _ k))
     have h2 := right_bottom_pos h0 hx hle
     change k + 1 + 2 ≤
-      ((walk x (⌈x⌉₊ + k)).step (turns_left x (⌈x⌉₊ + k))).bottom
-    unfold Neighbors.bottom at ih
+      ((walk x (⌈x⌉₊ + k)).take_turn (turns_left x (⌈x⌉₊ + k))).standing_bottom
+    unfold Neighbors.standing_bottom at ih
     -- Either turn adds one of the two neighbors' bottoms, each at least 1.
     by_cases h : turns_left x (⌈x⌉₊ + k)
-    · rw [Neighbors.step, if_pos h]
-      dsimp only [Neighbors.bottom]
+    · rw [Neighbors.take_turn, if_pos h]
+      dsimp only [Neighbors.standing_bottom]
       omega
-    · rw [Neighbors.step, if_neg h]
-      dsimp only [Neighbors.bottom]
+    · rw [Neighbors.take_turn, if_neg h]
+      dsimp only [Neighbors.standing_bottom]
       omega
 
 /-- **Key.** The number is within one part in the bottom of the fraction being
 stood on. -/
 private theorem trail_close {x : ℝ} {s : Neighbors} (h : Straddles x s)
     (hr : 0 < s.right_bottom) :
-    |x - (s.top : ℝ) / (s.bottom : ℝ)| < 1 / (s.bottom : ℝ) := by
+    |x - (s.standing_top : ℝ) / (s.standing_bottom : ℝ)| < 1 / (s.standing_bottom : ℝ) := by
   have hl : (1 : ℝ) ≤ s.left_bottom := by exact_mod_cast left_bottom_pos h
   have hr' : (1 : ℝ) ≤ s.right_bottom := by exact_mod_cast hr
   have hu : (s.right_top : ℝ) * s.left_bottom = s.left_top * s.right_bottom + 1 := by
@@ -327,15 +327,15 @@ private theorem trail_close {x : ℝ} {s : Neighbors} (h : Straddles x s)
   -- The gaps to the two neighbors, multiplied out by the bottoms, are positive
   have hgl : 0 < x * (s.left_bottom : ℝ) - s.left_top := sub_pos.mpr h.below
   have hgr : 0 < (s.right_top : ℝ) - x * s.right_bottom := sub_pos.mpr h.above
-  have hB : (0 : ℝ) < (s.bottom : ℝ) := by
-    unfold Neighbors.bottom
+  have hB : (0 : ℝ) < (s.standing_bottom : ℝ) := by
+    unfold Neighbors.standing_bottom
     push_cast
     linarith
-  have heq : x - (s.top : ℝ) / (s.bottom : ℝ) =
-      (x * (s.bottom : ℝ) - s.top) / (s.bottom : ℝ) := by
+  have heq : x - (s.standing_top : ℝ) / (s.standing_bottom : ℝ) =
+      (x * (s.standing_bottom : ℝ) - s.standing_top) / (s.standing_bottom : ℝ) := by
     rw [sub_div, mul_div_cancel_right₀ _ hB.ne']
   rw [heq, abs_div, abs_of_pos hB, div_lt_div_iff_of_pos_right hB]
-  unfold Neighbors.top Neighbors.bottom
+  unfold Neighbors.standing_top Neighbors.standing_bottom
   push_cast
   -- and each is below 1, because weighted by the bottoms they add to exactly 1.
   have hl1 : x * (s.left_bottom : ℝ) - s.left_top < 1 := by
@@ -355,10 +355,10 @@ theorem trail_closes_in_holds : trail_closes_in := by
   have hle : x ≤ ((⌈x⌉₊ + k : Nat) : ℝ) :=
     le_trans (Nat.le_ceil x) (Nat.cast_le.mpr (Nat.le_add_right _ k))
   have hclose := trail_close (straddles_walk h0 hx _) (right_bottom_pos h0 hx hle)
-  have hgrow : K + 1 ≤ (walk x (⌈x⌉₊ + k)).bottom := by
+  have hgrow : K + 1 ≤ (walk x (⌈x⌉₊ + k)).standing_bottom := by
     have := bottom_grows h0 hx k
     omega
-  have hgrow' : (K : ℝ) + 1 ≤ ((walk x (⌈x⌉₊ + k)).bottom : ℝ) := by exact_mod_cast hgrow
+  have hgrow' : (K : ℝ) + 1 ≤ ((walk x (⌈x⌉₊ + k)).standing_bottom : ℝ) := by exact_mod_cast hgrow
   have hpart := one_div_le_one_div_of_le (by positivity : (0 : ℝ) < K + 1) hgrow'
   unfold trail
   rw [Rat.cast_div, Rat.cast_natCast, Rat.cast_natCast]
@@ -368,7 +368,7 @@ theorem trail_closes_in_holds : trail_closes_in := by
 private theorem same_walk {x y : ℝ} (h : ∀ n : Nat, turns_left x n ↔ turns_left y n) :
     ∀ n : Nat, walk x n = walk y n
   | 0 => rfl
-  | n + 1 => congrArg₂ Neighbors.step (same_walk h n) (propext (h n))
+  | n + 1 => congrArg₂ Neighbors.take_turn (same_walk h n) (propext (h n))
 
 /-- The claim `trail_is_unique`. -/
 theorem trail_is_unique_holds : trail_is_unique := by
