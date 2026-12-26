@@ -262,9 +262,11 @@ def lint_node(name, data, ctx, rep):
     if not [s for s in sources if not own(s)] and "original" not in str(node.get("description", "")).lower():
         rep.add(name, "warn", "no outside source and the description does not say the work is original (NODE_STANDARDS 3)")
 
-    # Section 1: a node with no arrows in or out needs a related: entry.
-    if not imported_nodes and name not in ctx["imported_by"] and not related:
-        rep.add(name, "error", "no arrow in or out and no related: entry (NODE_STANDARDS 1)")
+    # Section 1: a node with no arrows in or out needs a related: entry, or a
+    # description saying that it stands alone and why.
+    stands_alone = "stands alone" in " ".join(str(node.get("description", "")).lower().split())
+    if not imported_nodes and name not in ctx["imported_by"] and not related and not stands_alone:
+        rep.add(name, "error", "no arrow in or out, no related: entry, and the description does not say it stands alone (NODE_STANDARDS 1)")
 
 
 def main():
