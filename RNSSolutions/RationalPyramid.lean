@@ -18,9 +18,9 @@ Imports claims only; this node rests on no other node.
 
 The rooms, pairs and pyramid claims are short case checks. The trails turn on
 one invariant (`Straddles`): the number always lies strictly between its two
-neighbors, whose cross products differ by exactly 1. That puts the number
-within one part in the bottom of the fraction being stood on, and the bottoms
-grow without end (`bottom_grows`).
+neighbors, whose cross products differ by exactly 1. Once the right neighbor is
+no longer 1/0, that puts the number within one part in the bottom of the
+fraction being stood on, and the bottoms grow without end (`bottom_grows`).
 -/
 
 namespace RNS.RationalPyramid
@@ -217,7 +217,8 @@ private theorem left_bottom_pos {x : ℝ} {s : Neighbors} (h : Straddles x s) :
   exact absurd hb (not_lt.mpr (Nat.cast_nonneg _))
 
 /-- **Step.** An irrational number is never equal to the fraction being stood on. -/
-private theorem never_lands {x : ℝ} (hx : Irrational x) {s : Neighbors} (hb : 0 < s.standing_bottom) :
+private theorem never_lands {x : ℝ} (hx : Irrational x) {s : Neighbors}
+    (hb : 0 < s.standing_bottom) :
     (s.standing_top : ℝ) ≠ x * (s.standing_bottom : ℝ) := by
   intro he
   apply hx
@@ -315,8 +316,8 @@ private theorem bottom_grows {x : ℝ} (h0 : 0 < x) (hx : Irrational x) :
       dsimp only [Neighbors.standing_bottom]
       omega
 
-/-- **Key.** The number is within one part in the bottom of the fraction being
-stood on. -/
+/-- **Key.** Once the right neighbor has a real bottom, the number is within one
+part in the bottom of the fraction being stood on. -/
 private theorem trail_close {x : ℝ} {s : Neighbors} (h : Straddles x s)
     (hr : 0 < s.right_bottom) :
     |x - (s.standing_top : ℝ) / (s.standing_bottom : ℝ)| < 1 / (s.standing_bottom : ℝ) := by

@@ -1662,4 +1662,4 @@ Sizes of infinity by filling rooms with none left over. The numbers 6n − 1 and
 - Sources: [Cantor's diagonal argument](https://en.wikipedia.org/wiki/Cantor%27s_diagonal_argument); [Stern-Brocot tree](https://en.wikipedia.org/wiki/Stern%E2%80%93Brocot_tree); [Rational number](https://en.wikipedia.org/wiki/Rational_number); [Hilbert's hotel](https://en.wikipedia.org/wiki/Hilbert%27s_paradox_of_the_Grand_Hotel)
 - Lean: `two_per_room`, `pairs_fill`, `room_has_one_start`, `start_and_multiple`, `endless_skips`, `pyramid_listed`, `trail_closes_in`, `trail_is_unique` (`RNSSolutions/RationalPyramid.lean`)
 - Rests on: nothing (related: `ColumnStructure`, `Wheel6`)
-- Status: Draft.
+- Status: Done. Built on GitHub, standard axioms only (2026-12-26).

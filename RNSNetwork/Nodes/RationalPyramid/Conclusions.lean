@@ -3,7 +3,7 @@ Copyright (c) 2026 Geoffrey Fischer. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Geoffrey Fischer
 -/
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.NumberTheory.Real.Irrational
 import Mathlib.Order.Interval.Set.Defs
 import RNSNetwork.Vocabulary
@@ -20,9 +20,9 @@ start and one multiple (`start_and_multiple`), the skipped spots of each start
 never end although their set of values has one member (`endless_skips`), and
 the whole pyramid fits on one path while the reals do not (`pyramid_listed`).
 The rationals still reach the reals: walking left or right through the
-Stern-Brocot tree, the trail of an irrational closes in on it
-(`trail_closes_in`), and its left and right turns belong to it alone
-(`trail_is_unique`).
+Stern-Brocot tree, the trail of a positive irrational closes in on it
+(`trail_closes_in`), and no other positive irrational makes the same left and
+right turns (`trail_is_unique`).
 
 The sizes of infinity are Cantor's and the tree is Stern's and Brocot's. The
 arrangement, and closing the pairing by giving 0 and the half one room, are
@@ -142,7 +142,8 @@ and at each step go left when the number is smaller than the fraction being
 stood on. (The comparison is multiplied out by the bottom.) -/
 noncomputable def walk (x : ℝ) : Nat → Neighbors
   | 0 => ⟨0, 1, 1, 0⟩
-  | n + 1 => (walk x n).take_turn (x * ((walk x n).standing_bottom : ℝ) < ((walk x n).standing_top : ℝ))
+  | n + 1 => (walk x n).take_turn
+      (x * ((walk x n).standing_bottom : ℝ) < ((walk x n).standing_top : ℝ))
 
 /-- The number turns left at a step of its walk. -/
 def turns_left (x : ℝ) (n : Nat) : Prop :=

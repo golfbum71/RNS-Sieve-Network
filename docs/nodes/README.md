@@ -141,6 +141,6 @@
 | 139 | [`FermatMersenneWheels`](FermatMersenneWheels.md) | Fermat and Mersenne numbers on the wheels | proved in Lean |
 | 140 | [`LottPonagandla`](LottPonagandla.md) | polynomial progressions in the generalized twin primes (cited) | cited from a published paper; not proved in Lean |
 | 141 | [`TwinSquareWindow`](TwinSquareWindow.md) | twin primes as open pairs below the next prime's square | proved in Lean |
-| 142 | [`RationalPyramid`](RationalPyramid.md) | rooms, pairs, the pyramid of fractions, and the trails to the reals | proof drafted, not yet built |
+| 142 | [`RationalPyramid`](RationalPyramid.md) | rooms, pairs, the pyramid of fractions, and the trails to the reals | proved in Lean |
 
 See [`GRAPH.md`](../../GRAPH.md) for the diagrams.

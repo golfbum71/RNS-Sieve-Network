@@ -8,7 +8,7 @@ For each claim the network records what it says, what other claims it rests
 on, and how it is justified. You can read off what any result depends on
 without opening a single proof.
 
-**Where things stand:** 121 of 138 nodes are built, holding 464 claims: 447 proved in Lean, 8 with a proof drafted but not yet built and 9 cited from a published paper. They are joined by 233 arrows, each a Lean-checked step. Of the other 17 nodes, drawn dashed or purple, 6 are planned citations of published results; 8 are new work, stated or scoped but not yet proved; 3 are outside sources, proved in Lean in other projects and cited here.
+**Where things stand:** 121 of 138 nodes are built, holding 464 claims: 455 proved in Lean and 9 cited from a published paper. They are joined by 233 arrows, each a Lean-checked step. Of the other 17 nodes, drawn dashed or purple, 6 are planned citations of published results; 8 are new work, stated or scoped but not yet proved; 3 are outside sources, proved in Lean in other projects and cited here.
 
 ## How to read the graph
 
@@ -378,8 +378,7 @@ graph LR
   classDef external fill:#fbefff,stroke:#8250df,color:#1f2328;
   classDef openconj fill:#fff8c5,stroke:#9a6700,color:#1f2328;
   classDef stub fill:#f6f8fa,stroke:#d0d7de,color:#57606a;
-  class c1,c2,c3,c4,c5,c6,c7,c8,c9,c10,c11,c12,c13,c14,c15,c16,c17,c18,c19,c20,c21,c22,c23,c24,c25,c26,c27,c28,c29,c30,c31,c32,c33,c34,c35,c36,c37,c38,c39,c40,c41,c42,c43,c44,c45,c46,c47,c48,c49,c50,c51,c52,c53,c54,c55,c56,c57,c58,c59,c60,c61,c62,c63,c64,c65,c66,c67,c68,c69,c70,c71,c72,c73,c74,c75,c76,c77,c78,c79,c80,c81,c82,c83,c84,c85,c86,c87,c88,c89,c90,c91,c92,c93,c94,c95,c96,c97,c98,c99,c100,c101,c102,c103,c104,c105,c106,c107,c108,c109,c110,c111,c112,c113,c114,c115,c116,c117,c118,c119,c120,c121,c122,c131,c132,c133,c134,c135,c136,c137,c138,c139,c140,c141,c142,c143,c144,c145,c146,c147,c148,c149,c150,c151,c152 verified;
-  class c123,c124,c125,c126,c127,c128,c129,c130 draft;
+  class c1,c2,c3,c4,c5,c6,c7,c8,c9,c10,c11,c12,c13,c14,c15,c16,c17,c18,c19,c20,c21,c22,c23,c24,c25,c26,c27,c28,c29,c30,c31,c32,c33,c34,c35,c36,c37,c38,c39,c40,c41,c42,c43,c44,c45,c46,c47,c48,c49,c50,c51,c52,c53,c54,c55,c56,c57,c58,c59,c60,c61,c62,c63,c64,c65,c66,c67,c68,c69,c70,c71,c72,c73,c74,c75,c76,c77,c78,c79,c80,c81,c82,c83,c84,c85,c86,c87,c88,c89,c90,c91,c92,c93,c94,c95,c96,c97,c98,c99,c100,c101,c102,c103,c104,c105,c106,c107,c108,c109,c110,c111,c112,c113,c114,c115,c116,c117,c118,c119,c120,c121,c122,c123,c124,c125,c126,c127,c128,c129,c130,c131,c132,c133,c134,c135,c136,c137,c138,c139,c140,c141,c142,c143,c144,c145,c146,c147,c148,c149,c150,c151,c152 verified;
   class p1 stub;
   click c1 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/Wheel6.md#prime_gt_three_is_candidate" _blank
   click c2 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/CRT.md#crt_map_bijective" _blank
@@ -2887,14 +2886,14 @@ The results nothing else builds on, each with everything beneath it.
   - [`SquareRootShield.square_root_shield`](docs/nodes/SquareRootShield.md#square_root_shield) — proved in Lean
 - [`TwinSquareWindow.twin_window_iff`](docs/nodes/TwinSquareWindow.md#twin_window_iff) — proved in Lean
   - [`SquareRootShield.square_root_shield`](docs/nodes/SquareRootShield.md#square_root_shield) — proved in Lean
-- [`RationalPyramid.two_per_room`](docs/nodes/RationalPyramid.md#two_per_room) — proof drafted, not yet built
-- [`RationalPyramid.pairs_fill`](docs/nodes/RationalPyramid.md#pairs_fill) — proof drafted, not yet built
-- [`RationalPyramid.room_has_one_start`](docs/nodes/RationalPyramid.md#room_has_one_start) — proof drafted, not yet built
-- [`RationalPyramid.start_and_multiple`](docs/nodes/RationalPyramid.md#start_and_multiple) — proof drafted, not yet built
-- [`RationalPyramid.endless_skips`](docs/nodes/RationalPyramid.md#endless_skips) — proof drafted, not yet built
-- [`RationalPyramid.pyramid_listed`](docs/nodes/RationalPyramid.md#pyramid_listed) — proof drafted, not yet built
-- [`RationalPyramid.trail_closes_in`](docs/nodes/RationalPyramid.md#trail_closes_in) — proof drafted, not yet built
-- [`RationalPyramid.trail_is_unique`](docs/nodes/RationalPyramid.md#trail_is_unique) — proof drafted, not yet built
+- [`RationalPyramid.two_per_room`](docs/nodes/RationalPyramid.md#two_per_room) — proved in Lean
+- [`RationalPyramid.pairs_fill`](docs/nodes/RationalPyramid.md#pairs_fill) — proved in Lean
+- [`RationalPyramid.room_has_one_start`](docs/nodes/RationalPyramid.md#room_has_one_start) — proved in Lean
+- [`RationalPyramid.start_and_multiple`](docs/nodes/RationalPyramid.md#start_and_multiple) — proved in Lean
+- [`RationalPyramid.endless_skips`](docs/nodes/RationalPyramid.md#endless_skips) — proved in Lean
+- [`RationalPyramid.pyramid_listed`](docs/nodes/RationalPyramid.md#pyramid_listed) — proved in Lean
+- [`RationalPyramid.trail_closes_in`](docs/nodes/RationalPyramid.md#trail_closes_in) — proved in Lean
+- [`RationalPyramid.trail_is_unique`](docs/nodes/RationalPyramid.md#trail_is_unique) — proved in Lean
 
 ## What the network takes on trust
 
@@ -3539,4 +3538,4 @@ Nodes that apply the RNS to published work: proven results, cited theorems, or s
 | 139 | [`FermatMersenneWheels`](docs/nodes/FermatMersenneWheels.md) | Fermat and Mersenne numbers on the wheels | proved in Lean |
 | 140 | [`LottPonagandla`](docs/nodes/LottPonagandla.md) | polynomial progressions in the generalized twin primes (cited) | cited from a published paper; not proved in Lean |
 | 141 | [`TwinSquareWindow`](docs/nodes/TwinSquareWindow.md) | twin primes as open pairs below the next prime's square | proved in Lean |
-| 142 | [`RationalPyramid`](docs/nodes/RationalPyramid.md) | rooms, pairs, the pyramid of fractions, and the trails to the reals | proof drafted, not yet built |
+| 142 | [`RationalPyramid`](docs/nodes/RationalPyramid.md) | rooms, pairs, the pyramid of fractions, and the trails to the reals | proved in Lean |

@@ -24,7 +24,7 @@ node:
     Fischer's; the tree and the Lean were supplied by Claude in a discussion with him
     on 2026-12-26. Only two_per_room is about the wheels' columns; nothing here is a
     statement about primes.
-  key_step: "straddles_walk and trail_close: the walk's two neighbors always enclose the number and their cross products differ by exactly 1, which puts the number within one part in the bottom of the fraction being stood on."
+  key_step: "straddles_walk and trail_close: the walk's two neighbors always enclose the number and their cross products differ by exactly 1, which, once the right neighbor is no longer 1/0, puts the number within one part in the bottom of the fraction being stood on."
   notation: |
     $P_s(x)$ is the **partner** of $x$ under the start $s$: $P_s(0) = s/2$, $P_s(s/2) = 0$, and otherwise $P_s(x) = s - x$.
 
@@ -33,7 +33,7 @@ node:
 conclusions:
   - id: two_per_room
     declaration: RNS.RationalPyramid.two_per_room
-    summary: "The rooms 5, 7, 11, 13, ... hold every 6n - 1 and 6n + 1 number from 5 up exactly once, one per room."
+    summary: "The list 5, 7, 11, 13, ... puts every 6n - 1 and 6n + 1 number from 5 up in exactly one room, one per room."
     plain: "The two numbers 6n − 1 and 6n + 1 that share a room can be spread out to one per room, with nobody left over and nobody in two rooms."
     math: |
       With $g(r) = 6\lfloor r/2\rfloor + 5$ for even $r$ and $g(r) = 6\lfloor r/2\rfloor + 7$ for odd $r$:
@@ -43,10 +43,10 @@ conclusions:
     imports_status: none
     justifications:
       - id: lean-proof
-        kind: lean-draft
+        kind: lean-noncompliant
         solution: RNSSolutions/RationalPyramid.lean
         declaration: RNS.RationalPyramid.two_per_room_holds
-        note: "Draft, not yet built."
+        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-26). Recorded as noncompliant only because no Comparator receipt exists yet."
     designated: lean-proof
   - id: pairs_fill
     declaration: RNS.RationalPyramid.pairs_fill
@@ -60,10 +60,10 @@ conclusions:
     imports_status: none
     justifications:
       - id: lean-proof
-        kind: lean-draft
+        kind: lean-noncompliant
         solution: RNSSolutions/RationalPyramid.lean
         declaration: RNS.RationalPyramid.pairs_fill_holds
-        note: "Draft, not yet built."
+        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-26). Recorded as noncompliant only because no Comparator receipt exists yet."
     designated: lean-proof
   - id: room_has_one_start
     declaration: RNS.RationalPyramid.room_has_one_start
@@ -77,10 +77,10 @@ conclusions:
     imports_status: none
     justifications:
       - id: lean-proof
-        kind: lean-draft
+        kind: lean-noncompliant
         solution: RNSSolutions/RationalPyramid.lean
         declaration: RNS.RationalPyramid.room_has_one_start_holds
-        note: "Draft, not yet built."
+        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-26). Recorded as noncompliant only because no Comparator receipt exists yet."
     designated: lean-proof
   - id: start_and_multiple
     declaration: RNS.RationalPyramid.start_and_multiple
@@ -94,10 +94,10 @@ conclusions:
     imports_status: none
     justifications:
       - id: lean-proof
-        kind: lean-draft
+        kind: lean-noncompliant
         solution: RNSSolutions/RationalPyramid.lean
         declaration: RNS.RationalPyramid.start_and_multiple_holds
-        note: "Draft, not yet built."
+        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-26). Recorded as noncompliant only because no Comparator receipt exists yet."
     designated: lean-proof
   - id: endless_skips
     declaration: RNS.RationalPyramid.endless_skips
@@ -111,10 +111,10 @@ conclusions:
     imports_status: none
     justifications:
       - id: lean-proof
-        kind: lean-draft
+        kind: lean-noncompliant
         solution: RNSSolutions/RationalPyramid.lean
         declaration: RNS.RationalPyramid.endless_skips_holds
-        note: "Draft, not yet built."
+        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-26). Recorded as noncompliant only because no Comparator receipt exists yet."
     designated: lean-proof
   - id: pyramid_listed
     declaration: RNS.RationalPyramid.pyramid_listed
@@ -126,10 +126,10 @@ conclusions:
     imports_status: none
     justifications:
       - id: lean-proof
-        kind: lean-draft
+        kind: lean-noncompliant
         solution: RNSSolutions/RationalPyramid.lean
         declaration: RNS.RationalPyramid.pyramid_listed_holds
-        note: "Draft, not yet built."
+        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-26). Recorded as noncompliant only because no Comparator receipt exists yet."
     designated: lean-proof
   - id: trail_closes_in
     declaration: RNS.RationalPyramid.trail_closes_in
@@ -143,10 +143,10 @@ conclusions:
     imports_status: none
     justifications:
       - id: lean-proof
-        kind: lean-draft
+        kind: lean-noncompliant
         solution: RNSSolutions/RationalPyramid.lean
         declaration: RNS.RationalPyramid.trail_closes_in_holds
-        note: "Draft, not yet built."
+        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-26). Recorded as noncompliant only because no Comparator receipt exists yet."
     designated: lean-proof
   - id: trail_is_unique
     declaration: RNS.RationalPyramid.trail_is_unique
@@ -160,10 +160,10 @@ conclusions:
     imports_status: none
     justifications:
       - id: lean-proof
-        kind: lean-draft
+        kind: lean-noncompliant
         solution: RNSSolutions/RationalPyramid.lean
         declaration: RNS.RationalPyramid.trail_is_unique_holds
-        note: "Draft, not yet built."
+        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-26). Recorded as noncompliant only because no Comparator receipt exists yet."
     designated: lean-proof
 
 sources:
@@ -188,3 +188,5 @@ related:
 history:
   - date: "2026-12-26"
     note: "Written from a discussion of sizes of infinity: hotel rooms, pairs adding to 1, and the pyramid of fractions. The first pairing left the half alone; Geoffrey Fischer closed it by leaving out the start and pairing the half with 0."
+  - date: "2026-12-26"
+    note: "Built clean on the first compile (standard axioms). An independent review then narrowed the wording to positive irrationals and to steps after the right neighbor leaves 1/0; no Lean statement changed."
