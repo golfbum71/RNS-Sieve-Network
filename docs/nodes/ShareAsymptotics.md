@@ -263,7 +263,6 @@ How this node was found and built, including changes of approach that the final 
 
 - [`BirdseySchay`](BirdseySchay.md)
 - [`PolyaCutoff`](PolyaCutoff.md)
-- [`BrunSharp`](BrunSharp.md)
 - [`SelbergTwinRails`](SelbergTwinRails.md)
 
 ## Files

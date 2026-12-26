@@ -22,7 +22,8 @@ import Mathlib.Tactic.Push
 /-!
 # Proofs for BrunSharp
 
-Draft (2026-12-26).
+Built clean by `lake build RNSSolutions` on 2026-12-26; `#print axioms` shows only
+the standard three.
 
 Imports claims only, never other nodes' proofs. The small facts about twin
 shares, the sum over the sets of at most `t` wheels, and the exponential form

@@ -101,6 +101,7 @@ How this node was found and built, including changes of approach that the final 
 
 - [`MertensSecond`](MertensSecond.md)
 - [`BrunAnalytic`](BrunAnalytic.md)
+- [`BrunSharp`](BrunSharp.md)
 - [`BrunHooley`](BrunHooley.md)
 
 ## Files

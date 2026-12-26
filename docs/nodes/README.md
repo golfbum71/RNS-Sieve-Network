@@ -78,7 +78,7 @@
 | 76 | [`GapPairs`](GapPairs.md) | prime pairs at any gap, and Goldbach pairs, by the gap's own constant | proved in Lean |
 | 77 | [`PatternReciprocals`](PatternReciprocals.md) | reciprocal sums converge for every pattern of two or more | proved in Lean |
 | 78 | [`GermainReciprocals`](GermainReciprocals.md) | the Sophie Germain primes' reciprocals add up to a finite total | proved in Lean |
-| 79 | [`BrunSharp`](BrunSharp.md) | Brun's twin bound with log log squared | planned: new, not yet proved |
+| 79 | [`BrunSharp`](BrunSharp.md) | Brun's twin bound with log log squared | proved in Lean |
 | 80 | [`RomanoffTheorem`](RomanoffTheorem.md) | a positive share of numbers are a prime plus a power of 2 | planned: new, not yet proved |
 | 81 | [`BrunTitchmarshPNT`](BrunTitchmarshPNT.md) | primes in a short window (PNT+) | outside source: proved in Lean in another project |
 | 82 | [`RailBrunTitchmarsh`](RailBrunTitchmarsh.md) | how many primes one column can hold in a window | proved in Lean |

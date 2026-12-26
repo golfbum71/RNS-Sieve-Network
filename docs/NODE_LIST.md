@@ -1173,11 +1173,10 @@ Primes p with 2p + 1 also prime number at most a constant times N over log N squ
 - Status: Clean. Proved; `#print axioms` shows only the standard three (GitHub Actions build, 2026-11-15).
 
 ### 79. `BrunSharp` — Brun's twin bound with log log squared
-Twin prime pairs up to N number at most a constant times N times (log log N over log N) squared, by stopping inclusion-exclusion after about four times the logarithm of one over the twin share, with the wheels up to N to the one over 16 log log N. Ford Section 1.11.1, Brun's 1919 bound.
-- Lean (planned): `twin_count_loglog`
-- Rests on: `BrunTwinBound`, `BrunTruncation`, `ShareAsymptotics`
-- Scope: Tier 2: the same stages as BrunAnalytic with Ford's choice of parameters.
-- Status: Planned
+Twin prime pairs up to N number at most a constant times N times (log log N over log N) squared, from some point on (constant 515). The wheels are those below e to the (log N over 16 log log N), that is up to N to the one over 16 log log N, and inclusion-exclusion stops after about 8 log log N wheels. Then the product of one minus each twin share is at most 512 (log log N over log N) squared, and the truncation error, the sieve's error term and the small positions are each at most N over log N squared. Ford Section 1.11.1, Brun's 1919 bound. As proved, differs from the plan: rests on BrunAnalytic's twin product bound and MertensSecond instead of ShareAsymptotics; the stopping point is about 8 log log N, the same size as the planned 4 log(1/V(z)).
+- Lean: `twin_count_loglog`; joined to the PNT+ outside claim as `twin_count_loglog_of_mertens_second`
+- Rests on: `BrunTwinBound`, `BrunTruncation`, `BrunAnalytic`, `MertensSecond`
+- Status: Clean. Proved; `#print axioms` shows only the standard three (GitHub Actions build, 2026-12-26).
 
 ### 80. `RomanoffTheorem` — a positive share of numbers are a prime plus a power of 2
 A positive proportion of positive integers can be written as a prime plus a power of 2 (Romanoff 1934). The proof bounds the second moment with the prime-pair bound at gaps that are differences of powers of 2.

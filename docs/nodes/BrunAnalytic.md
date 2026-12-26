@@ -109,6 +109,7 @@ How this node was found and built, including changes of approach that the final 
 
 - [`BrunAnalytic`](BrunAnalytic.md)
 - [`BrunTheorem`](BrunTheorem.md)
+- [`BrunSharp`](BrunSharp.md)
 
 ## Files
 
