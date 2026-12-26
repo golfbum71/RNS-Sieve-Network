@@ -300,6 +300,7 @@ How this node was found and built, including changes of approach that the final 
 
 ## Used by
 
+- [`ErdosSmallGaps`](ErdosSmallGaps.md)
 - [`Schnirelmann`](Schnirelmann.md)
 
 ## Files

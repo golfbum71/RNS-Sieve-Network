@@ -1265,11 +1265,10 @@ Turn each wheel to a position chosen uniformly at random, independently. The cha
 - Status: Clean. Proved; `#print axioms` shows only the standard three (GitHub Actions build, 2026-11-08).
 
 ### 92. `ErdosSmallGaps` — some prime gaps are well below average
-If prime pairs at every even gap up to twice the logarithm obey an upper bound of B times their conjectured count, then infinitely often the gap to the next prime is at most one minus one over 2B times the average gap. Selberg's bound gives B = 4, so infinitely often a gap is at most 7/8 of the average (Erdős 1940, in this form Ford Theorem 7.1).
-- Lean (planned): `small_gap_step`, `erdos_small_gaps`
-- Rests on: `SelbergTwinRails`, `PrimeNumberTheorem`
-- Scope: small_gap_step: Tier 2 (counting). erdos_small_gaps: Tier 3, needs the Selberg bound uniform in the gap.
-- Status: Planned
+There is a fixed positive c such that, past any starting point, some prime p has its next prime closer than (1 - c) log p: infinitely often a gap between consecutive primes is below a fixed fraction of the average gap (Erdős 1940; Ford Theorem 7.1). Proof in Erdős' original form: among the primes between X and 2X, if every next prime were at least (1 - c) log X away, the gaps would add up to more than X unless many fell in the narrow band of sizes from (1 - c) log X to (1 + c) log 2X; Selberg's pair bound, added over that band with the second moment of the pair factor, shows few do. Because the band is narrow, the crude constant 40000 in the pair bound is enough. As proved, differs from the plan: one claim instead of two (the conditional small_gap_step is folded into the proof); rests on Schnirelmann's second moment of the pair factor instead of an average of the gap constant; c is explicit but tiny (the square of 1/(4000000 (C + 3)), C the second-moment constant), not 1/8.
+- Lean: `erdos_small_gaps`; joined to the PNT+ outside claim as `erdos_small_gaps_of_pnt`
+- Rests on: `PrimeNumberTheorem`, `SelbergTwinRails`, `Schnirelmann`
+- Status: Clean. Proved; `#print axioms` shows only the standard three (GitHub Actions build, 2026-12-26).
 
 ### 93. `SmallWheelSurvivors` — survivors match the share when the wheels stay below log x
 With the wheels up to about log x, the numbers up to x surviving every wheel number e to minus Euler's constant times x over the logarithm of the largest wheel, asymptotically. The proof is Legendre's exact identity, whose 2 to the number of wheels error terms are small in this range, plus Mertens' third theorem. Heath-Brown, Corollary 1.2. As proved, differs from the plan: the wheels are the primes up to the integer part of log x, and the limit is stated with log log x in place of the logarithm of the largest wheel (the same limit, since that wheel is about log x). Legendre's error bound (at most 2 to the number of wheels) is added as its own claim, legendre_error.

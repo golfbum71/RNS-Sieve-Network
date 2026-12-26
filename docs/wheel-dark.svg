@@ -107,7 +107,7 @@
 <path d="M-50.7,-244.8 C-60.4,-291.8 -60.4,-291.8 -70.1,-338.8" fill="none" stroke="#6e7681" stroke-width="1.3" opacity="0.55"/>
 <path d="M-441.9,8.1 C-489.9,9.0 -489.9,-11.5 -537.9,-12.6" fill="none" stroke="#6e7681" stroke-width="1.3" opacity="0.45" stroke-dasharray="4 4"/>
 <path d="M-46.8,728.5 C-49.9,776.4 -768.2,123.1 -815.6,130.7" fill="none" stroke="#6e7681" stroke-width="1.3" opacity="0.55"/>
-<path d="M-46.8,728.5 C-49.9,776.4 -32.3,777.3 -34.3,825.3" fill="none" stroke="#6e7681" stroke-width="1.3" opacity="0.45" stroke-dasharray="4 4"/>
+<path d="M-46.8,728.5 C-49.9,776.4 -17.9,777.8 -19.0,825.8" fill="none" stroke="#6e7681" stroke-width="1.3" opacity="0.45" stroke-dasharray="4 4"/>
 <path d="M428.8,-324.9 C467.1,-353.9 559.5,-174.1 605.4,-188.3" fill="none" stroke="#6e7681" stroke-width="1.3" opacity="0.55"/>
 <path d="M220.6,117.5 C263.0,140.1 240.2,176.3 278.9,204.7" fill="none" stroke="#6e7681" stroke-width="1.3" opacity="0.55"/>
 <path d="M85.8,234.8 C102.2,279.9 144.0,260.9 167.2,302.9" fill="none" stroke="#6e7681" stroke-width="1.3" opacity="0.45" stroke-dasharray="4 4"/>
@@ -124,7 +124,7 @@
 <path d="M-195.2,156.2 C-232.7,186.2 10.2,297.8 11.8,345.8" fill="none" stroke="#6e7681" stroke-width="1.3" opacity="0.55"/>
 <path d="M-123.9,217.1 C-219.1,383.9 422.0,-131.3 605.4,-188.3" fill="none" stroke="#6e7681" stroke-width="1.3" opacity="0.55"/>
 <path d="M-123.9,217.1 C-147.7,258.8 -131.1,267.6 -152.3,310.7" fill="none" stroke="#6e7681" stroke-width="1.3" opacity="0.55"/>
-<path d="M-123.9,217.1 C-242.9,425.6 14.2,489.8 21.2,729.7" fill="none" stroke="#6e7681" stroke-width="1.3" opacity="0.45" stroke-dasharray="4 4"/>
+<path d="M-123.9,217.1 C-266.6,467.3 -34.5,536.9 -53.0,824.3" fill="none" stroke="#6e7681" stroke-width="1.3" opacity="0.55"/>
 <path d="M-123.9,217.1 C-147.7,258.8 -294.2,47.1 -341.6,54.7" fill="none" stroke="#6e7681" stroke-width="1.3" opacity="0.45" stroke-dasharray="4 4"/>
 <path d="M-230.5,96.7 C-274.8,115.3 -279.5,103.4 -324.5,120.1" fill="none" stroke="#6e7681" stroke-width="1.3" opacity="0.55"/>
 <path d="M227.5,103.6 C271.2,123.5 10.2,297.8 11.8,345.8" fill="none" stroke="#6e7681" stroke-width="1.3" opacity="0.55"/>
@@ -132,9 +132,10 @@
 <path d="M227.5,103.6 C271.2,123.5 281.1,98.9 326.4,114.9" fill="none" stroke="#6e7681" stroke-width="1.3" opacity="0.45" stroke-dasharray="4 4"/>
 <path d="M227.5,103.6 C271.2,123.5 256.4,151.9 297.7,176.4" fill="none" stroke="#6e7681" stroke-width="1.3" opacity="0.55"/>
 <path d="M227.5,103.6 C271.2,123.5 270.0,126.0 313.5,146.3" fill="none" stroke="#6e7681" stroke-width="1.3" opacity="0.55"/>
+<path d="M-12.8,729.9 C-13.7,777.9 -49.9,776.4 -53.0,824.3" fill="none" stroke="#6e7681" stroke-width="1.3" opacity="0.55"/>
 <path d="M-247.9,-32.3 C-295.5,-38.5 -232.9,-186.0 -270.4,-215.9" fill="none" stroke="#6e7681" stroke-width="1.3" opacity="0.55"/>
 <path d="M-247.9,-32.3 C-438.3,-57.0 -441.4,23.3 -633.1,33.5" fill="none" stroke="#6e7681" stroke-width="1.3" opacity="0.55"/>
-<path d="M-633.1,33.5 C-681.0,36.0 19.8,681.7 21.2,729.7" fill="none" stroke="#6e7681" stroke-width="1.3" opacity="0.45" stroke-dasharray="4 4"/>
+<path d="M-633.1,33.5 C-729.0,38.6 -46.8,728.5 -53.0,824.3" fill="none" stroke="#6e7681" stroke-width="1.3" opacity="0.55"/>
 <path d="M-633.1,33.5 C-681.0,36.0 -43.7,680.6 -46.8,728.5" fill="none" stroke="#6e7681" stroke-width="1.3" opacity="0.55"/>
 <path d="M-633.1,33.5 C-681.0,36.0 -12.0,681.9 -12.8,729.9" fill="none" stroke="#6e7681" stroke-width="1.3" opacity="0.55"/>
 <path d="M-190.2,503.3 C-207.1,548.2 559.5,-174.1 605.4,-188.3" fill="none" stroke="#6e7681" stroke-width="1.3" opacity="0.55"/>
@@ -250,7 +251,7 @@
 <g transform="translate(-815.6,130.7)"><circle r="8" fill="#123d24" stroke="#3fb950" stroke-width="2"/><text transform="rotate(350.9)" font-size="13" fill="#e6edf3" dominant-baseline="central" text-anchor="end"><tspan x="-15" dy="-0.55em">Pattern</tspan><tspan x="-15" dy="1.1em">Reciprocals</tspan></text></g>
 <g transform="translate(-238.2,890.7)"><circle r="8" fill="#123d24" stroke="#3fb950" stroke-width="2"/><text transform="rotate(285.0)" font-size="13" fill="#e6edf3" dominant-baseline="central" text-anchor="end"><tspan x="-15" dy="-0.55em">Germain</tspan><tspan x="-15" dy="1.1em">Reciprocals</tspan></text></g>
 <g transform="translate(-630.4,67.4)"><circle r="8" fill="#123d24" stroke="#3fb950" stroke-width="2"/><text transform="rotate(353.9)" font-size="13" fill="#e6edf3" dominant-baseline="central" text-anchor="end"><tspan x="-15" dy="0">BrunSharp</tspan></text></g>
-<g transform="translate(-34.3,825.3)"><circle r="8" fill="#0d1117" stroke="#8b949e" stroke-width="2" stroke-dasharray="3 2"/><text transform="rotate(272.4)" font-size="13" fill="#9198a1" dominant-baseline="central" text-anchor="end"><tspan x="-15" dy="-0.55em">Romanoff</tspan><tspan x="-15" dy="1.1em">Theorem</tspan></text></g>
+<g transform="translate(-19.0,825.8)"><circle r="8" fill="#0d1117" stroke="#8b949e" stroke-width="2" stroke-dasharray="3 2"/><text transform="rotate(271.3)" font-size="13" fill="#9198a1" dominant-baseline="central" text-anchor="end"><tspan x="-15" dy="-0.55em">Romanoff</tspan><tspan x="-15" dy="1.1em">Theorem</tspan></text></g>
 <g transform="translate(-245.3,-48.1)"><circle r="8" fill="#2f1f4a" stroke="#ab7df8" stroke-width="2"/><text transform="rotate(371.1)" font-size="13" fill="#e6edf3" dominant-baseline="central" text-anchor="end"><tspan x="-15" dy="-0.55em">Brun</tspan><tspan x="-15" dy="1.1em">TitchmarshPNT</tspan></text></g>
 <g transform="translate(-290.2,-188.4)"><circle r="8" fill="#123d24" stroke="#3fb950" stroke-width="2"/><text transform="rotate(393.0)" font-size="13" fill="#e6edf3" dominant-baseline="central" text-anchor="end"><tspan x="-15" dy="-0.55em">RailBrun</tspan><tspan x="-15" dy="1.1em">Titchmarsh</tspan></text></g>
 <g transform="translate(-249.5,-16.3)"><circle r="8" fill="#123d24" stroke="#3fb950" stroke-width="2"/><text transform="rotate(363.7)" font-size="13" fill="#e6edf3" dominant-baseline="central" text-anchor="end"><tspan x="-15" dy="-0.55em">Buchstab</tspan><tspan x="-15" dy="1.1em">Identity</tspan></text></g>
@@ -262,7 +263,7 @@
 <g transform="translate(246.1,-44.2)"><circle r="8" fill="#123d24" stroke="#d29922" stroke-width="3"/><text transform="rotate(-10.2)" font-size="13" fill="#e6edf3" dominant-baseline="central" text-anchor="start"><tspan x="15" dy="-0.55em">Polynomial</tspan><tspan x="15" dy="1.1em">Patterns</tspan></text></g>
 <g transform="translate(-137.3,208.9)"><circle r="8" fill="#123d24" stroke="#3fb950" stroke-width="2"/><text transform="rotate(303.3)" font-size="13" fill="#e6edf3" dominant-baseline="central" text-anchor="end"><tspan x="-15" dy="0">SmoothNumbers</tspan></text></g>
 <g transform="translate(60.7,-437.8)"><circle r="8" fill="#123d24" stroke="#3fb950" stroke-width="2"/><text transform="rotate(-82.1)" font-size="13" fill="#e6edf3" dominant-baseline="central" text-anchor="start"><tspan x="15" dy="-0.55em">Random</tspan><tspan x="15" dy="1.1em">Rotation</tspan></text></g>
-<g transform="translate(21.2,729.7)"><circle r="8" fill="#0d1117" stroke="#8b949e" stroke-width="2" stroke-dasharray="3 2"/><text transform="rotate(88.3)" font-size="13" fill="#9198a1" dominant-baseline="central" text-anchor="start"><tspan x="15" dy="-0.55em">Erdos</tspan><tspan x="15" dy="1.1em">SmallGaps</tspan></text></g>
+<g transform="translate(-53.0,824.3)"><circle r="8" fill="#123d24" stroke="#3fb950" stroke-width="2"/><text transform="rotate(273.7)" font-size="13" fill="#e6edf3" dominant-baseline="central" text-anchor="end"><tspan x="-15" dy="-0.55em">Erdos</tspan><tspan x="-15" dy="1.1em">SmallGaps</tspan></text></g>
 <g transform="translate(238.7,74.5)"><circle r="8" fill="#123d24" stroke="#3fb950" stroke-width="2"/><text transform="rotate(17.3)" font-size="13" fill="#e6edf3" dominant-baseline="central" text-anchor="start"><tspan x="15" dy="-0.55em">Traversal</tspan><tspan x="15" dy="1.1em">Order</tspan></text></g>
 <g transform="translate(-274.9,210.1)"><circle r="8" fill="#123d24" stroke="#3fb950" stroke-width="2"/><text transform="rotate(322.6)" font-size="13" fill="#e6edf3" dominant-baseline="central" text-anchor="end"><tspan x="-15" dy="-0.55em">SmallWheel</tspan><tspan x="-15" dy="1.1em">Survivors</tspan></text></g>
 <g transform="translate(-241.8,-63.7)"><circle r="8" fill="#123d24" stroke="#3fb950" stroke-width="2"/><text transform="rotate(374.8)" font-size="13" fill="#e6edf3" dominant-baseline="central" text-anchor="end"><tspan x="-15" dy="-0.55em">SieveData</tspan><tspan x="-15" dy="1.1em">Limits</tspan></text></g>

@@ -254,8 +254,8 @@ How this node was found and built, including changes of approach that the final 
 
 - [`GapPairs`](GapPairs.md)
 - [`SelbergTwinRails`](SelbergTwinRails.md)
-- [`Schnirelmann`](Schnirelmann.md)
 - [`ErdosSmallGaps`](ErdosSmallGaps.md)
+- [`Schnirelmann`](Schnirelmann.md)
 
 ## Files
 

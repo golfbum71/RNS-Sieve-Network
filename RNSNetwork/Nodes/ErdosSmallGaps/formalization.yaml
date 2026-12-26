@@ -41,12 +41,13 @@ conclusions:
   imports_status: identified
   justifications:
   - id: lean-proof
-    kind: lean-draft
+    kind: lean-noncompliant
     solution: RNSSolutions/ErdosSmallGaps.lean
     declaration: RNS.ErdosSmallGaps.erdos_small_gaps_step
-    note: Draft Lean proof (2026-12-26), awaiting the GitHub build. The step takes its imports as
+    note: Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-26). The step takes its imports as
       named hypotheses; in RNSSolutions/Assemble.lean every arrow inside the network is joined
       (`erdos_small_gaps_of_pnt`), leaving only the outside claim PrimeNumberTheorem.pnt_equivalent.
+      Recorded as noncompliant only because no Comparator receipt exists yet.
   designated: lean-proof
 sources:
 - title: K. Ford, Sieve Methods Lecture Notes, Spring 2023
@@ -67,3 +68,5 @@ history:
     note: "Scoped from Ford's notes, Theorem 7.1"
   - date: "2026-12-26"
     note: "ErdosSmallGaps: draft. As proved, differs from the plan: one claim instead of two (the conditional small_gap_step is folded into the proof); rests on Schnirelmann's second moment of the pair factor instead of an average of the gap constant; c is explicit but tiny, not 1/8."
+  - date: "2026-12-26"
+    note: "ErdosSmallGaps built clean on the third GitHub build (standard axioms); fixes were two Mathlib names and a reserved symbol."
