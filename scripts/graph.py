@@ -262,7 +262,7 @@ GROUPS = [
     ("foundations", "Foundations: wheels, cycles and columns", [
         "Wheel6", "CRT", "SquareRootShield", "SurvivorCount", "Pruning", "WheelOrder",
         "ShieldCertificates", "Infinitude", "ColumnStructure", "ColumnAction", "DirichletColumns",
-        "BonseCeiling", "Schatunowsky", "FortunateCeiling", "RandomRotation"]),
+        "BonseCeiling", "Schatunowsky", "FortunateCeiling", "RandomRotation", "RationalPyramid"]),
     ("patterns", "Patterns, admissibility and the Hardy-Littlewood constants", [
         "Admissibility", "SingularSeries", "TwinConstant", "HardyLittlewood", "HensleyRichards",
         "LinearForms", "InadmissibleOccurrences", "TwinShare", "GallagherAverage", "PrimeGapsBridge",

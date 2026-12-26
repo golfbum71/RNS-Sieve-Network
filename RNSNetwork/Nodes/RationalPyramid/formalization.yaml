@@ -1,0 +1,190 @@
+# Node metadata, following the shape of IEANTN's formalization.yaml.
+# See docs/NODE_LIST.md for the plain-language list of all nodes.
+
+node:
+  id: RationalPyramid.v1
+  family: RationalPyramid
+  version: v1
+  order: 142
+  kind: paper
+  status: active
+  group: foundations
+  title: "rooms, pairs, the pyramid of fractions, and the trails to the reals"
+  description: >-
+    Sizes of infinity by filling rooms with none left over. The 6n - 1 and 6n + 1
+    numbers that share a room spread out to one per room. The reals from 0 up to any
+    positive start pair off two to a room by adding to the start, and no room belongs
+    to two starts. In the pyramid of all fractions every spot is one start (the
+    fraction in lowest terms) and one multiple; the repeats of each start never end
+    though their set of values has one member. The pyramid fits on one path and the
+    reals do not, yet each positive irrational has its own endless trail of fractions
+    in the Stern-Brocot tree. The mathematics is classical (Cantor; Stern; Brocot;
+    lowest terms). The arrangement, reading the pairs and the pyramid by their
+    starts, and closing the pairing by giving 0 and the half one room are Geoffrey
+    Fischer's; the tree and the Lean were supplied by Claude in a discussion with him
+    on 2026-12-26. Only two_per_room is about the wheels' columns; nothing here is a
+    statement about primes.
+  key_step: "straddles_walk and trail_close: the walk's two neighbors always enclose the number and their cross products differ by exactly 1, which puts the number within one part in the bottom of the fraction being stood on."
+  notation: |
+    $P_s(x)$ is the **partner** of $x$ under the start $s$: $P_s(0) = s/2$, $P_s(s/2) = 0$, and otherwise $P_s(x) = s - x$.
+
+    $T_n(x)$ is the **trail** of $x$: the fraction reached after $n$ steps in the Stern-Brocot tree from $1/1$, going left when $x$ is smaller than the fraction stood on and right otherwise.
+
+conclusions:
+  - id: two_per_room
+    declaration: RNS.RationalPyramid.two_per_room
+    summary: "The rooms 5, 7, 11, 13, ... hold every 6n - 1 and 6n + 1 number from 5 up exactly once, one per room."
+    plain: "The two numbers 6n − 1 and 6n + 1 that share a room can be spread out to one per room, with nobody left over and nobody in two rooms."
+    math: |
+      With $g(r) = 6\lfloor r/2\rfloor + 5$ for even $r$ and $g(r) = 6\lfloor r/2\rfloor + 7$ for odd $r$:
+
+      $$\begin{aligned} & g(r) \ge 5 \text{ and } g(r) \equiv \pm 1 \pmod 6 \text{ for every } r \ge 0, \\ & \text{and every } m \ge 5 \text{ with } m \equiv \pm 1 \pmod 6 \\ &\quad \text{is } g(r) \text{ for exactly one } r \end{aligned}$$
+    imports: []
+    imports_status: none
+    justifications:
+      - id: lean-proof
+        kind: lean-draft
+        solution: RNSSolutions/RationalPyramid.lean
+        declaration: RNS.RationalPyramid.two_per_room_holds
+        note: "Draft, not yet built."
+    designated: lean-proof
+  - id: pairs_fill
+    declaration: RNS.RationalPyramid.pairs_fill
+    summary: "For any positive start, sending a number to its partner pairs off the reals from 0 up to the start two to a room, adding to the start except for 0 with the half."
+    plain: "Pick any positive start; the real numbers from 0 up to it, leaving out the start itself, pair off exactly two to a room with none left over, and every pair adds to the start except the room shared by 0 and the half."
+    math: |
+      For every real $s > 0$ and every $x$ with $0 \le x < s$:
+
+      $$\begin{aligned} & 0 \le P_s(x) < s, \quad P_s(x) \ne x, \quad P_s(P_s(x)) = x, \\ & x + P_s(x) = s \text{ unless } x = 0 \text{ or } x = s/2 \end{aligned}$$
+    imports: []
+    imports_status: none
+    justifications:
+      - id: lean-proof
+        kind: lean-draft
+        solution: RNSSolutions/RationalPyramid.lean
+        declaration: RNS.RationalPyramid.pairs_fill_holds
+        note: "Draft, not yet built."
+    designated: lean-proof
+  - id: room_has_one_start
+    declaration: RNS.RationalPyramid.room_has_one_start
+    summary: "If a room under one positive start holds the same two numbers as a room under another, the two starts are equal."
+    plain: "The same two numbers never share a room under two different starts, so a pair tells you the start it came from."
+    math: |
+      For all real $s, t > 0$, $0 \le x < s$ and $0 \le y < t$:
+
+      $$\{x, P_s(x)\} = \{y, P_t(y)\} \implies s = t$$
+    imports: []
+    imports_status: none
+    justifications:
+      - id: lean-proof
+        kind: lean-draft
+        solution: RNSSolutions/RationalPyramid.lean
+        declaration: RNS.RationalPyramid.room_has_one_start_holds
+        note: "Draft, not yet built."
+    designated: lean-proof
+  - id: start_and_multiple
+    declaration: RNS.RationalPyramid.start_and_multiple
+    summary: "Every positive top and bottom is a multiple of a top and bottom with no shared factor, in exactly one way."
+    plain: "Every spot in the pyramid of fractions comes from exactly one fraction in lowest terms and exactly one multiple of it."
+    math: |
+      For all whole numbers $a, b \ge 1$ there is exactly one triple $(c, d, k)$ with
+
+      $$k \ge 1, \quad \gcd(c, d) = 1, \quad a = kc, \quad b = kd$$
+    imports: []
+    imports_status: none
+    justifications:
+      - id: lean-proof
+        kind: lean-draft
+        solution: RNSSolutions/RationalPyramid.lean
+        declaration: RNS.RationalPyramid.start_and_multiple_holds
+        note: "Draft, not yet built."
+    designated: lean-proof
+  - id: endless_skips
+    declaration: RNS.RationalPyramid.endless_skips
+    summary: "The line of spots of any fraction is infinite, and the set of its values has the fraction as its only member."
+    plain: "The repeats of any fraction in the pyramid never end, yet the set of their values has just one member."
+    math: |
+      For all whole numbers $c, d \ge 1$, with $L = \{(kc, kd) : k \ge 1\}$:
+
+      $$L \text{ is infinite}, \qquad \{\, a/b : (a, b) \in L \,\} = \{\, c/d \,\}$$
+    imports: []
+    imports_status: none
+    justifications:
+      - id: lean-proof
+        kind: lean-draft
+        solution: RNSSolutions/RationalPyramid.lean
+        declaration: RNS.RationalPyramid.endless_skips_holds
+        note: "Draft, not yet built."
+    designated: lean-proof
+  - id: pyramid_listed
+    declaration: RNS.RationalPyramid.pyramid_listed
+    summary: "Some path visits every pair of whole numbers, while every list of reals misses a real strictly between 0 and 1."
+    plain: "One path visits every spot of the pyramid, but every list of real numbers, one per whole-numbered room, leaves out some real number between 0 and 1."
+    math: |
+      $$\begin{aligned} & \text{some } f : \mathbb{N} \to \mathbb{N} \times \mathbb{N} \text{ takes every value; and} \\ & \text{for every } r : \mathbb{N} \to \mathbb{R} \text{ some } x \in (0, 1) \text{ is no } r(n) \end{aligned}$$
+    imports: []
+    imports_status: none
+    justifications:
+      - id: lean-proof
+        kind: lean-draft
+        solution: RNSSolutions/RationalPyramid.lean
+        declaration: RNS.RationalPyramid.pyramid_listed_holds
+        note: "Draft, not yet built."
+    designated: lean-proof
+  - id: trail_closes_in
+    declaration: RNS.RationalPyramid.trail_closes_in
+    summary: "The fractions on the Stern-Brocot trail of a positive irrational converge to it."
+    plain: "For any positive irrational number, the fractions on its trail get as close to it as you like and stay that close."
+    math: |
+      For every irrational $x > 0$:
+
+      $$T_n(x) \to x \quad \text{as } n \to \infty$$
+    imports: []
+    imports_status: none
+    justifications:
+      - id: lean-proof
+        kind: lean-draft
+        solution: RNSSolutions/RationalPyramid.lean
+        declaration: RNS.RationalPyramid.trail_closes_in_holds
+        note: "Draft, not yet built."
+    designated: lean-proof
+  - id: trail_is_unique
+    declaration: RNS.RationalPyramid.trail_is_unique
+    summary: "Two positive irrationals whose walks turn left at exactly the same steps are equal."
+    plain: "Two positive irrational numbers whose trails make the same left and right turns forever are the same number."
+    math: |
+      For all irrational $x, y > 0$:
+
+      $$\big(x < T_n(x) \iff y < T_n(y) \text{ for every } n\big) \implies x = y$$
+    imports: []
+    imports_status: none
+    justifications:
+      - id: lean-proof
+        kind: lean-draft
+        solution: RNSSolutions/RationalPyramid.lean
+        declaration: RNS.RationalPyramid.trail_is_unique_holds
+        note: "Draft, not yet built."
+    designated: lean-proof
+
+sources:
+  - title: "Cantor's diagonal argument (Wikipedia)"
+    url: "https://en.wikipedia.org/wiki/Cantor%27s_diagonal_argument"
+    relationship: "the reals cannot be listed (Cantor), the second half of pyramid_listed; proved here from Mathlib's count of the reals in an interval"
+  - title: "Rational number (Wikipedia)"
+    url: "https://en.wikipedia.org/wiki/Rational_number"
+    relationship: "the fractions can be listed (the first half of pyramid_listed) and have a unique lowest-terms form (start_and_multiple)"
+  - title: "Stern-Brocot tree (Wikipedia)"
+    url: "https://en.wikipedia.org/wiki/Stern%E2%80%93Brocot_tree"
+    relationship: "the tree and its walk, the cross-product rule and the closing in on a real number, proved here as trail_closes_in and trail_is_unique"
+  - title: "Hilbert's paradox of the Grand Hotel (Wikipedia)"
+    url: "https://en.wikipedia.org/wiki/Hilbert%27s_paradox_of_the_Grand_Hotel"
+    relationship: "the picture of rooms and guests"
+related:
+  - node: ColumnStructure
+    note: "the same two columns, whose numbers two_per_room lists one per room"
+  - node: Wheel6
+    note: "every prime above 3 is one of the guests listed by two_per_room"
+
+history:
+  - date: "2026-12-26"
+    note: "Written from a discussion of sizes of infinity: hotel rooms, pairs adding to 1, and the pyramid of fractions. The first pairing left the half alone; Geoffrey Fischer closed it by leaving out the start and pairing the half with 0."

@@ -408,6 +408,11 @@ def backward_ap_hits_wheel : Prop :=
     (count - 1) * step ≤ top → ∃ i ∈ Finset.range count, q ∣ top - i * step
 ```
 
+**Terms used:**
+
+- `top` ([`RationalPyramid`](RationalPyramid.md)) — The nearest fractions on each side while walking the Stern-Brocot tree, each kept as a top and a bottom.
+- `step` ([`RationalPyramid`](RationalPyramid.md)) — One step down the tree.
+
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
 **Proof:** `RNS.ShieldCertificates.backward_ap_hits_wheel_holds` in [`RNSSolutions/ShieldCertificates.lean`](../../RNSSolutions/ShieldCertificates.lean)
@@ -437,6 +442,11 @@ def backward_ap_prime_run_length_lt_of_above : Prop :=
   ∀ top step count q : Nat, q.Prime → ¬ q ∣ step → q < top - (count - 1) * step →
     (∀ i ∈ Finset.range count, (top - i * step).Prime) → count < q
 ```
+
+**Terms used:**
+
+- `top` ([`RationalPyramid`](RationalPyramid.md)) — The nearest fractions on each side while walking the Stern-Brocot tree, each kept as a top and a bottom.
+- `step` ([`RationalPyramid`](RationalPyramid.md)) — One step down the tree.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
@@ -468,6 +478,11 @@ def backward_ap_prime_run_forces_divisibility : Prop :=
     (∀ i ∈ Finset.range count, (top - i * step).Prime) →
     ∀ p, p.Prime → p ≤ count → p ∣ step
 ```
+
+**Terms used:**
+
+- `top` ([`RationalPyramid`](RationalPyramid.md)) — The nearest fractions on each side while walking the Stern-Brocot tree, each kept as a top and a bottom.
+- `step` ([`RationalPyramid`](RationalPyramid.md)) — One step down the tree.
 
 **Rests on:** [`Admissibility.ap_offsets_admissible_iff`](Admissibility.md#ap_offsets_admissible_iff)
 
