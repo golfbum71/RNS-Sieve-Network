@@ -98,7 +98,7 @@ def room_has_one_start : Prop :=
 <a id="pair_has_one_middle"></a>
 ### `pair_has_one_middle`
 
-Between any two points on the number line, a mirror pair tells you where the middle is: if two stretches share such a pair, they have the same middle.
+Take any two points on the number line and two numbers that are mirror images across their middle, not counting the room shared by the kept end and the middle; if the same two numbers are also such a mirror pair for another two points, both have the same middle.
 
 If a mirror pair for one pair of ends is also a mirror pair for another, the two pairs of ends have the same middle.
 
@@ -112,8 +112,9 @@ For all real $`a, b, c, d, x, y`$ with $`x \ne a, \tfrac{a+b}{2}`$ and $`y \ne c
 ```
 
 ```lean
-/-- In plain words: Between any two points on the number line, a mirror pair tells you where the
-middle is: if two stretches share such a pair, they have the same middle.
+/-- In plain words: Take any two points on the number line and two numbers that are mirror images
+across their middle, not counting the room shared by the kept end and the middle; if the same two
+numbers are also such a mirror pair for another two points, both have the same middle.
 
 **Every mirror pair has one middle.** The kept end and the middle, whose room
 is not a mirror pair, are set aside on both stretches. -/

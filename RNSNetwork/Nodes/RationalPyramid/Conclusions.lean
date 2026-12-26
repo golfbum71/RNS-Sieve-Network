@@ -72,8 +72,9 @@ def room_has_one_start : Prop :=
     ∀ x ∈ stretch 0 start₁, ∀ y ∈ stretch 0 start₂,
       ({x, partner 0 start₁ x} : Set ℝ) = {y, partner 0 start₂ y} → start₁ = start₂
 
-/-- In plain words: Between any two points on the number line, a mirror pair tells you where the
-middle is: if two stretches share such a pair, they have the same middle.
+/-- In plain words: Take any two points on the number line and two numbers that are mirror images
+across their middle, not counting the room shared by the kept end and the middle; if the same two
+numbers are also such a mirror pair for another two points, both have the same middle.
 
 **Every mirror pair has one middle.** The kept end and the middle, whose room
 is not a mirror pair, are set aside on both stretches. -/
