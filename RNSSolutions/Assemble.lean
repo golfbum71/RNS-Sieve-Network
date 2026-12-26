@@ -81,6 +81,7 @@ import RNSSolutions.CollatzLaws
 import RNSSolutions.BrocardPhases
 import RNSSolutions.LargestGap
 import RNSSolutions.TwinSquareWindow
+import RNSSolutions.BrunSharp
 
 /-!
 # Assembling the network
@@ -903,3 +904,14 @@ theorem RNS.TwinSquareWindow.twin_window_iff_holds : RNS.TwinSquareWindow.twin_w
 
 #print axioms RNS.TwinSquareWindow.open_below_next_square_holds
 #print axioms RNS.TwinSquareWindow.twin_window_iff_holds
+
+/-- `BrunTwinBound`, `BrunTruncation`, `BrunAnalytic`, `MertensSecond` → `BrunSharp`: Brun's twin
+bound with log log squared, with every arrow inside the network joined. The one remaining hypothesis
+is the outside claim `MertensSecond.mertens_second_remainder` (from PNT+). -/
+theorem RNS.BrunSharp.twin_count_loglog_of_mertens_second
+    (h : RNS.MertensSecond.mertens_second_remainder) : RNS.BrunSharp.twin_count_loglog :=
+  RNS.BrunSharp.twin_count_loglog_step RNS.BrunTwinBound.twin_sifted_bound_holds
+    RNS.BrunTwinBound.twin_count_le_sifted_holds RNS.BrunTruncation.esymm_power_bound_holds
+    RNS.BrunAnalytic.twin_product_bound_holds (RNS.MertensSecond.prime_reciprocal_upper_step h)
+
+#print axioms RNS.BrunSharp.twin_count_loglog_of_mertens_second

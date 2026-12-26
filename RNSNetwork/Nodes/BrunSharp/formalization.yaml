@@ -1,5 +1,5 @@
 # Node metadata, following the shape of IEANTN's formalization.yaml.
-# Planned node (2026-11-08, from Ford's Spring 2023 sieve notes, Ch. 1-4): scoped, no Lean yet. See docs/NODE_LIST.md.
+# See docs/NODE_LIST.md for the plain-language list of all nodes.
 
 node:
   id: BrunSharp.v1
@@ -7,29 +7,64 @@ node:
   version: v1
   order: 79
   kind: paper
-  status: planned
+  status: active
   title: Brun's twin bound with log log squared
-  description: Twin prime pairs up to N number at most a constant times N times (log log N over log N)
-    squared, by stopping inclusion-exclusion after about four times the logarithm of one over the twin
-    share, with the wheels up to N to the one over 16 log log N. Ford Section 1.11.1, Brun's 1919 bound.
-  improves: BrunAnalytic proves N over log N to the 3/2; this reaches Brun's own exponent, within log
-    log N squared of the truth.
-conclusions: []
-planned:
-  source_status: New
-  rests_on:
-  - BrunTwinBound
-  - BrunTruncation
-  - ShareAsymptotics
-  claims:
-  - twin_count_loglog
-  tier: 'Tier 2: the same stages as BrunAnalytic with Ford''s choice of parameters.'
-  plan: Take the stopping point the even integer near 4 log(1/V(z)); BrunTruncation's power bound gives
-    error (e/4)^(k+1), at most V(z)^(3/2); the remainders sum to N^(1/2+o(1)).
+  description: >-
+    Twin prime pairs up to N number at most a constant times N times (log log N over log N)
+    squared, from some point on. The wheels are those below e to the (log N over 16 log log N),
+    that is up to N to the one over 16 log log N, and inclusion-exclusion stops after about
+    8 log log N wheels. Ford Section 1.11.1, Brun's 1919 bound.
+  improves: >-
+    BrunAnalytic proves N over log N to the 3/2; this reaches Brun's own bound, within log log N
+    squared of the conjectured count.
+  key_step: >-
+    sharp_core: with l the logarithm of N and lam the logarithm of l, take the wheels below about
+    e to the l/(16 lam) and stop after about 8 lam wheels; then the product term is at most
+    512 (lam/l) squared and the truncation error, the sieve's error term and the small positions
+    are each at most N over l squared.
+  notation: |
+    $\pi_2(N) = \#\{\,1 \le n \le N : n,\ n+2 \text{ both prime}\,\}$.
+conclusions:
+- id: twin_count_loglog
+  declaration: RNS.BrunSharp.twin_count_loglog
+  summary: From some point on, the twin prime pairs up to N are at most a constant times N times
+    (log log N over log N) squared.
+  plain: "From some point on, the number of twin prime pairs up to N is at most a fixed constant times N times (log log N divided by log N) squared."
+  math: |
+    There are constants $C$ and $N_0$ such that for every $N \ge N_0$:
+
+    $$\pi_2(N) \le C\,N \left(\frac{\log\log N}{\log N}\right)^2$$
+  imports:
+  - BrunTwinBound.v1.twin_sifted_bound
+  - BrunTwinBound.v1.twin_count_le_sifted
+  - BrunTruncation.v1.esymm_power_bound
+  - BrunAnalytic.v1.twin_product_bound
+  - MertensSecond.v1.prime_reciprocal_upper
+  imports_status: identified
+  justifications:
+  - id: lean-proof
+    kind: lean-draft
+    solution: RNSSolutions/BrunSharp.lean
+    declaration: RNS.BrunSharp.twin_count_loglog_step
+    note: Draft Lean proof (2026-12-26), awaiting the GitHub build. The step takes its imports as
+      named hypotheses; in RNSSolutions/Assemble.lean every arrow inside the network is joined
+      (`twin_count_loglog_of_mertens_second`), leaving only the outside claim
+      MertensSecond.mertens_second_remainder.
+  designated: lean-proof
 sources:
 - title: K. Ford, Sieve Methods Lecture Notes, Spring 2023
   url: https://mail.ford126.web.illinois.edu/sieve2023.pdf
-  relationship: Section 1.11.1 and Theorem 1.7
+  relationship: Section 1.11.1 (the choice of wheels and stopping point) and Theorem 1.7
+- title: Brun's theorem (Wikipedia)
+  url: https://en.wikipedia.org/wiki/Brun%27s_theorem
+  relationship: states Brun's 1919 bound, which this node proves
 related:
 - node: BrunTheorem
   note: the reciprocal sum, already proved from the weaker bound
+- node: SelbergTwinRails
+  note: Selberg's sieve removes the log log squared and reaches N over log N squared
+history:
+  - date: "2026-11-08"
+    note: "Scoped from Ford's notes, Section 1.11.1"
+  - date: "2026-12-26"
+    note: "BrunSharp: draft. As proved, differs from the plan: rests on BrunAnalytic's twin product bound and MertensSecond instead of ShareAsymptotics; the stopping point is about 8 log log N rather than 4 log(1/V(z)), which is the same size."
