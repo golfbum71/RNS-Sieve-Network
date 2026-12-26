@@ -84,7 +84,7 @@ private theorem poisson_scaled (ψ : 𝓢(ℝ, ℂ)) {L : ℝ} (hL : 0 < L) :
       rw [AddCircle.coe_zero]
       exact AddCircle.fourier_eval_zero n
     -- and the stretch lemma above.
-    rw [h0, mul_one, SchwartzMap.fourier_coe, fourier_scale ψ hL (g : ℝ → ℂ) hg]
+    rw [h0, mul_one, ← SchwartzMap.fourier_coe, fourier_scale ψ hL (g : ℝ → ℂ) hg]
   -- Substitute into Poisson summation,
   simp only [zero_add] at hP
   simp_rw [h1, hg] at hP
