@@ -264,6 +264,7 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 - [`SurvivorCount`](SurvivorCount.md) — the exact count that the truncations bracket
 - [`TuranCycle`](TuranCycle.md) — the other elementary sieve bound on the same positions
 - [`BrunTwinSum`](BrunTwinSum.md) — Brun's theorem, the first application of his sieve (cited)
+- [`BrunSieveTauCeti`](BrunSieveTauCeti.md) — Tau Ceti proves Brun's refined brackets, truncating by the sizes of the prime factors (brun_upper, brun_lower); here the truncation is by the number of wheels, at every depth
 
 ## History
 

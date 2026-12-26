@@ -59,6 +59,9 @@ conclusions:
     note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only,
       2026-11-06). Recorded as noncompliant only because no Comparator receipt exists yet.
   designated: lean-proof
+related:
+- node: BrunSieveTauCeti
+  note: "Tau Ceti's Brun brackets stop inclusion-exclusion by the sizes of the prime factors instead of their number (brun_upper, brun_lower)"
 sources:
 - title: Brun sieve (Wikipedia)
   url: https://en.wikipedia.org/wiki/Brun_sieve

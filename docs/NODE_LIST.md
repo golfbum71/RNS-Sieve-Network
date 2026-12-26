@@ -1677,3 +1677,10 @@ Tau Ceti proves Selberg's upper bound for prime pairs in one uniform statement: 
 - Lean (outside claims): `prime_pairs_le`; word for word from Tau Ceti at tag main-2026-12-25
 - Rests on: Mathlib only (related: `SelbergTwinRails`, `GapPairs`, `GapConstant`, `Schnirelmann`)
 - Status: Outside source, proved in Lean in Tau Ceti (no sorry, no axiom by text search); taken as named hypotheses.
+
+### 145. `BrunSieveTauCeti` — Brun's combinatorial sieve brackets (Tau Ceti)
+Tau Ceti proves Brun's combinatorial sieve inequalities: truncate inclusion-exclusion by keeping a divisor only when its prime factors, read from the largest down, pass size conditions set by a level y and a parameter beta, alternately on odd and on even steps. The odd-step truncation bounds the survivors from above, the even-step one from below, and every kept divisor is below y. This is Brun's refined sieve, which truncates by the sizes of the prime factors; this network's BrunPureSieve truncates by their number. Definitions and statements are copied here word for word as named hypotheses.
+- Sources: [Tau Ceti, SelbergSieve/Combinatorial.lean](https://github.com/TauCetiProject/TauCeti/blob/main-2026-12-25/TauCeti/NumberTheory/SelbergSieve/Combinatorial.lean); [Brun sieve](https://en.wikipedia.org/wiki/Brun_sieve)
+- Lean (outside claims): `brun_upper`, `brun_lower`, `brun_support`; word for word from Tau Ceti at tag main-2026-12-25
+- Rests on: Mathlib only (related: `BrunPureSieve`, `BrunTruncation`, `FundamentalLemma`)
+- Status: Outside source, proved in Lean in Tau Ceti (no sorry, no axiom by text search); taken as named hypotheses.

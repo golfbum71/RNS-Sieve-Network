@@ -107,6 +107,12 @@ Published work this node rests on or relates to; each entry says how.
 
 - [Brun sieve (Wikipedia)](https://en.wikipedia.org/wiki/Brun_sieve) — describes Brun's sieve, a careful use of inclusion-exclusion; this node is its truncation stage
 
+## Related nodes
+
+Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
+
+- [`BrunSieveTauCeti`](BrunSieveTauCeti.md) — Tau Ceti's Brun brackets stop inclusion-exclusion by the sizes of the prime factors instead of their number (brun_upper, brun_lower)
+
 ## History
 
 How this node was found and built, including changes of approach that the final proof does not show.

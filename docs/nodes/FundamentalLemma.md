@@ -21,6 +21,7 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 
 - [`CeilingOvershoot`](CeilingOvershoot.md) — the failure at the square root that the lemma's range excludes
 - [`ShareAsymptotics`](ShareAsymptotics.md) — the shares it compares with
+- [`BrunSieveTauCeti`](BrunSieveTauCeti.md) — Brun's brackets, the input to the fundamental estimate, are proved in Tau Ceti (BrunSieveTauCeti)
 
 ## Planned
 

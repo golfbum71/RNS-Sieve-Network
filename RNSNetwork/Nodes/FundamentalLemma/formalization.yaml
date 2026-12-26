@@ -35,3 +35,5 @@ related:
   note: the failure at the square root that the lemma's range excludes
 - node: ShareAsymptotics
   note: the shares it compares with
+- node: BrunSieveTauCeti
+  note: "Brun's brackets, the input to the fundamental estimate, are proved in Tau Ceti (BrunSieveTauCeti)"
