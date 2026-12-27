@@ -86,6 +86,8 @@ import RNSSolutions.ErdosSmallGaps
 import RNSSolutions.PrimeNumberTheorem
 import RNSSolutions.BandSmoothCount
 import RNSSolutions.SmoothNumbers
+import RNSSolutions.ErdosRankin
+import RNSSolutions.ErdosRankinBound
 
 /-!
 # Assembling the network
@@ -938,3 +940,20 @@ theorem RNS.BandSmoothCount.band_smooth_bound_of_mertens_first
   RNS.BandSmoothCount.band_smooth_bound_step RNS.SmoothNumbers.rankin_upper_holds h
 
 #print axioms RNS.BandSmoothCount.band_smooth_bound_of_mertens_first
+
+/-- `ErdosRankin`, `BandSmoothCount`, `PrimeNumberTheorem`, `MertensTauCeti`, `MertensSecond` →
+`ErdosRankinBound`: Rankin's bound for the longest blocked run, with every arrow inside the network
+joined. The remaining hypotheses are outside claims: `PrimeNumberTheorem.pnt_equivalent` and
+`MertensSecond.mertens_second_remainder` (from PNT+), `MertensTauCeti.mertens_third_limit` and
+`MertensFirstTauCeti.mertens_first_upper` (from Tau Ceti). -/
+theorem RNS.ErdosRankinBound.erdos_rankin_bound_of_outside
+    (hpnt : RNS.PrimeNumberTheorem.pnt_equivalent) (hmt : RNS.MertensTauCeti.mertens_third_limit)
+    (hms : RNS.MertensSecond.mertens_second_remainder)
+    (hmf : RNS.MertensFirstTauCeti.mertens_first_upper) :
+    RNS.ErdosRankinBound.erdos_rankin_bound :=
+  RNS.ErdosRankinBound.erdos_rankin_bound_step RNS.ErdosRankin.erdos_rankin_cover_holds
+    (RNS.BandSmoothCount.band_smooth_bound_of_mertens_first hmf)
+    (RNS.PrimeNumberTheorem.prime_number_theorem_step hpnt) hmt
+    (RNS.MertensSecond.prime_reciprocal_upper_step hms)
+
+#print axioms RNS.ErdosRankinBound.erdos_rankin_bound_of_outside
