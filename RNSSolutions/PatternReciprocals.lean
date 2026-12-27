@@ -19,13 +19,11 @@ import Mathlib.Tactic.NormNum
 /-!
 # Proofs for PatternReciprocals
 
-Built clean on GitHub (standard axioms only, 2026-11-15).
-
-Imports claims only. `summable_of_count_bound` is proved outright (Mathlib only),
-by the stretch argument of `BrunTheorem`: the sum up to `2ᴷ` is the sum of the
-stretches from `2ᵏ` to `2ᵏ⁺¹`; a stretch adds at most one over `2ᵏ` per position
-in it, so at most 2 always, and at most a constant over `(k + 1)²` once `2ᵏ⁺¹`
-passes the start of the count bound.
+Imports claims only. `summable_of_count_bound_rpow` is proved outright (Mathlib
+only), by the stretch argument: the sum up to `2ᴷ` is the sum of the stretches
+from `2ᵏ` to `2ᵏ⁺¹`; a stretch adds at most one over `2ᵏ` per position in it, so
+at most 2 always, and at most a constant over `(k + 1)^α` once `2ᵏ⁺¹` passes the
+start of the count bound. `summable_of_count_bound` is its case `α = 2`.
 
 `pattern_count_bound` is a step from `GapPairs.gap_pair_bound_totient`: take two
 offsets, the smaller and a larger one; a position fitting the pattern, moved up
@@ -63,15 +61,6 @@ theorem sum_dyadic (P : ℕ → Prop) (K : ℕ) :
         (Nat.pow_le_pow_right (by norm_num) (Nat.le_add_right K 1)),
       ih, Finset.sum_range_succ]
     all_goals rfl
-
-/-- **Routine.** n ≤ 2^n. -/
-theorem le_two_pow (n : ℕ) : n ≤ 2 ^ n := by
-  induction n with
-  | zero => simp
-  | succ n ih =>
-    have h1 : 1 ≤ 2 ^ n := Nat.one_le_two_pow
-    rw [pow_succ]
-    omega
 
 /-- **Routine.** The positions up to M with the property are at most M. -/
 theorem position_count_le (P : ℕ → Prop) (M : ℕ) : (position_count P M : ℝ) ≤ (M : ℝ) := by
@@ -128,62 +117,73 @@ theorem block_le_two (P : ℕ → Prop) (k : ℕ) : block P k ≤ 2 := by
     field_simp
   linarith
 
-/-- Once `2ᵏ⁺¹` passes the start, a stretch adds at most a constant over `(k + 1)²`. -/
-theorem block_le_tail (P : ℕ → Prop) (C N₀ : ℝ) (hC0 : 0 ≤ C)
-    (hC : ∀ N : ℕ, N₀ ≤ (N : ℝ) → (position_count P N : ℝ) ≤ C * N / Real.log N ^ 2)
+/-- Once `2ᵏ⁺¹` passes the start, a stretch adds at most a constant over `(k + 1)` to the
+power `α`. -/
+theorem block_le_tail (P : ℕ → Prop) (α C N₀ : ℝ)
+    (hC : ∀ N : ℕ, N₀ ≤ (N : ℝ) → (position_count P N : ℝ) ≤ C * N / Real.log N ^ α)
     (k : ℕ) (hk : N₀ ≤ ((2 ^ (k + 1) : ℕ) : ℝ)) :
-    block P k ≤ 2 * C / Real.log 2 ^ 2 * (1 / ((k : ℝ) + 1) ^ 2) := by
+    block P k ≤ 2 * C / Real.log 2 ^ α * (1 / ((k : ℝ) + 1) ^ α) := by
   -- The stretch bound and the count bound at 2^(k+1).
   have h1 := block_le P k
   have h2 := hC (2 ^ (k + 1)) hk
   -- log 2 is positive.
   have hl2 : 0 < Real.log 2 := Real.log_pos (by norm_num)
-  -- log(2^(k+1)) = (k + 1) log 2.
+  have hk1 : (0 : ℝ) < (k : ℝ) + 1 := by positivity
+  -- log(2^(k+1)) = (k + 1) log 2, so its power α splits as (k + 1)^α × (log 2)^α.
   have hlog : Real.log (((2 ^ (k + 1) : ℕ) : ℝ)) = ((k : ℝ) + 1) * Real.log 2 := by
     push_cast
     rw [Real.log_pow]
     push_cast
     ring
-  rw [hlog] at h2
+  have hsplit : Real.log (((2 ^ (k + 1) : ℕ) : ℝ)) ^ α
+      = ((k : ℝ) + 1) ^ α * Real.log 2 ^ α := by
+    rw [hlog, Real.mul_rpow hk1.le hl2.le]
+  rw [hsplit] at h2
+  have hq : (0 : ℝ) < ((k : ℝ) + 1) ^ α := Real.rpow_pos_of_pos hk1 _
+  have hA : (0 : ℝ) < Real.log 2 ^ α := Real.rpow_pos_of_pos hl2 _
   have hpk : (0 : ℝ) < 2 ^ k := by positivity
-  have hk1 : (0 : ℝ) < (k : ℝ) + 1 := by positivity
   -- Multiply the count bound by 1/2^k and simplify C × 2^(k+1) / 2^k to 2C.
   have h3 := mul_le_mul_of_nonneg_right h2 (show (0 : ℝ) ≤ 1 / 2 ^ k by positivity)
-  have h4 : C * ((2 ^ (k + 1) : ℕ) : ℝ) / (((k : ℝ) + 1) * Real.log 2) ^ 2 * (1 / 2 ^ k)
-      = 2 * C / Real.log 2 ^ 2 * (1 / ((k : ℝ) + 1) ^ 2) := by
+  have h4 : C * ((2 ^ (k + 1) : ℕ) : ℝ) / (((k : ℝ) + 1) ^ α * Real.log 2 ^ α) * (1 / 2 ^ k)
+      = 2 * C / Real.log 2 ^ α * (1 / ((k : ℝ) + 1) ^ α) := by
     push_cast
     rw [pow_succ]
     field_simp
-    try ring
+    ring
   linarith
 
-/-- The claim `summable_of_count_bound`. -/
-theorem summable_of_count_bound_holds : summable_of_count_bound := by
-  intro P hP
+/-- The claim `summable_of_count_bound_rpow`: the general fact for any power `α` above 1. -/
+theorem summable_of_count_bound_rpow_holds : summable_of_count_bound_rpow := by
+  intro P α hα hP
   -- The count bound with constant C from N₀ on.
   obtain ⟨C, N₀, hC⟩ := hP
   -- (Replace C by max(C, 0) so it is not negative.)
   have hC' : ∀ N : ℕ, N₀ ≤ (N : ℝ) →
-      (position_count P N : ℝ) ≤ max C 0 * N / Real.log N ^ 2 := by
+      (position_count P N : ℝ) ≤ max C 0 * N / Real.log N ^ α := by
     intro N hN
     have h1 := hC N hN
-    have h2 : C * N / Real.log N ^ 2 ≤ max C 0 * N / Real.log N ^ 2 := by
-      apply div_le_div_of_nonneg_right _ (by positivity)
+    have h2 : C * N / Real.log N ^ α ≤ max C 0 * N / Real.log N ^ α := by
+      apply div_le_div_of_nonneg_right _ (Real.rpow_nonneg (Real.log_natCast_nonneg N) _)
       exact mul_le_mul_of_nonneg_right (le_max_left C 0) (Nat.cast_nonneg N)
     linarith
-  have hC0 : 0 ≤ max C 0 := le_max_right C 0
   -- From the stretch k₀ = ⌈N₀⌉ + 1 on, the tail bound applies.
   obtain ⟨k₀, hk₀⟩ : ∃ k₀ : ℕ, k₀ = ⌈N₀⌉₊ + 1 := ⟨_, rfl⟩
-  -- Let D = 2 × max(C, 0) / (log 2)².
-  obtain ⟨D, hD⟩ : ∃ D : ℝ, D = 2 * max C 0 / Real.log 2 ^ 2 := ⟨_, rfl⟩
+  -- Let D = 2 × max(C, 0) / (log 2)^α.
+  obtain ⟨D, hD⟩ : ∃ D : ℝ, D = 2 * max C 0 / Real.log 2 ^ α := ⟨_, rfl⟩
   have hD0 : 0 ≤ D := by
+    have : 0 < Real.log 2 := Real.log_pos (by norm_num)
+    have : 0 < Real.log 2 ^ α := Real.rpow_pos_of_pos this _
     rw [hD]
-    positivity
-  -- Majorant g: 2 for each early stretch, plus D/k² for every stretch.
-  let g : ℕ → ℝ := fun k => (if k < k₀ then (2 : ℝ) else 0) + D * (1 / (k : ℝ) ^ 2)
-  -- The series 1/k² converges,
-  have hpser : Summable (fun k : ℕ => 1 / (k : ℝ) ^ 2) :=
-    Real.summable_one_div_nat_pow.mpr (by norm_num)
+    exact div_nonneg (mul_nonneg (by norm_num) (le_max_right C 0)) this.le
+  -- Majorant g: 2 for each early stretch, plus D/k^α for every stretch.
+  obtain ⟨g, hgdef⟩ : ∃ g : ℕ → ℝ,
+      g = fun k => (if k < k₀ then (2 : ℝ) else 0) + D * (1 / (k : ℝ) ^ α) := ⟨_, rfl⟩
+  -- Each power term is not negative.
+  have hpow0 : ∀ k : ℕ, 0 ≤ D * (1 / (k : ℝ) ^ α) := fun k =>
+    mul_nonneg hD0 (one_div_nonneg.mpr (Real.rpow_nonneg (Nat.cast_nonneg k) _))
+  -- The series 1/k^α converges (α > 1),
+  have hpser : Summable (fun k : ℕ => 1 / (k : ℝ) ^ α) :=
+    Real.summable_one_div_nat_rpow.mpr hα
   -- and the early part is a finite sum,
   have hfin : Summable (fun k : ℕ => if k < k₀ then (2 : ℝ) else 0) := by
     apply summable_of_ne_finset_zero (s := Finset.range k₀)
@@ -191,42 +191,42 @@ theorem summable_of_count_bound_holds : summable_of_count_bound := by
     rw [Finset.mem_range] at hb
     exact ite_eq_right hb
   -- so the sum of g converges,
-  have hg : Summable g := hfin.add (hpser.mul_left D)
+  have hg : Summable g := by
+    rw [hgdef]
+    exact hfin.add (hpser.mul_left D)
   -- and its terms are not negative.
   have hg0 : ∀ k, 0 ≤ g k := by
     intro k
+    rw [hgdef]
     have h1 : (0 : ℝ) ≤ if k < k₀ then (2 : ℝ) else 0 := by split_ifs <;> norm_num
-    have h2 : 0 ≤ D * (1 / (k : ℝ) ^ 2) := mul_nonneg hD0 (by positivity)
-    exact add_nonneg h1 h2
+    exact add_nonneg h1 (hpow0 k)
   -- Each stretch is at most the matching term of g:
   have hblock : ∀ k, block P k ≤ g k := by
     intro k
-    have h2 : 0 ≤ D * (1 / (k : ℝ) ^ 2) := mul_nonneg hD0 (by positivity)
+    rw [hgdef]
     by_cases hk : k < k₀
-    · show block P k ≤ (if k < k₀ then (2 : ℝ) else 0) + D * (1 / (k : ℝ) ^ 2)
-      -- an early stretch is at most 2;
+    · -- an early stretch is at most 2;
       rw [ite_eq_left hk]
-      linarith [block_le_two P k]
-    · show block P k ≤ (if k < k₀ then (2 : ℝ) else 0) + D * (1 / (k : ℝ) ^ 2)
-      -- a later stretch:
+      linarith [block_le_two P k, hpow0 k]
+    · -- a later stretch:
       rw [ite_eq_right hk, zero_add]
-      have hkk : k₀ ≤ k := by omega
       have hk1 : 1 ≤ k := by omega
       -- 2^(k+1) is past N₀ (k ≥ ⌈N₀⌉ + 1 and 2^(k+1) ≥ k + 1),
       have hceil : N₀ ≤ (⌈N₀⌉₊ : ℝ) := Nat.le_ceil N₀
       have hkR : ((⌈N₀⌉₊ : ℕ) : ℝ) + 1 ≤ (k : ℝ) := by
         have : ⌈N₀⌉₊ + 1 ≤ k := by omega
         exact_mod_cast this
-      have hpow : (k + 1 : ℕ) ≤ 2 ^ (k + 1) := le_two_pow (k + 1)
+      have hpow : (k + 1 : ℕ) ≤ 2 ^ (k + 1) := (Nat.lt_two_pow_self (n := k + 1)).le
       have hpowR : ((k : ℝ) + 1) ≤ ((2 ^ (k + 1) : ℕ) : ℝ) := by exact_mod_cast hpow
       have hpow' : N₀ ≤ ((2 ^ (k + 1) : ℕ) : ℝ) := by linarith
       -- the tail bound applies,
-      have ht := block_le_tail P (max C 0) N₀ hC0 hC' k hpow'
+      have ht := block_le_tail P α (max C 0) N₀ hC' k hpow'
       have hkpos : (0 : ℝ) < (k : ℝ) := by exact_mod_cast hk1
-      -- and 1/(k + 1)² ≤ 1/k².
-      have hr : (k : ℝ) ^ 2 ≤ ((k : ℝ) + 1) ^ 2 := pow_le_pow_left₀ hkpos.le (by linarith) 2
-      have hr' : 1 / ((k : ℝ) + 1) ^ 2 ≤ 1 / (k : ℝ) ^ 2 :=
-        one_div_le_one_div_of_le (by positivity) hr
+      -- and 1/(k + 1)^α ≤ 1/k^α.
+      have hr : (k : ℝ) ^ α ≤ ((k : ℝ) + 1) ^ α :=
+        Real.rpow_le_rpow hkpos.le (by linarith) (by linarith)
+      have hr' : 1 / ((k : ℝ) + 1) ^ α ≤ 1 / (k : ℝ) ^ α :=
+        one_div_le_one_div_of_le (Real.rpow_pos_of_pos hkpos _) hr
       have := mul_le_mul_of_nonneg_left hr' hD0
       rw [← hD] at ht
       linarith
@@ -238,7 +238,7 @@ theorem summable_of_count_bound_holds : summable_of_count_bound := by
       -- The sum up to n is at most the sum up to 2^n,
       ≤ ∑ i ∈ Finset.range (2 ^ n), reciprocal_of P i := by
         apply Finset.sum_le_sum_of_subset_of_nonneg
-        · exact Finset.range_subset_range.mpr (le_two_pow n)
+        · exact Finset.range_subset_range.mpr (Nat.lt_two_pow_self (n := n)).le
         · intro i _ _
           exact reciprocal_nonneg P i
     -- which is the sum of the first n stretches,
@@ -247,6 +247,13 @@ theorem summable_of_count_bound_holds : summable_of_count_bound := by
     _ ≤ ∑ k ∈ Finset.range n, g k := Finset.sum_le_sum (fun k _ => hblock k)
     -- and that is at most the total of g.
     _ ≤ ∑' k, g k := hg.sum_le_tsum _ (fun k _ => hg0 k)
+
+/-- The claim `summable_of_count_bound`: the case `α = 2` of `summable_of_count_bound_rpow`. -/
+theorem summable_of_count_bound_holds : summable_of_count_bound := by
+  rintro P ⟨C, N₀, hC⟩
+  refine summable_of_count_bound_rpow_holds P 2 one_lt_two ⟨C, N₀, fun N hN => ?_⟩
+  rw [Real.rpow_two]
+  exact hC N hN
 
 /-- **Step.**
 
@@ -343,6 +350,7 @@ theorem pattern_reciprocal_summable_step (h_sum : summable_of_count_bound)
 
 end RNS.PatternReciprocals
 
+#print axioms RNS.PatternReciprocals.summable_of_count_bound_rpow_holds
 #print axioms RNS.PatternReciprocals.summable_of_count_bound_holds
 #print axioms RNS.PatternReciprocals.pattern_count_bound_step
 #print axioms RNS.PatternReciprocals.pattern_reciprocal_summable_step

@@ -6,6 +6,7 @@ Authors: Geoffrey Fischer
 import RNSNetwork.Nodes.GapPairs.Conclusions   -- `gap_pair_bound_totient`
 import Mathlib.Topology.Algebra.InfiniteSum.Defs
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 /-!
 # PatternReciprocals — reciprocal sums converge for every pattern of two or more
@@ -50,6 +51,19 @@ noncomputable def reciprocal_of (P : ℕ → Prop) (n : ℕ) : ℝ :=
 /-- A position fits the pattern of offsets `H` when the position plus every
 offset is prime. -/
 def fits (H : Finset ℕ) (n : ℕ) : Prop := ∀ h ∈ H, (n + h).Prime
+
+/-- In plain words: If, from some point on, the positions up to N with some property number at most
+a constant times N divided by (log N) to a power above 1, then adding up 1 over each such position
+gives a finite total.
+
+**The general fact, for any power above 1.** If, from some start on, the
+positions with `P` up to `N` number at most a constant times `N` over
+(log N)^α with α > 1, then the reciprocals of the positions with `P` add up to
+a finite total. -/
+def summable_of_count_bound_rpow : Prop :=
+  ∀ (P : ℕ → Prop) (α : ℝ), 1 < α → (∃ C N₀ : ℝ, ∀ N : ℕ, N₀ ≤ (N : ℝ) →
+      (position_count P N : ℝ) ≤ C * N / Real.log N ^ α) →
+    Summable (reciprocal_of P)
 
 /-- In plain words: If, from some point on, the positions up to N with some property number at most
 a constant times N divided by (log N)², then adding up 1 over each such position gives a finite

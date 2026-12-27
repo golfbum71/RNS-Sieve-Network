@@ -22,24 +22,22 @@ squared over (log of it) squared; the chain used here (`BrunAnalytic`) proves
 the weaker constant times the number over (log of it) to the power three
 halves, which is enough for convergence.
 
-Proved in this network through `BrunTheorem`, resting only on Mertens' second
-theorem (PNT+). The statement is meant to follow the one on lean-lang.org's
-problem list (the match is not yet checked).
-
 Metadata: `formalization.yaml`.
 -/
 
 namespace RNS.BrunTwinSum
 
 /-- The contribution of `p` to Brun's sum: `1/p + 1/(p+2)` when `p` and
-`p + 2` are both prime, and 0 otherwise. -/
+`p + 2` are both prime, and 0 otherwise. It is the same function as
+`BrunTheorem.twin_reciprocal`, written with `p + 2` cast as a whole number, the
+spelling of the outside statement this node records (see `formalization.yaml`). -/
 noncomputable def twin_reciprocal (p : Nat) : ℝ :=
   if p.Prime ∧ (p + 2).Prime then 1 / (p : ℝ) + 1 / ((p + 2 : Nat) : ℝ) else 0
 
-/-- In plain words: Adding up 1 over each twin prime gives a finite total, even though there may be
-infinitely many twin primes.
+/-- In plain words: Adding up 1/p + 1/(p + 2) over all twin prime pairs p, p + 2 gives a finite
+total, even though there may be infinitely many twin primes.
 
-**Brun's theorem** (proved from Mertens' second theorem). The twin-prime reciprocals have a finite sum. -/
+**Brun's theorem.** The twin-prime reciprocals have a finite sum. -/
 def brun_sum_finite : Prop :=
   Summable twin_reciprocal
 

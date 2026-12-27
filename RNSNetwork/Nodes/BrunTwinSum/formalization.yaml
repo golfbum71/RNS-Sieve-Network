@@ -20,7 +20,7 @@ conclusions:
 - id: brun_sum_finite
   declaration: RNS.BrunTwinSum.brun_sum_finite
   summary: The twin-prime reciprocals have a finite sum.
-  plain: "Adding up 1 over each twin prime gives a finite total, even though there may be infinitely many twin primes."
+  plain: "Adding up 1/p + 1/(p + 2) over all twin prime pairs p, p + 2 gives a finite total, even though there may be infinitely many twin primes."
   math: |
     $$\sum_{\substack{p,\ p+2 \\ \text{both prime}}} \left(\frac1p + \frac{1}{p+2}\right) < \infty$$
   imports:

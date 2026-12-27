@@ -68,7 +68,7 @@
 | 66 | [`BrunTruncation`](BrunTruncation.md) | stopping inclusion-exclusion early for a product of shares (Brun stage 3) | proved in Lean |
 | 67 | [`BrunTwinBound`](BrunTwinBound.md) | Brun's upper bound for the twin survivors, with every error term (Brun stage 4) | proved in Lean |
 | 68 | [`MertensSecond`](MertensSecond.md) | the sum of the reciprocals of the primes (Mertens' second theorem) | proved in Lean |
-| 69 | [`BrunAnalytic`](BrunAnalytic.md) | how few twin primes there are (Brun stage 5) | proved in Lean |
+| 69 | [`BrunAnalytic`](BrunAnalytic.md) | how few twin primes there are | proved in Lean |
 | 70 | [`BrunTheorem`](BrunTheorem.md) | the reciprocals of the twin primes have a finite sum (Brun's theorem) | proved in Lean |
 | 71 | [`GapConstant`](GapConstant.md) | the constant for any even gap | proved in Lean |
 | 72 | [`PolyaCutoff`](PolyaCutoff.md) | sifting to Polya's cutoff gives the Hardy-Littlewood constant exactly | proved in Lean |

@@ -15,7 +15,7 @@ The sum runs over all twin prime pairs $`p,\ p+2`$.
 <a id="brun_sum_finite"></a>
 ### `brun_sum_finite`
 
-Adding up 1 over each twin prime gives a finite total, even though there may be infinitely many twin primes.
+Adding up 1/p + 1/(p + 2) over all twin prime pairs p, p + 2 gives a finite total, even though there may be infinitely many twin primes.
 
 The twin-prime reciprocals have a finite sum.
 
@@ -26,10 +26,10 @@ The twin-prime reciprocals have a finite sum.
 ```
 
 ```lean
-/-- In plain words: Adding up 1 over each twin prime gives a finite total, even though there may be
-infinitely many twin primes.
+/-- In plain words: Adding up 1/p + 1/(p + 2) over all twin prime pairs p, p + 2 gives a finite
+total, even though there may be infinitely many twin primes.
 
-**Brun's theorem** (proved from Mertens' second theorem). The twin-prime reciprocals have a finite sum. -/
+**Brun's theorem.** The twin-prime reciprocals have a finite sum. -/
 def brun_sum_finite : Prop :=
   Summable twin_reciprocal
 ```
