@@ -85,6 +85,7 @@ import RNSSolutions.BrunSharp
 import RNSSolutions.ErdosSmallGaps
 import RNSSolutions.PrimeNumberTheorem
 import RNSSolutions.BandSmoothCount
+import RNSSolutions.SmoothNumbers
 
 /-!
 # Assembling the network
