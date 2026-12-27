@@ -66,7 +66,7 @@ input 1 equals π × (1/2 − x), the sum of the sawtooth wave's Fourier series.
 
 **The sawtooth's Fourier series at 1.** For `0 < x < 1`, Mathlib's
 `sinZeta x`, the continuation of `∑ sin(2π n x) / nˢ`, equals `π (1/2 - x)` at
-1. Proved here from `sawtooth_partial_sums` and the cited
+1. Proved here from `sawtooth_partial_sums` and the node's claim
 `sin_zeta_at_one_eq_series`. -/
 def sin_zeta_at_one : Prop :=
   ∀ x : ℝ, 0 < x → x < 1 →

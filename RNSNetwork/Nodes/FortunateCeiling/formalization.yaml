@@ -10,8 +10,9 @@ node:
   status: active
   improves: ShieldCertificates gives the window (from a cutoff up to its square, prime means no wheel
     divides); this node shows that every number which, added to the cycle, lands on a prime is
-    already wheel-free, so the window applies to it. That settles the RNS half of two open statements
-    in DeepMind's formal-conjectures (Fortune's conjecture and OEIS A038771).
+    already wheel-free, so the window applies to it. It reduces two open statements in DeepMind's
+    formal-conjectures to size bounds (Fortune's conjecture to the square ceiling, Kamenetsky's to the
+    cube) and proves the A038771 floor; the floor and cube claims use Mathlib directly, not the window.
   title: what lands on a prime just above the cycle (Fortune's conjecture, OEIS A038771)
   description: Add a number above 1 to the combined cycle of the wheels. If the sum is prime, no wheel
     divides the number added, so it is prime below the next prime's square, a composite one is at
@@ -128,7 +129,7 @@ conclusions:
 - id: primorial_eq_cycle
   declaration: RNS.FortunateCeiling.primorial_eq_cycle
   summary: Mathlib's primorial up to a prime is the cycle of the wheels below the next prime.
-  plain: "Mathlib's primorial up to the n-th prime is the cycle of the wheels below the next prime."
+  plain: "Mathlib's primorial up to the n-th prime (counted from 0, so n = 0 is the prime 2) is the cycle of the wheels below the next prime."
   math: |
     For every $n \ge 0$:
 

@@ -17,11 +17,10 @@ is a prime or a product of exactly two primes: every prime factor is at least
 the cutoff, so three of them would already reach the cube. The composite ones
 are exactly the products of two primes that are each at least the cutoff.
 
-This is the almost-prime mechanism behind Chen's theorem (a sieve level at the
-cube root turns survivors into primes or semiprimes). It also shows exactly
-where the parity problem sits for the wheels: in this window a survivor is
-prime precisely when its number of prime factors (counted with multiplicity)
-is odd, and the wheels alone see no difference between one factor and two.
+This is the elementary cube-root analogue of the almost-prime step in sieve
+theory (compare Chen's theorem). In this window a survivor is prime precisely
+when its number of prime factors (counted with multiplicity) is odd; no wheel
+divides either kind.
 
 It generalises `FortunateCeiling.composite_shift_semiprime_below_cube`, which
 is the case of a number added to the cycle.

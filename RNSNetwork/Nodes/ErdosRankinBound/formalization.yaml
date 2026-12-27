@@ -69,7 +69,7 @@ related:
 - node: BlockingRuns
   note: turns the blocked run into a gap between survivors (Jacobsthal's function of the primorial)
 - node: LongGaps
-  note: OpenAI's stronger long-gap result, cited as an outside source
+  note: OpenAI's stronger long-gap result, a planned outside source
 history:
   - date: "2026-12-27"
     note: "ErdosRankinBound: draft (ErdosRankin stage 2)."

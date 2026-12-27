@@ -21,7 +21,7 @@ $`x, y, z`$ are integers.
 <a id="auxiliary_prime_theorem"></a>
 ### `auxiliary_prime_theorem`
 
-For an odd prime p that has an auxiliary prime (a wheel on which no two nonzero p-th powers are neighbours and p itself is not a p-th power), any whole-number solution of x^p + y^p + z^p = 0 has p dividing one of x, y, z.
+For an odd prime p that has an auxiliary prime (a wheel on which no two nonzero p-th powers are neighbours and p itself is not a p-th power), any integer solution (positive, negative or zero) of x^p + y^p + z^p = 0 has p dividing one of x, y, z.
 
 For an odd prime p with an auxiliary prime, any integer solution of x^p + y^p + z^p = 0 has p dividing x y z.
 
@@ -35,9 +35,9 @@ x^p + y^p + z^p = 0 \ \Longrightarrow \ p \mid xyz
 ```
 
 ```lean
-/-- In plain words: For an odd prime p that has an auxiliary prime (a wheel on which no two nonzero
-p-th powers are neighbours and p itself is not a p-th power), any whole-number solution of x^p +
-y^p + z^p = 0 has p dividing one of x, y, z.
+/-- In plain words: For an odd prime p that has an auxiliary prime (a wheel on which no two nonzero p-th
+powers are neighbours and p itself is not a p-th power), any integer solution (positive, negative or
+zero) of x^p + y^p + z^p = 0 has p dividing one of x, y, z.
 
 **Germain's general theorem.** For an odd prime `p` with an auxiliary
 prime `q`, any integer solution of `x^p + y^p + z^p = 0` has `p` dividing
@@ -149,7 +149,7 @@ def auxiliary_thirteen : Prop := auxiliary_prime 13 53
 <a id="fermat_first_case_seven"></a>
 ### `fermat_first_case_seven`
 
-Any whole-number solution of x^7 + y^7 = z^7 has 7 dividing one of x, y, z.
+Any integer solution of x^7 + y^7 = z^7 has 7 dividing one of x, y, z.
 
 Any integer solution of x^7 + y^7 = z^7 has 7 dividing x y z.
 
@@ -160,7 +160,7 @@ x^7 + y^7 = z^7 \ \Longrightarrow \ 7 \mid xyz
 ```
 
 ```lean
-/-- In plain words: Any whole-number solution of x^7 + y^7 = z^7 has 7 dividing one of x, y, z.
+/-- In plain words: Any integer solution of x^7 + y^7 = z^7 has 7 dividing one of x, y, z.
 
 **Fermat's first case for the exponent 7.** -/
 def fermat_first_case_seven : Prop :=
@@ -174,7 +174,7 @@ def fermat_first_case_seven : Prop :=
 <a id="fermat_first_case_thirteen"></a>
 ### `fermat_first_case_thirteen`
 
-Any whole-number solution of x^13 + y^13 = z^13 has 13 dividing one of x, y, z.
+Any integer solution of x^13 + y^13 = z^13 has 13 dividing one of x, y, z.
 
 Any integer solution of x^13 + y^13 = z^13 has 13 dividing x y z.
 
@@ -185,7 +185,7 @@ x^{13} + y^{13} = z^{13} \ \Longrightarrow \ 13 \mid xyz
 ```
 
 ```lean
-/-- In plain words: Any whole-number solution of x^13 + y^13 = z^13 has 13 dividing one of x, y, z.
+/-- In plain words: Any integer solution of x^13 + y^13 = z^13 has 13 dividing one of x, y, z.
 
 **Fermat's first case for the exponent 13.** -/
 def fermat_first_case_thirteen : Prop :=
@@ -198,7 +198,7 @@ def fermat_first_case_thirteen : Prop :=
 
 ## Explanation
 
-If some prime wheel q has no two p-th power positions next to each other and does not have p at a p-th power position (an auxiliary prime), then x^p + y^p + z^p = 0 forces p to divide x y z. The wheel 2p+1 is auxiliary for Sophie Germain primes; the wheels 29 and 53, checked position by position, are auxiliary for 7 and 13, giving the first case of Fermat's Last Theorem for those exponents, which are not Sophie Germain primes.
+If some prime wheel q has no two p-th powers of nonzero positions next to each other and does not have p at a p-th power position (an auxiliary prime), then x^p + y^p + z^p = 0 forces p to divide x y z. The wheel 2p+1 is auxiliary for Sophie Germain primes; the wheels 29 and 53, checked position by position, are auxiliary for 7 and 13, giving the first case of Fermat's Last Theorem for those exponents, which are not Sophie Germain primes.
 
 **Key step:** blocked: on an auxiliary wheel, three nonzero p-th powers cannot add to 0 (dividing by one of them would make two p-th powers neighbours), so the wheel divides one of x, y, z; then, as in SophieGermainTheorem, p would sit at a p-th power on that wheel, which the second condition forbids.
 

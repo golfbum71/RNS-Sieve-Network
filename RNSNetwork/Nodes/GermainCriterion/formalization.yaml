@@ -36,7 +36,9 @@ node:
     $\chi$ and $\psi$ are Dirichlet characters, $\bar\chi$ is the inverse character, and $\chi$ is **odd** when $\chi(-1) = -1$. $L(s, \chi)$ is the L-function, and $\chi^{*}$ is the primitive character that $\chi$ comes from.
   improves: LehmerSplit gives an even split when one wheel leaves remainder 1, for any number of
     wheels. For two wheels this node adds the second sufficient case (the second wheel the negative of
-    the first, with the first wheel's square leaving remainder 1), which LehmerSplit does not cover.
+    the first, with the first wheel's square leaving remainder 1), which LehmerSplit does not cover, proves the
+    two-wheel converse (Erdős's conjecture, that no other case splits evenly) and Germain's general
+    character criterion.
 conclusions:
 - id: two_wheel_split_of_remainders
   declaration: RNS.GermainCriterion.two_wheel_split_of_remainders
@@ -103,8 +105,8 @@ conclusions:
     declaration: RNS.GermainCriterion.odd_primitive_weighted_sum_ne_zero_step
     assembled: RNSSolutions/Assemble.lean (RNS.GermainCriterion.odd_primitive_weighted_sum_ne_zero_holds)
     note: Lean proof of the step from the cited Hurwitz zeta value, taken as a named hypothesis, and
-      the previous claim. Built clean 2026-11-05 (standard axioms only); it stays a step, not assembled,
-      until HurwitzZetaZero is proved in Lean.
+      the previous claim. Built clean 2026-11-05 (standard axioms only); assembled with HurwitzZetaZero's
+      Lean proof, so it rests on Mathlib alone.
   designated: lean-proof
 - id: character_transform
   declaration: RNS.GermainCriterion.character_transform
@@ -221,7 +223,7 @@ conclusions:
     declaration: RNS.GermainCriterion.all_residues_split_iff_wheels_step
     assembled: RNSSolutions/Assemble.lean (RNS.GermainCriterion.all_residues_split_iff_wheels_holds)
     note: Lean proof from Proposition 3.1 by dividing out the common factor of the residue and k, and
-      by passing to the conductor; built clean 2026-11-05 (standard axioms only),; assembled with HurwitzZetaZero's Lean proof, so it rests on Mathlib alone. Checked numerically
+      by passing to the conductor; built clean 2026-11-05 (standard axioms only); assembled with HurwitzZetaZero's Lean proof, so it rests on Mathlib alone. Checked numerically
       first in 1,827 cases (moduli 2 to 30, up to three wheels), 479 of them even splits at every
       residue.
   designated: lean-proof
@@ -388,7 +390,7 @@ conclusions:
 sources:
 - title: J. Germain, The distribution of totatives, Canad. Math. Bull. 48 (2005), 211-220
   url: https://doi.org/10.4153/CMB-2005-019-9
-  relationship: Theorem 1.1 and Corollary 1.4, both proved here (Corollary 1.4 by its proof (ii)), with the two-part exception to Theorem 1.1 recorded
+  relationship: Theorem 1.1 (for cycles of distinct prime wheels with at least one wheel not dividing the number of parts) and Corollary 1.4, both proved here (Corollary 1.4 by its proof (ii)), with the two-part exception to Theorem 1.1 recorded
 - title: R. R. Hall and P. Shiu, The distribution of totatives, Canad. Math. Bull. 45 (2002), 109-114
   url: https://doi.org/10.4153/CMB-2002-012-1
   relationship: proves Erdős's conjecture (the "only if" half of Corollary 1.4), reproved here by Germain's route; its ordering-of-residues
@@ -396,7 +398,7 @@ sources:
     the triples its reduction produces were all fine in 8,012 checked cases
 related:
 - node: LehmerSplit
-  note: "the case where one wheel leaves remainder 1, for any number of wheels; this node's first case is its two-wheel instance, reproved here from Sawtooth"
+  note: "the case where one wheel leaves remainder 1, for any number of wheels; this node's first case is its two-wheel instance, reproved here from Sawtooth (kept inline because the one-part case falls outside LehmerSplit's hypothesis)"
 - node: SurvivorSymmetry
   note: "the mirror symmetry of the survivors; the second sufficient case is a mirror-type cancellation in the remainders"
 

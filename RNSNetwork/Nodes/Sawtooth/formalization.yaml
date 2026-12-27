@@ -49,9 +49,9 @@ conclusions:
   summary: At a fraction of the cycle, the survivors minus their proportional share, times the fraction's
     denominator, are minus the signed sum of remainders of the numerator times the product of the
     wheels not chosen.
-  plain: "At any fraction of the cycle, how far the survivor count is from its fair share is given exactly by an alternating sum of remainders, one for each choice of wheels."
+  plain: "At any fraction of the cycle, how far the survivor count is from its fair share, times the number of intervals, equals minus an alternating sum of remainders, one for each choice of wheels."
   math: |
-    For $k \ge 1$ and $a \ge 0$:
+    For $k \ge 0$ and $a \ge 0$ (at $k = 0$ it holds trivially, Lean's division by zero giving 0):
 
     $$k\,\Phi_W\!\left(\left\lfloor \frac{aM}{k} \right\rfloor\right) - a\,\Phi_W(M) = -R_{W,k}(a)$$
   imports: []
@@ -70,7 +70,7 @@ conclusions:
     is zero.
   plain: "The survivors split perfectly evenly at a given fraction of the cycle exactly when that alternating sum of remainders is zero."
   math: |
-    For $k \ge 1$ and $a \ge 0$:
+    For $k \ge 0$ and $a \ge 0$ (at $k = 0$ it holds trivially, Lean's division by zero giving 0):
 
     $$\begin{aligned} & k\,\Phi_W\!\left(\left\lfloor \frac{aM}{k} \right\rfloor\right) = a\,\Phi_W(M) \\ &\quad \iff R_{W,k}(a) = 0 \end{aligned}$$
   imports: []

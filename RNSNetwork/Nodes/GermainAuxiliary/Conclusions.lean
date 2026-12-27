@@ -23,7 +23,7 @@ Fermat's Last Theorem holds for `p`.
 
 The wheel of size `2p + 1` is auxiliary whenever `p` is a Sophie Germain
 prime (node `SophieGermainPowers`: its `p`-th power positions are only 0, 1,
--1), which recovers node `SophieGermainTheorem`. But auxiliary wheels exist
+-1), which gives `SophieGermainTheorem`'s result for odd p (not assembled). But auxiliary wheels exist
 for other exponents too: 7 is not a Sophie Germain prime (15 is not prime),
 yet the wheel of size 29 is auxiliary for it, and the wheel of size 53 for
 13. Each is a finite check of one wheel, done here by Lean's kernel; it
@@ -52,9 +52,9 @@ def p_not_power_position (p q : Nat) : Prop :=
 def auxiliary_prime (p q : Nat) : Prop :=
   p.Prime ∧ q.Prime ∧ no_neighbouring_powers p q ∧ p_not_power_position p q
 
-/-- In plain words: For an odd prime p that has an auxiliary prime (a wheel on which no two nonzero
-p-th powers are neighbours and p itself is not a p-th power), any whole-number solution of x^p +
-y^p + z^p = 0 has p dividing one of x, y, z.
+/-- In plain words: For an odd prime p that has an auxiliary prime (a wheel on which no two nonzero p-th
+powers are neighbours and p itself is not a p-th power), any integer solution (positive, negative or
+zero) of x^p + y^p + z^p = 0 has p dividing one of x, y, z.
 
 **Germain's general theorem.** For an odd prime `p` with an auxiliary
 prime `q`, any integer solution of `x^p + y^p + z^p = 0` has `p` dividing
@@ -82,13 +82,13 @@ position).
 **The wheel of size 53 is auxiliary for 13.** -/
 def auxiliary_thirteen : Prop := auxiliary_prime 13 53
 
-/-- In plain words: Any whole-number solution of x^7 + y^7 = z^7 has 7 dividing one of x, y, z.
+/-- In plain words: Any integer solution of x^7 + y^7 = z^7 has 7 dividing one of x, y, z.
 
 **Fermat's first case for the exponent 7.** -/
 def fermat_first_case_seven : Prop :=
   ∀ x y z : Int, x ^ 7 + y ^ 7 = z ^ 7 → (7 : Int) ∣ x * y * z
 
-/-- In plain words: Any whole-number solution of x^13 + y^13 = z^13 has 13 dividing one of x, y, z.
+/-- In plain words: Any integer solution of x^13 + y^13 = z^13 has 13 dividing one of x, y, z.
 
 **Fermat's first case for the exponent 13.** -/
 def fermat_first_case_thirteen : Prop :=

@@ -20,8 +20,9 @@ survivors, the product of (wheel − 2)/(wheel − 1) over the wheels from 3 up)
 times the number of primes below the square. The single factor e^γ/2 is the
 Mertens correction from the long cycle to the short range below the ceiling.
 
-**The heuristic is open and never claimed.** It is about as strong as the
-Hardy–Littlewood count for twins itself, restated at the prime squares. This
+**The heuristic is open and never claimed.** Given the two facts proved
+without it, it is a restatement of the Hardy–Littlewood count for twins along
+the prime squares (the converse direction is not formalized). This
 node proves, without it:
 
 * the corrected twin share, times the logarithm of the largest wheel, tends to
@@ -30,9 +31,10 @@ node proves, without it:
 
 and, from it:
 
-* at the prime squares the twin count is Hardy and Littlewood's prediction
-  (`twin_count_at_squares`);
-* the twin count is Hardy and Littlewood's prediction for every bound
+* at the prime squares the twin count is asymptotically Hardy and
+  Littlewood's prediction (`twin_count_at_squares`);
+* the twin count is asymptotically Hardy and Littlewood's prediction for
+  every bound
   (`birdsey_schay_implies_twin_asymptotic`): the heuristic implies the
   Hardy–Littlewood conjecture for the twin pattern.
 

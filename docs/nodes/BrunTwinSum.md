@@ -29,7 +29,7 @@ The twin-prime reciprocals have a finite sum.
 /-- In plain words: Adding up 1 over each twin prime gives a finite total, even though there may be
 infinitely many twin primes.
 
-**Brun's theorem** (cited). The twin-prime reciprocals have a finite sum. -/
+**Brun's theorem** (proved from Mertens' second theorem). The twin-prime reciprocals have a finite sum. -/
 def brun_sum_finite : Prop :=
   Summable twin_reciprocal
 ```
@@ -62,7 +62,7 @@ Published work this node rests on or relates to; each entry says how.
 
 Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
 
-- [`ShareBounds`](ShareBounds.md) — its wheel-level twin share is the sieve heart of Brun's argument; the cited proof does not use the Lean claim
+- [`ShareBounds`](ShareBounds.md) — its wheel-level twin share is the sieve heart of Brun's argument; used upstream through BrunAnalytic's twin product bound
 - [`TwinConstant`](TwinConstant.md) — the twin-prime constant that sets the size of the twin count Brun's sum adds up
 
 ## History

@@ -680,7 +680,7 @@ def two_wheel_split_iff : Prop :=
 
 Cut the cycle of two prime wheels into a given number of equal parts. The survivors split evenly exactly when one wheel leaves remainder 1 on division by the number of parts, or the first wheel's square leaves remainder 1 and the second wheel is the negative of the first (Germain 2005, Corollary 1.4). Both halves are built. The "if" half is remainder arithmetic alone. The "only if" half is Erdős's conjecture on Lehmer's even split (Hall and Shiu 2002), reached by Germain's route through odd Dirichlet characters, his Theorem 1.1 for distinct prime wheels, and the nonvanishing of L-functions, with the Hurwitz zeta value at 0 from HurwitzZetaZero. Everything rests on Mathlib alone.
 
-**What it adds:** LehmerSplit gives an even split when one wheel leaves remainder 1, for any number of wheels. For two wheels this node adds the second sufficient case (the second wheel the negative of the first, with the first wheel's square leaving remainder 1), which LehmerSplit does not cover.
+**What it adds:** LehmerSplit gives an even split when one wheel leaves remainder 1, for any number of wheels. For two wheels this node adds the second sufficient case (the second wheel the negative of the first, with the first wheel's square leaving remainder 1), which LehmerSplit does not cover, proves the two-wheel converse (Erdős's conjecture, that no other case splits evenly) and Germain's general character criterion.
 
 **Key step:** The character transform: weighting the signed remainder sum by an odd character χ gives (product over wheels of χ(wheel) − 1) times a sum that equals a multiple of L(χ, 0), which is not zero; so the remainders cancel exactly when every odd character is 1 at some wheel.
 
@@ -688,14 +688,14 @@ Cut the cycle of two prime wheels into a given number of equal parts. The surviv
 
 Published work this node rests on or relates to; each entry says how.
 
-- [J. Germain, The distribution of totatives, Canad. Math. Bull. 48 (2005), 211-220](https://doi.org/10.4153/CMB-2005-019-9) — Theorem 1.1 and Corollary 1.4, both proved here (Corollary 1.4 by its proof (ii)), with the two-part exception to Theorem 1.1 recorded
+- [J. Germain, The distribution of totatives, Canad. Math. Bull. 48 (2005), 211-220](https://doi.org/10.4153/CMB-2005-019-9) — Theorem 1.1 (for cycles of distinct prime wheels with at least one wheel not dividing the number of parts) and Corollary 1.4, both proved here (Corollary 1.4 by its proof (ii)), with the two-part exception to Theorem 1.1 recorded
 - [R. R. Hall and P. Shiu, The distribution of totatives, Canad. Math. Bull. 45 (2002), 109-114](https://doi.org/10.4153/CMB-2002-012-1) — proves Erdős's conjecture (the "only if" half of Corollary 1.4), reproved here by Germain's route; its ordering-of-residues theorem is false as stated for composite moduli (smallest case 8 parts with residues 1, 3, 5), though the triples its reduction produces were all fine in 8,012 checked cases
 
 ## Related nodes
 
 Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
 
-- [`LehmerSplit`](LehmerSplit.md) — the case where one wheel leaves remainder 1, for any number of wheels; this node's first case is its two-wheel instance, reproved here from Sawtooth
+- [`LehmerSplit`](LehmerSplit.md) — the case where one wheel leaves remainder 1, for any number of wheels; this node's first case is its two-wheel instance, reproved here from Sawtooth (kept inline because the one-part case falls outside LehmerSplit's hypothesis)
 - [`SurvivorSymmetry`](SurvivorSymmetry.md) — the mirror symmetry of the survivors; the second sufficient case is a mirror-type cancellation in the remainders
 
 ## History

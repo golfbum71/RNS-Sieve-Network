@@ -117,7 +117,7 @@ related:
   note: the stretch is stated as a blocked run in BlockingRuns' form; BlockingRuns turns it into a gap
     between survivors
 - node: LongGaps
-  note: OpenAI's stronger long-gap result, cited as an outside source
+  note: OpenAI's stronger long-gap result, a planned outside source
 - node: SmoothNumbers
   note: Rankin's bound for numbers built from given wheels, the starting point for stage 2
 - node: RandomRotation

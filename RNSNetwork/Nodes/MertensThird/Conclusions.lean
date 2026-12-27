@@ -14,8 +14,9 @@ import Mathlib.Topology.Instances.Real.Lemmas
 
 The survivor share after the wheels up to `x` is the product, over the primes
 up to `x`, of one minus one over the prime. Mertens' third theorem: this share
-is e to the minus Euler's constant, divided by the logarithm of `x`, up to an
-error of order one over the logarithm squared.
+is asymptotically e to the minus Euler's constant, divided by the logarithm
+of `x`. (The claims here bound the leftover term in the exponent; the error on
+the share itself is not stated here, see `MertensTauCeti`.)
 
 Proved in Lean in PrimeNumberTheoremAnd (PNT+, `Mertens.lean`, no `sorry`;
 checked at commit 127b50e, 2026-10-19). PNT+ builds on a different Lean

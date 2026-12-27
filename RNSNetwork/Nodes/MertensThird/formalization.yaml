@@ -40,7 +40,8 @@ conclusions:
       commit 127b50e33f6033e2147921167a117af96d9ba4ea (2026-10-19), Lean v4.35.0; blueprint Theorem 7.1.8
     locator: Mertens.E₃.abs_le
     note: Statement and the definition E₃ copied word for word. Checked 2026-11-06 that Mertens.lean and
-      its one non-Mathlib import (EulerMaclaurin.lean) contain no sorry and no axiom at that commit; not
+      its non-Mathlib proof import (PrimeNumberTheoremAnd.EulerMaclaurin; the other non-Mathlib import is
+      the blueprint tool Architect) contain no sorry and no axiom at that commit; not
       rebuilt here (toolchain differs), so `#print axioms` has not been run on it from this repository.
   designated: outside-lean
 - id: product_identity

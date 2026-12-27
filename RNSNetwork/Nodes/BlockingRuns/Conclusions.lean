@@ -19,8 +19,9 @@ blocked position to 0 at once. So a run blocked by any setting reappears,
 shifted, as a run of numbers each divisible by some wheel. And such a run
 sits between two consecutive survivors. Together: a run of a given length can
 be blocked by some setting exactly when some gap between consecutive
-survivors is at least one longer. The longest blocked run is one less than
-the largest gap between survivors (Jacobsthal's function of the cycle length).
+survivors is at least one longer, for each length. So the longest blocked
+run is one less than the largest gap between survivors (that largest gap is
+Jacobsthal's function of the cycle length; standard background, not a claim).
 
 Proof: `RNSSolutions/BlockingRuns.lean`, which assumes `CRT`'s
 `crt_map_bijective` and nothing else. Metadata: `formalization.yaml`.
@@ -48,7 +49,7 @@ def blocked_run_is_shift : Prop :=
 /-- In plain words: Some choice of blocked positions covers a stretch of a given length exactly when
 some gap between consecutive survivors is at least one longer than that stretch.
 
-**The longest blocked run is one less than the largest survivor gap.** For
+**Blocked runs match survivor gaps one longer, length by length.** For
 the wheels below `limit` and a length `L`: some setting of the wheels blocks
 a run of `L` consecutive numbers exactly when there are two consecutive
 survivors `a < c` (no survivor strictly between) with `c - a` at least

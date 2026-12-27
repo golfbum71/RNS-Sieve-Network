@@ -14,7 +14,7 @@ of each interval the survivor count's excess over its proportional share is
 known exactly: minus (minus one, to the number of wheels) times two to the
 number of wheels, times the count of intervals over the number of intervals
 minus one half. Stated multiplied through by twice the number of intervals,
-so everything stays a whole number. So the excess never averages out: its
+so everything stays a whole number. The excess is zero only at the midpoint: its
 size at the first interval's end is two to the number of wheels, times one
 half minus one over the number of intervals.
 
@@ -28,10 +28,10 @@ fraction `a / k` of the cycle).
 
 namespace RNS.LehmerExcess
 
-/-- In plain words: When every wheel leaves remainder (k − 1) on division by k, the count of
-survivors at the end of each of the k equal pieces of the cycle differs from its fair share by
-an exact formula: plus or minus two to the number of wheels, scaled by how far the piece is from
-the middle.
+/-- In plain words: For at least one wheel, when every wheel leaves remainder (k − 1) on division by k,
+the count of survivors at the end of each of the first k − 1 of the k equal pieces of the cycle
+differs from its fair share by an exact formula: plus or minus two to the number of wheels, scaled
+by how far the piece is from the middle.
 
 **The closed form for wheels one short.** For a nonempty set of prime
 wheels `W`, each leaving remainder `k - 1` on division by the number of

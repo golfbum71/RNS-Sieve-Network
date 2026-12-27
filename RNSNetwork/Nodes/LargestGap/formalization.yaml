@@ -15,7 +15,8 @@ node:
     share's rate, and at a survivor it jumps up by one. Adding one new prime wheel at most doubles the
     largest gap, minus one over the new prime (Codecà and Nair 1998, Theorem 1(i)). The gap bound is
     stated at the whole numbers, at the top of each jump and just before the next whole number, which
-    is the same as a bound at every real point. Proof: by Meissel's identity the new gap at a point is
+    is the same as a bound at every real point (not formalized; immediate, since the count is flat
+    between whole numbers while the share line rises). Proof: by Meissel's identity the new gap at a point is
     the old gap there minus the old gap at the point divided by the new prime; comparing with the
     first survivor above, or the last one below, that point divided by the new prime gives two bounds,
     and one of them always reaches the claimed one. As proved, differs from the plan: the bound is

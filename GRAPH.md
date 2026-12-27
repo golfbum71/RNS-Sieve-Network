@@ -568,7 +568,7 @@ graph LR
     c12["sophieGermainSystem_admissible"]
     c13["sophie_germain_of_LinearForms_conjecture"]
   end
-  subgraph s7["<b>27. TwinShare — the twin share of the cycle</b>"]
+  subgraph s7["<b>27. TwinShare — the twin share of the survivors</b>"]
     c14["twin_share_eq_prod"]
     c15["twin_share_split"]
   end
@@ -846,7 +846,7 @@ graph LR
   subgraph s6["<b>33. LargestGap — the largest gap from the proportional share</b>"]
     c18["largest_gap_add_wheel"]
   end
-  subgraph s7["<b>34. LehmerExcess — Lehmer's closed form for the 6n-1 type</b>"]
+  subgraph s7["<b>34. LehmerExcess — the closed form for the 6n-1 type (Codecà–Nair)</b>"]
     c19["lehmer_excess_closed_form"]
   end
   subgraph s8["<b>58. HurwitzZetaZero — the Hurwitz zeta function at 0</b>"]
@@ -3182,7 +3182,7 @@ Nodes that apply the RNS to published work: proven results, cited theorems, or s
 - [`TwinShare`](docs/nodes/TwinShare.md)
   - [J. S. Birdsey and G. Schay, A Sieve for Twin Primes, arXiv:1906.09220](https://arxiv.org/abs/1906.09220) — the exact share their second method uses
 - [`InadmissibleOccurrences`](docs/nodes/InadmissibleOccurrences.md)
-  - [DeepMind formal-conjectures, OeisA1223.conjecture (statement; proof hosted by Epoch AI)](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/OEIS/1223.lean) — statement this settles
+  - [DeepMind formal-conjectures, OeisA1223.conjecture (statement; proof hosted by Epoch AI)](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/OEIS/1223.lean) — implies, mathematically, the negation of OeisA1223.conjecture (the link to its n-th-prime formulation is not formalized)
 - [`GapCertificate`](docs/nodes/GapCertificate.md)
   - [M. Ziller, On differences between consecutive numbers coprime to primorials, arXiv:2007.01808 (2020)](https://arxiv.org/abs/2007.01808) — records de Polignac's guess and tabulates the missing gaps (Table 1); this node proves the wheels-up-to-13 row
   - [T. F. Bloom, Erdős Problem 854](https://www.erdosproblems.com/854) — Erdős's guess and the Lacampagne-Selfridge computation at 2·3·5·7·11·13
@@ -3194,7 +3194,7 @@ Nodes that apply the RNS to published work: proven results, cited theorems, or s
   - [Prime number theorem (Wikipedia)](https://en.wikipedia.org/wiki/Prime_number_theorem) — the other limit; with the wheels up to the square root, their ratio gives twice e to the minus Euler's constant
   - [Sieve theory (Wikipedia), accumulation of error terms](https://en.wikipedia.org/wiki/Sieve_theory) — the phenomenon this node makes exact for the wheels
 - [`BirdseySchay`](docs/nodes/BirdseySchay.md)
-  - [J. S. Birdsey and G. Schay, A Sieve for Twin Primes, arXiv:1906.09220 (2019)](https://arxiv.org/abs/1906.09220) — the heuristic (their second method, Eq. 14) and its agreement with Hardy-Littlewood (Eq. 16)
+  - [J. S. Birdsey and G. Schay, A Sieve for Twin Primes, arXiv:1906.09220 (2019)](https://arxiv.org/abs/1906.09220) — the heuristic (their second method, Eq. 14) and its agreement with Hardy-Littlewood (Eq. 16). The node writes Eq. 14 for pairs (wheel 3 brought in, which halves their product from 5), over the whole range below the square, with their exact correction ratio replaced by its limit e^gamma/2; both versions predict the same as the bound grows
   - [OEIS A005597, decimal expansion of the twin prime constant](https://oeis.org/A005597) — the twin-prime constant and Cohen's form of the conjectured twin count
 - [`LargestGap`](docs/nodes/LargestGap.md)
   - [P. Codecà and M. Nair, Extremal values of Delta(x,N), Canad. Math. Bull. 41 (1998), 335-347](https://doi.org/10.4153/CMB-1998-046-3) — Theorem 1(i); Theorem 3(i) for the mean square (read from the paper)
@@ -3202,7 +3202,7 @@ Nodes that apply the RNS to published work: proven results, cited theorems, or s
   - [P. Codecà and M. Nair, Extremal values of Delta(x,N), Canad. Math. Bull. 41 (1998), 335-347](https://doi.org/10.4153/CMB-1998-046-3) — Theorem 2 and the identity in its proof (read from the paper)
   - [D. H. Lehmer, The distribution of totatives, Canad. J. Math. 7 (1955), 347-357](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/A1B6054448396406512E4ECE51DC6ADD/S0008414X00030467a.pdf/distribution_of_totatives.pdf) — Theorem 8, as recorded in the node list; not yet checked against the paper
 - [`GermainCriterion`](docs/nodes/GermainCriterion.md)
-  - [J. Germain, The distribution of totatives, Canad. Math. Bull. 48 (2005), 211-220](https://doi.org/10.4153/CMB-2005-019-9) — Theorem 1.1 and Corollary 1.4, both proved here (Corollary 1.4 by its proof (ii)), with the two-part exception to Theorem 1.1 recorded
+  - [J. Germain, The distribution of totatives, Canad. Math. Bull. 48 (2005), 211-220](https://doi.org/10.4153/CMB-2005-019-9) — Theorem 1.1 (for cycles of distinct prime wheels with at least one wheel not dividing the number of parts) and Corollary 1.4, both proved here (Corollary 1.4 by its proof (ii)), with the two-part exception to Theorem 1.1 recorded
   - [R. R. Hall and P. Shiu, The distribution of totatives, Canad. Math. Bull. 45 (2002), 109-114](https://doi.org/10.4153/CMB-2002-012-1) — proves Erdős's conjecture (the "only if" half of Corollary 1.4), reproved here by Germain's route; its ordering-of-residues theorem is false as stated for composite moduli (smallest case 8 parts with residues 1, 3, 5), though the triples its reduction produces were all fine in 8,012 checked cases
 - [`Sawtooth`](docs/nodes/Sawtooth.md)
   - [J. Germain, The distribution of totatives, Canad. Math. Bull. 48 (2005), 211-220](https://doi.org/10.4153/CMB-2005-019-9) — The identity behind Theorem 1.1, stated over choices of wheels rather than divisors and remainders rather than fractional parts
@@ -3275,7 +3275,7 @@ Nodes that apply the RNS to published work: proven results, cited theorems, or s
   - [OEIS A038771](https://oeis.org/A038771) — the sequence, its values and the two conjectures
 - [`AlmostPrimeWindow`](docs/nodes/AlmostPrimeWindow.md)
   - [Sieve theory (Wikipedia), almost primes, Chen's theorem and the parity problem](https://en.wikipedia.org/wiki/Sieve_theory) — the setting; the window is the elementary step behind sifting at the cube root
-  - [Chen's theorem (Wikipedia)](https://en.wikipedia.org/wiki/Chen%27s_theorem) — the theorem whose almost-prime conclusion this window supplies the finite half of
+  - [Chen's theorem (Wikipedia)](https://en.wikipedia.org/wiki/Chen%27s_theorem) — the theorem whose almost-prime conclusion this window echoes in elementary form
   - [T. Tao, Open question - the parity problem in sieve theory (2007)](https://terrytao.wordpress.com/2007/06/05/open-question-the-parity-problem-in-sieve-theory/) — the parity problem that the third claim locates for the wheels
 - [`TuranCycle`](docs/nodes/TuranCycle.md)
   - [Sieve theory (Wikipedia), the Turán sieve](https://en.wikipedia.org/wiki/Turán_sieve) — the sieve this node proves exactly for the wheels
@@ -3631,14 +3631,14 @@ Nodes that apply the RNS to published work: proven results, cited theorems, or s
 | 24 | [`SpreadBounds`](docs/nodes/SpreadBounds.md) | how unevenly survivors can spread | proved in Lean |
 | 25 | [`ColumnAction`](docs/nodes/ColumnAction.md) | how a wheel moves the columns | proved in Lean |
 | 26 | [`ShareBounds`](docs/nodes/ShareBounds.md) | the survivor share falls like one over the logarithm | proved in Lean |
-| 27 | [`TwinShare`](docs/nodes/TwinShare.md) | the twin share of the cycle | proved in Lean |
+| 27 | [`TwinShare`](docs/nodes/TwinShare.md) | the twin share of the survivors | proved in Lean |
 | 28 | [`InadmissibleOccurrences`](docs/nodes/InadmissibleOccurrences.md) | inadmissible patterns sit next to their blocking wheel | proved in Lean |
 | 29 | [`GapCertificate`](docs/nodes/GapCertificate.md) | the Lacampagne-Selfridge counterexample | proved in Lean |
 | 30 | [`BlockingRuns`](docs/nodes/BlockingRuns.md) | blocking runs and the largest survivor gap | proved in Lean |
 | 31 | [`CeilingOvershoot`](docs/nodes/CeilingOvershoot.md) | the wheel product overshoots the primes by about 12% | proved in Lean |
 | 32 | [`BirdseySchay`](docs/nodes/BirdseySchay.md) | the twin share carried below the ceiling | proved in Lean; rests on open conjectures as hypotheses |
 | 33 | [`LargestGap`](docs/nodes/LargestGap.md) | the largest gap from the proportional share | proved in Lean |
-| 34 | [`LehmerExcess`](docs/nodes/LehmerExcess.md) | Lehmer's closed form for the 6n-1 type | proved in Lean |
+| 34 | [`LehmerExcess`](docs/nodes/LehmerExcess.md) | the closed form for the 6n-1 type (Codecà–Nair) | proved in Lean |
 | 35 | [`GermainCriterion`](docs/nodes/GermainCriterion.md) | Germain's exact criterion for an even split | proved in Lean |
 | 36 | [`Sawtooth`](docs/nodes/Sawtooth.md) | the survivor count minus its proportional share | proved in Lean |
 | 40 | [`MertensThird`](docs/nodes/MertensThird.md) | Mertens' third theorem | proved in Lean |

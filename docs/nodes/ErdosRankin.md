@@ -186,7 +186,7 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 
 - [`ErdosRankinBound`](ErdosRankinBound.md) — stage 2, built - the counts, giving Rankin's bound x log x log log log x / (4000 (log log x)^2)
 - [`BlockingRuns`](BlockingRuns.md) — the stretch is stated as a blocked run in BlockingRuns' form; BlockingRuns turns it into a gap between survivors
-- [`LongGaps`](LongGaps.md) — OpenAI's stronger long-gap result, cited as an outside source
+- [`LongGaps`](LongGaps.md) — OpenAI's stronger long-gap result, a planned outside source
 - [`SmoothNumbers`](SmoothNumbers.md) — Rankin's bound for numbers built from given wheels, the starting point for stage 2
 - [`RandomRotation`](RandomRotation.md) — the random-rotation version of the same covering idea (Banks-Ford-Tao, FGKMT)
 

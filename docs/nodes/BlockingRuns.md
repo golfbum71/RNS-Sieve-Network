@@ -78,7 +78,7 @@ c - a \ge \ell + 1
 /-- In plain words: Some choice of blocked positions covers a stretch of a given length exactly when
 some gap between consecutive survivors is at least one longer than that stretch.
 
-**The longest blocked run is one less than the largest survivor gap.** For
+**Blocked runs match survivor gaps one longer, length by length.** For
 the wheels below `limit` and a length `L`: some setting of the wheels blocks
 a run of `L` consecutive numbers exactly when there are two consecutive
 survivors `a < c` (no survivor strictly between) with `c - a` at least
@@ -101,7 +101,7 @@ def longest_blocked_run_eq_max_gap_sub_one : Prop :=
 
 ## Explanation
 
-A setting of the wheels (one blocked position per wheel) is a shift of the ordinary sieve, by the Chinese Remainder Theorem; so a run of consecutive numbers can be blocked by some setting exactly when some gap between consecutive survivors is at least one longer. The longest blocked run is one less than the largest survivor gap (Jacobsthal's function of the cycle length). With JacobsthalQuadratic, such runs are at most a constant times the square of the number of wheels. Checked numerically beforehand for the wheels below 14 over every setting.
+A setting of the wheels (one blocked position per wheel) is a shift of the ordinary sieve, by the Chinese Remainder Theorem; so a run of consecutive numbers can be blocked by some setting exactly when some gap between consecutive survivors is at least one longer. This is proved for each length; so the longest blocked run is one less than the largest survivor gap (the largest gap is Jacobsthal's function of the cycle length, standard background, not a claim here). Once JacobsthalQuadratic is added (planned), such runs will be at most a constant times the square of the number of wheels.
 
 **Key step:** blocked_run_is_shift_step: by the Chinese Remainder Theorem there is a single shift x that moves every wheel's chosen position to 0, so the blocked stretch, shifted by x, is a stretch of multiples of the wheels.
 

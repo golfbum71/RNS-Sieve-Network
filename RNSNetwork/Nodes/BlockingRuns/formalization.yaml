@@ -11,10 +11,11 @@ node:
   title: blocking runs and the largest survivor gap
   description: A setting of the wheels (one blocked position per wheel) is a shift of the ordinary
     sieve, by the Chinese Remainder Theorem; so a run of consecutive numbers can be blocked by some
-    setting exactly when some gap between consecutive survivors is at least one longer. The longest
-    blocked run is one less than the largest survivor gap (Jacobsthal's function of the cycle length).
-    With JacobsthalQuadratic, such runs are at most a constant times the square of the number of
-    wheels. Checked numerically beforehand for the wheels below 14 over every setting.
+    setting exactly when some gap between consecutive survivors is at least one longer. This is proved
+    for each length; so the longest blocked run is one less than the largest survivor gap (the
+    largest gap is Jacobsthal's function of the cycle length, standard background, not a claim here).
+    Once JacobsthalQuadratic is added (planned), such runs will be at most a constant times the
+    square of the number of wheels.
   key_step: "blocked_run_is_shift_step: by the Chinese Remainder Theorem there is a single shift x that moves every wheel's chosen position to 0, so the blocked stretch, shifted by x, is a stretch of multiples of the wheels."
   notation: |
     $q$ runs over the primes below the limit $L$ (the wheels).

@@ -24,7 +24,7 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 - [`BlockingRuns`](BlockingRuns.md) — Jacobsthal's problem: the longest run of blocked positions in a wheel cycle
 - [`LargestGap`](LargestGap.md) — the largest survivor gap of a cycle
 - [`KanoldBound`](KanoldBound.md) — an explicit bound for Jacobsthal's function
-- [`JacobsthalQuadratic`](JacobsthalQuadratic.md) — the strongest known bound for many wheels
+- [`JacobsthalQuadratic`](JacobsthalQuadratic.md) — the quadratic bound (stronger bounds are now known)
 - [`FieldSizeTimes`](FieldSizeTimes.md) — the consecutive speeds, the basic tight set
 
 ## Planned

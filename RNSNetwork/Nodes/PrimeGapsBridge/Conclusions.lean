@@ -17,8 +17,9 @@ a set admissible when, for every prime, some residue class is missed by every
 member (`Finset.Admissible`).
 
 The two say the same thing. So PrimeGapsLib's results about admissible sets
-apply to the network's admissible patterns with no change of meaning, and the
-network's admissible patterns are exactly the ones its sieve can use.
+apply to the network's admissible patterns with no change of meaning: wherever
+PrimeGapsLib's sieve takes an admissible set as input, the network's
+admissible patterns qualify.
 
 PrimeGapsLib's definition is copied here word for word (from
 `PrimeGapsTheory/NumberTheory/Admissible.lean`), not imported, so the

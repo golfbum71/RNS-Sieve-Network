@@ -30,14 +30,14 @@
 | 24 | [`SpreadBounds`](SpreadBounds.md) | how unevenly survivors can spread | proved in Lean |
 | 25 | [`ColumnAction`](ColumnAction.md) | how a wheel moves the columns | proved in Lean |
 | 26 | [`ShareBounds`](ShareBounds.md) | the survivor share falls like one over the logarithm | proved in Lean |
-| 27 | [`TwinShare`](TwinShare.md) | the twin share of the cycle | proved in Lean |
+| 27 | [`TwinShare`](TwinShare.md) | the twin share of the survivors | proved in Lean |
 | 28 | [`InadmissibleOccurrences`](InadmissibleOccurrences.md) | inadmissible patterns sit next to their blocking wheel | proved in Lean |
 | 29 | [`GapCertificate`](GapCertificate.md) | the Lacampagne-Selfridge counterexample | proved in Lean |
 | 30 | [`BlockingRuns`](BlockingRuns.md) | blocking runs and the largest survivor gap | proved in Lean |
 | 31 | [`CeilingOvershoot`](CeilingOvershoot.md) | the wheel product overshoots the primes by about 12% | proved in Lean |
 | 32 | [`BirdseySchay`](BirdseySchay.md) | the twin share carried below the ceiling | proved in Lean; rests on open conjectures as hypotheses |
 | 33 | [`LargestGap`](LargestGap.md) | the largest gap from the proportional share | proved in Lean |
-| 34 | [`LehmerExcess`](LehmerExcess.md) | Lehmer's closed form for the 6n-1 type | proved in Lean |
+| 34 | [`LehmerExcess`](LehmerExcess.md) | the closed form for the 6n-1 type (Codecà–Nair) | proved in Lean |
 | 35 | [`GermainCriterion`](GermainCriterion.md) | Germain's exact criterion for an even split | proved in Lean |
 | 36 | [`Sawtooth`](Sawtooth.md) | the survivor count minus its proportional share | proved in Lean |
 | 40 | [`MertensThird`](MertensThird.md) | Mertens' third theorem | proved in Lean |

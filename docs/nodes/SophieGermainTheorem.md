@@ -15,7 +15,7 @@ $`p`$ is a prime with $`2p+1`$ also prime, and $`x, y, z`$ are integers.
 <a id="sophie_germain_theorem"></a>
 ### `sophie_germain_theorem`
 
-If p and 2p + 1 are both prime and three whole numbers satisfy x^p + y^p + z^p = 0, then p divides one of them.
+If p and 2p + 1 are both prime and three integers (positive, negative or zero) satisfy x^p + y^p + z^p = 0, then p divides one of them.
 
 For a prime p with 2p+1 prime, any integer solution of x^p + y^p + z^p = 0 has p dividing x y z.
 
@@ -26,8 +26,8 @@ x^p + y^p + z^p = 0 \ \Longrightarrow \ p \mid xyz
 ```
 
 ```lean
-/-- In plain words: If p and 2p + 1 are both prime and three whole numbers satisfy x^p + y^p + z^p =
-0, then p divides one of them.
+/-- In plain words: If p and 2p + 1 are both prime and three integers (positive, negative or zero)
+satisfy x^p + y^p + z^p = 0, then p divides one of them.
 
 **Sophie Germain's theorem.** For a prime `p` with `2p + 1` prime, any
 integer solution of `x^p + y^p + z^p = 0` has `p` dividing `x y z`. -/
@@ -43,7 +43,7 @@ def sophie_germain_theorem : Prop :=
 <a id="fermat_first_case"></a>
 ### `fermat_first_case`
 
-If p is an odd prime and 2p + 1 is also prime, then any whole-number solution of x^p + y^p = z^p has p dividing one of x, y, z (the first case of Fermat's Last Theorem for Sophie Germain primes).
+If p is an odd prime and 2p + 1 is also prime, then any integer solution of x^p + y^p = z^p has p dividing one of x, y, z (the first case of Fermat's Last Theorem for Sophie Germain primes).
 
 For an odd prime p with 2p+1 prime, any integer solution of x^p + y^p = z^p has p dividing x y z.
 
@@ -57,9 +57,9 @@ x^p + y^p = z^p \ \Longrightarrow \ p \mid xyz
 ```
 
 ```lean
-/-- In plain words: If p is an odd prime and 2p + 1 is also prime, then any whole-number solution of
-x^p + y^p = z^p has p dividing one of x, y, z (the first case of Fermat's Last Theorem for
-Sophie Germain primes).
+/-- In plain words: If p is an odd prime and 2p + 1 is also prime, then any integer solution of x^p +
+y^p = z^p has p dividing one of x, y, z (the first case of Fermat's Last Theorem for Sophie Germain
+primes).
 
 **Fermat's Last Theorem, first case, for Sophie Germain primes.** For an
 odd prime `p` with `2p + 1` prime, any integer solution of `x^p + y^p = z^p`

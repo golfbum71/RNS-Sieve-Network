@@ -69,7 +69,7 @@ Published work this node rests on or relates to; each entry says how.
 Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
 
 - [`BlockingRuns`](BlockingRuns.md) — turns the blocked run into a gap between survivors (Jacobsthal's function of the primorial)
-- [`LongGaps`](LongGaps.md) — OpenAI's stronger long-gap result, cited as an outside source
+- [`LongGaps`](LongGaps.md) — OpenAI's stronger long-gap result, a planned outside source
 
 ## History
 

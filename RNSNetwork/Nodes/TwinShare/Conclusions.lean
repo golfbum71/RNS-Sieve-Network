@@ -6,7 +6,7 @@ Authors: Geoffrey Fischer
 import RNSNetwork.Vocabulary
 
 /-!
-# TwinShare — the twin share of the cycle
+# TwinShare — the twin share of the survivors
 
 Among the positions of the combined cycle that survive every active wheel
 (the offset pattern `{0}`), the share that also survive the twin pattern is
@@ -29,7 +29,7 @@ namespace RNS.TwinShare
 /-- In plain words: Among the positions of the cycle that survive as single numbers, the share that
 also survive as twin pairs is a product over the odd wheels of (wheel − 2) over (wheel − 1).
 
-**The twin share of the cycle.** For the wheels below `limit`, the twin
+**The twin share of the survivors.** For the wheels below `limit`, the twin
 survivors of the cycle divided by the survivors of the pattern `{0}` equal
 the product, over the active wheels other than 2, of the wheel size minus 2
 over the wheel size minus 1. -/

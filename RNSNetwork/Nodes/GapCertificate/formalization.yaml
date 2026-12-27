@@ -10,7 +10,7 @@ node:
   status: active
   title: the Lacampagne-Selfridge counterexample
   description: For the wheels up to 13 (cycle 30030), the gaps between consecutive survivors take every
-    even value up to the largest gap, 22, except 20. This refutes de Polignac's 1849 guess (every even
+    even value from 2 to 22 except 20 (22 is the largest gap, checked numerically, not proved here). This refutes de Polignac's 1849 guess (every even
     gap up to twice the second-largest wheel occurs) and Erdős's first guess for this cycle (every even
     value up to the largest gap occurs; Erdős Problem 854). Erdős asked for large enough cycles, so that
     eventual form stays open. Every survivor gap is even.
@@ -119,7 +119,7 @@ sources:
   relationship: states the problem
 related:
 - node: BlockingRuns
-  note: "the largest survivor gap (22 for the wheels up to 13) is one more than the longest blocked run"
+  note: "a survivor gap of some length occurs exactly when a run one shorter can be blocked"
 - node: KanoldBound
   note: "bounds the largest survivor gap by two to the number of wheels; for the wheels up to 13 that is 64, against the actual 22"
 - node: GapMoments

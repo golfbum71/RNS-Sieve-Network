@@ -82,7 +82,7 @@ def gap_block_24242_unique : Prop :=
 
 ## Explanation
 
-If an offset pattern covers every position on some wheel, every prime occurrence of it contains that wheel's prime, so it occurs only finitely often. Corollary: the prime-gap block 2, 4, 2, 4, 2 occurs only at 5, 7, 11, 13, 17, 19. Proved directly from the definition of w; Admissibility's claims are not needed.
+If an offset pattern covers every position on some wheel, every prime occurrence of it contains that wheel's prime (so, unformalized remark, it occurs only finitely often). Corollary: the prime-gap block 2, 4, 2, 4, 2 occurs only at 5, 7, 11, 13, 17, 19. Proved directly from the definition of w; Admissibility's claims are not needed.
 
 **Key step:** inadmissible_occurrence_contains_prime_holds: when the pattern fills the wheel, one member lands on the position that is a multiple of the prime, and a prime that is a multiple of p is p itself.
 
@@ -90,7 +90,7 @@ If an offset pattern covers every position on some wheel, every prime occurrence
 
 Published work this node rests on or relates to; each entry says how.
 
-- [DeepMind formal-conjectures, OeisA1223.conjecture (statement; proof hosted by Epoch AI)](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/OEIS/1223.lean) — statement this settles
+- [DeepMind formal-conjectures, OeisA1223.conjecture (statement; proof hosted by Epoch AI)](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/OEIS/1223.lean) — implies, mathematically, the negation of OeisA1223.conjecture (the link to its n-th-prime formulation is not formalized)
 
 ## Related nodes
 

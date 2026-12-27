@@ -46,8 +46,9 @@ def legendre_count : Prop :=
     ((survivors_upto W x).card : Int)
       = ∑ S ∈ W.powerset, (-1 : Int) ^ S.card * ((x / S.prod id : Nat) : Int)
 
-/-- In plain words: At any fraction of the cycle, how far the survivor count is from its fair share
-is given exactly by an alternating sum of remainders, one for each choice of wheels.
+/-- In plain words: At any fraction of the cycle, how far the survivor count is from its fair share,
+times the number of intervals, equals minus an alternating sum of remainders, one for each choice of
+wheels.
 
 **The sawtooth identity.** For prime wheels `W`, a number of equal
 intervals `k` and a count of intervals `a`: `k` times the survivors up to `a`

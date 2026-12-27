@@ -149,6 +149,8 @@ sources:
   url: https://en.wikipedia.org/wiki/Viggo_Brun
   relationship: the origin of the truncated inclusion-exclusion method
 related:
+- node: Sawtooth
+  note: "legendre_exact here is the same statement as Sawtooth.legendre_count, proved again independently (the overlap is recorded, not yet replaced by an arrow)"
 - node: SurvivorCount
   note: "the exact count that the truncations bracket"
 - node: TuranCycle

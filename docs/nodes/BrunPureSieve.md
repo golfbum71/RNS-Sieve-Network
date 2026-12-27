@@ -261,6 +261,7 @@ Published work this node rests on or relates to; each entry says how.
 
 Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
 
+- [`Sawtooth`](Sawtooth.md) — legendre_exact here is the same statement as Sawtooth.legendre_count, proved again independently (the overlap is recorded, not yet replaced by an arrow)
 - [`SurvivorCount`](SurvivorCount.md) — the exact count that the truncations bracket
 - [`TuranCycle`](TuranCycle.md) — the other elementary sieve bound on the same positions
 - [`BrunTwinSum`](BrunTwinSum.md) — Brun's theorem, the first application of his sieve (cited)

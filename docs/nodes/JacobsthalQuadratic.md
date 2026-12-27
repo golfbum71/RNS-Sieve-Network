@@ -6,7 +6,7 @@
 
 ## Explanation
 
-Every run of consecutive integers longer than a constant times the square of k contains a number coprime to any given number with at most k prime factors. Proved in Lean by OpenAI (September 2026); solves Erdős Problem 970.
+For k at least 1, every run of consecutive integers longer than a constant times the square of k contains a number coprime to any positive number with at most k distinct prime factors. Proved in Lean by OpenAI (September 2026, erdos_970_quadratic; the statement is Targets.JacobsthalQuadratic in Model.lean); answers the quadratic question in Erdős Problem 970 (Jacobsthal's conjecture). The exact order of magnitude stays open.
 
 ## Published sources
 

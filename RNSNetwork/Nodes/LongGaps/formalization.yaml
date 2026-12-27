@@ -9,10 +9,12 @@ node:
   kind: external
   status: planned
   title: blocked runs become long prime gaps
-  description: Blocking a run with one residue class per wheel and shifting it by the Chinese Remainder
-    Theorem to a start where every member is composite gives long gaps between primes. OpenAI proved in
-    Lean that the largest prime gap below X is at least a constant times log X (log log X)^2 log log log
-    log X / (log log log X)^2, improving Rankin. The bounds of Westzynthius, Erdős and Rankin would follow
+  description: Planned outside source. OpenAI proved in Lean (unrefereed preprint) that the largest
+    prime gap below X is at least a constant times log X (log log X)^2 log log log log X / (log log log
+    X)^2. That beats Rankin's 1938 bound by a factor of log log X, and also exceeds the bound of Ford,
+    Green, Konyagin, Maynard and Tao and the bound of GPT 5.6 Sol. The method blocks a run with one
+    residue class per wheel and shifts it to a start where every member is composite; that step is
+    BlockingRuns' content. The bounds of Westzynthius, Erdős and Rankin would follow
     as short corollaries.
 conclusions: []
 planned:
@@ -32,4 +34,4 @@ sources:
   relationship: explains how covering a run with one class per wheel gives long prime gaps
 related:
 - node: BlockingRuns
-  note: "supplies the blocked runs that the CRT shift turns into long prime gaps; once this outside result is cited, an arrow from BlockingRuns belongs here"
+  note: "supplies the blocked runs that the CRT shift turns into long prime gaps; the outside theorem will be copied word for word, so no arrow is planned unless a bridge claim restating it in blocked-run form is added"

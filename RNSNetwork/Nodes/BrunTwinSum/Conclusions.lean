@@ -17,11 +17,14 @@ Its sieve heart is the RNS twin count: with the wheels below a bound, the
 twin survivors make up at most about the square of the survivor share, which
 falls like one over the logarithm squared (node `ShareBounds`). Brun's sieve
 turns that wheel-level share into a bound on actual twin primes up to a
-number, of order the number times (log log of it) squared over (log of it)
-squared, and summing that bound gives convergence.
+number. Brun's original bound is of order the number times (log log of it)
+squared over (log of it) squared; the chain used here (`BrunAnalytic`) proves
+the weaker constant times the number over (log of it) to the power three
+halves, which is enough for convergence.
 
-Cited, not proved in Lean. The statement follows the one on lean-lang.org's
-problem list.
+Proved in this network through `BrunTheorem`, resting only on Mertens' second
+theorem (PNT+). The statement is meant to follow the one on lean-lang.org's
+problem list (the match is not yet checked).
 
 Metadata: `formalization.yaml`.
 -/
@@ -36,7 +39,7 @@ noncomputable def twin_reciprocal (p : Nat) : ℝ :=
 /-- In plain words: Adding up 1 over each twin prime gives a finite total, even though there may be
 infinitely many twin primes.
 
-**Brun's theorem** (cited). The twin-prime reciprocals have a finite sum. -/
+**Brun's theorem** (proved from Mertens' second theorem). The twin-prime reciprocals have a finite sum. -/
 def brun_sum_finite : Prop :=
   Summable twin_reciprocal
 

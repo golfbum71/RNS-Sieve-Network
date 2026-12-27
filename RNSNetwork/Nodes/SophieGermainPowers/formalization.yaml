@@ -19,7 +19,7 @@ conclusions:
 - id: pth_power_positions
   declaration: RNS.SophieGermainPowers.pth_power_positions
   summary: On the wheel of size 2p+1, every p-th power sits at position 0, 1 or -1.
-  plain: "When p and 2p + 1 are both prime, any whole number raised to the p-th power lands on just three positions of the wheel of size 2p + 1: 0, 1 or −1."
+  plain: "When p and 2p + 1 are both prime, any integer raised to the p-th power lands on just three positions of the wheel of size 2p + 1: 0, 1 or −1."
   math: |
     For every integer $t$:
 

@@ -107,7 +107,7 @@ def pillai_witness_17_repeats : Prop :=
 
 ## Explanation
 
-Among any 16 or fewer consecutive positive integers one is coprime to all the others (Pillai). From 17 on this fails, through the wheels up to 13. The run 2184 to 2200 has every member sharing one of the wheels 2, 3, 5, 7, 11, 13 with another member, and shifting it by any multiple of their combined cycle 30030 keeps that, so there are infinitely many such runs.
+Among any 16 or fewer consecutive positive integers one is coprime to all the others (Pillai). For length 17 this fails; the run 2184 to 2200 has every member sharing one of the wheels 2, 3, 5, 7, 11, 13 with another member, and shifting it by any multiple of their combined cycle 30030 keeps that, so there are infinitely many such runs. (That it fails for every length from 17 on is Brauer's 1941 theorem, not formalized here.)
 
 **Key step:** coprime_of_good: two members of a run of at most 16 differ by at most 15, so any common prime is one of the wheels up to 13; a member is therefore free of the others when each of those wheels dividing it has no other multiple in the run, and that depends only on the start modulo 30030, which the kernel checks block by block.
 

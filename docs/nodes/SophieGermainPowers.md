@@ -15,7 +15,7 @@ $`p`$ is a prime with $`q = 2p+1`$ also prime.
 <a id="pth_power_positions"></a>
 ### `pth_power_positions`
 
-When p and 2p + 1 are both prime, any whole number raised to the p-th power lands on just three positions of the wheel of size 2p + 1: 0, 1 or −1.
+When p and 2p + 1 are both prime, any integer raised to the p-th power lands on just three positions of the wheel of size 2p + 1: 0, 1 or −1.
 
 On the wheel of size 2p+1, every p-th power sits at position 0, 1 or -1.
 
@@ -29,8 +29,8 @@ t^p \equiv 0,\ 1 \text{ or } -1 \pmod q
 ```
 
 ```lean
-/-- In plain words: When p and 2p + 1 are both prime, any whole number raised to the p-th power
-lands on just three positions of the wheel of size 2p + 1: 0, 1 or −1.
+/-- In plain words: When p and 2p + 1 are both prime, any integer raised to the p-th power lands on just
+three positions of the wheel of size 2p + 1: 0, 1 or −1.
 
 **Three positions for p-th powers.** For a prime `p` with `2p + 1` prime,
 every integer's `p`-th power sits at position 0, 1 or -1 on the wheel of size

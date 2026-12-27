@@ -52,6 +52,6 @@ related:
 - node: KanoldBound
   note: an explicit bound for Jacobsthal's function
 - node: JacobsthalQuadratic
-  note: the strongest known bound for many wheels
+  note: the quadratic bound (stronger bounds are now known)
 - node: FieldSizeTimes
   note: the consecutive speeds, the basic tight set

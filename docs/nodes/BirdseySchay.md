@@ -203,7 +203,7 @@ def birdsey_schay_implies_infinite_twin_primes : Prop :=
 
 ## Explanation
 
-Birdsey and Schay's heuristic says the twin pairs below a prime's square are about e to the Euler constant over 2, times the twin share for the wheels up to that prime (the product of (wheel - 2)/(wheel - 1)), times the number of primes below the square. The heuristic is open and never claimed. Proved without it - the corrected share times the log tends to half the twin-prime constant, and neighbouring primes have ratio tending to 1. Proved from it - the twin count is the Hardy-Littlewood prediction at the prime squares and then at every bound, so the heuristic implies the Hardy-Littlewood conjecture for twins, and with it infinitely many twin primes. Numerically, below the square of 9973 there are 438,192 twin pairs against the heuristic's 410,353 (ratio 1.068).
+Birdsey and Schay's heuristic says the twin pairs below a prime's square are about e to the Euler constant over 2, times the twin share for the wheels up to that prime (the product of (wheel - 2)/(wheel - 1)), times the number of primes below the square. The heuristic is open and never claimed. Proved without it - the corrected share times the log tends to half the twin-prime constant, and neighbouring primes have ratio tending to 1. Proved from it - the twin count is asymptotically the Hardy-Littlewood prediction at the prime squares and then at every bound, so the heuristic implies the Hardy-Littlewood conjecture for twins (given the two facts proved without it, the heuristic is a restatement of that conjecture along the prime squares; the converse is not formalized), and with it infinitely many twin primes. Numerically, below the square of 9973 there are 438,192 twin pairs against the heuristic's 410,353 (ratio 1.068).
 
 **What it adds:** ShareAsymptotics gives the twin share of the whole cycle; this node shows that carrying it to the primes below the next prime's square with Birdsey and Schay's single Mertens correction, e to the Euler constant over 2, lands exactly on the Hardy-Littlewood count for twins.
 
@@ -213,7 +213,7 @@ Birdsey and Schay's heuristic says the twin pairs below a prime's square are abo
 
 Published work this node rests on or relates to; each entry says how.
 
-- [J. S. Birdsey and G. Schay, A Sieve for Twin Primes, arXiv:1906.09220 (2019)](https://arxiv.org/abs/1906.09220) — the heuristic (their second method, Eq. 14) and its agreement with Hardy-Littlewood (Eq. 16)
+- [J. S. Birdsey and G. Schay, A Sieve for Twin Primes, arXiv:1906.09220 (2019)](https://arxiv.org/abs/1906.09220) — the heuristic (their second method, Eq. 14) and its agreement with Hardy-Littlewood (Eq. 16). The node writes Eq. 14 for pairs (wheel 3 brought in, which halves their product from 5), over the whole range below the square, with their exact correction ratio replaced by its limit e^gamma/2; both versions predict the same as the bound grows
 - [OEIS A005597, decimal expansion of the twin prime constant](https://oeis.org/A005597) — the twin-prime constant and Cohen's form of the conjectured twin count
 
 ## Related nodes

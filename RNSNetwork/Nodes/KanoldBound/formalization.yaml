@@ -15,7 +15,7 @@ node:
     $W$ is a finite set of primes (the wheels), and $|W|$ is how many there are.
 
     A **survivor** of $W$ is a number that no $q \in W$ divides.
-  improves: "Adds the proved add-a-wheel step (Kanold's Lemma 4, prime case) beside the cited bound; with the wheel 2 it says adding 2 to odd wheels at most doubles the largest survivor gap plus one."
+  improves: "Adds the proved add-a-wheel step (Kanold's Lemma 4, prime case) beside the cited bound; with the wheel 2 it says adding 2 to odd wheels at most doubles the largest survivor gap."
 conclusions:
 - id: stretch_holds_survivor
   declaration: RNS.KanoldBound.stretch_holds_survivor

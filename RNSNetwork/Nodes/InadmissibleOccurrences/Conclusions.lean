@@ -11,7 +11,7 @@ import RNSNetwork.Vocabulary
 If an offset pattern covers every position on the wheel of some prime, then
 wherever every member of the pattern is prime, one member is that prime
 itself: whatever the starting number, some member is a multiple of the
-prime. So the pattern occurs only finitely often. Corollary: the six numbers
+prime. So (an unformalized remark) the pattern occurs only finitely often. Corollary: the six numbers
 at offsets 0, 2, 6, 8, 12, 14 are all prime only when starting at 5 (giving
 5, 7, 11, 13, 17, 19), since those offsets cover every position on the wheel
 of size 5. In particular the prime-gap block 2, 4, 2, 4, 2 occurs only there.

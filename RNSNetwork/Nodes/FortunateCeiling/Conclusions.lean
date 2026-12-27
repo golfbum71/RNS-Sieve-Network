@@ -29,7 +29,7 @@ exactly these numbers:
   conjecture follows from "every Fortunate number lies below the ceiling".
 * **OEIS A038771**, the smallest *composite* number that, added to the product
   of the first wheels, gives a prime. Here: it is never below the next prime's
-  square (the "ratio at least 1" half of the Greathouse–Ordowski conjecture
+  square (the "lowest limit is at least 1" part of the Greathouse–Ordowski conjecture
   holds for every wheel count), and it has exactly two prime factors whenever
   it lies below the next prime's cube (a conditional form of Kamenetsky's
   conjecture).
@@ -90,8 +90,8 @@ the first `k` primes is the cycle of the wheels below the `(k+1)`-st prime
 def first_primes_eq_cycle : Prop :=
   ∀ k : Nat, (∏ i ∈ Finset.range k, Nat.nth Nat.Prime i) = primorial_modulus (Nat.nth Nat.Prime k)
 
-/-- In plain words: Mathlib's primorial up to the n-th prime is the cycle of the wheels below the
-next prime.
+/-- In plain words: Mathlib's primorial up to the n-th prime (counted from 0, so n = 0 is the prime 2)
+is the cycle of the wheels below the next prime.
 
 **The primorial is the cycle of the wheels below the next prime.** The
 product of the primes up to the `(n+1)`-st prime is the cycle of the wheels

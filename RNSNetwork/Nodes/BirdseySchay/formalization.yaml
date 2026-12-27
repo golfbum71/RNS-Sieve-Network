@@ -16,9 +16,11 @@ node:
     the Euler constant over 2, times the twin share for the wheels up to that prime (the product of
     (wheel - 2)/(wheel - 1)), times the number of primes below the square. The heuristic is open and
     never claimed. Proved without it - the corrected share times the log tends to half the twin-prime
-    constant, and neighbouring primes have ratio tending to 1. Proved from it - the twin count is the
-    Hardy-Littlewood prediction at the prime squares and then at every bound, so the heuristic implies
-    the Hardy-Littlewood conjecture for twins, and with it infinitely many twin primes. Numerically, below the square of 9973 there are 438,192
+    constant, and neighbouring primes have ratio tending to 1. Proved from it - the twin count is
+    asymptotically the Hardy-Littlewood prediction at the prime squares and then at every bound, so the
+    heuristic implies the Hardy-Littlewood conjecture for twins (given the two facts proved without it,
+    the heuristic is a restatement of that conjecture along the prime squares; the converse is not
+    formalized), and with it infinitely many twin primes. Numerically, below the square of 9973 there are 438,192
     twin pairs against the heuristic's 410,353 (ratio 1.068).
   key_step: "The squeeze lemma `sandwich`: a growing count whose ratio to the prediction tends to 1 along the prime squares also does so at every bound, because neighbouring prime squares have ratio tending to 1 and every bound sits between two of them."
   notation: |
@@ -144,7 +146,7 @@ conclusions:
 sources:
 - title: J. S. Birdsey and G. Schay, A Sieve for Twin Primes, arXiv:1906.09220 (2019)
   url: https://arxiv.org/abs/1906.09220
-  relationship: the heuristic (their second method, Eq. 14) and its agreement with Hardy-Littlewood (Eq. 16)
+  relationship: "the heuristic (their second method, Eq. 14) and its agreement with Hardy-Littlewood (Eq. 16). The node writes Eq. 14 for pairs (wheel 3 brought in, which halves their product from 5), over the whole range below the square, with their exact correction ratio replaced by its limit e^gamma/2; both versions predict the same as the bound grows"
 - title: OEIS A005597, decimal expansion of the twin prime constant
   url: https://oeis.org/A005597
   relationship: the twin-prime constant and Cohen's form of the conjectured twin count

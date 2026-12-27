@@ -13,7 +13,8 @@ with their combined cycle; a survivor gap is the distance from one survivor to
 the next, every number strictly between being blocked by some wheel.
 
 For the wheels up to 13 (cycle 30030) the survivor gaps take every even value
-up to the largest gap, 22, except 20. This settles two historical guesses at
+from 2 to 22 except 20 (22 is the largest gap; that is checked numerically,
+not proved here). This settles two historical guesses at
 this cycle:
 
 * **de Polignac (1849)** guessed that, for two neighbouring wheels, every even
@@ -37,7 +38,8 @@ namespace RNS.GapCertificate
 
 /-- `survivor_gap limit g`: the distance `g` occurs between two consecutive
 survivors of the wheels below `limit`. Some survivor `x` is followed by the
-survivor `x + g`, and every number strictly between them is blocked. -/
+survivor `x + g`, and every number strictly between them is blocked. A gap
+of 0 is admitted (any survivor at both ends); no claim here depends on it. -/
 def survivor_gap (limit g : Nat) : Prop :=
   ∃ x : Nat, Nat.gcd x (primorial_modulus limit) = 1 ∧
     Nat.gcd (x + g) (primorial_modulus limit) = 1 ∧

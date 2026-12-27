@@ -9,7 +9,7 @@ node:
   kind: paper
   status: active
   title: Sophie Germain's theorem with any suitable wheel
-  description: If some prime wheel q has no two p-th power positions next to each other and does not
+  description: If some prime wheel q has no two p-th powers of nonzero positions next to each other and does not
     have p at a p-th power position (an auxiliary prime), then x^p + y^p + z^p = 0 forces p to divide
     x y z. The wheel 2p+1 is auxiliary for Sophie Germain primes; the wheels 29 and 53, checked
     position by position, are auxiliary for 7 and 13, giving the first case of Fermat's Last Theorem
@@ -27,7 +27,7 @@ conclusions:
 - id: auxiliary_prime_theorem
   declaration: RNS.GermainAuxiliary.auxiliary_prime_theorem
   summary: For an odd prime p with an auxiliary prime, any integer solution of x^p + y^p + z^p = 0 has p dividing x y z.
-  plain: "For an odd prime p that has an auxiliary prime (a wheel on which no two nonzero p-th powers are neighbours and p itself is not a p-th power), any whole-number solution of x^p + y^p + z^p = 0 has p dividing one of x, y, z."
+  plain: "For an odd prime p that has an auxiliary prime (a wheel on which no two nonzero p-th powers are neighbours and p itself is not a p-th power), any integer solution (positive, negative or zero) of x^p + y^p + z^p = 0 has p dividing one of x, y, z."
   math: |
     If $p \ne 2$ has an auxiliary prime $q$:
 
@@ -101,7 +101,7 @@ conclusions:
 - id: fermat_first_case_seven
   declaration: RNS.GermainAuxiliary.fermat_first_case_seven
   summary: Any integer solution of x^7 + y^7 = z^7 has 7 dividing x y z.
-  plain: "Any whole-number solution of x^7 + y^7 = z^7 has 7 dividing one of x, y, z."
+  plain: "Any integer solution of x^7 + y^7 = z^7 has 7 dividing one of x, y, z."
   math: |
     $$x^7 + y^7 = z^7 \ \Longrightarrow \ 7 \mid xyz$$
   imports:
@@ -121,7 +121,7 @@ conclusions:
 - id: fermat_first_case_thirteen
   declaration: RNS.GermainAuxiliary.fermat_first_case_thirteen
   summary: Any integer solution of x^13 + y^13 = z^13 has 13 dividing x y z.
-  plain: "Any whole-number solution of x^13 + y^13 = z^13 has 13 dividing one of x, y, z."
+  plain: "Any integer solution of x^13 + y^13 = z^13 has 13 dividing one of x, y, z."
   math: |
     $$x^{13} + y^{13} = z^{13} \ \Longrightarrow \ 13 \mid xyz$$
   imports:

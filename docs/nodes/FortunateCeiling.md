@@ -198,7 +198,7 @@ def first_primes_eq_cycle : Prop :=
 <a id="primorial_eq_cycle"></a>
 ### `primorial_eq_cycle`
 
-Mathlib's primorial up to the n-th prime is the cycle of the wheels below the next prime.
+Mathlib's primorial up to the n-th prime (counted from 0, so n = 0 is the prime 2) is the cycle of the wheels below the next prime.
 
 Mathlib's primorial up to a prime is the cycle of the wheels below the next prime.
 
@@ -212,8 +212,8 @@ p_n\# = M_{p_{n+1}}
 ```
 
 ```lean
-/-- In plain words: Mathlib's primorial up to the n-th prime is the cycle of the wheels below the
-next prime.
+/-- In plain words: Mathlib's primorial up to the n-th prime (counted from 0, so n = 0 is the prime 2)
+is the cycle of the wheels below the next prime.
 
 **The primorial is the cycle of the wheels below the next prime.** The
 product of the primes up to the `(n+1)`-st prime is the cycle of the wheels
@@ -504,7 +504,7 @@ def semiprime_conjecture_of_cube : Prop :=
 
 Add a number above 1 to the combined cycle of the wheels. If the sum is prime, no wheel divides the number added, so it is prime below the next prime's square, a composite one is at least that square, and below the next prime's cube a composite one has exactly two prime factors. Applied to the Fortunate numbers this proves each is at least the next prime and prime below the ceiling, so Fortune's conjecture follows from the ceiling bound; applied to OEIS A038771 it proves the ceiling floor for every wheel count and Kamenetsky's two-factor conjecture below the cube.
 
-**What it adds:** ShieldCertificates gives the window (from a cutoff up to its square, prime means no wheel divides); this node shows that every number which, added to the cycle, lands on a prime is already wheel-free, so the window applies to it. That settles the RNS half of two open statements in DeepMind's formal-conjectures (Fortune's conjecture and OEIS A038771).
+**What it adds:** ShieldCertificates gives the window (from a cutoff up to its square, prime means no wheel divides); this node shows that every number which, added to the cycle, lands on a prime is already wheel-free, so the window applies to it. It reduces two open statements in DeepMind's formal-conjectures to size bounds (Fortune's conjecture to the square ceiling, Kamenetsky's to the cube) and proves the A038771 floor; the floor and cube claims use Mathlib directly, not the window.
 
 **Key step:** shift_avoids_wheels_holds: a wheel dividing m also divides the cycle, so it would divide the prime cycle + m, which is bigger than the wheel. So every prime factor of m is at least L, and the square and cube bounds follow.
 

@@ -319,8 +319,8 @@ With the wheels below a bound, the surviving share of the cycle is at most one o
 - Rests on: `SurvivorCount`
 - Status: Clean. Both claims proved; `#print axioms` shows only the standard three.
 
-### 27. `TwinShare` — the twin share of the cycle
-Among all survivors of a cycle, the twin survivors make up exactly the product over the wheels from 3 up of the wheel size minus 2 over the wheel size minus 1. That product splits into the partial twin-prime constant times the coprime share.
+### 27. `TwinShare` — the twin share of the survivors
+Among all survivors of a cycle, the twin survivors make up exactly the product over the wheels from 3 up of the wheel size minus 2 over the wheel size minus 1. That product splits into the partial twin-prime constant times the share the odd wheels leave open.
 - Sources: [J. S. Birdsey and G. Schay, A Sieve for Twin Primes, arXiv:1906.09220](https://arxiv.org/abs/1906.09220) — the exact share their second method uses
 - Lean: `twin_share_eq_prod`, `twin_share_split` (proved in `RNSSolutions/TwinShare.lean`)
 - Rests on: `SurvivorCount`
@@ -334,14 +334,14 @@ If an offset pattern covers every position on some wheel, every prime occurrence
 - Status: Clean. Both claims proved; `#print axioms` shows only the standard three (2026-11-04).
 
 ### 29. `GapCertificate` — the Lacampagne-Selfridge counterexample
-For the wheels up to 13 (cycle 30030), the gaps between consecutive survivors take every even value up to the largest gap, 22, except 20. This refutes de Polignac's 1849 guess (every even gap up to twice the second-largest wheel occurs) and Erdős's first guess for this cycle (every even value up to the largest gap occurs; Erdős Problem 854). Erdős asked for large enough cycles, so that eventual form stays open. Every survivor gap is even.
+For the wheels up to 13 (cycle 30030), the gaps between consecutive survivors take every even value from 2 to 22 except 20 (22 is the largest gap, checked numerically, not proved here). This refutes de Polignac's 1849 guess (every even gap up to twice the second-largest wheel occurs) and Erdős's first guess for this cycle (every even value up to the largest gap occurs; Erdős Problem 854). Erdős asked for large enough cycles, so that eventual form stays open. Every survivor gap is even.
 - Sources: [M. Ziller, On differences between consecutive numbers coprime to primorials, arXiv:2007.01808 (2020)](https://arxiv.org/abs/2007.01808) — records de Polignac's guess and tabulates the missing gaps (Table 1); this node proves the wheels-up-to-13 row; [T. F. Bloom, Erdős Problem 854](https://www.erdosproblems.com/854) — Erdős's guess and the Lacampagne-Selfridge computation at 2·3·5·7·11·13; [DeepMind formal-conjectures, Erdős Problem 854](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/854.lean) — states the problem
 - Lean: `survivor_gaps_even`, `survivor_gaps_30030_miss_20`, `survivor_gaps_30030_present`, `de_polignac_gap_guess_false`, `erdos_first_guess_fails_at_13` (proved in `RNSSolutions/GapCertificate.lean`)
 - Rests on: Vocabulary and Mathlib only
 - Status: Clean. All 5 claims proved; `#print axioms` shows only the standard three (2026-11-05).
 
 ### 30. `BlockingRuns` — blocking runs and the largest survivor gap
-A setting of the wheels (one blocked position per wheel) is a shift of the ordinary sieve, by the Chinese Remainder Theorem; so a run of consecutive numbers can be blocked by some setting exactly when some gap between consecutive survivors is at least one longer. The longest blocked run is one less than the largest survivor gap (Jacobsthal's function of the cycle length). With JacobsthalQuadratic, such runs are at most a constant times the square of the number of wheels. Checked numerically beforehand for the wheels below 14 over every setting.
+A setting of the wheels (one blocked position per wheel) is a shift of the ordinary sieve, by the Chinese Remainder Theorem; so a run of consecutive numbers can be blocked by some setting exactly when some gap between consecutive survivors is at least one longer. This is proved for each length; so the longest blocked run is one less than the largest survivor gap (Jacobsthal's function of the cycle length, standard background). Once JacobsthalQuadratic is added (planned), such runs will be at most a constant times the square of the number of wheels.
 - Sources: [DeepMind formal-conjectures, Erdős Problem 687 / Green's Open Problem 46](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/687.lean) — states the problem
 - Lean: `blocked_run_is_shift`, `longest_blocked_run_eq_max_gap_sub_one` (proved in `RNSSolutions/BlockingRuns.lean`)
 - Rests on: `CRT`
@@ -378,8 +378,8 @@ Adding one wheel at most doubles the largest gap between the survivor count and 
 - Scope: mean_square_gap: Tier 3: its proof integrates the squared gap over the cycle (Theorem 4(v), via Franel's formula) and needs real integration.
 - Status: Partly built. `largest_gap_add_wheel` built on GitHub, standard axioms only (2026-12-08). `mean_square_gap` planned.
 
-### 34. `LehmerExcess` — Lehmer's closed form for the 6n-1 type
-When every wheel leaves remainder one less than the number of intervals (for six intervals, every wheel on the 6n-1 side), the survivor count's excess over its proportional share at the end of each interval has an exact closed form, of size two to the number of wheels times the distance of the fraction from one half. The 6n-1 side of Lehmer's picture, and the natural partner to UniformSubdivision's 6n-1-side claim. Checked numerically beforehand on 1,479 cases.
+### 34. `LehmerExcess` — the closed form for the 6n-1 type (Codecà–Nair)
+When every wheel leaves remainder one less than the number of intervals (for six intervals, every wheel on the 6n-1 side), the survivor count's excess over its proportional share at the end of each interval except the last (for at least one wheel) has an exact closed form, of size two to the number of wheels times the distance of the fraction from one half. The 6n-1 side of Lehmer's picture, and the natural partner to UniformSubdivision's 6n-1-side claim. Checked numerically beforehand on 1,479 cases.
 - Sources: [P. Codecà and M. Nair, Extremal values of Delta(x,N), Canad. Math. Bull. 41 (1998), 335-347](https://doi.org/10.4153/CMB-1998-046-3) — Theorem 2 and the identity in its proof (read from the paper); [D. H. Lehmer, The distribution of totatives, Canad. J. Math. 7 (1955), 347-357](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/A1B6054448396406512E4ECE51DC6ADD/S0008414X00030467a.pdf/distribution_of_totatives.pdf) — Theorem 8, as recorded in the node list; not yet checked against the paper
 - Lean: `lehmer_excess_closed_form` (proved in `RNSSolutions/LehmerExcess.lean`)
 - Rests on: `Sawtooth`
@@ -414,7 +414,7 @@ the remainders cancel.
   end of the cycle included).
 
 ### 42. `JacobsthalQuadratic` — the quadratic bound on Jacobsthal's function (outside source)
-Every run of consecutive integers longer than a constant times the square of k contains a number coprime to any given number with at most k prime factors. Proved in Lean by OpenAI (September 2026); solves Erdős Problem 970.
+For k at least 1, every run of consecutive integers longer than a constant times the square of k contains a number coprime to any positive number with at most k distinct prime factors. Proved in Lean by OpenAI (September 2026); answers the quadratic question in Erdős Problem 970 (Jacobsthal's conjecture). The exact order of magnitude stays open.
 - Sources: [OpenAI math, Jacobsthal quadratic bound (Lean)](https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/OAI/NumberTheory/Jacobsthal/Conclusions/QuadraticBound.lean#L13) — the outside Lean proof this node cites; [T. F. Bloom, Erdős Problem 970](https://www.erdosproblems.com/970) — the problem the quadratic bound solves
 - Outside proof: openai/math, [QuadraticBound.lean#L13](https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/OAI/NumberTheory/Jacobsthal/Conclusions/QuadraticBound.lean#L13). Listed as solved in DeepMind's formal-conjectures (ErdosProblems/970.lean), which links this proof. Check its toolchain and axioms before citing.
 - Rests on: Mathlib only
@@ -500,7 +500,7 @@ Hardy-Littlewood constant tends to 1 as h grows.
 - Status: Cited (2026-11-05).
 
 ### 49. `LongGaps` — blocked runs become long prime gaps (outside source)
-Blocking a run with one residue class per wheel and shifting it by the Chinese Remainder Theorem to a start where every member is composite gives long gaps between primes. OpenAI proved in Lean that the largest prime gap below X is at least a constant times log X (log log X)^2 log log log log X / (log log log X)^2, improving Rankin. The bounds of Westzynthius, Erdős and Rankin would follow as short corollaries.
+Planned outside source. OpenAI proved in Lean (unrefereed preprint) that the largest prime gap below X is at least a constant times log X (log log X)^2 log log log log X / (log log log X)^2, beating Rankin's 1938 bound by a factor of log log X and also exceeding the Ford–Green–Konyagin–Maynard–Tao bound and GPT 5.6 Sol's. The method blocks a run with one residue class per wheel and shifts it to a start where every member is composite; that step is BlockingRuns' content. The bounds of Westzynthius, Erdős and Rankin would follow as short corollaries.
 - Sources: [OpenAI, Improved long gaps between primes (2026)](https://cdn.openai.com/pdf/51126fac-1b68-4128-9666-c908bcc16033/long_gaps.pdf) — the theorem and its Lean proof; [T. F. Bloom, Erdős Problem 4 (erdosproblems.com)](https://www.erdosproblems.com/4) — explains how covering a run with one class per wheel gives long prime gaps
 - Outside proof: openai/LongGapsBetweenPrimes, [LongGapsBetweenPrimes.lean](https://github.com/openai/LongGapsBetweenPrimes/blob/main/LongGapsBetweenPrimes.lean). Unreviewed AI-attributed preprint with a complete Lean proof; check its toolchain and axioms before citing. The natural link here is from BlockingRuns.
 - Rests on: Mathlib only
@@ -913,7 +913,7 @@ Check here before searching again. Links pinned to a commit were current on
   Jacobsthal's function to Erdős 687 (blocking runs). For: BlockingRuns.
 - [epoch-research/LeanOpenProblems-results](https://github.com/epoch-research/LeanOpenProblems-results)
   — the outside proof of the 2, 4, 2, 4, 2 gap-block statement. For:
-  InadmissibleOccurrences (our proof should come from Admissibility).
+  InadmissibleOccurrences (proved directly from `w`; Admissibility is only related).
 - [Selberg sieve package](https://reservoir.lean-lang.org/@amellendijk/selbergSieve)
   (Arend Mellendijk) — now folded into PNT+; the natural base for Brun's
   theorem.
@@ -1005,8 +1005,10 @@ Check here before searching again. Links pinned to a commit were current on
   1998, Thm 1(i), read from the paper): for a squarefree cycle length above
   1 and a new prime not dividing it, the largest gap between the survivor
   count and its proportional share, after adding the prime, is at most twice
-  the old one minus one over the new prime. Needs rational numbers. Planned
-  in node `LargestGap` over three sessions: (1) the largest gap as a maximum
+  the old one minus one over the new prime. Done (node `LargestGap`,
+  2026-12-08), in the discrete form described in the node, with no supremum
+  over real fractions and neither the squarefree nor the above-1 hypothesis.
+  The original plan was three sessions: (1) the largest gap as a maximum
   over survivor positions, proved equal to their supremum over real
   fractions; (2) their inequalities (7) and (8) by the neighbouring-survivor
   argument; (3) the case split that gives Thm 1(i). Their identity (I) is
@@ -1068,7 +1070,7 @@ Check here before searching again. Links pinned to a commit were current on
   prime-gap block 2, 4, 2, 4, 2 occurs only once, at 5, 7, 11, 13, 17, 19
   (offsets 0, 2, 6, 8, 12, 14 cover every position on the wheel of size
   5). This is `OeisA1223.conjecture` in formal-conjectures, listed as
-  solved with the proof hosted elsewhere. Builds on `Admissibility`.
+  solved with the proof hosted elsewhere. Proved directly from `w`; `Admissibility` is only related.
 - **Done (node `GapCertificate`, 2026-11-05; standard axioms only): also refutes de Polignac's 1849 guess.** **The Lacampagne-Selfridge counterexample** (Tier 2; Erdos Problem 854).
   For the wheels up to 13 (cycle 30030), the gaps between consecutive
   survivors take every even value up to the largest gap, 22, except 20.

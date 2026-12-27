@@ -121,9 +121,9 @@ def window_prime_iff_odd_factors : Prop :=
 
 ## Explanation
 
-Take the wheels below a cutoff. From the cutoff up to its cube, a number that no wheel divides is a prime or a product of exactly two primes, and the composite ones are exactly the products of two primes each at least the cutoff. This is the almost-prime mechanism behind Chen's theorem. In the window, a survivor is prime exactly when its number of prime factors is odd, which is where the parity problem sits for the wheels.
+Take the wheels below a cutoff. From the cutoff up to its cube, a number that no wheel divides is a prime or a product of exactly two primes, and the composite ones are exactly the products of two primes each at least the cutoff. This is the elementary cube-root analogue of the almost-prime step in sieve theory (compare Chen's theorem). In the window, a survivor is prime exactly when its number of prime factors is odd, which is where the parity problem sits for the wheels.
 
-**What it adds:** ShieldCertificates shows that from the cutoff up to its square a survivor of the wheels is prime; this node goes one step further, up to the cube, where a survivor is a prime or a product of two primes. It generalises FortunateCeiling's cube claim from numbers added to the cycle to every number, and states the parity obstruction for the wheels exactly.
+**What it adds:** ShieldCertificates shows that from the cutoff up to its square a survivor of the wheels is prime; this node goes one step further, up to the cube, where a survivor is a prime or a product of two primes. It generalises FortunateCeiling's cube claim from numbers added to the cycle to every number, and records that in this window primality of a survivor is the parity of its prime-factor count.
 
 **Key step:** composite_split: every prime factor of a survivor is at least the cut-off, so three of them would already reach the cube; a composite survivor below the cube therefore has exactly two.
 
@@ -132,7 +132,7 @@ Take the wheels below a cutoff. From the cutoff up to its cube, a number that no
 Published work this node rests on or relates to; each entry says how.
 
 - [Sieve theory (Wikipedia), almost primes, Chen's theorem and the parity problem](https://en.wikipedia.org/wiki/Sieve_theory) — the setting; the window is the elementary step behind sifting at the cube root
-- [Chen's theorem (Wikipedia)](https://en.wikipedia.org/wiki/Chen%27s_theorem) — the theorem whose almost-prime conclusion this window supplies the finite half of
+- [Chen's theorem (Wikipedia)](https://en.wikipedia.org/wiki/Chen%27s_theorem) — the theorem whose almost-prime conclusion this window echoes in elementary form
 - [T. Tao, Open question - the parity problem in sieve theory (2007)](https://terrytao.wordpress.com/2007/06/05/open-question-the-parity-problem-in-sieve-theory/) — the parity problem that the third claim locates for the wheels
 
 ## Related nodes

@@ -65,13 +65,13 @@ def legendre_count : Prop :=
 <a id="sawtooth_identity"></a>
 ### `sawtooth_identity`
 
-At any fraction of the cycle, how far the survivor count is from its fair share is given exactly by an alternating sum of remainders, one for each choice of wheels.
+At any fraction of the cycle, how far the survivor count is from its fair share, times the number of intervals, equals minus an alternating sum of remainders, one for each choice of wheels.
 
 At a fraction of the cycle, the survivors minus their proportional share, times the fraction's denominator, are minus the signed sum of remainders of the numerator times the product of the wheels not chosen.
 
 **In mathematical notation:**
 
-For $`k \ge 1`$ and $`a \ge 0`$:
+For $`k \ge 0`$ and $`a \ge 0`$ (at $`k = 0`$ it holds trivially, Lean's division by zero giving 0):
 
 
 ```math
@@ -79,8 +79,9 @@ k\,\Phi_W\!\left(\left\lfloor \frac{aM}{k} \right\rfloor\right) - a\,\Phi_W(M) =
 ```
 
 ```lean
-/-- In plain words: At any fraction of the cycle, how far the survivor count is from its fair share
-is given exactly by an alternating sum of remainders, one for each choice of wheels.
+/-- In plain words: At any fraction of the cycle, how far the survivor count is from its fair share,
+times the number of intervals, equals minus an alternating sum of remainders, one for each choice of
+wheels.
 
 **The sawtooth identity.** For prime wheels `W`, a number of equal
 intervals `k` and a count of intervals `a`: `k` times the survivors up to `a`
@@ -112,7 +113,7 @@ The split at a given fraction of the cycle is even exactly when the signed sum o
 
 **In mathematical notation:**
 
-For $`k \ge 1`$ and $`a \ge 0`$:
+For $`k \ge 0`$ and $`a \ge 0`$ (at $`k = 0`$ it holds trivially, Lean's division by zero giving 0):
 
 
 ```math
