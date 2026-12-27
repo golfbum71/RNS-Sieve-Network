@@ -212,7 +212,7 @@ theorem lonely_runner_upto_one : RNS.PileUpLock.lonely_runner_upto 1 := by
   · have hS : S = ∅ := Finset.card_eq_zero.mp (by omega)
     subst hS
     exact ⟨1, 0, by norm_num, by simp⟩
-  · obtain ⟨v, rfl⟩ := Finset.card_eq_one.mp (by omega)
+  · obtain ⟨v, rfl⟩ := (Finset.card_eq_one (s := S)).mp (by omega)
     have hv : v ≠ 0 := fun h => h0 (by simp [h])
     have hpos : 0 < v.natAbs := Int.natAbs_pos.mpr hv
     refine ⟨2 * v.natAbs, 1, by omega, ?_⟩
