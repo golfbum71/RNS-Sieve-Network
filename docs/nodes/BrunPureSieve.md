@@ -172,9 +172,9 @@ def bonferroni_even_fn : Prop :=
 <a id="bonferroni_odd_fn"></a>
 ### `bonferroni_odd_fn`
 
-For the same setup, stopping at an odd size gives at most that number of positions.
+For any rule turning a position into a number, stopping inclusion-exclusion at an odd size gives at most the number of positions where no wheel divides that number.
 
-For any function of the position, inclusion-exclusion stopped at an odd number of wheels is at most that number.
+For any function of the position, inclusion-exclusion stopped at an odd number of wheels is at most the number of positions where no wheel divides the function's value.
 
 **In mathematical notation:**
 
@@ -186,8 +186,8 @@ For every $`g`$ and odd $`t`$:
 ```
 
 ```lean
-/-- In plain words: For the same setup, stopping at an odd size gives at most that number of
-positions.
+/-- In plain words: For any rule turning a position into a number, stopping inclusion-exclusion at an
+odd size gives at most the number of positions where no wheel divides that number.
 
 **Stopping at an odd number of wheels undercounts, for any `g`.** -/
 def bonferroni_odd_fn : Prop :=
@@ -207,9 +207,9 @@ def bonferroni_odd_fn : Prop :=
 <a id="twin_bonferroni_upper"></a>
 ### `twin_bonferroni_upper`
 
-For the twin pattern (no wheel dividing n × (n + 2)), stopping inclusion-exclusion at an even size gives an upper bound on the twin survivors (Brun's upper bound).
+For the twin pattern (no wheel dividing n × (n + 2)), stopping inclusion-exclusion at an even size gives an upper bound on the twin survivors (the first stage of Brun's upper bound).
 
-Brun's upper bound for the twin pattern - the positions n where no wheel divides n(n+2) are at most inclusion-exclusion stopped at an even number of wheels.
+The truncation inequality behind Brun's upper bound, for the twin pattern - the positions n where no wheel divides n(n+2) are at most inclusion-exclusion stopped at an even number of wheels.
 
 **In mathematical notation:**
 
@@ -222,7 +222,8 @@ For the twin function $`g(m) = m(m+2)`$ and even $`t`$:
 
 ```lean
 /-- In plain words: For the twin pattern (no wheel dividing n × (n + 2)), stopping inclusion-
-exclusion at an even size gives an upper bound on the twin survivors (Brun's upper bound).
+exclusion at an even size gives an upper bound on the twin survivors (the first stage of Brun's
+upper bound).
 
 **Brun's upper bound for the twin pattern.** The positions `n` from 1 to `N`
 at which no wheel divides `n (n + 2)` are at most inclusion–exclusion stopped

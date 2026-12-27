@@ -27,13 +27,13 @@ $`\gamma`$ is Euler's constant, so $`e^{-\gamma} = 0.5614\ldots`$, and $`\mathfr
 <a id="polya_cutoff_share"></a>
 ### `polya_cutoff_share`
 
-If you sieve an admissible pattern with all primes up to x raised to the power e to the minus Euler's constant (about x^0.56), then the share of survivors times (log x) to the number of offsets tends to the pattern's Hardy-Littlewood constant exactly.
+If you sieve an admissible pattern with at least one offset with all primes up to x raised to the power e to the minus Euler's constant (about x^0.56), then the share of survivors times (log x) to the number of offsets tends to the pattern's Hardy-Littlewood constant exactly, as the whole number x grows.
 
-With the wheels up to x to the power e to minus Euler's constant, the survivor share of an admissible pattern times (log x) to the number of offsets tends to its Hardy-Littlewood constant.
+With the wheels up to x to the power e to minus Euler's constant, the survivor share of an admissible pattern with at least one offset times (log x) to the number of offsets tends to its Hardy-Littlewood constant.
 
 **In mathematical notation:**
 
-For every admissible $`T`$ with $`k = |T| \ge 1`$ offsets:
+For every admissible $`T`$ with $`k = |T| \ge 1`$ offsets, as the whole number $`x`$ goes to infinity:
 
 
 ```math
@@ -41,9 +41,10 @@ For every admissible $`T`$ with $`k = |T| \ge 1`$ offsets:
 ```
 
 ```lean
-/-- In plain words: If you sieve an admissible pattern with all primes up to x raised to the power e
-to the minus Euler's constant (about x^0.56), then the share of survivors times (log x) to the
-number of offsets tends to the pattern's Hardy-Littlewood constant exactly.
+/-- In plain words: If you sieve an admissible pattern with at least one offset with all primes up to x
+raised to the power e to the minus Euler's constant (about x^0.56), then the share of survivors
+times (log x) to the number of offsets tends to the pattern's Hardy-Littlewood constant exactly, as
+the whole number x grows.
 
 **Pólya's cutoff.** For a nonempty admissible pattern, with the wheels up
 to the integer part of `x` to the power e to minus Euler's constant, the share

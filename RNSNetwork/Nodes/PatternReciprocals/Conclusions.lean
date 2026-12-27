@@ -13,7 +13,9 @@ import Mathlib.Analysis.SpecialFunctions.Log.Basic
 A pattern is a finite set of offsets; a position fits the pattern when the
 position plus every offset is prime. Brun's theorem (`BrunTheorem`) says the
 reciprocals of the twin positions (the pattern 0, 2) add up to a finite total.
-This node does the same for every pattern with at least two offsets: triples
+This node does the same, adding 1 over the first position of each occurrence
+(for twins: the smaller twin, from which Brun's form follows), for every
+pattern with at least two offsets: triples
 such as 0, 2, 6, quadruples such as 0, 2, 6, 8, pairs at any gap.
 
 The reason is one general fact, proved here first: if the positions with some

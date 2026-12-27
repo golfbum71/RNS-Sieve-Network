@@ -6,11 +6,11 @@ Authors: Geoffrey Fischer
 import RNSNetwork.Vocabulary
 
 /-!
-# BrocardWindowLength — the window between two prime squares is a multiple of 24
+# BrocardWindowLength — the window between two prime squares from 5 on is a multiple of 24
 
 For primes from 5 on, the distance from the square of the smaller prime to the
-square of the larger one is always a multiple of 24, and it is at least four
-times the smaller prime plus 4. For consecutive primes this distance is the
+square of the larger one is always a multiple of 24; for primes from 3 on it is
+at least four times the smaller prime plus 4. For consecutive primes this distance is the
 length of the Brocard window.
 
 Proof: `RNSSolutions/BrocardWindowLength.lean`; the multiple-of-24 claim rests

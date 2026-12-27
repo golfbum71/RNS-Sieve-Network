@@ -141,9 +141,9 @@ def pattern_sieve_bound : Prop :=
           else 0
 
 /-- In plain words: For each number of forms k ≥ 1 there are a constant c > 0 and a starting level,
-depending only on k, such that for every pattern of k primitive forms and every level y from
-that start up to the square of the cut-off, c × (log y)^k is at most the bad factor times
-Selberg's pattern sum.
+depending only on k, such that for every pattern of k primitive forms and every level y from that
+start up to, but not including, the square of the cut-off, c × (log y)^k is at most the bad factor
+times Selberg's pattern sum.
 
 **The pattern sum grows like log^k of the level.** For every number of
 forms `k ≥ 1` there are a constant `c > 0` and a starting level, depending only

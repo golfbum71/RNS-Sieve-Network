@@ -177,7 +177,7 @@ def selberg_gap_bound : Prop :=
 <a id="selberg_goldbach_bound"></a>
 ### `selberg_goldbach_bound`
 
-For N from 5184⁸ on, the ways of writing N as a sum of two primes number at most 40000 × (the product over primes p ≥ 5 dividing N of p/(p − 2)) × N/(log N)².
+For N from 5184⁸ on, the ways of writing N as a sum of two primes (each pair counted in both orders) number at most 40000 × (the product over primes p ≥ 5 dividing N of p/(p − 2)) × N/(log N)².
 
 For N at least 5184^8, the ways of writing N as a sum of two primes number at most 40000 times the product, over the primes p from 5 up dividing N, of p/(p - 2), times N / log^2 N.
 
@@ -191,8 +191,9 @@ r(N) \le 40000\, F(N)\, \frac{N}{(\log N)^2}
 ```
 
 ```lean
-/-- In plain words: For N from 5184⁸ on, the ways of writing N as a sum of two primes number at most
-40000 × (the product over primes p ≥ 5 dividing N of p/(p − 2)) × N/(log N)².
+/-- In plain words: For N from 5184⁸ on, the ways of writing N as a sum of two primes (each pair counted
+in both orders) number at most 40000 × (the product over primes p ≥ 5 dividing N of p/(p − 2)) ×
+N/(log N)².
 
 **Selberg's bound for Goldbach pairs.** For `N` at least 5184⁸, the ways of
 writing `N` as a sum of two primes number at most
@@ -213,7 +214,7 @@ def selberg_goldbach_bound : Prop :=
 
 ## Explanation
 
-The wheels from 5 up form a Selberg sieve problem for the twin columns, with each wheel's share two over the wheel; the wheels 2 and 3 must be left out, since Mathlib's sieve needs every share positive and the columns have share zero there. Selberg's Lambda-squared weights then give at most four times the twin-prime constant times N over log N squared twin pairs, four times the conjectured count. Ford Theorems 4.1 and 4.5. The same argument bounds pairs at any even gap and Goldbach pairs by four times their conjectured counts.
+The wheels from 5 up form a Selberg sieve problem for the twin columns, with each wheel's share two over the wheel; the wheels 2 and 3 are left out, since that share is 1 at the wheel 2 and Mathlib's sieve needs every share strictly below 1. Selberg's Lambda-squared weights then give at most 40000 times N over log N squared twin pairs, from N = 5184^8 on (the right order, with a crude constant; the constant four times the twin-prime constant, four times the conjectured count, is planned). Ford Theorems 4.1 and 4.5. The same argument bounds pairs at any even gap and Goldbach pairs by 40000 times a gap correction times N over log N squared.
 
 **What it adds:** The Brun nodes lose a power of log log N or of log N; this has the right order with an explicit constant.
 
@@ -233,7 +234,7 @@ Published work this node rests on or relates to; each entry says how.
 
 Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
 
-- [`HardyLittlewood`](HardyLittlewood.md) — the conjectured count, one quarter of this bound
+- [`HardyLittlewood`](HardyLittlewood.md) — the conjectured count, which this bound matches in order but with a crude constant
 - [`BrunSharp`](BrunSharp.md) — the combinatorial route, weaker by log log N squared
 - [`PrimePairsTauCeti`](PrimePairsTauCeti.md) — Tau Ceti proves the same bound for every nonzero shift and every x in one statement (prime_pairs_le), with a constant only shown to exist; the explicit 40000 and 5184^8 here are this network's
 

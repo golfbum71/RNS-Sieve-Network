@@ -20,9 +20,9 @@ $`W`$ is a finite set, with a real number $`x_p`$ for each $`p \in W`$.
 <a id="truncation_error"></a>
 ### `truncation_error`
 
-Stopping the expansion of the product of (1 − share) after a fixed number of wheels makes an error with a known sign, no bigger than the next term (the sum over sets of one more wheel of the product of their shares).
+When every share is between zero and one, stopping the expansion of the product of (1 − share) after a fixed number of wheels gives a sum that is too high when stopping after an even number of wheels and too low after an odd number, off by no more than the next term (the sum over sets of one more wheel of the product of their shares).
 
-The signed error of stopping early lies between zero and the sum over the sets of one more wheel of the product of their shares.
+When every share is between zero and one, the signed error of stopping early lies between zero and the sum over the sets of one more wheel of the product of their shares.
 
 **In mathematical notation:**
 
@@ -34,9 +34,10 @@ If $`0 \le x_p \le 1`$ for every $`p \in W`$:
 ```
 
 ```lean
-/-- In plain words: Stopping the expansion of the product of (1 − share) after a fixed number of
-wheels makes an error with a known sign, no bigger than the next term (the sum over sets of one
-more wheel of the product of their shares).
+/-- In plain words: When every share is between zero and one, stopping the expansion of the product of
+(1 − share) after a fixed number of wheels gives a sum that is too high when stopping after an even
+number of wheels and too low after an odd number, off by no more than the next term (the sum over
+sets of one more wheel of the product of their shares).
 
 **Stopping early, with its sign and size.** With shares between zero and
 one, the stopped sum minus the product, times plus or minus one by the parity
@@ -60,9 +61,9 @@ def truncation_error : Prop :=
 <a id="esymm_power_bound"></a>
 ### `esymm_power_bound`
 
-The sum over all sets of k wheels of the product of their shares is at most the total share raised to the k-th power, divided by k factorial.
+When no share is negative, the sum over all sets of k wheels of the product of their shares is at most the total share raised to the k-th power, divided by k factorial.
 
-The sum over the sets of k wheels of the product of their shares is at most the total share to the k over k factorial.
+When no share is negative, the sum over the sets of k wheels of the product of their shares is at most the total share to the k over k factorial.
 
 **In mathematical notation:**
 
@@ -74,8 +75,8 @@ e_k \le \frac{1}{k!} \left(\sum_{p \in W} x_p\right)^k
 ```
 
 ```lean
-/-- In plain words: The sum over all sets of k wheels of the product of their shares is at most the
-total share raised to the k-th power, divided by k factorial.
+/-- In plain words: When no share is negative, the sum over all sets of k wheels of the product of their
+shares is at most the total share raised to the k-th power, divided by k factorial.
 
 **The power bound.** With nonnegative shares, the sum over the sets of `k`
 wheels of the product of their shares is at most the total share to the `k`,

@@ -125,9 +125,9 @@ def pattern_sieve_bound : Prop :=
 <a id="pattern_selberg_sum_lower"></a>
 ### `pattern_selberg_sum_lower`
 
-For each number of forms k ≥ 1 there are a constant c > 0 and a starting level, depending only on k, such that for every pattern of k primitive forms and every level y from that start up to the square of the cut-off, c × (log y)^k is at most the bad factor times Selberg's pattern sum.
+For each number of forms k ≥ 1 there are a constant c > 0 and a starting level, depending only on k, such that for every pattern of k primitive forms and every level y from that start up to, but not including, the square of the cut-off, c × (log y)^k is at most the bad factor times Selberg's pattern sum.
 
-For every number of forms k at least 1 there are a constant c > 0 and a starting level, depending only on k, such that for every pattern of k primitive forms and every level from the start up to the square of the cut-off, c times log^k of the level is at most the bad factor times Selberg's pattern sum.
+For every number of forms k at least 1 there are a constant c > 0 and a starting level, depending only on k, such that for every pattern of k primitive forms and every level from the start up to, but not including, the square of the cut-off, c times log^k of the level is at most the bad factor times Selberg's pattern sum.
 
 **In mathematical notation:**
 
@@ -140,9 +140,9 @@ c\,(\log y)^k \le \beta \cdot H(z, y)
 
 ```lean
 /-- In plain words: For each number of forms k ≥ 1 there are a constant c > 0 and a starting level,
-depending only on k, such that for every pattern of k primitive forms and every level y from
-that start up to the square of the cut-off, c × (log y)^k is at most the bad factor times
-Selberg's pattern sum.
+depending only on k, such that for every pattern of k primitive forms and every level y from that
+start up to, but not including, the square of the cut-off, c × (log y)^k is at most the bad factor
+times Selberg's pattern sum.
 
 **The pattern sum grows like log^k of the level.** For every number of
 forms `k ≥ 1` there are a constant `c > 0` and a starting level, depending only
@@ -211,7 +211,7 @@ def pattern_count_le : Prop :=
 
 ## Explanation
 
-For a pattern of primitive linear forms (each form a times the position plus b, with a at least 1 and a, b sharing no factor), the positions up to N where every form is prime number at most a constant depending only on the number of forms, times the bad factor, times N over the logarithm of N to the power of the number of forms. The bad factor is the product, over the wheels larger than the number of forms that divide the bad product of BadWheels, of (the wheel minus the positions it blocks) over (the wheel minus the number of forms); for a prime pair at gap h it is the gap's own correction (the product over the odd wheels dividing h of the wheel minus 1 over the wheel minus 2), and for the Sophie Germain pair (n and 2n + 1) it is 1. The proof is Selberg's sieve with every wheel above the number of forms kept in, each at its own share (positions blocked over the wheel), the bad wheels included at their smaller share. The node proves the four stages: the count of positions where a product of wheels divides the product of the forms (Chinese Remainder Theorem), Selberg's bound for the pattern, the lower bound for Selberg's pattern sum (of the order of log of the level to the power of the number of forms, divided by the bad factor), and the count. Ford, Theorem 2.5. As proved, differs from the plan: Selberg's sieve (SelbergBound) in place of the Brun-Hooley sieve; the singular series is replaced by the product of its bad-wheel factors (enough for every use downstream); the constant is not given as a number in the statement; and admissibility is not assumed (an inadmissible pattern has finitely many fitting positions and satisfies the bound anyway).
+For a pattern of primitive linear forms (each form a times the position plus b, with a at least 1, b at least 0 and a, b sharing no factor), the positions up to N where every form is prime number, from a starting point depending only on the number of forms, at most a constant depending only on the number of forms, times the bad factor, times N over the logarithm of N to the power of the number of forms. The bad factor is the product, over the wheels larger than the number of forms that divide the bad product of BadWheels, of (the wheel minus the positions it blocks) over (the wheel minus the number of forms); for a prime pair at gap h it is the gap's own correction (the product over the odd wheels dividing h of the wheel minus 1 over the wheel minus 2), and for the Sophie Germain pair (n and 2n + 1) it is 1. The proof is Selberg's sieve with every wheel above the number of forms kept in, each at its own share (positions blocked over the wheel), the bad wheels included at their smaller share. The node proves the four stages: the count of positions where a product of wheels divides the product of the forms (Chinese Remainder Theorem), Selberg's bound for the pattern, the lower bound for Selberg's pattern sum (of the order of log of the level to the power of the number of forms, divided by the bad factor), and the count. Ford, Theorem 2.5. As proved, differs from the plan: Selberg's sieve (SelbergBound) in place of the Brun-Hooley sieve; the singular series is replaced by the product of its bad-wheel factors (for admissible patterns the two agree up to a constant depending only on the number of forms, so the bound is equivalent to Ford's Theorem 2.5); the constant is not given as a number in the statement; and admissibility is not assumed (an inadmissible pattern has finitely many fitting positions and satisfies the bound anyway).
 
 **What it adds:** BrunAnalytic bounds the twins by N over log N to the 3/2, and SelbergTwinRails bounds pairs at a gap by leaving the wheels dividing the gap out of the sieve, which costs a factor of up to the gap over its totient. This node covers every pattern of linear forms at the full conjectured power of the logarithm, and keeps the wheels dividing the gap in the sieve, so a pair at gap h carries only the gap's own correction.
 

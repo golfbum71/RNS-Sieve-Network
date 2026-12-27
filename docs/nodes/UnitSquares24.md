@@ -86,7 +86,7 @@ Published work this node rests on or relates to; each entry says how.
 Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
 
 - [`CRT`](CRT.md) — the units of a divisor all come from units of the larger cycle, the same reduction the combined cycle uses
-- [`BrocardWindowLength`](BrocardWindowLength.md) — uses the prime-square fact to show every Brocard window is a multiple of 24
+- [`BrocardWindowLength`](BrocardWindowLength.md) — uses the prime-square fact to show every Brocard window from 5 on is a multiple of 24
 
 ## History
 

@@ -76,8 +76,8 @@ conclusions:
   designated: lean-proof
 - id: goldbach_pair_bound
   declaration: RNS.GapPairs.goldbach_pair_bound
-  summary: "For N at least 5184^8, the ways of writing N as a sum of two primes number at most 40000 times the correction of N times N over its totient, times N / log^2 N."
-  plain: "For any N at least 5184⁸, the ways of writing N as a sum of two primes number at most 40000 × (the correction of N × N over its totient) × N / (log N)²."
+  summary: "For N at least 5184^8, the ways of writing N as a sum of two primes (each pair counted in both orders) number at most 40000 times the correction of N times N over its totient, times N / log^2 N."
+  plain: "For any N at least 5184⁸, the ways of writing N as a sum of two primes (each pair counted in both orders) number at most 40000 × (the correction of N × N over its totient) × N / (log N)²."
   math: |
     For $N \ge 5184^8$:
 
@@ -95,7 +95,7 @@ conclusions:
   designated: lean-proof
 - id: gap_pair_bound_totient
   declaration: RNS.GapPairs.gap_pair_bound_totient
-  summary: "The prime pairs up to N at gap h number at most 40000 times the cube of the gap over its totient, times N / log^2 N."
+  summary: "For a gap h > 0 and N at least 5184^8, the prime pairs up to N at gap h number at most 40000 times the cube of the gap over its totient, times N / log^2 N."
   plain: "For any gap h above 0 and N at least 5184⁸, the prime pairs up to N at gap h number at most 40000 × (h over its totient)³ × N / (log N)²."
   math: |
     For $h \ge 1$ and $N \ge 5184^8$:
@@ -115,8 +115,8 @@ conclusions:
   designated: lean-proof
 - id: goldbach_pair_bound_totient
   declaration: RNS.GapPairs.goldbach_pair_bound_totient
-  summary: "The ways of writing N as a sum of two primes number at most 40000 times the cube of N over its totient, times N / log^2 N."
-  plain: "For N at least 5184⁸, the ways of writing N as a sum of two primes number at most 40000 × (N over its totient)³ × N / (log N)²."
+  summary: "For N at least 5184^8, the ways of writing N as a sum of two primes (each pair counted in both orders) number at most 40000 times the cube of N over its totient, times N / log^2 N."
+  plain: "For N at least 5184⁸, the ways of writing N as a sum of two primes (each pair counted in both orders) number at most 40000 × (N over its totient)³ × N / (log N)²."
   math: |
     For $N \ge 5184^8$:
 

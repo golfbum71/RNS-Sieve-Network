@@ -31,13 +31,16 @@ number no wheel divides, and at least 0 at every other number.
 * **The product is an upper sieve.** The combined sieve sum is at least 1 at
   every number that no wheel of any range divides, and at least 0 elsewhere.
 
-The bounds that make the sieve useful (Ford's Theorems 2.3 and 2.4: the
-survivor count at most the length times the share times a small factor, plus
-remainders) are planned, not proved here.
+Ford's Theorem 2.3 (the survivor count at most the length times the product
+of the stopped shares, plus remainders) is proved here in two forms, and the
+general step of Theorem 2.4 is proved; Theorem 2.4 with Ford's concrete
+ranges, which removes Brun's log log loss, is still planned.
 
-The wheels need not be primes, and the ranges need not be disjoint.
+For the expansion and Lemma 2.1 the wheels need not be primes and the ranges
+need not be disjoint; the three bound claims assume prime wheels.
 
-Proof: `RNSSolutions/BrunHooley.lean`. Rests on no other node.
+Proof: `RNSSolutions/BrunHooley.lean`. Rests on `BrunPureSieve` and
+`BrunTruncation`.
 Metadata: `formalization.yaml`.
 -/
 

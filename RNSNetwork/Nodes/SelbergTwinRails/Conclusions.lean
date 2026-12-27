@@ -14,8 +14,8 @@ import Mathlib.Analysis.SpecialFunctions.Log.Basic    -- `Real.log`
 Take the wheels from 5 up to (not including) a cut-off. A position survives the
 twin columns when neither it nor the position two further on has one of these
 wheels as a factor. Each wheel blocks two positions of its cycle, so its share
-is 2 over the wheel; the wheels 2 and 3 are left out, because there the twin
-columns are already fixed (`GapTracks`) and a share must stay below 1.
+is 2 over the wheel; the wheels 2 and 3 are left out, because that share is
+1 at the wheel 2 and Mathlib's sieve needs every share strictly below 1.
 
 Built so far: the wheels form a Selberg sieve problem, and
 Selberg's bound (`SelbergBound`) gives, for any level at least 1: the
@@ -128,8 +128,9 @@ def selberg_gap_bound : Prop :=
   ∀ h N : ℕ, 0 < h → (5184 : ℝ) ^ 8 ≤ N →
     (gap_pair_count h N : ℝ) ≤ 40000 * pair_factor h * N / Real.log N ^ 2
 
-/-- In plain words: For N from 5184⁸ on, the ways of writing N as a sum of two primes number at most
-40000 × (the product over primes p ≥ 5 dividing N of p/(p − 2)) × N/(log N)².
+/-- In plain words: For N from 5184⁸ on, the ways of writing N as a sum of two primes (each pair counted
+in both orders) number at most 40000 × (the product over primes p ≥ 5 dividing N of p/(p − 2)) ×
+N/(log N)².
 
 **Selberg's bound for Goldbach pairs.** For `N` at least 5184⁸, the ways of
 writing `N` as a sum of two primes number at most

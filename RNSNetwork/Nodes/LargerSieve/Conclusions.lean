@@ -38,9 +38,10 @@ namespace RNS.LargerSieve
 /-- The number of positions the set `A` occupies on the wheel of size `q`. -/
 def classes (A : Finset Nat) (q : Nat) : Nat := (A.image (fun a => a % q)).card
 
-/-- In plain words: A set of numbers inside a window of length N that sits on only a few positions
-of each wheel (weighted by the log of the wheel) has at most (total weight − log N) divided by
-(weight spread over the occupied positions − log N) members (Gallagher's larger sieve).
+/-- In plain words: A set of numbers inside a window of length N that sits on only a few positions of
+each wheel (each wheel weighted by the log of its prime when the wheel is a prime power, and zero
+otherwise) has at most (total weight − log N) divided by (weight spread over the occupied positions
+− log N) members (Gallagher's larger sieve).
 
 **Gallagher's larger sieve.** For a set `A` inside a window of length `N`
 (`M ≤ a < M + N`) and any finite set `S` of wheel sizes, weighted by the von

@@ -49,8 +49,9 @@ def twin_product_bound : Prop :=
   ∀ L : Nat, 2 ≤ L → ∏ p ∈ active_primes L, (1 - twin_g p) ≤ 2 * (1 / Real.log L) ^ 2
 
 /-- In plain words: From some point on, the number of twin prime pairs up to N is at most a fixed
-constant times N divided by (log N) to the power three halves; this is Brun's bound in a weaker
-form, enough to make the sum of twin reciprocals converge.
+constant times N divided by (log N) to the power three halves (using Mertens' second theorem, an
+outside claim); this is Brun's bound in a weaker form, enough to make the sum of twin reciprocals
+converge.
 
 **Brun's bound on the twin primes.** -/
 def twin_prime_count_bound : Prop :=

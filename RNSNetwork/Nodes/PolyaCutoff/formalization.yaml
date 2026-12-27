@@ -26,10 +26,10 @@ node:
 conclusions:
 - id: polya_cutoff_share
   declaration: RNS.PolyaCutoff.polya_cutoff_share
-  summary: "With the wheels up to x to the power e to minus Euler's constant, the survivor share of an admissible pattern times (log x) to the number of offsets tends to its Hardy-Littlewood constant."
-  plain: "If you sieve an admissible pattern with all primes up to x raised to the power e to the minus Euler's constant (about x^0.56), then the share of survivors times (log x) to the number of offsets tends to the pattern's Hardy-Littlewood constant exactly."
+  summary: "With the wheels up to x to the power e to minus Euler's constant, the survivor share of an admissible pattern with at least one offset times (log x) to the number of offsets tends to its Hardy-Littlewood constant."
+  plain: "If you sieve an admissible pattern with at least one offset with all primes up to x raised to the power e to the minus Euler's constant (about x^0.56), then the share of survivors times (log x) to the number of offsets tends to the pattern's Hardy-Littlewood constant exactly, as the whole number x grows."
   math: |
-    For every admissible $T$ with $k = |T| \ge 1$ offsets:
+    For every admissible $T$ with $k = |T| \ge 1$ offsets, as the whole number $x$ goes to infinity:
 
     $$\lim_{x \to \infty} \rho_T\bigl(x^{e^{-\gamma}}\bigr)\, (\log x)^k = \mathfrak{S}(T)$$
   imports:

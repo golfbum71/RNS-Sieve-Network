@@ -82,8 +82,8 @@ def bonferroni_even_fn : Prop :=
   ∀ (W : Finset Nat) (g : Nat → Nat) (N t : Nat), (∀ q ∈ W, q.Prime) → Even t →
     ((sifted W g N).card : ℤ) ≤ truncated_count_fn W g N t
 
-/-- In plain words: For the same setup, stopping at an odd size gives at most that number of
-positions.
+/-- In plain words: For any rule turning a position into a number, stopping inclusion-exclusion at an
+odd size gives at most the number of positions where no wheel divides that number.
 
 **Stopping at an odd number of wheels undercounts, for any `g`.** -/
 def bonferroni_odd_fn : Prop :=
@@ -91,7 +91,8 @@ def bonferroni_odd_fn : Prop :=
     truncated_count_fn W g N t ≤ ((sifted W g N).card : ℤ)
 
 /-- In plain words: For the twin pattern (no wheel dividing n × (n + 2)), stopping inclusion-
-exclusion at an even size gives an upper bound on the twin survivors (Brun's upper bound).
+exclusion at an even size gives an upper bound on the twin survivors (the first stage of Brun's
+upper bound).
 
 **Brun's upper bound for the twin pattern.** The positions `n` from 1 to `N`
 at which no wheel divides `n (n + 2)` are at most inclusion–exclusion stopped

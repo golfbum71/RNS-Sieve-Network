@@ -17,9 +17,12 @@ Von Koch (1901): the Riemann hypothesis is equivalent to the prime count up to
 square root of `x` times the logarithm of `x`. Only the forward direction is
 recorded here, and it is cited.
 
-The proved claim compares sizes: once `x` is past e⁴, that error term is
-larger than four times the square root of `x`, the guaranteed length of the
-Brocard window (node `BrocardWindowLength`) measured in the same units. This
+The proved claim compares sizes: once `x` is past e⁴, the square root of `x`
+times its logarithm (von Koch's form with constant 1; with a constant `c` the
+crossing moves to e^(4/c)) is larger than four times the square root of `x`,
+about the guaranteed length of the Brocard window (node
+`BrocardWindowLength`). A count of primes in the window is at most its length,
+so an error larger than the length can say nothing about it. This
 compares two sizes only; it does not show that the Riemann hypothesis fails to
 imply Brocard's conjecture.
 

@@ -28,9 +28,10 @@ namespace RNS.PolyaCutoff
 
 open Filter Topology
 
-/-- In plain words: If you sieve an admissible pattern with all primes up to x raised to the power e
-to the minus Euler's constant (about x^0.56), then the share of survivors times (log x) to the
-number of offsets tends to the pattern's Hardy-Littlewood constant exactly.
+/-- In plain words: If you sieve an admissible pattern with at least one offset with all primes up to x
+raised to the power e to the minus Euler's constant (about x^0.56), then the share of survivors
+times (log x) to the number of offsets tends to the pattern's Hardy-Littlewood constant exactly, as
+the whole number x grows.
 
 **Pólya's cutoff.** For a nonempty admissible pattern, with the wheels up
 to the integer part of `x` to the power e to minus Euler's constant, the share

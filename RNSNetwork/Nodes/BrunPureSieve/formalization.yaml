@@ -106,8 +106,8 @@ conclusions:
 - id: bonferroni_odd_fn
   declaration: RNS.BrunPureSieve.bonferroni_odd_fn
   summary: For any function of the position, inclusion-exclusion stopped at an odd number of wheels is at
-    most that number.
-  plain: "For the same setup, stopping at an odd size gives at most that number of positions."
+    most the number of positions where no wheel divides the function's value.
+  plain: "For any rule turning a position into a number, stopping inclusion-exclusion at an odd size gives at most the number of positions where no wheel divides that number."
   math: |
     For every $g$ and odd $t$:
 
@@ -124,9 +124,9 @@ conclusions:
   designated: lean-proof
 - id: twin_bonferroni_upper
   declaration: RNS.BrunPureSieve.twin_bonferroni_upper
-  summary: Brun's upper bound for the twin pattern - the positions n where no wheel divides n(n+2) are at
+  summary: The truncation inequality behind Brun's upper bound, for the twin pattern - the positions n where no wheel divides n(n+2) are at
     most inclusion-exclusion stopped at an even number of wheels.
-  plain: "For the twin pattern (no wheel dividing n × (n + 2)), stopping inclusion-exclusion at an even size gives an upper bound on the twin survivors (Brun's upper bound)."
+  plain: "For the twin pattern (no wheel dividing n × (n + 2)), stopping inclusion-exclusion at an even size gives an upper bound on the twin survivors (the first stage of Brun's upper bound)."
   math: |
     For the twin function $g(m) = m(m+2)$ and even $t$:
 

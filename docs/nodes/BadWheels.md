@@ -59,9 +59,9 @@ def blocked_le_card : Prop :=
 <a id="blocked_eq_card_iff"></a>
 ### `blocked_eq_card_iff`
 
-A prime wheel blocks exactly one position per form unless it divides the pattern's bad product (the leading coefficients times all the cross differences a·b′ − a′·b).
+A prime wheel blocks exactly one position per form (each a·n + b with a and b sharing no factor) unless it divides the pattern's bad product (the leading coefficients times all the cross differences a·b′ − a′·b).
 
-It blocks exactly one per form unless it divides the bad product (leading coefficients times cross differences).
+For forms whose two coefficients share no factor, a prime wheel blocks exactly one per form unless it divides the bad product (leading coefficients times cross differences).
 
 **In mathematical notation:**
 
@@ -73,8 +73,9 @@ If $`\gcd(a, b) = 1`$ for every form, then for every prime $`p`$:
 ```
 
 ```lean
-/-- In plain words: A prime wheel blocks exactly one position per form unless it divides the
-pattern's bad product (the leading coefficients times all the cross differences a·b′ − a′·b).
+/-- In plain words: A prime wheel blocks exactly one position per form (each a·n + b with a and b
+sharing no factor) unless it divides the pattern's bad product (the leading coefficients times all
+the cross differences a·b′ − a′·b).
 
 **Exactly one per form unless the wheel divides the bad product.** -/
 def blocked_eq_card_iff : Prop :=
@@ -94,7 +95,7 @@ def blocked_eq_card_iff : Prop :=
 <a id="twin_columns_bad_wheels"></a>
 ### `twin_columns_bad_wheels`
 
-For the two columns 6n − 1 and 6n + 1 (written as the forms 6n + 5 and 6n + 7), the only wheels that block fewer than two positions are 2 and 3.
+For the two columns 6n − 1 and 6n + 1 (written as the forms 6n + 5 and 6n + 7), the prime wheels that block fewer than two positions are exactly 2 and 3.
 
 For the columns 6n-1 and 6n+1 (forms 6n+5 and 6n+7) the bad wheels are exactly 2 and 3.
 
@@ -108,8 +109,8 @@ For the two forms $`6n+5`$ and $`6n+7`$ and every prime $`p`$:
 ```
 
 ```lean
-/-- In plain words: For the two columns 6n − 1 and 6n + 1 (written as the forms 6n + 5 and 6n + 7),
-the only wheels that block fewer than two positions are 2 and 3.
+/-- In plain words: For the two columns 6n − 1 and 6n + 1 (written as the forms 6n + 5 and 6n + 7), the
+prime wheels that block fewer than two positions are exactly 2 and 3.
 
 **The two columns: the bad wheels are 2 and 3.** The forms `6n + 5` and
 `6n + 7` block fewer than two positions on a prime wheel exactly when the
@@ -165,7 +166,7 @@ def divisors_pairwise_coprime : Prop :=
 
 ## Explanation
 
-For a pattern of linear forms whose two coefficients share no factor, a wheel blocks at most one position per form, and it blocks fewer exactly when it divides the bad product: the leading coefficients times the cross differences over ordered pairs of distinct forms. For the two columns 6n-1 and 6n+1 (forms 6n+5 and 6n+7) that product is -5184 = -2^6 3^4, so the wheels 2 and 3 are the only exceptions: the 6n±1 wheel is exactly the removal of the bad wheels. Ford, Theorem 2.5 (first part) and Lemma 7.7. As proved, differs from the plan: each form's two coefficients must share no factor (an added hypothesis); the bad product of the two columns is -5184, not 432 as first planned (the conclusion, wheels 2 and 3 only, is unchanged); and no claim of LinearForms is imported, only its encoding of a form as a pair of numbers, so the planned arrow from LinearForms is not drawn.
+For a pattern of linear forms whose two coefficients share no factor, a prime wheel blocks at most one position per form, and it blocks fewer exactly when it divides the bad product: the leading coefficients times the cross differences over ordered pairs of distinct forms. For the two columns 6n-1 and 6n+1 (forms 6n+5 and 6n+7) that product is -5184 = -2^6 3^4, so the wheels 2 and 3 are the only exceptions: the 6n±1 wheel is exactly the removal of the bad wheels. Ford, Theorem 2.5 (first part) and Lemma 7.7. As proved, differs from the plan: each form's two coefficients must share no factor (an added hypothesis); constant terms are whole numbers zero or above (the LinearForms encoding); the bad product of the two columns is -5184, not 432 as first planned (the conclusion, wheels 2 and 3 only, is unchanged); and no claim of LinearForms is imported, only its encoding of a form as a pair of numbers, so the planned arrow from LinearForms is not drawn.
 
 **What it adds:** Admissibility asks only that every wheel block fewer positions than its size; this node counts exactly how many a pattern of linear forms blocks, and names the wheels that block fewer than one per form.
 

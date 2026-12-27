@@ -59,7 +59,7 @@ related:
 - node: CRT
   note: "the units of a divisor all come from units of the larger cycle, the same reduction the combined cycle uses"
 - node: BrocardWindowLength
-  note: "uses the prime-square fact to show every Brocard window is a multiple of 24"
+  note: "uses the prime-square fact to show every Brocard window from 5 on is a multiple of 24"
 
 # How the node was found and built (seeded from the commit log, 2026-12-12;
 # add changes of approach and dead ends by hand).

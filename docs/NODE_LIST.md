@@ -1130,7 +1130,7 @@ its planned claims, plan and sources. Not yet in Lean; absence of Lean elsewhere
 checked by search only, so confirm with Loogle before starting.
 
 ### 71. `GapConstant` — the constant for any even gap
-For prime pairs a fixed even gap apart, the wheel-built correction constant equals the twin-prime constant times, for each odd prime dividing the gap, that prime minus one over that prime minus two. So a gap of six has exactly twice the twin constant: the wheel of size 3 blocks one position instead of two, because a gap divisible by 6 keeps both numbers in the same column. Classical (Hardy and Littlewood 1923); not yet in the network. As proved: matches the plan, plus one added claim, gap_constant_classical, giving the same result in terms of the classical twin constant.
+For prime pairs a fixed even gap apart, the wheel-built correction constant equals the twin-prime constant times, for each odd prime dividing the gap, that prime minus one over that prime minus two. So a gap of six has exactly twice the twin constant: the wheel of size 3 blocks one position instead of two, because a gap divisible by 6 keeps both numbers in the same column. Classical (Hardy and Littlewood 1923). As proved: matches the plan, plus one added claim, gap_constant_classical, giving the same result in terms of the classical twin constant.
 - Lean: `gap_constant_eq_twin_mul`, `gap_constant_classical`, `sexy_constant_eq_two_twin`, `goldbach_constant` (with `odd_divisor_correction`, `goldbach_constant_of`)
 - Rests on: `SingularSeries`, `TwinConstant`
 - Status: Clean. Proved; `#print axioms` shows only the standard three (GitHub Actions build, 2026-11-08).
@@ -1290,7 +1290,7 @@ Knowing only how many numbers each product of wheels divides pins the survivor c
 - Status: Clean. Proved; `#print axioms` shows only the standard three (GitHub Actions build, 2026-11-09). Strong duality still planned.
 
 ### 95. `LargerSieve` — Gallagher's larger sieve: when each wheel leaves few positions
-If a set of numbers in a window of length N occupies at most g(q) positions on each wheel q (prime powers allowed), then its size is at most the sum of log q minus log N, over the sum of log q over g(q) minus log N, whenever the denominator is positive. So when every wheel leaves at most G positions open and the wheels are numerous enough, fewer than G numbers survive. Elementary: counting pairs that agree on a wheel. Gallagher 1971. As proved: matches the plan, with the von Mangoldt weight (log of the prime for a prime power, 0 otherwise) on any finite set of wheel sizes.
+If a set of numbers in a window of length N occupies g(q) positions on each wheel q (any finite set of wheel sizes; only prime powers carry weight), then its size is at most the sum of Λ(q) minus log N, over the sum of Λ(q)/g(q) minus log N, whenever the denominator is positive; Λ(q) is the von Mangoldt weight. So when every wheel leaves at most G positions open, the bound approaches G from above as the total weight grows. Elementary: counting pairs that agree on a wheel. Gallagher 1971. As proved: matches the plan, with the von Mangoldt weight (log of the prime for a prime power, 0 otherwise) on any finite set of wheel sizes.
 - Lean: `larger_sieve`, `larger_sieve_few` (with `classes`)
 - Rests on: Mathlib only
 - Status: Clean. Proved; `#print axioms` shows only the standard three (GitHub Actions build, 2026-11-08).
@@ -1374,7 +1374,7 @@ On a cycle of a given length, every open position (one sharing no factor with th
 - Rests on: Mathlib only (related: `CRT`, `BrocardWindowLength`)
 - Status: Clean (GitHub Actions build, 2026-11-22)
 
-### 108. `BrocardWindowLength` — the window between two prime squares is a multiple of 24
+### 108. `BrocardWindowLength` — the window between two prime squares from 5 on is a multiple of 24
 For primes from 5 on, the larger square minus the smaller is a multiple of 24; for primes from 3 on, it is at least four times the smaller prime plus 4. For consecutive primes this is the Brocard window. Elementary; it measures the window and says nothing yet about how the wheels block it.
 - Sources: [Brocard's conjecture](https://en.wikipedia.org/wiki/Brocard%27s_conjecture)
 - Lean: `window_length_mod_24` (step, assembled), `window_length_lower_holds` (`RNSSolutions/BrocardWindowLength.lean`)

@@ -61,16 +61,17 @@ def blocked_le_card : Prop :=
   ∀ (L : Finset (Nat × Nat)) (p : Nat), p.Prime → (∀ ℓ ∈ L, Nat.Coprime ℓ.1 ℓ.2) →
     (blocked L p).card ≤ L.card
 
-/-- In plain words: A prime wheel blocks exactly one position per form unless it divides the
-pattern's bad product (the leading coefficients times all the cross differences a·b′ − a′·b).
+/-- In plain words: A prime wheel blocks exactly one position per form (each a·n + b with a and b
+sharing no factor) unless it divides the pattern's bad product (the leading coefficients times all
+the cross differences a·b′ − a′·b).
 
 **Exactly one per form unless the wheel divides the bad product.** -/
 def blocked_eq_card_iff : Prop :=
   ∀ (L : Finset (Nat × Nat)) (p : Nat), p.Prime → (∀ ℓ ∈ L, Nat.Coprime ℓ.1 ℓ.2) →
     ((blocked L p).card = L.card ↔ ¬ (p : ℤ) ∣ bad_product L)
 
-/-- In plain words: For the two columns 6n − 1 and 6n + 1 (written as the forms 6n + 5 and 6n + 7),
-the only wheels that block fewer than two positions are 2 and 3.
+/-- In plain words: For the two columns 6n − 1 and 6n + 1 (written as the forms 6n + 5 and 6n + 7), the
+prime wheels that block fewer than two positions are exactly 2 and 3.
 
 **The two columns: the bad wheels are 2 and 3.** The forms `6n + 5` and
 `6n + 7` block fewer than two positions on a prime wheel exactly when the

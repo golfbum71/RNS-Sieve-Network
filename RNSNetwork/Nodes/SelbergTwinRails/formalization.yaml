@@ -10,11 +10,12 @@ node:
   status: active
   title: Selberg's bounds for the twin columns and prime pairs
   description: The wheels from 5 up form a Selberg sieve problem for the twin columns, with each wheel's
-    share two over the wheel; the wheels 2 and 3 must be left out, since Mathlib's sieve needs every share
-    positive and the columns have share zero there. Selberg's Lambda-squared weights then give at most
-    four times the twin-prime constant times N over log N squared twin pairs, four times the conjectured
-    count. Ford Theorems 4.1 and 4.5. The same argument bounds pairs at any even gap and Goldbach pairs
-    by four times their conjectured counts.
+    share two over the wheel; the wheels 2 and 3 are left out, since that share is 1 at the wheel 2 and
+    Mathlib's sieve needs every share strictly below 1. Selberg's Lambda-squared weights then give at
+    most 40000 times N over log N squared twin pairs, from N = 5184^8 on (the right order, with a crude
+    constant; the constant four times the twin-prime constant, four times the conjectured count, is
+    planned). Ford Theorems 4.1 and 4.5. The same argument bounds pairs at any even gap and Goldbach
+    pairs by 40000 times a gap correction times N over log N squared.
   key_step: "selberg_twin_bound_step: sieve at level t² with t the eighth root of N; the twin sum is then at least (log N)²/36864 (36864 = 64 × 576), so the main term is at most 36864 N/(log N)², and the error terms add up to a small power of N, leaving room up to 40000."
   notation: |
     $Q_z = \prod_{5 \le p < z} p$, over primes $p$, and $\omega(d)$ is how many primes divide $d$.
@@ -119,7 +120,7 @@ conclusions:
   declaration: RNS.SelbergTwinRails.selberg_goldbach_bound
   summary: For N at least 5184^8, the ways of writing N as a sum of two primes number at most 40000
     times the product, over the primes p from 5 up dividing N, of p/(p - 2), times N / log^2 N.
-  plain: "For N from 5184⁸ on, the ways of writing N as a sum of two primes number at most 40000 × (the product over primes p ≥ 5 dividing N of p/(p − 2)) × N/(log N)²."
+  plain: "For N from 5184⁸ on, the ways of writing N as a sum of two primes (each pair counted in both orders) number at most 40000 × (the product over primes p ≥ 5 dividing N of p/(p − 2)) × N/(log N)²."
   math: |
     For $N \ge 5184^8$:
 
@@ -184,7 +185,7 @@ sources:
 
 related:
 - node: HardyLittlewood
-  note: the conjectured count, one quarter of this bound
+  note: the conjectured count, which this bound matches in order but with a crude constant
 - node: BrunSharp
   note: the combinatorial route, weaker by log log N squared
 - node: PrimePairsTauCeti

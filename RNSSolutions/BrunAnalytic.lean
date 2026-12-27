@@ -83,7 +83,7 @@ theorem twin_share_eq_twin_g (L : ℕ) (hsc : twin_survivor_count) :
   · rw [Nat.cast_sub hqp.two_le, sub_div, div_self hq0]
     norm_num
 
-/-- The claim `twin_product_bound`, from TwinCount and the twin share bound of `BrunTwinBound`. -/
+/-- The claim `twin_product_bound`, from TwinCount and the twin share bound of `ShareBounds`. -/
 theorem twin_product_bound_step (hsc : twin_survivor_count)
     (hsb : twin_share_le_two_inv_log_sq) : twin_product_bound := by
   intro L hL
@@ -513,7 +513,7 @@ theorem twin_core (B : ℝ) (hB0 : 0 ≤ B)
       _ = N := hNexp
   -- adding up
   -- The sieve inequality (BrunTwinBound) and the link from twin primes to sifted numbers
-  -- (BrunTwinCount),
+  -- (BrunTwinBound),
   have hmain := hsb (active_primes L) N (2 * m) hWp ht
   have hlink := hcl L N
   have hlink' : (twin_prime_count N : ℝ)

@@ -23,9 +23,9 @@ node:
 conclusions:
 - id: truncation_error
   declaration: RNS.BrunTruncation.truncation_error
-  summary: The signed error of stopping early lies between zero and the sum over the sets of one more
-    wheel of the product of their shares.
-  plain: "Stopping the expansion of the product of (1 − share) after a fixed number of wheels makes an error with a known sign, no bigger than the next term (the sum over sets of one more wheel of the product of their shares)."
+  summary: When every share is between zero and one, the signed error of stopping early lies between
+    zero and the sum over the sets of one more wheel of the product of their shares.
+  plain: "When every share is between zero and one, stopping the expansion of the product of (1 − share) after a fixed number of wheels gives a sum that is too high when stopping after an even number of wheels and too low after an odd number, off by no more than the next term (the sum over sets of one more wheel of the product of their shares)."
   math: |
     If $0 \le x_p \le 1$ for every $p \in W$:
 
@@ -42,9 +42,9 @@ conclusions:
   designated: lean-proof
 - id: esymm_power_bound
   declaration: RNS.BrunTruncation.esymm_power_bound
-  summary: The sum over the sets of k wheels of the product of their shares is at most the total share
-    to the k over k factorial.
-  plain: "The sum over all sets of k wheels of the product of their shares is at most the total share raised to the k-th power, divided by k factorial."
+  summary: When no share is negative, the sum over the sets of k wheels of the product of their shares is
+    at most the total share to the k over k factorial.
+  plain: "When no share is negative, the sum over all sets of k wheels of the product of their shares is at most the total share raised to the k-th power, divided by k factorial."
   math: |
     If $x_p \ge 0$ for every $p \in W$:
 

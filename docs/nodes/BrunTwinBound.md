@@ -25,7 +25,7 @@ $`\pi_2(N) = \#\{\,1 \le n \le N : n,\ n+2 \text{ both prime}\,\}`$.
 <a id="twin_sifted_bound"></a>
 ### `twin_sifted_bound`
 
-For any prime wheels and any even cut-off on how many wheels to combine, the twin survivors up to N are at most N times (the twin product plus a truncation error), plus an error from each set of wheels used.
+For any finite set of prime wheels and any even cut-off on how many wheels to combine, the twin survivors among 1 to N are at most N times (the twin product plus a truncation error), plus an error from each set of wheels used.
 
 The twin survivors up to N are at most N times the product of one minus the twin shares plus the truncation error, plus the twin roots over the sets used.
 
@@ -39,9 +39,9 @@ For even $`t`$ and every $`N \ge 0`$:
 ```
 
 ```lean
-/-- In plain words: For any prime wheels and any even cut-off on how many wheels to combine, the
-twin survivors up to N are at most N times (the twin product plus a truncation error), plus an
-error from each set of wheels used.
+/-- In plain words: For any finite set of prime wheels and any even cut-off on how many wheels to
+combine, the twin survivors among 1 to N are at most N times (the twin product plus a truncation
+error), plus an error from each set of wheels used.
 
 **Brun's twin bound with its error terms.** -/
 def twin_sifted_bound : Prop :=
@@ -65,7 +65,7 @@ def twin_sifted_bound : Prop :=
 <a id="twin_count_le_sifted"></a>
 ### `twin_count_le_sifted`
 
-The twin prime pairs up to N number at most L plus the twin survivors of the wheels below L, for any L.
+The twin prime pairs whose smaller member is at most N number at most L plus the twin survivors of the wheels below L, for any L.
 
 The twin prime pairs up to N are at most L plus the twin survivors of the wheels below L.
 
@@ -79,8 +79,8 @@ For every limit $`L`$, with $`W`$ the set of primes below $`L`$:
 ```
 
 ```lean
-/-- In plain words: The twin prime pairs up to N number at most L plus the twin survivors of the
-wheels below L, for any L.
+/-- In plain words: The twin prime pairs whose smaller member is at most N number at most L plus the
+twin survivors of the wheels below L, for any L.
 
 **Twin primes survive the small wheels.** -/
 def twin_count_le_sifted : Prop :=
@@ -99,7 +99,7 @@ def twin_count_le_sifted : Prop :=
 
 ## Explanation
 
-The twin survivors of prime wheels up to N are at most N times (the product of one minus each wheel's twin share, plus the sum over the sets of one more wheel than the stopping point of the products of their twin shares), plus the total number of twin roots over the sets used. Twin prime pairs up to N are at most L plus the twin survivors of the wheels below L.
+For any finite set of prime wheels, the twin survivors among 1 to N are at most N times (the product of one minus each wheel's twin share, plus the sum over the sets of one more wheel than the stopping point of the products of their twin shares), plus the total number of twin roots over the sets used. Twin prime pairs up to N are at most L plus the twin survivors of the wheels below L.
 
 **What it adds:** Joins Brun stages 1 to 3 into one upper bound for the twin survivors with every error term explicit, and links twin primes to twin survivors; stage 4 of Brun's theorem.
 

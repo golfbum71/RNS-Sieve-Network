@@ -185,7 +185,7 @@ def twin_share_asymptotic_classical : Prop :=
 <a id="pattern_share_asymptotic"></a>
 ### `pattern_share_asymptotic`
 
-For any admissible pattern you choose, sieving with all primes up to n, the share left over, times (log n) to the number of offsets, tends to the pattern's Hardy-Littlewood constant times e to the minus Euler's constant, raised to the number of offsets.
+For any admissible pattern with at least one offset you choose, sieving with all primes up to n, the share left over, times (log n) to the number of offsets, tends to the pattern's Hardy-Littlewood constant times e to the minus Euler's constant, raised to the number of offsets.
 
 For every nonempty admissible offset pattern, with the wheels up to n, the pattern's share of the cycle times log n to the number of offsets tends to its Hardy-Littlewood constant times e to the minus Euler's constant to the number of offsets.
 
@@ -199,9 +199,9 @@ For every admissible $`T`$ with $`k = |T| \ge 1`$ offsets:
 ```
 
 ```lean
-/-- In plain words: For any admissible pattern you choose, sieving with all primes up to n, the
-share left over, times (log n) to the number of offsets, tends to the pattern's Hardy-Littlewood
-constant times e to the minus Euler's constant, raised to the number of offsets.
+/-- In plain words: For any admissible pattern with at least one offset you choose, sieving with all
+primes up to n, the share left over, times (log n) to the number of offsets, tends to the pattern's
+Hardy-Littlewood constant times e to the minus Euler's constant, raised to the number of offsets.
 
 **Every admissible pattern's rate.** For a nonempty admissible offset
 pattern, with the wheels up to `n`, the share of the cycle surviving the

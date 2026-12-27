@@ -83,7 +83,7 @@ def error_exceeds_window : Prop :=
 
 ## Explanation
 
-Von Koch (1901): if the Riemann hypothesis holds, the number of primes up to x is within a constant times the square root of x times the logarithm of x of the logarithmic integral (cited; the Riemann hypothesis is the hypothesis, proved in Lean by Alpöge in 2026, see AlpogeRH). The proved claim compares sizes: past e⁴, that error term is larger than four times the square root of x, which is the guaranteed Brocard window length (BrocardWindowLength) in the same units. It only compares two sizes. It does not show that the Riemann hypothesis fails to imply Brocard's conjecture; it shows that the von Koch error term alone is too coarse to settle it.
+Von Koch (1901): if the Riemann hypothesis holds, the number of primes up to x is within a constant times the square root of x times the logarithm of x of the logarithmic integral (cited; the Riemann hypothesis is the hypothesis, proved in Lean by Alpöge in 2026, see AlpogeRH). The proved claim compares sizes: past e⁴, the square root of x times the logarithm of x (von Koch's form with constant 1; with a constant c the crossing moves to e^(4/c)) is larger than four times the square root of x, which is about the guaranteed Brocard window length (BrocardWindowLength). A count of primes in the window is at most its length, so an error larger than the length can say nothing about it. It only compares two sizes. It does not show that the Riemann hypothesis fails to imply Brocard's conjecture; it is the size reason to expect the von Koch error term alone to be too coarse to settle it.
 
 **Key step:** Past e to the fourth the logarithm is bigger than 4, so multiplying the positive square root by the logarithm beats multiplying it by 4.
 

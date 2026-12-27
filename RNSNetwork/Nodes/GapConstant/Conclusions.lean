@@ -36,9 +36,9 @@ minus one over the prime minus two. -/
 noncomputable def odd_divisor_correction (g : Nat) : ℝ :=
   ∏ p ∈ g.primeFactors.filter (fun p => p ≠ 2), ((p : ℝ) - 1) / ((p : ℝ) - 2)
 
-/-- In plain words: For any even gap, the Hardy-Littlewood constant for primes that far apart is the
-twin-prime constant times a correction: the product, over the odd primes dividing the gap, of
-(prime − 1) over (prime − 2).
+/-- In plain words: For any even gap of at least 2, the Hardy-Littlewood constant for primes that far
+apart is the twin-prime constant times a correction: the product, over the odd primes dividing the
+gap, of (prime − 1) over (prime − 2).
 
 **The constant for any even gap.** For an even gap `g > 0`, the
 Hardy–Littlewood constant of `{0, g}` is the twin constant (that of `{0, 2}`)
@@ -68,8 +68,8 @@ noncomputable def goldbach_constant_of (N : Nat) : ℝ :=
   ∏' p : Nat.Primes, (p : ℝ) * ((p : ℝ) - (({0, N % (p : Nat)} : Finset Nat).card : ℝ)) /
     ((p : ℝ) - 1) ^ 2
 
-/-- In plain words: For an even number N, the constant for writing N as a sum of two primes is the
-twin-prime constant times the same correction for the odd primes dividing N.
+/-- In plain words: For an even number N of at least 2, the constant for writing N as a sum of two
+primes is the twin-prime constant times the same correction for the odd primes dividing N.
 
 **The Goldbach constant.** For an even `N > 0`, the constant for the pair
 `n`, `N − n` is the twin constant times the correction for the odd primes

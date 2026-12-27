@@ -19,7 +19,7 @@ $`\Lambda(q)`$ is the von Mangoldt function: $`\log p`$ if $`q`$ is a power of a
 <a id="larger_sieve"></a>
 ### `larger_sieve`
 
-A set of numbers inside a window of length N that sits on only a few positions of each wheel (weighted by the log of the wheel) has at most (total weight − log N) divided by (weight spread over the occupied positions − log N) members (Gallagher's larger sieve).
+A set of numbers inside a window of length N that sits on only a few positions of each wheel (each wheel weighted by the log of its prime when the wheel is a prime power, and zero otherwise) has at most (total weight − log N) divided by (weight spread over the occupied positions − log N) members (Gallagher's larger sieve).
 
 A set in a window of length N occupying few positions on weighted wheels has at most (total weight - log N)/(sum of weight over occupied positions - log N) members.
 
@@ -33,9 +33,10 @@ If $`\sum_{q \in Q} \Lambda(q)/\nu(q) > \log N`$:
 ```
 
 ```lean
-/-- In plain words: A set of numbers inside a window of length N that sits on only a few positions
-of each wheel (weighted by the log of the wheel) has at most (total weight − log N) divided by
-(weight spread over the occupied positions − log N) members (Gallagher's larger sieve).
+/-- In plain words: A set of numbers inside a window of length N that sits on only a few positions of
+each wheel (each wheel weighted by the log of its prime when the wheel is a prime power, and zero
+otherwise) has at most (total weight − log N) divided by (weight spread over the occupied positions
+− log N) members (Gallagher's larger sieve).
 
 **Gallagher's larger sieve.** For a set `A` inside a window of length `N`
 (`M ≤ a < M + N`) and any finite set `S` of wheel sizes, weighted by the von
@@ -99,7 +100,7 @@ def larger_sieve_few : Prop :=
 
 ## Explanation
 
-If a set of numbers in a window of length N occupies at most g(q) positions on each wheel q (prime powers allowed), then its size is at most the sum of log q minus log N, over the sum of log q over g(q) minus log N, whenever the denominator is positive. So when every wheel leaves at most G positions open and the wheels are numerous enough, fewer than G numbers survive. Elementary: counting pairs that agree on a wheel. Gallagher 1971. As proved: matches the plan, with the von Mangoldt weight (log of the prime for a prime power, 0 otherwise) on any finite set of wheel sizes.
+If a set of numbers in a window of length N occupies g(q) positions on each wheel q (any finite set of wheel sizes; only prime powers carry weight), then its size is at most the sum of Λ(q) minus log N, over the sum of Λ(q)/g(q) minus log N, whenever the denominator is positive; Λ(q) is the von Mangoldt weight, the log of the prime when q is a prime power and 0 otherwise. So when every wheel leaves at most G positions open, the bound approaches G from above as the total weight grows. Elementary: counting pairs that agree on a wheel. Gallagher 1971. As proved: matches the plan, with the von Mangoldt weight (log of the prime for a prime power, 0 otherwise) on any finite set of wheel sizes.
 
 **Key step:** offdiag_bound: two different numbers in the window can share a position only on wheels dividing their difference, and the weights (von Mangoldt values) of all divisors of a number add up to its log, which is at most log N; Cauchy-Schwarz supplies the matching lower bound on pairs.
 

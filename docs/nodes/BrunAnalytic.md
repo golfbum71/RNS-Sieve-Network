@@ -51,7 +51,7 @@ def twin_product_bound : Prop :=
 <a id="twin_prime_count_bound"></a>
 ### `twin_prime_count_bound`
 
-From some point on, the number of twin prime pairs up to N is at most a fixed constant times N divided by (log N) to the power three halves; this is Brun's bound in a weaker form, enough to make the sum of twin reciprocals converge.
+From some point on, the number of twin prime pairs up to N is at most a fixed constant times N divided by (log N) to the power three halves (using Mertens' second theorem, an outside claim); this is Brun's bound in a weaker form, enough to make the sum of twin reciprocals converge.
 
 From some point on, the twin prime pairs up to N are at most a constant times N over log N to the three halves.
 
@@ -66,8 +66,9 @@ There are constants $`C`$ and $`N_0`$ such that for every $`N \ge N_0`$:
 
 ```lean
 /-- In plain words: From some point on, the number of twin prime pairs up to N is at most a fixed
-constant times N divided by (log N) to the power three halves; this is Brun's bound in a weaker
-form, enough to make the sum of twin reciprocals converge.
+constant times N divided by (log N) to the power three halves (using Mertens' second theorem, an
+outside claim); this is Brun's bound in a weaker form, enough to make the sum of twin reciprocals
+converge.
 
 **Brun's bound on the twin primes.** -/
 def twin_prime_count_bound : Prop :=
@@ -85,11 +86,11 @@ def twin_prime_count_bound : Prop :=
 
 ## Explanation
 
-For the wheels below L, the product of one minus each twin share is the twin share of the cycle, at most twice one over log L squared. With u the eighth root of log N, the wheels below about e to the u to the sixth and the stopping point about 46 u, the twin prime pairs up to N are at most 5 N over log N to the three halves, for all N from some point on.
+For the wheels below L, the product of one minus each twin share is the twin share of the cycle, at most twice one over log L squared. With u the eighth root of log N, the wheels below about e to the u to the sixth and the stopping point about 46 u, the twin prime pairs up to N are at most a constant (5 in the proof) times N over log N to the three halves, for all N from some point on.
 
 **What it adds:** Turns BrunTwinBound into a bound on the number of twin primes by choosing the wheels and the stopping point; stage 5 of Brun's theorem.
 
-**Key step:** twin_core: choose the largest wheel L near e^(u⁶) and the stopping point 2m near 46u, where u is the eighth root of log N; then the product term, the truncation error and the sieve's error term are each at most N/u¹², and u¹² = (log N)^(3/2).
+**Key step:** twin_core: choose the largest wheel L near e^(u⁶) and the stopping point 2m near 46u, where u is the eighth root of log N; then the product term is at most 2N/u¹², and the truncation error, the sieve's error term and the small positions below L are each at most N/u¹², totalling 5N/u¹², with u¹² = (log N)^(3/2).
 
 ## Published sources
 

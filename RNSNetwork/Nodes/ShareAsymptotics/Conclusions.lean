@@ -85,9 +85,9 @@ def twin_share_asymptotic_classical : Prop :=
     atTop (𝓝 (RNS.TwinConstant.twin_prime_classical_constant *
       Real.exp (-Real.eulerMascheroniConstant) ^ 2))
 
-/-- In plain words: For any admissible pattern you choose, sieving with all primes up to n, the
-share left over, times (log n) to the number of offsets, tends to the pattern's Hardy-Littlewood
-constant times e to the minus Euler's constant, raised to the number of offsets.
+/-- In plain words: For any admissible pattern with at least one offset you choose, sieving with all
+primes up to n, the share left over, times (log n) to the number of offsets, tends to the pattern's
+Hardy-Littlewood constant times e to the minus Euler's constant, raised to the number of offsets.
 
 **Every admissible pattern's rate.** For a nonempty admissible offset
 pattern, with the wheels up to `n`, the share of the cycle surviving the

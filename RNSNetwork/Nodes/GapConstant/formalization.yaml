@@ -9,7 +9,7 @@ node:
   kind: paper
   status: active
   title: the constant for any even gap
-  description: "For prime pairs a fixed even gap apart, the wheel-built correction constant equals the twin-prime constant times, for each odd prime dividing the gap, that prime minus one over that prime minus two. So a gap of six has exactly twice the twin constant: the wheel of size 3 blocks one position instead of two, because a gap divisible by 6 keeps both numbers in the same column. Classical (Hardy and Littlewood 1923); not yet in the network. As proved: matches the plan, plus one added claim, gap_constant_classical, giving the same result in terms of the classical twin constant."
+  description: "For prime pairs a fixed even gap apart, the wheel-built correction constant equals the twin-prime constant times, for each odd prime dividing the gap, that prime minus one over that prime minus two. So a gap of six has exactly twice the twin constant: the wheel of size 3 blocks one position instead of two, because a gap divisible by 6 keeps both numbers in the same column. Classical (Hardy and Littlewood 1923). As proved: matches the plan, plus one added claim, gap_constant_classical, giving the same result in terms of the classical twin constant."
   key_step: "factor_gap: wheel by wheel, the factor for the gap equals the twin factor times the correction, because an odd wheel dividing the gap blocks one position instead of two; only finitely many wheels have a correction, so the infinite product splits."
   notation: |
     $\mathfrak{S}(T)$ is the Hardy–Littlewood constant of the pattern $T$ (see `SingularSeries`). Products run over primes $p$:
@@ -22,7 +22,7 @@ conclusions:
 - id: gap_constant_eq_twin_mul
   declaration: RNS.GapConstant.gap_constant_eq_twin_mul
   summary: "For an even gap, the Hardy-Littlewood constant of {0, gap} is the twin constant times, over the odd primes dividing the gap, the prime minus one over the prime minus two."
-  plain: "For any even gap, the Hardy-Littlewood constant for primes that far apart is the twin-prime constant times a correction: the product, over the odd primes dividing the gap, of (prime − 1) over (prime − 2)."
+  plain: "For any even gap of at least 2, the Hardy-Littlewood constant for primes that far apart is the twin-prime constant times a correction: the product, over the odd primes dividing the gap, of (prime − 1) over (prime − 2)."
   math: |
     For every even $g \ge 2$:
 
@@ -75,7 +75,7 @@ conclusions:
 - id: goldbach_constant
   declaration: RNS.GapConstant.goldbach_constant
   summary: "The constant for the pair n, N - n is the twin constant times the same correction for the odd primes dividing N."
-  plain: "For an even number N, the constant for writing N as a sum of two primes is the twin-prime constant times the same correction for the odd primes dividing N."
+  plain: "For an even number N of at least 2, the constant for writing N as a sum of two primes is the twin-prime constant times the same correction for the odd primes dividing N."
   math: |
     For every even $N \ge 2$:
 

@@ -23,6 +23,25 @@ import sys
 
 import yaml
 
+
+class _DupKeyLoader(yaml.SafeLoader):
+    """Safe loader that refuses a mapping with the same key twice (YAML would
+    otherwise keep only the last one, silently)."""
+
+
+def _no_dup_mapping(loader, node, deep=False):
+    seen = set()
+    for k, _ in node.value:
+        key = loader.construct_object(k, deep=deep)
+        if key in seen:
+            raise yaml.constructor.ConstructorError(
+                None, None, f"duplicate key {key!r}", k.start_mark)
+        seen.add(key)
+    return yaml.SafeLoader.construct_mapping(loader, node, deep)
+
+
+_DupKeyLoader.add_constructor(yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG, _no_dup_mapping)
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 NODES = os.path.join(ROOT, "RNSNetwork", "Nodes")
 SOLUTIONS = os.path.join(ROOT, "RNSSolutions")
@@ -285,7 +304,7 @@ def main():
     for f in sorted(glob.glob(os.path.join(NODES, "*", "formalization.yaml"))):
         n = os.path.basename(os.path.dirname(f))
         try:
-            metas[n] = yaml.safe_load(read(f)) or {}
+            metas[n] = yaml.load(read(f), Loader=_DupKeyLoader) or {}
         except yaml.YAMLError as e:
             metas[n] = None
             print(f"{n}: error: formalization.yaml does not parse: {str(e).splitlines()[0]}")

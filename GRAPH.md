@@ -1107,7 +1107,7 @@ graph LR
     c58["cycling_blocked_closed_form"]
     c59["twin_prediction_closed_form"]
   end
-  subgraph s19["<b>108. BrocardWindowLength — the window between two prime squares is a multiple of 24</b>"]
+  subgraph s19["<b>108. BrocardWindowLength — the window between two prime squares from 5 on is a multiple of 24</b>"]
     c60["window_length_mod_24"]
     c61["window_length_lower"]
   end
@@ -3709,7 +3709,7 @@ Nodes that apply the RNS to published work: proven results, cited theorems, or s
 | 105 | [`EulerFactorZeros`](docs/nodes/EulerFactorZeros.md) | one wheel's Euler factor, and why two wheels never share a zero | proved in Lean |
 | 106 | [`OrbitalTrace`](docs/nodes/OrbitalTrace.md) | the trace on one wheel's loop, and why it vanishes below the wheel | proved in Lean |
 | 107 | [`UnitSquares24`](docs/nodes/UnitSquares24.md) | 24 is the largest cycle on which every open position squares to 1 | proved in Lean |
-| 108 | [`BrocardWindowLength`](docs/nodes/BrocardWindowLength.md) | the window between two prime squares is a multiple of 24 | proved in Lean |
+| 108 | [`BrocardWindowLength`](docs/nodes/BrocardWindowLength.md) | the window between two prime squares from 5 on is a multiple of 24 | proved in Lean |
 | 109 | [`QuadraticCharSum`](docs/nodes/QuadraticCharSum.md) | on one wheel, the residue character of a pair pattern adds up to −1 | proved in Lean |
 | 110 | [`HasseCurve`](docs/nodes/HasseCurve.md) | three consecutive positions, and Hasse's bound for y² = x³ − x | proved in Lean |
 | 111 | [`StepanovWeil`](docs/nodes/StepanovWeil.md) | the square-root bound for the residue character of any pattern | cited from a published paper; not proved in Lean |

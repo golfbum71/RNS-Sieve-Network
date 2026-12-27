@@ -12,14 +12,15 @@ import RNSNetwork.Nodes.BrunTruncation.Conclusions
 
 Brun's sieve, stage 4. Join the three stages:
 
-* `BrunPureSieve`: the twin survivors of a set of prime wheels up to `N` are
+* `BrunPureSieve`: for a set of prime wheels, the twin survivors among 1 to `N` are
   at most inclusion–exclusion stopped at an even number of wheels;
 * `BrunTwinCount`: each term of it is `N` times the product of the wheels'
   twin shares, off by at most the number of twin roots;
 * `BrunTruncation`: the stopped sum of products of shares is at most the
   full product plus the sum over the sets of one more wheel.
 
-The result (`twin_sifted_bound`): the twin survivors up to `N` are at most
+The result (`twin_sifted_bound`): for any finite set of prime wheels, the
+twin survivors among 1 to `N` are at most
 `N` times (the product over the wheels of one minus the twin share, plus the
 sum over the sets of one more wheel than the stopping point of the products
 of their twin shares), plus the total number of twin roots over the sets
@@ -44,9 +45,9 @@ open RNS.BrunPureSieve RNS.BrunTwinCount RNS.BrunTruncation
 wheel for every other wheel. -/
 noncomputable def twin_g (p : Nat) : ℝ := (if p = 2 then (1 : ℝ) else 2) / (p : ℝ)
 
-/-- In plain words: For any prime wheels and any even cut-off on how many wheels to combine, the
-twin survivors up to N are at most N times (the twin product plus a truncation error), plus an
-error from each set of wheels used.
+/-- In plain words: For any finite set of prime wheels and any even cut-off on how many wheels to
+combine, the twin survivors among 1 to N are at most N times (the twin product plus a truncation
+error), plus an error from each set of wheels used.
 
 **Brun's twin bound with its error terms.** -/
 def twin_sifted_bound : Prop :=
@@ -59,8 +60,8 @@ def twin_sifted_bound : Prop :=
 def twin_prime_count (N : Nat) : Nat :=
   ((Finset.Ioc 0 N).filter (fun n => n.Prime ∧ (n + 2).Prime)).card
 
-/-- In plain words: The twin prime pairs up to N number at most L plus the twin survivors of the
-wheels below L, for any L.
+/-- In plain words: The twin prime pairs whose smaller member is at most N number at most L plus the
+twin survivors of the wheels below L, for any L.
 
 **Twin primes survive the small wheels.** -/
 def twin_count_le_sifted : Prop :=

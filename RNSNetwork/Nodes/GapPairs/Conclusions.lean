@@ -28,11 +28,12 @@ In terms of the totient alone: the correction is at most the square of the gap
 over its totient, so the pairs number at most 40000 N / log² N times the cube of
 the gap over its totient.
 
-Ford's Corollary 2.6 has the first power of the gap over its totient. That
-sharper form needs the wheels dividing the gap kept in the sieve
-(`PatternUpperBound`) and is not proved here.
+Ford's Corollary 2.6, with the first power of the gap over its totient, is
+proved below (`gap_pair_bound_ford_totient`), from `PatternUpperBound` and
+`BadWheels`.
 
-Proof: `RNSSolutions/GapPairs.lean`. Rests on `SelbergTwinRails`. Metadata:
+Proof: `RNSSolutions/GapPairs.lean`. Rests on `SelbergTwinRails`,
+`PatternUpperBound` and `BadWheels`. Metadata:
 `formalization.yaml`.
 -/
 
@@ -71,8 +72,9 @@ def gap_pair_bound : Prop :=
     (gap_pair_count h N : ℝ) ≤
       40000 * (odd_divisor_correction h * totient_ratio h) * N / Real.log N ^ 2
 
-/-- In plain words: For any N at least 5184⁸, the ways of writing N as a sum of two primes number at
-most 40000 × (the correction of N × N over its totient) × N / (log N)².
+/-- In plain words: For any N at least 5184⁸, the ways of writing N as a sum of two primes (each pair
+counted in both orders) number at most 40000 × (the correction of N × N over its totient) × N / (log
+N)².
 
 **Goldbach pairs.** For `N` at least 5184⁸, the ways of writing `N` as a sum
 of two primes number at most 40000 times the correction of `N` times `N` over
@@ -91,8 +93,8 @@ def gap_pair_bound_totient : Prop :=
   ∀ h N : ℕ, 0 < h → (5184 : ℝ) ^ 8 ≤ N →
     (gap_pair_count h N : ℝ) ≤ 40000 * totient_ratio h ^ 3 * N / Real.log N ^ 2
 
-/-- In plain words: For N at least 5184⁸, the ways of writing N as a sum of two primes number at
-most 40000 × (N over its totient)³ × N / (log N)².
+/-- In plain words: For N at least 5184⁸, the ways of writing N as a sum of two primes (each pair
+counted in both orders) number at most 40000 × (N over its totient)³ × N / (log N)².
 
 **Goldbach pairs, by the totient alone.** -/
 def goldbach_pair_bound_totient : Prop :=

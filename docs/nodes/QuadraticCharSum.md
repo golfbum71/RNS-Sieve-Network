@@ -78,9 +78,9 @@ def pair_char_sum_equal : Prop :=
 <a id="quadratic_char_sum"></a>
 ### `quadratic_char_sum`
 
-On an odd prime wheel, scoring a quadratic whose discriminant is not zero (+1 for nonzero squares, −1 for non-squares, 0 for zero) round every position always totals −1.
+On an odd prime wheel, scoring a quadratic with leading coefficient 1 (a square plus a multiple plus a constant) whose discriminant is not zero (+1 for nonzero squares, −1 for non-squares, 0 for zero) round every position always totals −1.
 
-On an odd prime wheel, the character of a quadratic with nonzero discriminant adds up to −1.
+On an odd prime wheel, the character of a quadratic with leading coefficient 1 and nonzero discriminant adds up to −1.
 
 **In mathematical notation:**
 
@@ -92,8 +92,9 @@ For $`p \ne 2`$ and $`b^2 - 4c \not\equiv 0 \pmod p`$:
 ```
 
 ```lean
-/-- In plain words: On an odd prime wheel, scoring a quadratic whose discriminant is not zero (+1
-for nonzero squares, −1 for non-squares, 0 for zero) round every position always totals −1.
+/-- In plain words: On an odd prime wheel, scoring a quadratic with leading coefficient 1 (a square plus
+a multiple plus a constant) whose discriminant is not zero (+1 for nonzero squares, −1 for
+non-squares, 0 for zero) round every position always totals −1.
 
 **Any quadratic with nonzero discriminant.** On an odd prime wheel, the
 quadratic character of a square plus a multiple plus a constant adds up to −1
@@ -109,7 +110,7 @@ def quadratic_char_sum : Prop :=
 
 ## Explanation
 
-On a prime wheel, give each position +1 if it is a nonzero square, −1 if it is not a square, and 0 at 0 (the quadratic character). For two offsets, multiply a position's distances from them and add the character of the product around the wheel: the total is −1 when the offsets sit on different positions of the wheel, and the wheel size minus 1 when they coincide. The same −1 holds for any quadratic whose discriminant is not 0, split or not. This is the exact degree-two case of the square-root bounds of Hasse and Weil (nodes HasseCurve, StepanovWeil); the proof goes through Mathlib's Jacobi sums. A classical fact, not new here.
+On a prime wheel, give each position +1 if it is a nonzero square, −1 if it is not a square, and 0 at 0 (the quadratic character). For two offsets, multiply the position shifted by each offset and add the character of the product around the wheel: on an odd prime wheel the total is −1 when the offsets sit on different positions of the wheel, and on any prime wheel it is the wheel size minus 1 when they coincide. On an odd prime wheel the same −1 holds for any quadratic with leading coefficient 1 (a square plus a multiple plus a constant) whose discriminant is not 0, split or not. This is the exact degree-two case of the square-root bounds of Hasse and Weil (nodes HasseCurve, StepanovWeil); the proof goes through Mathlib's Jacobi sums. A classical fact, not new here.
 
 **Key step:** sum_mul_add_eq: rescaling turns the sum for x(x + d) into the sum for t(t + 1), which is a Jacobi sum of the quadratic character with itself; Mathlib evaluates that as minus the character of −1, and the two factors of the character of −1 multiply to 1.
 

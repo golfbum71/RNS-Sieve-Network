@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BrocardWindowLength — the window between two prime squares is a multiple of 24 · RNS Sieve Network</title>
+<title>BrocardWindowLength — the window between two prime squares from 5 on is a multiple of 24 · RNS Sieve Network</title>
 <script>try { var t = localStorage.getItem("rns-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
 <link rel="stylesheet" href="../katex/katex.min.css">
 <style>
@@ -95,7 +95,7 @@ ul { padding-left: 20px; } li { margin: 5px 0; }
   <a href="https://github.com/golfbum71/RNS-Sieve-Network">Repository</a>
 </header>
 <main>
-<h1>BrocardWindowLength</h1><div class="title">the window between two prime squares is a multiple of 24</div><span class="chip k-verified"><svg width="14" height="14"><circle cx="7" cy="7" r="5"/></svg>Proved in Lean</span><span class="chip">ring 2</span><span class="chip">Gaps between survivors and between primes</span><p><a href="#explanation">Explanation ↓</a></p><h2>Claims (2)</h2><div class="claim" id="window_length_mod_24"><div class="cid">window_length_mod_24</div><div class="cst">proved in Lean</div><p>For any two primes from 5 on, the gap between their squares is a multiple of 24.</p><div>For primes from 5 on, the larger square minus the smaller square is divisible by 24.</div><div class="math formula"><p>For primes $5 \le p &lt; q$:</p><p>$$24 \mid q^2 - p^2$$</p></div><pre><code>/-- In plain words: For any two primes from 5 on, the gap between their squares is a multiple of 24.
+<h1>BrocardWindowLength</h1><div class="title">the window between two prime squares from 5 on is a multiple of 24</div><span class="chip k-verified"><svg width="14" height="14"><circle cx="7" cy="7" r="5"/></svg>Proved in Lean</span><span class="chip">ring 2</span><span class="chip">Gaps between survivors and between primes</span><p><a href="#explanation">Explanation ↓</a></p><h2>Claims (2)</h2><div class="claim" id="window_length_mod_24"><div class="cid">window_length_mod_24</div><div class="cst">proved in Lean</div><p>For any two primes from 5 on, the gap between their squares is a multiple of 24.</p><div>For primes from 5 on, the larger square minus the smaller square is divisible by 24.</div><div class="math formula"><p>For primes $5 \le p &lt; q$:</p><p>$$24 \mid q^2 - p^2$$</p></div><pre><code>/-- In plain words: For any two primes from 5 on, the gap between their squares is a multiple of 24.
 
 **The window is a multiple of 24.** For primes from 5 on, the larger square
 minus the smaller square is divisible by 24. -/

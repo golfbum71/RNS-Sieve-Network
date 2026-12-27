@@ -135,9 +135,9 @@ def gap_pair_bound : Prop :=
 <a id="goldbach_pair_bound"></a>
 ### `goldbach_pair_bound`
 
-For any N at least 5184⁸, the ways of writing N as a sum of two primes number at most 40000 × (the correction of N × N over its totient) × N / (log N)².
+For any N at least 5184⁸, the ways of writing N as a sum of two primes (each pair counted in both orders) number at most 40000 × (the correction of N × N over its totient) × N / (log N)².
 
-For N at least 5184^8, the ways of writing N as a sum of two primes number at most 40000 times the correction of N times N over its totient, times N / log^2 N.
+For N at least 5184^8, the ways of writing N as a sum of two primes (each pair counted in both orders) number at most 40000 times the correction of N times N over its totient, times N / log^2 N.
 
 **In mathematical notation:**
 
@@ -149,8 +149,9 @@ r(N) \le 40000\, D(N)\, \frac{N}{\varphi(N)} \cdot \frac{N}{(\log N)^2}
 ```
 
 ```lean
-/-- In plain words: For any N at least 5184⁸, the ways of writing N as a sum of two primes number at
-most 40000 × (the correction of N × N over its totient) × N / (log N)².
+/-- In plain words: For any N at least 5184⁸, the ways of writing N as a sum of two primes (each pair
+counted in both orders) number at most 40000 × (the correction of N × N over its totient) × N / (log
+N)².
 
 **Goldbach pairs.** For `N` at least 5184⁸, the ways of writing `N` as a sum
 of two primes number at most 40000 times the correction of `N` times `N` over
@@ -176,7 +177,7 @@ def goldbach_pair_bound : Prop :=
 
 For any gap h above 0 and N at least 5184⁸, the prime pairs up to N at gap h number at most 40000 × (h over its totient)³ × N / (log N)².
 
-The prime pairs up to N at gap h number at most 40000 times the cube of the gap over its totient, times N / log^2 N.
+For a gap h > 0 and N at least 5184^8, the prime pairs up to N at gap h number at most 40000 times the cube of the gap over its totient, times N / log^2 N.
 
 **In mathematical notation:**
 
@@ -210,9 +211,9 @@ def gap_pair_bound_totient : Prop :=
 <a id="goldbach_pair_bound_totient"></a>
 ### `goldbach_pair_bound_totient`
 
-For N at least 5184⁸, the ways of writing N as a sum of two primes number at most 40000 × (N over its totient)³ × N / (log N)².
+For N at least 5184⁸, the ways of writing N as a sum of two primes (each pair counted in both orders) number at most 40000 × (N over its totient)³ × N / (log N)².
 
-The ways of writing N as a sum of two primes number at most 40000 times the cube of N over its totient, times N / log^2 N.
+For N at least 5184^8, the ways of writing N as a sum of two primes (each pair counted in both orders) number at most 40000 times the cube of N over its totient, times N / log^2 N.
 
 **In mathematical notation:**
 
@@ -224,8 +225,8 @@ r(N) \le 40000 \left(\frac{N}{\varphi(N)}\right)^3 \frac{N}{(\log N)^2}
 ```
 
 ```lean
-/-- In plain words: For N at least 5184⁸, the ways of writing N as a sum of two primes number at
-most 40000 × (N over its totient)³ × N / (log N)².
+/-- In plain words: For N at least 5184⁸, the ways of writing N as a sum of two primes (each pair
+counted in both orders) number at most 40000 × (N over its totient)³ × N / (log N)².
 
 **Goldbach pairs, by the totient alone.** -/
 def goldbach_pair_bound_totient : Prop :=

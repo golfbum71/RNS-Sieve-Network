@@ -23,7 +23,7 @@ Here $`\#\{0, N \bmod p\}`$ is $`1`$ if $`p \mid N`$ and $`2`$ if not.
 <a id="gap_constant_eq_twin_mul"></a>
 ### `gap_constant_eq_twin_mul`
 
-For any even gap, the Hardy-Littlewood constant for primes that far apart is the twin-prime constant times a correction: the product, over the odd primes dividing the gap, of (prime − 1) over (prime − 2).
+For any even gap of at least 2, the Hardy-Littlewood constant for primes that far apart is the twin-prime constant times a correction: the product, over the odd primes dividing the gap, of (prime − 1) over (prime − 2).
 
 For an even gap, the Hardy-Littlewood constant of {0, gap} is the twin constant times, over the odd primes dividing the gap, the prime minus one over the prime minus two.
 
@@ -37,9 +37,9 @@ For every even $`g \ge 2`$:
 ```
 
 ```lean
-/-- In plain words: For any even gap, the Hardy-Littlewood constant for primes that far apart is the
-twin-prime constant times a correction: the product, over the odd primes dividing the gap, of
-(prime − 1) over (prime − 2).
+/-- In plain words: For any even gap of at least 2, the Hardy-Littlewood constant for primes that far
+apart is the twin-prime constant times a correction: the product, over the odd primes dividing the
+gap, of (prime − 1) over (prime − 2).
 
 **The constant for any even gap.** For an even gap `g > 0`, the
 Hardy–Littlewood constant of `{0, g}` is the twin constant (that of `{0, 2}`)
@@ -127,7 +127,7 @@ def sexy_constant_eq_two_twin : Prop :=
 <a id="goldbach_constant"></a>
 ### `goldbach_constant`
 
-For an even number N, the constant for writing N as a sum of two primes is the twin-prime constant times the same correction for the odd primes dividing N.
+For an even number N of at least 2, the constant for writing N as a sum of two primes is the twin-prime constant times the same correction for the odd primes dividing N.
 
 The constant for the pair n, N - n is the twin constant times the same correction for the odd primes dividing N.
 
@@ -141,8 +141,8 @@ For every even $`N \ge 2`$:
 ```
 
 ```lean
-/-- In plain words: For an even number N, the constant for writing N as a sum of two primes is the
-twin-prime constant times the same correction for the odd primes dividing N.
+/-- In plain words: For an even number N of at least 2, the constant for writing N as a sum of two
+primes is the twin-prime constant times the same correction for the odd primes dividing N.
 
 **The Goldbach constant.** For an even `N > 0`, the constant for the pair
 `n`, `N − n` is the twin constant times the correction for the odd primes
@@ -164,7 +164,7 @@ def goldbach_constant : Prop :=
 
 ## Explanation
 
-For prime pairs a fixed even gap apart, the wheel-built correction constant equals the twin-prime constant times, for each odd prime dividing the gap, that prime minus one over that prime minus two. So a gap of six has exactly twice the twin constant: the wheel of size 3 blocks one position instead of two, because a gap divisible by 6 keeps both numbers in the same column. Classical (Hardy and Littlewood 1923); not yet in the network. As proved: matches the plan, plus one added claim, gap_constant_classical, giving the same result in terms of the classical twin constant.
+For prime pairs a fixed even gap apart, the wheel-built correction constant equals the twin-prime constant times, for each odd prime dividing the gap, that prime minus one over that prime minus two. So a gap of six has exactly twice the twin constant: the wheel of size 3 blocks one position instead of two, because a gap divisible by 6 keeps both numbers in the same column. Classical (Hardy and Littlewood 1923). As proved: matches the plan, plus one added claim, gap_constant_classical, giving the same result in terms of the classical twin constant.
 
 **What it adds:** TwinConstant covers the gap of two only; this gives every even gap.
 
