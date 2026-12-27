@@ -123,11 +123,189 @@ def buchstab_product_identity : Prop :=
 
 **Proof:** `RNS.BuchstabIdentity.buchstab_product_identity_holds` in [`RNSSolutions/BuchstabIdentity.lean`](../../RNSSolutions/BuchstabIdentity.lean)
 
+<a id="weighted_legendre_recurrence"></a>
+### `weighted_legendre_recurrence`
+
+Give every position a weight and fix a factor d. Adding one more prime wheel q removes, from the weighted survivors up to N, the weighted survivors of the old wheels up to N divided by q, now counted with factor d times q.
+
+With weights and a fixed factor d: adding a prime wheel q removes the weighted survivors of the old wheels with factor d times q up to N divided by q.
+
+**In mathematical notation:**
+
+Write $`S_W(w; d, N) = \sum_{n \le N,\ n \text{ survives } W} w(dn)`$ for any weights $`w`$ in an additive group. For a prime $`q \notin W`$:
+
+
+```math
+S_{W \cup \{q\}}(w; d, N) + S_W\!\left(w; dq, \left\lfloor \tfrac{N}{q} \right\rfloor\right) = S_W(w; d, N)
+```
+
+```lean
+/-- In plain words: Give every position a weight and fix a factor d. Adding one more prime wheel q
+removes, from the weighted survivors up to N, the weighted survivors of the old wheels up to N
+divided by q, now counted with factor d times q.
+
+**Legendre's recurrence, weighted.** For prime wheels `W`, a new prime wheel
+`q` not among them, any weights, a factor `d` and a bound `N`: the weighted
+survivors of `W` and `q`, plus the weighted survivors of `W` with factor
+`d q` up to `N / q`, are the weighted survivors of `W`. -/
+def weighted_legendre_recurrence : Prop :=
+  ∀ (M : Type) [AddCommGroup M] (w : Nat → M) (W : Finset Nat) (q d N : Nat),
+    (∀ r ∈ W, r.Prime) → q.Prime → q ∉ W →
+    weighted_survivors w (insert q W) d N + weighted_survivors w W (d * q) (N / q) =
+      weighted_survivors w W d N
+```
+
+**Terms used:**
+
+- `w` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — How many distinct positions on the wheel of size `p` the offset pattern `T` occupies.
+- `weighted_survivors` (this node) — The weighted survivor sum.
+
+**Rests on:** no other node (Mathlib and the Vocabulary only)
+
+**Proof:** `RNS.BuchstabIdentity.weighted_legendre_recurrence_holds` in [`RNSSolutions/BuchstabIdentity.lean`](../../RNSSolutions/BuchstabIdentity.lean)
+
+<a id="weighted_legendre"></a>
+### `weighted_legendre`
+
+The weighted survivors equal an alternating sum: for every choice of some of the wheels, add up the weights on d times the product of the chosen wheels times each m up to N over that product, with a plus sign for an even number chosen and a minus sign for an odd number.
+
+With weights and a fixed factor d: the weighted survivors are an alternating sum, over every choice of wheels, of the weights on the multiples of the chosen product.
+
+**In mathematical notation:**
+
+For prime wheels $`W`$ and any weights $`w`$:
+
+
+```math
+S_W(w; d, N) = \sum_{S \subseteq W} (-1)^{|S|} \sum_{m=1}^{\lfloor N / P_S \rfloor} w(d\, P_S\, m), \qquad P_S = \prod_{p \in S} p
+```
+
+```lean
+/-- In plain words: The weighted survivors equal an alternating sum: for every choice of some of the
+wheels, add up the weights on d times the product of the chosen wheels times each m up to N over
+that product, with a plus sign for an even number chosen and a minus sign for an odd number.
+
+**Legendre's identity, weighted.** For prime wheels `W`, any weights, a
+factor `d` and a bound `N`: the weighted survivors equal the signed sum, over
+every choice `S` of some of the wheels, of the weights of `d` times the
+product of `S` times `m`, for `m` from 1 to `N` divided by the product of `S`,
+with sign `(-1)` to the number chosen. -/
+def weighted_legendre : Prop :=
+  ∀ (M : Type) [AddCommGroup M] (w : Nat → M) (W : Finset Nat) (d N : Nat),
+    (∀ r ∈ W, r.Prime) →
+    weighted_survivors w W d N =
+      ∑ S ∈ W.powerset, ((-1 : ℤ) ^ S.card) •
+        ∑ m ∈ Finset.Icc 1 (N / S.prod id), w (d * S.prod id * m)
+```
+
+**Terms used:**
+
+- `w` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — How many distinct positions on the wheel of size `p` the offset pattern `T` occupies.
+- `weighted_survivors` (this node) — The weighted survivor sum.
+
+**Rests on:** no other node (Mathlib and the Vocabulary only)
+
+**Proof:** `RNS.BuchstabIdentity.weighted_legendre_holds` in [`RNSSolutions/BuchstabIdentity.lean`](../../RNSSolutions/BuchstabIdentity.lean)
+
+<a id="weighted_buchstab"></a>
+### `weighted_buchstab`
+
+The weighted survivors of old and new wheels together are the weighted survivors of the old wheels, minus, for each new wheel q, the weighted survivors up to N over q, with factor d times q, of the old wheels together with the new wheels below q.
+
+With weights and a fixed factor d: weighted survivors of old and new wheels = weighted survivors of the old wheels minus, per new wheel q, the weighted survivors with factor d times q of the old wheels and the new wheels below q.
+
+**In mathematical notation:**
+
+Let $`E`$ be a finite set of primes sharing none with $`W`$, and $`E_{<q}`$ its members below $`q`$. For any weights $`w`$:
+
+
+```math
+\begin{aligned} &S_{W \cup E}(w; d, N) \\ &\quad = S_W(w; d, N) - \sum_{q \in E} S_{W \cup E_{<q}}\!\left(w; dq, \left\lfloor \tfrac{N}{q} \right\rfloor\right) \end{aligned}
+```
+
+```lean
+/-- In plain words: The weighted survivors of old and new wheels together are the weighted survivors
+of the old wheels, minus, for each new wheel q, the weighted survivors up to N over q, with factor d
+times q, of the old wheels together with the new wheels below q.
+
+**Buchstab's identity, weighted.** For prime wheels `W`, further prime wheels
+`E` (none in `W`), any weights, a factor `d` and a bound `N`: the weighted
+survivors of all the wheels are the weighted survivors of `W`, minus, for each
+new wheel `q`, the weighted survivors of `W` and the new wheels below `q`,
+with factor `d q`, up to `N / q`. -/
+def weighted_buchstab : Prop :=
+  ∀ (M : Type) [AddCommGroup M] (w : Nat → M) (W E : Finset Nat) (d N : Nat),
+    (∀ r ∈ W, r.Prime) → (∀ r ∈ E, r.Prime) → Disjoint W E →
+    weighted_survivors w (W ∪ E) d N =
+      weighted_survivors w W d N -
+        ∑ q ∈ E, weighted_survivors w (W ∪ E.filter (fun r => r < q)) (d * q) (N / q)
+```
+
+**Terms used:**
+
+- `w` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — How many distinct positions on the wheel of size `p` the offset pattern `T` occupies.
+- `weighted_survivors` (this node) — The weighted survivor sum.
+
+**Rests on:** no other node (Mathlib and the Vocabulary only)
+
+**Proof:** `RNS.BuchstabIdentity.weighted_buchstab_holds` in [`RNSSolutions/BuchstabIdentity.lean`](../../RNSSolutions/BuchstabIdentity.lean)
+
+<a id="weighted_buchstab_iterate"></a>
+### `weighted_buchstab_iterate`
+
+Apply Buchstab's identity again to every term it subtracts, k times over. The weighted survivors become an alternating sum over sets of fewer than k new wheels, each set's product moved into the factor and the bound and only the old wheels sifting, plus an alternating last sum over sets of exactly k new wheels, where the new wheels below all of the set's members also sift.
+
+Buchstab's identity applied k times: alternating sums over sets of fewer than k new wheels sifted by the old wheels, plus a last alternating sum over sets of exactly k new wheels sifted also by the new wheels below all of them.
+
+**In mathematical notation:**
+
+Write $`P_T = \prod_{t \in T} t`$ and $`E_{<T}`$ for the members of $`E`$ below every member of $`T`$. For every $`k \ge 0`$:
+
+
+```math
+\begin{aligned} S_{W \cup E}(w; d, N) &= \sum_{j < k} (-1)^j \sum_{\substack{T \subseteq E \\ |T| = j}} S_W\!\left(w; d P_T, \left\lfloor \tfrac{N}{P_T} \right\rfloor\right) \\ &\quad + (-1)^k \sum_{\substack{T \subseteq E \\ |T| = k}} S_{W \cup E_{<T}}\!\left(w; d P_T, \left\lfloor \tfrac{N}{P_T} \right\rfloor\right) \end{aligned}
+```
+
+```lean
+/-- In plain words: Apply Buchstab's identity again to every term it subtracts, k times over. The
+weighted survivors become an alternating sum over sets of fewer than k new wheels, each set's
+product moved into the factor and the bound and only the old wheels sifting, plus an alternating
+last sum over sets of exactly k new wheels, where the new wheels below all of the set's members also
+sift.
+
+**Buchstab's identity, iterated.** For prime wheels `W`, further prime wheels
+`E` (none in `W`), any weights, a factor `d`, a bound `N` and a number of
+rounds `k`: the weighted survivors of all the wheels equal the sum, for `j`
+below `k`, of `(-1)^j` times the sum over sets `T` of `j` new wheels of the
+weighted survivors of `W` with factor `d` times the product of `T` up to `N`
+divided by that product; plus `(-1)^k` times the sum over sets `T` of `k` new
+wheels of the weighted survivors of `W` and the new wheels below every member
+of `T`, with the same factor and bound. -/
+def weighted_buchstab_iterate : Prop :=
+  ∀ (M : Type) [AddCommGroup M] (w : Nat → M) (W E : Finset Nat) (d N k : Nat),
+    (∀ r ∈ W, r.Prime) → (∀ r ∈ E, r.Prime) → Disjoint W E →
+    weighted_survivors w (W ∪ E) d N =
+      ∑ j ∈ Finset.range k, ((-1 : ℤ) ^ j) •
+          ∑ T ∈ E.powersetCard j, weighted_survivors w W (d * T.prod id) (N / T.prod id) +
+        ((-1 : ℤ) ^ k) • ∑ T ∈ E.powersetCard k,
+          weighted_survivors w (W ∪ E.filter (fun r => ∀ t ∈ T, r < t))
+            (d * T.prod id) (N / T.prod id)
+```
+
+**Terms used:**
+
+- `w` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — How many distinct positions on the wheel of size `p` the offset pattern `T` occupies.
+- `weighted_survivors` (this node) — The weighted survivor sum.
+
+**Rests on:** no other node (Mathlib and the Vocabulary only)
+
+**Proof:** `RNS.BuchstabIdentity.weighted_buchstab_iterate_holds` in [`RNSSolutions/BuchstabIdentity.lean`](../../RNSSolutions/BuchstabIdentity.lean)
+
 ## Explanation
 
-The survivors of the wheels up to a larger prime equal the survivors of the wheels up to a smaller one, minus, for each wheel in between, the positions it is the first to block. With the plain pattern this is Legendre's recurrence for phi(x, a): bringing in the next wheel removes the survivors of the earlier wheels among the multiples of the new prime. Buchstab's identity, Ford Lemma 3.8. As proved: matches the plan (all three claims, for any finite sets of prime wheels).
+The survivors of the wheels up to a larger prime equal the survivors of the wheels up to a smaller one, minus, for each wheel in between, the positions it is the first to block. With the plain pattern this is Legendre's recurrence for phi(x, a): bringing in the next wheel removes the survivors of the earlier wheels among the multiples of the new prime. Buchstab's identity, Ford Lemma 3.8. As proved: matches the plan (all three claims, for any finite sets of prime wheels). Added 2026-12-27: the same identities with weights and a fixed factor d (each survivor n contributes the weight on d times n, in any additive group), Legendre's identity in that form, and Buchstab's identity applied any number of times.
 
-**What it adds:** SurvivorCount and BrunPureSieve count the survivors of a fixed set of wheels; this node says how the count changes when wheels are added, one at a time (Legendre) or several at once (Buchstab).
+**What it adds:** SurvivorCount and BrunPureSieve count the survivors of a fixed set of wheels; this node says how the count changes when wheels are added, one at a time (Legendre) or several at once (Buchstab). The weighted claims carry a weight on every position and a fixed factor, which covers signed counts and logarithm sums, and the iterated claim opens Buchstab's identity as many times as wanted.
 
 **Key step:** legendre_phi_recurrence_holds: the old survivors that q removes are exactly q times the old survivors up to N/q, because q shares no factor with the old wheels.
 
@@ -138,11 +316,14 @@ Published work this node rests on or relates to; each entry says how.
 - [K. Ford, Sieve Methods Lecture Notes, Spring 2023](https://mail.ford126.web.illinois.edu/sieve2023.pdf) — Lemma 3.8
 - [Prime-counting function (Legendre's and Meissel's phi)](https://en.wikipedia.org/wiki/Prime-counting_function) — the recurrence for phi(x, a)
 - [T. Tao, 254A Notes 4: Some sieve theory](https://terrytao.wordpress.com/2015/01/21/254a-notes-4-some-sieve-theory/) — Exercise 13, the product form
+- [Tau Ceti roadmap PrimeDetectingSieves, sections 0.1-0.2](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/PrimeDetectingSieves/README.md) — states the weighted Legendre and Buchstab identities and the iterated form for sifting by all primes below a level z; the four weighted claims here are those statements for any finite sets of prime wheels, with sums cut off at a bound N
+- [Tau Ceti pull request #69635 (open), rough numbers, sifted sums, Legendre and Buchstab identities](https://github.com/TauCetiProject/TauCeti/pull/69635) — an independent Lean proof of the same identities in Tau Ceti's form (weights in any additive monoid, sifting level a real number); not used here
 
 ## Related nodes
 
 Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
 
+- [`Sawtooth`](Sawtooth.md) — legendre_count is weighted_legendre with every weight 1 and factor 1
 - [`WheelOrder`](WheelOrder.md) — the same first-blocker count over one whole cycle
 - [`SurvivorCount`](SurvivorCount.md) — the cycle form of the survivor count
 
@@ -153,6 +334,7 @@ How this node was found and built, including changes of approach that the final 
 - 2026-11-08: Plan 19 nodes from Ford's sieve notes, Ch. 1-4
 - 2026-11-08: Plan 11 nodes from Ford Ch. 5-9 and other sieve lecture notes
 - 2026-11-08: BuchstabIdentity: Legendre recurrence, Buchstab identity, product form (draft)
+- 2026-12-27: Added weighted Legendre recurrence, weighted Legendre identity, weighted Buchstab identity and the iterated form, after comparing with Tau Ceti's PrimeDetectingSieves roadmap (its sections 0.1-0.2 are in open Tau Ceti pull request #69635)
 
 ## Used by
 

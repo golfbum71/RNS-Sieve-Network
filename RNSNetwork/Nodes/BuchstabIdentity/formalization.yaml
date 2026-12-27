@@ -80,10 +80,10 @@ conclusions:
   imports_status: none
   justifications:
   - id: lean-proof
-    kind: lean-draft
+    kind: lean-noncompliant
     solution: RNSSolutions/BuchstabIdentity.lean
     declaration: RNS.BuchstabIdentity.weighted_legendre_recurrence_holds
-    note: "Draft proof, awaiting the GitHub build."
+    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-27). Recorded as noncompliant only because no Comparator receipt exists yet."
   designated: lean-proof
 - id: weighted_legendre
   declaration: RNS.BuchstabIdentity.weighted_legendre
@@ -97,10 +97,10 @@ conclusions:
   imports_status: none
   justifications:
   - id: lean-proof
-    kind: lean-draft
+    kind: lean-noncompliant
     solution: RNSSolutions/BuchstabIdentity.lean
     declaration: RNS.BuchstabIdentity.weighted_legendre_holds
-    note: "Draft proof, awaiting the GitHub build."
+    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-27). Recorded as noncompliant only because no Comparator receipt exists yet."
   designated: lean-proof
 - id: weighted_buchstab
   declaration: RNS.BuchstabIdentity.weighted_buchstab
@@ -114,10 +114,10 @@ conclusions:
   imports_status: none
   justifications:
   - id: lean-proof
-    kind: lean-draft
+    kind: lean-noncompliant
     solution: RNSSolutions/BuchstabIdentity.lean
     declaration: RNS.BuchstabIdentity.weighted_buchstab_holds
-    note: "Draft proof, awaiting the GitHub build."
+    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-27). Recorded as noncompliant only because no Comparator receipt exists yet."
   designated: lean-proof
 - id: weighted_buchstab_iterate
   declaration: RNS.BuchstabIdentity.weighted_buchstab_iterate
@@ -131,10 +131,10 @@ conclusions:
   imports_status: none
   justifications:
   - id: lean-proof
-    kind: lean-draft
+    kind: lean-noncompliant
     solution: RNSSolutions/BuchstabIdentity.lean
     declaration: RNS.BuchstabIdentity.weighted_buchstab_iterate_holds
-    note: "Draft proof, awaiting the GitHub build."
+    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-27). Recorded as noncompliant only because no Comparator receipt exists yet."
   designated: lean-proof
 sources:
 - title: K. Ford, Sieve Methods Lecture Notes, Spring 2023
@@ -169,3 +169,5 @@ history:
     note: "Plan 11 nodes from Ford Ch. 5-9 and other sieve lecture notes"
   - date: "2026-11-08"
     note: "BuchstabIdentity: Legendre recurrence, Buchstab identity, product form (draft)"
+  - date: "2026-12-27"
+    note: "Added weighted Legendre recurrence, weighted Legendre identity, weighted Buchstab identity and the iterated form, after comparing with Tau Ceti's PrimeDetectingSieves roadmap (its sections 0.1-0.2 are in open Tau Ceti pull request #69635)"

@@ -1198,10 +1198,11 @@ Each column, 6n-1 or 6n+1, holds at most about the window's length over the loga
 - Status: Clean. Proved; `#print axioms` shows only the standard three (GitHub Actions build, 2026-11-09). The sharper column bound still planned.
 
 ### 83. `BuchstabIdentity` — adding one wheel, counted by the first wheel that blocks
-The survivors of the wheels up to a larger prime equal the survivors of the wheels up to a smaller one, minus, for each wheel in between, the positions it is the first to block. With the plain pattern this is Legendre's recurrence for phi(x, a): bringing in the next wheel removes the survivors of the earlier wheels among the multiples of the new prime. Buchstab's identity, Ford Lemma 3.8. As proved: matches the plan (all three claims, for any finite sets of prime wheels).
-- Lean: `legendre_phi_recurrence`, `buchstab_identity`, `buchstab_product_identity`
+The survivors of the wheels up to a larger prime equal the survivors of the wheels up to a smaller one, minus, for each wheel in between, the positions it is the first to block. With the plain pattern this is Legendre's recurrence for phi(x, a): bringing in the next wheel removes the survivors of the earlier wheels among the multiples of the new prime. Buchstab's identity, Ford Lemma 3.8. As proved: matches the plan (all three claims, for any finite sets of prime wheels). Added 2026-12-27: the same identities with a weight on every position and a fixed factor d (each survivor n contributes the weight on d times n), Legendre's identity in that form, and Buchstab's identity applied any number of times.
+- Lean: `legendre_phi_recurrence`, `buchstab_identity`, `buchstab_product_identity`; weighted (added 2026-12-27): `weighted_legendre_recurrence`, `weighted_legendre`, `weighted_buchstab`, `weighted_buchstab_iterate` (with `weighted_survivors`)
 - Rests on: Mathlib only
-- Status: Clean. Proved; `#print axioms` shows only the standard three (GitHub Actions build, 2026-11-08).
+- Status: Clean. Proved; `#print axioms` shows only the standard three (GitHub Actions build, 2026-11-08; weighted claims 2026-12-27).
+- Related outside work: Tau Ceti's PrimeDetectingSieves roadmap §§0.1–0.2 states the weighted identities for sifting by all primes below a level; an independent Lean proof is in open Tau Ceti pull request #69635. The weighted claims here hold for any finite sets of prime wheels.
 
 ### 84. `FundamentalLemma` — the survivor count matches its share while the wheels stay small
 If the largest wheel is the level of distribution to the power one over a large number s, the survivors of any pattern equal the total times the survivor share, up to a relative error of e to minus s log s, plus remainders. This is why exact wheel shares predict counts for small wheels and fail at the square root. The fundamental lemma of sieve theory, Ford Theorem 3.6.

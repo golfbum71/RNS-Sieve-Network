@@ -20,6 +20,11 @@ prime. Dividing by the new prime and multiplying back is the bijection.
 
 Buchstab's identity and the product form: add the new wheels one at a time,
 largest last, using the recurrence (or the product rule) at each step.
+
+The weighted claims (added 2026-12-27) repeat these steps with a weight on
+every position and a fixed factor; the iterated form applies Buchstab's
+identity round after round. All seven claims built clean on GitHub
+(standard axioms only).
 -/
 
 namespace RNS.BuchstabIdentity
