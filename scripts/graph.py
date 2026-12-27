@@ -329,7 +329,7 @@ GROUPS = [
         "UnitSquares24", "QuadraticCharSum", "HasseCurve", "StepanovWeil", "BirchTateRational"]),
     ("sieves", "Sieve methods: Brun, Hooley, Selberg", [
         "BrunPureSieve", "BrunTwinCount", "BrunTruncation", "BrunTwinBound", "BrunAnalytic",
-        "BrunTheorem", "BrunTwinSum", "BrunSharp", "BrunHooley", "PatternUpperBound",
+        "BrunTheorem", "BrunSharp", "BrunHooley", "PatternUpperBound",
         "PatternReciprocals", "BuchstabIdentity", "FundamentalLemma", "LowerBoundSieve", "PetiteSieve",
         "SelbergBound", "SelbergTwinRails", "ParityBarrier", "BrunTitchmarshPNT", "RailBrunTitchmarsh",
         "SieveDataLimits", "LargerSieve", "ArithmeticLargeSieve", "ChenWeights", "PrimePairsTauCeti", "BrunSieveTauCeti", "BrunTitchmarshTauCeti"]),

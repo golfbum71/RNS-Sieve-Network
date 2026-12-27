@@ -115,8 +115,6 @@ theorem sharp_core (B : ℝ) (hB0 : 0 ≤ B)
   have hlogLpos : 0 < Real.log L := by linarith
   have hWp : ∀ q ∈ active_primes L, q.Prime := fun q hq => (Finset.mem_filter.mp hq).2
   -- The total twin share is at most 2λ + 2B.
-  have hS0 : 0 ≤ ∑ p ∈ active_primes L, twin_g p :=
-    Finset.sum_nonneg (fun p hp => (twin_g_bounds p (hWp p hp)).1)
   have hSle := twin_g_sum_le_two_mul_prime_reciprocals L
   -- log log L ≤ log ℓ = λ, since log L ≤ a + 1 ≤ ℓ.
   have hloglog : Real.log (Real.log L) ≤ lam := by
@@ -137,10 +135,6 @@ theorem sharp_core (B : ℝ) (hB0 : 0 ≤ B)
   have ht1R : ((2 * m + 1 : ℕ) : ℝ) = 2 * (m : ℝ) + 1 := by push_cast; ring
   -- Part 1: the truncation error is at most 1/ℓ².
   have hE : esymm_k (active_primes L) twin_g (2 * m + 1) ≤ 1 / ell ^ 2 := by
-    have h1 := hes (active_primes L) twin_g (2 * m + 1)
-      (fun p hp => (twin_g_bounds p (hWp p hp)).1)
-    have h2 :=
-      pow_div_factorial_le_exp_mul_sub (∑ p ∈ active_primes L, twin_g p) hS0 (2 * m + 1)
     have he : Real.exp 1 ≤ 11 / 4 := (Real.exp_one_lt_d9.trans (by norm_num)).le
     have h3 : Real.exp 1 * ∑ p ∈ active_primes L, twin_g p ≤ 11 / 4 * (2 * lam + 2 * B) := by
       calc Real.exp 1 * ∑ p ∈ active_primes L, twin_g p
@@ -150,11 +144,11 @@ theorem sharp_core (B : ℝ) (hB0 : 0 ≤ B)
     have h4 : Real.exp 1 * ∑ p ∈ active_primes L, twin_g p - ((2 * m + 1 : ℕ) : ℝ)
         ≤ -(2 * lam) := by
       rw [ht1R, hmR]; linarith
-    have h5 := Real.exp_le_exp.mpr h4
+    have h5 := esymm_twin_le_exp_neg hes hWp (2 * m + 1) h4
     have h6 : Real.exp (-(2 * lam)) = 1 / ell ^ 2 := by
       rw [Real.exp_neg, hell2, one_div]
     rw [h6] at h5
-    linarith
+    exact h5
   -- Part 2: the product is at most 512 λ² / ℓ².
   have hP : ∏ p ∈ active_primes L, (1 - twin_g p) ≤ 512 * (lam ^ 2 / ell ^ 2) := by
     have h1 := hpb L hL2n
@@ -168,14 +162,6 @@ theorem sharp_core (B : ℝ) (hB0 : 0 ≤ B)
   have hR : ∑ D ∈ (active_primes L).powerset.filter (fun D => D.card ≤ 2 * m),
       ((twin_rho D : ℕ) : ℝ) ≤ (N : ℝ) * (1 / ell ^ 2) := by
     have hL1' : (1 : ℝ) ≤ L := by linarith
-    have h4 := twin_rho_bounded_sets_le L (2 * m) hL1'
-    have h3L : (0 : ℝ) < 3 * (L : ℝ) := by linarith
-    have hlog3 : Real.log 3 ≤ 2 := by
-      linarith [Real.log_le_sub_one_of_pos (show (0 : ℝ) < 3 by norm_num)]
-    have hlog3L : Real.log (3 * (L : ℝ)) ≤ a + 3 := by
-      rw [Real.log_mul (by norm_num) hLpos.ne']
-      linarith
-    have hlog3L0 : 0 ≤ Real.log (3 * (L : ℝ)) := Real.log_nonneg (by linarith)
     -- 2m ≤ 8λ + 2K + 2,
     have htle : ((2 * m : ℕ) : ℝ) ≤ 8 * lam + (2 * K + 2) := by
       rw [htR, hmR]; linarith
@@ -187,20 +173,12 @@ theorem sharp_core (B : ℝ) (hB0 : 0 ≤ B)
           = 8 * (lam * a) + (2 * (K : ℝ) + 2) * a + 3 * (8 * lam + (2 * K + 2)) := by ring
       rw [e]
       linarith
-    have hprod : ((2 * m : ℕ) : ℝ) * Real.log (3 * (L : ℝ))
-        ≤ (8 * lam + (2 * K + 2)) * (a + 3) :=
-      mul_le_mul htle hlog3L hlog3L0 (by linarith)
-    have h5 : (3 * (L : ℝ)) ^ (2 * m) * ell ^ 2 ≤ (N : ℝ) := by
-      have e1 : (3 * (L : ℝ)) ^ (2 * m)
-          = Real.exp (((2 * m : ℕ) : ℝ) * Real.log (3 * (L : ℝ))) := by
-        rw [← Real.log_pow, Real.exp_log (pow_pos h3L _)]
-      rw [e1, hell2, ← Real.exp_add, ← hN]
-      apply Real.exp_le_exp.mpr
-      linarith
-    have h6 : (3 * (L : ℝ)) ^ (2 * m) ≤ (N : ℝ) * (1 / ell ^ 2) := by
-      rw [mul_one_div, le_div_iff₀ hell2pos]
-      exact h5
-    linarith
+    -- log ℓ² = 2λ and log N = ℓ, so the budget is the inequality above.
+    have hlogX : Real.log (ell ^ 2) = 2 * lam := by
+      rw [Real.log_pow, ← hell, Real.log_exp]; norm_num
+    have hlogN : Real.log N = ell := by rw [← hN, Real.log_exp]
+    exact twin_rho_bounded_sets_le_div hL1' hlogL2 htle hell2pos hNpos
+      (by rw [hlogX, hlogN]; exact hpoly)
   -- Part 4: the positions below L are at most N / ℓ².
   have hLN : (L : ℝ) ≤ (N : ℝ) * (1 / ell ^ 2) := by
     rw [mul_one_div, le_div_iff₀ hell2pos]

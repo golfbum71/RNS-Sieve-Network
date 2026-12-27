@@ -37,6 +37,23 @@ conclusions:
       is joined (`brun_theorem_of_mertens_second`), leaving only the outside claim
       MertensSecond.mertens_second_remainder. Recorded as noncompliant only because no Comparator receipt
       exists yet.
+  - id: paper
+    kind: literature
+    source: V. Brun, La série 1/5 + 1/7 + 1/11 + 1/13 + ... où les dénominateurs sont nombres premiers
+      jumeaux est convergente ou finie, Bull. Sci. Math. 43 (1919)
+    locator: main theorem
+    note: Published theorem, cited. Not reproduced in this repository.
+  - id: outside-lean
+    kind: external
+    source: lean-eval benchmark problem brun_constant_converges, accepted solutions from June 22 2026
+      on (Seed Prover, Aristotle, Tau, GPT-5.6)
+    locator: brun_constant_converges, Summable twinPrimeReciprocalTerm
+    note: Identified 2026-11-06, not yet checked here. Several machine-generated Lean proofs were
+      accepted by the benchmark's checker, but none is publicly readable as of 2026-11-06; the
+      others are in private repositories, and the gist recorded as public at acceptance (GPT-5.6,
+      2026-07-12) is no longer listed among the author's public gists. Before relying on any of them,
+      obtain the proof, confirm `#print axioms` shows only the standard three, and match its statement
+      to brun_theorem.
   designated: lean-proof
 sources:
 - title: Brun's theorem (Wikipedia)
@@ -50,10 +67,21 @@ sources:
     over every number, with zero off the twins. The statements are equivalent
     but not identical, so moving one to the other needs an indicator-to-subtype
     step. Theirs is deduced from a version for any nonzero gap.
+- title: Brun's theorem (lean-lang.org problem list, brun_constant_converges)
+  url: https://lean-lang.org/eval/problems/brun_constant_converges/
+  relationship: the same statement in Lean; solved there by several provers from June 22 2026 on
+- title: lean-eval submissions (accepted results, including brun_constant_converges)
+  url: https://github.com/leanprover/lean-eval-submissions
+  relationship: where the accepted solutions are recorded, with the solver repositories
+- title: Lean proof of brun_constant_converges (GPT-5.6, gist by Morgan-Griffiths)
+  url: https://gist.github.com/Morgan-Griffiths/31fe931d423ce48a65e7841a44bb3ae2
+  relationship: recorded as public when accepted; no longer listed publicly on 2026-11-06, not read here
 
 related:
-- node: BrunTwinSum
-  note: "the same statement, cited earlier; now proved from this node"
+- node: ShareBounds
+  note: "its wheel-level twin share is the sieve heart of Brun's argument; used upstream through BrunAnalytic's twin product bound"
+- node: TwinConstant
+  note: "the twin-prime constant that sets the size of the twin count Brun's sum adds up"
 
 # How the node was found and built (seeded from the commit log, 2026-12-12;
 # add changes of approach and dead ends by hand).
@@ -64,3 +92,5 @@ history:
     note: "BrunTheorem: type the position as a natural number"
   - date: "2026-11-06"
     note: "BrunTheorem built clean; BrunTwinSum now proved from it; docs and graph"
+  - date: "2026-12-27"
+    note: "BrunTwinSum (the same statement, cited first on 2026-11-05) folded into this node and deleted, after the outside review; its sources and justifications moved here"

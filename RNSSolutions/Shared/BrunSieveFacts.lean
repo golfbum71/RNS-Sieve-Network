@@ -31,7 +31,10 @@ file is not a node, holds no claims and draws no arrows.
 * `twin_g_sum_le_two_mul_prime_reciprocals`: the total twin share of the wheels
   below L is at most twice the prime reciprocals up to L.
 * `twin_rho_bounded_sets_le`: the twin roots over the sets of at most t wheels
-  below L come to at most (3L)^t.
+  below L come to at most (3L)^t; `twin_rho_bounded_sets_le_div` turns that into
+  at most N/X against a budget on the logarithms.
+* `esymm_twin_le_exp_neg`: the truncation error is at most e^(−c) when
+  e × (total twin share) − n ≤ −c.
 -/
 
 namespace RNS.BrunSieveFacts
@@ -234,6 +237,58 @@ theorem twin_rho_bounded_sets_le (L t : ℕ) (hL1 : (1 : ℝ) ≤ L) :
     by linarith [Finset.sum_nonneg hy]
   have h4 : (1 + ∑ p ∈ active_primes L, (if p = 2 then (1 : ℝ) else 2)) ^ t
       ≤ (3 * (L : ℝ)) ^ t := pow_le_pow_left₀ h30 h3 _
+  linarith
+
+/-! ### The truncation error and the twin roots, against a budget -/
+
+/-- **Step.** The truncation error of Brun's sieve: if `e × (total twin share) − n ≤ −c`, the
+sum over the sets of `n` wheels of the products of their twin shares is at most `e^(−c)`. -/
+theorem esymm_twin_le_exp_neg (hes : RNS.BrunTruncation.esymm_power_bound) {W : Finset ℕ}
+    (hWp : ∀ p ∈ W, p.Prime) (n : ℕ) {c : ℝ}
+    (h : Real.exp 1 * ∑ p ∈ W, twin_g p - (n : ℝ) ≤ -c) :
+    RNS.BrunTruncation.esymm_k W twin_g n ≤ Real.exp (-c) := by
+  have hS0 : 0 ≤ ∑ p ∈ W, twin_g p :=
+    Finset.sum_nonneg (fun p hp => (twin_g_bounds p (hWp p hp)).1)
+  -- The sets-of-size-n sum is at most S^n / n!, which is at most e^(eS − n) ≤ e^(−c).
+  have h1 := hes W twin_g n (fun p hp => (twin_g_bounds p (hWp p hp)).1)
+  have h2 := pow_div_factorial_le_exp_mul_sub (∑ p ∈ W, twin_g p) hS0 n
+  have h3 := Real.exp_le_exp.mpr h
+  linarith
+
+/-- **Step.** The sieve's error term against a budget: the twin roots over the sets of at most
+`t` wheels below `L` are at most `N / X`, when `log L ≤ a + 1`, `t ≤ T` and
+`T (a + 3) + log X ≤ log N`. They are at most `(3L)^t`, and `t log(3L) ≤ T (a + 3)`. -/
+theorem twin_rho_bounded_sets_le_div {L t N : ℕ} {a T X : ℝ} (hL1 : (1 : ℝ) ≤ L)
+    (hlogL : Real.log L ≤ a + 1) (htle : (t : ℝ) ≤ T) (hX : 0 < X) (hN : (0 : ℝ) < N)
+    (hbudget : T * (a + 3) + Real.log X ≤ Real.log N) :
+    ∑ D ∈ (active_primes L).powerset.filter (fun D => D.card ≤ t), ((twin_rho D : ℕ) : ℝ)
+      ≤ (N : ℝ) * (1 / X) := by
+  have h4 := twin_rho_bounded_sets_le L t hL1
+  have hLpos : (0 : ℝ) < L := by linarith
+  have h3L : (0 : ℝ) < 3 * (L : ℝ) := by linarith
+  -- log(3L) ≤ a + 3, since log 3 ≤ 2.
+  have hlog3 : Real.log 3 ≤ 2 := by
+    linarith [Real.log_le_sub_one_of_pos (show (0 : ℝ) < 3 by norm_num)]
+  have hlog3L : Real.log (3 * (L : ℝ)) ≤ a + 3 := by
+    rw [Real.log_mul (by norm_num) hLpos.ne']
+    linarith
+  have hlog3L0 : 0 ≤ Real.log (3 * (L : ℝ)) := Real.log_nonneg (by linarith)
+  have hT0 : 0 ≤ T := le_trans (Nat.cast_nonneg t) htle
+  have hprod : (t : ℝ) * Real.log (3 * (L : ℝ)) ≤ T * (a + 3) :=
+    mul_le_mul htle hlog3L hlog3L0 hT0
+  -- So (3L)^t × X = e^(t log(3L) + log X) ≤ e^(log N) = N.
+  have h5 : (3 * (L : ℝ)) ^ t * X ≤ (N : ℝ) := by
+    have e1 : (3 * (L : ℝ)) ^ t = Real.exp ((t : ℝ) * Real.log (3 * (L : ℝ))) := by
+      rw [← Real.log_pow, Real.exp_log (pow_pos h3L _)]
+    calc (3 * (L : ℝ)) ^ t * X
+        = Real.exp ((t : ℝ) * Real.log (3 * (L : ℝ))) * Real.exp (Real.log X) := by
+          rw [e1, Real.exp_log hX]
+      _ = Real.exp ((t : ℝ) * Real.log (3 * (L : ℝ)) + Real.log X) := (Real.exp_add _ _).symm
+      _ ≤ Real.exp (Real.log N) := Real.exp_le_exp.mpr (by linarith)
+      _ = N := Real.exp_log hN
+  have h6 : (3 * (L : ℝ)) ^ t ≤ (N : ℝ) * (1 / X) := by
+    rw [mul_one_div, le_div_iff₀ hX]
+    exact h5
   linarith
 
 end RNS.BrunSieveFacts
