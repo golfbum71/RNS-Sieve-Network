@@ -19,9 +19,9 @@ node:
 
     $$\#\{\,n < N : n + t \text{ prime for all } t \in T\,\} \ \sim \ \mathfrak{S}(T)\, \frac{N}{(\log N)^k}$$
 
-    The Lean statement is written for every pattern, as Hardy and Littlewood's formula is; only admissible patterns are meant. For an inadmissible pattern such as $\{0, 2, 4\}$ the prediction is $0$ while the count stays at $1$, so the statement is false there.
-
     where $\mathfrak{S}(T)$ is the product of the wheel correction factors of `SingularSeries`, and $\sim$ means the ratio tends to $1$.
+
+    The Lean statement is written for every pattern, as Hardy and Littlewood's formula is; only admissible patterns are meant. For an inadmissible pattern such as $\{0, 2, 4\}$ the prediction is $0$ while the count stays at $1$, so the statement is false there.
 
 conclusions:
   - id: twin_prime_conjecture_implies_infinite_twin_primes

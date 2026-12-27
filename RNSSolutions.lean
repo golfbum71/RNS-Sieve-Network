@@ -119,3 +119,4 @@ import RNSSolutions.ErdosRankin
 import RNSSolutions.BandSmoothCount
 import RNSSolutions.ErdosRankinBound
 import RNSSolutions.DefinitionLinks
+import RNSSolutions.Shared.GrowthFacts
