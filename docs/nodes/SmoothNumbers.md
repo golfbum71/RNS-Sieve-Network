@@ -151,6 +151,10 @@ How this node was found and built, including changes of approach that the final 
 - 2026-11-08: Plan 11 nodes from Ford Ch. 5-9 and other sieve lecture notes
 - 2026-11-08: SmoothNumbers: Rankin's bound, lower bound, recurrence (draft)
 
+## Used by
+
+- [`BandSmoothCount`](BandSmoothCount.md)
+
 ## Files
 
 - Claims: [`Conclusions.lean`](../../RNSNetwork/Nodes/SmoothNumbers/Conclusions.lean)

@@ -17,7 +17,8 @@ import Mathlib.Tactic.FieldSimp
 /-!
 # Proofs for BandSmoothCount
 
-Draft (2026-12-27).
+Built clean by `lake build RNSSolutions` on 2026-12-27; `#print axioms` shows only
+the standard three.
 
 Imports claims only. The step takes Rankin's bound and Mertens' first theorem
 as named hypotheses; the arrows are joined in `RNSSolutions/Assemble.lean`.

@@ -1703,3 +1703,15 @@ The wheel part of the Westzynthius-Erdős-Rankin construction (Ford Section 8.2.
 - Lean: `best_position`, `greedy_sieve`, `survivor_structure`, `cover_leftovers`, `erdos_rankin_cover` (with `covers`, `primes_in`, `mid_smooth`); still planned: `erdos_rankin_bound`
 - Rests on: Mathlib only (related: `BlockingRuns`, `LongGaps`, `SmoothNumbers`, `RandomRotation`)
 - Status: Partly built. Stage 1 proved; `#print axioms` shows only the standard three (GitHub Actions build, 2026-12-26). Stage 2 planned.
+
+### 149. `MertensFirstTauCeti` — Mertens' first theorem, explicit (Tau Ceti)
+Tau Ceti proves Mertens' first theorem with an explicit constant: for every x at least 1, the sum of log p / p over the primes up to x is at most log x + log 4 + 4. The statement is copied here word for word as a named hypothesis.
+- Lean (outside claim): `mertens_first_upper`, word for word from Tau Ceti `Chebyshev.sum_primesLE_log_div_le` at tag main-2026-12-25
+- Rests on: Mathlib only
+- Status: Outside source, proved in Lean in Tau Ceti (no sorry, no axiom by text search); taken as a named hypothesis.
+
+### 150. `BandSmoothCount` — few numbers are built only from mid-sized wheels
+For prime wheels each at most z and at least 2e^t (with 2t at most log z), the numbers up to Y built only from those wheels number at most Y times e to the (−(t/log z) log Y + the sum of 1/p + t e^t (1 + (log 4 + 4)/log z) + e^(2t) times the sum of 1/p²). Rankin's trick at the exponent 1 − t/log z, made explicit: on each wheel the factor 1/(1 − p^(t/log z − 1)) is at most e to the (1/p + (t/log z) e^t log p/p + e^(2t)/p²), and Mertens' first theorem adds up the middle terms. The count stage 2 of ErdosRankin needs for the numbers built from the middle wheels.
+- Lean: `band_smooth_bound`; joined to the Tau Ceti outside claim as `band_smooth_bound_of_mertens_first`
+- Rests on: `SmoothNumbers`, `MertensFirstTauCeti`
+- Status: Clean. Proved; `#print axioms` shows only the standard three (GitHub Actions build, 2026-12-27).

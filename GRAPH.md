@@ -8,7 +8,7 @@ For each claim the network records what it says, what other claims it rests
 on, and how it is justified. You can read off what any result depends on
 without opening a single proof.
 
-**Where things stand:** 129 of 144 nodes are built, holding 487 claims: 461 proved in Lean, 17 taken from outside sources proved in Lean in other projects and 9 cited from a published paper. They are joined by 241 arrows, each a Lean-checked step. Of the other 15 nodes, drawn dashed or purple, 6 are planned citations of published results; 6 are new work, stated or scoped but not yet proved; 3 are outside sources, proved in Lean in other projects and cited here.
+**Where things stand:** 131 of 146 nodes are built, holding 489 claims: 462 proved in Lean, 18 taken from outside sources proved in Lean in other projects and 9 cited from a published paper. They are joined by 243 arrows, each a Lean-checked step. Of the other 15 nodes, drawn dashed or purple, 6 are planned citations of published results; 6 are new work, stated or scoped but not yet proved; 3 are outside sources, proved in Lean in other projects and cited here.
 
 ## How to read the graph
 
@@ -49,7 +49,7 @@ graph LR
   g3["<b>How survivors spread across the cycle</b><br/>14 built, 0 planned or outside"]
   g4["<b>Gaps between survivors and between primes</b><br/>18 built, 4 planned or outside"]
   g5["<b>Sophie Germain primes</b><br/>5 built, 0 planned or outside"]
-  g6["<b>Survivor shares and analytic inputs</b><br/>14 built, 0 planned or outside"]
+  g6["<b>Survivor shares and analytic inputs</b><br/>16 built, 0 planned or outside"]
   g7["<b>One wheel at a time: squares, characters and the number 24</b><br/>6 built, 0 planned or outside"]
   g8["<b>Sieve methods: Brun, Hooley, Selberg</b><br/>22 built, 5 planned or outside"]
   g9["<b>Primes in the columns of large cycles: level of distribution and Elliott-Halberstam</b><br/>1 built, 3 planned or outside"]
@@ -1488,7 +1488,7 @@ graph LR
 
 ### Survivor shares and analytic inputs
 
-Nodes: [`ShareBounds`](docs/nodes/ShareBounds.md), [`CeilingOvershoot`](docs/nodes/CeilingOvershoot.md), [`MertensThird`](docs/nodes/MertensThird.md), [`PrimeNumberTheorem`](docs/nodes/PrimeNumberTheorem.md), [`ShareAsymptotics`](docs/nodes/ShareAsymptotics.md), [`MertensSecond`](docs/nodes/MertensSecond.md), [`SmoothNumbers`](docs/nodes/SmoothNumbers.md), [`SmallWheelSurvivors`](docs/nodes/SmallWheelSurvivors.md), [`EulerFactorZeros`](docs/nodes/EulerFactorZeros.md), [`OrbitalTrace`](docs/nodes/OrbitalTrace.md), [`VonKochBound`](docs/nodes/VonKochBound.md), [`AlpogeRH`](docs/nodes/AlpogeRH.md), [`PrimeGapCMS`](docs/nodes/PrimeGapCMS.md), [`MertensTauCeti`](docs/nodes/MertensTauCeti.md).
+Nodes: [`ShareBounds`](docs/nodes/ShareBounds.md), [`CeilingOvershoot`](docs/nodes/CeilingOvershoot.md), [`MertensThird`](docs/nodes/MertensThird.md), [`PrimeNumberTheorem`](docs/nodes/PrimeNumberTheorem.md), [`ShareAsymptotics`](docs/nodes/ShareAsymptotics.md), [`MertensSecond`](docs/nodes/MertensSecond.md), [`SmoothNumbers`](docs/nodes/SmoothNumbers.md), [`SmallWheelSurvivors`](docs/nodes/SmallWheelSurvivors.md), [`EulerFactorZeros`](docs/nodes/EulerFactorZeros.md), [`OrbitalTrace`](docs/nodes/OrbitalTrace.md), [`VonKochBound`](docs/nodes/VonKochBound.md), [`AlpogeRH`](docs/nodes/AlpogeRH.md), [`PrimeGapCMS`](docs/nodes/PrimeGapCMS.md), [`MertensTauCeti`](docs/nodes/MertensTauCeti.md), [`MertensFirstTauCeti`](docs/nodes/MertensFirstTauCeti.md), [`BandSmoothCount`](docs/nodes/BandSmoothCount.md).
 
 ```mermaid
 graph LR
@@ -1551,90 +1551,98 @@ graph LR
     c30["mertens_third_limit"]
     c31["mertens_third_uniform"]
   end
-  subgraph s15["5. SurvivorCount (in Foundations)"]
-    c32["general_survivor_count"]
-    c33["twin_survivor_count"]
+  subgraph s15["<b>149. MertensFirstTauCeti — Mertens' first theorem, explicit (Tau Ceti)</b>"]
+    c32["mertens_first_upper"]
   end
-  subgraph s16["6. SingularSeries (in Patterns, admissibility and the Hardy-Littlewood constants)"]
-    c34["local_density_factorization"]
-    c35["factor_multipliable"]
+  subgraph s16["<b>150. BandSmoothCount — few numbers are built only from mid-sized wheels</b>"]
+    c33["band_smooth_bound"]
   end
-  subgraph s17["27. TwinShare (in Patterns, admissibility and the Hardy-Littlewood constants)"]
-    c36["twin_share_eq_prod"]
-    c37["twin_share_split"]
+  subgraph s17["5. SurvivorCount (in Foundations)"]
+    c34["general_survivor_count"]
+    c35["twin_survivor_count"]
   end
-  subgraph s18["32. BirdseySchay (in Patterns, admissibility and the Hardy-Littlewood constants)"]
-    c38["corrected_share_limit"]
-    c39["next_prime_ratio"]
-    c40["twin_count_at_squares"]
+  subgraph s18["6. SingularSeries (in Patterns, admissibility and the Hardy-Littlewood constants)"]
+    c36["local_density_factorization"]
+    c37["factor_multipliable"]
   end
-  subgraph s19["62. BrunPureSieve (in Sieve methods)"]
-    c41["legendre_exact"]
+  subgraph s19["27. TwinShare (in Patterns, admissibility and the Hardy-Littlewood constants)"]
+    c38["twin_share_eq_prod"]
+    c39["twin_share_split"]
   end
-  subgraph s20["69. BrunAnalytic (in Sieve methods)"]
-    c42["twin_product_bound"]
-    c43["twin_prime_count_bound"]
+  subgraph s20["32. BirdseySchay (in Patterns, admissibility and the Hardy-Littlewood constants)"]
+    c40["corrected_share_limit"]
+    c41["next_prime_ratio"]
+    c42["twin_count_at_squares"]
   end
-  subgraph s21["72. PolyaCutoff (in Patterns, admissibility and the Hardy-Littlewood constants)"]
-    c44["polya_cutoff_share"]
+  subgraph s21["62. BrunPureSieve (in Sieve methods)"]
+    c43["legendre_exact"]
   end
-  subgraph s22["74. BrunHooley (in Sieve methods)"]
+  subgraph s22["69. BrunAnalytic (in Sieve methods)"]
+    c44["twin_product_bound"]
+    c45["twin_prime_count_bound"]
+  end
+  subgraph s23["72. PolyaCutoff (in Patterns, admissibility and the Hardy-Littlewood constants)"]
+    c46["polya_cutoff_share"]
+  end
+  subgraph s24["74. BrunHooley (in Sieve methods)"]
     p1["<i>proved in Lean</i>"]
   end
-  subgraph s23["87. SelbergTwinRails (in Sieve methods)"]
+  subgraph s25["87. SelbergTwinRails (in Sieve methods)"]
     p2["<i>proved in Lean</i>"]
   end
-  subgraph s24["79. BrunSharp (in Sieve methods)"]
-    c45["twin_count_loglog"]
+  subgraph s26["79. BrunSharp (in Sieve methods)"]
+    c47["twin_count_loglog"]
   end
-  subgraph s25["88. ParityBarrier (in Sieve methods)"]
+  subgraph s27["88. ParityBarrier (in Sieve methods)"]
     p3["<i>planned: new, not yet proved</i>"]
   end
-  subgraph s26["92. ErdosSmallGaps (in Gaps between survivors and between primes)"]
-    c46["erdos_small_gaps"]
+  subgraph s28["92. ErdosSmallGaps (in Gaps between survivors and between primes)"]
+    c48["erdos_small_gaps"]
   end
-  subgraph s27["133. BrocardPhases (in Gaps between survivors and between primes)"]
-    c47["large_gap_windows"]
+  subgraph s29["133. BrocardPhases (in Gaps between survivors and between primes)"]
+    c49["large_gap_windows"]
   end
-  c32 ==> c1
-  c33 ==> c2
-  c32 ==> c2
+  c34 ==> c1
+  c35 ==> c2
+  c34 ==> c2
   c3 ==> c5
   c4 ==> c5
   c6 ==> c7
   c5 ==> c8
   c7 ==> c8
-  c32 ==> c9
+  c34 ==> c9
   c5 ==> c9
-  c32 ==> c10
-  c36 ==> c10
-  c37 ==> c10
+  c34 ==> c10
+  c38 ==> c10
+  c39 ==> c10
   c5 ==> c10
-  c32 ==> c12
-  c36 ==> c12
-  c37 ==> c12
+  c34 ==> c12
+  c38 ==> c12
+  c39 ==> c12
   c5 ==> c12
-  c34 ==> c13
-  c35 ==> c13
+  c36 ==> c13
+  c37 ==> c13
   c5 ==> c13
-  c9 ==> c38
-  c12 ==> c38
-  c7 ==> c39
-  c7 ==> c40
+  c9 ==> c40
+  c12 ==> c40
+  c7 ==> c41
+  c7 ==> c42
   c14 ==> c15
-  c2 ==> c42
-  c15 ==> c43
-  c13 ==> c44
-  s6 -.-> s22
-  s5 -.-> s23
+  c2 ==> c44
   c15 ==> c45
-  s3 -.-> s25
-  c7 ==> c46
-  c41 ==> c19
+  c13 ==> c46
+  s6 -.-> s24
+  s5 -.-> s25
+  c15 ==> c47
+  s3 -.-> s27
+  c7 ==> c48
+  c43 ==> c19
   c19 ==> c20
   c5 ==> c20
-  c29 ==> c47
-  c28 ==> c47
+  c29 ==> c49
+  c28 ==> c49
+  c16 ==> c33
+  c32 ==> c33
   classDef verified fill:#dafbe1,stroke:#1a7f37,color:#1f2328;
   classDef conditional_built fill:#dafbe1,stroke:#9a6700,color:#1f2328,stroke-width:2px;
   classDef cited_built fill:#ddf4ff,stroke:#0969da,color:#1f2328;
@@ -1646,19 +1654,19 @@ graph LR
   classDef external fill:#fbefff,stroke:#8250df,color:#1f2328;
   classDef openconj fill:#fff8c5,stroke:#9a6700,color:#1f2328;
   classDef stub fill:#f6f8fa,stroke:#d0d7de,color:#57606a;
-  class c1,c2,c4,c5,c7,c8,c9,c10,c11,c12,c13,c15,c16,c17,c18,c19,c20,c21,c22,c23,c24,c25,c27,c32,c33,c34,c35,c36,c37,c38,c39,c41,c42,c43,c44,c45,c46,c47 verified;
-  class c40 conditional_built;
+  class c1,c2,c4,c5,c7,c8,c9,c10,c11,c12,c13,c15,c16,c17,c18,c19,c20,c21,c22,c23,c24,c25,c27,c33,c34,c35,c36,c37,c38,c39,c40,c41,c43,c44,c45,c46,c47,c48,c49 verified;
+  class c42 conditional_built;
   class c26,c29 cited_built;
-  class c3,c6,c14,c28,c30,c31 external;
+  class c3,c6,c14,c28,c30,c31,c32 external;
   class p1,p2,p3 stub;
-  click c32 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/SurvivorCount.md#general_survivor_count" _blank
-  click c33 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/SurvivorCount.md#twin_survivor_count" _blank
-  click c34 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/SingularSeries.md#local_density_factorization" _blank
-  click c35 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/SingularSeries.md#factor_multipliable" _blank
+  click c34 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/SurvivorCount.md#general_survivor_count" _blank
+  click c35 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/SurvivorCount.md#twin_survivor_count" _blank
+  click c36 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/SingularSeries.md#local_density_factorization" _blank
+  click c37 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/SingularSeries.md#factor_multipliable" _blank
   click c1 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/ShareBounds.md#survivor_share_le_inv_log" _blank
   click c2 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/ShareBounds.md#twin_share_le_two_inv_log_sq" _blank
-  click c36 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/TwinShare.md#twin_share_eq_prod" _blank
-  click c37 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/TwinShare.md#twin_share_split" _blank
+  click c38 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/TwinShare.md#twin_share_eq_prod" _blank
+  click c39 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/TwinShare.md#twin_share_split" _blank
   click c3 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/MertensThird.md#mertens_third_remainder" _blank
   click c4 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/MertensThird.md#product_identity" _blank
   click c5 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/MertensThird.md#mertens_third" _blank
@@ -1670,23 +1678,23 @@ graph LR
   click c11 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/ShareAsymptotics.md#odd_twin_product_eq_classical" _blank
   click c12 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/ShareAsymptotics.md#twin_share_asymptotic_classical" _blank
   click c13 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/ShareAsymptotics.md#pattern_share_asymptotic" _blank
-  click c38 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/BirdseySchay.md#corrected_share_limit" _blank
-  click c39 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/BirdseySchay.md#next_prime_ratio" _blank
-  click c40 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/BirdseySchay.md#twin_count_at_squares" _blank
-  click c41 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/BrunPureSieve.md#legendre_exact" _blank
+  click c40 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/BirdseySchay.md#corrected_share_limit" _blank
+  click c41 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/BirdseySchay.md#next_prime_ratio" _blank
+  click c42 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/BirdseySchay.md#twin_count_at_squares" _blank
+  click c43 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/BrunPureSieve.md#legendre_exact" _blank
   click c14 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/MertensSecond.md#mertens_second_remainder" _blank
   click c15 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/MertensSecond.md#prime_reciprocal_upper" _blank
-  click c42 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/BrunAnalytic.md#twin_product_bound" _blank
-  click c43 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/BrunAnalytic.md#twin_prime_count_bound" _blank
-  click c44 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/PolyaCutoff.md#polya_cutoff_share" _blank
+  click c44 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/BrunAnalytic.md#twin_product_bound" _blank
+  click c45 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/BrunAnalytic.md#twin_prime_count_bound" _blank
+  click c46 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/PolyaCutoff.md#polya_cutoff_share" _blank
   click p1 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/BrunHooley.md" _blank
   click p2 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/SelbergTwinRails.md" _blank
-  click c45 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/BrunSharp.md#twin_count_loglog" _blank
+  click c47 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/BrunSharp.md#twin_count_loglog" _blank
   click p3 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/ParityBarrier.md" _blank
   click c16 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/SmoothNumbers.md#rankin_upper" _blank
   click c17 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/SmoothNumbers.md#smooth_count_lower" _blank
   click c18 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/SmoothNumbers.md#smooth_buchstab" _blank
-  click c46 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/ErdosSmallGaps.md#erdos_small_gaps" _blank
+  click c48 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/ErdosSmallGaps.md#erdos_small_gaps" _blank
   click c19 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/SmallWheelSurvivors.md#legendre_error" _blank
   click c20 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/SmallWheelSurvivors.md#small_wheel_survivors" _blank
   click c21 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/EulerFactorZeros.md#euler_factor_zeros" _blank
@@ -1698,9 +1706,11 @@ graph LR
   click c27 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/VonKochBound.md#error_exceeds_window" _blank
   click c28 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/AlpogeRH.md#riemann_hypothesis" _blank
   click c29 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/PrimeGapCMS.md#cms_prime_gap" _blank
-  click c47 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/BrocardPhases.md#large_gap_windows" _blank
+  click c49 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/BrocardPhases.md#large_gap_windows" _blank
   click c30 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/MertensTauCeti.md#mertens_third_limit" _blank
   click c31 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/MertensTauCeti.md#mertens_third_uniform" _blank
+  click c32 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/MertensFirstTauCeti.md#mertens_first_upper" _blank
+  click c33 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/BandSmoothCount.md#band_smooth_bound" _blank
 ```
 
 ### One wheel at a time: squares, characters and the number 24
@@ -2717,7 +2727,6 @@ The results nothing else builds on, each with everything beneath it.
 - [`PolynomialPatterns.landau_of_bateman_horn`](docs/nodes/PolynomialPatterns.md#landau_of_bateman_horn) — proved in Lean, assuming open conjecture(s)
   - `sq_add_one_constant_converges` — open conjecture, taken as a hypothesis
   - `bateman_horn_sq_add_one` — open conjecture, taken as a hypothesis
-- [`SmoothNumbers.rankin_upper`](docs/nodes/SmoothNumbers.md#rankin_upper) — proved in Lean
 - [`SmoothNumbers.smooth_count_lower`](docs/nodes/SmoothNumbers.md#smooth_count_lower) — proved in Lean
 - [`SmoothNumbers.smooth_buchstab`](docs/nodes/SmoothNumbers.md#smooth_buchstab) — proved in Lean
 - [`RandomRotation.rotation_is_shift`](docs/nodes/RandomRotation.md#rotation_is_shift) — proved in Lean
@@ -3002,6 +3011,9 @@ The results nothing else builds on, each with everything beneath it.
 - [`ErdosRankin.survivor_structure`](docs/nodes/ErdosRankin.md#survivor_structure) — proved in Lean
 - [`ErdosRankin.cover_leftovers`](docs/nodes/ErdosRankin.md#cover_leftovers) — proved in Lean
 - [`ErdosRankin.erdos_rankin_cover`](docs/nodes/ErdosRankin.md#erdos_rankin_cover) — proved in Lean
+- [`BandSmoothCount.band_smooth_bound`](docs/nodes/BandSmoothCount.md#band_smooth_bound) — proved in Lean
+  - [`SmoothNumbers.rankin_upper`](docs/nodes/SmoothNumbers.md#rankin_upper) — proved in Lean
+  - [`MertensFirstTauCeti.mertens_first_upper`](docs/nodes/MertensFirstTauCeti.md#mertens_first_upper) — outside source, proved in Lean in another project
 
 ## What the network takes on trust
 
@@ -3050,6 +3062,7 @@ exactly the following, each recorded as such rather than claimed:
 - [`BrunSieveTauCeti`](docs/nodes/BrunSieveTauCeti.md) — [Tau Ceti, SelbergSieve/Combinatorial.lean (Brun's coefficients and brackets)](https://github.com/TauCetiProject/TauCeti/blob/main-2026-12-25/TauCeti/NumberTheory/SelbergSieve/Combinatorial.lean)
 - [`BrunTitchmarshTauCeti`](docs/nodes/BrunTitchmarshTauCeti.md) — [Tau Ceti, SelbergSieve/BrunTitchmarsh.lean (exists_primeCountAP_le_mul_div_totient_mul_log)](https://github.com/TauCetiProject/TauCeti/blob/main-2026-12-25/TauCeti/NumberTheory/SelbergSieve/BrunTitchmarsh.lean)
 - [`MertensTauCeti`](docs/nodes/MertensTauCeti.md) — [Tau Ceti, Mertens/Basic.lean (Mertens' theorems)](https://github.com/TauCetiProject/TauCeti/blob/main-2026-12-25/TauCeti/NumberTheory/Mertens/Basic.lean)
+- [`MertensFirstTauCeti`](docs/nodes/MertensFirstTauCeti.md) — [Tau Ceti, Chebyshev/Mertens/Basic.lean (Mertens' first theorem)](https://github.com/TauCetiProject/TauCeti/blob/main-2026-12-25/TauCeti/NumberTheory/Chebyshev/Mertens/Basic.lean)
 
 **Planned nodes will add:** `elliott_halberstam`, `lonely_runner_conjecture`
 
@@ -3539,6 +3552,12 @@ Nodes that apply the RNS to published work: proven results, cited theorems, or s
 - [`ErdosRankin`](docs/nodes/ErdosRankin.md)
   - [K. Ford, Sieve Methods Lecture Notes, Spring 2023](https://mail.ford126.web.illinois.edu/sieve2023.pdf) — Section 8.2.1, the Westzynthius-Erdős-Rankin argument (the residue choices and the counting used here)
   - [P. Erdős, On the difference of consecutive primes, Quart. J. Math. 6 (1935)](https://old.renyi.hu/~p_erdos/1935-07.pdf) — the original construction
+- [`MertensFirstTauCeti`](docs/nodes/MertensFirstTauCeti.md)
+  - [Tau Ceti, Chebyshev/Mertens/Basic.lean (Mertens' first theorem)](https://github.com/TauCetiProject/TauCeti/blob/main-2026-12-25/TauCeti/NumberTheory/Chebyshev/Mertens/Basic.lean) — the Lean proof
+  - [Mertens' theorems (Wikipedia)](https://en.wikipedia.org/wiki/Mertens%27_theorems) — the classical statement
+- [`BandSmoothCount`](docs/nodes/BandSmoothCount.md)
+  - [A. Hildebrand and G. Tenenbaum, Integers without large prime factors, J. Théor. Nombres Bordeaux 5 (1993)](https://doi.org/10.5802/jtnb.101) — Rankin's method, equation (1.3) and the surrounding discussion
+  - [K. Ford, Sieve Methods Lecture Notes, Spring 2023](https://mail.ford126.web.illinois.edu/sieve2023.pdf) — Section 8.2.1 uses this kind of count for the numbers built from the middle wheels
 
 ## Node index
 
@@ -3688,3 +3707,5 @@ Nodes that apply the RNS to published work: proven results, cited theorems, or s
 | 146 | [`BrunTitchmarshTauCeti`](docs/nodes/BrunTitchmarshTauCeti.md) | Brun-Titchmarsh in progressions (Tau Ceti) | outside source: proved in Lean in another project |
 | 147 | [`MertensTauCeti`](docs/nodes/MertensTauCeti.md) | Mertens' third theorem, uniform (Tau Ceti) | outside source: proved in Lean in another project |
 | 148 | [`ErdosRankin`](docs/nodes/ErdosRankin.md) | blocking a long run with one position per wheel (Erdős-Rankin, stage 1) | proved in Lean |
+| 149 | [`MertensFirstTauCeti`](docs/nodes/MertensFirstTauCeti.md) | Mertens' first theorem, explicit (Tau Ceti) | outside source: proved in Lean in another project |
+| 150 | [`BandSmoothCount`](docs/nodes/BandSmoothCount.md) | few numbers are built only from mid-sized wheels | proved in Lean |
