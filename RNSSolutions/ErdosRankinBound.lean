@@ -551,7 +551,7 @@ theorem erdos_rankin_bound_step (hcov : erdos_rankin_cover) (hband : band_smooth
       have h1 : t * U ≤ t / Real.log z * Real.log y := by
         rw [← e1]; exact mul_le_mul_of_nonneg_left hlogy (div_nonneg ht0.le hlz.le)
       -- third term ≤ t U / 2 + 1
-      have hC : Real.log 4 + 4 ≤ 6 := by
+      have hC : Real.log 4 + 4 ≤ 7 := by
         have := Real.log_le_sub_one_of_pos (show (0 : ℝ) < 4 by norm_num); linarith
       have h3 : t * Real.exp t * (1 + (Real.log 4 + 4) / Real.log z) ≤ t * U / 2 + 1 := by
         rw [hetU, hlogz]
@@ -560,10 +560,10 @@ theorem erdos_rankin_bound_step (hcov : erdos_rankin_cover) (hband : band_smooth
         have e3 : t * (U / 2) * (1 + (Real.log 4 + 4) / (L1 / U))
             = t * U / 2 + t * U ^ 2 * (Real.log 4 + 4) / (2 * L1) := by field_simp; try ring
         rw [e3]
-        have h31 : t * U ^ 2 * (Real.log 4 + 4) ≤ U * U ^ 2 * 6 := by
+        have h31 : t * U ^ 2 * (Real.log 4 + 4) ≤ U * U ^ 2 * 7 := by
           have h := mul_le_mul_of_nonneg_right htU (pow_nonneg hU0.le 2)
           exact mul_le_mul h hC hC0 (mul_nonneg hU0.le (pow_nonneg hU0.le 2))
-        have h32 : U * U ^ 2 * 6 ≤ 2 * L1 := by
+        have h32 : U * U ^ 2 * 7 ≤ 2 * L1 := by
           have : U ^ 3 ≤ (10 * L2) ^ 3 := pow_le_pow_left₀ hU0.le hUle 3
           have e : U * U ^ 2 = U ^ 3 := by ring
           nlinarith
@@ -610,7 +610,7 @@ theorem erdos_rankin_bound_step (hcov : erdos_rankin_cover) (hband : band_smooth
   have hfit : ((primes_in x y).card : ℝ) * ∏ p ∈ primes_in w zN, (1 - 1 / (p : ℝ))
       + (mid_smooth w zN x y).card ≤ (primes_in (x / 4) x).card := by
     have h : 26 / 100 * (x : ℝ) / L1 + 1 / 100 * x / L1 ≤ 65 / 100 * x / L1 := by
-      rw [div_add_div_same]
+      rw [← add_div]
       exact div_le_div_of_nonneg_right (by linarith) hL1pos.le
     linarith
   obtain ⟨b, hb⟩ := hcov w zN x y hwz hzx4 h4y hfit
