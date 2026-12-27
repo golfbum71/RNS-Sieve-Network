@@ -34,10 +34,12 @@ namespace RNS.HardyLittlewood
 claimed): the actual count of prime patterns below the bound is
 asymptotically equivalent to the predicted main term.
 
-It is meant only for admissible patterns. The definition is written for every
-pattern, and it is false for the others: for {0, 2, 4} the predicted term is 0
-(the wheel 3 has no free position), while the count is 1 from N = 4 on (the
-start 3). -/
+It is meant only for admissible patterns, though the definition is written for
+every pattern. For a pattern that is not admissible the predicted term is 0
+(some wheel has no free position). The statement is then false when the
+pattern still has a prime start: for {0, 2, 4} the count is 1 from N = 4 on
+(the start 3). It holds trivially, as 0 against 0, when there is none, as for
+{0, 1, 2}. -/
 def hardy_littlewood_conjecture (T : Finset Nat) : Prop :=
   Asymptotics.IsEquivalent Filter.atTop
     (fun N => (actual_tuple_count T N : Real))
