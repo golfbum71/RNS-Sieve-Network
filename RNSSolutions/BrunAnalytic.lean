@@ -58,7 +58,7 @@ open RNS.SurvivorCount RNS.ShareBounds RNS.MertensSecond RNS.BrunSieveFacts
 
 /-- **Routine.** The share of twin survivors for the wheels below L equals the product of 1 minus
 the twin share of each wheel. -/
-theorem twin_share_eq_twin_g (L : ℕ) (hsc : twin_survivor_count) :
+theorem twin_share_eq_prod_one_sub_twin_g (L : ℕ) (hsc : twin_survivor_count) :
     ((wheel_survivors L).card : ℝ) / (primorial_modulus L : ℝ)
       = ∏ p ∈ active_primes L, (1 - twin_g p) := by
   -- TwinCount: the twin survivors are the product of (p − twin roots) over the wheels.
@@ -87,7 +87,7 @@ theorem twin_product_bound_step (hsc : twin_survivor_count)
     (hsb : twin_share_le_two_inv_log_sq) : twin_product_bound := by
   intro L hL
   -- Rewrite as the twin share and apply the bound.
-  rw [← twin_share_eq_twin_g L hsc]
+  rw [← twin_share_eq_prod_one_sub_twin_g L hsc]
   exact hsb L hL
 
 /-! ### Powers of u as exponentials -/

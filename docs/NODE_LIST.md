@@ -836,7 +836,7 @@ logarithm of the logarithm plus a constant.
 - Lean: `mertens_second_remainder` (outside), `prime_reciprocal_upper` (step)
 - Status: the step is clean (standard three axioms); the outside claim is cited, not rebuilt.
 
-### 69. `BrunAnalytic` — how few twin primes there are (Brun stage 5)
+### 69. `BrunAnalytic` — how few twin primes there are
 For the wheels below L, the product of one minus each twin share is the twin
 share of the cycle, so `ShareBounds` bounds it by twice one over the
 logarithm of L, squared. Then the choice: with u the eighth root of the
@@ -858,22 +858,23 @@ reciprocals of the twin primes converge.
   Actions build, 2026-11-06).
 
 ### 70. `BrunTheorem` — the reciprocals of the twin primes have a finite sum
-Brun's theorem. Cut the positions into stretches from one power of 2 to the
-next. In the stretch from 2ᵏ to 2ᵏ⁺¹ each twin pair adds at most 2 / 2ᵏ, and
-the twin pairs there are among those up to 2ᵏ⁺¹. So a stretch adds at most
-4, and, once 2ᵏ⁺¹ passes the starting point of `BrunAnalytic`'s bound, at
-most a constant over k to the three halves. Those amounts have a finite
-total, so the sum converges.
+Brun's theorem. `BrunAnalytic` bounds the twin pairs up to N by a constant
+times N over (log N) to the three halves, so `PatternReciprocals`' general
+fact, with the power 3/2, makes the sum of 1/p over the smaller twins finite;
+each term 1/p + 1/(p + 2) is at most 2/p.
 - Prior work: Brun (1919).
 - Lean: `twin_reciprocal`, `brun_theorem` (step)
-- Rests on: `BrunAnalytic.twin_prime_count_bound`. The whole chain, from the
+- Rests on: `PatternReciprocals.summable_of_count_bound_rpow` and
+  `BrunAnalytic.twin_prime_count_bound`. The whole chain, from the
   wheels to the sum, is joined in `RNSSolutions/Assemble.lean` as
   `brun_theorem_of_mertens_second`: its one hypothesis is the outside claim
   `MertensSecond.mertens_second_remainder` (PNT+).
 - The chain: `BrunPureSieve` (truncated inclusion–exclusion, twin pattern) →
   `BrunTwinCount` (twin multiples, one cycle at a time) → `BrunTruncation`
   (error of stopping early) → `BrunTwinBound` (the bound with every error
-  term) → `BrunAnalytic` (the choice of wheels and stopping point) → here.
+  term) → `BrunAnalytic` (the choice of wheels and stopping point) → here,
+  with `PatternReciprocals` (a count bound with a log power above 1 makes the
+  reciprocals summable) as the second arrow in.
 - Status: Clean. Proved; `#print axioms` shows only the standard three (GitHub
   Actions build, 2026-11-06).
 

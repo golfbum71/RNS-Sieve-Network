@@ -43,7 +43,7 @@ def brun_theorem : Prop := Summable twin_reciprocal
 
 ## Explanation
 
-Adding one over p and one over p plus 2 for every twin prime pair gives a finite total. Proved stretch by stretch between powers of 2, each stretch adding at most a constant over k to the three halves once it is past the starting point of BrunAnalytic's bound.
+Adding one over p and one over p plus 2 for every twin prime pair gives a finite total.
 
 **What it adds:** Turns BrunAnalytic's bound on the number of twin primes into Brun's theorem.
 
