@@ -42,7 +42,7 @@ conclusions:
   math: |
     $$\sum_{\substack{p,\ 2p+1 \\ \text{both prime}}} \frac1p < \infty$$
   imports:
-  - PatternReciprocals.v1.summable_of_count_bound
+  - PatternReciprocals.v1.summable_of_count_bound_rpow
   - GermainReciprocals.v1.germain_count_le
   imports_status: identified
   justifications:

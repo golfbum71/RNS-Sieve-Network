@@ -16,7 +16,7 @@ Built clean on GitHub (standard axioms only, 2026-11-15).
 Imports claims only. `germain_count_le` is a step from
 `PatternUpperBound.pattern_count_le` and `BadWheels.blocked_le_card` /
 `blocked_eq_card_iff`; `germain_reciprocal_summable` a step from it and
-`PatternReciprocals.summable_of_count_bound`.
+`PatternReciprocals.summable_of_count_bound_rpow` (with the power 2).
 
 The bad factor of the two forms `n` and `2n + 1` is 1: a wheel larger than 2
 dividing the bad product would block fewer than two positions
@@ -145,12 +145,14 @@ theorem germain_count_le_step (h_count : pattern_count_le) (h_le : blocked_le_ca
   rw [germain_count_eq]
   exact h
 
-/-- The claim `germain_reciprocal_summable`, from `PatternReciprocals.summable_of_count_bound` and
-the count above. -/
+/-- The claim `germain_reciprocal_summable`, from `PatternReciprocals.summable_of_count_bound_rpow`
+(with the power 2) and the count above. -/
 theorem germain_reciprocal_summable_step
-    (h_sum : RNS.PatternReciprocals.summable_of_count_bound) (h_c : germain_count_le) :
-    germain_reciprocal_summable :=
-  h_sum germain h_c
+    (h_sum : RNS.PatternReciprocals.summable_of_count_bound_rpow) (h_c : germain_count_le) :
+    germain_reciprocal_summable := by
+  -- The general fact with the power 2, which is the square in the count bound.
+  obtain ⟨C, N₀, hC⟩ := h_c
+  exact h_sum germain 2 one_lt_two ⟨C, N₀, fun N hN => by rw [Real.rpow_two]; exact hC N hN⟩
 
 end RNS.GermainReciprocals
 

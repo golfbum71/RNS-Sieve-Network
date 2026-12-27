@@ -23,7 +23,7 @@ Imports claims only. `summable_of_count_bound_rpow` is proved outright (Mathlib
 only), by the stretch argument: the sum up to `2ᴷ` is the sum of the stretches
 from `2ᵏ` to `2ᵏ⁺¹`; a stretch adds at most one over `2ᵏ` per position in it, so
 at most 2 always, and at most a constant over `(k + 1)^α` once `2ᵏ⁺¹` passes the
-start of the count bound. `summable_of_count_bound` is its case `α = 2`.
+start of the count bound. The patterns use it with `α = 2`.
 
 `pattern_count_bound` is a step from `GapPairs.gap_pair_bound_totient`: take two
 offsets, the smaller and a larger one; a position fitting the pattern, moved up
@@ -249,13 +249,6 @@ theorem summable_of_count_bound_rpow_holds : summable_of_count_bound_rpow := by
     -- and that is at most the total of g.
     _ ≤ ∑' k, g k := hg.sum_le_tsum _ (fun k _ => hg0 k)
 
-/-- The claim `summable_of_count_bound`: the case `α = 2` of `summable_of_count_bound_rpow`. -/
-theorem summable_of_count_bound_holds : summable_of_count_bound := by
-  rintro P ⟨C, N₀, hC⟩
-  refine summable_of_count_bound_rpow_holds P 2 one_lt_two ⟨C, N₀, fun N hN => ?_⟩
-  rw [Real.rpow_two]
-  exact hC N hN
-
 /-- **Step.**
 
 A position fitting the pattern, moved up by the smaller offset `u`, is the
@@ -344,14 +337,15 @@ theorem pattern_count_bound_step (h_gap : RNS.GapPairs.gap_pair_bound_totient) :
     _ = 2 * A * N / Real.log N ^ 2 := by ring
 
 /-- The claim `pattern_reciprocal_summable`, from the two claims above. -/
-theorem pattern_reciprocal_summable_step (h_sum : summable_of_count_bound)
+theorem pattern_reciprocal_summable_step (h_sum : summable_of_count_bound_rpow)
     (h_count : pattern_count_bound) : pattern_reciprocal_summable := by
   intro H hH
-  exact h_sum (fits H) (h_count H hH)
+  -- The general fact with the power 2, which is the square in the count bound.
+  obtain ⟨C, N₀, hC⟩ := h_count H hH
+  exact h_sum (fits H) 2 one_lt_two ⟨C, N₀, fun N hN => by rw [Real.rpow_two]; exact hC N hN⟩
 
 end RNS.PatternReciprocals
 
 #print axioms RNS.PatternReciprocals.summable_of_count_bound_rpow_holds
-#print axioms RNS.PatternReciprocals.summable_of_count_bound_holds
 #print axioms RNS.PatternReciprocals.pattern_count_bound_step
 #print axioms RNS.PatternReciprocals.pattern_reciprocal_summable_step

@@ -65,18 +65,6 @@ def summable_of_count_bound_rpow : Prop :=
       (position_count P N : ℝ) ≤ C * N / Real.log N ^ α) →
     Summable (reciprocal_of P)
 
-/-- In plain words: If, from some point on, the positions up to N with some property number at most
-a constant times N divided by (log N)², then adding up 1 over each such position gives a finite
-total.
-
-**The general fact.** If, from some start on, the positions with `P` up to
-`N` number at most a constant times `N` over log² N, then the reciprocals of
-the positions with `P` add up to a finite total. -/
-def summable_of_count_bound : Prop :=
-  ∀ P : ℕ → Prop, (∃ C N₀ : ℝ, ∀ N : ℕ, N₀ ≤ (N : ℝ) →
-      (position_count P N : ℝ) ≤ C * N / Real.log N ^ 2) →
-    Summable (reciprocal_of P)
-
 /-- In plain words: For any pattern of two or more offsets, the positions up to N where the whole
 pattern is prime number at most a constant (depending on the pattern) times N divided by (log
 N)², from some point on.

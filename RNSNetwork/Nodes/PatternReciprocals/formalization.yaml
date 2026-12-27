@@ -38,27 +38,6 @@ conclusions:
     declaration: RNS.PatternReciprocals.summable_of_count_bound_rpow_holds
     note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-27). Recorded as noncompliant only because no Comparator receipt exists yet."
   designated: lean-proof
-- id: summable_of_count_bound
-  declaration: RNS.PatternReciprocals.summable_of_count_bound
-  summary: "If, from some start on, the positions with a property up to N number at most a constant times N / log^2 N, then the reciprocals of those positions add up to a finite total."
-  plain: "If, from some point on, the positions up to N with some property number at most a constant times N divided by (log N)², then adding up 1 over each such position gives a finite total."
-  math: |
-    Suppose there are constants $C$ and $N_0$ with, for all $N \ge N_0$,
-
-    $$\#\{\,1 \le n \le N : P(n)\,\} \le \frac{C\,N}{(\log N)^2}$$
-
-    Then
-
-    $$\sum_{\substack{n \ge 1 \\ P(n)}} \frac1n < \infty$$
-  imports: []
-  imports_status: none
-  justifications:
-  - id: lean-proof
-    kind: lean-noncompliant
-    solution: RNSSolutions/PatternReciprocals.lean
-    declaration: RNS.PatternReciprocals.summable_of_count_bound_holds
-    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-15). Recorded as noncompliant only because no Comparator receipt exists yet."
-  designated: lean-proof
 - id: pattern_count_bound
   declaration: RNS.PatternReciprocals.pattern_count_bound
   summary: "For every pattern of two or more offsets, the positions up to N fitting it number at most a constant (depending on the pattern) times N / log^2 N from some start on."
@@ -86,7 +65,7 @@ conclusions:
 
     $$\sum_{\substack{n \ge 1 \\ n+t \text{ prime for all } t \in T}} \frac1n < \infty$$
   imports:
-  - PatternReciprocals.v1.summable_of_count_bound
+  - PatternReciprocals.v1.summable_of_count_bound_rpow
   - PatternReciprocals.v1.pattern_count_bound
   imports_status: identified
   justifications:

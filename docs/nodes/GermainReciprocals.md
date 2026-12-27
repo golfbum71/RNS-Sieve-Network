@@ -74,7 +74,7 @@ def germain_reciprocal_summable : Prop :=
 - `reciprocal_of` ([`PatternReciprocals`](PatternReciprocals.md)) — One over the position when it has the property `P`, and zero otherwise (also zero at position 0).
 - `germain` (this node) — The Sophie Germain condition at a position: the position and twice it plus one are both prime.
 
-**Rests on:** [`PatternReciprocals.summable_of_count_bound`](PatternReciprocals.md#summable_of_count_bound), [`GermainReciprocals.germain_count_le`](GermainReciprocals.md#germain_count_le)
+**Rests on:** [`PatternReciprocals.summable_of_count_bound_rpow`](PatternReciprocals.md#summable_of_count_bound_rpow), [`GermainReciprocals.germain_count_le`](GermainReciprocals.md#germain_count_le)
 
 **Proof:** `RNS.GermainReciprocals.germain_reciprocal_summable_step` in [`RNSSolutions/GermainReciprocals.lean`](../../RNSSolutions/GermainReciprocals.lean)
 
