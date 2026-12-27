@@ -149,15 +149,8 @@ private theorem truncation_error_le (hes : esymm_power_bound) {L m K : ℕ} {u B
     (hSB : ∑ p ∈ active_primes L, twin_g p ≤ 12 * Real.log u + (2 + 2 * B)) :
     esymm_k (active_primes L) twin_g (2 * m + 1) ≤ 1 / u ^ 12 := by
   have hWp : ∀ q ∈ active_primes L, q.Prime := fun q hq => (Finset.mem_filter.mp hq).2
-  have hS0 : 0 ≤ ∑ p ∈ active_primes L, twin_g p :=
-    Finset.sum_nonneg (fun p hp => (twin_g_bounds p (hWp p hp)).1)
   have ht1R : ((2 * m + 1 : ℕ) : ℝ) = 2 * (m : ℝ) + 1 := by push_cast; ring
-  -- The sets-of-size-k sum is at most S^k / k!,
-  have h1 := hes (active_primes L) twin_g (2 * m + 1)
-    (fun p hp => (twin_g_bounds p (hWp p hp)).1)
-  -- which is at most e^(eS − k),
-  have h2 := pow_div_factorial_le_exp_mul_sub (∑ p ∈ active_primes L, twin_g p) hS0 (2 * m + 1)
-  -- and e ≤ 11/4.
+  -- With e ≤ 11/4, e × (total twin share) is at most 11/4 × (12 log u + 2 + 2B).
   have he : Real.exp 1 ≤ 11 / 4 := (Real.exp_one_lt_d9.trans (by norm_num)).le
   have h3 : Real.exp 1 * ∑ p ∈ active_primes L, twin_g p
       ≤ 11 / 4 * (12 * Real.log u + (2 + 2 * B)) := by
@@ -171,11 +164,10 @@ private theorem truncation_error_le (hes : esymm_power_bound) {L m K : ℕ} {u B
       ≤ -(12 * Real.log u) := by
     rw [ht1R]
     linarith
-  have h5 : Real.exp (Real.exp 1 * ∑ p ∈ active_primes L, twin_g p - ((2 * m + 1 : ℕ) : ℝ))
-      ≤ Real.exp (-(12 * Real.log u)) := Real.exp_le_exp.mpr h4
-  -- so the error is at most 1/u¹².
+  -- so the error is at most e^(−12 log u) = 1/u¹².
+  have h5 := esymm_twin_le_exp_neg hes hWp (2 * m + 1) h4
   rw [exp_neg_twelve_log u hu0] at h5
-  linarith
+  exact h5
 
 /-- **Step (part 3).** The sieve's error term: the twin roots added over the sets of at most
 2m wheels below L come to at most (3L)^(2m), and the polynomial inequality makes that at most
@@ -187,34 +179,15 @@ private theorem twin_roots_sum_le {L m K N : ℕ} {u : ℝ} (hu0 : 0 < u) (hLpos
     (hlogu : Real.log u ≤ u) (hNexp : Real.exp (u ^ 8) = N) :
     ∑ D ∈ (active_primes L).powerset.filter (fun D => D.card ≤ 2 * m),
       ((twin_rho D : ℕ) : ℝ) ≤ (N : ℝ) * (1 / u ^ 12) := by
-  have hu12pos : (0 : ℝ) < u ^ 12 := pow_pos hu0 12
-  have hK0 : (0 : ℝ) ≤ K := Nat.cast_nonneg K
   have hL1 : (1 : ℝ) ≤ L := by
     have : 0 < L := by exact_mod_cast hLpos
     exact_mod_cast this
-  -- The twin roots over the sets of at most 2m wheels come to at most (3L)^(2m).
-  have h4 := twin_rho_bounded_sets_le L (2 * m) hL1
-  -- `(3 L)^t · u¹² ≤ N`
-  have h3L : (0 : ℝ) < 3 * (L : ℝ) := by linarith
-  have hlog3 : Real.log 3 ≤ 2 := by linarith [Real.log_le_sub_one_of_pos (show (0 : ℝ) < 3 by norm_num)]
-  have hlog3L : Real.log (3 * (L : ℝ)) ≤ u ^ 6 + 3 := by
-    rw [Real.log_mul (by norm_num) hLpos.ne']
-    linarith
-  have hlog3L0 : 0 ≤ Real.log (3 * (L : ℝ)) := Real.log_nonneg (by linarith)
-  -- so 2m × log(3L) ≤ (46u + 2K + 2)(u⁶ + 3),
-  have hprod : ((2 * m : ℕ) : ℝ) * Real.log (3 * (L : ℝ)) ≤ (46 * u + (2 * K + 2)) * (u ^ 6 + 3) :=
-    mul_le_mul htle hlog3L hlog3L0 (by linarith)
-  have h5 : (3 * (L : ℝ)) ^ (2 * m) * u ^ 12 ≤ (N : ℝ) := by
-    -- and the polynomial inequality turns that into (3L)^(2m) × u¹² ≤ e^(u⁸) = N.
-    have e1 : (3 * (L : ℝ)) ^ (2 * m) = Real.exp (((2 * m : ℕ) : ℝ) * Real.log (3 * (L : ℝ))) := by
-      rw [← Real.log_pow, Real.exp_log (pow_pos h3L _)]
-    rw [e1, pow_twelve_eq_exp hu0, ← Real.exp_add, ← hNexp]
-    apply Real.exp_le_exp.mpr
-    linarith
-  have h6 : (3 * (L : ℝ)) ^ (2 * m) ≤ (N : ℝ) * (1 / u ^ 12) := by
-    rw [mul_one_div, le_div_iff₀ hu12pos]
-    exact h5
-  linarith
+  have hNpos : (0 : ℝ) < N := by rw [← hNexp]; exact Real.exp_pos _
+  -- log u¹² = 12 log u ≤ 12u and log N = u⁸, so the budget is the polynomial inequality.
+  have hlogX : Real.log (u ^ 12) = 12 * Real.log u := by rw [Real.log_pow]; norm_num
+  have hlogN : Real.log N = u ^ 8 := by rw [← hNexp, Real.log_exp]
+  exact twin_rho_bounded_sets_le_div hL1 hlogL2 htle (pow_pos hu0 12) hNpos
+    (by rw [hlogX, hlogN]; linarith)
 
 /-- **Step (the total twin share, by Mertens).** For the wheels below L, with u⁶ ≤ log L ≤
 u⁶ + 1, the total twin share is at most 12 log u + (2 + 2B), B the constant in Mertens' bound
