@@ -25,7 +25,9 @@ unchanged. A blocked run is shorter than the speed that blocks it
 (`blocked_run_short`), which keeps the sped-up runner off the fence post at the
 time one over the number of runners.
 
-Goddyn and Wong 2006, Theorem 2.1 (sufficiency) and Lemma 3.2, at times that
+Goddyn and Wong 2006, Theorem 2.1 (sufficiency of the blocked-run condition,
+multiplier at least 2; its two-runner and (3, 1, 4) branches are not proved
+here) and Lemma 3.2, at times that
 are fractions. "Never strictly lonely" here means: at every fractional time some
 runner is at most one part of a lap from the start.
 
@@ -61,9 +63,9 @@ fractional time one of them is within one n-th of a lap of the start (Dirichlet'
 def consecutive_covered : Prop :=
   ∀ n : ℕ, 2 ≤ n → never_strictly_lonely n (Finset.Icc (1 : ℤ) ((n : ℤ) - 1))
 
-/-- In plain words: Replacing one speed r by m × r keeps a set never strictly lonely, provided r / p
-is still in the set for every prime p dividing r, and every remainder coprime to r is matched by
-an unchanged speed in the right range.
+/-- In plain words: Replacing one speed r by m × r keeps a set never strictly lonely, provided r / p is
+still in the set for every prime p dividing r, and every remainder coprime to r is matched by a
+speed of the new set in the right range.
 
 **One-step replacement** (Goddyn and Wong, Lemma 3.2). If a speed set is
 never strictly lonely, then so is the set with `r` replaced by `m * r`,
@@ -91,7 +93,7 @@ speeding up r to m × r in the consecutive speeds gives a tight set: n − 1 spe
 1/n, but never strictly lonely.
 
 **A blocked run gives a tight set** (Goddyn and Wong, Theorem 2.1,
-sufficiency). If the numbers from `n - r` to `m * (n - r) - 1` are all blocked by
+sufficiency of the blocked-run condition). If the numbers from `n - r` to `m * (n - r) - 1` are all blocked by
 the wheels of `r`, then the consecutive speeds with `r` sped up to `m * r` are
 `n - 1` distinct speeds, lonely at the time `1 / n`, and never strictly lonely. -/
 def single_acceleration_tight : Prop :=

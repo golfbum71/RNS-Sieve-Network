@@ -12,7 +12,7 @@ node:
   title: "twin primes as open pairs below the next prime's square"
   description: >-
     Freeze the wheels up to a prime p and let q be the next prime. Between p and q²
-    the frozen wheels are every wheel a number carries, so a number there that no
+    a composite number always carries one of the frozen wheels, so a number there that no
     frozen wheel blocks is prime. Hence the twin prime conjecture says exactly that,
     for infinitely many p, some pair n, n + 2 lies between p and q² with both numbers
     open on every wheel up to p; each twin pair picks its own p, the largest prime

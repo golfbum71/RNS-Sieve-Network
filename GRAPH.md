@@ -3421,7 +3421,7 @@ Nodes that apply the RNS to published work: proven results, cited theorems, or s
 - [`OrbitalTrace`](docs/nodes/OrbitalTrace.md)
   - [Poisson summation formula (Wikipedia)](https://en.wikipedia.org/wiki/Poisson_summation_formula) — the classical formula this node applies on a loop of any length
   - [Mathlib, Poisson's summation formula (SchwartzMap.tsum_eq_tsum_fourier)](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/Fourier/PoissonSummation.html) — the Lean result for the loop of length 1, which this node rescales
-  - [A. M. Masullo, The Music of the Primes (preprint, 2026)](https://github.com/mccorvie/riemann-masullo/tree/5f9cf389faf18b67c328b6dc339207579ea33a0d/paper) — the toy example of §1.2.8; this node proves it
+  - [A. M. Masullo, The Music of the Primes (preprint, 2026)](https://github.com/mccorvie/riemann-masullo/tree/5f9cf389faf18b67c328b6dc339207579ea33a0d/paper) — the toy example of §1.2.8; this node proves the Poisson identity and the vanishing of that example; the reading of the sum as a trace is the paper's
 - [`UnitSquares24`](docs/nodes/UnitSquares24.md)
   - [Carmichael function (Wikipedia)](https://en.wikipedia.org/wiki/Carmichael_function) — the exponent of the group of open positions; it divides 2 exactly for the divisors of 24
   - [J. Hurrelbrink, Birch–Tate conjecture, Encyclopedia of Mathematics](https://encyclopediaofmath.org/wiki/Birch–Tate_conjecture) — states w₂ of the rationals is 24
@@ -3505,7 +3505,7 @@ Nodes that apply the RNS to published work: proven results, cited theorems, or s
   - [L. Goddyn and E. B. Wong, Tight instances of the lonely runner, Integers 6 (2006) A38](https://www.sfu.ca/~goddyn/Papers/063tight_lonely_runner.tex.txt) — constructions of tight instances by speeding up runners
   - [Tight instances of the Lonely Runner Conjecture, one-entry modifications and the growth of speeds, arXiv 2608.13599](https://arxiv.org/abs/2608.13599) — restates Goddyn and Wong's theorem (accelerated runners give tight sets under a shared-factor condition) and studies the growth of speeds
 - [`TightFromBlockedRun`](docs/nodes/TightFromBlockedRun.md)
-  - [L. Goddyn and E. B. Wong, Tight instances of the lonely runner, Integers 6 (2006) A38](https://www.sfu.ca/~goddyn/Papers/063tight_lonely_runner.tex.txt) — Theorem 2.1 (sufficiency) and Lemma 3.2, proved here at fractional times
+  - [L. Goddyn and E. B. Wong, Tight instances of the lonely runner, Integers 6 (2006) A38](https://www.sfu.ca/~goddyn/Papers/063tight_lonely_runner.tex.txt) — Theorem 2.1 (sufficiency of the blocked-run condition, multiplier at least 2), Theorem 3.1 (sufficiency) and Lemma 3.2, proved here at fractional times
   - [Tight instances of the Lonely Runner Conjecture, one-entry modifications and the growth of speeds, arXiv 2608.13599](https://arxiv.org/abs/2608.13599) — restates the one-entry theorem with the blocked-run condition (Theorem 1.1)
 - [`GoldbachStacks`](docs/nodes/GoldbachStacks.md)
   - [Hardy and Littlewood, Some problems of Partitio Numerorum III (Acta Math. 44, 1923)](https://doi.org/10.1007/BF02403921) — their Goldbach constant (singular series) is positive for every even number, the counting form of the fact that no finite set of wheels blocks a sum of two primes; the single-wheel and combined-cycle claims here state that fact without counting, in the stack picture

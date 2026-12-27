@@ -106,9 +106,9 @@ def collision_product : Prop :=
 <a id="collision_cofactor"></a>
 ### `collision_cofactor`
 
-If two wheels share a place above the base prime's square, and that place is in the 6n±1 columns, the remaining factor is at least 5.
+If two wheels whose product is below the base prime's square share a place above that square, and the remaining factor is on the 6n±1 tracks (neither even nor a multiple of 3), the remaining factor is at least 5.
 
-When two wheels share a slot above the base prime's square, the remaining factor is at least 5.
+When two wheels whose product is below the base prime's square share a slot above that square, and the remaining factor is neither even nor a multiple of 3, it is at least 5.
 
 **In mathematical notation:**
 
@@ -120,8 +120,9 @@ q_1 q_2 < p^2 < q_1 q_2 t \ \Longrightarrow \ t \ge 5
 ```
 
 ```lean
-/-- In plain words: If two wheels share a place above the base prime's square, and that place is in
-the 6n±1 columns, the remaining factor is at least 5.
+/-- In plain words: If two wheels whose product is below the base prime's square share a place above
+that square, and the remaining factor is on the 6n±1 tracks (neither even nor a multiple of 3), the
+remaining factor is at least 5.
 
 **Collision rule, the cofactor.** If the product of two wheels is below
 the base prime's square and the slot `q₁ * q₂ * t` is above it, with `t` on
@@ -138,9 +139,9 @@ def collision_cofactor : Prop :=
 <a id="no_collision_large_product"></a>
 ### `no_collision_large_product`
 
-Two wheels whose product is at least a fifth of the next prime's square cannot share a place inside the window.
+Two wheels whose product is at least a fifth of the next prime's square cannot share a place inside the window whose remaining factor is on the 6n±1 tracks (neither even nor a multiple of 3).
 
-Two wheels whose product is at least a fifth of the next prime's square share no slot in the window.
+Two wheels whose product is at least a fifth of the next prime's square share no slot of the window on the 6n±1 tracks (remaining factor neither even nor a multiple of 3).
 
 **In mathematical notation:**
 
@@ -152,8 +153,9 @@ q_1 q_2 < p^2 < q_1 q_2 t \ \Longrightarrow \ q_1 q_2 t \ge N
 ```
 
 ```lean
-/-- In plain words: Two wheels whose product is at least a fifth of the next prime's square cannot
-share a place inside the window.
+/-- In plain words: Two wheels whose product is at least a fifth of the next prime's square cannot share
+a place inside the window whose remaining factor is on the 6n±1 tracks (neither even nor a multiple
+of 3).
 
 **No collision for a large product.** If five times the product of two
 wheels is at least `N` (the next prime's square), every slot they share above
@@ -186,8 +188,8 @@ factors each at least the wheel puts that wheel's mark beyond the window.
 
 **Large-wheel row rule.** If the wheel's cube is at least `N` (the next
 prime's square), a row that is a product of two numbers each at least the
-wheel puts the mark at or beyond `N`. So inside the window such a wheel's
-mark is new only when its row is prime. -/
+wheel puts the mark at or beyond `N`. (That inside the window such a wheel's
+mark is new only when its row is prime is a step by hand from this bound.) -/
 def large_wheel_row : Prop :=
   ∀ q a b N : Nat, N ≤ q * q * q → q ≤ a → q ≤ b → N ≤ q * (a * b)
 ```
@@ -226,7 +228,7 @@ def middle_wheel_row : Prop :=
 
 ## Explanation
 
-The window is the numbers strictly between a base prime's square and the next prime's square. A wheel at a given distance below the base prime marks the window at steps 1, 2, 3 and so on, and each mark is the square of the base prime plus the step, minus the square of the distance plus the step: a difference of two squares (Fermat's factorization identity). The mark is inside the window exactly when twice the step times the wheel lies between the distance squared and the distance squared plus the window length. Two different wheels share a slot only at a multiple of their product, with a remaining factor of at least 5, so two wheels whose product is at least a fifth of the next prime's square never share a slot. A wheel whose cube reaches the next prime's square makes a new mark only when its row is prime; one whose fourth power reaches it, only when its row is a prime or a product of two primes. These are Legendre's and Buchstab's bookkeeping in the window's own coordinates; the arrangement by distance and step is original to this project (Geoffrey Fischer, 2026-11-14), the identities are classical.
+The window is the numbers strictly between a base prime's square and the next prime's square. A wheel at a given distance below the base prime marks at steps 1, 2, 3 and so on, two wheel-lengths apart, entering the window once twice the step times the wheel passes the distance squared; each mark is the square of the base prime plus the step, minus the square of the distance plus the step: a difference of two squares (Fermat's factorization identity). The mark is inside the window exactly when twice the step times the wheel lies between the distance squared and the distance squared plus the window length. Two different wheels share a slot only at a multiple of their product; on the 6n±1 tracks (wheels from 5 up, product below the base prime's square) the remaining factor is at least 5, so two wheels whose product is at least a fifth of the next prime's square never share such a slot. The Lean gives size bounds for the rows: a row that is a product of two numbers each at least the wheel lands past the window when the wheel's cube reaches the next prime's square (and likewise for three factors and the fourth power); that such a wheel's new marks come only from prime rows (or prime and two-prime rows) is a step by hand from these bounds. These are Legendre's and Buchstab's bookkeeping in the window's own coordinates; the arrangement by distance and step is original to this project (Geoffrey Fischer, 2026-11-14), the identities are classical.
 
 **What it adds:** GapConjectures states Brocard's conjecture and docs/BROCARD_NOTES.md describes the window in words; this node gives the exact position of every mark a wheel makes in the window, the exact rule for two wheels sharing a slot, and the row rules behind the small, middle and large wheel kinds, as checked statements. It proves nothing about how many primes the window holds.
 

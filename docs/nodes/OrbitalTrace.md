@@ -24,7 +24,7 @@ The Fourier transform is
 <a id="orbital_trace_poisson"></a>
 ### `orbital_trace_poisson`
 
-For a scaling number above 1 and a smooth test function, adding up its Fourier transform at evenly spaced points (spacing one over the log of the scaling number) gives the log of the scaling number times the sum of the test function at every whole power of the scaling number (Poisson summation on one wheel's loop).
+For a scaling number above 1 and a test function that is smooth and dies off fast on the log scale (a Schwartz function in the log coordinate), adding up its Fourier transform at evenly spaced points (spacing one over the log of the scaling number) gives the log of the scaling number times the sum of the test function at every power of the scaling number, negative ones included (Poisson summation on one wheel's loop).
 
 For a scaling number above 1 and a test function whose logarithmic form is a Schwartz function, the sum of its Fourier transform at the whole numbers divided by the loop's length equals the loop's length times the sum of the test function at every power of the scaling number.
 
@@ -35,10 +35,11 @@ For a scaling number above 1 and a test function whose logarithmic form is a Sch
 ```
 
 ```lean
-/-- In plain words: For a scaling number above 1 and a smooth test function, adding up its Fourier
-transform at evenly spaced points (spacing one over the log of the scaling number) gives the log
-of the scaling number times the sum of the test function at every whole power of the scaling
-number (Poisson summation on one wheel's loop).
+/-- In plain words: For a scaling number above 1 and a test function that is smooth and dies off fast on
+the log scale (a Schwartz function in the log coordinate), adding up its Fourier transform at evenly
+spaced points (spacing one over the log of the scaling number) gives the log of the scaling number
+times the sum of the test function at every power of the scaling number, negative ones included
+(Poisson summation on one wheel's loop).
 
 **The trace on the loop by Poisson summation.** For `γ > 1` and a test
 function `φ` on the positive numbers whose logarithmic form `ψ(u) = φ(e^u)` is
@@ -58,9 +59,9 @@ def orbital_trace_poisson : Prop :=
 <a id="orbital_trace_vanishes"></a>
 ### `orbital_trace_vanishes`
 
-If the test function is also zero outside the stretch from 1 to the scaling number, that sum of Fourier values is exactly zero.
+If the test function is also zero everywhere except strictly between 1 and the scaling number, that sum of Fourier values is exactly zero.
 
-If the test function also vanishes outside the open interval from 1 to the scaling number, the sum of the eigenvalues is zero.
+If the test function also vanishes outside the open interval from 1 to the scaling number, that sum of Fourier values is zero (Masullo reads it as the trace; the Lean has only the identity).
 
 **In mathematical notation:**
 
@@ -72,11 +73,12 @@ If $`\varphi(t) = 0`$ for every $`t`$ outside $`1 < t < g`$:
 ```
 
 ```lean
-/-- In plain words: If the test function is also zero outside the stretch from 1 to the scaling
-number, that sum of Fourier values is exactly zero.
+/-- In plain words: If the test function is also zero everywhere except strictly between 1 and the
+scaling number, that sum of Fourier values is exactly zero.
 
-**The trace vanishes below the wheel.** If moreover `φ` vanishes outside
-the open interval from 1 to `γ`, the sum of the eigenvalues is zero. -/
+**The sum vanishes below the wheel.** If moreover `φ` vanishes outside
+the open interval from 1 to `γ`, that sum of Fourier values is zero (the
+sum Masullo reads as the trace). -/
 def orbital_trace_vanishes : Prop :=
   ∀ γ : ℝ, 1 < γ → ∀ (φ : ℝ → ℂ) (ψ : 𝓢(ℝ, ℂ)), (∀ u : ℝ, ψ u = φ (Real.exp u)) →
     (∀ t : ℝ, t ∉ Set.Ioo 1 γ → φ t = 0) →
@@ -89,7 +91,7 @@ def orbital_trace_vanishes : Prop :=
 
 ## Explanation
 
-Scaling by a number above 1 (for a prime wheel, the prime) turns the positive numbers into a loop whose length is that number's logarithm. A test function acts on the loop by multiplicative convolution; its trace is the sum of its eigenvalues, the Mellin transform of the test function at the evenly spaced points 2πi m over the length of the loop, the same points as the zeros of the wheel's Euler factor. Poisson summation turns that sum into the length of the loop times the sum of the test function at every power of the scaling number. So a test function that vanishes outside the open interval from 1 to the scaling number has trace zero: no power lies strictly between. For a prime wheel, a test function that lives below the prime's own scale never sees that wheel. This is the toy example of §1.2.8 of Masullo's preprint, the model for why all but finitely many of his orbital traces vanish; Poisson summation is classical and comes from Mathlib.
+Scaling by a number above 1 (for a prime wheel, the prime) turns the positive numbers into a loop whose length is that number's logarithm. A test function acts on the loop by multiplicative convolution; Masullo reads its trace as the sum of its eigenvalues (not formalized here; the node proves only the identity about Fourier values), the Mellin transform of the test function at the evenly spaced points 2πi m over the length of the loop, the same points as the zeros of the wheel's Euler factor. Poisson summation turns that sum into the length of the loop times the sum of the test function at every power of the scaling number. So a test function that vanishes outside the open interval from 1 to the scaling number has trace zero: no power lies strictly between. For a prime wheel, a test function that lives below the prime's own scale never sees that wheel. This is the toy example of §1.2.8 of Masullo's preprint, the model for why all but finitely many of his orbital traces vanish; Poisson summation is classical and comes from Mathlib.
 
 **What it adds:** EulerFactorZeros describes the zeros of one wheel's Euler factor; this node uses them as the eigenvalue points of a trace and shows the trace sees only the powers of the wheel's prime.
 
@@ -101,7 +103,7 @@ Published work this node rests on or relates to; each entry says how.
 
 - [Poisson summation formula (Wikipedia)](https://en.wikipedia.org/wiki/Poisson_summation_formula) — the classical formula this node applies on a loop of any length
 - [Mathlib, Poisson's summation formula (SchwartzMap.tsum_eq_tsum_fourier)](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/Fourier/PoissonSummation.html) — the Lean result for the loop of length 1, which this node rescales
-- [A. M. Masullo, The Music of the Primes (preprint, 2026)](https://github.com/mccorvie/riemann-masullo/tree/5f9cf389faf18b67c328b6dc339207579ea33a0d/paper) — the toy example of §1.2.8; this node proves it
+- [A. M. Masullo, The Music of the Primes (preprint, 2026)](https://github.com/mccorvie/riemann-masullo/tree/5f9cf389faf18b67c328b6dc339207579ea33a0d/paper) — the toy example of §1.2.8; this node proves the Poisson identity and the vanishing of that example; the reading of the sum as a trace is the paper's
 
 ## Related nodes
 

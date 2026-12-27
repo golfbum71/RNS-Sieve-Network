@@ -13,8 +13,10 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 Scaling by a number `γ` above 1 (for a prime wheel, `γ` is the prime) turns
 the positive numbers into a loop: identify each positive number with its
 multiples by every power of `γ`. A test function `φ` on the positive numbers
-acts on functions on the loop by multiplicative convolution, and its trace
-is the sum of its eigenvalues, one for each exponential wave on the loop.
+acts on functions on the loop by multiplicative convolution, and Masullo reads
+its trace as the sum of its eigenvalues, one for each exponential wave on the
+loop (that reading is the paper's; the Lean below has only the identity about
+Fourier values).
 Those eigenvalues are the Mellin transform of `φ` at the evenly spaced points
 `2πi m / log γ` (here `m` runs over the whole numbers), the same points as
 the zeros of the wheel's Euler factor in `EulerFactorZeros`.
@@ -39,10 +41,11 @@ open scoped FourierTransform SchwartzMap
 
 namespace RNS.OrbitalTrace
 
-/-- In plain words: For a scaling number above 1 and a smooth test function, adding up its Fourier
-transform at evenly spaced points (spacing one over the log of the scaling number) gives the log
-of the scaling number times the sum of the test function at every whole power of the scaling
-number (Poisson summation on one wheel's loop).
+/-- In plain words: For a scaling number above 1 and a test function that is smooth and dies off fast on
+the log scale (a Schwartz function in the log coordinate), adding up its Fourier transform at evenly
+spaced points (spacing one over the log of the scaling number) gives the log of the scaling number
+times the sum of the test function at every power of the scaling number, negative ones included
+(Poisson summation on one wheel's loop).
 
 **The trace on the loop by Poisson summation.** For `γ > 1` and a test
 function `φ` on the positive numbers whose logarithmic form `ψ(u) = φ(e^u)` is
@@ -54,11 +57,12 @@ def orbital_trace_poisson : Prop :=
     ∑' m : ℤ, 𝓕 (ψ : ℝ → ℂ) ((m : ℝ) / Real.log γ) =
       (Real.log γ : ℂ) * ∑' k : ℤ, φ (γ ^ k)
 
-/-- In plain words: If the test function is also zero outside the stretch from 1 to the scaling
-number, that sum of Fourier values is exactly zero.
+/-- In plain words: If the test function is also zero everywhere except strictly between 1 and the
+scaling number, that sum of Fourier values is exactly zero.
 
-**The trace vanishes below the wheel.** If moreover `φ` vanishes outside
-the open interval from 1 to `γ`, the sum of the eigenvalues is zero. -/
+**The sum vanishes below the wheel.** If moreover `φ` vanishes outside
+the open interval from 1 to `γ`, that sum of Fourier values is zero (the
+sum Masullo reads as the trace). -/
 def orbital_trace_vanishes : Prop :=
   ∀ γ : ℝ, 1 < γ → ∀ (φ : ℝ → ℂ) (ψ : 𝓢(ℝ, ℂ)), (∀ u : ℝ, ψ u = φ (Real.exp u)) →
     (∀ t : ℝ, t ∉ Set.Ioo 1 γ → φ t = 0) →

@@ -325,14 +325,16 @@ def risingFrom : ℕ → List ℕ → Prop
   | _, [] => True
   | a, b :: t => a ≤ b ∧ risingFrom b t
 
-/-- In plain words: Rising from a number through a list, the start plus the gaps along the way is
-the last number reached, so the reach of a fill is the prime gaps added up.
+/-- In plain words: Rising from a number through a list, the start plus the gaps along the way is the
+last number reached (a general fact about lists; the notes apply it to read the reach of a fill as
+the prime gaps added up).
 
 **The reach rule.** Starting from a number and rising through a list, the
-start plus the gaps along the way is the last number reached. Applied to a
-stack count and the primes that arrive until a layer lands on it (the shifts),
-the reach (the filling prime minus the stack count) is the prime gaps added up
-over the shifts. -/
+start plus the gaps along the way is the last number reached. The claim is
+this general list fact; the notes apply it to a stack count and the primes
+that arrive until a layer lands on it (the shifts), reading the reach (the
+filling prime minus the stack count) as the prime gaps added up over the
+shifts. That application is not formalized. -/
 def reach_is_gap_sum : Prop :=
   ∀ (a : ℕ) (l : List ℕ), risingFrom a l → a + gapsFrom a l = lastFrom a l
 

@@ -57,9 +57,9 @@ def maier_column_identity : Prop :=
 <a id="maier_row_count"></a>
 ### `maier_row_count`
 
-In any row from the first on, the primes in the row are exactly all the primes in that row's window, because the sieved-out positions are multiples of a small prime and so cannot be prime there.
+In any row from the first on, the row holds as many primes as that row's window, because the sieved-out positions are multiples of a small prime and so cannot be prime there.
 
-From the first row on, a row's prime entries are exactly the primes of its window.
+From the first row on, a row has as many prime entries as its window has primes.
 
 **In mathematical notation:**
 
@@ -71,9 +71,8 @@ If every $`q \in W`$ is prime and $`r \ge 1`$:
 ```
 
 ```lean
-/-- In plain words: In any row from the first on, the primes in the row are exactly all the primes
-in that row's window, because the sieved-out positions are multiples of a small prime and so
-cannot be prime there.
+/-- In plain words: In any row from the first on, the row holds as many primes as that row's window,
+because the sieved-out positions are multiples of a small prime and so cannot be prime there.
 
 **A row counts the primes of its window.** For prime wheels `W` with
 product `P` and a row number `r` of at least 1, the prime entries of row `r`
@@ -95,7 +94,7 @@ def maier_row_count : Prop :=
 <a id="maier_irregularity"></a>
 ### `maier_irregularity`
 
-For any window length a little bigger than the log of the starting point, there are windows holding noticeably more primes than expected and windows holding noticeably fewer, infinitely often (cited).
+For any window whose length is the log of the starting point raised to any power above 1, there are windows holding noticeably more primes than expected and windows holding noticeably fewer, infinitely often (cited).
 
 Windows of length a power above 1 of log x hold infinitely often noticeably more, and infinitely often noticeably fewer, primes than their length over log x (cited).
 
@@ -109,9 +108,9 @@ For every $`A > 1`$ there is $`\delta > 0`$ such that each of these happens for 
 ```
 
 ```lean
-/-- In plain words: For any window length a little bigger than the log of the starting point, there
-are windows holding noticeably more primes than expected and windows holding noticeably fewer,
-infinitely often (cited).
+/-- In plain words: For any window whose length is the log of the starting point raised to any power
+above 1, there are windows holding noticeably more primes than expected and windows holding
+noticeably fewer, infinitely often (cited).
 
 **Maier's theorem** (Maier 1985; cited). For every power `A` above 1 there
 is a margin `δ > 0` such that, beyond every point, some window of length
@@ -133,9 +132,9 @@ def maier_irregularity : Prop :=
 
 ## Explanation
 
-Maier's matrix: rows are windows of length (log x) to a power A, columns are the positions coprime to a product P of wheels from a middle range. Counting primes by rows and by columns must agree, but the number of columns differs from the length times the share of P by a factor that oscillates (the Buchstab function minus e to minus Euler's constant). So some windows hold noticeably more primes than average and some fewer. The column count is finite and wheel-native; the prime counts in progressions modulo P are cited. As proved, differs from the plan: the double count is proved, plus an added claim, maier_row_count: from the first row on, a row's prime entries are exactly the primes of its window. Maier's theorem itself (maier_irregularity) is cited from Maier 1985, not proved, as planned. The oscillation of the column count (Buchstab's identity for the wheels of a middle range, Soundararajan's Exercise 11) is not stated, so the planned arrows from SpreadBounds and BuchstabIdentity are not drawn.
+Maier's matrix: rows are windows of length (log x) to a power A, columns are the positions coprime to a product P of wheels from a middle range. Counting primes by rows and by columns must agree, but the number of columns differs from the length times the share of P by a factor that oscillates (the Buchstab function minus e to minus Euler's constant). So some windows hold noticeably more primes than average and some fewer. The column count is finite and wheel-native; the prime counts in progressions modulo P are used in Maier's proof and not stated here. As proved, differs from the plan: the double count is proved, plus an added claim, maier_row_count: from the first row on, a row's prime entries are exactly the primes of its window. Maier's theorem itself (maier_irregularity) is cited from Maier 1985, not proved, as planned. The oscillation of the column count (Buchstab's identity for the wheels of a middle range, Soundararajan's Exercise 11) is not stated, so the planned arrows from SpreadBounds and BuchstabIdentity are not drawn.
 
-**What it adds:** UniformSubdivision compares survivor counts with their share over whole cycles, and SpreadBounds compares two stretches of equal length; this node sets up Maier's matrix, where that comparison in short windows decides whether windows hold too many or too few primes.
+**What it adds:** UniformSubdivision compares survivor counts with their share over whole cycles, and SpreadBounds compares two stretches of equal length; this node states the double count and the row count of Maier's matrix; the short-window comparison with SpreadBounds that decides the oscillation is planned and not drawn.
 
 **Key step:** maier_row_count_holds: each row is a shifted copy of the cycle, and a position the wheels removed is a multiple of a wheel, so it cannot be prime in a row past the first; the matching shift therefore pairs row primes with window primes one-for-one.
 

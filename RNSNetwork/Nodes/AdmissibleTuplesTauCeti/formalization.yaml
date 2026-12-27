@@ -17,9 +17,10 @@ node:
     number of offsets, and a pattern whose shifts are all prime infinitely
     often must be admissible. It also states the prime k-tuples conjecture as
     a named statement, proves that it gives infinitely many twin primes, and
-    proves the W-trick: an admissible pattern has a starting point below any
-    cycle at which every offset is open on that whole cycle. Its last fact is
-    the wheel center in Mathlib's words: a number survives every wheel up to m
+    proves the W-trick: an admissible pattern has, below any nonzero cycle
+    length m, a starting point at which every offset shares no factor with m. Its last fact is
+    the wheel center in Mathlib's words (Mathlib's primorial of m multiplies the primes up to and
+    including m, so it is primorial_modulus of m + 1): a number survives every wheel up to m
     exactly when it shares no factor with the primorial of m. Definitions and
     statements are copied here word for word as named hypotheses.
   key_step: "Outside source: word for word Tau Ceti's Admissible/Tuples.lean, Admissible/WTrick.lean and Primorial.lean at tag main-2026-12-25; nothing is proved here."

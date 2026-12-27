@@ -28,7 +28,7 @@ conclusions:
   summary: "Every nontrivial zero of the Riemann zeta function has real part one half (Mathlib's RiemannHypothesis; outside Lean proof by Alpöge, 2026)."
   plain: "Every nontrivial zero of the Riemann zeta function lies on the line where the real part is one half (taken from Alpöge's outside Lean proof, 2026)."
   math: |
-    For every complex $s$ that is not a trivial zero:
+    For every complex $s \ne 1$ that is not a trivial zero:
 
     $$\zeta(s) = 0 \ \Longrightarrow \ \operatorname{Re}(s) = \tfrac12$$
   imports: []

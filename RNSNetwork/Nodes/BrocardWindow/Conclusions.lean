@@ -60,8 +60,9 @@ a multiple of their product. -/
 def collision_product : Prop :=
   ∀ q₁ q₂ n : Nat, q₁.Prime → q₂.Prime → q₁ ≠ q₂ → q₁ ∣ n → q₂ ∣ n → q₁ * q₂ ∣ n
 
-/-- In plain words: If two wheels share a place above the base prime's square, and that place is in
-the 6n±1 columns, the remaining factor is at least 5.
+/-- In plain words: If two wheels whose product is below the base prime's square share a place above
+that square, and the remaining factor is on the 6n±1 tracks (neither even nor a multiple of 3), the
+remaining factor is at least 5.
 
 **Collision rule, the cofactor.** If the product of two wheels is below
 the base prime's square and the slot `q₁ * q₂ * t` is above it, with `t` on
@@ -70,8 +71,9 @@ def collision_cofactor : Prop :=
   ∀ p q₁ q₂ t : Nat, q₁ * q₂ < p ^ 2 → p ^ 2 < q₁ * q₂ * t →
     t % 2 ≠ 0 → t % 3 ≠ 0 → 5 ≤ t
 
-/-- In plain words: Two wheels whose product is at least a fifth of the next prime's square cannot
-share a place inside the window.
+/-- In plain words: Two wheels whose product is at least a fifth of the next prime's square cannot share
+a place inside the window whose remaining factor is on the 6n±1 tracks (neither even nor a multiple
+of 3).
 
 **No collision for a large product.** If five times the product of two
 wheels is at least `N` (the next prime's square), every slot they share above
@@ -85,8 +87,8 @@ factors each at least the wheel puts that wheel's mark beyond the window.
 
 **Large-wheel row rule.** If the wheel's cube is at least `N` (the next
 prime's square), a row that is a product of two numbers each at least the
-wheel puts the mark at or beyond `N`. So inside the window such a wheel's
-mark is new only when its row is prime. -/
+wheel puts the mark at or beyond `N`. (That inside the window such a wheel's
+mark is new only when its row is prime is a step by hand from this bound.) -/
 def large_wheel_row : Prop :=
   ∀ q a b N : Nat, N ≤ q * q * q → q ≤ a → q ≤ b → N ≤ q * (a * b)
 

@@ -21,7 +21,7 @@ $`w_T(p) = \#\{\,t \bmod p : t \in T\,\}`$ is the number of positions $`T`$ cove
 <a id="rotation_is_shift"></a>
 ### `rotation_is_shift`
 
-Picking one position on each wheel up to the limit, in any way you like, always picks out exactly one position of the combined cycle.
+Picking one position on each wheel below the limit, in any way you like, always picks out exactly one position of the combined cycle.
 
 Every choice of one position per active wheel is exactly one position of the combined cycle.
 
@@ -35,7 +35,7 @@ For every choice of one remainder $`s_q`$ on each wheel $`q < L`$:
 ```
 
 ```lean
-/-- In plain words: Picking one position on each wheel up to the limit, in any way you like, always
+/-- In plain words: Picking one position on each wheel below the limit, in any way you like, always
 picks out exactly one position of the combined cycle.
 
 **A setting of the wheels is a shift of the cycle.** For every choice of
@@ -59,9 +59,9 @@ def rotation_is_shift : Prop :=
 <a id="random_rotation_survival"></a>
 ### `random_rotation_survival`
 
-The share of the combined cycle where a pattern you choose survives every wheel is the product, over the wheels, of the share of each wheel's positions the pattern leaves free.
+For the wheels below a limit you choose, the share of the combined cycle where a pattern you choose survives every wheel is the product, over those wheels, of the share of each wheel's positions the pattern leaves free.
 
-Under random rotations the chance that a pattern survives is the product over the wheels of one minus w over the wheel size.
+The share of positions of the combined cycle where a pattern survives every wheel below the limit equals the product over those wheels of one minus (positions the pattern covers on that wheel) over the wheel size.
 
 **In mathematical notation:**
 
@@ -73,8 +73,9 @@ For every pattern $`T`$ and every limit $`L`$:
 ```
 
 ```lean
-/-- In plain words: The share of the combined cycle where a pattern you choose survives every wheel
-is the product, over the wheels, of the share of each wheel's positions the pattern leaves free.
+/-- In plain words: For the wheels below a limit you choose, the share of the combined cycle where a
+pattern you choose survives every wheel is the product, over those wheels, of the share of each
+wheel's positions the pattern leaves free.
 
 **The survival chance under random rotations.** The shifts of the cycle
 under which every member of the pattern `T` survives every active wheel, as a
@@ -99,7 +100,7 @@ def random_rotation_survival : Prop :=
 
 ## Explanation
 
-Turn each wheel to a position chosen uniformly at random, independently. The chance that every member of a given finite set of positions survives equals the product over the wheels of one minus the number of distinct positions the set occupies on that wheel over the wheel size: exactly the pattern's survivor share. By the Chinese Remainder Theorem each choice of rotations is a shift of the whole cycle, so this is a count of shifts. The random-sieve model of Banks, Ford and Tao and the starting point of the large-gap construction (Ford Lemma 8.4). As proved: matches the plan; the survival share is stated for the wheels below the limit, as the share of the cycle surviving the pattern.
+Proved: the share of positions of the combined cycle where every member of a given finite set of positions survives the wheels below a limit equals the product over the wheels of one minus the number of distinct positions the set occupies on that wheel over the wheel size: exactly the pattern's survivor share. Motivation (the joining step is not in Lean): turning each wheel to a position chosen uniformly at random, independently, gives the same number as a chance, because by the Chinese Remainder Theorem each choice of rotations is a shift of the whole cycle, so this is a count of shifts. The random-sieve model of Banks, Ford and Tao and the starting point of the large-gap construction (Ford Lemma 8.4). As proved: matches the plan; the survival share is stated for the wheels below the limit, as the share of the cycle surviving the pattern.
 
 **What it adds:** SurvivorCount counts the surviving positions of the cycle; this node reads that count as a probability: each setting of the wheels is one shift of the cycle (CRT), so the survival chance under random rotations is the pattern's survivor share.
 

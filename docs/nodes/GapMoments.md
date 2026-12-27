@@ -17,9 +17,9 @@ $`s_1 < s_2 < \dots < s_{\Phi}`$ are the survivors in one cycle: the numbers fro
 <a id="gap_moment_bound"></a>
 ### `gap_moment_bound`
 
-For any positive power, adding up the gaps between survivors of one cycle raised to that power gives at most a constant times what perfectly even spacing would give (cited).
+For any positive power, adding up the gaps between survivors of one cycle raised to that power gives at most a constant (depending only on the power, the same for every set of wheels) times what perfectly even spacing would give (cited).
 
-For each positive power, the survivor gaps of one cycle raised to that power add up to at most a constant times the cycle length times the survivor share to one minus the power (cited).
+For each positive power, the survivor gaps of one cycle raised to that power add up to at most a constant (depending only on the power, the same for every set of wheels) times the cycle length times the survivor share to one minus the power (cited).
 
 **In mathematical notation:**
 
@@ -31,8 +31,9 @@ For every real $`e > 0`$ there is a constant $`C > 0`$, the same for every $`W`$
 ```
 
 ```lean
-/-- In plain words: For any positive power, adding up the gaps between survivors of one cycle raised
-to that power gives at most a constant times what perfectly even spacing would give (cited).
+/-- In plain words: For any positive power, adding up the gaps between survivors of one cycle raised to
+that power gives at most a constant (depending only on the power, the same for every set of wheels)
+times what perfectly even spacing would give (cited).
 
 **The gap-moment bound** (cited). For every positive power `e` there is a
 constant `C` such that, for every set of prime wheels, the gaps between

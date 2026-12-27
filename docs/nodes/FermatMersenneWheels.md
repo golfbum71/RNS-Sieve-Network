@@ -288,7 +288,7 @@ def euler_lagrange_block : Prop :=
 
 Where the Fermat numbers 2^(2^j) + 1 and the Mersenne numbers 2^p - 1 sit in the 6n±1 framework, and which wheels can block them. From j = 1 on every Fermat number is at 6n - 1 and its index n steps to 6n² - 4n + 1 at the next one; for odd exponents every Mersenne number is at 6n + 1 and raising the exponent by 2 steps n to 4n + 1. Each wheel gets one chance: it blocks at most one Fermat number (Goldbach) and at most one Mersenne number with a prime exponent. A wheel blocking the j-th Fermat number (j at least 2) is k·2^(j+2) + 1 (Euler, sharpened by Lucas); a wheel blocking 2^p - 1 leaves 1 on division by 2p (Fermat); and when p leaves 3 on division by 4 and 2p + 1 is prime, wheel 2p + 1 always blocks 2^p - 1 (stated by Euler 1750, proved by Lagrange 1775). The wheel facts are classical; the columns, the index steps and reading the facts as wheel positions in the 6n±1 framework are this network's. Nothing here decides whether there are finitely or infinitely many Fermat or Mersenne primes.
 
-**Key step:** mersenne_wheel_form_holds: if q divides 2^p − 1 then 2 has order exactly p on the wheel q, and an order always divides q − 1; since q − 1 is also even, 2p divides q − 1.
+**Key step:** mersenne_wheel_form_holds: for an odd prime p, if a prime q divides 2^p − 1 then 2 has order exactly p on the wheel q, and an order always divides q − 1; since q − 1 is also even, 2p divides q − 1.
 
 ## Published sources
 

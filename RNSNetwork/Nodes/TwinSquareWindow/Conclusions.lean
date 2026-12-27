@@ -9,7 +9,7 @@ import RNSNetwork.Vocabulary
 # TwinSquareWindow — twin primes as open pairs below the next prime's square
 
 Freeze the wheels up to a prime `p` and let `q` be the next prime. Between `p`
-and `q²` the frozen wheels are every wheel a number carries: a number there
+and `q²` a composite number always carries one of the frozen wheels: a number there
 that no frozen wheel blocks is prime (`open_below_next_square`, from the
 square-root shield). So the twin prime conjecture says exactly that, for
 infinitely many `p`, some pair `n, n + 2` lies in that stretch with both

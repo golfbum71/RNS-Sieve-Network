@@ -22,8 +22,8 @@ conclusions:
 - id: gap_moment_bound
   declaration: RNS.GapMoments.gap_moment_bound
   summary: For each positive power, the survivor gaps of one cycle raised to that power add up to at most
-    a constant times the cycle length times the survivor share to one minus the power (cited).
-  plain: "For any positive power, adding up the gaps between survivors of one cycle raised to that power gives at most a constant times what perfectly even spacing would give (cited)."
+    a constant (depending only on the power, the same for every set of wheels) times the cycle length times the survivor share to one minus the power (cited).
+  plain: "For any positive power, adding up the gaps between survivors of one cycle raised to that power gives at most a constant (depending only on the power, the same for every set of wheels) times what perfectly even spacing would give (cited)."
   math: |
     For every real $e > 0$ there is a constant $C > 0$, the same for every $W$, with
 

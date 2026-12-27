@@ -40,8 +40,8 @@ Proved here, about this map:
 * only a bad loop can raise the index, so every peak ends a run
   (`up_only_on_bad_loop`), and every number climbing to a peak divisible by 3
   passes through two thirds of it (`funnel_trunk`);
-* in every block of four consecutive indices the next indices add up to
-  exactly one less than the block (`fair_block`): the exact form of the
+* in every block of four consecutive indices starting at a multiple of 4 the
+  next indices add up to exactly one less than the block (`fair_block`): the exact form of the
   "fair game" average.
 
 The conjecture itself is stated, never claimed (`collatz_hub_form`).
@@ -368,9 +368,8 @@ def climb_formula : Prop :=
 def halving_formula : Prop :=
   ∀ h c : Nat, col^[h] (2 ^ h * c) = c
 
-/-- In plain words: A climb from 2^j × m − 1 meets the tide in a single drop of h halvings exactly
-when the last h binary digits of m match those of the 2-adic number 1/3^j and the halvings
-outweigh the climb.
+/-- In plain words: A climb from 2^j × m − 1 meets the tide in a single drop of h halvings when the last
+h binary digits of m match those of the 2-adic number 1/3^j and the halvings outweigh the climb.
 
 **One-drop mountains.** A number `2^j · m − 1` climbs to `3^j · m − 1`. If that
 top is `2^h · c` (that is, `3^j · m = 2^h · c + 1`), the next `h` steps halve it to
@@ -396,8 +395,8 @@ landing on `c`, whenever its top `3^j · m − 1` is `2^d · c`: `2j + d` steps.
 def block_step : Prop :=
   ∀ j d m c : Nat, 3 ^ j * m = 2 ^ d * c + 1 → col^[2 * j + d] (2 ^ j * m - 1) = c
 
-/-- In plain words: A block lands on the start of the next block, 2^j₂ × m₂ − 1, exactly when 3^j ×
-m + 2^d = 2^(d + j₂) × m₂ + 1.
+/-- In plain words: A block lands on the start of the next block, 2^j₂ × m₂ − 1, whenever 3^j × m + 2^d
+= 2^(d + j₂) × m₂ + 1.
 
 **Where a block lands.** If `3^j · m + 2^d = 2^(d + j₂) · m₂ + 1`, the block
 (climb `j`, drop `d`) lands on `2^(j₂) · m₂ − 1`: the start of the next block, a
@@ -568,8 +567,8 @@ end RNS.CollatzHub
 
 namespace RNS.CollatzHub
 
-/-- In plain words: The top of a climb ends in exactly as many base-3 twos as the climb had steps,
-less one: binary ones at the start become base-3 twos at the top.
+/-- In plain words: When m is not a multiple of 3, the climb top 2 × 3^j × m is divisible by 3^j but not
+by 3^(j + 1); the notes read this as the top ending in a fixed number of base-3 twos.
 
 **The peak signature.** The top of a climb of `j + 1` steps from `2^(j+1) · m − 1`
 is `2 · 3^j · m − 1`, and one more than it, `2 · 3^j · m`, is divisible by `3^j` but
@@ -603,12 +602,12 @@ collects larger numbers.
 
 **Dropping onto a value.** An odd `q` with `3q + 1 = 2^h · v` reaches `v` after
 `h + 1` steps. (A climb collects such numbers: every climb value `v` with remainder
-2 on division by 3 is reached this way from `(2^(2e+1) v − 1)/3`, all larger than `v`.) -/
+2 on division by 3 is reached this way from `(2^(2e+1) v − 1)/3`, all larger than `v` for `e ≥ 1`.) -/
 def drop_onto : Prop :=
   ∀ q v h : Nat, 3 * q + 1 = 2 ^ h * v → q % 2 = 1 → col^[h + 1] q = v
 
-/-- In plain words: A positive number can agree with a negative number in at most about as many
-binary digits as it has.
+/-- In plain words: A positive number can agree with a negative number in at most as many binary digits
+as the positive number plus the size of the negative number has.
 
 **How long a shadow can last.** A positive number agreeing with a negative number
 `−a` in its last `K` binary digits has `x + a = 2^K · y` with `y` at least 1, so
@@ -727,7 +726,7 @@ def offset_third : Prop :=
     3 * 2 ^ B * syrOffset x n ≤ tOdd x n * 3 ^ (A + tOdd x n)
 
 /-- In plain words: At the balance point the number is below its start whenever u × 3^u is less than
-3x(2^n − 3^u); so Terras's conjecture holds for every such x.
+3x(2^n − 3^u); so the drop comes at the balance point for every such x.
 
 **A certificate for Terras's conjecture.** At the balance point (the first step `n`
 where `3^u < 2^n`, the path not having dropped before), the number is below its start
@@ -774,17 +773,18 @@ end RNS.CollatzHub
 
 namespace RNS.CollatzHub
 
-/-- In plain words: After a climb's first step, the nearest ladder number into each climb point is a
-multiple of 3, so smaller numbers can only join a climb through the next ladder number or a
-later one.
+/-- In plain words: After a climb's first step, the nearest ladder number into each climb point (4v + 1)
+is a multiple of 3; the notes reason from this that smaller numbers can only join a climb through
+16v + 5 or a later ladder number.
 
 **The nearest way into a climb is closed after its first step.** Every odd
 point of a climb after the start has the form `2^a · 3^k · m − 1` with `k ≥ 1`
 (climb formula). Such a point `v` can only be joined from outside through the
 even point `3v + 1`, by the ladder numbers `4v + 1`, `16v + 5`, `64v + 21`, …;
 the nearest of them, `4v + 1`, is then a multiple of 3, a placeholder that no
-other number steps onto. So a smaller number can only join a climb after its
-first step through `16v + 5` or a later ladder number. -/
+odd number steps onto. The claim is that residue fact; the routing consequence
+(a smaller number can only join a climb after its first step through `16v + 5`
+or a later ladder number) is reasoning from it, not a claim. -/
 def climb_ladder_dead : Prop :=
   ∀ a k m : Nat, 1 ≤ k → 0 < m → (4 * (2 ^ a * 3 ^ k * m - 1) + 1) % 3 = 0
 

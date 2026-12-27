@@ -33,7 +33,7 @@ conclusions:
     source: P. X. Gallagher, On the distribution of primes in short intervals, Mathematika 23 (1976), 4-9
     locator: the singular-series average, as restated by Kowalski, equation (1.5)
     note: Published theorem, cited. Not reproduced in Lean. Gallagher averages over ordered tuples;
-      the set form here has the same limit. Statement typechecked only once `lake build` runs.
+      the set form here has the same limit. The statement typechecks; the theorem itself is cited, not proved.
   designated: paper
 sources:
 - title: E. Kowalski, Averages of Euler products, distribution of singular series and the ubiquity of

@@ -8,7 +8,7 @@
 
 ## Notation
 
-A **stack** is an $`h \ge 1`$ with $`2h+1`$ prime.
+A **stack** is an $`h \ge 1`$ with $`2h+1`$ prime. In the rail and distance rules, the **stack count** of an even number is half of it (one more than its target height), as in the notes.
 
 **Goldbach:** every even $`n > 2`$ is a sum of two primes.
 
@@ -602,9 +602,9 @@ def distance_rule : Prop :=
 <a id="reach_is_gap_sum"></a>
 ### `reach_is_gap_sum`
 
-Rising from a number through a list, the start plus the gaps along the way is the last number reached, so the reach of a fill is the prime gaps added up.
+Rising from a number through a list, the start plus the gaps along the way is the last number reached (a general fact about lists; the notes apply it to read the reach of a fill as the prime gaps added up).
 
-Rising from a number through a list, the start plus the gaps along the way is the last number reached; so the reach of a fill is the prime gaps added up over the shifts.
+Rising from a number through a list, the start plus the gaps along the way is the last number reached (a general list fact; the notes apply it to read the reach of a fill as the prime gaps added up over the shifts).
 
 **In mathematical notation:**
 
@@ -616,14 +616,16 @@ a_0 + \sum_{i=1}^{n} (a_i - a_{i-1}) = a_n
 ```
 
 ```lean
-/-- In plain words: Rising from a number through a list, the start plus the gaps along the way is
-the last number reached, so the reach of a fill is the prime gaps added up.
+/-- In plain words: Rising from a number through a list, the start plus the gaps along the way is the
+last number reached (a general fact about lists; the notes apply it to read the reach of a fill as
+the prime gaps added up).
 
 **The reach rule.** Starting from a number and rising through a list, the
-start plus the gaps along the way is the last number reached. Applied to a
-stack count and the primes that arrive until a layer lands on it (the shifts),
-the reach (the filling prime minus the stack count) is the prime gaps added up
-over the shifts. -/
+start plus the gaps along the way is the last number reached. The claim is
+this general list fact; the notes apply it to a stack count and the primes
+that arrive until a layer lands on it (the shifts), reading the reach (the
+filling prime minus the stack count) as the prime gaps added up over the
+shifts. That application is not formalized. -/
 def reach_is_gap_sum : Prop :=
   ∀ (a : ℕ) (l : List ℕ), risingFrom a l → a + gapsFrom a l = lastFrom a l
 ```
@@ -755,7 +757,7 @@ def layers_cover : Prop := ∀ T : ℕ, 2 ≤ T → ∃ h, is_stack h ∧ layer 
 
 ## Explanation
 
-Original to this project. Each odd prime is a stack two wide with one point sticking up (3 is height 1, 5 height 2, 7 height 3, 11 height 5). Two stacks put together make twice their total height plus 2, so building every pair of stacks reaches the target heights. Proved here: the stacks never leave a gap exactly when Goldbach's conjecture holds, and so does the frontier form (as the stacks arrive in order, every target up to a new stack's height is already built from the stacks before it). These are equivalences only; Goldbach's conjecture itself stays open. Also proved: at the wheel of size 3 every stack above height 1 leaves remainder 0 or 2, never 1, and at any single wheel the surviving stacks, taken in pairs, reach every remainder, so no one wheel can force a gap. Resting on CRT, the same holds for the combined cycle of all the wheels below any bound at once: the good pairs chosen wheel by wheel join into one pair for the whole cycle. The open part is stated exactly as the window statement (window_no_gap, never claimed): every target is two heights, from 1 up to one less than the target, whose stacks survive every wheel up to the square root of twice the target plus 1. That range is far shorter than the combined cycle of those wheels, which is why the combined-cycle result does not reach it; the window statement is proved equivalent to the stack picture and to Goldbach's conjecture. Added 2026-12-04, the layer picture: when a stack arrives it is put together with every stack no taller than itself, and those targets form its layer, which is the whole stack pattern so far slid over by the new height. Proved: a layer runs from one above its height to twice it; every target lies in the span of some stack's layer (Bertrand's postulate); a layer slid over by the difference in height lies inside every later layer; and for two stacks in a row the later layer is exactly the earlier one slid over plus one new mark at twice the new height. The layers covering every target (layers_cover, never claimed) is proved equivalent to no gap and to Goldbach's conjecture. Added 2026-12-06, three exact facts from the layer notes: the rail rule (which 6n plus-or-minus 1 rails can pair to reach a stack count, by its remainder on division by 3) with the matching distance rule, resting on Wheel6; the reach of a fill is the prime gaps added up over the shifts; and a wheel's two combs for an even number coincide exactly when the wheel divides it, and share no split point otherwise.
+Original to this project. Each odd prime is a stack two wide with one point sticking up (3 is height 1, 5 height 2, 7 height 3, 11 height 5). Two stacks put together make twice their total height plus 2, so building every pair of stacks reaches the target heights. Proved here: the stacks never leave a gap exactly when Goldbach's conjecture holds, and so does the frontier form (as the stacks arrive in order, every target up to a new stack's height is already built from the stacks before it). These are equivalences only; Goldbach's conjecture itself stays open. Also proved: at the wheel of size 3 every stack above height 1 leaves remainder 0 or 2, never 1, and at any single wheel the surviving stacks, taken in pairs, reach every remainder, so no one wheel can force a gap. Resting on CRT, the same holds for the combined cycle of all the wheels below any bound at once: the good pairs chosen wheel by wheel join into one pair for the whole cycle. The open part is stated exactly as the window statement (window_no_gap, never claimed): every target is two heights, from 1 up to one less than the target, whose stacks survive every wheel up to the square root of twice the target plus 1. That range is far shorter than the combined cycle of those wheels, which is why the combined-cycle result does not reach it; the window statement is proved equivalent to the stack picture and to Goldbach's conjecture. Added 2026-12-04, the layer picture: when a stack arrives it is put together with every stack no taller than itself, and those targets form its layer, which is the whole stack pattern so far slid over by the new height. Proved: a layer runs from one above its height to twice it; every target lies in the span of some stack's layer (Bertrand's postulate); a layer slid over by the difference in height lies inside every later layer; and for two stacks in a row the later layer is exactly the earlier one slid over plus one new mark at twice the new height. The layers covering every target (layers_cover, never claimed) is proved equivalent to no gap and to Goldbach's conjecture. Added 2026-12-06, three exact facts from the layer notes: the rail rule (which 6n plus-or-minus 1 rails can pair to reach a stack count, by its remainder on division by 3) with the matching distance rule, resting on Wheel6; a general list fact that the notes use to read the reach of a fill as the prime gaps added up over the shifts (that reading is not formalized); and a wheel's two combs for an even number coincide exactly when the wheel divides it, and share no split point otherwise.
 
 **Key step:** wheel_no_gap_holds: on a prime wheel only one height is removed (where 2h + 1 = 0), so for a target r at most two heights are bad for a pair (that one and r minus it), and the wheel has at least three positions; the Chinese Remainder Theorem then combines one good pair per wheel.
 

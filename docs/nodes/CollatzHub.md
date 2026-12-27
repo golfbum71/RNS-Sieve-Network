@@ -847,9 +847,9 @@ def halving_formula : Prop :=
 <a id="one_drop_tide"></a>
 ### `one_drop_tide`
 
-A climb from 2^j × m − 1 meets the tide in a single drop of h halvings exactly when the last h binary digits of m match those of the 2-adic number 1/3^j and the halvings outweigh the climb.
+A climb from 2^j × m − 1 meets the tide in a single drop of h halvings when the last h binary digits of m match those of the 2-adic number 1/3^j and the halvings outweigh the climb.
 
-A climb from 2^j times m, less one, meets the tide in a single drop of h halvings exactly when the last h binary digits of m are those of the 2-adic number 1/3^j and the halvings outweigh the climb.
+A climb from 2^j times m, less one, meets the tide in a single drop of h halvings when the last h binary digits of m are those of the 2-adic number 1/3^j and the halvings outweigh the climb.
 
 **In mathematical notation:**
 
@@ -861,9 +861,8 @@ C^{2j+h}(2^j m - 1) = c < 2^j m - 1
 ```
 
 ```lean
-/-- In plain words: A climb from 2^j × m − 1 meets the tide in a single drop of h halvings exactly
-when the last h binary digits of m match those of the 2-adic number 1/3^j and the halvings
-outweigh the climb.
+/-- In plain words: A climb from 2^j × m − 1 meets the tide in a single drop of h halvings when the last
+h binary digits of m match those of the 2-adic number 1/3^j and the halvings outweigh the climb.
 
 **One-drop mountains.** A number `2^j · m − 1` climbs to `3^j · m − 1`. If that
 top is `2^h · c` (that is, `3^j · m = 2^h · c + 1`), the next `h` steps halve it to
@@ -921,9 +920,9 @@ def block_step : Prop :=
 <a id="block_landing"></a>
 ### `block_landing`
 
-A block lands on the start of the next block, 2^j₂ × m₂ − 1, exactly when 3^j × m + 2^d = 2^(d + j₂) × m₂ + 1.
+A block lands on the start of the next block, 2^j₂ × m₂ − 1, whenever 3^j × m + 2^d = 2^(d + j₂) × m₂ + 1.
 
-A block lands on the start of the next block, 2^j2 times m2 less one, exactly when 3^j times m plus 2^d equals 2^(d+j2) times m2 plus one.
+A block lands on the start of the next block, 2^j2 times m2 less one, whenever 3^j times m plus 2^d equals 2^(d+j2) times m2 plus one.
 
 **In mathematical notation:**
 
@@ -935,8 +934,8 @@ C^{2j+d}(2^j m - 1) = 2^{j_2} m_2 - 1
 ```
 
 ```lean
-/-- In plain words: A block lands on the start of the next block, 2^j₂ × m₂ − 1, exactly when 3^j ×
-m + 2^d = 2^(d + j₂) × m₂ + 1.
+/-- In plain words: A block lands on the start of the next block, 2^j₂ × m₂ − 1, whenever 3^j × m + 2^d
+= 2^(d + j₂) × m₂ + 1.
 
 **Where a block lands.** If `3^j · m + 2^d = 2^(d + j₂) · m₂ + 1`, the block
 (climb `j`, drop `d`) lands on `2^(j₂) · m₂ − 1`: the start of the next block, a
@@ -1317,9 +1316,9 @@ def base3_law : Prop :=
 <a id="peak_signature"></a>
 ### `peak_signature`
 
-The top of a climb ends in exactly as many base-3 twos as the climb had steps, less one: binary ones at the start become base-3 twos at the top.
+When m is not a multiple of 3, the climb top 2 × 3^j × m is divisible by 3^j but not by 3^(j + 1); the notes read this as the top ending in a fixed number of base-3 twos.
 
-The top of a climb ends in exactly as many base-3 twos as the climb had steps less one: binary ones at the start become base-3 twos at the top.
+When m is not a multiple of 3, the climb top 2 times 3^j times m is divisible by 3^j but not by 3^(j+1) (the base-3 reading of the top is drawn from this in the notes).
 
 **In mathematical notation:**
 
@@ -1331,8 +1330,8 @@ If $`3 \nmid m`$:
 ```
 
 ```lean
-/-- In plain words: The top of a climb ends in exactly as many base-3 twos as the climb had steps,
-less one: binary ones at the start become base-3 twos at the top.
+/-- In plain words: When m is not a multiple of 3, the climb top 2 × 3^j × m is divisible by 3^j but not
+by 3^(j + 1); the notes read this as the top ending in a fixed number of base-3 twos.
 
 **The peak signature.** The top of a climb of `j + 1` steps from `2^(j+1) · m − 1`
 is `2 · 3^j · m − 1`, and one more than it, `2 · 3^j · m`, is divisible by `3^j` but
@@ -1440,7 +1439,7 @@ collects larger numbers.
 
 **Dropping onto a value.** An odd `q` with `3q + 1 = 2^h · v` reaches `v` after
 `h + 1` steps. (A climb collects such numbers: every climb value `v` with remainder
-2 on division by 3 is reached this way from `(2^(2e+1) v − 1)/3`, all larger than `v`.) -/
+2 on division by 3 is reached this way from `(2^(2e+1) v − 1)/3`, all larger than `v` for `e ≥ 1`.) -/
 def drop_onto : Prop :=
   ∀ q v h : Nat, 3 * q + 1 = 2 ^ h * v → q % 2 = 1 → col^[h + 1] q = v
 ```
@@ -1456,9 +1455,9 @@ def drop_onto : Prop :=
 <a id="shadow_length"></a>
 ### `shadow_length`
 
-A positive number can agree with a negative number in at most about as many binary digits as it has.
+A positive number can agree with a negative number in at most as many binary digits as the positive number plus the size of the negative number has.
 
-A positive number can agree with a negative number in at most about as many binary digits as it has.
+A positive number can agree with a negative number in at most as many binary digits as the positive number plus the size of the negative number has.
 
 **In mathematical notation:**
 
@@ -1467,8 +1466,8 @@ x + a = 2^K y \ \text{ with } \ y \ge 1 \ \Longrightarrow \ 2^K \le x + a
 ```
 
 ```lean
-/-- In plain words: A positive number can agree with a negative number in at most about as many
-binary digits as it has.
+/-- In plain words: A positive number can agree with a negative number in at most as many binary digits
+as the positive number plus the size of the negative number has.
 
 **How long a shadow can last.** A positive number agreeing with a negative number
 `−a` in its last `K` binary digits has `x + a = 2^K · y` with `y` at least 1, so
@@ -1795,9 +1794,9 @@ def offset_third : Prop :=
 <a id="terras_certificate"></a>
 ### `terras_certificate`
 
-At the balance point the number is below its start whenever u × 3^u is less than 3x(2^n − 3^u); so Terras's conjecture holds for every such x.
+At the balance point the number is below its start whenever u × 3^u is less than 3x(2^n − 3^u); so the drop comes at the balance point for every such x.
 
-At the balance point the number is below its start whenever u times 3^u is less than 3x(2^n - 3^u): Terras's conjecture holds for every such x.
+At the balance point the number is below its start whenever u times 3^u is less than 3x(2^n - 3^u): so the drop comes at the balance point for every such x.
 
 **In mathematical notation:**
 
@@ -1810,7 +1809,7 @@ t \cdot 3^t < 3x\,(2^n - 3^t) \ \Longrightarrow \ S^n(x) < x
 
 ```lean
 /-- In plain words: At the balance point the number is below its start whenever u × 3^u is less than
-3x(2^n − 3^u); so Terras's conjecture holds for every such x.
+3x(2^n − 3^u); so the drop comes at the balance point for every such x.
 
 **A certificate for Terras's conjecture.** At the balance point (the first step `n`
 where `3^u < 2^n`, the path not having dropped before), the number is below its start
@@ -1886,9 +1885,9 @@ def terras_needs_long_trip : Prop :=
 <a id="climb_ladder_dead"></a>
 ### `climb_ladder_dead`
 
-After a climb's first step, the nearest ladder number into each climb point is a multiple of 3, so smaller numbers can only join a climb through the next ladder number or a later one.
+After a climb's first step, the nearest ladder number into each climb point (4v + 1) is a multiple of 3; the notes reason from this that smaller numbers can only join a climb through 16v + 5 or a later ladder number.
 
-After a climb's first step, the nearest ladder number into each climb point is a multiple of 3, so smaller numbers can only join through the next ladder number or a later one.
+After a climb's first step, the nearest ladder number into each climb point (4v + 1) is a multiple of 3 (the notes draw from this that smaller numbers join only through 16v + 5 or later).
 
 **In mathematical notation:**
 
@@ -1900,17 +1899,18 @@ For $`a \ge 0`$, $`k \ge 1`$, $`m \ge 1`$:
 ```
 
 ```lean
-/-- In plain words: After a climb's first step, the nearest ladder number into each climb point is a
-multiple of 3, so smaller numbers can only join a climb through the next ladder number or a
-later one.
+/-- In plain words: After a climb's first step, the nearest ladder number into each climb point (4v + 1)
+is a multiple of 3; the notes reason from this that smaller numbers can only join a climb through
+16v + 5 or a later ladder number.
 
 **The nearest way into a climb is closed after its first step.** Every odd
 point of a climb after the start has the form `2^a · 3^k · m − 1` with `k ≥ 1`
 (climb formula). Such a point `v` can only be joined from outside through the
 even point `3v + 1`, by the ladder numbers `4v + 1`, `16v + 5`, `64v + 21`, …;
 the nearest of them, `4v + 1`, is then a multiple of 3, a placeholder that no
-other number steps onto. So a smaller number can only join a climb after its
-first step through `16v + 5` or a later ladder number. -/
+odd number steps onto. The claim is that residue fact; the routing consequence
+(a smaller number can only join a climb after its first step through `16v + 5`
+or a later ladder number) is reasoning from it, not a claim. -/
 def climb_ladder_dead : Prop :=
   ∀ a k m : Nat, 1 ≤ k → 0 < m → (4 * (2 ^ a * 3 ^ k * m - 1) + 1) % 3 = 0
 ```
@@ -1943,7 +1943,7 @@ def collatz_hub_form : Prop :=
 
 ## Explanation
 
-Original to this project (Geo's hub picture of the Collatz 3x+1 map on the 6n±1 columns). Every odd Collatz step lands on a number 6n-2, the hub; from the hub the map takes one of three loops back to the hub, chosen by the index n (the bad loop through the 6n-1 column when n is even, the loop through 6n+2 and 6n+1 when n leaves remainder 1 on division by 4, the loop through 6n+2 straight back when it leaves remainder 3), so the Collatz map becomes a map on the index. Proved here, for every index: the three loops are the Collatz map; a run of bad loops from 2^k·m ends at 3^k·m; exit pairing (the runs from 2^(k+1)·m and 2^k·m meet one loop after they end whenever 3^k·m leaves remainder 1 on division by 4); the three backward links (ladder, run entry, branch entry) are the only ways into a value, the ladder is times 4 in hub values and cycles through the remainders on division by 3, and the exit pair is built into the ladder; only the bad loop raises the index, so every peak ends a run, and every climb to a peak divisible by 3 passes through two thirds of it; and in every block of four consecutive indices the next indices add up to exactly one less (the exact fair-game average). Added the same day, the counting formula for mountains: the tree of a value below a ceiling (every index reaching it without reaching the ceiling) is the value itself plus the trees of its ladder rung, run entry and branch entry, for any value not on a cycle, and is empty at or above the ceiling; unrolled along the ladder (whose rungs are 4, 16, 64, ... times the hub value) this gives the ladder sum, also proved. Also proved: the smaller peaks inside a mountain (members ending a run) are exactly its members leaving remainder 3 on division by 6, and a peak leaving remainder 5 or 13 on division by 16 is always beaten within three loops (the free steps of a climb's staircase). Also proved: after a climb's first step, the nearest ladder number into each climb point (4v + 1) is a multiple of 3, so smaller numbers can only join a climb through 16v + 5 or a later ladder number (notes section 53). The Collatz conjecture itself is stated in hub form and never claimed.
+Original to this project (Geo's hub picture of the Collatz 3x+1 map on the 6n±1 columns). Every odd Collatz step lands on a number 6n-2, the hub; from the hub the map takes one of three loops back to the hub, chosen by the index n (the bad loop through the 6n-1 column when n is even, the loop through 6n+2 and 6n+1 when n leaves remainder 1 on division by 4, the loop through 6n+2 straight back when it leaves remainder 3), so the Collatz map becomes a map on the index. Proved here, for every index: the three loops are the Collatz map; a run of bad loops from 2^k·m ends at 3^k·m; exit pairing (the runs from 2^(k+1)·m and 2^k·m meet one loop after they end whenever 3^k·m leaves remainder 1 on division by 4); the three backward links (ladder, run entry, branch entry) are the only ways into a value, the ladder is times 4 in hub values and cycles through the remainders on division by 3, and the exit pair is built into the ladder; only the bad loop raises the index, so every peak ends a run, and every climb to a peak divisible by 3 passes through two thirds of it; and in every block of four consecutive indices starting at a multiple of 4 the next indices add up to exactly one less (the exact fair-game average). Added the same day, the counting formula for mountains: the tree of a value below a ceiling (every index reaching it without reaching the ceiling) is the value itself plus the trees of its ladder rung, run entry and branch entry, for any value not on a cycle, and is empty at or above the ceiling; unrolled along the ladder (whose rungs are 4, 16, 64, ... times the hub value) this gives the ladder sum, also proved. Also proved: the smaller peaks inside a mountain (members ending a run) are exactly its members leaving remainder 3 on division by 6, and a peak leaving remainder 5 or 13 on division by 16 is always beaten within three loops (the free steps of a climb's staircase). Also proved: after a climb's first step, the nearest ladder number into each climb point (4v + 1) is a multiple of 3, which the notes read as smaller numbers joining a climb only through 16v + 5 or a later ladder number (notes section 53; the routing step is reasoning, not a claim). The Collatz conjecture itself is stated in hub form and never claimed.
 
 **What it adds:** Restates the Collatz map exactly in the network's 6n±1 columns and proves the structure (runs, exits, ladders, funnels) that the numerical studies of this project rest on; no new case of the conjecture is settled.
 

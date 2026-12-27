@@ -11,8 +11,8 @@ node:
   title: "a near-prime between every pair of squares"
   description: >-
     Between every two consecutive squares there is a number with at most four
-    prime factors, counted with repetition. This is a proven, published
-    weakening of Legendre's conjecture, which asks for a prime there.
+    prime factors, counted with repetition. This is a proved weakening (preprint arXiv:2501.18048)
+    of Legendre's conjecture, which asks for a prime there.
   key_step: "Cited from Dudek and Johnston; recorded as a statement with its source, not proved in Lean here."
   notation: |
     $\Omega(a)$ is the number of prime factors of $a$, counted with repeats.
@@ -34,7 +34,7 @@ conclusions:
         source: "Dudek and Johnston, Almost primes between all squares, arXiv:2501.18048 (2025)"
         locator: "Theorem 1.2"
         note: >-
-          Published theorem, cited. Not reproduced in Lean: there is no proof
+          Proved theorem (preprint), cited. Not reproduced in Lean: there is no proof
           file and no sorry.
     designated: paper
 

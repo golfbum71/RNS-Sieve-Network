@@ -12,9 +12,10 @@ import Mathlib.Basic.Real.Basic
 Turn each wheel to a position chosen uniformly at random, independently. By
 the Chinese Remainder Theorem every choice of rotations is exactly one shift
 of the combined cycle, so choosing the rotations at random is the same as
-choosing a shift of the cycle at random. The chance that every member of an
-offset pattern survives is then the number of surviving shifts over the cycle
-length, and that is the product, over the wheels, of one minus the number of
+choosing a shift of the cycle at random. Read that way (the reading is
+motivation; the Lean states only the count share and the one-for-one map), the
+chance that every member of an offset pattern survives is the number of
+surviving shifts over the cycle length, and that share is the product, over the wheels, of one minus the number of
 distinct positions the pattern occupies on that wheel over the wheel size:
 exactly the pattern's survivor share.
 
@@ -29,7 +30,7 @@ Metadata: `formalization.yaml`.
 
 namespace RNS.RandomRotation
 
-/-- In plain words: Picking one position on each wheel up to the limit, in any way you like, always
+/-- In plain words: Picking one position on each wheel below the limit, in any way you like, always
 picks out exactly one position of the combined cycle.
 
 **A setting of the wheels is a shift of the cycle.** For every choice of
@@ -39,8 +40,9 @@ def rotation_is_shift : Prop :=
   ∀ (limit : Nat) (s : ∀ q : active_primes limit, ZMod (q : Nat)),
     ∃! n : ZMod (primorial_modulus limit), crt_map limit n = s
 
-/-- In plain words: The share of the combined cycle where a pattern you choose survives every wheel
-is the product, over the wheels, of the share of each wheel's positions the pattern leaves free.
+/-- In plain words: For the wheels below a limit you choose, the share of the combined cycle where a
+pattern you choose survives every wheel is the product, over those wheels, of the share of each
+wheel's positions the pattern leaves free.
 
 **The survival chance under random rotations.** The shifts of the cycle
 under which every member of the pattern `T` survives every active wheel, as a

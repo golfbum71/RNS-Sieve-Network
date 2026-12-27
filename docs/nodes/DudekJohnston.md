@@ -49,7 +49,7 @@ def dudek_johnston_statement : Prop :=
 
 ## Explanation
 
-Between every two consecutive squares there is a number with at most four prime factors, counted with repetition. This is a proven, published weakening of Legendre's conjecture, which asks for a prime there.
+Between every two consecutive squares there is a number with at most four prime factors, counted with repetition. This is a proved weakening (preprint arXiv:2501.18048) of Legendre's conjecture, which asks for a prime there.
 
 **Key step:** Cited from Dudek and Johnston; recorded as a statement with its source, not proved in Lean here.
 

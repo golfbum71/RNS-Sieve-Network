@@ -19,17 +19,21 @@ node:
   description: >-
     The window is the numbers strictly between a base prime's square and the
     next prime's square. A wheel at a given distance below the base prime
-    marks the window at steps 1, 2, 3 and so on, and each mark is the square
+    marks at steps 1, 2, 3 and so on, two wheel-lengths apart, entering the window once
+    twice the step times the wheel passes the distance squared; each mark is the square
     of the base prime plus the step, minus the square of the distance plus
     the step: a difference of two squares (Fermat's factorization identity).
     The mark is inside the window exactly when twice the step times the wheel
     lies between the distance squared and the distance squared plus the
     window length. Two different wheels share a slot only at a multiple of
-    their product, with a remaining factor of at least 5, so two wheels whose
-    product is at least a fifth of the next prime's square never share a
-    slot. A wheel whose cube reaches the next prime's square makes a new mark
-    only when its row is prime; one whose fourth power reaches it, only when
-    its row is a prime or a product of two primes. These are Legendre's and
+    their product; on the 6n±1 tracks (wheels from 5 up, product below the base
+    prime's square) the remaining factor is at least 5, so two wheels whose
+    product is at least a fifth of the next prime's square never share such a
+    slot. The Lean gives size bounds for the rows: a row that is a product of
+    two numbers each at least the wheel lands past the window when the wheel's
+    cube reaches the next prime's square (and likewise for three factors and the
+    fourth power); that such a wheel's new marks come only from prime rows (or
+    prime and two-prime rows) is a step by hand from these bounds. These are Legendre's and
     Buchstab's bookkeeping in the window's own coordinates; the arrangement
     by distance and step is original to this project (Geoffrey Fischer,
     2026-11-14), the identities are classical.
@@ -95,8 +99,8 @@ conclusions:
     designated: lean-proof
   - id: collision_cofactor
     declaration: RNS.BrocardWindow.collision_cofactor
-    summary: "When two wheels share a slot above the base prime's square, the remaining factor is at least 5."
-    plain: "If two wheels share a place above the base prime's square, and that place is in the 6n±1 columns, the remaining factor is at least 5."
+    summary: "When two wheels whose product is below the base prime's square share a slot above that square, and the remaining factor is neither even nor a multiple of 3, it is at least 5."
+    plain: "If two wheels whose product is below the base prime's square share a place above that square, and the remaining factor is on the 6n±1 tracks (neither even nor a multiple of 3), the remaining factor is at least 5."
     math: |
       If $2 \nmid t$ and $3 \nmid t$:
 
@@ -114,8 +118,8 @@ conclusions:
     designated: lean-proof
   - id: no_collision_large_product
     declaration: RNS.BrocardWindow.no_collision_large_product
-    summary: "Two wheels whose product is at least a fifth of the next prime's square share no slot in the window."
-    plain: "Two wheels whose product is at least a fifth of the next prime's square cannot share a place inside the window."
+    summary: "Two wheels whose product is at least a fifth of the next prime's square share no slot of the window on the 6n±1 tracks (remaining factor neither even nor a multiple of 3)."
+    plain: "Two wheels whose product is at least a fifth of the next prime's square cannot share a place inside the window whose remaining factor is on the 6n±1 tracks (neither even nor a multiple of 3)."
     math: |
       If $N \le 5 q_1 q_2$, $2 \nmid t$ and $3 \nmid t$:
 

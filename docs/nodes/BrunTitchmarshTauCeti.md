@@ -48,7 +48,7 @@ def prime_count_ap_le : Prop :=
 
 ## Explanation
 
-Tau Ceti proves the Brun-Titchmarsh bound for primes in arithmetic progressions: there is one constant C such that for every cycle length k, every position a on that cycle and every x above k, the primes up to x at position a number at most C x divided by the totient of k times log(x/k). The position need not be coprime to k. With k = 6 it bounds each column 6n - 1 and 6n + 1. The constant is shown only to exist. The definition and statement are copied here word for word as a named hypothesis.
+Tau Ceti proves the Brun-Titchmarsh bound for primes in arithmetic progressions: there is one constant C such that for every cycle length k, every position a on that cycle and every x above k, the primes up to x at position a number at most C x divided by the totient of k times log(x/k). The position need not be coprime to k. With k = 6 it bounds each column 6n - 1 and 6n + 1 up to x. The statement only asserts a constant exists; Tau Ceti's proof takes 906. The definition and statement are copied here word for word as a named hypothesis.
 
 **Key step:** Outside source: word for word Tau Ceti's exists_primeCountAP_le_mul_div_totient_mul_log (SelbergSieve/BrunTitchmarsh.lean); nothing is proved here.
 
@@ -65,7 +65,7 @@ Published work this node rests on or relates to; each entry says how.
 Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
 
 - [`BrunTitchmarshPNT`](BrunTitchmarshPNT.md) — the window form (primes in an interval) from PNT+; Tau Ceti's is the progression form, any cycle length k and position a
-- [`RailBrunTitchmarsh`](RailBrunTitchmarsh.md) — its planned sharper column bound is the case k = 6 of this progression bound, up to the constant
+- [`RailBrunTitchmarsh`](RailBrunTitchmarsh.md) — this gives its column count up to x (k = 6); its planned window form, primes in a short interval anywhere, is a different statement that does not follow from this one
 
 ## History
 

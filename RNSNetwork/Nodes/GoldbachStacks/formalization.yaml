@@ -43,12 +43,12 @@ node:
     Added 2026-12-06, three exact facts from the layer notes: the rail rule
     (which 6n plus-or-minus 1 rails can pair to reach a stack count, by its
     remainder on division by 3) with the matching distance rule, resting on
-    Wheel6; the reach of a fill is the prime gaps added up over the shifts;
+    Wheel6; a general list fact that the notes use to read the reach of a fill as the prime gaps added up over the shifts (that reading is not formalized);
     and a wheel's two combs for an even number coincide exactly when the
     wheel divides it, and share no split point otherwise.
   key_step: "wheel_no_gap_holds: on a prime wheel only one height is removed (where 2h + 1 = 0), so for a target r at most two heights are bad for a pair (that one and r minus it), and the wheel has at least three positions; the Chinese Remainder Theorem then combines one good pair per wheel."
   notation: |
-    A **stack** is an $h \ge 1$ with $2h+1$ prime.
+    A **stack** is an $h \ge 1$ with $2h+1$ prime. In the rail and distance rules, the **stack count** of an even number is half of it (one more than its target height), as in the notes.
 
     **Goldbach:** every even $n > 2$ is a sum of two primes.
 
@@ -346,8 +346,8 @@ conclusions:
     designated: lean-proof
   - id: reach_is_gap_sum
     declaration: RNS.GoldbachStacks.reach_is_gap_sum
-    summary: "Rising from a number through a list, the start plus the gaps along the way is the last number reached; so the reach of a fill is the prime gaps added up over the shifts."
-    plain: "Rising from a number through a list, the start plus the gaps along the way is the last number reached, so the reach of a fill is the prime gaps added up."
+    summary: "Rising from a number through a list, the start plus the gaps along the way is the last number reached (a general list fact; the notes apply it to read the reach of a fill as the prime gaps added up over the shifts)."
+    plain: "Rising from a number through a list, the start plus the gaps along the way is the last number reached (a general fact about lists; the notes apply it to read the reach of a fill as the prime gaps added up)."
     math: |
       For $a_0 \le a_1 \le \dots \le a_n$:
 

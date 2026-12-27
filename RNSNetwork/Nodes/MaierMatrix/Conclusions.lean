@@ -17,9 +17,9 @@ The entry in row `r` and column `c` is `r P + c`.
 
 * **The double count.** Counting the prime entries row by row and column by
   column gives the same total.
-* **A row's prime entries are all the primes of its window.** From the
-  first row on, every prime in the window from `r P + 1` to `r P + U` is an
-  entry of the matrix: a prime that large is no wheel, so no wheel divides it,
+* **A row has as many prime entries as its window has primes.** From the
+  first row on, the count of prime entries equals the count of primes in the
+  window from `r P + 1` to `r P + U` (the proof matches them one to one): a prime that large is no wheel, so no wheel divides it,
   and its column (the prime minus `r P`) survives. Each row of the matrix
   therefore counts the primes of a short window exactly.
 * **Maier's theorem** (cited, not proved here). For every power above 1,
@@ -49,9 +49,8 @@ def maier_column_identity : Prop :=
     ∑ r ∈ rows, ((survivors_upto W U).filter (fun c => (r * W.prod id + c).Prime)).card =
       ∑ c ∈ survivors_upto W U, (rows.filter (fun r => (r * W.prod id + c).Prime)).card
 
-/-- In plain words: In any row from the first on, the primes in the row are exactly all the primes
-in that row's window, because the sieved-out positions are multiples of a small prime and so
-cannot be prime there.
+/-- In plain words: In any row from the first on, the row holds as many primes as that row's window,
+because the sieved-out positions are multiples of a small prime and so cannot be prime there.
 
 **A row counts the primes of its window.** For prime wheels `W` with
 product `P` and a row number `r` of at least 1, the prime entries of row `r`
@@ -65,9 +64,9 @@ def maier_row_count : Prop :=
 noncomputable def primes_in_window (x : ℕ) (A : ℝ) : ℕ :=
   ((Finset.Ioc x (x + ⌊Real.log x ^ A⌋₊)).filter Nat.Prime).card
 
-/-- In plain words: For any window length a little bigger than the log of the starting point, there
-are windows holding noticeably more primes than expected and windows holding noticeably fewer,
-infinitely often (cited).
+/-- In plain words: For any window whose length is the log of the starting point raised to any power
+above 1, there are windows holding noticeably more primes than expected and windows holding
+noticeably fewer, infinitely often (cited).
 
 **Maier's theorem** (Maier 1985; cited). For every power `A` above 1 there
 is a margin `δ > 0` such that, beyond every point, some window of length

@@ -26,7 +26,7 @@ node:
     division by 3, and the exit pair is built into the ladder; only the bad loop
     raises the index, so every peak ends a run, and every climb to a peak
     divisible by 3 passes through two thirds of it; and in every block of four
-    consecutive indices the next indices add up to exactly one less (the exact
+    consecutive indices starting at a multiple of 4 the next indices add up to exactly one less (the exact
     fair-game average). Added the same day, the counting formula for
     mountains: the tree of a value below a ceiling (every index reaching it
     without reaching the ceiling) is the value itself plus the trees of its
@@ -36,7 +36,7 @@ node:
     proved. Also proved: the smaller peaks inside a mountain (members ending a
     run) are exactly its members leaving remainder 3 on division by 6, and a
     peak leaving remainder 5 or 13 on division by 16 is always beaten within
-    three loops (the free steps of a climb's staircase). Also proved: after a climb's first step, the nearest ladder number into each climb point (4v + 1) is a multiple of 3, so smaller numbers can only join a climb through 16v + 5 or a later ladder number (notes section 53). The Collatz conjecture itself is stated in hub form and never
+    three loops (the free steps of a climb's staircase). Also proved: after a climb's first step, the nearest ladder number into each climb point (4v + 1) is a multiple of 3, which the notes read as smaller numbers joining a climb only through 16v + 5 or a later ladder number (notes section 53; the routing step is reasoning, not a claim). The Collatz conjecture itself is stated in hub form and never
     claimed.
   key_step: "counting_step: every index entering v is its ladder rung, its run entry or its branch entry (`predecessors_complete`), and these three trees do not overlap because v is not on a cycle; so a tree's size is 1 plus the three smaller trees."
   notation: |
@@ -453,8 +453,8 @@ conclusions:
 
   - id: one_drop_tide
     declaration: RNS.CollatzHub.one_drop_tide
-    summary: "A climb from 2^j times m, less one, meets the tide in a single drop of h halvings exactly when the last h binary digits of m are those of the 2-adic number 1/3^j and the halvings outweigh the climb."
-    plain: "A climb from 2^j × m − 1 meets the tide in a single drop of h halvings exactly when the last h binary digits of m match those of the 2-adic number 1/3^j and the halvings outweigh the climb."
+    summary: "A climb from 2^j times m, less one, meets the tide in a single drop of h halvings when the last h binary digits of m are those of the 2-adic number 1/3^j and the halvings outweigh the climb."
+    plain: "A climb from 2^j × m − 1 meets the tide in a single drop of h halvings when the last h binary digits of m match those of the 2-adic number 1/3^j and the halvings outweigh the climb."
     math: |
       If $3^j m = 2^h c + 1$ and $3^j m + 2^h \le 2^{j+h} m$:
 
@@ -489,8 +489,8 @@ conclusions:
 
   - id: block_landing
     declaration: RNS.CollatzHub.block_landing
-    summary: "A block lands on the start of the next block, 2^j2 times m2 less one, exactly when 3^j times m plus 2^d equals 2^(d+j2) times m2 plus one."
-    plain: "A block lands on the start of the next block, 2^j₂ × m₂ − 1, exactly when 3^j × m + 2^d = 2^(d + j₂) × m₂ + 1."
+    summary: "A block lands on the start of the next block, 2^j2 times m2 less one, whenever 3^j times m plus 2^d equals 2^(d+j2) times m2 plus one."
+    plain: "A block lands on the start of the next block, 2^j₂ × m₂ − 1, whenever 3^j × m + 2^d = 2^(d + j₂) × m₂ + 1."
     math: |
       If $m_2 \ge 1$ and $3^j m + 2^d = 2^{d+j_2} m_2 + 1$:
 
@@ -671,8 +671,8 @@ conclusions:
 
   - id: peak_signature
     declaration: RNS.CollatzHub.peak_signature
-    summary: "The top of a climb ends in exactly as many base-3 twos as the climb had steps less one: binary ones at the start become base-3 twos at the top."
-    plain: "The top of a climb ends in exactly as many base-3 twos as the climb had steps, less one: binary ones at the start become base-3 twos at the top."
+    summary: "When m is not a multiple of 3, the climb top 2 times 3^j times m is divisible by 3^j but not by 3^(j+1) (the base-3 reading of the top is drawn from this in the notes)."
+    plain: "When m is not a multiple of 3, the climb top 2 × 3^j × m is divisible by 3^j but not by 3^(j + 1); the notes read this as the top ending in a fixed number of base-3 twos."
     math: |
       If $3 \nmid m$:
 
@@ -739,8 +739,8 @@ conclusions:
     designated: lean-proof
   - id: shadow_length
     declaration: RNS.CollatzHub.shadow_length
-    summary: "A positive number can agree with a negative number in at most about as many binary digits as it has."
-    plain: "A positive number can agree with a negative number in at most about as many binary digits as it has."
+    summary: "A positive number can agree with a negative number in at most as many binary digits as the positive number plus the size of the negative number has."
+    plain: "A positive number can agree with a negative number in at most as many binary digits as the positive number plus the size of the negative number has."
     math: |
       $$x + a = 2^K y \ \text{ with } \ y \ge 1 \ \Longrightarrow \ 2^K \le x + a$$
     imports: []
@@ -898,8 +898,8 @@ conclusions:
     designated: lean-proof
   - id: terras_certificate
     declaration: RNS.CollatzHub.terras_certificate
-    summary: "At the balance point the number is below its start whenever u times 3^u is less than 3x(2^n - 3^u): Terras's conjecture holds for every such x."
-    plain: "At the balance point the number is below its start whenever u × 3^u is less than 3x(2^n − 3^u); so Terras's conjecture holds for every such x."
+    summary: "At the balance point the number is below its start whenever u times 3^u is less than 3x(2^n - 3^u): so the drop comes at the balance point for every such x."
+    plain: "At the balance point the number is below its start whenever u × 3^u is less than 3x(2^n − 3^u); so the drop comes at the balance point for every such x."
     math: |
       Write $t = t_n(x)$. If $2^i \le 3^{t_i(x)}$ for all $i < n$, and $3^t < 2^n$:
 
@@ -937,8 +937,8 @@ conclusions:
 
   - id: climb_ladder_dead
     declaration: RNS.CollatzHub.climb_ladder_dead
-    summary: "After a climb's first step, the nearest ladder number into each climb point is a multiple of 3, so smaller numbers can only join through the next ladder number or a later one."
-    plain: "After a climb's first step, the nearest ladder number into each climb point is a multiple of 3, so smaller numbers can only join a climb through the next ladder number or a later one."
+    summary: "After a climb's first step, the nearest ladder number into each climb point (4v + 1) is a multiple of 3 (the notes draw from this that smaller numbers join only through 16v + 5 or later)."
+    plain: "After a climb's first step, the nearest ladder number into each climb point (4v + 1) is a multiple of 3; the notes reason from this that smaller numbers can only join a climb through 16v + 5 or a later ladder number."
     math: |
       For $a \ge 0$, $k \ge 1$, $m \ge 1$:
 

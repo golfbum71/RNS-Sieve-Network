@@ -23,9 +23,9 @@ Cited, not proved in Lean. Metadata: `formalization.yaml`.
 
 namespace RNS.StepanovWeil
 
-/-- In plain words: On an odd prime wheel, for a pattern whose offsets all sit on different
-positions, the character sum of the product of distances, squared, is at most (number of offsets
-− 1)² times the wheel size (cited).
+/-- In plain words: On an odd prime wheel, for a pattern of at least one offset whose offsets all sit on
+different positions, the character sum of the product of the position shifted by each offset,
+squared, is at most (number of offsets − 1)² times the wheel size (cited).
 
 **Weil's bound, pattern form** (cited). On an odd prime wheel, for an offset
 pattern with at least one member and no two members on the same position, the

@@ -21,7 +21,7 @@ Every nontrivial zero of the Riemann zeta function has real part one half (Mathl
 
 **In mathematical notation:**
 
-For every complex $`s`$ that is not a trivial zero:
+For every complex $`s \ne 1`$ that is not a trivial zero:
 
 
 ```math

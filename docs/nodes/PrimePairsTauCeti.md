@@ -17,9 +17,9 @@ $`\mathfrak{S}(c) = \prod_{p \mid c,\ p \ne 2} \frac{p - 1}{p - 2}`$ is the shif
 <a id="prime_pairs_le"></a>
 ### `prime_pairs_le`
 
-there is one constant such that, for any nonzero shift c and any bound x you pick, the numbers n up to x with n and |n - c| both prime number at most that constant times the shift's correction factor times x over log squared x.
+there is one constant such that, for any nonzero shift c and any bound x of at least 0 you pick, the numbers n up to x with n and |n - c| both prime number at most that constant times the shift's correction factor times x over log squared x.
 
-One constant bounds, for every nonzero shift c and every x, the n up to x with n and |n - c| both prime by C times the shift's correction factor times x / log^2 x (outside source; word for word Tau Ceti exists_card_filter_prime_and_prime_sub_le_mul_div_log_sq).
+One constant bounds, for every nonzero shift c and every x ≥ 0, the n up to x with n and |n - c| both prime by C times the shift's correction factor times x / log^2 x (outside source; word for word Tau Ceti exists_card_filter_prime_and_prime_sub_le_mul_div_log_sq).
 
 **In mathematical notation:**
 
@@ -31,7 +31,7 @@ There is $`C > 0`$ such that for every integer $`c \ne 0`$ and every real $`x \g
 ```
 
 ```lean
-/-- In plain words: there is one constant such that, for any nonzero shift c and any bound x you pick, the numbers n up to x with n and |n - c| both prime number at most that constant times the shift's correction factor times x over log squared x.
+/-- In plain words: there is one constant such that, for any nonzero shift c and any bound x of at least 0 you pick, the numbers n up to x with n and |n - c| both prime number at most that constant times the shift's correction factor times x over log squared x.
 
 **Selberg's upper bound for prime pairs** (outside source; word for word Tau Ceti's
 `TauCeti.exists_card_filter_prime_and_prime_sub_le_mul_div_log_sq`). -/

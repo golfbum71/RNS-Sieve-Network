@@ -17,7 +17,7 @@ $`\left(\frac{x}{p}\right)`$ is $`0`$ if $`p \mid x`$, $`1`$ if $`x`$ is a nonze
 <a id="weil_pattern_bound"></a>
 ### `weil_pattern_bound`
 
-On an odd prime wheel, for a pattern whose offsets all sit on different positions, the character sum of the product of distances, squared, is at most (number of offsets − 1)² times the wheel size (cited).
+On an odd prime wheel, for a pattern of at least one offset whose offsets all sit on different positions, the character sum of the product of the position shifted by each offset, squared, is at most (number of offsets − 1)² times the wheel size (cited).
 
 On an odd prime wheel, for a pattern of at least one offset with no two on the same position, the squared character sum of the product of distances is at most (pattern size − 1)² times the wheel size (cited).
 
@@ -31,9 +31,9 @@ For a prime $`p \ne 2`$ at which the $`k`$ offsets leave $`k`$ different remaind
 ```
 
 ```lean
-/-- In plain words: On an odd prime wheel, for a pattern whose offsets all sit on different
-positions, the character sum of the product of distances, squared, is at most (number of offsets
-− 1)² times the wheel size (cited).
+/-- In plain words: On an odd prime wheel, for a pattern of at least one offset whose offsets all sit on
+different positions, the character sum of the product of the position shifted by each offset,
+squared, is at most (number of offsets − 1)² times the wheel size (cited).
 
 **Weil's bound, pattern form** (cited). On an odd prime wheel, for an offset
 pattern with at least one member and no two members on the same position, the
@@ -55,7 +55,7 @@ def weil_pattern_bound : Prop :=
 
 ## Explanation
 
-On an odd prime wheel, take an offset pattern whose members sit on different positions of the wheel and multiply a position's distances from all of them. The quadratic character of that product, added around the wheel, has square at most (the number of offsets minus 1) squared times the wheel size: a sum of wheel-size many terms of size 1 cancels down to about the square root of the wheel size. This is Weil's bound (1948) for the curve y² = the product; Stepanov (1969) found an elementary proof with an auxiliary polynomial that vanishes to high order. Cited, not proved in Lean; Stepanov's method is the route to a Lean proof, since it needs no algebraic geometry.
+On an odd prime wheel, take a pattern of at least one offset whose members sit on different positions of the wheel and multiply the position shifted by each of them. The quadratic character of that product, added around the wheel, has square at most (the number of offsets minus 1) squared times the wheel size: a sum of wheel-size many terms of size 1 cancels down to about the square root of the wheel size. This is Weil's bound (1948) for the curve y² = the product; Stepanov (1969) found an elementary proof with an auxiliary polynomial that vanishes to high order. Cited, not proved in Lean; Stepanov's method is the route to a Lean proof, since it needs no algebraic geometry.
 
 **Key step:** Cited (Weil's bound, with Stepanov's elementary method); recorded as a statement with its source, not proved in Lean here.
 

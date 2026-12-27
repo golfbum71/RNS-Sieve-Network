@@ -104,7 +104,7 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 
 - [`GapTracks`](GapTracks.md) — which gaps each column allows
 - [`DirichletColumns`](DirichletColumns.md) — the same two progressions modulo 6: each column holds infinitely many primes, the lower-bound side of this node's upper bound
-- [`BrunTitchmarshTauCeti`](BrunTitchmarshTauCeti.md) — the case k = 6 of Tau Ceti's progression bound (prime_count_ap_le) bounds one column directly, with a constant only shown to exist
+- [`BrunTitchmarshTauCeti`](BrunTitchmarshTauCeti.md) — the case k = 6 of Tau Ceti's progression bound (prime_count_ap_le) bounds one column's primes up to x (constant 906 in their proof); the planned window form, primes in a short interval anywhere, is a different statement that does not follow from it
 
 ## History
 

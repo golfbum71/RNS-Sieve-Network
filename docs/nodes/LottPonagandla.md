@@ -11,7 +11,7 @@
 <a id="lott_ponagandla_statement"></a>
 ### `lott_ponagandla_statement`
 
-Some gap b from 1 to 246 works for every finite list of whole-number polynomials that are 0 at 0: for some positive x and y, every x + P(y) and x + P(y) + b is prime (cited).
+Some gap b from 1 to 246 works for every finite list of integer polynomials that are 0 at 0: for some positive x and y, every x + P(y) and x + P(y) + b is prime (cited).
 
 Some gap b from 1 to 246 works for every finite list of integer polynomials vanishing at 0: all x + P(y) and x + P(y) + b are prime for some x, y (cited).
 
@@ -25,8 +25,8 @@ There is one gap $`b`$ with $`1 \le b \le 246`$ that works for every finite list
 ```
 
 ```lean
-/-- In plain words: Some gap b from 1 to 246 works for every finite list of whole-number polynomials
-that are 0 at 0: for some positive x and y, every x + P(y) and x + P(y) + b is prime (cited).
+/-- In plain words: Some gap b from 1 to 246 works for every finite list of integer polynomials that are
+0 at 0: for some positive x and y, every x + P(y) and x + P(y) + b is prime (cited).
 
 **Lott–Ponagandla, Corollary 1.2** (cited): some gap `b` from 1 to 246
 works for every finite list of integer polynomials vanishing at 0. -/

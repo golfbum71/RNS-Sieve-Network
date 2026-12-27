@@ -24,7 +24,7 @@ node:
     steps and reading the facts as wheel positions in the 6n±1 framework are this
     network's. Nothing here decides whether there are finitely or infinitely many
     Fermat or Mersenne primes.
-  key_step: "mersenne_wheel_form_holds: if q divides 2^p − 1 then 2 has order exactly p on the wheel q, and an order always divides q − 1; since q − 1 is also even, 2p divides q − 1."
+  key_step: "mersenne_wheel_form_holds: for an odd prime p, if a prime q divides 2^p − 1 then 2 has order exactly p on the wheel q, and an order always divides q − 1; since q − 1 is also even, 2p divides q − 1."
   notation: |
     $F_j = 2^{2^j} + 1$ is the $j$-th Fermat number, for $j \ge 0$.
 

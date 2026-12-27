@@ -21,7 +21,7 @@ node:
     speed that blocks it, which keeps the sped-up runner off the fence post at the time one over the number
     of runners. This is the wheel-native part of the link between tight lonely runners and Jacobsthal''s
     problem (JacobsthalTightness): the longer the blocked runs of a wheel cycle, the more a runner can
-    be sped up. Goddyn and Wong 2006, Theorem 2.1 (sufficiency direction) and Lemma 3.2, at times that
+    be sped up. Goddyn and Wong 2006, Theorem 2.1 (sufficiency of the blocked-run condition, multiplier at least 2; its two-runner and (3, 1, 4) branches are not proved here) and Lemma 3.2, at times that
     are fractions; never strictly lonely means every fractional time has a runner at most one part from
     the start. Several runners at once (Theorem 3.1): speed them up one at a time in increasing order;
     each sped-up speed is even (its blocked run contains a power of 2) and more than half the field (a
@@ -64,7 +64,7 @@ conclusions:
   summary: Replacing one speed r by m times it keeps a set never strictly lonely, if the wheels of r and
     the inverse remainders for r are covered by unchanged speeds in the right range (Goddyn and Wong,
     Lemma 3.2).
-  plain: "Replacing one speed r by m × r keeps a set never strictly lonely, provided r / p is still in the set for every prime p dividing r, and every remainder coprime to r is matched by an unchanged speed in the right range."
+  plain: "Replacing one speed r by m × r keeps a set never strictly lonely, provided r / p is still in the set for every prime p dividing r, and every remainder coprime to r is matched by a speed of the new set in the right range."
   math: |
     Let $n \ge 2$, $1 \le r \le n$, $m \ge 2$, and let $X$ be never strictly lonely. Let $X'$ be $X$ with $r$ taken out and $mr$ put in. Suppose
 
@@ -196,7 +196,7 @@ conclusions:
 sources:
 - title: L. Goddyn and E. B. Wong, Tight instances of the lonely runner, Integers 6 (2006) A38
   url: https://www.sfu.ca/~goddyn/Papers/063tight_lonely_runner.tex.txt
-  relationship: Theorem 2.1 (sufficiency) and Lemma 3.2, proved here at fractional times
+  relationship: Theorem 2.1 (sufficiency of the blocked-run condition, multiplier at least 2), Theorem 3.1 (sufficiency) and Lemma 3.2, proved here at fractional times
 - title: Tight instances of the Lonely Runner Conjecture, one-entry modifications and the growth of speeds,
     arXiv 2608.13599
   url: https://arxiv.org/abs/2608.13599
