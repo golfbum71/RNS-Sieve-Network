@@ -84,6 +84,7 @@ import RNSSolutions.TwinSquareWindow
 import RNSSolutions.BrunSharp
 import RNSSolutions.ErdosSmallGaps
 import RNSSolutions.PrimeNumberTheorem
+import RNSSolutions.BandSmoothCount
 
 /-!
 # Assembling the network
@@ -927,3 +928,12 @@ theorem RNS.ErdosSmallGaps.erdos_small_gaps_of_pnt (h : RNS.PrimeNumberTheorem.p
     RNS.SelbergTwinRails.selberg_gap_bound_holds RNS.Schnirelmann.pair_factor_second_moment_holds
 
 #print axioms RNS.ErdosSmallGaps.erdos_small_gaps_of_pnt
+
+/-- `SmoothNumbers`, `MertensFirstTauCeti` → `BandSmoothCount`: the count of numbers built from a band
+of wheels. The one remaining hypothesis is the outside claim
+`MertensFirstTauCeti.mertens_first_upper` (from Tau Ceti). -/
+theorem RNS.BandSmoothCount.band_smooth_bound_of_mertens_first
+    (h : RNS.MertensFirstTauCeti.mertens_first_upper) : RNS.BandSmoothCount.band_smooth_bound :=
+  RNS.BandSmoothCount.band_smooth_bound_step RNS.SmoothNumbers.rankin_upper_holds h
+
+#print axioms RNS.BandSmoothCount.band_smooth_bound_of_mertens_first

@@ -128,3 +128,5 @@ import RNSNetwork.Nodes.MertensTauCeti.Conclusions
 import RNSNetwork.Nodes.BrunSharp.Conclusions
 import RNSNetwork.Nodes.ErdosSmallGaps.Conclusions
 import RNSNetwork.Nodes.ErdosRankin.Conclusions
+import RNSNetwork.Nodes.MertensFirstTauCeti.Conclusions
+import RNSNetwork.Nodes.BandSmoothCount.Conclusions

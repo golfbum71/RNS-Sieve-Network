@@ -116,3 +116,4 @@ import RNSSolutions.VocabularyChecks
 import RNSSolutions.BrunSharp
 import RNSSolutions.ErdosSmallGaps
 import RNSSolutions.ErdosRankin
+import RNSSolutions.BandSmoothCount

@@ -1,0 +1,61 @@
+# Node metadata, following the shape of IEANTN's formalization.yaml.
+# See docs/NODE_LIST.md for the plain-language list of all nodes.
+
+node:
+  id: BandSmoothCount.v1
+  family: BandSmoothCount
+  version: v1
+  order: 150
+  kind: paper
+  status: active
+  title: few numbers are built only from mid-sized wheels
+  description: >-
+    For prime wheels each at most z and at least 2e^t (with 2t at most log z), the numbers up to Y
+    built only from those wheels number at most Y times e to the (-(t / log z) log Y + the sum of 1/p
+    + t e^t (1 + (log 4 + 4) / log z) + e^(2t) times the sum of 1/p^2). Rankin's trick at the
+    exponent 1 - t / log z, made explicit with Mertens' first theorem. The count that stage 2 of
+    ErdosRankin needs for the numbers built from the middle wheels.
+  improves: >-
+    SmoothNumbers' Rankin bound leaves the Euler product unevaluated; this evaluates it, so the saving
+    e^(-(t / log z) log Y) can be weighed against an explicit cost.
+  key_step: >-
+    wheel_factor_le: on each wheel p the factor 1 / (1 - p^(t / log z - 1)) is at most e to the
+    (1/p + (t / log z) e^t log p / p + e^(2t) / p^2), since p^(t / log z) = e^s with s between 0 and
+    t gives p^(t / log z) at most 1 + s e^t, and 1/(1 - u) is at most e^(u + u^2) for u up to 1/2.
+conclusions:
+- id: band_smooth_bound
+  declaration: RNS.BandSmoothCount.band_smooth_bound
+  summary: The numbers up to Y built from wheels in a band up to z number at most Y times an explicit
+    exponential with the saving -(t / log z) log Y.
+  plain: "For prime wheels each at most z and at least 2e^t (with 2t ≤ log z), the numbers up to Y built only from those wheels number at most Y times e to the (−(t/log z) log Y + the sum of 1/p + t e^t (1 + (log 4 + 4)/log z) + e^(2t) times the sum of 1/p²)."
+  math: |
+    If $1 \le z$, $0 < t$, $2t \le \log z$ and every $p \in W$ is a prime with $2e^t \le p \le z$, then
+
+    $$\#\{n \le Y : p \mid n \Rightarrow p \in W\} \le Y \exp\Bigl(-\frac{t}{\log z}\log Y + \sum_{p \in W}\frac1p + t e^t\Bigl(1 + \frac{\log 4 + 4}{\log z}\Bigr) + e^{2t}\sum_{p \in W}\frac1{p^2}\Bigr)$$
+  imports:
+  - SmoothNumbers.v1.rankin_upper
+  - MertensFirstTauCeti.v1.mertens_first_upper
+  imports_status: identified
+  justifications:
+  - id: lean-proof
+    kind: lean-draft
+    solution: RNSSolutions/BandSmoothCount.lean
+    declaration: RNS.BandSmoothCount.band_smooth_bound_step
+    note: Draft (2026-12-27), awaiting the GitHub build. The step takes its imports as named
+      hypotheses; in RNSSolutions/Assemble.lean the arrow from SmoothNumbers is joined
+      (`band_smooth_bound_of_mertens_first`), leaving only the outside claim
+      MertensFirstTauCeti.mertens_first_upper.
+  designated: lean-proof
+sources:
+- title: A. Hildebrand and G. Tenenbaum, Integers without large prime factors, J. Théor. Nombres Bordeaux 5 (1993)
+  url: https://doi.org/10.5802/jtnb.101
+  relationship: Rankin's method, equation (1.3) and the surrounding discussion
+- title: K. Ford, Sieve Methods Lecture Notes, Spring 2023
+  url: https://mail.ford126.web.illinois.edu/sieve2023.pdf
+  relationship: Section 8.2.1 uses this kind of count for the numbers built from the middle wheels
+related:
+- node: ErdosRankin
+  note: stage 2 uses this count for the numbers built from the middle wheels
+history:
+  - date: "2026-12-27"
+    note: "BandSmoothCount: draft, for ErdosRankin stage 2."
