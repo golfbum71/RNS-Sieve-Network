@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Geoffrey Fischer
 -/
 import RNSNetwork.Nodes.BrunTwinBound.Conclusions
+import RNSNetwork.Nodes.BrunTwinCount.Conclusions
 import Mathlib.Algebra.BigOperators.Group.Finset.Powerset -- `Finset.sum_powerset_insert`
 import Mathlib.Algebra.BigOperators.Ring.Finset            -- `Finset.mul_sum`
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset      -- `Finset.prod_nonneg`
@@ -25,11 +26,17 @@ file is not a node, holds no claims and draws no arrows.
 * `bounded_sets_sum_le_one_add_sum_pow`: the sum of products over the sets of
   at most `t` wheels is at most (1 + the sum of the weights)^t.
 * `pow_div_factorial_le_exp_mul_sub`: S^n / n! ≤ e^(eS − n).
+* `exists_wheel_bound`: the first whole number at least e^a, for a ≥ 1, lies
+  between 2 and e^(a + 1), with a ≤ log L ≤ a + 1.
+* `twin_g_sum_le_two_mul_prime_reciprocals`: the total twin share of the wheels
+  below L is at most twice the prime reciprocals up to L.
+* `twin_rho_bounded_sets_le`: the twin roots over the sets of at most t wheels
+  below L come to at most (3L)^t.
 -/
 
 namespace RNS.BrunSieveFacts
 
-open RNS.BrunTwinBound
+open RNS.BrunTwinBound RNS.BrunTwinCount
 
 /-- **Routine.** Each twin share lies between 0 and 2/p. -/
 theorem twin_g_bounds (p : ℕ) (hp : p.Prime) : 0 ≤ twin_g p ∧ twin_g p ≤ 2 * (1 / (p : ℝ)) := by
@@ -141,5 +148,92 @@ theorem pow_div_factorial_le_exp_mul_sub (S : ℝ) (hS : 0 ≤ S) (n : ℕ) :
       = Real.exp 1 ^ n * S ^ n / (n.factorial : ℝ) := by ring
     _ ≤ Real.exp (Real.exp 1 * S) := h
 
+
+/-! ### The wheels below `L` -/
+
+/-- **Step.** For `a ≥ 1`, the first whole number `L` at least `e^a` is at least 2, has
+`a ≤ log L ≤ a + 1`, and is at most `e^(a + 1)`. -/
+theorem exists_wheel_bound {a : ℝ} (ha : 1 ≤ a) :
+    ∃ L : ℕ, 2 ≤ L ∧ a ≤ Real.log L ∧ (L : ℝ) ≤ Real.exp (a + 1) ∧ Real.log L ≤ a + 1 := by
+  obtain ⟨L, hLdef⟩ : ∃ L : ℕ, L = ⌈Real.exp a⌉₊ := ⟨_, rfl⟩
+  have hL1 : Real.exp a ≤ (L : ℝ) := by rw [hLdef]; exact Nat.le_ceil _
+  have hL2 : (L : ℝ) < Real.exp a + 1 := by
+    rw [hLdef]; exact Nat.ceil_lt_add_one (Real.exp_pos _).le
+  have hea : 2 ≤ Real.exp a := by linarith [Real.add_one_le_exp a]
+  have hL2' : (2 : ℝ) ≤ (L : ℝ) := by linarith
+  have hLpos : (0 : ℝ) < (L : ℝ) := by linarith
+  have he2 : (2 : ℝ) ≤ Real.exp 1 := by linarith [Real.add_one_le_exp 1]
+  -- L ≤ e^a + 1 ≤ e · e^a = e^(a + 1).
+  have hLexp : (L : ℝ) ≤ Real.exp (a + 1) := by
+    rw [Real.exp_add]
+    have h1 := mul_le_mul_of_nonneg_left he2 (Real.exp_pos a).le
+    linarith
+  refine ⟨L, by exact_mod_cast hL2', ?_, hLexp, ?_⟩
+  · rw [← Real.log_exp a]
+    exact Real.log_le_log (Real.exp_pos _) hL1
+  · calc Real.log L ≤ Real.log (Real.exp (a + 1)) := Real.log_le_log hLpos hLexp
+      _ = a + 1 := Real.log_exp _
+
+/-- **Routine.** The total twin share of the wheels below `L` is at most twice the sum of the
+prime reciprocals up to `L`. -/
+theorem twin_g_sum_le_two_mul_prime_reciprocals (L : ℕ) :
+    ∑ p ∈ active_primes L, twin_g p
+      ≤ 2 * ∑ p ∈ Finset.Ioc 0 ⌊(L : ℝ)⌋₊ with p.Prime, (1 : ℝ) / p := by
+  have hWp : ∀ q ∈ active_primes L, q.Prime := fun q hq => (Finset.mem_filter.mp hq).2
+  rw [Nat.floor_natCast, Finset.mul_sum]
+  calc ∑ p ∈ active_primes L, twin_g p ≤ ∑ p ∈ active_primes L, 2 * ((1 : ℝ) / p) :=
+        Finset.sum_le_sum (fun p hp => (twin_g_bounds p (hWp p hp)).2)
+    _ ≤ ∑ p ∈ Finset.Ioc 0 L with p.Prime, 2 * ((1 : ℝ) / p) := by
+        apply Finset.sum_le_sum_of_subset_of_nonneg
+        · intro p hp
+          unfold active_primes at hp
+          rw [Finset.mem_filter, Finset.mem_range] at hp
+          rw [Finset.mem_filter, Finset.mem_Ioc]
+          exact ⟨⟨hp.2.pos, hp.1.le⟩, hp.2⟩
+        · intro p _ _
+          positivity
+
+/-- **Step.** The twin roots added over the sets of at most `t` wheels below `L` come to at most
+`(3L)^t`: each wheel has one or two twin roots, so the sum is at most (1 + 2 × the number of
+wheels)^t. -/
+theorem twin_rho_bounded_sets_le (L t : ℕ) (hL1 : (1 : ℝ) ≤ L) :
+    ∑ D ∈ (active_primes L).powerset.filter (fun D => D.card ≤ t), ((twin_rho D : ℕ) : ℝ)
+      ≤ (3 * (L : ℝ)) ^ t := by
+  -- There are at most L wheels.
+  have hWcard : ((active_primes L).card : ℝ) ≤ (L : ℝ) := by
+    have : (active_primes L).card ≤ L :=
+      calc (active_primes L).card ≤ (Finset.range L).card :=
+            Finset.card_le_card (Finset.filter_subset _ _)
+        _ = L := Finset.card_range L
+    exact_mod_cast this
+  -- The twin roots of a set: 1 at the wheel 2, 2 at every other wheel.
+  have hrho : ∀ D : Finset ℕ,
+      ((twin_rho D : ℕ) : ℝ) = ∏ p ∈ D, (if p = 2 then (1 : ℝ) else 2) := by
+    intro D
+    unfold twin_rho
+    rw [Nat.cast_prod]
+    apply Finset.prod_congr rfl
+    intro p _
+    split_ifs <;> simp
+  simp only [hrho]
+  have hy : ∀ p ∈ active_primes L, (0 : ℝ) ≤ (if p = 2 then (1 : ℝ) else 2) := by
+    intro p _
+    split_ifs <;> norm_num
+  -- The sum over sets of at most t wheels is at most (1 + the total)^t,
+  have h1 := bounded_sets_sum_le_one_add_sum_pow (fun p => if p = 2 then (1 : ℝ) else 2)
+    (active_primes L) hy t
+  -- the total is at most 2 × the number of wheels,
+  have h2 : ∑ p ∈ active_primes L, (if p = 2 then (1 : ℝ) else 2)
+      ≤ ∑ p ∈ active_primes L, (2 : ℝ) :=
+    Finset.sum_le_sum (fun p _ => by split_ifs <;> norm_num)
+  rw [Finset.sum_const, nsmul_eq_mul] at h2
+  -- so 1 + total ≤ 3L.
+  have h3 : 1 + ∑ p ∈ active_primes L, (if p = 2 then (1 : ℝ) else 2) ≤ 3 * (L : ℝ) := by
+    linarith
+  have h30 : 0 ≤ 1 + ∑ p ∈ active_primes L, (if p = 2 then (1 : ℝ) else 2) :=
+    by linarith [Finset.sum_nonneg hy]
+  have h4 : (1 + ∑ p ∈ active_primes L, (if p = 2 then (1 : ℝ) else 2)) ^ t
+      ≤ (3 * (L : ℝ)) ^ t := pow_le_pow_left₀ h30 h3 _
+  linarith
 
 end RNS.BrunSieveFacts

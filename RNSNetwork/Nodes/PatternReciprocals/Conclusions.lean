@@ -21,10 +21,10 @@ such as 0, 2, 6, quadruples such as 0, 2, 6, 8, pairs at any gap.
 
 The reason is one general fact, proved here first: if the positions with some
 property, up to any point past a start, number at most a constant times that
-point over the square of its logarithm, then the reciprocals of those
+point over a power above 1 of its logarithm, then the reciprocals of those
 positions add up to a finite total. (The stretch from one power of 2 to the
-next adds at most a constant over the square of the exponent, and those add
-up.)
+next adds at most a constant over the exponent to that power, and those add
+up.) The patterns use the square; `BrunTheorem` uses the power 3/2.
 
 A position fitting a pattern with two different offsets puts a prime pair at
 the gap between them, so `GapPairs` bounds the count, and the general fact

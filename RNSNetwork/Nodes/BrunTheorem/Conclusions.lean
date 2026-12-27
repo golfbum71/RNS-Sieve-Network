@@ -15,14 +15,14 @@ twin prime pair `p`, `p + 2` gives a finite total (Brun's constant, about
 twin primes are rare in a precise sense, whether or not there are
 infinitely many.
 
-The proof cuts the positions into stretches from a power of 2 to the next.
-In the stretch from `2ᵏ` to `2ᵏ⁺¹`, each twin pair adds at most `2 / 2ᵏ`, and
-by `BrunAnalytic` there are at most a constant times `2ᵏ⁺¹` over
-`((k + 1) log 2)` to the three halves of them, once `2ᵏ⁺¹` is large. So the
-stretch adds at most a constant over `k` to the three halves, and those add
-up to a finite total. The finitely many early stretches add at most 4 each.
+The proof applies the general fact of `PatternReciprocals` with the power
+3/2: `BrunAnalytic` bounds the twin pairs up to `N` by a constant times `N`
+over `(log N)` to the three halves, so the reciprocals `1/p` of the smaller
+twins add up to a finite total. Each term `1/p + 1/(p + 2)` is at most
+`2/p`, since `1/(p + 2) ≤ 1/p`.
 
-Proof: `RNSSolutions/BrunTheorem.lean`. Rests on `BrunAnalytic`.
+Proof: `RNSSolutions/BrunTheorem.lean`. Rests on `PatternReciprocals` and
+`BrunAnalytic`.
 Metadata: `formalization.yaml`.
 -/
 

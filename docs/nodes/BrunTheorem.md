@@ -47,7 +47,7 @@ Adding one over p and one over p plus 2 for every twin prime pair gives a finite
 
 **What it adds:** Turns BrunAnalytic's bound on the number of twin primes into Brun's theorem.
 
-**Key step:** block_le_tail: split the numbers into stretches from 2^k to 2^(k+1); each stretch adds at most (twin count up to 2^(k+1)) × 2/2^k, and Brun's count bound N/(log N)^(3/2) makes that at most a constant over (k + 1)^(3/2), whose sum is finite.
+**Key step:** twin_reciprocal_le_two_mul: each term 1/p + 1/(p + 2) is at most 2/p; PatternReciprocals' general fact with the power 3/2, fed Brun's count bound N/(log N)^(3/2), makes the sum of 1/p over the smaller twins finite.
 
 ## Published sources
 
