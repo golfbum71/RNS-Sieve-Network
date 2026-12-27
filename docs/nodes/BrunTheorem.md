@@ -55,12 +55,16 @@ Published work this node rests on or relates to; each entry says how.
 
 - [Brun's theorem (Wikipedia)](https://en.wikipedia.org/wiki/Brun%27s_theorem) — states Brun's theorem, which this node proves
 - [Tau Ceti, TauCeti/NumberTheory/SelbergSieve/Prime/Pairs.lean, summable_one_div_add_one_div_add_two_prime_and_prime_add_two](https://github.com/TauCetiProject/TauCeti/blob/0670fb5269bc23cb10717fced45ebb3c279a9910/TauCeti/NumberTheory/SelbergSieve/Prime/Pairs.lean) — an independent formalization of Brun's theorem (checked 2026-12-23). Theirs sums over the twin primes themselves (a subtype); this node sums over every number, with zero off the twins. The statements are equivalent but not identical, so moving one to the other needs an indicator-to-subtype step. Theirs is deduced from a version for any nonzero gap.
+- [Brun's theorem (lean-lang.org problem list, brun_constant_converges)](https://lean-lang.org/eval/problems/brun_constant_converges/) — the same statement in Lean; solved there by several provers from June 22 2026 on
+- [lean-eval submissions (accepted results, including brun_constant_converges)](https://github.com/leanprover/lean-eval-submissions) — where the accepted solutions are recorded, with the solver repositories
+- [Lean proof of brun_constant_converges (GPT-5.6, gist by Morgan-Griffiths)](https://gist.github.com/Morgan-Griffiths/31fe931d423ce48a65e7841a44bb3ae2) — recorded as public when accepted; no longer listed publicly on 2026-11-06, not read here
 
 ## Related nodes
 
 Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
 
-- [`BrunTwinSum`](BrunTwinSum.md) — the same statement, cited earlier; now proved from this node
+- [`ShareBounds`](ShareBounds.md) — its wheel-level twin share is the sieve heart of Brun's argument; used upstream through BrunAnalytic's twin product bound
+- [`TwinConstant`](TwinConstant.md) — the twin-prime constant that sets the size of the twin count Brun's sum adds up
 
 ## History
 
@@ -69,10 +73,7 @@ How this node was found and built, including changes of approach that the final 
 - 2026-11-06: BrunTheorem: the reciprocals of the twin primes have a finite sum (draft)
 - 2026-11-06: BrunTheorem: type the position as a natural number
 - 2026-11-06: BrunTheorem built clean; BrunTwinSum now proved from it; docs and graph
-
-## Used by
-
-- [`BrunTwinSum`](BrunTwinSum.md)
+- 2026-12-27: BrunTwinSum (the same statement, cited first on 2026-11-05) folded into this node and deleted, after the outside review; its sources and justifications moved here
 
 ## Files
 

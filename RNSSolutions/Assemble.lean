@@ -46,7 +46,6 @@ import RNSSolutions.BrunTwinBound
 import RNSSolutions.MertensSecond
 import RNSSolutions.BrunAnalytic
 import RNSSolutions.BrunTheorem
-import RNSSolutions.BrunTwinSum
 import RNSSolutions.RandomRotation
 import RNSSolutions.PolyaCutoff
 import RNSSolutions.MertensThird
@@ -472,14 +471,6 @@ theorem RNS.BrunTheorem.brun_theorem_of_mertens_second
     (RNS.BrunAnalytic.twin_prime_count_bound_of_mertens_second h)
 
 #print axioms RNS.BrunTheorem.brun_theorem_of_mertens_second
-
-/-- `BrunTheorem` → `BrunTwinSum`: the cited claim, now proved inside the network from the one outside
-claim `MertensSecond.mertens_second_remainder` (from PNT+). -/
-theorem RNS.BrunTwinSum.brun_sum_finite_of_mertens_second
-    (h : RNS.MertensSecond.mertens_second_remainder) : RNS.BrunTwinSum.brun_sum_finite :=
-  RNS.BrunTwinSum.brun_sum_finite_step (RNS.BrunTheorem.brun_theorem_of_mertens_second h)
-
-#print axioms RNS.BrunTwinSum.brun_sum_finite_of_mertens_second
 
 /-- `CRT` → `RandomRotation`: a setting of the wheels is a shift of the cycle. -/
 theorem RNS.RandomRotation.rotation_is_shift_holds : RNS.RandomRotation.rotation_is_shift :=

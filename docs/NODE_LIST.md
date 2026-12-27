@@ -529,16 +529,10 @@ the wheel divides the frequency, minus 1 if not.
 - Status: Clean. Proved; `#print axioms` shows only the standard three (GitHub
   Actions build, 2026-11-05).
 
-### 52. `BrunTwinSum` — the twin primes' reciprocals add up to a finite total
-- Prior work: Brun (1919). Its sieve heart is the twin share of `ShareBounds`.
-- Lean: `brun_sum_finite` (over `BrunTheorem.twin_reciprocal`; cited, not proved; a proof would
-  use Mathlib's Selberg sieve and a Mertens-type estimate)
-- Status: Cited (2026-11-05).
-- Update 2026-11-06: now proved in this network, by Brun's own route, as a
-  step from `BrunTheorem` (node 70). Every arrow inside the network is joined
-  in `RNSSolutions/Assemble.lean` (`brun_sum_finite_of_mertens_second`); the
-  one remaining hypothesis is Mertens' second theorem, an outside claim from
-  PNT+ (`MertensSecond`). Standard three axioms only.
+### 52. `BrunTwinSum` — removed 2026-12-27
+- It stated Brun's theorem word for word as `BrunTheorem` (node 70) does. After the
+  outside review it was folded into `BrunTheorem`, which now carries its sources
+  (Brun 1919, the lean-lang.org problem list entry) and justifications.
 
 ### 53. `GapMoments` — the survivor gaps are spread as evenly as their average allows
 The gaps between consecutive survivors of one cycle, raised to any fixed power

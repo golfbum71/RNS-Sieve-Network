@@ -155,8 +155,8 @@ related:
   note: "the exact count that the truncations bracket"
 - node: TuranCycle
   note: "the other elementary sieve bound on the same positions"
-- node: BrunTwinSum
-  note: "Brun's theorem, the first application of his sieve (cited)"
+- node: BrunTheorem
+  note: "Brun's theorem, the first application of his sieve"
 - node: BrunSieveTauCeti
   note: "Tau Ceti proves Brun's refined brackets, truncating by the sizes of the prime factors (brun_upper, brun_lower); here the truncation is by the number of wheels, at every depth"
 

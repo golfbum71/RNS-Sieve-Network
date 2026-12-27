@@ -52,7 +52,6 @@
 | 49 | [`LongGaps`](LongGaps.md) | blocked runs become long prime gaps | outside source: proved in Lean in another project |
 | 50 | [`PrimeGapsBridge`](PrimeGapsBridge.md) | the network's admissibility is PrimeGapsLib's | proved in Lean |
 | 51 | [`RamanujanSums`](RamanujanSums.md) | the survivor pattern's frequencies, wheel by wheel | proved in Lean |
-| 52 | [`BrunTwinSum`](BrunTwinSum.md) | the twin primes' reciprocals add up to a finite total | proved in Lean |
 | 53 | [`GapMoments`](GapMoments.md) | the survivor gaps are spread as evenly as their average allows | proved in a published paper; not yet formalized in Lean |
 | 54 | [`SophieGermainPowers`](SophieGermainPowers.md) | on the wheel of size 2p+1, p-th powers have three positions | proved in Lean |
 | 55 | [`SophieGermainTheorem`](SophieGermainTheorem.md) | the first case of Fermat's Last Theorem for Sophie Germain primes | proved in Lean |
