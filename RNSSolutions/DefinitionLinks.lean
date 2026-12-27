@@ -34,8 +34,8 @@ Each link says where the two definitions agree and, where they differ, the
 case that tells them apart. A few small worked cases at the end pin down
 definitions that no claim ever exercised.
 
-The independent reviews of 2026-12-27 asked for each of these. This file is
-not a node and draws no arrows; it imports claims files only.
+This file is not a node and draws no arrows. It imports claims files, and one
+proof file, `RNSSolutions.PrimeGapsBridge`, whose admissibility link it reuses.
 -/
 
 namespace RNS.DefinitionLinks
@@ -45,7 +45,10 @@ open Filter Topology
 /-! ## Mertens' third theorem: the Tau Ceti copy and the PNT+ copy -/
 
 /-- Mathlib's "primes up to `n`" is the network's wheel set below `n + 1`. -/
-theorem primesLE_eq_active_primes (n : ℕ) : Nat.primesLE n = active_primes (n + 1) := rfl
+theorem primesLE_eq_active_primes (n : ℕ) : Nat.primesLE n = active_primes (n + 1) := by
+  -- Mathlib's stated unfolding, then only the network's `active_primes` is unfolded.
+  rw [Nat.primesLE, Nat.primesBelow_eq_filter_range]
+  rfl
 
 /-- **Link.** The two copies of Mertens' third theorem are the same statement:
 `MertensTauCeti.mertens_third_limit` (Tau Ceti, over `Nat.primesLE ⌊x⌋₊`, with
@@ -70,27 +73,47 @@ theorem tauceti_admissible_iff (H : Finset ℕ) :
 
 /-- **Link.** Mathlib's primorial of `m` (the primes up to and including `m`)
 is the network's combined cycle for the wheels below `m + 1`. -/
-theorem primorial_eq_primorial_modulus (m : ℕ) : primorial m = primorial_modulus (m + 1) := rfl
+theorem primorial_eq_primorial_modulus (m : ℕ) : primorial m = primorial_modulus (m + 1) := by
+  rw [primorial_eq_prod_primesLE, primesLE_eq_active_primes]
+  -- Left: the product of the wheels below `m + 1`; right: the same product taken with `id`.
+  rfl
 
 /-! ## The twin roots and the shifted roots in `BrunTwinCount` -/
 
-/-- **Link.** For prime wheels the twin root count is the shifted root count
-at shift 2: one root at the wheel 2 (the only prime dividing 2), two elsewhere. -/
-theorem twin_rho_eq_shift_rho_two (D : Finset ℕ) (hD : ∀ p ∈ D, p.Prime) :
-    RNS.BrunTwinCount.twin_rho D = RNS.BrunTwinCount.shift_rho 2 D := by
+/-- **Link, with where they differ.** The twin root count is the shifted root count
+at shift 2 exactly when the set leaves out 1. The two counts give each wheel `p` one
+root or two: the twin count one root only at `p = 2`, the shifted count one root at
+every `p` dividing 2. Those are the same wheels except 1, which divides 2 without
+being 2, so a set holding 1 gets twice the twin count there. -/
+theorem twin_rho_eq_shift_rho_two_iff (D : Finset ℕ) :
+    RNS.BrunTwinCount.twin_rho D = RNS.BrunTwinCount.shift_rho 2 D ↔ 1 ∉ D := by
+  have key : ∀ p : ℕ, p ≠ 1 → (if p = 2 then 1 else 2 : ℕ) = if p ∣ 2 then 1 else 2 := by
+    intro p hp
+    by_cases h2 : p = 2
+    · subst h2; simp
+    · have hn : ¬ p ∣ 2 := fun hd => by
+        rcases (Nat.dvd_prime Nat.prime_two).1 hd with h | h
+        · exact hp h
+        · exact h2 h
+      simp [h2, hn]
   unfold RNS.BrunTwinCount.twin_rho RNS.BrunTwinCount.shift_rho
-  refine Finset.prod_congr rfl fun p hp => ?_
-  have hiff : p ∣ 2 ↔ p = 2 := Nat.prime_dvd_prime_iff_eq (hD p hp) Nat.prime_two
-  by_cases h : p = 2
-  · subst h; simp
-  · have hn : ¬ p ∣ 2 := fun hd => h (hiff.mp hd)
-    simp [h, hn]
+  constructor
+  · intro h h1
+    rw [← Finset.insert_erase h1, Finset.prod_insert (Finset.notMem_erase 1 D),
+      Finset.prod_insert (Finset.notMem_erase 1 D)] at h
+    rw [Finset.prod_congr rfl fun p hp => key p (Finset.ne_of_mem_erase hp),
+      if_neg (by decide : (1 : ℕ) ≠ 2), if_pos (one_dvd 2)] at h
+    have hpos : 0 < ∏ p ∈ D.erase 1, (if p ∣ 2 then 1 else 2 : ℕ) :=
+      Finset.prod_pos fun p _ => by split_ifs <;> norm_num
+    omega
+  · intro h1
+    exact Finset.prod_congr rfl fun p hp => key p fun e => h1 (e ▸ hp)
 
-/-- **Where they differ.** On a set holding the non-prime 1 the two counts
-part: 1 is not 2, but 1 divides 2. -/
-theorem twin_rho_ne_shift_rho_at_one :
-    RNS.BrunTwinCount.twin_rho {1} ≠ RNS.BrunTwinCount.shift_rho 2 {1} := by
-  simp [RNS.BrunTwinCount.twin_rho, RNS.BrunTwinCount.shift_rho]
+/-- **Link.** For prime wheels the twin root count is the shifted root count at
+shift 2, since a set of primes leaves out 1. -/
+theorem twin_rho_eq_shift_rho_two (D : Finset ℕ) (hD : ∀ p ∈ D, p.Prime) :
+    RNS.BrunTwinCount.twin_rho D = RNS.BrunTwinCount.shift_rho 2 D :=
+  (twin_rho_eq_shift_rho_two_iff D).2 fun h => Nat.not_prime_one (hD 1 h)
 
 /-! ## Counting prime factors with repeats -/
 
@@ -153,7 +176,7 @@ theorem next_prime_after_iff (p q : ℕ) (hp : p.Prime) :
 
 /-- **Link.** The two copies of the twin prime conjecture, in
 `TwinSquareWindow` and `TwinIndexForms`, are the same statement. -/
-theorem twin_prime_conjecture_copies :
+theorem twinSquareWindow_twin_prime_conjecture_iff_twinIndexForms :
     RNS.TwinSquareWindow.twin_prime_conjecture ↔ RNS.TwinIndexForms.twin_prime_conjecture :=
   Iff.rfl
 
@@ -218,7 +241,7 @@ private lemma iter_mem (S : Finset ℕ) (hS : ∀ y ∈ S, RNS.CollatzHub.syr y 
 
 /-- **Check.** 1 is the pioneer of the peak 2 (its path is 1, 2, 1, 2, …, and 0 never
 moves), so `CollatzLaws.IsPioneer` holds somewhere. -/
-theorem one_pioneer_of_two : RNS.CollatzLaws.IsPioneer 1 2 := by
+theorem isPioneer_one_two : RNS.CollatzLaws.IsPioneer 1 2 := by
   refine ⟨⟨⟨1, by decide⟩, fun s => ?_⟩, fun y hy => ?_⟩
   · have := iter_mem {1, 2} (by decide) (x := 1) (by decide) s
     simp only [Finset.mem_insert, Finset.mem_singleton] at this
@@ -230,7 +253,7 @@ theorem one_pioneer_of_two : RNS.CollatzLaws.IsPioneer 1 2 := by
 
 /-- **Check.** 3 is the pioneer of the peak 8: its path is 3, 5, 8, 4, 2, 1, 2, …, and the
 smaller starts 0, 1 and 2 never pass 2. -/
-theorem three_pioneer_of_eight : RNS.CollatzLaws.IsPioneer 3 8 := by
+theorem isPioneer_three_eight : RNS.CollatzLaws.IsPioneer 3 8 := by
   refine ⟨⟨⟨2, by decide⟩, fun s => ?_⟩, fun y hy => ?_⟩
   · have := iter_mem {3, 5, 8, 4, 2, 1} (by decide) (x := 3) (by decide) s
     simp only [Finset.mem_insert, Finset.mem_singleton] at this
@@ -247,8 +270,8 @@ theorem three_pioneer_of_eight : RNS.CollatzLaws.IsPioneer 3 8 := by
       omega
 
 /-- **Check.** 2 is not the pioneer of the peak 2: the smaller start 1 also peaks at 2. -/
-theorem two_not_pioneer_of_two : ¬ RNS.CollatzLaws.IsPioneer 2 2 := by
+theorem not_isPioneer_two_two : ¬ RNS.CollatzLaws.IsPioneer 2 2 := by
   rintro ⟨-, h⟩
-  exact h 1 (by norm_num) one_pioneer_of_two.1
+  exact h 1 (by norm_num) isPioneer_one_two.1
 
 end RNS.DefinitionLinks
