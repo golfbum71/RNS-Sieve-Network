@@ -11,7 +11,6 @@ import RNSSolutions.ShieldCertificates
 import RNSSolutions.Infinitude
 import RNSSolutions.ColumnStructure
 import RNSSolutions.DirichletColumns
-import RNSSolutions.HardyLittlewood
 import RNSSolutions.HensleyRichards
 import RNSSolutions.LinearForms
 import RNSSolutions.GapConjectures
