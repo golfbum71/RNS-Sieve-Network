@@ -47,10 +47,15 @@ conclusions:
   imports_status: identified
   justifications:
   - id: lean-proof
-    kind: lean-draft
+    kind: lean-noncompliant
     solution: RNSSolutions/ErdosRankinBound.lean
     declaration: RNS.ErdosRankinBound.erdos_rankin_bound_step
-    note: Draft (2026-12-27), awaiting the GitHub build.
+    note: Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-27). The
+      step takes its imports as named hypotheses; in RNSSolutions/Assemble.lean every arrow inside
+      the network is joined (`erdos_rankin_bound_of_outside`), leaving the outside claims
+      PrimeNumberTheorem.pnt_equivalent and MertensSecond.mertens_second_remainder (PNT+),
+      MertensTauCeti.mertens_third_limit and MertensFirstTauCeti.mertens_first_upper (Tau Ceti).
+      Recorded as noncompliant only because no Comparator receipt exists yet.
   designated: lean-proof
 sources:
 - title: K. Ford, Sieve Methods Lecture Notes, Spring 2023
@@ -67,3 +72,5 @@ related:
 history:
   - date: "2026-12-27"
     note: "ErdosRankinBound: draft (ErdosRankin stage 2)."
+  - date: "2026-12-27"
+    note: "Built clean on the third GitHub build (standard axioms); fixes were a lemma kept in another node's proof file, log 4 + 4 bounded by 7 instead of 6, and a renamed Mathlib lemma."

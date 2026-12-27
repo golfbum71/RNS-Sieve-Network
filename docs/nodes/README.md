@@ -150,5 +150,6 @@
 | 148 | [`ErdosRankin`](ErdosRankin.md) | blocking a long run with one position per wheel (Erdős-Rankin, stage 1) | proved in Lean |
 | 149 | [`MertensFirstTauCeti`](MertensFirstTauCeti.md) | Mertens' first theorem, explicit (Tau Ceti) | outside source: proved in Lean in another project |
 | 150 | [`BandSmoothCount`](BandSmoothCount.md) | few numbers are built only from mid-sized wheels | proved in Lean |
+| 151 | [`ErdosRankinBound`](ErdosRankinBound.md) | Rankin's bound for the longest blocked run (Erdős-Rankin, stage 2) | proved in Lean |
 
 See [`GRAPH.md`](../../GRAPH.md) for the diagrams.

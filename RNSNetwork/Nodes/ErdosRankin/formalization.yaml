@@ -15,8 +15,8 @@ node:
     from just above z to a quarter of x leaves only primes and numbers built from the wheels between
     w and z; the busiest position on each wheel between w and z clears all but a product share of
     the primes; and each leftover gets one wheel above a quarter of x. If the counts fit, some
-    setting of the wheels blocks the whole stretch. All finite counting. Stage 2 (planned) supplies
-    the counts and gives Rankin's bound.
+    setting of the wheels blocks the whole stretch. All finite counting. Stage 2 (ErdosRankinBound,
+    built) supplies the counts and gives Rankin's bound.
   improves: >-
     Makes the combinatorial heart of every long-gap construction a proved statement on the wheel,
     with the analytic inputs isolated as one inequality between counts.
@@ -102,10 +102,6 @@ conclusions:
     declaration: RNS.ErdosRankin.erdos_rankin_cover_holds
     note: Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-26); uses the node's other four claims directly. Recorded as noncompliant only because no Comparator receipt exists yet.
   designated: lean-proof
-planned:
-  claims:
-  - erdos_rankin_bound
-  plan: "Stage 2: with w = (log x)^20, z = x^(log log log x / (5 log log x)) and y about c x log x log log log x / (log log x)^2, show the count inequality from the prime number theorem (both prime counts), Mertens' third theorem (the product over (w, z]) and a strong count of the numbers built from the wheels in (w, z] (sharper than SmoothNumbers' Rankin bound as now stated). Then the longest blocked run for the wheels up to x is at least a constant times x log x log log log x / (log log x)^2."
 sources:
 - title: K. Ford, Sieve Methods Lecture Notes, Spring 2023
   url: https://mail.ford126.web.illinois.edu/sieve2023.pdf
@@ -115,6 +111,8 @@ sources:
   url: https://old.renyi.hu/~p_erdos/1935-07.pdf
   relationship: the original construction
 related:
+- node: ErdosRankinBound
+  note: stage 2, built - the counts, giving Rankin's bound x log x log log log x / (4000 (log log x)^2)
 - node: BlockingRuns
   note: the stretch is stated as a blocked run in BlockingRuns' form; BlockingRuns turns it into a gap
     between survivors

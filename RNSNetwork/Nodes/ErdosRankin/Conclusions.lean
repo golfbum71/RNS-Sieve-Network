@@ -36,7 +36,7 @@ product, plus the numbers of the stretch built only from the wheels between
 `x`, then some setting of the wheels up to `x` blocks the whole stretch from
 `x + 1` to `y`. All of this is finite counting on the wheel.
 
-Stage 2 (planned) supplies the counts: the prime number theorem and Mertens'
+Stage 2 (`ErdosRankinBound`, built) supplies the counts: the prime number theorem and Mertens'
 product for the two prime counts and the product, and a strong count of the
 numbers built from mid-sized wheels. With `y` about `x log x log log log x /
 (log log x)²` that gives Rankin's bound for the longest blocked run.

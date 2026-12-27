@@ -167,7 +167,7 @@ def erdos_rankin_cover : Prop :=
 
 ## Explanation
 
-The wheel part of the Westzynthius-Erdős-Rankin construction (Ford Section 8.2.1). For the wheels up to x and the stretch from x + 1 to y: position 0 on the wheels up to w and on those from just above z to a quarter of x leaves only primes and numbers built from the wheels between w and z; the busiest position on each wheel between w and z clears all but a product share of the primes; and each leftover gets one wheel above a quarter of x. If the counts fit, some setting of the wheels blocks the whole stretch. All finite counting. Stage 2 (planned) supplies the counts and gives Rankin's bound.
+The wheel part of the Westzynthius-Erdős-Rankin construction (Ford Section 8.2.1). For the wheels up to x and the stretch from x + 1 to y: position 0 on the wheels up to w and on those from just above z to a quarter of x leaves only primes and numbers built from the wheels between w and z; the busiest position on each wheel between w and z clears all but a product share of the primes; and each leftover gets one wheel above a quarter of x. If the counts fit, some setting of the wheels blocks the whole stretch. All finite counting. Stage 2 (ErdosRankinBound, built) supplies the counts and gives Rankin's bound.
 
 **What it adds:** Makes the combinatorial heart of every long-gap construction a proved statement on the wheel, with the analytic inputs isolated as one inequality between counts.
 
@@ -184,6 +184,7 @@ Published work this node rests on or relates to; each entry says how.
 
 Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
 
+- [`ErdosRankinBound`](ErdosRankinBound.md) — stage 2, built - the counts, giving Rankin's bound x log x log log log x / (4000 (log log x)^2)
 - [`BlockingRuns`](BlockingRuns.md) — the stretch is stated as a blocked run in BlockingRuns' form; BlockingRuns turns it into a gap between survivors
 - [`LongGaps`](LongGaps.md) — OpenAI's stronger long-gap result, cited as an outside source
 - [`SmoothNumbers`](SmoothNumbers.md) — Rankin's bound for numbers built from given wheels, the starting point for stage 2
@@ -195,6 +196,10 @@ How this node was found and built, including changes of approach that the final 
 
 - 2026-12-26: ErdosRankin stage 1: the wheel part of the construction, with the counts isolated as one inequality (draft).
 - 2026-12-26: Stage 1 built clean on the first GitHub build (standard axioms).
+
+## Used by
+
+- [`ErdosRankinBound`](ErdosRankinBound.md)
 
 ## Files
 

@@ -96,6 +96,10 @@ How this node was found and built, including changes of approach that the final 
 
 - 2026-12-26: Part of citing Tau Ceti's results as outside-source nodes linked into the wheel, after the AdmissibleTuplesTauCeti pilot.
 
+## Used by
+
+- [`ErdosRankinBound`](ErdosRankinBound.md)
+
 ## Files
 
 - Claims: [`Conclusions.lean`](../../RNSNetwork/Nodes/MertensTauCeti/Conclusions.lean)

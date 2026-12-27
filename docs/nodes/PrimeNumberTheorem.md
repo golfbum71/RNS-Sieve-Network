@@ -94,6 +94,7 @@ How this node was found and built, including changes of approach that the final 
 - [`BirdseySchay`](BirdseySchay.md)
 - [`PrimeNumberTheorem`](PrimeNumberTheorem.md)
 - [`ErdosSmallGaps`](ErdosSmallGaps.md)
+- [`ErdosRankinBound`](ErdosRankinBound.md)
 - [`ParityBarrier`](ParityBarrier.md)
 
 ## Files

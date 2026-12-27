@@ -25,7 +25,8 @@ import Mathlib.Tactic.Push
 /-!
 # Proofs for ErdosRankinBound
 
-Draft (2026-12-27).
+Built clean by `lake build RNSSolutions` on 2026-12-27; `#print axioms` shows only
+the standard three.
 
 Imports claims only. The step takes `ErdosRankin`'s covering, `BandSmoothCount`,
 the prime number theorem, Mertens' third theorem (Tau Ceti's limit form) and

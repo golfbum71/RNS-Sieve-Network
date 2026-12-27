@@ -74,6 +74,10 @@ How this node was found and built, including changes of approach that the final 
 - 2026-12-27: BandSmoothCount: draft, for ErdosRankin stage 2.
 - 2026-12-27: Built clean on the third GitHub build (standard axioms); fixes were a Mathlib name and a missing import in Assemble.
 
+## Used by
+
+- [`ErdosRankinBound`](ErdosRankinBound.md)
+
 ## Files
 
 - Claims: [`Conclusions.lean`](../../RNSNetwork/Nodes/BandSmoothCount/Conclusions.lean)
