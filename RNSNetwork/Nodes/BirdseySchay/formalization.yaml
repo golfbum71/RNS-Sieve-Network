@@ -131,7 +131,7 @@ conclusions:
     If the Birdsey–Schay heuristic holds, then there are infinitely many $n$ with $n$ and $n+2$ both prime.
   imports:
   - BirdseySchay.v1.birdsey_schay_implies_twin_asymptotic
-  - HardyLittlewood.v1.twin_prime_conjecture_implies_infinite_twin_primes
+  - HardyLittlewood.v1.infinite_twin_primes_of_hardy_littlewood_conjecture
   imports_status: identified
   open_inputs: ["birdsey_schay_heuristic"]  # open: hypothesis of the claim, never claimed
   justifications:

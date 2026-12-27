@@ -47,7 +47,7 @@ theorem main_term_tendsto_atTop
   simp only [← mul_div_assoc] at hmain
   exact hmain
 
-/-- **Step, for every pattern.** If the Hardy–Littlewood conjecture holds for an admissible
+/-- **Step, for every admissible pattern with at least one offset.** If the Hardy–Littlewood conjecture holds for an admissible
 pattern with at least one offset, the pattern has infinitely many prime starts. -/
 theorem infinite_tuples_of_hardy_littlewood
     (h_pos : RNS.SingularSeries.hardy_littlewood_constant_pos)
@@ -60,15 +60,15 @@ theorem infinite_tuples_of_hardy_littlewood
     (fun _ => ⟨_, rfl, fun _ hn => (Finset.mem_filter.mp hn).2⟩)
     (h.tendsto_atTop_iff.mpr (main_term_tendsto_atTop h_pos T hT hk))
 
-/-- The claim `twin_prime_conjecture_implies_infinite_twin_primes`.
+/-- The claim `infinite_twin_primes_of_hardy_littlewood_conjecture`.
 
 **Step:** positivity of the constant and admissibility of {0, 2} imply that
 the Hardy–Littlewood conjecture for the twin pattern would give infinitely
 many twin primes. It is the case {0, 2} of `infinite_tuples_of_hardy_littlewood`. -/
-theorem twin_prime_conjecture_implies_infinite_twin_primes_step
+theorem infinite_twin_primes_of_hardy_littlewood_conjecture_step
     (h_pos : RNS.SingularSeries.hardy_littlewood_constant_pos)
     (h_adm : RNS.Admissibility.zero_two_admissible) :
-    twin_prime_conjecture_implies_infinite_twin_primes := by
+    infinite_twin_primes_of_hardy_littlewood_conjecture := by
   intro h
   -- Every start of the twin pattern is a twin prime.
   refine Set.Infinite.mono (fun n hn => ?_)
@@ -77,4 +77,4 @@ theorem twin_prime_conjecture_implies_infinite_twin_primes_step
 
 end RNS.HardyLittlewood
 
-#print axioms RNS.HardyLittlewood.twin_prime_conjecture_implies_infinite_twin_primes_step
+#print axioms RNS.HardyLittlewood.infinite_twin_primes_of_hardy_littlewood_conjecture_step

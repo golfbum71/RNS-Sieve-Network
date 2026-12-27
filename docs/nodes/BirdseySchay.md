@@ -186,7 +186,7 @@ primes (a conditional result; the heuristic is not proved).
 **The heuristic would give infinitely many twin primes.** If the heuristic
 holds, infinitely many primes have their successor-but-one also prime. This
 joins `birdsey_schay_implies_twin_asymptotic` to Hardy and Littlewood's
-`twin_prime_conjecture_implies_infinite_twin_primes`. -/
+`infinite_twin_primes_of_hardy_littlewood_conjecture`. -/
 def birdsey_schay_implies_infinite_twin_primes : Prop :=
   birdsey_schay_heuristic → {n : ℕ | n.Prime ∧ (n + 2).Prime}.Infinite
 ```
@@ -195,7 +195,7 @@ def birdsey_schay_implies_infinite_twin_primes : Prop :=
 
 - `birdsey_schay_heuristic` (this node) — Birdsey and Schay's heuristic (open, never claimed): along the primes, the twin pairs below a prime's square are asymptotically e^γ/2 times the twin share for the wheels up to that prime times the number of primes up to the square.
 
-**Rests on:** [`BirdseySchay.birdsey_schay_implies_twin_asymptotic`](BirdseySchay.md#birdsey_schay_implies_twin_asymptotic), [`HardyLittlewood.twin_prime_conjecture_implies_infinite_twin_primes`](HardyLittlewood.md#twin_prime_conjecture_implies_infinite_twin_primes)
+**Rests on:** [`BirdseySchay.birdsey_schay_implies_twin_asymptotic`](BirdseySchay.md#birdsey_schay_implies_twin_asymptotic), [`HardyLittlewood.infinite_twin_primes_of_hardy_littlewood_conjecture`](HardyLittlewood.md#infinite_twin_primes_of_hardy_littlewood_conjecture)
 
 **Open conjectures in its hypotheses (assumed, never claimed):** `birdsey_schay_heuristic`
 

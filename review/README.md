@@ -44,9 +44,9 @@ because the later angles would be judging a node whose statement is wrong.
   blocks a PR that assumes a missing prerequisite; here that is only a fault
   when the assumed statement is not another node's claim or a listed open
   conjecture.
-- **Claim names are never renamed** (NODE_STANDARDS 6.3), because other nodes
-  and `Assemble.lean` refer to them. Tau Ceti's rule of deleting old names does
-  not apply to claims.
+- **A claim name changes only to meet the standards** (NODE_STANDARDS 6.3),
+  never to change what the claim says; every reference changes in the same
+  commit and no alias is kept.
 - **No roadmap.** Tau Ceti's scope angle asks whether a PR advances a roadmap
   target. The question here is the network's fixed rule: RNS at the core. That
   angle flags; the decision is Geo's.

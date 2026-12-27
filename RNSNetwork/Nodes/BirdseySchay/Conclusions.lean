@@ -113,7 +113,7 @@ primes (a conditional result; the heuristic is not proved).
 **The heuristic would give infinitely many twin primes.** If the heuristic
 holds, infinitely many primes have their successor-but-one also prime. This
 joins `birdsey_schay_implies_twin_asymptotic` to Hardy and Littlewood's
-`twin_prime_conjecture_implies_infinite_twin_primes`. -/
+`infinite_twin_primes_of_hardy_littlewood_conjecture`. -/
 def birdsey_schay_implies_infinite_twin_primes : Prop :=
   birdsey_schay_heuristic → {n : ℕ | n.Prime ∧ (n + 2).Prime}.Infinite
 

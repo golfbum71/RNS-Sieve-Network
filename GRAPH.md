@@ -560,7 +560,7 @@ graph LR
     c9["twin_prime_constant_eq_classical"]
   end
   subgraph s4["<b>14. HardyLittlewood — the conjecture, and what it would give</b>"]
-    c10["twin_prime_conjecture_implies_infinite_twin_primes"]
+    c10["infinite_twin_primes_of_hardy_littlewood_conjecture"]
   end
   subgraph s5["<b>15. HensleyRichards — Hardy and Littlewood's two conjectures clash</b>"]
     c11["HL_A_and_B_incompatible"]
@@ -759,7 +759,7 @@ graph LR
   click c9 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/TwinConstant.md#twin_prime_constant_eq_classical" _blank
   click c51 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/ShieldCertificates.md#ap_prime_run_forces_divisibility" _blank
   click c52 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/ShieldCertificates.md#backward_ap_prime_run_forces_divisibility" _blank
-  click c10 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/HardyLittlewood.md#twin_prime_conjecture_implies_infinite_twin_primes" _blank
+  click c10 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/HardyLittlewood.md#infinite_twin_primes_of_hardy_littlewood_conjecture" _blank
   click c11 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/HensleyRichards.md#hl_a_and_b_incompatible" _blank
   click c12 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/LinearForms.md#sophiegermainsystem_admissible" _blank
   click c13 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/LinearForms.md#sophie_germain_of_linearforms_conjecture" _blank
@@ -2513,7 +2513,7 @@ The results nothing else builds on, each with everything beneath it.
         - [`PrimeNumberTheorem.pnt_equivalent`](docs/nodes/PrimeNumberTheorem.md#pnt_equivalent) — outside source, proved in Lean in another project
     - [`SingularSeries.hardy_littlewood_constant_pos`](docs/nodes/SingularSeries.md#hardy_littlewood_constant_pos) — proved in Lean
     - [`Admissibility.zero_two_admissible`](docs/nodes/Admissibility.md#zero_two_admissible) — proved in Lean
-  - [`HardyLittlewood.twin_prime_conjecture_implies_infinite_twin_primes`](docs/nodes/HardyLittlewood.md#twin_prime_conjecture_implies_infinite_twin_primes) — proved in Lean, assuming open conjecture(s)
+  - [`HardyLittlewood.infinite_twin_primes_of_hardy_littlewood_conjecture`](docs/nodes/HardyLittlewood.md#infinite_twin_primes_of_hardy_littlewood_conjecture) — proved in Lean, assuming open conjecture(s)
     - `hardy_littlewood_conjecture` — open conjecture, taken as a hypothesis
     - [`SingularSeries.hardy_littlewood_constant_pos`](docs/nodes/SingularSeries.md#hardy_littlewood_constant_pos) — proved in Lean
     - [`Admissibility.zero_two_admissible`](docs/nodes/Admissibility.md#zero_two_admissible) — proved in Lean
@@ -3069,7 +3069,7 @@ exactly the following, each recorded as such rather than claimed:
 
 **Open conjectures, assumed only as hypotheses of claims:**
 
-- `hardy_littlewood_conjecture` — assumed by [`HardyLittlewood.twin_prime_conjecture_implies_infinite_twin_primes`](docs/nodes/HardyLittlewood.md#twin_prime_conjecture_implies_infinite_twin_primes)
+- `hardy_littlewood_conjecture` — assumed by [`HardyLittlewood.infinite_twin_primes_of_hardy_littlewood_conjecture`](docs/nodes/HardyLittlewood.md#infinite_twin_primes_of_hardy_littlewood_conjecture)
 - `HL_conjecture_A` — assumed by [`HensleyRichards.HL_A_and_B_incompatible`](docs/nodes/HensleyRichards.md#hl_a_and_b_incompatible)
 - `HL_conjecture_B` — assumed by [`HensleyRichards.HL_A_and_B_incompatible`](docs/nodes/HensleyRichards.md#hl_a_and_b_incompatible)
 - `LinearForms_conjecture` — assumed by [`LinearForms.sophie_germain_of_LinearForms_conjecture`](docs/nodes/LinearForms.md#sophie_germain_of_linearforms_conjecture)

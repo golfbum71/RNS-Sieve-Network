@@ -175,7 +175,7 @@ The prime-pattern count is stated to grow like the constant times the
 number divided by its logarithm raised to the number of offsets. Proved: if
 that holds for the twin pattern, there are infinitely many twin primes.
 - Lean: `hardy_littlewood_conjecture` (stated, open);
-  `twin_prime_conjecture_implies_infinite_twin_primes`
+  `infinite_twin_primes_of_hardy_littlewood_conjecture`
 - Rests on: `SingularSeries` and `Admissibility` (positivity of the constant,
   and admissibility of {0, 2}); open input `hardy_littlewood_conjecture`
 - Status: Conditional, Clean

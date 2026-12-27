@@ -13,7 +13,7 @@ node:
     The prime-pattern count is stated to grow like the constant times the
     number divided by its logarithm raised to the number of offsets. Proved:
     if that holds for the twin pattern, there are infinitely many twin primes.
-  key_step: "main_term_tendsto_atTop: the predicted count, a positive constant times N over (log N) squared, grows without bound; a count that matches it cannot stay below a fixed finite number."
+  key_step: "main_term_tendsto_atTop: the predicted count, a positive constant times N over (log N)^k with k the number of offsets (squared for the twin pattern), grows without bound; a count that matches it cannot stay below a fixed finite number."
   notation: |
     **The Hardy–Littlewood conjecture** for an admissible pattern $T$ with $k = |T|$ offsets says that, as $N \to \infty$,
 
@@ -24,8 +24,8 @@ node:
     The Lean statement is written for every pattern, as Hardy and Littlewood's formula is; only admissible patterns are meant. For an inadmissible pattern such as $\{0, 2, 4\}$ the prediction is $0$ while the count stays at $1$, so the statement is false there.
 
 conclusions:
-  - id: twin_prime_conjecture_implies_infinite_twin_primes
-    declaration: RNS.HardyLittlewood.twin_prime_conjecture_implies_infinite_twin_primes
+  - id: infinite_twin_primes_of_hardy_littlewood_conjecture
+    declaration: RNS.HardyLittlewood.infinite_twin_primes_of_hardy_littlewood_conjecture
     summary: "If the Hardy-Littlewood conjecture holds for the twin pattern, there are infinitely many twin primes."
     plain: "If the Hardy-Littlewood prediction for twin primes is true, there are infinitely many twin primes."
     math: |
@@ -39,8 +39,8 @@ conclusions:
       - id: lean-proof
         kind: lean-noncompliant
         solution: RNSSolutions/HardyLittlewood.lean
-        declaration: RNS.HardyLittlewood.twin_prime_conjecture_implies_infinite_twin_primes_step
-        assembled: RNSSolutions/Assemble.lean (RNS.HardyLittlewood.twin_prime_conjecture_implies_infinite_twin_primes_holds)
+        declaration: RNS.HardyLittlewood.infinite_twin_primes_of_hardy_littlewood_conjecture_step
+        assembled: RNSSolutions/Assemble.lean (RNS.HardyLittlewood.infinite_twin_primes_of_hardy_littlewood_conjecture_holds)
         note: >-
           Lean proof of the step from the imported claims, taken as named
           hypotheses; the proof file imports claims only, never proofs. Recorded as noncompliant only because no Comparator
