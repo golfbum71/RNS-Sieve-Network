@@ -54,7 +54,7 @@ theorem primesLE_eq_active_primes (n : ℕ) : Nat.primesLE n = active_primes (n 
 `MertensTauCeti.mertens_third_limit` (Tau Ceti, over `Nat.primesLE ⌊x⌋₊`, with
 `1 - p⁻¹`) and `MertensThird.mertens_third` (PNT+, over the wheels below
 `⌊x⌋₊ + 1`, with `1 - 1/p`). Either source can stand in for the other. -/
-theorem mertens_tauceti_iff_pnt :
+theorem mertens_third_limit_iff_mertens_third :
     RNS.MertensTauCeti.mertens_third_limit ↔ RNS.MertensThird.mertens_third := by
   unfold RNS.MertensTauCeti.mertens_third_limit RNS.MertensThird.mertens_third
     RNS.MertensThird.survivor_share
@@ -65,7 +65,7 @@ theorem mertens_tauceti_iff_pnt :
 /-- **Link.** Tau Ceti's `IsAdmissible` (every prime wheel has a position no
 offset lands on) is the network's `is_admissible` (every prime wheel has fewer
 covered positions than its size). -/
-theorem tauceti_admissible_iff (H : Finset ℕ) :
+theorem isAdmissible_iff_is_admissible (H : Finset ℕ) :
     RNS.AdmissibleTuplesTauCeti.IsAdmissible H ↔ is_admissible H :=
   -- Tau Ceti's definition is word for word PrimeGapsBridge's `primegaps_admissible`,
   -- which that node already proves equal to the network's definition.
