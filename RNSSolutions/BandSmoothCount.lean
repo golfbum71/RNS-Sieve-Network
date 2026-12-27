@@ -140,7 +140,7 @@ theorem band_smooth_bound_step (hrk : rankin_upper) (hmf : mertens_first_upper) 
         ≤ Real.exp (∑ p ∈ W, (1 / (p : ℝ) + η * Real.exp t * (Real.log p / p)
           + Real.exp (2 * t) * (1 / (p : ℝ) ^ 2))) := by
       rw [Real.exp_sum]
-      refine Finset.prod_le_prod (fun p hp => ?_) (fun p hp => ?_)
+      refine Finset.prod_le_prod₀ (fun p hp => ?_) (fun p hp => ?_)
       · have hp2 := (hW p hp).2.2
         have het : 1 ≤ Real.exp t := Real.one_le_exp ht.le
         have hp0 : (0 : ℝ) < p := by linarith
