@@ -8,6 +8,7 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Logic.Function.Iterate
+import Mathlib.NumberTheory.Multiplicity
 
 /-!
 # Proofs for CollatzLaws
@@ -224,9 +225,32 @@ theorem run_periodic_step (hcarry : syr_carry) : run_periodic := by
   -- so both have the same parity.
   omega
 
+/-- The claim `ternary_zeros_two_pow`. Write `e = k + 1` with `k` odd. Then
+`2^e + 2 = 2 · (2^k + 1^k)`; the factor 2 has no 3 in it, and by lifting the
+exponent (3 divides 2 + 1, and `k` is odd) `2^k + 1^k` has as many factors 3 as
+`2 + 1 = 3` has, plus as many as `k` has. -/
+theorem ternary_zeros_two_pow_holds : ternary_zeros_two_pow := by
+  intro e he he2
+  obtain ⟨k, rfl⟩ : ∃ k, e = k + 1 := ⟨e - 1, by omega⟩
+  -- k = e − 1 is odd.
+  have hk : Odd k := by
+    obtain ⟨r, hr⟩ := he
+    exact ⟨r - 1, by omega⟩
+  -- 2^(k+1) + 2 = 2 · (2^k + 1^k).
+  have h2 : 2 ^ (k + 1) + 2 = 2 * (2 ^ k + 1 ^ k) := by
+    rw [one_pow, pow_succ]
+    ring
+  rw [h2, Nat.multiplicity_mul (p := 3) (by norm_num) (by positivity),
+    multiplicity_eq_zero_of_not_dvd (by norm_num : ¬ 3 ∣ 2),
+    Nat.multiplicity_pow_add_pow (p := 3) ⟨1, rfl⟩ (by norm_num : 3 ∣ 2 + 1)
+      (by norm_num : ¬ 3 ∣ 2) hk,
+    show (2 + 1 : Nat) = 3 from rfl, Nat.Prime.multiplicity_self, Nat.add_sub_cancel]
+  omega
+
 end RNS.CollatzLaws
 
 #print axioms RNS.CollatzLaws.same_quotient_step
 #print axioms RNS.CollatzLaws.pioneer_peaks_holds
 #print axioms RNS.CollatzLaws.three_pow_period_holds
 #print axioms RNS.CollatzLaws.run_periodic_step
+#print axioms RNS.CollatzLaws.ternary_zeros_two_pow_holds

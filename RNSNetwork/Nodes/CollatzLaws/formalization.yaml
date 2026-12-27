@@ -18,6 +18,9 @@ node:
     share a value: two pioneers whose climbs to their peaks meet are the same
     number. Powers of 3 repeat modulo powers of 2 (3^(2^(j+1)) leaves remainder 1
     on division by 2^(j+3)), so what follows a run is periodic in the run length.
+    The mirror law, powers of 2 against powers of 3: for even e, 2^e + 2 ends in
+    one more base-3 zero than e - 1 does (Lemma 1 of KokunoYumeto's all-even note,
+    added 2026-12-27).
   key_step: "below_window: a start below 2^k ends below 3^(number of odd steps) after k steps; combined with CollatzHub's carry law (the top part of a number just gets multiplied by 3 per odd step), the top part survives as the whole quotient."
   notation: |
     **The shortcut map** is $S(x) = x/2$ for even $x$ and $S(x) = (3x+1)/2$ for odd $x$; $S^k$ applies it $k$ times.
@@ -101,6 +104,26 @@ conclusions:
         note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-30). Recorded as noncompliant only because no Comparator receipt exists yet."
     designated: lean-proof
 
+  - id: ternary_zeros_two_pow
+    declaration: RNS.CollatzLaws.ternary_zeros_two_pow
+    summary: "For even e at least 2, the number of base-3 zeros at the end of 2^e + 2 is one more than at the end of e - 1."
+    plain: "For an even number e of at least 2, 2^e + 2 ends in exactly one more zero in base 3 than e − 1 does."
+    math: |
+      Write $\nu_3(x)$ for the number of times 3 divides $x$. For every even $e \ge 2$:
+
+      $$\nu_3\!\left(2^e + 2\right) = \nu_3(e - 1) + 1$$
+
+      Equivalently $\nu_3\!\left(\tfrac{2^e + 2}{3}\right) = \nu_3(e - 1)$, the form of the source.
+    imports: []
+    imports_status: none
+    justifications:
+      - id: lean-proof
+        kind: lean-draft
+        solution: RNSSolutions/CollatzLaws.lean
+        declaration: RNS.CollatzLaws.ternary_zeros_two_pow_holds
+        note: "Draft proof, awaiting the GitHub build."
+    designated: lean-proof
+
 related:
 - node: CollatzHub
   note: "its one-digit step, carry law and ending law are the inputs"
@@ -111,6 +134,9 @@ sources:
   - title: "Collatz notes, sections 42, 44 and 49 (docs/COLLATZ_NOTES.md)"
     url: "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/COLLATZ_NOTES.md"
     relationship: original to this project; the periodicity of 3 modulo powers of 2 is classical
+  - title: "KokunoYumeto, collatz-workbench: all even interior exponents (note of 16 September 2026), Lemma 1"
+    url: "https://github.com/KokunoYumeto/collatz-workbench/blob/main/collatz_reconstruction/research_program/all_even_join_extension_20260916/note.md"
+    relationship: "states and proves ternary_zeros_two_pow (its Lemma 1), which places each of its families of shared-future pairs on its base-3 layer; the Lean proof here uses Mathlib's lifting-the-exponent lemma instead of the note's cubing argument"
 
 # How the node was found and built (seeded from the commit log, 2026-12-12;
 # add changes of approach and dead ends by hand).

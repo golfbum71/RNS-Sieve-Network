@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Geoffrey Fischer
 -/
 import RNSNetwork.Nodes.CollatzHub.Conclusions
+import Mathlib.NumberTheory.Padics.PadicVal.Basic
 
 /-!
 # CollatzLaws — exact laws from the Collatz notes, sections 42 to 49
@@ -22,6 +23,11 @@ odd-step count `tOdd`:
 * `run_periodic` (section 49): after the top `3^d · m − 1` of a run, the first `j + 3`
   steps take the same odd/even pattern when `d` grows by `2^(j+1)`, because
   `3^(2^(j+1))` leaves remainder 1 on division by `2^(j+3)` (`three_pow_period`).
+* `ternary_zeros_two_pow` (added 2026-12-27): the mirror of `three_pow_period`, powers
+  of 2 against powers of 3. For even `e`, the number of base-3 zeros at the end of
+  `2^e + 2` is one more than at the end of `e − 1`. Lemma 1 of the all-even note in
+  KokunoYumeto's collatz-workbench, where it puts each family of shared-future pairs
+  on its base-3 layer.
 
 Proofs: `RNSSolutions/CollatzLaws.lean`. Metadata: `formalization.yaml`.
 -/
@@ -75,5 +81,15 @@ the run lengths `d` and `d + 2^(j+1)`. -/
 def run_periodic : Prop :=
   ∀ m d j i : Nat, i < j + 3 →
     syr^[i] (3 ^ (d + 2 ^ (j + 1)) * m - 1) % 2 = syr^[i] (3 ^ d * m - 1) % 2
+
+/-- In plain words: For an even number e of at least 2, 2^e + 2 ends in exactly one more zero in
+base 3 than e − 1 does.
+
+**Base-3 zeros of 2^e + 2.** For every even `e ≥ 2`, the number of times 3
+divides `2^e + 2` is one more than the number of times 3 divides `e − 1`.
+(Lemma 1 of the all-even note in KokunoYumeto's collatz-workbench, stated there
+as `ν₃((2^e + 2)/3) = ν₃(e − 1)`.) -/
+def ternary_zeros_two_pow : Prop :=
+  ∀ e : Nat, Even e → 2 ≤ e → multiplicity 3 (2 ^ e + 2) = multiplicity 3 (e - 1) + 1
 
 end RNS.CollatzLaws
