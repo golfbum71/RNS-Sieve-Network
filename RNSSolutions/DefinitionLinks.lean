@@ -18,6 +18,7 @@ import RNSNetwork.Nodes.TwinIndexForms.Conclusions
 import RNSNetwork.Nodes.GallagherLocal.Conclusions
 import RNSNetwork.Nodes.PileUpLock.Conclusions
 import RNSNetwork.Nodes.CollatzLaws.Conclusions
+import RNSSolutions.PrimeGapsBridge
 
 /-!
 # Links between definitions that exist twice
@@ -62,37 +63,10 @@ theorem mertens_tauceti_iff_pnt :
 offset lands on) is the network's `is_admissible` (every prime wheel has fewer
 covered positions than its size). -/
 theorem tauceti_admissible_iff (H : Finset ℕ) :
-    RNS.AdmissibleTuplesTauCeti.IsAdmissible H ↔ is_admissible H := by
-  unfold RNS.AdmissibleTuplesTauCeti.IsAdmissible is_admissible w
-  refine forall_congr' fun p => imp_congr_right fun hp => ?_
-  have hp0 : 0 < p := hp.pos
-  -- The covered positions all lie below the wheel size.
-  have hsub : H.image (fun t => t % p) ⊆ Finset.range p := by
-    intro x hx
-    obtain ⟨h, -, rfl⟩ := Finset.mem_image.mp hx
-    exact Finset.mem_range.mpr (Nat.mod_lt _ hp0)
-  constructor
-  · -- A free position `a` keeps its remainder out of the covered set.
-    rintro ⟨a, ha⟩
-    have hnot : a % p ∉ H.image (fun t => t % p) := by
-      intro hx
-      obtain ⟨h, hh, he⟩ := Finset.mem_image.mp hx
-      exact ha h hh (show h % p = a % p from he)
-    have hsub' : H.image (fun t => t % p) ⊆ (Finset.range p).erase (a % p) := by
-      intro x hx
-      exact Finset.mem_erase.mpr ⟨fun e => hnot (e ▸ hx), hsub hx⟩
-    have hle := Finset.card_le_card hsub'
-    rw [Finset.card_erase_of_mem (Finset.mem_range.mpr (Nat.mod_lt _ hp0)),
-      Finset.card_range] at hle
-    omega
-  · -- Fewer covered positions than the wheel size leave one position free.
-    intro hlt
-    obtain ⟨a, ha, hna⟩ := Finset.exists_mem_notMem_of_card_lt_card
-      (s := H.image (fun t => t % p)) (t := Finset.range p) (by rwa [Finset.card_range])
-    refine ⟨a, fun h hh he => hna ?_⟩
-    have he' : h % p = a % p := he
-    rw [Nat.mod_eq_of_lt (Finset.mem_range.mp ha)] at he'
-    exact Finset.mem_image.mpr ⟨h, hh, he'⟩
+    RNS.AdmissibleTuplesTauCeti.IsAdmissible H ↔ is_admissible H :=
+  -- Tau Ceti's definition is word for word PrimeGapsBridge's `primegaps_admissible`,
+  -- which that node already proves equal to the network's definition.
+  (RNS.PrimeGapsBridge.admissible_iff_primegaps_holds H).symm
 
 /-- **Link.** Mathlib's primorial of `m` (the primes up to and including `m`)
 is the network's combined cycle for the wheels below `m + 1`. -/
@@ -236,22 +210,11 @@ theorem lonely_runner_upto_one : RNS.PileUpLock.lonely_runner_upto 1 := by
     push_cast
     constructor <;> linarith
 
-/-- The Collatz shortcut map keeps a closed finite set closed under every number of steps. -/
+/-- The Collatz shortcut map keeps a closed finite set closed under every number of steps
+(Mathlib's `Set.MapsTo.iterate`, stated for a finite set). -/
 private lemma iter_mem (S : Finset ℕ) (hS : ∀ y ∈ S, RNS.CollatzHub.syr y ∈ S) {x : ℕ}
-    (hx : x ∈ S) (s : ℕ) : RNS.CollatzHub.syr^[s] x ∈ S := by
-  induction s with
-  | zero => simpa using hx
-  | succ n ih =>
-    rw [Function.iterate_succ_apply']
-    exact hS _ ih
-
-/-- 0 stays at 0 under the shortcut map. -/
-private lemma iter_zero (s : ℕ) : RNS.CollatzHub.syr^[s] 0 = 0 := by
-  induction s with
-  | zero => rfl
-  | succ n ih =>
-    rw [Function.iterate_succ_apply', ih]
-    decide
+    (hx : x ∈ S) (s : ℕ) : RNS.CollatzHub.syr^[s] x ∈ S :=
+  Set.MapsTo.iterate (s := (S : Set ℕ)) (fun y hy => hS y hy) s hx
 
 /-- **Check.** 1 is the pioneer of the peak 2 (its path is 1, 2, 1, 2, …, and 0 never
 moves), so `CollatzLaws.IsPioneer` holds somewhere. -/
@@ -262,7 +225,7 @@ theorem one_pioneer_of_two : RNS.CollatzLaws.IsPioneer 1 2 := by
     omega
   · obtain rfl : y = 0 := by omega
     rintro ⟨⟨i, hi⟩, -⟩
-    rw [iter_zero] at hi
+    rw [Function.iterate_fixed (by decide : RNS.CollatzHub.syr 0 = 0)] at hi
     exact absurd hi (by decide)
 
 /-- **Check.** 3 is the pioneer of the peak 8: its path is 3, 5, 8, 4, 2, 1, 2, …, and the
@@ -274,7 +237,7 @@ theorem three_pioneer_of_eight : RNS.CollatzLaws.IsPioneer 3 8 := by
     omega
   · rintro ⟨⟨i, hi⟩, -⟩
     interval_cases y
-    · rw [iter_zero] at hi
+    · rw [Function.iterate_fixed (by decide : RNS.CollatzHub.syr 0 = 0)] at hi
       exact absurd hi (by decide)
     · have := iter_mem {1, 2} (by decide) (x := 1) (by decide) i
       simp only [Finset.mem_insert, Finset.mem_singleton] at this
