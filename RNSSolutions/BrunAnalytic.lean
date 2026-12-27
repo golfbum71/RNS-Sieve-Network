@@ -192,40 +192,8 @@ private theorem twin_roots_sum_le {L m K N : ℕ} {u : ℝ} (hu0 : 0 < u) (hLpos
   have hL1 : (1 : ℝ) ≤ L := by
     have : 0 < L := by exact_mod_cast hLpos
     exact_mod_cast this
-  -- there are at most L wheels
-  have hWcard : ((active_primes L).card : ℝ) ≤ (L : ℝ) := by
-    have : (active_primes L).card ≤ L :=
-      calc (active_primes L).card ≤ (Finset.range L).card :=
-            Finset.card_le_card (Finset.filter_subset _ _)
-        _ = L := Finset.card_range L
-    exact_mod_cast this
-  -- The twin roots of a set: 1 at the wheel 2, 2 at every other wheel.
-  have hrho : ∀ D : Finset ℕ, ((twin_rho D : ℕ) : ℝ) = ∏ p ∈ D, (if p = 2 then (1 : ℝ) else 2) := by
-    intro D
-    unfold twin_rho
-    rw [Nat.cast_prod]
-    apply Finset.prod_congr rfl
-    intro p _
-    split_ifs <;> simp
-  simp only [hrho]
-  have hy : ∀ p ∈ active_primes L, (0 : ℝ) ≤ (if p = 2 then (1 : ℝ) else 2) := by
-    intro p _
-    split_ifs <;> norm_num
-  -- The sum over sets of at most 2m wheels is at most (1 + the total)^(2m),
-  have h1 := bounded_sets_sum_le_one_add_sum_pow (fun p => if p = 2 then (1 : ℝ) else 2)
-    (active_primes L) hy (2 * m)
-  -- the total is at most 2 × the number of wheels,
-  have h2 : ∑ p ∈ active_primes L, (if p = 2 then (1 : ℝ) else 2)
-      ≤ ∑ p ∈ active_primes L, (2 : ℝ) :=
-    Finset.sum_le_sum (fun p _ => by split_ifs <;> norm_num)
-  rw [Finset.sum_const, nsmul_eq_mul] at h2
-  -- so 1 + total ≤ 3L.
-  have h3 : 1 + ∑ p ∈ active_primes L, (if p = 2 then (1 : ℝ) else 2) ≤ 3 * (L : ℝ) := by
-    linarith
-  have h30 : 0 ≤ 1 + ∑ p ∈ active_primes L, (if p = 2 then (1 : ℝ) else 2) :=
-    by linarith [Finset.sum_nonneg hy]
-  have h4 : (1 + ∑ p ∈ active_primes L, (if p = 2 then (1 : ℝ) else 2)) ^ (2 * m)
-      ≤ (3 * (L : ℝ)) ^ (2 * m) := pow_le_pow_left₀ h30 h3 _
+  -- The twin roots over the sets of at most 2m wheels come to at most (3L)^(2m).
+  have h4 := twin_rho_bounded_sets_le L (2 * m) hL1
   -- `(3 L)^t · u¹² ≤ N`
   have h3L : (0 : ℝ) < 3 * (L : ℝ) := by linarith
   have hlog3 : Real.log 3 ≤ 2 := by linarith [Real.log_le_sub_one_of_pos (show (0 : ℝ) < 3 by norm_num)]
@@ -248,27 +216,6 @@ private theorem twin_roots_sum_le {L m K N : ℕ} {u : ℝ} (hu0 : 0 < u) (hLpos
     exact h5
   linarith
 
-/-- **Step (the largest wheel).** For u ≥ 1, the first whole number L at least e^(u⁶) is at
-least 2, has log L ≥ u⁶, and is at most e^(u⁶ + 1). -/
-private theorem exists_wheel_bound {u : ℝ} (hu1 : 1 ≤ u) :
-    ∃ L : ℕ, 2 ≤ L ∧ u ^ 6 ≤ Real.log L ∧ (L : ℝ) ≤ Real.exp (u ^ 6 + 1) := by
-  have hlam1 : 1 ≤ u ^ 6 := one_le_pow₀ hu1
-  obtain ⟨L, hLdef⟩ : ∃ L : ℕ, L = ⌈Real.exp (u ^ 6)⌉₊ := ⟨_, rfl⟩
-  have hL1 : Real.exp (u ^ 6) ≤ (L : ℝ) := by rw [hLdef]; exact Nat.le_ceil _
-  have hL2 : (L : ℝ) < Real.exp (u ^ 6) + 1 := by
-    rw [hLdef]; exact Nat.ceil_lt_add_one (Real.exp_pos _).le
-  have he2 : (2 : ℝ) ≤ Real.exp 1 := by linarith [Real.add_one_le_exp 1]
-  have hexp1 : Real.exp 1 ≤ Real.exp (u ^ 6) := Real.exp_le_exp.mpr hlam1
-  have hL2' : (2 : ℝ) ≤ (L : ℝ) := by linarith
-  refine ⟨L, by exact_mod_cast hL2', ?_, ?_⟩
-  · -- log L ≥ u⁶,
-    rw [← Real.log_exp (u ^ 6)]
-    exact Real.log_le_log (Real.exp_pos _) hL1
-  · -- and L ≤ e^(u⁶) + 1 ≤ e · e^(u⁶) = e^(u⁶ + 1).
-    rw [Real.exp_add]
-    have h1 := mul_le_mul_of_nonneg_left he2 (Real.exp_pos (u ^ 6)).le
-    linarith
-
 /-- **Step (the total twin share, by Mertens).** For the wheels below L, with u⁶ ≤ log L ≤
 u⁶ + 1, the total twin share is at most 12 log u + (2 + 2B), B the constant in Mertens' bound
 on the prime reciprocals. -/
@@ -281,22 +228,8 @@ private theorem twin_share_sum_le {B u : ℝ}
   have hu0 : 0 < u := by linarith
   have hu6pos : (0 : ℝ) < u ^ 6 := pow_pos hu0 6
   have hlam1 : 1 ≤ u ^ 6 := one_le_pow₀ hu1
-  have hWp : ∀ q ∈ active_primes L, q.Prime := fun q hq => (Finset.mem_filter.mp hq).2
   -- The total twin share is at most twice the sum of 1/p over primes up to L.
-  have hSle : ∑ p ∈ active_primes L, twin_g p
-      ≤ 2 * ∑ p ∈ Finset.Ioc 0 ⌊(L : ℝ)⌋₊ with p.Prime, (1 : ℝ) / p := by
-    rw [Nat.floor_natCast, Finset.mul_sum]
-    calc ∑ p ∈ active_primes L, twin_g p ≤ ∑ p ∈ active_primes L, 2 * ((1 : ℝ) / p) :=
-          Finset.sum_le_sum (fun p hp => (twin_g_bounds p (hWp p hp)).2)
-      _ ≤ ∑ p ∈ Finset.Ioc 0 L with p.Prime, 2 * ((1 : ℝ) / p) := by
-          apply Finset.sum_le_sum_of_subset_of_nonneg
-          · intro p hp
-            unfold active_primes at hp
-            rw [Finset.mem_filter, Finset.mem_range] at hp
-            rw [Finset.mem_filter, Finset.mem_Ioc]
-            exact ⟨⟨hp.2.pos, hp.1.le⟩, hp.2⟩
-          · intro p _ _
-            positivity
+  have hSle := twin_g_sum_le_two_mul_prime_reciprocals L
   -- log log L ≤ log 2 + 6 log u (since log L ≤ 2u⁶),
   have hloglog : Real.log (Real.log L) ≤ Real.log 2 + 6 * Real.log u := by
     have h1 : Real.log (Real.log L) ≤ Real.log (2 * u ^ 6) :=
@@ -377,12 +310,9 @@ theorem twin_prime_count_le_five_mul_div_pow_twelve (B : ℝ) (hB0 : 0 ≤ B)
   -- the ceiling adds at most 1 to m).
   have hpoly := mul_add_le_pow_eight u (2 * K + 2) (by linarith) (by linarith)
   -- The largest wheel L, the first whole number at least e^(u⁶).
-  obtain ⟨L, hL2n, hlogL1, hLexp⟩ := exists_wheel_bound hu1
+  obtain ⟨L, hL2n, hlogL1, hLexp, hlogL2⟩ := exists_wheel_bound (one_le_pow₀ hu1 : 1 ≤ u ^ 6)
   have hL2' : (2 : ℝ) ≤ (L : ℝ) := by exact_mod_cast hL2n
   have hLpos : (0 : ℝ) < (L : ℝ) := by linarith
-  have hlogL2 : Real.log L ≤ u ^ 6 + 1 := by
-    calc Real.log L ≤ Real.log (Real.exp (u ^ 6 + 1)) := Real.log_le_log hLpos hLexp
-      _ = u ^ 6 + 1 := Real.log_exp _
   have hWp : ∀ q ∈ active_primes L, q.Prime := fun q hq => (Finset.mem_filter.mp hq).2
   -- The total twin share, by Mertens.
   have hSB := twin_share_sum_le hB hL2' hu1 hlogL1 hlogL2

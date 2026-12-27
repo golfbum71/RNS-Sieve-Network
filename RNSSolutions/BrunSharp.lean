@@ -109,43 +109,15 @@ theorem sharp_core (B : ℝ) (hB0 : 0 ≤ B)
     have : lam * a < lam * 1 := mul_lt_mul_of_pos_left hcon hlam0
     linarith
   -- The largest wheel: L is the first whole number at least e^a.
-  obtain ⟨L, hLdef⟩ : ∃ L : ℕ, L = ⌈Real.exp a⌉₊ := ⟨_, rfl⟩
-  have hL1 : Real.exp a ≤ (L : ℝ) := by rw [hLdef]; exact Nat.le_ceil _
-  have hL2 : (L : ℝ) < Real.exp a + 1 := by
-    rw [hLdef]; exact Nat.ceil_lt_add_one (Real.exp_pos _).le
-  have hea : 2 ≤ Real.exp a := by linarith [Real.add_one_le_exp a]
-  have hL2' : (2 : ℝ) ≤ (L : ℝ) := by linarith
-  have hL2n : 2 ≤ L := by exact_mod_cast hL2'
+  obtain ⟨L, hL2n, hlogL1, hLexp, hlogL2⟩ := exists_wheel_bound ha1
+  have hL2' : (2 : ℝ) ≤ (L : ℝ) := by exact_mod_cast hL2n
   have hLpos : (0 : ℝ) < (L : ℝ) := by linarith
-  have hlogL1 : a ≤ Real.log L := by
-    rw [← Real.log_exp a]; exact Real.log_le_log (Real.exp_pos _) hL1
-  have he2 : (2 : ℝ) ≤ Real.exp 1 := by linarith [Real.add_one_le_exp 1]
-  have hLexp : (L : ℝ) ≤ Real.exp (a + 1) := by
-    rw [Real.exp_add]
-    have h1 := mul_le_mul_of_nonneg_left he2 (Real.exp_pos a).le
-    linarith
-  have hlogL2 : Real.log L ≤ a + 1 := by
-    calc Real.log L ≤ Real.log (Real.exp (a + 1)) := Real.log_le_log hLpos hLexp
-      _ = a + 1 := Real.log_exp _
   have hlogLpos : 0 < Real.log L := by linarith
   have hWp : ∀ q ∈ active_primes L, q.Prime := fun q hq => (Finset.mem_filter.mp hq).2
   -- The total twin share is at most 2λ + 2B.
   have hS0 : 0 ≤ ∑ p ∈ active_primes L, twin_g p :=
     Finset.sum_nonneg (fun p hp => (twin_g_bounds p (hWp p hp)).1)
-  have hSle : ∑ p ∈ active_primes L, twin_g p
-      ≤ 2 * ∑ p ∈ Finset.Ioc 0 ⌊(L : ℝ)⌋₊ with p.Prime, (1 : ℝ) / p := by
-    rw [Nat.floor_natCast, Finset.mul_sum]
-    calc ∑ p ∈ active_primes L, twin_g p ≤ ∑ p ∈ active_primes L, 2 * ((1 : ℝ) / p) :=
-          Finset.sum_le_sum (fun p hp => (twin_g_bounds p (hWp p hp)).2)
-      _ ≤ ∑ p ∈ Finset.Ioc 0 L with p.Prime, 2 * ((1 : ℝ) / p) := by
-          apply Finset.sum_le_sum_of_subset_of_nonneg
-          · intro p hp
-            unfold active_primes at hp
-            rw [Finset.mem_filter, Finset.mem_range] at hp
-            rw [Finset.mem_filter, Finset.mem_Ioc]
-            exact ⟨⟨hp.2.pos, hp.1.le⟩, hp.2⟩
-          · intro p _ _
-            positivity
+  have hSle := twin_g_sum_le_two_mul_prime_reciprocals L
   -- log log L ≤ log ℓ = λ, since log L ≤ a + 1 ≤ ℓ.
   have hloglog : Real.log (Real.log L) ≤ lam := by
     have h1 : Real.log L ≤ ell := by linarith
@@ -196,37 +168,7 @@ theorem sharp_core (B : ℝ) (hB0 : 0 ≤ B)
   have hR : ∑ D ∈ (active_primes L).powerset.filter (fun D => D.card ≤ 2 * m),
       ((twin_rho D : ℕ) : ℝ) ≤ (N : ℝ) * (1 / ell ^ 2) := by
     have hL1' : (1 : ℝ) ≤ L := by linarith
-    have hWcard : ((active_primes L).card : ℝ) ≤ (L : ℝ) := by
-      have : (active_primes L).card ≤ L :=
-        calc (active_primes L).card ≤ (Finset.range L).card :=
-              Finset.card_le_card (Finset.filter_subset _ _)
-          _ = L := Finset.card_range L
-      exact_mod_cast this
-    have hrho : ∀ D : Finset ℕ,
-        ((twin_rho D : ℕ) : ℝ) = ∏ p ∈ D, (if p = 2 then (1 : ℝ) else 2) := by
-      intro D
-      unfold twin_rho
-      rw [Nat.cast_prod]
-      apply Finset.prod_congr rfl
-      intro p _
-      split_ifs <;> simp
-    simp only [hrho]
-    have hy : ∀ p ∈ active_primes L, (0 : ℝ) ≤ (if p = 2 then (1 : ℝ) else 2) := by
-      intro p _
-      split_ifs <;> norm_num
-    have h1 := bounded_sets_sum_le_one_add_sum_pow (fun p => if p = 2 then (1 : ℝ) else 2)
-      (active_primes L) hy
-      (2 * m)
-    have h2 : ∑ p ∈ active_primes L, (if p = 2 then (1 : ℝ) else 2)
-        ≤ ∑ p ∈ active_primes L, (2 : ℝ) :=
-      Finset.sum_le_sum (fun p _ => by split_ifs <;> norm_num)
-    rw [Finset.sum_const, nsmul_eq_mul] at h2
-    have h3 : 1 + ∑ p ∈ active_primes L, (if p = 2 then (1 : ℝ) else 2) ≤ 3 * (L : ℝ) := by
-      linarith
-    have h30 : 0 ≤ 1 + ∑ p ∈ active_primes L, (if p = 2 then (1 : ℝ) else 2) :=
-      by linarith [Finset.sum_nonneg hy]
-    have h4 : (1 + ∑ p ∈ active_primes L, (if p = 2 then (1 : ℝ) else 2)) ^ (2 * m)
-        ≤ (3 * (L : ℝ)) ^ (2 * m) := pow_le_pow_left₀ h30 h3 _
+    have h4 := twin_rho_bounded_sets_le L (2 * m) hL1'
     have h3L : (0 : ℝ) < 3 * (L : ℝ) := by linarith
     have hlog3 : Real.log 3 ≤ 2 := by
       linarith [Real.log_le_sub_one_of_pos (show (0 : ℝ) < 3 by norm_num)]

@@ -89,7 +89,7 @@ For the wheels below L, the product of one minus each twin share is the twin sha
 
 **What it adds:** Turns BrunTwinBound into a bound on the number of twin primes by choosing the wheels and the stopping point.
 
-**Key step:** twin_core: choose the largest wheel L near e^(u⁶) and the stopping point 2m near 46u, where u is the eighth root of log N; then the product term is at most 2N/u¹², and the truncation error, the sieve's error term and the small positions below L are each at most N/u¹², totalling 5N/u¹², with u¹² = (log N)^(3/2).
+**Key step:** twin_prime_count_le_five_mul_div_pow_twelve: choose the largest wheel L near e^(u⁶) and the stopping point 2m near 46u, where u is the eighth root of log N; then the product term is at most 2N/u¹², and the truncation error, the sieve's error term and the small positions below L are each at most N/u¹², totalling 5N/u¹², with u¹² = (log N)^(3/2).
 
 ## Published sources
 

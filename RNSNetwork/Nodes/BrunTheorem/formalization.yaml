@@ -13,7 +13,7 @@ node:
   description: Adding one over p and one over p plus 2 for every twin prime pair gives a finite total.
     Proved stretch by stretch between powers of 2, each stretch adding at most a constant over k to the
     three halves once it is past the starting point of BrunAnalytic's bound.
-  key_step: "block_le_tail: split the numbers into stretches from 2^k to 2^(k+1); each stretch adds at most (twin count up to 2^(k+1)) × 2/2^k, and Brun's count bound N/(log N)^(3/2) makes that at most a constant over (k + 1)^(3/2), whose sum is finite."
+  key_step: "twin_reciprocal_le_two_mul: each term 1/p + 1/(p + 2) is at most 2/p; PatternReciprocals' general fact with the power 3/2, fed Brun's count bound N/(log N)^(3/2), makes the sum of 1/p over the smaller twins finite."
   notation: |
     The sum runs over all twin prime pairs $p,\ p+2$.
 conclusions:

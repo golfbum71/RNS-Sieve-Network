@@ -3,7 +3,7 @@ Copyright (c) 2026 Geoffrey Fischer. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Geoffrey Fischer
 -/
-import RNSNetwork.Vocabulary
+import RNSNetwork.Nodes.BrunTheorem.Conclusions
 
 /-!
 # BrunTwinSum — the twin primes' reciprocals add up to a finite total
@@ -27,18 +27,13 @@ Metadata: `formalization.yaml`.
 
 namespace RNS.BrunTwinSum
 
-/-- The contribution of `p` to Brun's sum: `1/p + 1/(p+2)` when `p` and
-`p + 2` are both prime, and 0 otherwise. It is the same function as
-`BrunTheorem.twin_reciprocal`, written with `p + 2` cast as a whole number, the
-spelling of the outside statement this node records (see `formalization.yaml`). -/
-noncomputable def twin_reciprocal (p : Nat) : ℝ :=
-  if p.Prime ∧ (p + 2).Prime then 1 / (p : ℝ) + 1 / ((p + 2 : Nat) : ℝ) else 0
-
 /-- In plain words: Adding up 1/p + 1/(p + 2) over all twin prime pairs p, p + 2 gives a finite
 total, even though there may be infinitely many twin primes.
 
-**Brun's theorem.** The twin-prime reciprocals have a finite sum. -/
+**Brun's theorem.** The twin-prime reciprocals have a finite sum. The terms
+are `BrunTheorem.twin_reciprocal`, so this node and `BrunTheorem` state the
+same thing over one definition. -/
 def brun_sum_finite : Prop :=
-  Summable twin_reciprocal
+  Summable RNS.BrunTheorem.twin_reciprocal
 
 end RNS.BrunTwinSum
