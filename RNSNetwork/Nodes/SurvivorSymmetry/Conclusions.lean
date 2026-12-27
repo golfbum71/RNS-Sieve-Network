@@ -15,7 +15,8 @@ exactly when it divides the reflection.
 
 Proof: `RNSSolutions/SurvivorSymmetry.lean`. Metadata: `formalization.yaml`.
 
-The counting form follows: up to a point `t` inside the cycle, the survivors
+The counting form follows, for a non-empty set of wheels: up to a point `t`
+inside the cycle, the survivors
 number the whole cycle's survivors minus the survivors up to the mirror point
 (the cycle length minus `t` minus 1). This is Legendre's mirror identity for
 his count phi(x, a).

@@ -285,7 +285,7 @@ private theorem delta_summable (T : Finset Nat) (hk : 1 ≤ T.card) :
 /-- **Step.**
 
 The infinite product defining the singular series actually converges
-(to a nonzero limit) — not just its `1 + δ(p)` summands being small, but
+(the limit is nonzero when the pattern is admissible, by `constant_pos_aux`) — not just its `1 + δ(p)` summands being small, but
 the product itself being well-defined. -/
 private theorem multipliable_aux (T : Finset Nat) (hk : 1 ≤ T.card) :
     Multipliable (fun p : Nat.Primes => singular_series_factor T p) := by

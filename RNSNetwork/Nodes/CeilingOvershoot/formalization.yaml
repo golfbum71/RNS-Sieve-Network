@@ -27,7 +27,7 @@ conclusions:
   declaration: RNS.CeilingOvershoot.ceiling_overshoot
   summary: With the wheels up to the square root, x times the survivor share over the prime count
     tends to twice e to the minus Euler's constant.
-  plain: "Sieving with all the primes up to the square root of a point leaves about 12% more survivors than there are primes: the ratio tends to twice e to the minus Euler's constant, about 1.123."
+  plain: "The usual estimate of what survives sieving by every prime up to the square root of a point (the point times the surviving share) ends up about 12% above the true number of primes: the ratio tends to twice e to the minus Euler's constant, about 1.123."
   math: |
     $$\lim_{x \to \infty} \frac{x\, V(\sqrt{x})}{\pi(x)} = 2e^{-\gamma} = 1.1229\ldots$$
   imports:

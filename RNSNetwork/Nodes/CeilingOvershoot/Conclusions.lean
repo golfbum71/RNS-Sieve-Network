@@ -10,8 +10,8 @@ import RNSNetwork.Nodes.PrimeNumberTheorem.Conclusions
 # CeilingOvershoot — the wheel product overshoots the primes by about 12%
 
 Freeze the wheels up to the square root of `x`, so that `x` sits at the
-ceiling. Below the ceiling the survivors are exactly 1 and the primes above
-the wheels (`ShieldCertificates.window_prime_iff`). The naive estimate of how
+ceiling. Up to the ceiling the survivors are exactly 1 and the primes above
+the wheels. The naive estimate of how
 many survive is `x` times the survivor share. That estimate does not match the
 number of primes: their ratio tends to twice e to the minus Euler's constant,
 about 1.1229. So the wheel product overshoots the true count by about 12%.
@@ -31,9 +31,9 @@ namespace RNS.CeilingOvershoot
 
 open Filter Topology
 
-/-- In plain words: Sieving with all the primes up to the square root of a point leaves about 12%
-more survivors than there are primes: the ratio tends to twice e to the minus Euler's constant,
-about 1.123.
+/-- In plain words: The usual estimate of what survives sieving by every prime up to the square root of
+a point (the point times the surviving share) ends up about 12% above the true number of primes: the
+ratio tends to twice e to the minus Euler's constant, about 1.123.
 
 **The overshoot at the ceiling.** With the wheels up to the square root of
 `x`, the survivor share times `x`, divided by the number of primes up to `x`,

@@ -13,7 +13,7 @@ node:
     than the product of the wheels below it (their combined cycle). With wheels 2, 3, 5 the ceiling
     49 lies outside the cycle 30; once 7 is in, the ceiling 121 lies inside the cycle 210, and it
     stays inside from then on. This is Bonse's inequality.
-  key_step: "cycle_step with Bertrand's postulate: there is a prime q between p/2 and p, and the product below p is at least q times the product below q, which by induction beats q³ ≥ (p/2)² × 4."
+  key_step: "cycle_step with Bertrand's postulate: there is a prime q between p/2 and p, and the product below p is at least q times the product below q, which by induction beats q³ ≥ 4q² > p² (since p < 2q). The induction applies once the Bertrand prime q is at least 11; for the primes 11, 13, 17 and 19 the wheels 2, 3, 5, 7 (and 11, 13) are counted directly against the products 210 and 30030."
 conclusions:
 - id: ceiling_inside_cycle
   declaration: RNS.BonseCeiling.ceiling_inside_cycle

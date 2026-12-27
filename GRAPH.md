@@ -543,7 +543,7 @@ Nodes: [`Admissibility`](docs/nodes/Admissibility.md), [`SingularSeries`](docs/n
 
 ```mermaid
 graph LR
-  subgraph s1["<b>4. Admissibility — which offset patterns can repeat forever</b>"]
+  subgraph s1["<b>4. Admissibility — which offset patterns no wheel rules out</b>"]
     c1["admissible_of_large_primes"]
     c2["zero_two_admissible"]
     c3["zero_two_four_not_admissible"]
@@ -3114,6 +3114,7 @@ Nodes that apply the RNS to published work: proven results, cited theorems, or s
 - [`SquareRootShield`](docs/nodes/SquareRootShield.md)
   - [Primality test (Wikipedia), simple methods](https://en.wikipedia.org/wiki/Primality_test) — trial division up to the square root suffices, the fact this node proves
   - [Trial division (Wikipedia)](https://en.wikipedia.org/wiki/Trial_division) — the method, classical
+  - Geoffrey Fischer, [HardyLittlewood repository, squareRootShield](https://github.com/golfbum71/HardyLittlewood/tree/403c0fb30dd82e37345ac207c3a802bf01688f6b) — the tactic proof copied here
 - [`Admissibility`](docs/nodes/Admissibility.md)
   - [Divisibility of Common Difference of Arithmetic Sequence of Primes (ProofWiki)](https://www.proofwiki.org/wiki/Divisibility_of_Common_Difference_of_Arithmetic_Sequence_of_Primes) — the evenly spaced case (the Lagrange-Waring condition), classical
 - [`SurvivorCount`](docs/nodes/SurvivorCount.md)
@@ -3123,7 +3124,7 @@ Nodes that apply the RNS to published work: proven results, cited theorems, or s
   - G. H. Hardy, J. E. Littlewood, [Some problems of 'Partitio numerorum'; III: On the expression of a number as a sum of primes, Acta Math. 44 (1923), 1-70](https://archive.ymsc.tsinghua.edu.cn/pacm_paperurl/20170108203038474495327) — Theorem X1, p. 61, eq. (5.664) — defines the singular series whose convergence and positivity this node proves; singular_series_factor is their factor (p/(p-1))^(m-1) (p-nu)/(p-1) term for term
 - [`TwinConstant`](docs/nodes/TwinConstant.md)
   - G. H. Hardy, J. E. Littlewood, [Some problems of 'Partitio numerorum'; III: On the expression of a number as a sum of primes, Acta Math. 44 (1923), 1-70](https://archive.ymsc.tsinghua.edu.cn/pacm_paperurl/20170108203038474495327) — Conjecture B, p. 42 — the twin-prime constant in its classical form
-  - [OEIS A005597, decimal expansion of the twin prime constant](https://oeis.org/A005597) — the constant's value, 0.66016...
+  - [OEIS A005597, decimal expansion of the twin prime constant](https://oeis.org/A005597) — the product over the odd primes, 0.66016...; the node's constant is twice it, about 1.3203
 - [`Pruning`](docs/nodes/Pruning.md)
   - [Divisibility of Common Difference of Arithmetic Sequence of Primes (ProofWiki)](https://www.proofwiki.org/wiki/Divisibility_of_Common_Difference_of_Arithmetic_Sequence_of_Primes) — the condition this node starts from, classical
 - [`WheelOrder`](docs/nodes/WheelOrder.md)
@@ -3143,7 +3144,7 @@ Nodes that apply the RNS to published work: proven results, cited theorems, or s
   - Geoffrey Fischer, [golfbum71/HardyLittlewood, twinPrimeConjectureImpliesInfiniteTwinPrimes](https://github.com/golfbum71/HardyLittlewood/tree/403c0fb30dd82e37345ac207c3a802bf01688f6b) — the tactic proof, adapted here with the positivity and admissibility facts taken as named hypotheses
   - G. H. Hardy, J. E. Littlewood, [Some problems of 'Partitio numerorum'; III: On the expression of a number as a sum of primes, Acta Math. 44 (1923), 1-70](https://archive.ymsc.tsinghua.edu.cn/pacm_paperurl/20170108203038474495327) — Theorem X1, p. 61, eqs. (5.663)-(5.664) (a consequence of their Hypothesis X) — the prime k-tuple conjecture and its constant, stated here. They write the main term with the integral of 1/(log u)^m from 2 to x; here it is N/(log N)^k, which has the same asymptotics, so the conjecture is the same statement
 - [`HensleyRichards`](docs/nodes/HensleyRichards.md)
-  - D. Hensley, I. Richards, [Primes in intervals, Acta Arith. 25 (1974), 375-391](https://eudml.org/doc/205282) — the incompatibility theorem this node proves
+  - D. Hensley, I. Richards, [Primes in intervals, Acta Arith. 25 (1974), 375-391](https://eudml.org/doc/205282) — their incompatibility theorem; this node proves its reduction step (given a dense admissible pattern, A and B clash); the dense pattern is not exhibited here
   - I. Richards, [On the incompatibility of two conjectures concerning primes, Bull. Amer. Math. Soc. 80 (1974), 419-438](https://www.ams.org/journals/bull/1974-80-03/S0002-9904-1974-13434-8) — survey of the same result
 - [`LinearForms`](docs/nodes/LinearForms.md)
   - [Dickson's conjecture (Wikipedia), after L. E. Dickson, Messenger of Math. 33 (1904)](https://en.wikipedia.org/wiki/Dickson%27s_conjecture) — the open conjecture taken as a named hypothesis
@@ -3155,7 +3156,7 @@ Nodes that apply the RNS to published work: proven results, cited theorems, or s
   - [Brocard's conjecture in wheel terms (docs/BROCARD_NOTES.md)](https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/BROCARD_NOTES.md) — project notes on the Brocard window; records which of its ideas are Legendre's sieve, Buchstab's identity and the factor-shape split of Harman's sieve
   - [R. C. Baker, G. Harman, J. Pintz, The difference between consecutive primes, II (2001)](https://doi.org/10.1112/plms/83.3.532) — the published record for primes in short windows (the 0.525 power), which falls short of a Brocard window (the 0.5 power)
 - [`SophieGermainWheel`](docs/nodes/SophieGermainWheel.md)
-  - [Safe and Sophie Germain primes (Wikipedia)](https://en.wikipedia.org/wiki/Safe_and_Sophie_Germain_primes) — states that a Sophie Germain prime above 3 leaves remainder 2 on division by 3, and remainder 3, 9 or 11 on division by 20; this node's column and last-digit claims follow from those
+  - [Safe and Sophie Germain primes (Wikipedia)](https://en.wikipedia.org/wiki/Safe_and_Sophie_Germain_primes) — states that a Sophie Germain prime above 3 leaves remainder 2 on division by 3, which gives this node's column claim; the last-digit and never-ends-in-7 claims are proved here, not taken from the source
 - [`GapTracks`](docs/nodes/GapTracks.md)
   - [Twin prime (Wikipedia)](https://en.wikipedia.org/wiki/Twin_prime) — every twin pair above (3, 5) has the form (6n-1, 6n+1)
   - [Cousin prime (Wikipedia)](https://en.wikipedia.org/wiki/Cousin_prime) — cousin primes, the gap-4 case
@@ -3166,7 +3167,7 @@ Nodes that apply the RNS to published work: proven results, cited theorems, or s
   - D. H. Lehmer, [The distribution of totatives, Canad. J. Math. 7 (1955), 347-357, Theorem 4](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/A1B6054448396406512E4ECE51DC6ADD/S0008414X00030467a.pdf/distribution_of_totatives.pdf) — whole-count form is a special case
   - George F. Grob, Matthias Schmitt, [Cycles and Patterns in the Sieve of Eratosthenes (arXiv:1905.03117), Theorems 6-9](https://arxiv.org/abs/1905.03117) — restates the whole-count form
 - [`LehmerSplit`](docs/nodes/LehmerSplit.md)
-  - [D. H. Lehmer, The distribution of totatives, Canad. J. Math. 7 (1955), 347-357](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/A1B6054448396406512E4ECE51DC6ADD/S0008414X00030467a.pdf/distribution_of_totatives.pdf) — Theorem 4 is the whole-count form
+  - [D. H. Lehmer, The distribution of totatives, Canad. J. Math. 7 (1955), 347-357](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/A1B6054448396406512E4ECE51DC6ADD/S0008414X00030467a.pdf/distribution_of_totatives.pdf) — the whole-count form is the squarefree case of Theorem 4 (one copy of each prime wheel)
 - [`SurvivorSymmetry`](docs/nodes/SurvivorSymmetry.md)
   - [Legendre's formula (MathWorld), the identity phi(t, k) = phi(m_k) - phi(m_k - t - 1, k)](https://mathworld.wolfram.com/LegendresFormula.html) — the counting form, as Legendre's mirror identity for phi(x, a)
   - [D. H. Lehmer, The distribution of totatives, Canad. J. Math. 7 (1955), 347-357](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/A1B6054448396406512E4ECE51DC6ADD/S0008414X00030467a.pdf/distribution_of_totatives.pdf) — Theorem 1
@@ -3598,7 +3599,7 @@ Nodes that apply the RNS to published work: proven results, cited theorems, or s
   - [K. Ford, Sieve Methods Lecture Notes, Spring 2023](https://mail.ford126.web.illinois.edu/sieve2023.pdf) — Section 8.2.1 uses this kind of count for the numbers built from the middle wheels
 - [`ErdosRankinBound`](docs/nodes/ErdosRankinBound.md)
   - [K. Ford, Sieve Methods Lecture Notes, Spring 2023](https://mail.ford126.web.illinois.edu/sieve2023.pdf) — Section 8.2.1, the Westzynthius-Erdős-Rankin argument and its parameters
-  - [R. A. Rankin, The difference between consecutive prime numbers, J. London Math. Soc. 13 (1938)](https://doi.org/10.1112/jlms/s1-13.4.242) — the bound proved here
+  - [R. A. Rankin, The difference between consecutive prime numbers, J. London Math. Soc. 13 (1938)](https://doi.org/10.1112/jlms/s1-13.4.242) — the gap bound whose blocked-run form on the wheels is proved here
 
 ## Node index
 
@@ -3607,7 +3608,7 @@ Nodes that apply the RNS to published work: proven results, cited theorems, or s
 | 1 | [`Wheel6`](docs/nodes/Wheel6.md) | the 6n±1 wheel | proved in Lean |
 | 2 | [`CRT`](docs/nodes/CRT.md) | one big cycle is the same as many small wheels | proved in Lean |
 | 3 | [`SquareRootShield`](docs/nodes/SquareRootShield.md) | trial division only needs small wheels | proved in Lean |
-| 4 | [`Admissibility`](docs/nodes/Admissibility.md) | which offset patterns can repeat forever | proved in Lean |
+| 4 | [`Admissibility`](docs/nodes/Admissibility.md) | which offset patterns no wheel rules out | proved in Lean |
 | 5 | [`SurvivorCount`](docs/nodes/SurvivorCount.md) | the exact number of open positions | proved in Lean |
 | 6 | [`SingularSeries`](docs/nodes/SingularSeries.md) | the correction constant exists and is positive | proved in Lean |
 | 7 | [`TwinConstant`](docs/nodes/TwinConstant.md) | the classical twin-prime constant is recovered | proved in Lean |

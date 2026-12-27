@@ -72,15 +72,15 @@ def HL_A_and_B_incompatible : Prop :=
 
 ## Explanation
 
-If an admissible pattern packs more offsets into a window than there are primes in a window of that length, Conjecture A (every admissible pattern repeats forever) and Conjecture B (prime counts are subadditive) cannot both hold.
+If an admissible pattern packs more offsets into a window than there are primes up to that length, Conjecture A (every admissible pattern repeats forever) and Conjecture B (prime counts are subadditive) cannot both hold.
 
-**Key step:** Conjecture A puts the whole pattern on primes somewhere far out, which packs more primes into one window than Conjecture B allows (B says no window of length y beats the first y numbers).
+**Key step:** Conjecture A puts the whole pattern on primes somewhere far out, which packs more primes into one window than Conjecture B allows (B says no window of length y, starting past 2, beats the first y numbers).
 
 ## Published sources
 
 Published work this node rests on or relates to; each entry says how.
 
-- D. Hensley, I. Richards, [Primes in intervals, Acta Arith. 25 (1974), 375-391](https://eudml.org/doc/205282) — the incompatibility theorem this node proves
+- D. Hensley, I. Richards, [Primes in intervals, Acta Arith. 25 (1974), 375-391](https://eudml.org/doc/205282) — their incompatibility theorem; this node proves its reduction step (given a dense admissible pattern, A and B clash); the dense pattern is not exhibited here
 - I. Richards, [On the incompatibility of two conjectures concerning primes, Bull. Amer. Math. Soc. 80 (1974), 419-438](https://www.ams.org/journals/bull/1974-80-03/S0002-9904-1974-13434-8) — survey of the same result
 
 ## Related nodes

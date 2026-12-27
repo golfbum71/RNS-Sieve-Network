@@ -15,9 +15,9 @@ $`g(n, b)`$ is the smallest step $`g`$ from $`1`$ to $`10`$ with $`n + g \equiv 
 <a id="wheel_marginal_new_formula"></a>
 ### `wheel_marginal_new_formula`
 
-When the wheels arrive one at a time, the number of positions a wheel blocks for the first time (not already blocked by earlier wheels) is the number of positions the earlier wheels left open, times the sizes of the wheels that come after it.
+When distinct prime wheels arrive one at a time, followed by later sizes that can be any whole numbers, the number of positions in the full combined cycle that a wheel blocks for the first time (not already blocked by earlier wheels) is the number of open positions in one turn of the earlier wheels' own cycle, times the sizes of the wheels that come after it.
 
-The positions a wheel blocks first equal the open positions of the earlier wheels times the sizes of the later ones.
+The positions a wheel blocks first equal the open positions in one turn of the earlier wheels' cycle times the sizes of the later ones.
 
 **In mathematical notation:**
 
@@ -29,9 +29,10 @@ Let $`q_1, \dots, q_r`$ be different primes (the wheels before), $`p`$ a prime n
 ```
 
 ```lean
-/-- In plain words: When the wheels arrive one at a time, the number of positions a wheel blocks for
-the first time (not already blocked by earlier wheels) is the number of positions the earlier
-wheels left open, times the sizes of the wheels that come after it.
+/-- In plain words: When distinct prime wheels arrive one at a time, followed by later sizes that can be
+any whole numbers, the number of positions in the full combined cycle that a wheel blocks for the
+first time (not already blocked by earlier wheels) is the number of open positions in one turn of
+the earlier wheels' own cycle, times the sizes of the wheels that come after it.
 
 **The marginal contribution of one wheel.** For distinct primes `before`
 brought in first, then the prime `p`, then any further moduli `after`: the
@@ -85,7 +86,7 @@ def prime_gt_five_digit_ok : Prop :=
 <a id="wheel_gap_floor"></a>
 ### `wheel_gap_floor`
 
-From any position in the 6n ± 1 columns, the next number ending in a chosen digit (1, 3, 7 or 9) that is also in a column is either the plain digit distance away or 10 more.
+From any position in the 6n ± 1 columns, the next number ending in a chosen digit (1, 3, 7 or 9) that is also in a column is either the plain digit distance away or 10 more. (The column start is not actually needed: it holds from any starting number, since the number reached is odd and adding 10 shifts its remainder on division by 6 by 4.)
 
 From any 6n+-1 position, the next number with a chosen last digit is the raw digit distance away, or 10 more.
 
@@ -99,9 +100,10 @@ If $`n \equiv \pm 1 \pmod 6`$ and $`b \in \{1, 3, 7, 9\}`$, then with $`g = g(n,
 ```
 
 ```lean
-/-- In plain words: From any position in the 6n ± 1 columns, the next number ending in a chosen
-digit (1, 3, 7 or 9) that is also in a column is either the plain digit distance away or 10
-more.
+/-- In plain words: From any position in the 6n ± 1 columns, the next number ending in a chosen digit
+(1, 3, 7 or 9) that is also in a column is either the plain digit distance away or 10 more. (The
+column start is not actually needed: it holds from any starting number, since the number reached is
+odd and adding 10 shifts its remainder on division by 6 by 4.)
 
 **The wheel-gap floor.** From any number on the 6n±1 wheel, stepping
 forward by the raw last-digit distance to a target digit 1, 3, 7 or 9 lands
@@ -123,7 +125,7 @@ def wheel_gap_floor : Prop :=
 
 ## Explanation
 
-Bringing wheels in one at a time, the positions a wheel blocks for the first time equal the open positions left by every earlier wheel times the full size of every later wheel. Separately, from any 6n±1 position, the next number with a chosen last digit is reached in the raw digit distance or at most one further step of 10.
+Bringing distinct prime wheels in one at a time, the positions of the full combined cycle that a wheel blocks for the first time equal the open positions in one turn of the earlier wheels' own cycle times the full size of every later wheel. Every prime above 5 ends in 1, 3, 7 or 9. Separately, from any 6n±1 position, the next number with a chosen last digit is reached in the raw digit distance or at most one further step of 10.
 
 **Key step:** card_filter_mod_mul and avoid_count_eq_prod: a condition that depends only on the position within a smaller cycle M repeats A times in the cycle M × A; so the open positions multiply as (wheel − 1) per wheel, and the first-time blocks of a wheel are (earlier open positions) × (later sizes).
 

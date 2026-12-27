@@ -13,12 +13,12 @@ node:
     Euclid's argument using the combined cycle plus one; and a counting
     argument showing a fixed finite set of wheels cannot build enough
     square-free parts for every number.
-  key_step: "euclid_primes_unbounded_holds: the combined cycle plus one leaves remainder 1 on every wheel, so its smallest prime factor is a new prime past the limit. The second proof counts: every number is a square times a square-free part, and with finitely many primes there are too few such pairs."
+  key_step: "euclid_primes_unbounded_holds: the combined cycle plus one leaves remainder 1 on every wheel, so its smallest prime factor is a new prime at or past the limit. The second proof counts: every number is a square times a square-free part, and with finitely many primes there are too few such pairs."
 
 conclusions:
   - id: euclid_primes_unbounded
     declaration: RNS.Infinitude.euclid_primes_unbounded
-    summary: "Above every bound there is a prime (Euclid, via the combined cycle plus one)."
+    summary: "At or above every bound there is a prime (Euclid, via the combined cycle plus one)."
     plain: "However big a number you pick, there is a prime at least that big (Euclid: multiply all the wheels below it and add one)."
     math: |
       $$\text{for every } N \text{ there is a prime } p \ge N$$
@@ -71,6 +71,8 @@ sources:
 related:
 - node: DirichletColumns
   note: "the stronger statement that each column 6n-1 and 6n+1 holds infinitely many primes"
+- node: PigeonholeWheel
+  note: "the same theorem, a third proof, by pigeonhole on the surviving positions"
 
 # How the node was found and built (seeded from the commit log, 2026-12-23;
 # add changes of approach and dead ends by hand).

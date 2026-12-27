@@ -25,7 +25,7 @@ namespace RNS.Infinitude
 /-- In plain words: However big a number you pick, there is a prime at least that big (Euclid:
 multiply all the wheels below it and add one).
 
-**Euclid, via the combined cycle.** Above every bound there is a prime:
+**Euclid, via the combined cycle.** At or above every bound there is a prime:
 the combined cycle of all primes below the bound, plus one, has a prime
 factor that cannot be below the bound. -/
 def euclid_primes_unbounded : Prop :=

@@ -17,7 +17,7 @@ $`M = \prod_{q < L} q`$ is the length of the combined cycle.
 <a id="crt_map_bijective"></a>
 ### `crt_map_bijective`
 
-Knowing where a number sits in the one big cycle (the product of all the wheels up to the limit you choose) is exactly the same information as knowing where it sits on each wheel separately.
+Knowing where a number sits in the one big cycle (the product of all the wheels below the limit you choose) is exactly the same information as knowing where it sits on each wheel separately.
 
 A position in the combined cycle of the wheels matches exactly one position on each individual wheel.
 
@@ -41,8 +41,8 @@ is one-to-one and onto.
 
 ```lean
 /-- In plain words: Knowing where a number sits in the one big cycle (the product of all the wheels
-up to the limit you choose) is exactly the same information as knowing where it sits on each
-wheel separately.
+below the limit you choose) is exactly the same information as knowing where it sits on each wheel
+separately.
 
 **The combined cycle matches the individual wheels exactly.** For every
 bound, reading a position of the combined cycle as one position on each

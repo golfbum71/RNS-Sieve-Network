@@ -11,9 +11,9 @@
 <a id="band_smooth_bound"></a>
 ### `band_smooth_bound`
 
-For prime wheels each at most z and at least 2e^t (with 2t ≤ log z), the numbers up to Y built only from those wheels number at most Y times e to the (−(t/log z) log Y + the sum of 1/p + t e^t (1 + (log 4 + 4)/log z) + e^(2t) times the sum of 1/p²).
+For prime wheels each at most z and at least 2e^t (with t > 0, z ≥ 1 and 2t ≤ log z), the numbers up to Y built only from those wheels number at most Y times e to the (−(t/log z) log Y + the sum of 1/p + t e^t (1 + (log 4 + 4)/log z) + e^(2t) times the sum of 1/p²).
 
-The numbers up to Y built from wheels in a band up to z number at most Y times an explicit exponential with the saving -(t / log z) log Y.
+The numbers up to Y built from wheels between 2e^t and z number at most Y times an explicit exponential with the saving -(t / log z) log Y.
 
 **In mathematical notation:**
 
@@ -25,9 +25,9 @@ If $`1 \le z`$, $`0 < t`$, $`2t \le \log z`$ and every $`p \in W`$ is a prime wi
 ```
 
 ```lean
-/-- In plain words: For prime wheels each at most z and at least 2e^t (with 2t ≤ log z), the numbers
-up to Y built only from those wheels number at most Y times e to the (−(t/log z) log Y + the sum of
-1/p + t e^t (1 + (log 4 + 4)/log z) + e^(2t) times the sum of 1/p²).
+/-- In plain words: For prime wheels each at most z and at least 2e^t (with t > 0, z ≥ 1 and 2t ≤ log
+z), the numbers up to Y built only from those wheels number at most Y times e to the (−(t/log z) log
+Y + the sum of 1/p + t e^t (1 + (log 4 + 4)/log z) + e^(2t) times the sum of 1/p²).
 
 **The count of numbers built from a band of wheels.** -/
 def band_smooth_bound : Prop :=
@@ -48,7 +48,7 @@ def band_smooth_bound : Prop :=
 
 ## Explanation
 
-For prime wheels each at most z and at least 2e^t (with 2t at most log z), the numbers up to Y built only from those wheels number at most Y times e to the (-(t / log z) log Y + the sum of 1/p + t e^t (1 + (log 4 + 4) / log z) + e^(2t) times the sum of 1/p^2). Rankin's trick at the exponent 1 - t / log z, made explicit with Mertens' first theorem. The count that stage 2 of ErdosRankin needs for the numbers built from the middle wheels.
+For prime wheels each at most z and at least 2e^t (with t positive, z at least 1 and 2t at most log z), the numbers up to Y built only from those wheels number at most Y times e to the (-(t / log z) log Y + the sum of 1/p + t e^t (1 + (log 4 + 4) / log z) + e^(2t) times the sum of 1/p^2). Rankin's trick at the exponent 1 - t / log z, made explicit with Mertens' first theorem. The count that stage 2 of ErdosRankin needs for the numbers built from the middle wheels.
 
 **What it adds:** SmoothNumbers' Rankin bound leaves the Euler product unevaluated; this evaluates it, so the saving e^(-(t / log z) log Y) can be weighed against an explicit cost.
 

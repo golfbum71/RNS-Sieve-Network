@@ -11,9 +11,9 @@
 <a id="square_root_shield"></a>
 ### `square_root_shield`
 
-Up to any ceiling you pick, a number is prime exactly when none of the primes up to the square root of the ceiling divides it (other than the number itself).
+For any ceiling you pick and every number from 2 up to and including it, the number is prime exactly when none of the primes up to the square root of the ceiling divides it (other than the number itself).
 
-Below a ceiling, a number is prime exactly when no smaller prime at or below the square root of the ceiling divides it.
+For every number from 2 up to and including a ceiling: it is prime exactly when no smaller prime at or below the square root of the ceiling divides it.
 
 **In mathematical notation:**
 
@@ -25,8 +25,9 @@ For all whole numbers $`2 \le x \le X`$:
 ```
 
 ```lean
-/-- In plain words: Up to any ceiling you pick, a number is prime exactly when none of the primes up
-to the square root of the ceiling divides it (other than the number itself).
+/-- In plain words: For any ceiling you pick and every number from 2 up to and including it, the number
+is prime exactly when none of the primes up to the square root of the ceiling divides it (other than
+the number itself).
 
 **The square-root shield.** For every ceiling and every number from 2 up
 to that ceiling: the number is prime exactly when it has no prime factor
@@ -43,7 +44,7 @@ def square_root_shield : Prop :=
 
 ## Explanation
 
-A number is prime exactly when no prime at or below the square root of the ceiling divides it.
+A number from 2 up to the ceiling is prime exactly when no prime smaller than it, and at or below the square root of the ceiling, divides it.
 
 **Key step:** A number that is not prime has a factor no bigger than its own square root, and the smallest factor of that factor is a prime that is just as small (Nat.prime_def_le_sqrt and Nat.minFac).
 
@@ -53,6 +54,7 @@ Published work this node rests on or relates to; each entry says how.
 
 - [Primality test (Wikipedia), simple methods](https://en.wikipedia.org/wiki/Primality_test) — trial division up to the square root suffices, the fact this node proves
 - [Trial division (Wikipedia)](https://en.wikipedia.org/wiki/Trial_division) — the method, classical
+- Geoffrey Fischer, [HardyLittlewood repository, squareRootShield](https://github.com/golfbum71/HardyLittlewood/tree/403c0fb30dd82e37345ac207c3a802bf01688f6b) — the tactic proof copied here
 
 ## History
 

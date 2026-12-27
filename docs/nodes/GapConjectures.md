@@ -10,11 +10,13 @@
 
 Each bound below is a property of the wheels alone. "Open past $`n`$" means divisible by no prime $`p \le n`$.
 
-**J(n):** any $`2n`$ consecutive numbers contain one that is open past $`n`$.
+**J(n):** the $`2n`$ consecutive numbers starting at $`n^2+1`$ contain one that is open past $`n`$.
 
-**F(p):** any $`4p+4`$ consecutive numbers contain at least four that are open past $`p`$.
+**F(p):** the $`4p+4`$ consecutive numbers starting at $`p^2`$ contain at least four that are open past $`p`$.
 
-**O(n):** any $`n-1`$ consecutive numbers contain one that is open past $`n-1`$, and also one that is open past $`n`$.
+**O(n):** the $`n-1`$ consecutive numbers starting at $`n^2-n+1`$ contain one that is open past $`n-1`$, and the $`n-1`$ starting at $`n^2+1`$ contain one that is open past $`n`$.
+
+Each bound is stated at these windows only. The forms for every window of the same length are false (for J, first at $`n = 43`$; for all three, at large sizes by Rankin's bound, see `ErdosRankinBound`; for O already at $`n = 2`$). They were stated that way until a review on 2026-12-27, which made the three claims resting on them empty; the proofs only ever used these windows.
 
 **Legendre's conjecture:** for $`n \ge 1`$ there is a prime between $`n^2`$ and $`(n+1)^2`$.
 
@@ -29,7 +31,7 @@ Each bound below is a property of the wheels alone. "Open past $`n`$" means divi
 <a id="legendre_of_jacobsthal"></a>
 ### `legendre_of_jacobsthal`
 
-If every run of numbers of the survivor-bound length just above n² contains one that no prime up to n divides, then there is always a prime between n² and (n + 1)².
+If, for every n ≥ 1, the run of 2n numbers just above n² contains one that no prime up to n divides, then there is always a prime between n² and (n + 1)².
 
 The survivor bound gives Legendre's conjecture.
 
@@ -40,8 +42,8 @@ The survivor bound gives Legendre's conjecture.
 ```
 
 ```lean
-/-- In plain words: If every run of numbers of the survivor-bound length just above n² contains one
-that no prime up to n divides, then there is always a prime between n² and (n + 1)².
+/-- In plain words: If, for every n ≥ 1, the run of 2n numbers just above n² contains one that no prime
+up to n divides, then there is always a prime between n² and (n + 1)².
 
 **The survivor bound gives Legendre.** -/
 def legendre_of_jacobsthal : Prop :=
@@ -50,7 +52,7 @@ def legendre_of_jacobsthal : Prop :=
 
 **Terms used:**
 
-- `jacobsthal_bound_holds` (this node) — The survivor bound behind Legendre (open): no run of twice-n consecutive numbers is entirely blocked by the primes up to n.
+- `jacobsthal_bound_holds` (this node) — The survivor bound behind Legendre (open): the run of twice-n consecutive numbers starting just above n² is not entirely blocked by the primes up to n.
 - `legendre_conjecture` (this node) — Legendre's conjecture (open): a prime lies strictly between every two consecutive squares from 1 on.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
@@ -84,7 +86,7 @@ def brocard_of_four_survivors : Prop :=
 
 **Terms used:**
 
-- `four_survivors_bound_holds` (this node) — The survivor bound behind Brocard (open): every window of length 4p + 4 holds at least 4 numbers that no prime up to p divides.
+- `four_survivors_bound_holds` (this node) — The survivor bound behind Brocard (open): the window of length 4p + 4 starting at p² holds at least 4 numbers that no prime up to p divides.
 - `brocard_conjecture` (this node) — Brocard's conjecture (open): between the squares of two consecutive primes from 3 on there are at least 4 primes.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
@@ -96,7 +98,7 @@ def brocard_of_four_survivors : Prop :=
 <a id="oppermann_of_bound"></a>
 ### `oppermann_of_bound`
 
-If the two-sided survivor bound holds, then for every n ≥ 2 there is a prime between n² − n and n², and another between n² and n² + n.
+If the two-sided survivor bound holds (for every n ≥ 2, the n − 1 numbers just above n² − n include one that no prime up to n − 1 divides, and the n − 1 numbers just above n² include one that no prime up to n divides), then for every n ≥ 2 there is a prime between n² − n and n², and another between n² and n² + n.
 
 The two-sided survivor bound gives Oppermann's conjecture.
 
@@ -107,8 +109,10 @@ The two-sided survivor bound gives Oppermann's conjecture.
 ```
 
 ```lean
-/-- In plain words: If the two-sided survivor bound holds, then for every n ≥ 2 there is a prime
-between n² − n and n², and another between n² and n² + n.
+/-- In plain words: If the two-sided survivor bound holds (for every n ≥ 2, the n − 1 numbers just above
+n² − n include one that no prime up to n − 1 divides, and the n − 1 numbers just above n² include
+one that no prime up to n divides), then for every n ≥ 2 there is a prime between n² − n and n², and
+another between n² and n² + n.
 
 **The two-sided survivor bound gives Oppermann.** -/
 def oppermann_of_bound : Prop :=
@@ -117,7 +121,7 @@ def oppermann_of_bound : Prop :=
 
 **Terms used:**
 
-- `oppermann_bound_holds` (this node) — The survivor bound behind Oppermann (open), on both sides of n squared.
+- `oppermann_bound_holds` (this node) — The survivor bound behind Oppermann (open), on both sides of n squared: the run of n − 1 numbers starting just above n² − n has one that no prime up to n − 1 divides, and the run of n − 1 numbers starting just above n² has one that no prime up to n divides.
 - `oppermann_conjecture` (this node) — Oppermann's conjecture (open): for every n from 2 on, a prime lies strictly between n² − n and n², and another strictly between n² and n² + n.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
@@ -129,7 +133,7 @@ def oppermann_of_bound : Prop :=
 <a id="andrica_of_oppermann"></a>
 ### `andrica_of_oppermann`
 
-If Oppermann's conjecture holds, then the square roots of any two consecutive primes differ by less than 1.
+If Oppermann's conjecture holds, then the square roots of any two consecutive primes from 3 on differ by less than 1.
 
 Oppermann's conjecture gives Andrica's.
 
@@ -140,8 +144,8 @@ Oppermann's conjecture gives Andrica's.
 ```
 
 ```lean
-/-- In plain words: If Oppermann's conjecture holds, then the square roots of any two consecutive
-primes differ by less than 1.
+/-- In plain words: If Oppermann's conjecture holds, then the square roots of any two consecutive primes
+from 3 on differ by less than 1.
 
 **Oppermann gives Andrica.** -/
 def andrica_of_oppermann : Prop :=
@@ -229,7 +233,7 @@ def brocard_of_oppermann : Prop :=
 
 ## Explanation
 
-Each named survivor bound implies its conjecture; Oppermann's conjecture implies both Andrica's and Legendre's, giving Legendre two independent routes.
+Each named survivor bound, a statement about one window just above a square, implies its conjecture; Oppermann's conjecture implies both Andrica's and Legendre's, giving Legendre two independent routes.
 
 **Key step:** A composite number below (m + 1)² always has a prime factor at most m, so any number in the window that escapes every prime up to m must be prime; each bound on survivors therefore turns straight into a prime in the window.
 

@@ -17,7 +17,7 @@ A system is a finite set of forms $`an + b`$ with whole numbers $`a, b \ge 0`$. 
 <a id="sophiegermainsystem_admissible"></a>
 ### `sophieGermainSystem_admissible`
 
-The pair "a number, and twice it plus one" never has both members blocked at every position of any prime wheel, so nothing local stops both from being prime.
+On every prime wheel there is a position where neither the number nor twice it plus one is a multiple of the wheel, so nothing local stops both from being prime.
 
 The pair 'a number and twice it plus one' passes linear-forms admissibility.
 
@@ -28,8 +28,8 @@ The pair 'a number and twice it plus one' passes linear-forms admissibility.
 ```
 
 ```lean
-/-- In plain words: The pair "a number, and twice it plus one" never has both members blocked at
-every position of any prime wheel, so nothing local stops both from being prime.
+/-- In plain words: On every prime wheel there is a position where neither the number nor twice it
+plus one is a multiple of the wheel, so nothing local stops both from being prime.
 
 **The Sophie Germain pair is admissible.** -/
 def sophieGermainSystem_admissible : Prop :=

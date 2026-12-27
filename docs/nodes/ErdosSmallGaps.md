@@ -41,7 +41,7 @@ def erdos_small_gaps : Prop :=
 
 ## Explanation
 
-There is a fixed positive c such that, past any starting point, some prime p has its next prime closer than (1 - c) log p: infinitely often a gap between consecutive primes is below a fixed fraction of the average gap (Erdős 1940; Ford Theorem 7.1). Proof in Erdős' original form: among the primes between X and 2X, if every next prime were at least (1 - c) log X away, the gaps would add up to more than X unless many of them fell in the narrow band of sizes from (1 - c) log X to (1 + c) log 2X; Selberg's pair bound, added over that band, shows few do.
+There is a fixed positive c such that, past any starting point, some prime p has its next prime closer than (1 - c) log p: infinitely often a gap between consecutive primes is below a fixed fraction of the average gap (Erdős 1940; Ford Theorem 7.1). Proof following Erdős' band argument, with Selberg's pair bound (constant 40000) in place of Erdős' Brun-type one and the second moment of the pair factor in place of his average: among the primes between X and 2X, if every next prime were at least (1 - c) log X away, the gaps would add up to more than X unless many of them fell in the narrow band of sizes from (1 - c) log X to (1 + c) log 2X; Selberg's pair bound, added over that band, shows few do.
 
 **What it adds:** Uses Selberg's crude pair bound (constant 40000) through a narrow band of gap sizes, so the size of the constant does not matter; Ford's sharper constant 4 would give the explicit fraction 7/8.
 

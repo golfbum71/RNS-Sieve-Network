@@ -95,13 +95,13 @@ def sexy_prime_same_track : Prop :=
 <a id="sexy_middle_not_always_blocked"></a>
 ### `sexy_middle_not_always_blocked`
 
-It is false that the number halfway between two primes six apart is always composite: 5 and 11 have 7 in the middle.
+It is false that the wheel number between two primes six apart (the one in the other column) is always composite: between 5 and 11 that number is 7, which is prime.
 
 Refuted: the wheel number between primes six apart is not always composite.
 
 **In mathematical notation:**
 
-There is a prime $`p > 3`$ with $`p + 6`$ prime whose middle number is prime too:
+There is a prime $`p > 3`$ with $`p + 6`$ prime whose wheel number in between (in the other column) is prime too:
 
 
 ```math
@@ -109,8 +109,8 @@ There is a prime $`p > 3`$ with $`p + 6`$ prime whose middle number is prime too
 ```
 
 ```lean
-/-- In plain words: It is false that the number halfway between two primes six apart is always
-composite: 5 and 11 have 7 in the middle.
+/-- In plain words: It is false that the wheel number between two primes six apart (the one in the other
+column) is always composite: between 5 and 11 that number is 7, which is prime.
 
 **Refuted: the middle number is not always composite.** It is false that,
 for every pair of primes six apart above 3, the wheel number between them is
@@ -216,7 +216,7 @@ def prime_gap_same_track_of_six_dvd : Prop :=
 
 ## Explanation
 
-The smaller of two twin primes above 3 always lies in the 6n-1 column, and the smaller of two cousin primes in the 6n+1 column. In general, a gap starting from the 6n-1 column never leaves remainder 4 on division by 6, and a gap starting from the 6n+1 column never leaves remainder 2; a gap that is a multiple of 6 keeps both primes in the same column. One claim is refuted rather than proved: the number between two primes six apart is not always composite (5, 7, 11 is a counterexample).
+The smaller of two twin primes above 3 always lies in the 6n-1 column, and the smaller of two cousin primes in the 6n+1 column. In general, a gap starting from the 6n-1 column never leaves remainder 4 on division by 6, and a gap starting from the 6n+1 column never leaves remainder 2; a gap that is a multiple of 6 keeps both primes in the same column. One claim is refuted rather than proved: the wheel number between two primes six apart (the one in the other column) is not always composite (5, 7, 11 is a counterexample).
 
 **Key step:** Wheel6 puts every prime above 3 at remainder 1 or 5 on division by 6; each claim is that fact applied to both primes, plus the arithmetic of remainders.
 

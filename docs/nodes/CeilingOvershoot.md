@@ -17,7 +17,7 @@ $`\pi(x)`$ is the number of primes up to $`x`$, and $`\gamma`$ is Euler's consta
 <a id="ceiling_overshoot"></a>
 ### `ceiling_overshoot`
 
-Sieving with all the primes up to the square root of a point leaves about 12% more survivors than there are primes: the ratio tends to twice e to the minus Euler's constant, about 1.123.
+The usual estimate of what survives sieving by every prime up to the square root of a point (the point times the surviving share) ends up about 12% above the true number of primes: the ratio tends to twice e to the minus Euler's constant, about 1.123.
 
 With the wheels up to the square root, x times the survivor share over the prime count tends to twice e to the minus Euler's constant.
 
@@ -28,9 +28,9 @@ With the wheels up to the square root, x times the survivor share over the prime
 ```
 
 ```lean
-/-- In plain words: Sieving with all the primes up to the square root of a point leaves about 12%
-more survivors than there are primes: the ratio tends to twice e to the minus Euler's constant,
-about 1.123.
+/-- In plain words: The usual estimate of what survives sieving by every prime up to the square root of
+a point (the point times the surviving share) ends up about 12% above the true number of primes: the
+ratio tends to twice e to the minus Euler's constant, about 1.123.
 
 **The overshoot at the ceiling.** With the wheels up to the square root of
 `x`, the survivor share times `x`, divided by the number of primes up to `x`,

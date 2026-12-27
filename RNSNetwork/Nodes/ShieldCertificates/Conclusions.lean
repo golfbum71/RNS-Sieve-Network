@@ -46,8 +46,8 @@ of the active wheels. -/
 def active_primes_cover : Prop :=
   ∀ X L : Nat, X < L * L → ∀ q, q.Prime → q * q ≤ X → q ∈ active_primes L
 
-/-- In plain words: The same certificate works for any finite list of numbers at once: each one that
-survives the covering wheels is prime.
+/-- In plain words: The same certificate works for any finite list of numbers at once: if every number
+in the list is from 2 up to the ceiling and survives the covering wheels, then every one is prime.
 
 **The certificate for any finite family of numbers.** -/
 def family_prime_of_shield_cover : Prop :=
@@ -77,8 +77,9 @@ def backward_ap_prime_of_active_shield : Prop :=
     (∀ i ∈ Finset.range k, ∀ q ∈ active_primes L, q < a - i * d → ¬ q ∣ a - i * d) →
     ∀ i ∈ Finset.range k, (a - i * d).Prime
 
-/-- In plain words: The certificate for any pattern of offsets from a start: every member that
-survives the wheels below the bound, and is below the bound squared, is prime.
+/-- In plain words: The certificate for any pattern of offsets from a start: if every member is from 2
+up to the ceiling, the ceiling is below the bound squared, and every member survives the wheels
+below the bound, then every member is prime.
 
 **Certifying an offset pattern** (a starting number plus each offset). -/
 def tuple_prime_of_active_shield : Prop :=
@@ -132,8 +133,8 @@ def window_twin_iff : Prop :=
     ((n.Prime ∧ (n + 2).Prime) ↔
       ((∀ q ∈ active_primes cutoff, ¬ q ∣ n) ∧ (∀ q ∈ active_primes cutoff, ¬ q ∣ n + 2)))
 
-/-- In plain words: A prime wheel that does not divide the step divides some term of any evenly
-spaced run going down, at least as long as the wheel.
+/-- In plain words: A prime wheel that does not divide the step divides some term of any evenly spaced
+run going down that stays at or above zero, at least as long as the wheel.
 
 **The wheel obstruction, backward.** -/
 def backward_ap_hits_wheel : Prop :=

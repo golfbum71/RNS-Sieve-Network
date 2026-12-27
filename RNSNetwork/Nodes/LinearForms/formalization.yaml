@@ -23,7 +23,7 @@ conclusions:
   - id: sophieGermainSystem_admissible
     declaration: RNS.LinearForms.sophieGermainSystem_admissible
     summary: "The pair 'a number and twice it plus one' passes linear-forms admissibility."
-    plain: "The pair \"a number, and twice it plus one\" never has both members blocked at every position of any prime wheel, so nothing local stops both from being prime."
+    plain: "On every prime wheel there is a position where neither the number nor twice it plus one is a multiple of the wheel, so nothing local stops both from being prime."
     math: |
       $$\text{the system } \{\,n,\ 2n+1\,\} \text{ is admissible}$$
     imports: []

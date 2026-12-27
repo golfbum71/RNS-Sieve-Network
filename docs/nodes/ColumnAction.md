@@ -54,7 +54,7 @@ def column_action : Prop :=
 
 ## Explanation
 
-Multiplying by a prime keeps the 6n-1 and 6n+1 columns in place if the prime leaves remainder 1 on division by 6, and swaps them if it leaves remainder 5. The lemma behind every column form in the network. Proved directly from remainders; ColumnStructure's columns_multiply says the same for column entries.
+Multiplying by a number keeps the 6n-1 and 6n+1 columns in place if the number leaves remainder 1 on division by 6, and swaps them if it leaves remainder 5; every prime above 3 is such a number. It states the column rule by remainders. Proved directly from remainders; ColumnStructure's columns_multiply states the same rule for products of two column entries, while the remainder-1 part here covers every number. The two nodes are cross-referenced, and no other node rests on this one.
 
 **Key step:** The remainder of a product on division by 6 is the product of the remainders (Nat.mul_mod); then 1 × anything stays put and 5 × 1 = 5, 5 × 5 = 25, which leaves 1.
 
@@ -68,7 +68,7 @@ Published work this node rests on or relates to; each entry says how.
 
 Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
 
-- [`ColumnStructure`](ColumnStructure.md) — columns_multiply states the same fact for explicit column entries (6n-1, 6n+1) rather than remainders; each is proved directly, in three lines
+- [`ColumnStructure`](ColumnStructure.md) — columns_multiply states the same rule for products of two column entries (6n-1, 6n+1); the remainder-1 part here also covers numbers outside the columns; each is proved directly
 
 ## History
 

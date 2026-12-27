@@ -35,8 +35,8 @@ consecutive numbers.
 
 **Rankin's bound for the longest blocked run.** -/
 def erdos_rankin_bound : Prop :=
-  ∃ c : ℝ, 0 < c ∧ ∃ X0 : ℕ, ∀ x : ℕ, X0 ≤ x → ∃ L : ℕ,
-    c * x * Real.log x * Real.log (Real.log (Real.log x)) / Real.log (Real.log x) ^ 2 ≤ L ∧
+  ∃ X0 : ℕ, ∀ x : ℕ, X0 ≤ x → ∃ L : ℕ,
+    1 / 4000 * x * Real.log x * Real.log (Real.log (Real.log x)) / Real.log (Real.log x) ^ 2 ≤ L ∧
     ∃ (b : ∀ q : active_primes (x + 1), ZMod (q : ℕ)) (s : ℕ), ∀ i < L,
       ∃ q : active_primes (x + 1), ((s + i : ℕ) : ZMod (q : ℕ)) = b q
 ```
@@ -51,7 +51,7 @@ def erdos_rankin_bound : Prop :=
 
 ## Explanation
 
-For all large x, some choice of one blocked position per wheel up to x blocks a run of at least x log x log log log x / (log log x)^2 / 4000 consecutive numbers: by BlockingRuns, Rankin's 1938 lower bound for Jacobsthal's function of the primorial and for the largest gap between survivors, with an explicit constant. The sizes in ErdosRankin's construction: tiny wheels up to (log x)^20, middle wheels up to x^(log log log x / (10 log log x)), stretch up to x log x log log log x / (1000 (log log x)^2). The counts come from the prime number theorem, Mertens' third theorem and BandSmoothCount.
+For all large x, some choice of one blocked position per wheel up to x blocks a run of at least x log x log log log x / (log log x)^2 / 4000 consecutive numbers (the constant 1/4000 is written into the claim): the blocked-run form, on the wheels, of Rankin's 1938 bound. BlockingRuns (related, not joined here) turns a blocked run into a lower bound for Jacobsthal's function of the primorial and for the largest gap between survivors. The sizes in ErdosRankin's construction: tiny wheels up to (log x)^20, middle wheels up to x^(log log log x / (10 log log x)), stretch up to x log x log log log x / (1000 (log log x)^2). The counts come from the prime number theorem, Mertens' third theorem and BandSmoothCount.
 
 **What it adds:** Completes Erdős-Rankin on the wheel (with the middle band shortened from Ford's 1/5 to 1/10 of log log log x / log log x, which only lowers the constant).
 
@@ -62,7 +62,7 @@ For all large x, some choice of one blocked position per wheel up to x blocks a 
 Published work this node rests on or relates to; each entry says how.
 
 - [K. Ford, Sieve Methods Lecture Notes, Spring 2023](https://mail.ford126.web.illinois.edu/sieve2023.pdf) — Section 8.2.1, the Westzynthius-Erdős-Rankin argument and its parameters
-- [R. A. Rankin, The difference between consecutive prime numbers, J. London Math. Soc. 13 (1938)](https://doi.org/10.1112/jlms/s1-13.4.242) — the bound proved here
+- [R. A. Rankin, The difference between consecutive prime numbers, J. London Math. Soc. 13 (1938)](https://doi.org/10.1112/jlms/s1-13.4.242) — the gap bound whose blocked-run form on the wheels is proved here
 
 ## Related nodes
 

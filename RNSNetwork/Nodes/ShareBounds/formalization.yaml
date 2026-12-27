@@ -13,7 +13,7 @@ node:
     the logarithm of the bound, and the twin share is at most twice the square of that. Checked numerically
     beforehand for wheels up to 200,000; the share times the logarithm approaches 0.5615, the constant
     in MertensThird.
-  key_step: "harmonic_le_prod: every number up to N factors into primes up to N, so 1 + 1/2 + ... + 1/N is at most the product over those primes of (1 + 1/q + 1/q² + ...) = q/(q − 1); and the harmonic sum is at least log N."
+  key_step: "harmonic_le_prod: every number up to N factors into primes up to N, so 1 + 1/2 + ... + 1/N is at most the product over those primes of (1 + 1/q + 1/q² + ...) = q/(q − 1); and the harmonic sum is at least log(N + 1), where N is one less than the bound."
   notation: |
     $L$ is the limit, and $q$ runs over the primes below $L$ (the wheels).
 
@@ -25,7 +25,7 @@ conclusions:
   declaration: RNS.ShareBounds.survivor_share_le_inv_log
   summary: With the wheels below a bound, the surviving share is at most one over the logarithm of
     the bound.
-  plain: "Sieving with every prime below a bound (from 2 on) leaves at most a share of one over the logarithm of the bound."
+  plain: "For any bound of 2 or more, sieving with every prime below the bound leaves at most a share of one over the logarithm of the bound."
   math: |
     For every $L \ge 2$:
 
@@ -46,7 +46,7 @@ conclusions:
 - id: twin_share_le_two_inv_log_sq
   declaration: RNS.ShareBounds.twin_share_le_two_inv_log_sq
   summary: The twin share is at most twice the square of one over the logarithm of the bound.
-  plain: "Sieving twin pairs with every prime below a bound leaves at most a share of twice one over the logarithm of the bound, squared."
+  plain: "For any bound of 2 or more, sieving twin pairs with every prime below the bound leaves at most a share of twice the square of one over the logarithm of the bound."
   math: |
     For every $L \ge 2$:
 

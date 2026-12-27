@@ -71,7 +71,7 @@ theorem legendre_of_jacobsthal_holds : legendre_of_jacobsthal := by
   -- Take n ≥ 1. The survivor bound gives an unblocked number among n² + 1, …, n² + 1 + (bound
   -- length).
   intro H n hn
-  obtain ⟨i, hi_lt, hi_not_blocked⟩ := H n hn (n ^ 2 + 1)
+  obtain ⟨i, hi_lt, hi_not_blocked⟩ := H n hn
   have hn1sq : (n + 1) ^ 2 = n ^ 2 + 2 * n + 1 := by ring
   -- That number lies above n²
   have hx1 : n ^ 2 < n ^ 2 + 1 + i := by
@@ -172,7 +172,7 @@ theorem brocard_of_four_survivors_holds : brocard_of_four_survivors := by
     exact hynb (composite_in_prime_gap_is_blocked p q y ⟨hp_prime, hq_prime, hpq_lt, hnone⟩
       hy1 hy2' hcomp)
   -- The four-survivor bound gives at least four of them.
-  have h4 := H p hp_prime hp3 (p ^ 2)
+  have h4 := H p hp_prime hp3
   exact le_trans h4 (Finset.card_le_card hsub)
 
 /-! ## Part 3: Oppermann from the two-sided survivor bound -/
@@ -247,7 +247,7 @@ theorem oppermann_of_bound_holds : oppermann_of_bound := by
   -- Two halves.
   constructor
   -- Lower half: an unblocked number in n² − n + 1, …,
-  · obtain ⟨i, hi_lt, hi_nb⟩ := Hlo (n ^ 2 - n + 1)
+  · obtain ⟨i, hi_lt, hi_nb⟩ := Hlo
     have h2n : 2 * n ≤ n ^ 2 := by nlinarith [Nat.mul_le_mul hn (le_refl n)]
     have hy_lo : n ^ 2 - n < n ^ 2 - n + 1 + i := by omega
     have hy_hi : n ^ 2 - n + 1 + i < n ^ 2 := by
@@ -259,7 +259,7 @@ theorem oppermann_of_bound_holds : oppermann_of_bound := by
     exact hi_nb (composite_in_oppermann_lower_is_blocked n (n ^ 2 - n + 1 + i) hn hy_lo hy_hi
       hyp)
   -- Upper half: an unblocked number in n² + 1, …,
-  · obtain ⟨i, hi_lt, hi_nb⟩ := Hhi (n ^ 2 + 1)
+  · obtain ⟨i, hi_lt, hi_nb⟩ := Hhi
     have hy_lo : n ^ 2 < n ^ 2 + 1 + i := by omega
     have hy_hi : n ^ 2 + 1 + i < n ^ 2 + n := by omega
     -- is in the upper window, and prime (else blocked).

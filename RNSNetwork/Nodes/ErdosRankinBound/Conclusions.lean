@@ -15,10 +15,10 @@ blocks a run of at least
 
   `x · log x · log log log x / (log log x)² / 4000`
 
-consecutive numbers. By `BlockingRuns` this is a lower bound for Jacobsthal's
-function of the primorial of `x`, and so for the longest gap between
-survivors of the wheels up to `x`: Rankin's 1938 bound, with an explicit
-constant.
+consecutive numbers: the blocked-run form, on the wheels, of Rankin's 1938
+bound, with the constant 1/4000 written into the claim. `BlockingRuns` (not
+joined here) turns a blocked run into a lower bound for Jacobsthal's function
+of the primorial of `x` and for the longest gap between survivors.
 
 The construction is `ErdosRankin`'s, with the sizes (Ford, Section 8.2.1, with
 the middle band shortened): the tiny wheels up to `(log x)^20`, the middle
@@ -42,8 +42,8 @@ consecutive numbers.
 
 **Rankin's bound for the longest blocked run.** -/
 def erdos_rankin_bound : Prop :=
-  ∃ c : ℝ, 0 < c ∧ ∃ X0 : ℕ, ∀ x : ℕ, X0 ≤ x → ∃ L : ℕ,
-    c * x * Real.log x * Real.log (Real.log (Real.log x)) / Real.log (Real.log x) ^ 2 ≤ L ∧
+  ∃ X0 : ℕ, ∀ x : ℕ, X0 ≤ x → ∃ L : ℕ,
+    1 / 4000 * x * Real.log x * Real.log (Real.log (Real.log x)) / Real.log (Real.log x) ^ 2 ≤ L ∧
     ∃ (b : ∀ q : active_primes (x + 1), ZMod (q : ℕ)) (s : ℕ), ∀ i < L,
       ∃ q : active_primes (x + 1), ((s + i : ℕ) : ZMod (q : ℕ)) = b q
 

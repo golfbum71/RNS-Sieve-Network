@@ -7,7 +7,7 @@
 | 1 | [`Wheel6`](Wheel6.md) | the 6n±1 wheel | proved in Lean |
 | 2 | [`CRT`](CRT.md) | one big cycle is the same as many small wheels | proved in Lean |
 | 3 | [`SquareRootShield`](SquareRootShield.md) | trial division only needs small wheels | proved in Lean |
-| 4 | [`Admissibility`](Admissibility.md) | which offset patterns can repeat forever | proved in Lean |
+| 4 | [`Admissibility`](Admissibility.md) | which offset patterns no wheel rules out | proved in Lean |
 | 5 | [`SurvivorCount`](SurvivorCount.md) | the exact number of open positions | proved in Lean |
 | 6 | [`SingularSeries`](SingularSeries.md) | the correction constant exists and is positive | proved in Lean |
 | 7 | [`TwinConstant`](TwinConstant.md) | the classical twin-prime constant is recovered | proved in Lean |

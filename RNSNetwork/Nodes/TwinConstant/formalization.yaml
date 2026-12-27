@@ -23,7 +23,7 @@ conclusions:
   - id: twin_prime_constant_eq_classical
     declaration: RNS.TwinConstant.twin_prime_constant_eq_classical
     summary: "The wheel-built constant of the twin pattern equals the classical twin-prime constant."
-    plain: "The twin-prime constant built from the wheels (2 times the product over the odd wheels of the share each leaves the twin pattern, compared with random numbers) equals the classical twin-prime constant, 2 times the product of (1 − 1/(p − 1)²)."
+    plain: "The twin-prime constant built from the wheels (the product over every wheel, 2 included, of the share each leaves the twin pattern compared with random numbers; the wheel of size 2 gives the factor 2) equals the classical twin-prime constant, 2 times the product of (1 − 1/(p − 1)²) over the odd primes."
     math: |
       $$\mathfrak{S}(\{0, 2\}) = 2 \prod_{\substack{p > 2 \\ p \text{ prime}}} \left(1 - \frac{1}{(p-1)^2}\right)$$
     imports: 
@@ -54,7 +54,7 @@ sources:
   - title: "OEIS A005597, decimal expansion of the twin prime constant"
     type: "paper"
     url: "https://oeis.org/A005597"
-    relationship: "the constant's value, 0.66016..."
+    relationship: "the product over the odd primes, 0.66016...; the node's constant is twice it, about 1.3203"
 
 # How the node was found and built (seeded from the commit log, 2026-12-12;
 # add changes of approach and dead ends by hand).

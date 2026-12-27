@@ -52,8 +52,8 @@ def sophie_germain_conjecture : Prop :=
 /-- The Sophie Germain system: the forms `n` (as `1·n + 0`) and `2n + 1`. -/
 def sophieGermainSystem : Finset (Nat × Nat) := {(1, 0), (2, 1)}
 
-/-- In plain words: The pair "a number, and twice it plus one" never has both members blocked at
-every position of any prime wheel, so nothing local stops both from being prime.
+/-- In plain words: On every prime wheel there is a position where neither the number nor twice it
+plus one is a multiple of the wheel, so nothing local stops both from being prime.
 
 **The Sophie Germain pair is admissible.** -/
 def sophieGermainSystem_admissible : Prop :=

@@ -13,7 +13,7 @@ Brun's sieve, stage 5: choose the wheels and the stopping point.
 
 * `twin_product_bound`: for the wheels below `L`, the product of one minus
   each wheel's twin share is the twin share of the cycle, so `ShareBounds`
-  bounds it by twice one over the logarithm of `L`, squared.
+  bounds it by twice the square of one over the logarithm of `L`.
 * `twin_prime_count_bound`: the twin prime pairs up to `N` number at most a
   constant times `N` divided by the logarithm of `N` to the power three
   halves, for all `N` from some point on.

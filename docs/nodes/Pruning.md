@@ -19,9 +19,9 @@ $`d`$ is the spacing and $`k`$ is the length of the evenly spaced run $`n,\ n+d,
 <a id="valid_starting_residues_card_formula"></a>
 ### `valid_starting_residues_card_formula`
 
-Once every prime up to the run's length divides the spacing, the number of starting positions worth testing for an evenly spaced run of primes is a product over the wheels: wheel − 1 for wheels that divide the spacing, wheel − (run length) for the others.
+For a run of at least one term with a nonzero spacing, once every prime up to the run's length divides the spacing, the starting positions where no term of the run is divisible by any wheel (the positions worth testing for runs whose terms all exceed the limit) number a product over the wheels: wheel − 1 for wheels that divide the spacing, wheel − (run length) for the others.
 
-Once the Lagrange-Waring condition holds, the starting positions worth testing number exactly a product over the wheels.
+Once the Lagrange-Waring condition holds, the starting positions where no term of the run is divisible by any wheel number exactly a product over the wheels.
 
 **In mathematical notation:**
 
@@ -33,9 +33,10 @@ For $`d \ge 1`$ and $`k \ge 1`$, if every prime $`p \le k`$ divides $`d`$, then
 ```
 
 ```lean
-/-- In plain words: Once every prime up to the run's length divides the spacing, the number of
-starting positions worth testing for an evenly spaced run of primes is a product over the
-wheels: wheel − 1 for wheels that divide the spacing, wheel − (run length) for the others.
+/-- In plain words: For a run of at least one term with a nonzero spacing, once every prime up to the
+run's length divides the spacing, the starting positions where no term of the run is divisible by
+any wheel (the positions worth testing for runs whose terms all exceed the limit) number a product
+over the wheels: wheel − 1 for wheels that divide the spacing, wheel − (run length) for the others.
 
 **Exact pruning count.** For a nonzero spacing, a run length of at least
 1, and the Lagrange–Waring condition met, the starting positions of the
@@ -60,7 +61,7 @@ def valid_starting_residues_card_formula : Prop :=
 
 ## Explanation
 
-Once the Lagrange–Waring condition is met, the number of starting positions left to test for an evenly spaced prime run is an exact product over the wheels: one fewer than the wheel size where the wheel divides the spacing, and the run length fewer elsewhere.
+Once the Lagrange–Waring condition is met, the number of starting positions where no term of an evenly spaced run is divisible by any wheel (the positions left to test for a prime run whose terms all exceed the limit) is an exact product over the wheels: one fewer than the wheel size where the wheel divides the spacing, and the run length fewer elsewhere.
 
 **Key step:** w_ap_offsets_of_gt_not_dvd: on a wheel bigger than the run that does not divide the spacing, the run's terms all land on different positions, so it covers exactly as many positions as it has terms.
 

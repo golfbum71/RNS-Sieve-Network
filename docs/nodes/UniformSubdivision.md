@@ -175,9 +175,9 @@ def uniform_subdivision_plus_side : Prop :=
 <a id="uniform_subdivision_minus_side"></a>
 ### `uniform_subdivision_minus_side`
 
-With 2 and 3 among the wheels and the new wheel one below a multiple of 6, each column's count in a piece differs from its fair share by the difference between the two columns in the overhang.
+With 2 and 3 among the wheels and the new wheel one below a multiple of 6, each column's count from the start up to the end of the K-th piece differs from K fair shares by the difference between the two columns' old survivors in the overhang (K old cycles divided by the new wheel minus one).
 
-For a rotating wheel on the 6n-1 side, with 2 and 3 frozen, each column's count differs from its share by the two columns' difference in the overhang.
+For a rotating wheel on the 6n-1 side, with 2 and 3 frozen, each column's count up to the end of the K-th piece differs from K shares by the two columns' difference in the overhang.
 
 **In mathematical notation:**
 
@@ -190,8 +190,9 @@ If $`2, 3 \in W`$ and $`p \equiv 5 \pmod 6`$, put $`x = \lfloor KM/(p-1) \rfloor
 
 ```lean
 /-- In plain words: With 2 and 3 among the wheels and the new wheel one below a multiple of 6, each
-column's count in a piece differs from its fair share by the difference between the two columns
-in the overhang.
+column's count from the start up to the end of the K-th piece differs from K fair shares by the
+difference between the two columns' old survivors in the overhang (K old cycles divided by the new
+wheel minus one).
 
 **Uniform subdivision, rotating wheel on the 6n-1 side.** When the frozen
 wheels include 2 and 3 and the rotating wheel leaves remainder 5 on division
@@ -295,7 +296,7 @@ def column_one_wheel_removed : Prop :=
 
 ## Explanation
 
-With one wheel rotating and the rest frozen, the full cycle splits into as many equal intervals as the rotating wheel's size minus one, each holding one frozen cycle's worth of survivors. By column, a rotating wheel on the 6n+1 side keeps every column's share exact; one on the 6n-1 side swaps columns, so each interval is off by the two columns' difference in the overhang.
+With one wheel rotating and the rest frozen, the full cycle splits into as many equal intervals as the rotating wheel's size minus one, each holding one frozen cycle's worth of survivors. By column, a rotating wheel on the 6n+1 side keeps every column's share exact; one on the 6n-1 side swaps columns, so the count up to the end of each interval is off by the two columns' difference in the overhang.
 
 **Key step:** floor_facts: with the new wheel p = (p − 1) + 1, the end of the K-th piece is exactly K old cycles plus an overhang whose survivors, after removing p's multiples (Meissel), come out to exactly 0 extra, so each piece holds one old cycle's survivors.
 

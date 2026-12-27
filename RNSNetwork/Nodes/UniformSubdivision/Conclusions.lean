@@ -16,11 +16,11 @@ worth of the frozen wheels' survivors.
 Split by column, the result depends on which side the rotating wheel sits on.
 A wheel on the 6n+1 side gives each column exactly its share in every
 interval. A wheel on the 6n-1 side swaps columns when it removes its
-multiples, so each interval is off by the difference between the two
-columns' survivor counts in the short overhang past one frozen cycle.
+multiples, so the count up to the end of each interval is off by the
+difference between the two columns' survivor counts in the overhang.
 
 Proof: `RNSSolutions/UniformSubdivision.lean`, which rests on no other
-node. All five claims are proved. Metadata: `formalization.yaml`.
+node. All seven claims are proved. Metadata: `formalization.yaml`.
 
 Prior work: the whole-count form is a case of D. H. Lehmer, "The
 distribution of totatives", Canad. J. Math. 7 (1955), Theorem 4: a prime
@@ -84,8 +84,9 @@ def uniform_subdivision_plus_side : Prop :=
       = K * (column_survivors_upto W r (W.prod id)).card
 
 /-- In plain words: With 2 and 3 among the wheels and the new wheel one below a multiple of 6, each
-column's count in a piece differs from its fair share by the difference between the two columns
-in the overhang.
+column's count from the start up to the end of the K-th piece differs from K fair shares by the
+difference between the two columns' old survivors in the overhang (K old cycles divided by the new
+wheel minus one).
 
 **Uniform subdivision, rotating wheel on the 6n-1 side.** When the frozen
 wheels include 2 and 3 and the rotating wheel leaves remainder 5 on division

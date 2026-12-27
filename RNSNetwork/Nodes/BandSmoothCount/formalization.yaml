@@ -10,7 +10,8 @@ node:
   status: active
   title: few numbers are built only from mid-sized wheels
   description: >-
-    For prime wheels each at most z and at least 2e^t (with 2t at most log z), the numbers up to Y
+    For prime wheels each at most z and at least 2e^t (with t positive, z at least 1 and 2t at most
+    log z), the numbers up to Y
     built only from those wheels number at most Y times e to the (-(t / log z) log Y + the sum of 1/p
     + t e^t (1 + (log 4 + 4) / log z) + e^(2t) times the sum of 1/p^2). Rankin's trick at the
     exponent 1 - t / log z, made explicit with Mertens' first theorem. The count that stage 2 of
@@ -25,9 +26,9 @@ node:
 conclusions:
 - id: band_smooth_bound
   declaration: RNS.BandSmoothCount.band_smooth_bound
-  summary: The numbers up to Y built from wheels in a band up to z number at most Y times an explicit
+  summary: The numbers up to Y built from wheels between 2e^t and z number at most Y times an explicit
     exponential with the saving -(t / log z) log Y.
-  plain: "For prime wheels each at most z and at least 2e^t (with 2t ≤ log z), the numbers up to Y built only from those wheels number at most Y times e to the (−(t/log z) log Y + the sum of 1/p + t e^t (1 + (log 4 + 4)/log z) + e^(2t) times the sum of 1/p²)."
+  plain: "For prime wheels each at most z and at least 2e^t (with t > 0, z ≥ 1 and 2t ≤ log z), the numbers up to Y built only from those wheels number at most Y times e to the (−(t/log z) log Y + the sum of 1/p + t e^t (1 + (log 4 + 4)/log z) + e^(2t) times the sum of 1/p²)."
   math: |
     If $1 \le z$, $0 < t$, $2t \le \log z$ and every $p \in W$ is a prime with $2e^t \le p \le z$, then
 

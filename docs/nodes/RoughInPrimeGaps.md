@@ -26,5 +26,5 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 
 **Outside source:** [plby/lean-proofs](https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos682.lean#L5018).
 
-The statement is erdos_682 in DeepMind's formal-conjectures (ErdosProblems/682.lean), which links this proof and marks it solved. The same entry links a Lean proof of a counterexample built on the 30030 cycle (erdos_682.variants.dickson_counterexample). Check toolchain and axioms before citing.
+The statement is erdos_682 in DeepMind's formal-conjectures (ErdosProblems/682.lean), which links this proof and marks it solved. The same file proves in place that the 30030 cycle gives exceptional gaps whenever both ends are prime (erdos_682.variants.dickson_counterexample), a counterexample to the stronger "every large gap" form, conditional on Dickson's conjecture. Check toolchain and axioms before citing.
 

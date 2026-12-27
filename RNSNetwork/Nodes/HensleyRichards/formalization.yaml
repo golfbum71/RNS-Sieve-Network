@@ -11,10 +11,10 @@ node:
   title: "Hardy and Littlewood's two conjectures clash"
   description: >-
     If an admissible pattern packs more offsets into a window than there are
-    primes in a window of that length, Conjecture A (every admissible pattern
+    primes up to that length, Conjecture A (every admissible pattern
     repeats forever) and Conjecture B (prime counts are subadditive) cannot
     both hold.
-  key_step: "Conjecture A puts the whole pattern on primes somewhere far out, which packs more primes into one window than Conjecture B allows (B says no window of length y beats the first y numbers)."
+  key_step: "Conjecture A puts the whole pattern on primes somewhere far out, which packs more primes into one window than Conjecture B allows (B says no window of length y, starting past 2, beats the first y numbers)."
   notation: |
     $T$ is a pattern: any finite set of whole numbers $t \ge 0$ (the offsets).
 
@@ -41,7 +41,7 @@ conclusions:
       Then conjectures A and B are not both true.
     imports: []
     imports_status: none
-    open_inputs: ["HL_conjecture_A", "HL_conjecture_B"]  # open conjectures: hypotheses of the claim, never claimed
+    open_inputs: ["HL_conjecture_A", "HL_conjecture_B"]  # open conjectures: they appear only inside the conclusion (not both true); the claim is unconditional apart from the dense pattern it is given
     justifications:
       - id: lean-proof
         kind: lean-noncompliant
@@ -61,7 +61,7 @@ sources:
     authors: ["D. Hensley", "I. Richards"]
     type: "paper"
     url: "https://eudml.org/doc/205282"
-    relationship: "the incompatibility theorem this node proves"
+    relationship: "their incompatibility theorem; this node proves its reduction step (given a dense admissible pattern, A and B clash); the dense pattern is not exhibited here"
   - title: "On the incompatibility of two conjectures concerning primes, Bull. Amer. Math. Soc. 80 (1974), 419-438"
     authors: ["I. Richards"]
     type: "paper"

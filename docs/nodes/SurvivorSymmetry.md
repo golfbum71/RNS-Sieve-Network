@@ -12,6 +12,8 @@ $`W`$ is a finite set of whole numbers (the wheel sizes), and $`M = \prod_{q \in
 
 $`\Phi_W(x) = \#\{\,1 \le n \le x : q \nmid n \text{ for all } q \in W\,\}`$ counts the survivors up to $`x`$.
 
+Proved here for any wheel sizes; this is Lehmer's and Legendre's statement when the wheels are distinct primes (then "no wheel divides it" is the same as "shares no factor with the cycle length").
+
 ## Claims
 
 <a id="survivor_reflection"></a>
@@ -87,9 +89,9 @@ def survivor_count_reflection : Prop :=
 
 ## Explanation
 
-A position survives the wheels exactly when its reflection in the combined cycle survives. Counting form (Legendre's mirror for phi(x, a)): the survivors up to a point and up to its mirror point together number one full cycle's survivors.
+Within one cycle (a position at most the cycle length), a position survives the wheels exactly when its reflection in the combined cycle survives. Counting form (Legendre's mirror for phi(x, a)): for a non-empty set of wheels and a point before the end of the cycle, the survivors up to the point and up to its mirror point together number one full cycle's survivors.
 
-**Key step:** dvd_reflection_iff: every wheel divides the cycle length, so a wheel divides a position exactly when it divides the cycle length minus that position.
+**Key step:** dvd_reflection_iff: every wheel divides the cycle length, so, for a position at most the cycle length, a wheel divides the position exactly when it divides the cycle length minus that position.
 
 ## Published sources
 

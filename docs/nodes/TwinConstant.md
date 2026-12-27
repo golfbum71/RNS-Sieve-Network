@@ -20,7 +20,7 @@ $`\mathfrak{S}(T)`$ is the Hardy–Littlewood constant of the pattern $`T`$. For
 <a id="twin_prime_constant_eq_classical"></a>
 ### `twin_prime_constant_eq_classical`
 
-The twin-prime constant built from the wheels (2 times the product over the odd wheels of the share each leaves the twin pattern, compared with random numbers) equals the classical twin-prime constant, 2 times the product of (1 − 1/(p − 1)²).
+The twin-prime constant built from the wheels (the product over every wheel, 2 included, of the share each leaves the twin pattern compared with random numbers; the wheel of size 2 gives the factor 2) equals the classical twin-prime constant, 2 times the product of (1 − 1/(p − 1)²) over the odd primes.
 
 The wheel-built constant of the twin pattern equals the classical twin-prime constant.
 
@@ -31,9 +31,10 @@ The wheel-built constant of the twin pattern equals the classical twin-prime con
 ```
 
 ```lean
-/-- In plain words: The twin-prime constant built from the wheels (2 times the product over the odd
-wheels of the share each leaves the twin pattern, compared with random numbers) equals the
-classical twin-prime constant, 2 times the product of (1 − 1/(p − 1)²).
+/-- In plain words: The twin-prime constant built from the wheels (the product over every wheel, 2
+included, of the share each leaves the twin pattern compared with random numbers; the wheel of size
+2 gives the factor 2) equals the classical twin-prime constant, 2 times the product of (1 − 1/(p −
+1)²) over the odd primes.
 
 **The wheel-built constant is the classical one.** The Hardy–Littlewood
 constant of the twin pattern {0, 2} equals the classical twin-prime
@@ -62,7 +63,7 @@ For the twin pattern, the constant built from the wheels equals the textbook val
 Published work this node rests on or relates to; each entry says how.
 
 - G. H. Hardy, J. E. Littlewood, [Some problems of 'Partitio numerorum'; III: On the expression of a number as a sum of primes, Acta Math. 44 (1923), 1-70](https://archive.ymsc.tsinghua.edu.cn/pacm_paperurl/20170108203038474495327) — Conjecture B, p. 42 — the twin-prime constant in its classical form
-- [OEIS A005597, decimal expansion of the twin prime constant](https://oeis.org/A005597) — the constant's value, 0.66016...
+- [OEIS A005597, decimal expansion of the twin prime constant](https://oeis.org/A005597) — the product over the odd primes, 0.66016...; the node's constant is twice it, about 1.3203
 
 ## History
 

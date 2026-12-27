@@ -11,8 +11,8 @@ import RNSNetwork.Nodes.ColumnAction.Conclusions
 Imports claims only, never other nodes' proofs. Proved directly: the
 remainder of a product on division by 6 is the remainder of the product of
 the two remainders. (`ColumnStructure`'s `columns_multiply` says the same for
-numbers written as column entries; this form, by remainders, is the one the
-column counts use, and needs nothing from it.)
+products of two column entries; this form, by remainders, needs nothing
+from it.)
 -/
 
 namespace RNS.ColumnAction

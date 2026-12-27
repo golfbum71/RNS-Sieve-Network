@@ -24,9 +24,10 @@ count `new_wheel_count` is written out here as the set it counts.
 
 namespace RNS.WheelOrder
 
-/-- In plain words: When the wheels arrive one at a time, the number of positions a wheel blocks for
-the first time (not already blocked by earlier wheels) is the number of positions the earlier
-wheels left open, times the sizes of the wheels that come after it.
+/-- In plain words: When distinct prime wheels arrive one at a time, followed by later sizes that can be
+any whole numbers, the number of positions in the full combined cycle that a wheel blocks for the
+first time (not already blocked by earlier wheels) is the number of open positions in one turn of
+the earlier wheels' own cycle, times the sizes of the wheels that come after it.
 
 **The marginal contribution of one wheel.** For distinct primes `before`
 brought in first, then the prime `p`, then any further moduli `after`: the
@@ -53,9 +54,10 @@ def digit_gap (a b : Nat) : Nat :=
   let r := (b + 10 - a % 10) % 10
   if r = 0 then 10 else r
 
-/-- In plain words: From any position in the 6n ± 1 columns, the next number ending in a chosen
-digit (1, 3, 7 or 9) that is also in a column is either the plain digit distance away or 10
-more.
+/-- In plain words: From any position in the 6n ± 1 columns, the next number ending in a chosen digit
+(1, 3, 7 or 9) that is also in a column is either the plain digit distance away or 10 more. (The
+column start is not actually needed: it holds from any starting number, since the number reached is
+odd and adding 10 shifts its remainder on division by 6 by 4.)
 
 **The wheel-gap floor.** From any number on the 6n±1 wheel, stepping
 forward by the raw last-digit distance to a target digit 1, 3, 7 or 9 lands

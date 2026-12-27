@@ -11,9 +11,9 @@ import RNSNetwork.Vocabulary
 Multiplying by a number that leaves remainder 1 on division by 6 keeps every
 number in its column (its remainder on division by 6 is unchanged).
 Multiplying by one that leaves remainder 5 swaps the two columns: the 6n+1
-column goes to the 6n-1 column and back. This is the lemma behind every
-column form in the network; a prime wheel above 3 always leaves remainder 1
-or 5.
+column goes to the 6n-1 column and back. This is the column rule stated by
+remainders; a prime wheel above 3 always leaves remainder 1 or 5. It is
+cross-referenced with `ColumnStructure`; no other node rests on it.
 
 Proof: `RNSSolutions/ColumnAction.lean`. Metadata: `formalization.yaml`.
 -/

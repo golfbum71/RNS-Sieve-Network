@@ -132,7 +132,7 @@ def general_survivor_count : Prop :=
 
 ## Explanation
 
-The number of positions in the combined cycle that survive every wheel is the product, over the wheels, of the open positions on each one: one at the wheel of size 2 and two fewer than the wheel size elsewhere for twin primes, and the wheel size minus `w` for a general pattern.
+The number of positions in the combined cycle that survive every wheel is the product, over the wheels, of the open positions on each one: one at the wheel of size 2 and two fewer than the wheel size elsewhere for the twin pattern (a number and the number two above it), and the wheel size minus `w` for a general pattern.
 
 **Key step:** wheel_survivors_gen_card_eq_prod: by the Chinese Remainder Theorem a place in the combined cycle is the same as a choice of one position on each wheel, so the surviving places match the choices of one free position per wheel, and those multiply.
 

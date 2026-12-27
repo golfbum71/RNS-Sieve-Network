@@ -30,9 +30,10 @@ noncomputable def twin_prime_classical_constant : Real :=
   2 * ∏' p : {q : Nat.Primes // (q : ℕ) ≠ 2},
     (1 - 1 / (((p : Nat.Primes) : ℕ) - 1 : Real) ^ 2)
 
-/-- In plain words: The twin-prime constant built from the wheels (2 times the product over the odd
-wheels of the share each leaves the twin pattern, compared with random numbers) equals the
-classical twin-prime constant, 2 times the product of (1 − 1/(p − 1)²).
+/-- In plain words: The twin-prime constant built from the wheels (the product over every wheel, 2
+included, of the share each leaves the twin pattern compared with random numbers; the wheel of size
+2 gives the factor 2) equals the classical twin-prime constant, 2 times the product of (1 − 1/(p −
+1)²) over the odd primes.
 
 **The wheel-built constant is the classical one.** The Hardy–Littlewood
 constant of the twin pattern {0, 2} equals the classical twin-prime

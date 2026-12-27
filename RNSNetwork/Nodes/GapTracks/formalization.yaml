@@ -15,8 +15,8 @@ node:
     starting from the 6n-1 column never leaves remainder 4 on division by 6,
     and a gap starting from the 6n+1 column never leaves remainder 2; a gap
     that is a multiple of 6 keeps both primes in the same column. One claim is
-    refuted rather than proved: the number between two primes six apart is not
-    always composite (5, 7, 11 is a counterexample).
+    refuted rather than proved: the wheel number between two primes six apart
+    (the one in the other column) is not always composite (5, 7, 11 is a counterexample).
   key_step: "Wheel6 puts every prime above 3 at remainder 1 or 5 on division by 6; each claim is that fact applied to both primes, plus the arithmetic of remainders."
 
 conclusions:
@@ -84,9 +84,9 @@ conclusions:
   - id: sexy_middle_not_always_blocked
     declaration: RNS.GapTracks.sexy_middle_not_always_blocked
     summary: "Refuted: the wheel number between primes six apart is not always composite."
-    plain: "It is false that the number halfway between two primes six apart is always composite: 5 and 11 have 7 in the middle."
+    plain: "It is false that the wheel number between two primes six apart (the one in the other column) is always composite: between 5 and 11 that number is 7, which is prime."
     math: |
-      There is a prime $p > 3$ with $p + 6$ prime whose middle number is prime too:
+      There is a prime $p > 3$ with $p + 6$ prime whose wheel number in between (in the other column) is prime too:
 
       $$\begin{aligned} p \equiv 5 \pmod 6: &\quad p + 2 \text{ is prime} \\ \text{otherwise:} &\quad p + 4 \text{ is prime} \end{aligned}$$
     imports: []

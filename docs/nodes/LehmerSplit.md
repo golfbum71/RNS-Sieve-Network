@@ -97,7 +97,7 @@ def lehmer_even_split_column : Prop :=
 
 ## Explanation
 
-If one wheel leaves remainder 1 on division by a chosen number of intervals, the survivors of the cycle split evenly across that many equal intervals (endpoints rounded down). With wheels 2 and 3 frozen, each column splits evenly when a wheel leaves remainder 1 on division by the least common multiple of 6 and the number of intervals. UniformSubdivision's whole-count claim is the case of the rotating prime minus one intervals.
+If one wheel leaves remainder 1 on division by a chosen number of intervals, the survivors of the cycle split evenly across that many equal intervals (endpoints rounded down). With wheels 2 and 3 frozen, each column splits evenly when a wheel leaves remainder 1 on division by the least common multiple of 6 and the number of intervals. UniformSubdivision's whole-count claim is the case of the rotating prime minus one intervals, once the whole cycle's count is divided out, for a rotating wheel above 2.
 
 **Key step:** lehmer_floor: when the extra wheel is k·t + 1, the end of the a-th piece is exactly a·t copies of the smaller cycle plus an overhang whose survivors the extra wheel removes in matching proportion (UniformSubdivision's frozen_wheels_repeat and one_wheel_removed).
 
@@ -105,7 +105,7 @@ If one wheel leaves remainder 1 on division by a chosen number of intervals, the
 
 Published work this node rests on or relates to; each entry says how.
 
-- [D. H. Lehmer, The distribution of totatives, Canad. J. Math. 7 (1955), 347-357](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/A1B6054448396406512E4ECE51DC6ADD/S0008414X00030467a.pdf/distribution_of_totatives.pdf) — Theorem 4 is the whole-count form
+- [D. H. Lehmer, The distribution of totatives, Canad. J. Math. 7 (1955), 347-357](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/A1B6054448396406512E4ECE51DC6ADD/S0008414X00030467a.pdf/distribution_of_totatives.pdf) — the whole-count form is the squarefree case of Theorem 4 (one copy of each prime wheel)
 
 ## History
 

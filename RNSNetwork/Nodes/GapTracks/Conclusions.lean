@@ -52,8 +52,8 @@ def sexy_prime_same_track : Prop :=
 the other column. Defined here because only this node uses it. -/
 def sexy_middle (p : Nat) : Nat := if p % 6 = 5 then p + 2 else p + 4
 
-/-- In plain words: It is false that the number halfway between two primes six apart is always
-composite: 5 and 11 have 7 in the middle.
+/-- In plain words: It is false that the wheel number between two primes six apart (the one in the other
+column) is always composite: between 5 and 11 that number is 7, which is prime.
 
 **Refuted: the middle number is not always composite.** It is false that,
 for every pair of primes six apart above 3, the wheel number between them is

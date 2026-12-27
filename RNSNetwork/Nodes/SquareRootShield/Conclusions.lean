@@ -8,8 +8,9 @@ import RNSNetwork.Vocabulary
 /-!
 # SquareRootShield — trial division only needs the small wheels
 
-Below a ceiling, a number is prime exactly when no prime at or below the
-square root of the ceiling divides it (other than the number itself). This
+For every number from 2 up to and including a ceiling: it is prime exactly
+when no prime at or below the square root of the ceiling divides it (other
+than the number itself). This
 is what turns the wheel into a sieve: whatever survives the small wheels
 below the ceiling is certified prime.
 
@@ -22,8 +23,9 @@ out in full, with the same meaning.
 
 namespace RNS.SquareRootShield
 
-/-- In plain words: Up to any ceiling you pick, a number is prime exactly when none of the primes up
-to the square root of the ceiling divides it (other than the number itself).
+/-- In plain words: For any ceiling you pick and every number from 2 up to and including it, the number
+is prime exactly when none of the primes up to the square root of the ceiling divides it (other than
+the number itself).
 
 **The square-root shield.** For every ceiling and every number from 2 up
 to that ceiling: the number is prime exactly when it has no prime factor

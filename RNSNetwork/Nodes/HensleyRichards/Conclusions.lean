@@ -13,9 +13,10 @@ Hardy and Littlewood (1923) proposed Conjecture A, that every admissible
 offset pattern is realized as simultaneous primes infinitely often, and
 Conjecture B, that the prime-counting function is subadditive. Hensley and
 Richards (1973/74) showed the two cannot both hold, given an admissible
-pattern that packs more offsets into a window than there are primes in a
-window of that length (their example has 447 offsets in a window of length
-3159, against 446 primes up to 3159).
+pattern that packs more offsets into a window than there are primes up to
+that length. (Such patterns exist; one later found by computer search, credited
+to T. J. Engelsma, has 447 offsets in a window of length 3159, against 446
+primes up to 3159.)
 
 **Both conjectures are open.** This node states them and claims only the
 conditional incompatibility, given such a pattern. Exhibiting the explicit

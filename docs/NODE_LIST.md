@@ -42,7 +42,7 @@ ceiling divides it.
 - Rests on: Mathlib only
 - Status: Clean
 
-### 4. `Admissibility` — which offset patterns can repeat forever
+### 4. `Admissibility` — which offset patterns no wheel rules out
 An offset pattern only has to be checked at the wheels no larger than the
 number of offsets; the pattern {0, 2, 4} fails at the wheel of size 3; an
 evenly spaced run passes exactly when every wheel up to its length divides
@@ -59,7 +59,7 @@ the spacing (the Lagrange–Waring condition).
 ### 5. `SurvivorCount` — the exact number of open positions
 The number of positions in the combined cycle that survive every wheel is
 the product, over the wheels, of the open positions on each one: one at the
-wheel of size 2 and two fewer than the wheel size elsewhere for twin primes,
+wheel of size 2 and two fewer than the wheel size elsewhere for the twin pattern (a number and the number two above it),
 and the wheel size minus `w` for a general pattern.
 - Lean: `wheel_survivors_card_formula` (Part A, Step 4);
   `local_survivors_gen_card`, `wheel_survivors_gen_card_formula`
@@ -153,9 +153,9 @@ A product of two numbers from the 6n-1 column lands in the 6n+1 column,
 and so on for all four combinations; each prime above 3 hits the 6n-1
 column at exactly one position per cycle; every number in the 6n-1 column
 has a prime factor from that same column.
-- Lean: `col_minus_mul_col_minus` and the three companions,
-  `col_minus_periodicity`, `col_minus_has_minus_prime_factor`,
-  `col_minus_composite_has_proper_minus_factor` (Part C)
+- Lean: `columns_multiply`, `col_minus_periodicity`,
+  `col_minus_has_minus_prime_factor`,
+  `col_minus_composite_has_proper_minus_factor`
 - Rests on: `Wheel6`
 - Status: Clean
 
@@ -182,12 +182,14 @@ that holds for the twin pattern, there are infinitely many twin primes.
 
 ### 15. `HensleyRichards` — Hardy and Littlewood's two conjectures clash
 If an admissible pattern packs more offsets into a window than there are
-primes in a window of that length, Conjecture A (every admissible pattern
+primes up to that length, Conjecture A (every admissible pattern
 repeats forever) and Conjecture B (prime counts are subadditive) cannot both
 hold.
 - Lean: `HL_A_and_B_incompatible` (Part J)
-- Rests on: no other node; open inputs `HL_conjecture_A`, `HL_conjecture_B`
-- Status: Conditional, Clean
+- Rests on: no other node; `HL_conjecture_A`, `HL_conjecture_B` appear only
+  inside the conclusion (not both true)
+- Status: Clean. Proved outright, given a dense admissible pattern; the
+  pattern itself is not exhibited
 
 ### 16. `LinearForms` — Dickson's conjecture gives Sophie Germain primes
 The pair "a number and twice it plus one" passes the linear-forms version
@@ -199,8 +201,9 @@ Germain primes.
 - Status: Conditional, Clean
 
 ### 17. `GapConjectures` — Legendre, Brocard, Oppermann, Andrica
-Each named survivor bound implies its conjecture; Oppermann's conjecture
-implies both Andrica's and Legendre's, giving Legendre two independent
+Each named survivor bound, a statement about one window just above a square
+(the every-window forms are false, corrected 2026-12-27), implies its
+conjecture; Oppermann's conjecture implies both Andrica's and Legendre's, giving Legendre two independent
 routes.
 - Lean (`rns_open_conjectures.lean`):
   `legendre_conjecture_of_jacobsthal_bound`,
@@ -235,8 +238,8 @@ the smaller of two cousin primes in the 6n+1 column. In general, a gap
 starting from the 6n-1 column never leaves remainder 4 on division by 6, and
 a gap starting from the 6n+1 column never leaves remainder 2; a gap that is a
 multiple of 6 keeps both primes in the same column. One claim is refuted
-rather than proved: the number between two primes six apart is not always
-composite (5, 7, 11 is a counterexample).
+rather than proved: the wheel number between two primes six apart (the one
+in the other column) is not always composite (5, 7, 11 is a counterexample).
 - Lean (`twin_cousin_sexy_tracks.lean`, `prime_gap_track_constraint.lean`):
   `twin_prime_mod_six`, `cousin_prime_mod_six`, `sexy_prime_same_track`,
   `sexy_middle_not_always_blocked`,
@@ -267,16 +270,17 @@ With one wheel rotating and the rest frozen, the full cycle splits into as
 many equal intervals as the rotating wheel's size minus one, each holding one
 frozen cycle's worth of survivors. By column, a rotating wheel on the 6n+1
 side keeps every column's share exact; one on the 6n-1 side swaps columns,
-so each interval is off by the two columns' difference in the overhang.
+so the count up to the end of each interval is off by the two columns'
+difference in the overhang.
 - Prior work: Lehmer, Canad. J. Math. 7 (1955), Theorem 4 (the whole-count
   form is a special case); restated by Grob and Schmitt, arXiv:1905.03117
   (2019), Theorems 6-9. The 6n+1-side column form uses Lehmer's mechanism;
   the 6n-1-side correction was not found in the literature searched.
 - Lean: `frozen_wheels_repeat`, `one_wheel_removed`, `uniform_subdivision`,
-  `uniform_subdivision_plus_side`, `uniform_subdivision_minus_side`
-  (proved in `RNSSolutions/UniformSubdivision.lean`; no source file)
+  `uniform_subdivision_plus_side`, `uniform_subdivision_minus_side`,
+  `column_frozen_repeat`, `column_one_wheel_removed` (proved in `RNSSolutions/UniformSubdivision.lean`; no source file)
 - Rests on: Vocabulary only
-- Status: Clean. All five claims proved; `#print axioms` shows only the
+- Status: Clean. All seven claims proved; `#print axioms` shows only the
   standard three (Geoffrey Fischer, 2026-11-04). Checked numerically
   beforehand on 3,647 cases.
 
@@ -288,7 +292,7 @@ If one wheel leaves remainder 1 on division by a chosen number of intervals, the
 - Status: Clean. Both claims proved; `#print axioms` shows only the standard three.
 
 ### 23. `SurvivorSymmetry` — survivors are mirror-symmetric
-A position survives the wheels exactly when its reflection in the combined cycle survives. Counting form (Legendre's mirror for phi(x, a)): the survivors up to a point and up to its mirror point together number one full cycle's survivors.
+Within one cycle (a position at most the cycle length), a position survives the wheels exactly when its reflection in the combined cycle survives. Counting form (Legendre's mirror for phi(x, a)): for a non-empty set of wheels and a point before the end of the cycle, the survivors up to the point and up to its mirror point together number one full cycle's survivors. Proved for any wheel sizes; Lehmer's and Legendre's statement is the case of distinct primes.
 - Sources: [Legendre's formula (MathWorld), the identity phi(t, k) = phi(m_k) - phi(m_k - t - 1, k)](https://mathworld.wolfram.com/LegendresFormula.html) — the counting form, as Legendre's mirror identity for phi(x, a); [D. H. Lehmer, The distribution of totatives, Canad. J. Math. 7 (1955), 347-357](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/A1B6054448396406512E4ECE51DC6ADD/S0008414X00030467a.pdf/distribution_of_totatives.pdf) — Theorem 1; [G. F. Grob and M. Schmitt, Cycles and Patterns in the Sieve of Eratosthenes, arXiv:1905.03117, Theorem 2](https://arxiv.org/abs/1905.03117) — restates it
 - Lean: `survivor_reflection`, `survivor_count_reflection` (proved in `RNSSolutions/SurvivorSymmetry.lean`)
 - Rests on: Vocabulary and Mathlib only
@@ -302,7 +306,7 @@ Any two stretches of the same length hold survivor counts differing by at most t
 - Status: Clean. Both claims proved; `#print axioms` shows only the standard three.
 
 ### 25. `ColumnAction` — how a wheel moves the columns
-Multiplying by a prime keeps the 6n-1 and 6n+1 columns in place if the prime leaves remainder 1 on division by 6, and swaps them if it leaves remainder 5. The lemma behind every column form in the network. Proved directly from remainders; ColumnStructure's columns_multiply says the same for column entries.
+Multiplying by a number keeps the 6n-1 and 6n+1 columns in place if the number leaves remainder 1 on division by 6, and swaps them if it leaves remainder 5; every prime above 3 is such a number. It states the column rule by remainders; ColumnStructure's columns_multiply states the same rule for products of two column entries. Cross-referenced, not joined; no other node rests on it.
 - Sources: [Modular arithmetic (Wikipedia)](https://en.wikipedia.org/wiki/Modular_arithmetic) — remainders multiply, the standard fact behind how a wheel moves the columns; the column form is the network's own
 - Lean: `column_action` (proved in `RNSSolutions/ColumnAction.lean`)
 - Rests on: Vocabulary and Mathlib only
@@ -420,7 +424,7 @@ Every run of consecutive integers longer than a constant times the square of k c
 ### 43. `RoughInPrimeGaps` — almost every prime gap holds a survivor of the wheels below its length (outside source)
 Almost every gap between consecutive primes contains a number whose smallest prime factor is at least the gap's length: a survivor of every wheel smaller than the gap. Proved unconditionally by Gafni and Tao, answering Erdős Problem 682; proved in Lean in plby/lean-proofs.
 - Sources: [A. Gafni and T. Tao, Rough numbers between consecutive primes, arXiv:2508.06463 (2025)](https://arxiv.org/abs/2508.06463) — the proof; [DeepMind formal-conjectures, Erdős Problem 682](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/682.lean) — the Lean statement
-- Outside proof: plby/lean-proofs, [Erdos682.lean#L5018](https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos682.lean#L5018). The statement is erdos_682 in DeepMind's formal-conjectures (ErdosProblems/682.lean), which links this proof and marks it solved. The same entry links a Lean proof of a counterexample built on the 30030 cycle (erdos_682.variants.dickson_counterexample). Check toolchain and axioms before citing.
+- Outside proof: plby/lean-proofs, [Erdos682.lean#L5018](https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos682.lean#L5018). The statement is erdos_682 in DeepMind's formal-conjectures (ErdosProblems/682.lean), which links this proof and marks it solved. The same file proves in place that the 30030 cycle gives exceptional gaps whenever both ends are prime (erdos_682.variants.dickson_counterexample): a counterexample to the stronger "every large gap" form, conditional on Dickson's conjecture. Check toolchain and axioms before citing.
 - Rests on: Mathlib only
 - Scope: Outside source.
 - Status: Planned outside source
@@ -1266,7 +1270,7 @@ Turn each wheel to a position chosen uniformly at random, independently. The cha
 - Status: Clean. Proved; `#print axioms` shows only the standard three (GitHub Actions build, 2026-11-08).
 
 ### 92. `ErdosSmallGaps` — some prime gaps are well below average
-There is a fixed positive c such that, past any starting point, some prime p has its next prime closer than (1 - c) log p: infinitely often a gap between consecutive primes is below a fixed fraction of the average gap (Erdős 1940; Ford Theorem 7.1). Proof in Erdős' original form: among the primes between X and 2X, if every next prime were at least (1 - c) log X away, the gaps would add up to more than X unless many fell in the narrow band of sizes from (1 - c) log X to (1 + c) log 2X; Selberg's pair bound, added over that band with the second moment of the pair factor, shows few do. Because the band is narrow, the crude constant 40000 in the pair bound is enough. As proved, differs from the plan: one claim instead of two (the conditional small_gap_step is folded into the proof); rests on Schnirelmann's second moment of the pair factor instead of an average of the gap constant; c is explicit but tiny (the square of 1/(4000000 (C + 3)), C the second-moment constant), not 1/8.
+There is a fixed positive c such that, past any starting point, some prime p has its next prime closer than (1 - c) log p: infinitely often a gap between consecutive primes is below a fixed fraction of the average gap (Erdős 1940; Ford Theorem 7.1). Proof following Erdős' band argument, with Selberg's pair bound in place of his Brun-type bound and the second moment of the pair factor in place of his average: among the primes between X and 2X, if every next prime were at least (1 - c) log X away, the gaps would add up to more than X unless many fell in the narrow band of sizes from (1 - c) log X to (1 + c) log 2X; Selberg's pair bound, added over that band with the second moment of the pair factor, shows few do. Because the band is narrow, the crude constant 40000 in the pair bound is enough. As proved, differs from the plan: one claim instead of two (the conditional small_gap_step is folded into the proof); rests on Schnirelmann's second moment of the pair factor instead of an average of the gap constant; c is explicit but tiny (the square of 1/(4000000 (C + 3)), C the second-moment constant), not 1/8.
 - Lean: `erdos_small_gaps`; joined to the PNT+ outside claim as `erdos_small_gaps_of_pnt`
 - Rests on: `PrimeNumberTheorem`, `SelbergTwinRails`, `Schnirelmann`
 - Status: Clean. Proved; `#print axioms` shows only the standard three (GitHub Actions build, 2026-12-26).
@@ -1711,13 +1715,13 @@ Tau Ceti proves Mertens' first theorem with an explicit constant: for every x at
 - Status: Outside source, proved in Lean in Tau Ceti (no sorry, no axiom by text search); taken as a named hypothesis.
 
 ### 150. `BandSmoothCount` — few numbers are built only from mid-sized wheels
-For prime wheels each at most z and at least 2e^t (with 2t at most log z), the numbers up to Y built only from those wheels number at most Y times e to the (−(t/log z) log Y + the sum of 1/p + t e^t (1 + (log 4 + 4)/log z) + e^(2t) times the sum of 1/p²). Rankin's trick at the exponent 1 − t/log z, made explicit: on each wheel the factor 1/(1 − p^(t/log z − 1)) is at most e to the (1/p + (t/log z) e^t log p/p + e^(2t)/p²), and Mertens' first theorem adds up the middle terms. The count stage 2 of ErdosRankin needs for the numbers built from the middle wheels.
+For prime wheels each at most z and at least 2e^t (with t positive, z at least 1 and 2t at most log z), the numbers up to Y built only from those wheels number at most Y times e to the (−(t/log z) log Y + the sum of 1/p + t e^t (1 + (log 4 + 4)/log z) + e^(2t) times the sum of 1/p²). Rankin's trick at the exponent 1 − t/log z, made explicit: on each wheel the factor 1/(1 − p^(t/log z − 1)) is at most e to the (1/p + (t/log z) e^t log p/p + e^(2t)/p²), and Mertens' first theorem adds up the middle terms. The count stage 2 of ErdosRankin needs for the numbers built from the middle wheels.
 - Lean: `band_smooth_bound`; joined to the Tau Ceti outside claim as `band_smooth_bound_of_mertens_first`
 - Rests on: `SmoothNumbers`, `MertensFirstTauCeti`
 - Status: Clean. Proved; `#print axioms` shows only the standard three (GitHub Actions build, 2026-12-27).
 
 ### 151. `ErdosRankinBound` — Rankin's bound for the longest blocked run (Erdős-Rankin, stage 2)
-For all large x, some choice of one blocked position per wheel up to x blocks a run of at least x log x log log log x / (log log x)² / 4000 consecutive numbers: by BlockingRuns, Rankin's 1938 lower bound for Jacobsthal's function of the primorial and for the largest gap between survivors, with an explicit constant. The sizes in ErdosRankin's construction: tiny wheels up to (log x)^20, middle wheels up to x^(log log log x / (10 log log x)), stretch up to x log x log log log x / (1000 (log log x)²). With V = x / log x: the primes left after the middle wheels are at most 0.26 V (prime number theorem and Mertens' third theorem), the numbers built from the middle wheels at most the stretch length over (log x)³ (BandSmoothCount), and the primes above a quarter of x at least 0.65 V. As proved, differs from Ford: the middle band stops at 1/10 of log log log x / log log x instead of 1/5, which lets BandSmoothCount use a simple choice of its parameter and only lowers the constant.
+For all large x, some choice of one blocked position per wheel up to x blocks a run of at least x log x log log log x / (log log x)² / 4000 consecutive numbers, with the constant 1/4000 written into the claim: the blocked-run form, on the wheels, of Rankin's 1938 bound. BlockingRuns (related, not joined here) turns a blocked run into a lower bound for Jacobsthal's function of the primorial and for the largest gap between survivors. The sizes in ErdosRankin's construction: tiny wheels up to (log x)^20, middle wheels up to x^(log log log x / (10 log log x)), stretch up to x log x log log log x / (1000 (log log x)²). With V = x / log x: the primes left after the middle wheels are at most 0.26 V (prime number theorem and Mertens' third theorem), the numbers built from the middle wheels at most the stretch length over (log x)³ (BandSmoothCount), and the primes above a quarter of x at least 0.65 V. As proved, differs from Ford: the middle band stops at 1/10 of log log log x / log log x instead of 1/5, which lets BandSmoothCount use a simple choice of its parameter and only lowers the constant.
 - Lean: `erdos_rankin_bound`; joined to the outside claims as `erdos_rankin_bound_of_outside` (PNT+'s prime number theorem and Mertens second, Tau Ceti's Mertens third and first)
 - Rests on: `ErdosRankin`, `BandSmoothCount`, `PrimeNumberTheorem`, `MertensTauCeti`, `MertensSecond`
 - Status: Clean. Proved; `#print axioms` shows only the standard three (GitHub Actions build, 2026-12-27).

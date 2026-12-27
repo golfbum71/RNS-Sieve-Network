@@ -10,18 +10,20 @@ node:
   status: active
   title: "Legendre, Brocard, Oppermann, Andrica"
   description: >-
-    Each named survivor bound implies its conjecture; Oppermann's conjecture
-    implies both Andrica's and Legendre's, giving Legendre two independent
-    routes.
+    Each named survivor bound, a statement about one window just above a
+    square, implies its conjecture; Oppermann's conjecture implies both
+    Andrica's and Legendre's, giving Legendre two independent routes.
   key_step: "A composite number below (m + 1)² always has a prime factor at most m, so any number in the window that escapes every prime up to m must be prime; each bound on survivors therefore turns straight into a prime in the window."
   notation: |
     Each bound below is a property of the wheels alone. "Open past $n$" means divisible by no prime $p \le n$.
 
-    **J(n):** any $2n$ consecutive numbers contain one that is open past $n$.
+    **J(n):** the $2n$ consecutive numbers starting at $n^2+1$ contain one that is open past $n$.
 
-    **F(p):** any $4p+4$ consecutive numbers contain at least four that are open past $p$.
+    **F(p):** the $4p+4$ consecutive numbers starting at $p^2$ contain at least four that are open past $p$.
 
-    **O(n):** any $n-1$ consecutive numbers contain one that is open past $n-1$, and also one that is open past $n$.
+    **O(n):** the $n-1$ consecutive numbers starting at $n^2-n+1$ contain one that is open past $n-1$, and the $n-1$ starting at $n^2+1$ contain one that is open past $n$.
+
+    Each bound is stated at these windows only. The forms for every window of the same length are false (for J, first at $n = 43$; for all three, at large sizes by Rankin's bound, see `ErdosRankinBound`; for O already at $n = 2$). They were stated that way until a review on 2026-12-27, which made the three claims resting on them empty; the proofs only ever used these windows.
 
     **Legendre's conjecture:** for $n \ge 1$ there is a prime between $n^2$ and $(n+1)^2$.
 
@@ -35,7 +37,7 @@ conclusions:
   - id: legendre_of_jacobsthal
     declaration: RNS.GapConjectures.legendre_of_jacobsthal
     summary: "The survivor bound gives Legendre's conjecture."
-    plain: "If every run of numbers of the survivor-bound length just above n² contains one that no prime up to n divides, then there is always a prime between n² and (n + 1)²."
+    plain: "If, for every n ≥ 1, the run of 2n numbers just above n² contains one that no prime up to n divides, then there is always a prime between n² and (n + 1)²."
     math: |
       $$\begin{aligned} & \mathbf{J}(n) \text{ for all } n \ge 1 \\ &\qquad \Longrightarrow \ \text{Legendre's conjecture} \end{aligned}$$
     imports: []
@@ -71,7 +73,7 @@ conclusions:
   - id: oppermann_of_bound
     declaration: RNS.GapConjectures.oppermann_of_bound
     summary: "The two-sided survivor bound gives Oppermann's conjecture."
-    plain: "If the two-sided survivor bound holds, then for every n ≥ 2 there is a prime between n² − n and n², and another between n² and n² + n."
+    plain: "If the two-sided survivor bound holds (for every n ≥ 2, the n − 1 numbers just above n² − n include one that no prime up to n − 1 divides, and the n − 1 numbers just above n² include one that no prime up to n divides), then for every n ≥ 2 there is a prime between n² − n and n², and another between n² and n² + n."
     math: |
       $$\begin{aligned} & \mathbf{O}(n) \text{ for all } n \ge 2 \\ &\qquad \Longrightarrow \ \text{Oppermann's conjecture} \end{aligned}$$
     imports: []
@@ -89,7 +91,7 @@ conclusions:
   - id: andrica_of_oppermann
     declaration: RNS.GapConjectures.andrica_of_oppermann
     summary: "Oppermann's conjecture gives Andrica's."
-    plain: "If Oppermann's conjecture holds, then the square roots of any two consecutive primes differ by less than 1."
+    plain: "If Oppermann's conjecture holds, then the square roots of any two consecutive primes from 3 on differ by less than 1."
     math: |
       $$\text{Oppermann} \ \Longrightarrow \ \text{Andrica } (p \ge 3)$$
     imports: []

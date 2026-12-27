@@ -19,8 +19,10 @@ Proof: `RNSSolutions/LehmerSplit.lean`, which assumes four claims of
 `UniformSubdivision` and nothing else. Metadata: `formalization.yaml`.
 
 Source: D. H. Lehmer, "The distribution of totatives", Canad. J. Math. 7
-(1955), Theorem 4 (the whole-count form). `UniformSubdivision`'s
-`uniform_subdivision` is the case of the rotating prime minus one intervals.
+(1955), Theorem 4: the whole-count form is its squarefree case (one copy of
+each prime wheel). `UniformSubdivision`'s `uniform_subdivision` is the case
+of the rotating prime minus one intervals, once the whole cycle's count is
+divided out, for a rotating wheel above 2.
 -/
 
 namespace RNS.LehmerSplit

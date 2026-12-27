@@ -6,7 +6,7 @@ Authors: Geoffrey Fischer
 import RNSNetwork.Vocabulary
 
 /-!
-# Admissibility — which offset patterns can repeat forever
+# Admissibility — which offset patterns no wheel rules out
 
 An offset pattern is admissible when no wheel is completely covered by it.
 This node records four facts about that test: it only ever needs checking at
@@ -23,9 +23,9 @@ Source of record: `rns_sieve_6.lean`, Part B Step 1
 
 namespace RNS.Admissibility
 
-/-- In plain words: To decide whether a pattern of offsets you pick can repeat forever, you only
-need to look at the wheels no bigger than the number of offsets; any bigger wheel always has a
-free position left over.
+/-- In plain words: To decide whether a pattern of offsets you pick passes the admissibility test (no
+wheel has all its positions covered), you only need to look at the wheels no bigger than the number
+of offsets; any bigger wheel always has a free position left over.
 
 **Only the small wheels need checking.** If no wheel no larger than the
 number of offsets is completely covered, the pattern is admissible: a larger
@@ -52,8 +52,10 @@ a multiple of 3. -/
 def zero_two_four_not_admissible : Prop :=
   ¬ is_admissible ({0, 2, 4} : Finset Nat)
 
-/-- In plain words: An evenly spaced run of numbers, with the spacing and length you choose, can
-repeat forever exactly when every prime up to the run's length divides the spacing.
+/-- In plain words: An evenly spaced run of numbers, with the spacing and length you choose, is never
+ruled out by any wheel (passes the admissibility test) exactly when every prime up to the run's
+length divides the spacing. Whether such runs of primes really go on forever is the open prime
+k-tuples conjecture.
 
 **The Lagrange–Waring condition.** For a nonzero spacing, the pattern of
 an evenly spaced run passes the admissibility test exactly when every prime

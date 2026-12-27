@@ -32,7 +32,7 @@ For a nonempty pattern, each correction factor at a wheel larger than every offs
 
 **In mathematical notation:**
 
-For every pattern $`T`$ there is a constant $`C \ge 0`$ such that, for every prime $`p`$ larger than every offset in $`T`$:
+For every pattern $`T`$ with at least one offset there is a constant $`C \ge 0`$ such that, for every prime $`p`$ larger than every offset in $`T`$:
 
 
 ```math
@@ -71,7 +71,7 @@ For a nonempty pattern, the product of the correction factors over all primes co
 
 **In mathematical notation:**
 
-For every pattern $`T`$, in any order of the primes:
+For every pattern $`T`$ with at least one offset, in any order of the primes:
 
 
 ```math
@@ -105,6 +105,9 @@ For any admissible pattern with at least one offset, the Hardy-Littlewood consta
 For a nonempty admissible pattern the Hardy-Littlewood constant is strictly positive.
 
 **In mathematical notation:**
+
+For a pattern $`T`$ with at least one offset:
+
 
 ```math
 T \text{ admissible} \ \Longrightarrow \ \mathfrak{S}(T) > 0
@@ -143,7 +146,7 @@ For a nonempty admissible pattern, the surviving fraction of the cycle equals th
 
 **In mathematical notation:**
 
-For an admissible $`T`$ and every limit $`L`$, with $`M = \prod_{q < L} q`$:
+For an admissible $`T`$ with at least one offset and every limit $`L`$, with $`M = \prod_{q < L} q`$:
 
 
 ```math

@@ -14,7 +14,8 @@ The average gap between consecutive primes near `p` is about log `p`. Erdős
 infinitely often: there is a positive `c` such that, for infinitely many
 primes `p`, the next prime comes before `p + (1 − c) log p`.
 
-The argument (Ford, Theorem 7.1, in Erdős' original form). Take the primes
+The argument (Ford, Theorem 7.1), following Erdős' band argument with
+Selberg's pair bound and the pair factor's second moment as the inputs. Take the primes
 between `X` and `2X`. If every one of them had its next prime at least
 `(1 − c) log X` away, then the gaps would add up to more than `X` unless many
 gaps fell in the narrow band from `(1 − c) log X` to `(1 + c) log 2X`. But

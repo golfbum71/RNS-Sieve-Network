@@ -74,7 +74,7 @@ conclusions:
   - id: family_prime_of_shield_cover
     declaration: RNS.ShieldCertificates.family_prime_of_shield_cover
     summary: "The shield certificate for any finite family of numbers."
-    plain: "The same certificate works for any finite list of numbers at once: each one that survives the covering wheels is prime."
+    plain: "The same certificate works for any finite list of numbers at once: if every number in the list is from 2 up to the ceiling and survives the covering wheels, then every one is prime."
     math: |
       Let $P$ be a finite set of numbers containing every prime $q$ with $q^2 \le X$, and let $n_i$ (for $i$ in a finite index set) satisfy $2 \le n_i \le X$. Then
 
@@ -140,7 +140,7 @@ conclusions:
   - id: tuple_prime_of_active_shield
     declaration: RNS.ShieldCertificates.tuple_prime_of_active_shield
     summary: "Certifying an offset pattern."
-    plain: "The certificate for any pattern of offsets from a start: every member that survives the wheels below the bound, and is below the bound squared, is prime."
+    plain: "The certificate for any pattern of offsets from a start: if every member is from 2 up to the ceiling, the ceiling is below the bound squared, and every member survives the wheels below the bound, then every member is prime."
     math: |
       Let $T$ be a pattern (a finite set of offsets) with $2 \le n + t \le X$ for every $t \in T$, and $X < L^2$. Then
 
@@ -267,7 +267,7 @@ conclusions:
   - id: backward_ap_hits_wheel
     declaration: RNS.ShieldCertificates.backward_ap_hits_wheel
     summary: "The wheel obstruction for backward runs."
-    plain: "A prime wheel that does not divide the step divides some term of any evenly spaced run going down, at least as long as the wheel."
+    plain: "A prime wheel that does not divide the step divides some term of any evenly spaced run going down that stays at or above zero, at least as long as the wheel."
     math: |
       Let $a$ be the top term, $d$ the step and $k$ the count, with $(k-1)d \le a$. For a prime $q \nmid d$ with $q \le k$:
 

@@ -14,9 +14,8 @@ import RNSNetwork.Nodes.Infinitude.Conclusions
 Rests on no other node. Tactic proofs are copied from `rns_sieve_6.lean`.
 
 One adaptation: `rns_sieve_6.lean` (v5.1) switched to `exists_sq_mul_squarefree`,
-whose witnesses come in the order (square part, square-free part). At the
-Mathlib version pinned here that name does not exist, and
-`Nat.sq_mul_squarefree` gives them in the order (square-free part, square
+whose witnesses come in the order (square part, square-free part). This
+proof uses `Nat.sq_mul_squarefree` instead, which gives them in the order (square-free part, square
 part). So `aOf`/`bOf` are extracted as in the source's earlier v4 file; their
 meanings (square-free part, square part) are the same.
 -/

@@ -222,7 +222,7 @@ theorem erdos_rankin_bound_step (hcov : erdos_rankin_cover) (hband : band_smooth
     rw [hAdef]; exact le_trans (le_max_right _ _) (le_max_right _ _)
   have hT1A : T1 + 10 ≤ A := le_trans (by linarith [le_max_left T1 T2]) hAT
   have hT2A : T2 + 10 ≤ A := le_trans (by linarith [le_max_right T1 T2]) hAT
-  refine ⟨1 / 4000, by norm_num, ⌈Real.exp (Real.exp (Real.exp A))⌉₊ + 8, fun x hx => ?_⟩
+  refine ⟨⌈Real.exp (Real.exp (Real.exp A))⌉₊ + 8, fun x hx => ?_⟩
   -- the size of x and its logarithms
   have hxR : Real.exp (Real.exp (Real.exp A)) ≤ x := by
     have h1 := Nat.le_ceil (Real.exp (Real.exp (Real.exp A)))
