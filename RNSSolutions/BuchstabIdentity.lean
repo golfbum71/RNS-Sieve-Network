@@ -355,7 +355,7 @@ private theorem sum_powersetCard_succ {M : Type} [AddCommMonoid M] (E : Finset N
     rw [hmin, Finset.erase_insert hqT']
   -- taking the smallest away and putting it back gives back the set;
   · intro T hT
-    exact Finset.insert_erase (Finset.min'_mem T _)
+    exact Finset.insert_erase (Finset.min'_mem T (hne T hT))
   -- and the terms are the same.
   · intro x _
     rfl
