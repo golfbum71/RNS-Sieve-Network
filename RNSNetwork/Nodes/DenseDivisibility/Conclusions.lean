@@ -13,8 +13,8 @@ bound `y`. For any target `R` from 1 up to the cycle, the cycle has a factor
 `d` with `d ≤ R ≤ y * d`: a factor between the target divided by the bound and
 the target itself. Polymath called this property *dense divisibility*; it is
 why cycles built only from small wheels (smooth widths) get past the
-square-root level of distribution in Zhang's method when general widths do
-not.
+square-root level of distribution in Zhang's method when general widths are
+not known to.
 
 The reason is wheel arithmetic: multiply the wheels in one at a time. Each
 wheel grows the partial product by at most the bound, so the partial products

@@ -54,7 +54,7 @@ def bounding_sum_pos : Prop :=
 <a id="selberg_bound"></a>
 ### `selberg_bound`
 
-For any sieve set up in Selberg's way, the number of survivors is at most the total size divided by Selberg's bounding sum, plus an error collected from the divisors up to the level you set.
+For any sieve set up in Selberg's way, the weighted total of the survivors is at most the total weight divided by Selberg's bounding sum, plus an error collected from the divisors up to the level you set, each divisor's error multiplied by 3 to the number of its prime factors.
 
 The sifted sum is at most X over Selberg's bounding sum plus the sum over divisors d up to the level of 3 to the number of prime factors of d times the error at d.
 
@@ -65,9 +65,9 @@ The sifted sum is at most X over Selberg's bounding sum plus the sum over diviso
 ```
 
 ```lean
-/-- In plain words: For any sieve set up in Selberg's way, the number of survivors is at most the
-total size divided by Selberg's bounding sum, plus an error collected from the divisors up to
-the level you set.
+/-- In plain words: For any sieve set up in Selberg's way, the weighted total of the survivors is at
+most the total weight divided by Selberg's bounding sum, plus an error collected from the divisors
+up to the level you set, each divisor's error multiplied by 3 to the number of its prime factors.
 
 **Selberg's upper bound sieve.** The sifted sum is at most the total mass
 over the bounding sum, plus, over the divisors `d` of the wheel product up to
@@ -104,7 +104,7 @@ For a sieve problem in Mathlib's form (weighted finite set, wheel product, multi
 
 Published work this node rests on or relates to; each entry says how.
 
-- [PrimeNumberTheoremAnd, Mathlib/NumberTheory/Sieve/Selberg.lean (A. Mellendijk), selberg_bound_simple](https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/blob/127b50e33f6033e2147921167a117af96d9ba4ea/PrimeNumberTheoremAnd/Mathlib/NumberTheory/Sieve/Selberg.lean) — the Lean proof, ported here (with AuxResults.lean and Basic.lean) with only imports and one namespace name changed
+- [PrimeNumberTheoremAnd, Mathlib/NumberTheory/Sieve/Selberg.lean (A. Mellendijk), selberg_bound_simple](https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/blob/127b50e33f6033e2147921167a117af96d9ba4ea/PrimeNumberTheoremAnd/Mathlib/NumberTheory/Sieve/Selberg.lean) — the Lean proof, ported here (with AuxResults.lean and Basic.lean) with changed imports, one namespace name, and small proof-step changes for current Mathlib, each noted in its file header
 - [K. Ford, Sieve Methods Lecture Notes, Spring 2023](https://mail.ford126.web.illinois.edu/sieve2023.pdf) — Theorem 4.1, Selberg's sieve
 - [D. R. Heath-Brown, Lectures on sieves (Bonn 2002), arXiv:math/0209360](https://arxiv.org/abs/math/0209360) — §2, the Fundamental Theorem for Selberg's sieve and its proof, pp. 11–12 of arXiv v1 — the treatment Mellendijk's formalization follows
 - [Mathlib, Mathlib.NumberTheory.SelbergSieve](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/SelbergSieve.html) — the sieve set-up, upper bound sieves, and the diagonalised main term this node builds on

@@ -41,7 +41,7 @@ conclusions:
     for the denominator.
   plain: "Whether a runner is at least one n-th of a lap from the start depends only on the remainder of its position for the denominator m."
   math: |
-    For integers $n, y$ with $n, m \ge 1$, only the remainder of $y$ matters:
+    For any whole numbers $n, m$ and any integer position $y$, only the remainder of $y$ matters:
 
     $$\left\| \frac{y \bmod m}{m} \right\| \ge \frac1n \iff \left\| \frac{y}{m} \right\| \ge \frac1n$$
   imports: []
@@ -57,9 +57,9 @@ conclusions:
 - id: residue_check_forces_divisor
   declaration: RNS.ResidueReduction.residue_check_forces_divisor
   summary: For at least three moving runners, if the conjecture holds for one runner fewer and the residue
-    check for a wheel passes, every never-lonely set of speeds with no common factor has a speed divisible
-    by that wheel.
-  plain: "For at least three moving runners: if the lonely runner conjecture holds for one runner fewer and the residue check passes for the wheel p, then every set of speeds with no common factor that never has a lonely time must contain a speed divisible by p."
+    check for a wheel passes, every never-lonely set of exactly that many nonzero speeds with no common
+    factor has a speed divisible by that wheel.
+  plain: "For at least three moving runners: if the lonely runner conjecture holds for one runner fewer and the residue check passes for the wheel p, then every set of exactly that many nonzero speeds with no common factor that never has a lonely time must contain a speed divisible by p."
   math: |
     Let $k \ge 3$ and $p \ge 1$, and suppose $\mathrm{LR}(k-1)$ and $\mathrm{RC}(k, p)$ hold. If $S$ is a set of $k$ nonzero integer speeds with greatest common divisor $1$ and no lonely time, then
 

@@ -10,7 +10,7 @@ node:
   status: active
   improves: "SurvivorCount and BrunPureSieve count the survivors of a fixed set of wheels; this node says how the count changes when wheels are added, one at a time (Legendre) or several at once (Buchstab). The weighted claims carry a weight on every position and a fixed factor, which covers signed counts and logarithm sums, and the iterated claim opens Buchstab's identity as many times as wanted."
   title: adding one wheel, counted by the first wheel that blocks
-  description: "The survivors of the wheels up to a larger prime equal the survivors of the wheels up to a smaller one, minus, for each wheel in between, the positions it is the first to block. With the plain pattern this is Legendre's recurrence for phi(x, a): bringing in the next wheel removes the survivors of the earlier wheels among the multiples of the new prime. Buchstab's identity, Ford Lemma 3.8. As proved: matches the plan (all three claims, for any finite sets of prime wheels). Added 2026-12-27: the same identities with weights and a fixed factor d (each survivor n contributes the weight on d times n, in any additive group), Legendre's identity in that form, and Buchstab's identity applied any number of times."
+  description: "The survivors of the wheels up to a larger prime equal the survivors of the wheels up to a smaller one, minus, for each wheel in between, the positions it is the first to block. With the plain pattern this is Legendre's recurrence for phi(x, a): bringing in the next wheel removes the survivors of the earlier wheels among the multiples of the new prime. Buchstab's identity, Ford Lemma 3.8. As proved: matches the plan (the first three claims, for any finite sets of prime wheels). Added 2026-12-27: the same identities with weights and a fixed factor d (each survivor n contributes the weight on d times n, in any commutative additive group), Legendre's identity in that form, and Buchstab's identity applied any number of times."
   key_step: "legendre_phi_recurrence_holds: the old survivors that q removes are exactly q times the old survivors up to N/q, because q shares no factor with the old wheels."
   notation: |
     $W$ is a finite set of primes (the wheels).
@@ -73,7 +73,7 @@ conclusions:
   summary: "With weights and a fixed factor d: adding a prime wheel q removes the weighted survivors of the old wheels with factor d times q up to N divided by q."
   plain: "Give every position a weight and fix a factor d. Adding one more prime wheel q removes, from the weighted survivors up to N, the weighted survivors of the old wheels up to N divided by q, now counted with factor d times q."
   math: |
-    Write $S_W(w; d, N) = \sum_{n \le N,\ n \text{ survives } W} w(dn)$ for any weights $w$ in an additive group. For a prime $q \notin W$:
+    Write $S_W(w; d, N) = \sum_{1 \le n \le N,\ n \text{ survives } W} w(dn)$ for any weights $w$ in a commutative additive group. For a prime $q \notin W$:
 
     $$S_{W \cup \{q\}}(w; d, N) + S_W\!\left(w; dq, \left\lfloor \tfrac{N}{q} \right\rfloor\right) = S_W(w; d, N)$$
   imports: []
@@ -124,7 +124,7 @@ conclusions:
   summary: "Buchstab's identity applied k times: alternating sums over sets of fewer than k new wheels sifted by the old wheels, plus a last alternating sum over sets of exactly k new wheels sifted also by the new wheels below all of them."
   plain: "Apply Buchstab's identity again to every term it subtracts, k times over. The weighted survivors become an alternating sum over sets of fewer than k new wheels, each set's product moved into the factor and the bound and only the old wheels sifting, plus an alternating last sum over sets of exactly k new wheels, where the new wheels below all of the set's members also sift."
   math: |
-    Write $P_T = \prod_{t \in T} t$ and $E_{<T}$ for the members of $E$ below every member of $T$. For every $k \ge 0$:
+    Let $W$ be prime wheels and $E$ a finite set of primes sharing none with $W$. Write $P_T = \prod_{t \in T} t$ and $E_{<T}$ for the members of $E$ below every member of $T$. For every $k \ge 0$:
 
     $$\begin{aligned} S_{W \cup E}(w; d, N) &= \sum_{j < k} (-1)^j \sum_{\substack{T \subseteq E \\ |T| = j}} S_W\!\left(w; d P_T, \left\lfloor \tfrac{N}{P_T} \right\rfloor\right) \\ &\quad + (-1)^k \sum_{\substack{T \subseteq E \\ |T| = k}} S_{W \cup E_{<T}}\!\left(w; d P_T, \left\lfloor \tfrac{N}{P_T} \right\rfloor\right) \end{aligned}$$
   imports: []

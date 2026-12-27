@@ -90,7 +90,7 @@ def densely_divisible_factor : Prop :=
 
 ## Explanation
 
-Take a cycle that is a product of distinct wheels, all at most a bound. For any target size from 1 up to the cycle, the cycle has a factor between the target divided by the bound and the target itself, so it can be split into two factors of almost any sizes wanted. Polymath named this property dense divisibility; it is why cycles built only from small wheels (smooth widths) get past the square-root level of distribution in Zhang's method when general widths do not. Proof: bring the wheels in one at a time; each one grows the product by at most the bound, so some partial product lands in every such range, whatever order the wheels come in. Pure wheel arithmetic, no analytic input.
+Take a cycle that is a product of distinct wheels, all at most a bound. For any target size from 1 up to the cycle, the cycle has a factor between the target divided by the bound and the target itself, so it can be split into two factors of almost any sizes wanted. Polymath named this property dense divisibility; it is why cycles built only from small wheels (smooth widths) get past the square-root level of distribution in Zhang's method when general widths are not known to. This is Polymath's single-level case, restricted to whole-number targets up to the cycle; their (multiple) dense divisibility allows real targets up to the bound times the cycle and is strictly stronger in general. Proof: bring the wheels in one at a time; each one grows the product by at most the bound, so some partial product lands in every such range, whatever order the wheels come in. Pure wheel arithmetic, no analytic input.
 
 **What it adds:** First node of the distribution family with Lean: the wheel-arithmetic fact that SmoothLevel's cited results (Zhang, Polymath, Stadlmann) rely on.
 
@@ -100,7 +100,7 @@ Take a cycle that is a product of distinct wheels, all at most a bound. For any 
 
 Published work this node rests on or relates to; each entry says how.
 
-- [D. H. J. Polymath, New equidistribution estimates of Zhang type, Algebra & Number Theory 8 (2014), arXiv 1402.0811](https://arxiv.org/abs/1402.0811) — defines dense divisibility and proves that smooth squarefree cycles have it; the statement this node proves
+- [D. H. J. Polymath, New equidistribution estimates of Zhang type, Algebra & Number Theory 8 (2014), arXiv 1402.0811](https://arxiv.org/abs/1402.0811) — defines (multiple) dense divisibility; this node proves the single-level, whole-number-target case for squarefree products (Polymath Lemma 2.10(iii) is more general)
 - [Y. Zhang, Bounded gaps between primes, Ann. of Math. 179 (2014), 1121-1174](https://doi.org/10.4007/annals.2014.179.3.7) — the original use of smooth widths and their factorisations to pass the square-root level
 
 ## Related nodes

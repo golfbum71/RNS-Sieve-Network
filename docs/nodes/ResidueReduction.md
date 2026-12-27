@@ -32,7 +32,7 @@ Being at least one n-th of a lap from the start depends only on the remainder of
 
 **In mathematical notation:**
 
-For integers $`n, y`$ with $`n, m \ge 1`$, only the remainder of $`y`$ matters:
+For any whole numbers $`n, m`$ and any integer position $`y`$, only the remainder of $`y`$ matters:
 
 
 ```math
@@ -60,9 +60,9 @@ def far_mod : Prop :=
 <a id="residue_check_forces_divisor"></a>
 ### `residue_check_forces_divisor`
 
-For at least three moving runners: if the lonely runner conjecture holds for one runner fewer and the residue check passes for the wheel p, then every set of speeds with no common factor that never has a lonely time must contain a speed divisible by p.
+For at least three moving runners: if the lonely runner conjecture holds for one runner fewer and the residue check passes for the wheel p, then every set of exactly that many nonzero speeds with no common factor that never has a lonely time must contain a speed divisible by p.
 
-For at least three moving runners, if the conjecture holds for one runner fewer and the residue check for a wheel passes, every never-lonely set of speeds with no common factor has a speed divisible by that wheel.
+For at least three moving runners, if the conjecture holds for one runner fewer and the residue check for a wheel passes, every never-lonely set of exactly that many nonzero speeds with no common factor has a speed divisible by that wheel.
 
 **In mathematical notation:**
 
@@ -75,8 +75,9 @@ p \mid v \ \text{ for some } v \in S
 
 ```lean
 /-- In plain words: For at least three moving runners: if the lonely runner conjecture holds for one
-runner fewer and the residue check passes for the wheel p, then every set of speeds with no
-common factor that never has a lonely time must contain a speed divisible by p.
+runner fewer and the residue check passes for the wheel p, then every set of exactly that many
+nonzero speeds with no common factor that never has a lonely time must contain a speed divisible by
+p.
 
 **A passing residue check forces the wheel into every counterexample.** For
 at least three moving runners, if the Lonely Runner Conjecture holds for one

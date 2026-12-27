@@ -21,7 +21,7 @@ Of the q copies of a frozen position, the new wheel q blocks the twin pair at ex
 
 **In mathematical notation:**
 
-For every $`r \ge 0`$ there are two different positions $`k_0, k_1`$ with, for $`0 \le k < q`$:
+For every $`r \ge 0`$ there are two different positions $`k_0, k_1 < q`$ with, for $`0 \le k < q`$:
 
 
 ```math
@@ -53,7 +53,7 @@ def twin_lift_two_blocked : Prop :=
 
 Exactly q − 2 of those q copies stay open for the twin pair on the new wheel.
 
-Exactly q - 2 of the q copies stay viable for the twin pair on the new wheel.
+Exactly q - 2 of the q copies stay open for the twin pair on the new wheel.
 
 **In mathematical notation:**
 
@@ -82,7 +82,7 @@ def twin_lift_count : Prop :=
 
 ## Explanation
 
-Freeze any set of wheels and take a position on their combined cycle where a twin pair is not blocked. Adding the next wheel q (a prime of at least 5 not dividing the cycle length) splits that position into q copies, one for each turn of the frozen cycle; exactly two copies are blocked on the new wheel and exactly q - 2 stay viable. Since q - 2 is at least 3, no viable twin position ever dies out, at any level: patterns nest inside patterns forever. This is the local half only; it does not show that a viable position lands on a number whose larger wheels are also clear, so it does not by itself give infinitely many twin primes. The fact behind it is the Chinese Remainder Theorem with the twin factor q - 2 of Brun and Hardy-Littlewood; stating it as the lift of one frozen position to the next wheel is this network's.
+Freeze any set of wheels and take a position on their combined cycle (any position; the claims need no condition on it, the interesting case is one where the twin pair is not blocked). Adding the next wheel q (a prime of at least 5 not dividing the cycle length) splits that position into q copies, one for each turn of the frozen cycle; exactly two copies are blocked on the new wheel and exactly q - 2 stay open on the new wheel. Since q - 2 is at least 3, the unformalized consequence (each copy keeps the original readings on the frozen wheels, and the step repeats level after level) is that no viable twin position ever dies out: patterns nest inside patterns forever. This is the local half only; it does not show that a viable position lands on a number whose larger wheels are also clear, so it does not by itself give infinitely many twin primes. The fact behind it is the Chinese Remainder Theorem with the twin factor q - 2 of Brun and Hardy-Littlewood; stating it as the lift of one frozen position to the next wheel is this network's.
 
 **What it adds:** SurvivorCount counts the twin survivors of a whole cycle as a product of (p - 2) factors; this node follows a single frozen position up one wheel and shows exactly which two of its copies the new wheel removes.
 
@@ -99,8 +99,8 @@ Published work this node rests on or relates to; each entry says how.
 
 Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
 
-- [`SurvivorCount`](SurvivorCount.md) — the same (p - 2) twin factor, counted over a whole cycle instead of one lifted position
-- [`TraversalOrder`](TraversalOrder.md) — the same copies r + k M, seen as the rotating wheel's star; here the two blocked readings are named
+- [`SurvivorCount`](SurvivorCount.md) — the same (p - 2) twin factor, counted over a whole cycle instead of one lifted position; twin_lift_count re-derives this one-wheel count directly, through the copies, instead of importing local_survivor_count
+- [`TraversalOrder`](TraversalOrder.md) — the same copies r + k M, seen as the rotating wheel's star; here the two blocked readings are named, and the solving step that traversal_covers states is done again inline on purpose, for this case
 - [`Admissibility`](Admissibility.md) — a viable twin position exists at every level because the twin pattern is admissible
 - [`HardyLittlewood`](HardyLittlewood.md) — the open statement that viable twin positions land on twin primes infinitely often; this node is only the local half
 

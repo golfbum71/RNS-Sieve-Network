@@ -23,7 +23,7 @@ is at the start, so is the target (`locked_never_separated`). Otherwise the
 target can be freed: some moment has the pack at the start and the target at
 least a third of a lap away, and this happens only for unlocked targets
 (`pile_up_frees_iff`). The same holds with the pack together at any shared
-point, measuring speeds relative to one pack runner (`shared_point_pile_up`).
+point, measuring speeds relative to any whole-number speed (`shared_point_pile_up`).
 
 This file also holds the shared vocabulary of the Lonely Runner family:
 `far`, `lonely_at`, `has_lonely_time`, `lonely_runner_upto`. These use times
@@ -55,8 +55,8 @@ def has_lonely_time (S : Finset ℤ) : Prop :=
 
 /-- **The Lonely Runner Conjecture for fields of up to `c + 1` runners**, at
 times that are fractions: every set of at most `c` distinct nonzero speeds has
-a lonely moment for the runner standing still. Open in general; proved for
-small fields (node `LonelyRecords`). Used only as a named hypothesis. -/
+a lonely moment for the runner standing still. Open in general; proved in the
+literature for small fields (cited by the planned node `LonelyRecords`). Used only as a named hypothesis. -/
 def lonely_runner_upto (c : ℕ) : Prop :=
   ∀ S : Finset ℤ, 0 ∉ S → S.card ≤ c → has_lonely_time S
 
@@ -99,8 +99,8 @@ def pile_up_frees_iff : Prop :=
 measure all speeds relative to one speed, and the target is freed exactly when its relative
 speed is not a multiple of the pack's relative greatest common factor.
 
-**Pile-up at a shared point.** Measuring every speed relative to a pack
-speed `a`: some moment has the whole pack together at one point and the target
+**Pile-up at a shared point.** Measuring every speed relative to any
+whole-number speed `a`: some moment has the whole pack together at one point and the target
 at least a third of a lap from it if and only if the target's relative speed
 is not a multiple of the greatest common factor of the pack's relative speeds. -/
 def shared_point_pile_up : Prop :=

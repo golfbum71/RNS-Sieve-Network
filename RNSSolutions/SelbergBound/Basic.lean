@@ -10,8 +10,8 @@ Adapted for RNS-Sieve-Network (2026-11-09) from PrimeNumberTheoremAnd, commit 12
 `PrimeNumberTheoremAnd/Mathlib/NumberTheory/Sieve/Basic.lean`. Changes: imports, and the
 namespace `Aux` renamed `SelbergAux` (and the file `AuxResults`); in
 `nu_eq_conv_one_div_selbergTerms` the set for Moebius inversion is given explicitly, because
-in current Mathlib `Set` is a structure and `apply` no longer infers it. Nothing else is
-meant to differ.
+in current Mathlib `Set` is a structure and `apply` no longer infers it; and one
+`contrapose!` became `contrapose`. Nothing else is meant to differ.
 -/
 
 import Mathlib.NumberTheory.SelbergSieve

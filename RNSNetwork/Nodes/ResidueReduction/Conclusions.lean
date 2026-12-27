@@ -54,8 +54,9 @@ def residue_check (k p : ℕ) : Prop :=
     ∃ t : ℤ, ∀ r ∈ R, far (k + 1) ((k + 1) * p) (r * t)
 
 /-- In plain words: For at least three moving runners: if the lonely runner conjecture holds for one
-runner fewer and the residue check passes for the wheel p, then every set of speeds with no
-common factor that never has a lonely time must contain a speed divisible by p.
+runner fewer and the residue check passes for the wheel p, then every set of exactly that many
+nonzero speeds with no common factor that never has a lonely time must contain a speed divisible by
+p.
 
 **A passing residue check forces the wheel into every counterexample.** For
 at least three moving runners, if the Lonely Runner Conjecture holds for one

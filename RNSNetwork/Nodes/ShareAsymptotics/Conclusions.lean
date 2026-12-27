@@ -20,12 +20,18 @@ rates, from Mertens' third theorem:
 * the twin share times the logarithm of `n` squared tends to twice the odd
   twin product (the product over the odd primes of one minus one over the
   prime minus 1, squared; about 0.6602) times e to the minus twice Euler's
-  constant, about 0.4162.
+  constant, about 0.4162; twice the odd twin product is the classical
+  twin-prime constant, so the same limit is that constant times e to the minus
+  twice Euler's constant;
+* for any admissible pattern with at least one offset, the share times the
+  logarithm to the number of offsets tends to the pattern's Hardy-Littlewood
+  constant times e to the minus Euler's constant, raised to the number of
+  offsets.
 
 Numerically, at `n` a million: 0.56144 (limit 0.56146) and 0.41618 (limit
 0.41621).
 
-Proof: `RNSSolutions/ShareAsymptotics.lean`. Rests on `SurvivorCount`,
+Proof: `RNSSolutions/ShareAsymptotics.lean`. Rests on `SingularSeries`, `SurvivorCount`,
 `TwinShare` and `MertensThird`. Metadata: `formalization.yaml`.
 -/
 

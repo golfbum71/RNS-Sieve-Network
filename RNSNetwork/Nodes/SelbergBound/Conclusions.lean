@@ -42,9 +42,9 @@ noncomputable def bounding_sum (s : SelbergSieve) : ℝ :=
 def bounding_sum_pos : Prop :=
   ∀ s : SelbergSieve, 0 < bounding_sum s
 
-/-- In plain words: For any sieve set up in Selberg's way, the number of survivors is at most the
-total size divided by Selberg's bounding sum, plus an error collected from the divisors up to
-the level you set.
+/-- In plain words: For any sieve set up in Selberg's way, the weighted total of the survivors is at
+most the total weight divided by Selberg's bounding sum, plus an error collected from the divisors
+up to the level you set, each divisor's error multiplied by 3 to the number of its prime factors.
 
 **Selberg's upper bound sieve.** The sifted sum is at most the total mass
 over the bounding sum, plus, over the divisors `d` of the wheel product up to

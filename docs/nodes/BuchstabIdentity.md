@@ -132,7 +132,7 @@ With weights and a fixed factor d: adding a prime wheel q removes the weighted s
 
 **In mathematical notation:**
 
-Write $`S_W(w; d, N) = \sum_{n \le N,\ n \text{ survives } W} w(dn)`$ for any weights $`w`$ in an additive group. For a prime $`q \notin W`$:
+Write $`S_W(w; d, N) = \sum_{1 \le n \le N,\ n \text{ survives } W} w(dn)`$ for any weights $`w`$ in a commutative additive group. For a prime $`q \notin W`$:
 
 
 ```math
@@ -259,7 +259,7 @@ Buchstab's identity applied k times: alternating sums over sets of fewer than k 
 
 **In mathematical notation:**
 
-Write $`P_T = \prod_{t \in T} t`$ and $`E_{<T}`$ for the members of $`E`$ below every member of $`T`$. For every $`k \ge 0`$:
+Let $`W`$ be prime wheels and $`E`$ a finite set of primes sharing none with $`W`$. Write $`P_T = \prod_{t \in T} t`$ and $`E_{<T}`$ for the members of $`E`$ below every member of $`T`$. For every $`k \ge 0`$:
 
 
 ```math
@@ -303,7 +303,7 @@ def weighted_buchstab_iterate : Prop :=
 
 ## Explanation
 
-The survivors of the wheels up to a larger prime equal the survivors of the wheels up to a smaller one, minus, for each wheel in between, the positions it is the first to block. With the plain pattern this is Legendre's recurrence for phi(x, a): bringing in the next wheel removes the survivors of the earlier wheels among the multiples of the new prime. Buchstab's identity, Ford Lemma 3.8. As proved: matches the plan (all three claims, for any finite sets of prime wheels). Added 2026-12-27: the same identities with weights and a fixed factor d (each survivor n contributes the weight on d times n, in any additive group), Legendre's identity in that form, and Buchstab's identity applied any number of times.
+The survivors of the wheels up to a larger prime equal the survivors of the wheels up to a smaller one, minus, for each wheel in between, the positions it is the first to block. With the plain pattern this is Legendre's recurrence for phi(x, a): bringing in the next wheel removes the survivors of the earlier wheels among the multiples of the new prime. Buchstab's identity, Ford Lemma 3.8. As proved: matches the plan (the first three claims, for any finite sets of prime wheels). Added 2026-12-27: the same identities with weights and a fixed factor d (each survivor n contributes the weight on d times n, in any commutative additive group), Legendre's identity in that form, and Buchstab's identity applied any number of times.
 
 **What it adds:** SurvivorCount and BrunPureSieve count the survivors of a fixed set of wheels; this node says how the count changes when wheels are added, one at a time (Legendre) or several at once (Buchstab). The weighted claims carry a weight on every position and a fixed factor, which covers signed counts and logarithm sums, and the iterated claim opens Buchstab's identity as many times as wanted.
 

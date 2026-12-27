@@ -18,7 +18,8 @@ and cannot decide about the survivor count.
   numbers surviving both wheels are between 30 and 40, and both ends occur:
   the data leaves an interval, not a value.
 * **Every sieve is a bound.** Give each known multiple count a weight. If, for
-  every set of wheels a number could be divisible by, the weights of the known
+  every set of wheels (every subset; for prime or pairwise coprime wheels these
+  are the sets a number could be divisible by), the weights of the known
   sets inside it add up to at least 1 when that set is empty and at least 0
   otherwise (an upper sieve), the weighted multiple counts bound the survivors
   from above; with "at most" in place of "at least" (a lower sieve), from
@@ -28,6 +29,9 @@ and cannot decide about the survivor count.
   proved here.
 
 The wheels need not be primes: divisibility by each wheel is all that is used.
+The upper-sieve condition here tests every subset of the wheels; `BrunHooley`'s
+`is_upper_sieve` tests only the sets of wheels that divide some number. They
+agree for prime wheels; for wheels that share factors this one is stricter.
 
 Proof: `RNSSolutions/SieveDataLimits.lean`. Rests on no other node.
 Metadata: `formalization.yaml`.

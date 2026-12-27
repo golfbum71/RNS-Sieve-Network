@@ -24,9 +24,13 @@ import Mathlib.Tactic.NormNum
 Built clean by `lake build RNSSolutions` on 2026-11-06; `#print axioms` shows only
 the standard three.
 
-Imports claims only. Both claims are steps: from `SurvivorCount`'s
-`general_survivor_count`, `TwinShare`'s two twin-share claims, and
-`MertensThird.mertens_third`, taken as named hypotheses.
+Imports claims only. Five claims; four are steps, taking as named hypotheses
+`SurvivorCount`'s `general_survivor_count`, `TwinShare`'s two twin-share claims,
+`MertensThird.mertens_third` and (for the pattern claim) `SingularSeries`'
+`local_density_factorization` and `factor_multipliable`. The classical-constant
+link is proved outright. The odd twin product's convergence (`twin_multipliable`)
+is proved here directly; it is also the twin case of `SingularSeries`'
+`factor_multipliable`.
 
 Idea. The survivor share of the cycle is the product over the wheels of one
 minus one over the wheel (`SurvivorCount`), which is Mertens' share at `n`,

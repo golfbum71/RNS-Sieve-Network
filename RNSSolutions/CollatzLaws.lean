@@ -26,6 +26,8 @@ Status: complete, built on GitHub with the standard axioms only (2026-11-30).
 * `three_pow_period_holds`: squaring `1 + 2^(j+3) · c` gives `1 + 2^(j+4) · (…)`.
 * `run_periodic_step` (from `syr_carry`): the two tops differ by a multiple of `2^(j+3)`,
   and adding `2^i` times an even number does not change the parity after `i` steps.
+* `ternary_zeros_two_pow_holds` (added 2026-12-27): the 3-count of (2^e + 2)/3 equals the
+  3-count of e − 1.
 -/
 
 namespace RNS.CollatzLaws

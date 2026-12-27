@@ -25,6 +25,8 @@ node:
   notation: |
     **The shortcut map** is $S(x) = x/2$ for even $x$ and $S(x) = (3x+1)/2$ for odd $x$; $S^k$ applies it $k$ times.
 
+    A **peak** here is the largest value of either parity on the shortcut path (notes section 52), so the pioneers here are not the notes' section-44 pioneers (which use the highest odd value).
+
     $t_k(x)$ is how many of $x, S(x), \dots, S^{k-1}(x)$ are odd.
 
     $P$ is the **peak** of $x$ when it is the largest number on the path $x, S(x), S^2(x), \dots$. The start $x$ is a **pioneer** when no smaller start has the same peak.

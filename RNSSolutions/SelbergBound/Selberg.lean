@@ -11,7 +11,7 @@ Adapted for RNS-Sieve-Network (2026-11-09) from PrimeNumberTheoremAnd, commit 12
 namespace `Aux` renamed `SelbergAux` (and the file `AuxResults`); in
 `selbergWeights_mul_mu_nonneg` the product is split with `mul_nonneg` and `inv_nonneg`
 instead of `div_nonneg`, which current Mathlib no longer matches against a product with an
-inverse. Nothing else is meant to differ.
+inverse; and one `contrapose!` became `contrapose`. Nothing else is meant to differ.
 -/
 
 import Batteries.Tactic.Lemma

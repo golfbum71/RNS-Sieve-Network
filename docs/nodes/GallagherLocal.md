@@ -61,7 +61,7 @@ def one_wheel_average : Prop :=
 
 ## Explanation
 
-For a single wheel, its correction factor for a pattern of k offsets (one minus the occupied positions over the wheel, divided by one minus one over the wheel to the k), averaged over all patterns of k distinct offsets up to h, tends to 1 as h grows. This is the one-wheel step of Gallagher's theorem, which GallagherAverage currently cites. As proved, differs from the plan: the offsets run below h (0 to h - 1) rather than up to h, and at least one offset is required; the proof needs only Mathlib, so the planned arrow from SingularSeries is not drawn.
+For a single wheel, its correction factor for a pattern of k offsets (one minus the occupied positions over the wheel, divided by one minus one over the wheel to the k), averaged over all patterns of k distinct offsets below h, tends to 1 as h grows. This is the one-wheel step of Gallagher's theorem, which GallagherAverage currently cites. As proved, differs from the plan: the offsets run below h (0 to h - 1) rather than up to h, and the claim assumes at least one offset (the empty case is trivially 1); one_wheel_factor is the same factor as Vocabulary's singular_series_factor for nonempty patterns (they differ only on the empty pattern), and GallagherAverage averages over offsets 1 to h rather than 0 to h − 1; the proof needs only Mathlib, so the planned arrow from SingularSeries is not drawn.
 
 **Key step:** sum_avoid: swapping the sums, the total of (free positions) over all k-sets is a sum over the positions c of the number of k-sets avoiding c; each of those is a binomial coefficient, and its ratio to all k-sets tends to (1 − 1/p)^k, which the correction factor's denominator exactly cancels.
 

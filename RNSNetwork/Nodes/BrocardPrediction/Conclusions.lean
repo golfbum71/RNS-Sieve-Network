@@ -111,8 +111,8 @@ noncomputable def moebius_sum (L : ℕ) : ℝ :=
     ((ArithmeticFunction.moebius n : ℤ) : ℝ) / (n : ℝ)
 
 /-- In plain words: For a base p ≥ 3 and a window length L from p up to below 5(p + 1), the cycling-
-only count of blocked slots equals L/3 × (1 − the sum of 1/r over primes r from p to L − the
-Möbius sum up to L).
+only count of blocked slots equals L/3 × (1 − the sum of 1/r over primes r above p up to L − the
+Möbius sum over the 6n±1 track numbers up to L).
 
 **Closed form of the cycling-only count.** When the base `p` is at least
 3 and the window length `L` is at least `p` and below `5 * (p + 1)`, the

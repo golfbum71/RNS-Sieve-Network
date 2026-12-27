@@ -13,8 +13,9 @@ node:
   description: 'Runners go round a track of length one, each with its own lap time. Pick one runner as
     the target and call the rest the pack. The pack is together at the start exactly at the multiples
     of its combined cycle (the least common multiple of the pack''s lap times), the same way the wheels''
-    combined cycle works. At those moments the target stands only on a set of evenly spaced spots, as
-    many as the target''s lap time divided by its greatest common factor with the combined cycle. The
+    combined cycle works. At those moments the target stands only on a set of evenly spaced spots (not
+    proved here: their number is the pack''s factor divided by its greatest common factor with the
+    target''s speed). The
     target is freed by the pile-up if and only if its lap time does not divide the combined cycle; then
     it stands at least a third of a lap from the pack, enough for any field of three or more runners.
     When the lap time does divide the cycle (the target is locked), no moment with the whole pack at the
@@ -29,7 +30,7 @@ node:
     the count of the target''s spots (target_spots_count) is not stated, and freed_third_lap is part of
     pile_up_frees_iff; the pack is any finite family of speeds, so the same claims cover the empty pack
     and packs with repeated speeds.'
-  key_step: "pile_up_frees_iff_holds: if the target's speed u is not a multiple of the pack's factor g, write d = gcd(u, g) and g = d × e with e ≥ 2; Bézout's identity gives a time when the pack is at the start and the target sits at c/e of a lap with c = e/2 rounded down, which is at least a third from the start."
+  key_step: "pile_up_frees_iff_holds: if the target's speed u is not a multiple of the pack's factor g, write d = gcd(u, g) and g = d × e with e ≥ 2 (if every pack speed is 0, the time u/(2u²) puts the target at half a lap); Bézout's identity gives a time when the pack is at the start and the target sits at c/e of a lap with c = e/2 rounded down, which is at least a third from the start."
   notation: |
     $\|x\|$ is the distance from $x$ to the nearest whole number.
 
