@@ -62,53 +62,6 @@ def summable_of_count_bound_rpow : Prop :=
 
 **Proof:** `RNS.PatternReciprocals.summable_of_count_bound_rpow_holds` in [`RNSSolutions/PatternReciprocals.lean`](../../RNSSolutions/PatternReciprocals.lean)
 
-<a id="summable_of_count_bound"></a>
-### `summable_of_count_bound`
-
-If, from some point on, the positions up to N with some property number at most a constant times N divided by (log N)², then adding up 1 over each such position gives a finite total.
-
-If, from some start on, the positions with a property up to N number at most a constant times N / log^2 N, then the reciprocals of those positions add up to a finite total.
-
-**In mathematical notation:**
-
-Suppose there are constants $`C`$ and $`N_0`$ with, for all $`N \ge N_0`$,
-
-
-```math
-\#\{\,1 \le n \le N : P(n)\,\} \le \frac{C\,N}{(\log N)^2}
-```
-
-
-Then
-
-
-```math
-\sum_{\substack{n \ge 1 \\ P(n)}} \frac1n < \infty
-```
-
-```lean
-/-- In plain words: If, from some point on, the positions up to N with some property number at most
-a constant times N divided by (log N)², then adding up 1 over each such position gives a finite
-total.
-
-**The general fact.** If, from some start on, the positions with `P` up to
-`N` number at most a constant times `N` over log² N, then the reciprocals of
-the positions with `P` add up to a finite total. -/
-def summable_of_count_bound : Prop :=
-  ∀ P : ℕ → Prop, (∃ C N₀ : ℝ, ∀ N : ℕ, N₀ ≤ (N : ℝ) →
-      (position_count P N : ℝ) ≤ C * N / Real.log N ^ 2) →
-    Summable (reciprocal_of P)
-```
-
-**Terms used:**
-
-- `position_count` (this node) — The positions from 1 to `N` with the property `P`.
-- `reciprocal_of` (this node) — One over the position when it has the property `P`, and zero otherwise (also zero at position 0).
-
-**Rests on:** no other node (Mathlib and the Vocabulary only)
-
-**Proof:** `RNS.PatternReciprocals.summable_of_count_bound_holds` in [`RNSSolutions/PatternReciprocals.lean`](../../RNSSolutions/PatternReciprocals.lean)
-
 <a id="pattern_count_bound"></a>
 ### `pattern_count_bound`
 
@@ -180,7 +133,7 @@ def pattern_reciprocal_summable : Prop :=
 - `reciprocal_of` (this node) — One over the position when it has the property `P`, and zero otherwise (also zero at position 0).
 - `fits` (this node) — A position fits the pattern of offsets `H` when the position plus every offset is prime.
 
-**Rests on:** [`PatternReciprocals.summable_of_count_bound`](PatternReciprocals.md#summable_of_count_bound), [`PatternReciprocals.pattern_count_bound`](PatternReciprocals.md#pattern_count_bound)
+**Rests on:** [`PatternReciprocals.summable_of_count_bound_rpow`](PatternReciprocals.md#summable_of_count_bound_rpow), [`PatternReciprocals.pattern_count_bound`](PatternReciprocals.md#pattern_count_bound)
 
 **Proof:** `RNS.PatternReciprocals.pattern_reciprocal_summable_step` in [`RNSSolutions/PatternReciprocals.lean`](../../RNSSolutions/PatternReciprocals.lean)
 

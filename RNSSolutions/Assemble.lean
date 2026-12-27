@@ -653,7 +653,7 @@ theorem RNS.PatternReciprocals.pattern_count_bound_holds :
 theorem RNS.PatternReciprocals.pattern_reciprocal_summable_holds :
     RNS.PatternReciprocals.pattern_reciprocal_summable :=
   RNS.PatternReciprocals.pattern_reciprocal_summable_step
-    RNS.PatternReciprocals.summable_of_count_bound_holds
+    RNS.PatternReciprocals.summable_of_count_bound_rpow_holds
     RNS.PatternReciprocals.pattern_count_bound_holds
 
 #print axioms RNS.PatternReciprocals.pattern_count_bound_holds
@@ -691,7 +691,7 @@ theorem RNS.GermainReciprocals.germain_count_le_holds :
 theorem RNS.GermainReciprocals.germain_reciprocal_summable_holds :
     RNS.GermainReciprocals.germain_reciprocal_summable :=
   RNS.GermainReciprocals.germain_reciprocal_summable_step
-    RNS.PatternReciprocals.summable_of_count_bound_holds
+    RNS.PatternReciprocals.summable_of_count_bound_rpow_holds
     RNS.GermainReciprocals.germain_count_le_holds
 
 /-- `PatternUpperBound`, `BadWheels` → `GapPairs`: pairs at any gap by the gap's own correction. -/

@@ -1162,7 +1162,7 @@ Prime pairs up to N a fixed gap apart, and the ways of writing a number as a sum
 
 ### 77. `PatternReciprocals` — reciprocal sums converge for every pattern of two or more
 For every pattern of two or more offsets, the reciprocals of the positions where the position plus every offset is prime add up to a finite total. Brun's theorem for twins is the case of the pattern 0, 2; triples such as 0, 2, 6 and pairs at any gap are covered too. First a general fact: if the positions with some property, up to any point past a start, number at most a constant times that point over the square of its logarithm, their reciprocals add up to a finite total. As proved, differs from the plan: the node rests on GapPairs, not on PatternUpperBound (the pair bound already has the square of the logarithm), and the pattern need not be admissible.
-- Lean: `summable_of_count_bound`, `pattern_count_bound`, `pattern_reciprocal_summable` (with `position_count`, `reciprocal_of`, `fits`)
+- Lean: `summable_of_count_bound_rpow`, `pattern_count_bound`, `pattern_reciprocal_summable` (with `position_count`, `reciprocal_of`, `fits`)
 - Rests on: `GapPairs`
 - Status: Clean. Proved; `#print axioms` shows only the standard three (GitHub Actions build, 2026-11-15).
 
