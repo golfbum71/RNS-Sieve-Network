@@ -11,7 +11,7 @@
 <a id="primes_between_le"></a>
 ### `primes_between_le`
 
-In any window of length y, the number of primes is at most twice the length divided by the log of any sieve level above 1, plus an error that depends only on that level (outside source).
+In any window of length y starting above zero, the number of primes is at most twice the length divided by the log of any sieve level above 1, plus an error that depends only on that level (outside source).
 
 Primes in a window of length y starting at x number at most 2y / log z + 6z(1 + log z)^3 for any sieve level z > 1 (outside source; word for word PNT+ BrunTitchmarsh.primesBetween_le).
 
@@ -25,9 +25,9 @@ For all real $`x, y > 0`$ and $`z > 1`$:
 ```
 
 ```lean
-/-- In plain words: In any window of length y, the number of primes is at most twice the length
-divided by the log of any sieve level above 1, plus an error that depends only on that level
-(outside source).
+/-- In plain words: In any window of length y starting above zero, the number of primes is at most twice
+the length divided by the log of any sieve level above 1, plus an error that depends only on that
+level (outside source).
 
 **Primes in a short window** (outside source; word for word the statement
 of PNT+ `BrunTitchmarsh.primesBetween_le`, with its section variables

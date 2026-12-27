@@ -43,9 +43,9 @@ def team_shift : Prop :=
   ∀ (T : Finset ℤ) (u q : ℤ), 2 ≤ T.card → u ∉ T → (∀ v ∈ T, q ∣ v) → ¬ q ∣ u →
     has_lonely_time T → has_lonely_time (insert u T)
 
-/-- In plain words: If the Lonely Runner Conjecture holds for one runner fewer, then any team of
-nonzero speeds sharing a factor, plus one speed that factor does not divide, has a lonely
-moment.
+/-- In plain words: If the Lonely Runner Conjecture holds for one runner fewer, then any team of at
+least two nonzero speeds, no more than the conjecture covers, sharing a factor, plus one speed that
+factor does not divide, has a lonely moment.
 
 **Rosenfeld's reduction.** If the Lonely Runner Conjecture holds for fields
 of up to `c + 1` runners, then a set made of a team of `2` to `c` nonzero speeds

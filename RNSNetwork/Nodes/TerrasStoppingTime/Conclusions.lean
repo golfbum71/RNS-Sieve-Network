@@ -22,8 +22,8 @@ Stated here, following Terras:
 
 * `terras_values` (his Theorem 2.1 and Corollary 2.5): a step count can be a
   coefficient stopping time exactly when Terras's test holds, which only looks
-  at powers of 2 and 3: the largest power of 3 not above `2^k` must be above
-  `2^(k-1)`. No residue search is needed to decide it;
+  at powers of 2 and 3: `k = 1`, or the largest power of 3 not above `2^k` must
+  be above `2^(k-1)`. No residue search is needed to decide it;
 * `shape_realized` (the existence half of his Theorem 1.2): every pattern of
   odd and even steps of length `n` is taken by some ending below `2^n`;
 * `coeff_stop_coset` (his Proposition 1.6): the coefficient stopping time is
@@ -102,8 +102,7 @@ def coeff_stop_le_stop : Prop :=
 /-- **Terras's conjecture** (his Conjecture 2.9, the coefficient stopping time
 conjecture), stated only, never claimed. For every start from 2 on, the number is
 below its start at the coefficient stopping time. Together with
-`coeff_stop_le_stop` this says the two stopping times are equal; and when there is
-no coefficient stopping time there is no stopping time either. Open. -/
+`coeff_stop_le_stop` this says the two stopping times are equal. Open. -/
 def terras_coefficient_conjecture : Prop :=
   ∀ x k : Nat, 2 ≤ x → IsCoeffStop x k → syr^[k] x < x
 

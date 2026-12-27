@@ -12,7 +12,7 @@ node:
   description: >-
     Every nontrivial zero of the Riemann zeta function has real part one half,
     in Mathlib's wording (RiemannHypothesis). Levent Alpöge released a Lean
-    proof on 2026-11-20, about 17 million lines depending only on Mathlib,
+    proof on 2026-11-20, about 17 million lines reported to depend only on Mathlib,
     found working with Anthropic's Claude; on 2026-11-21 the Lean FRO and the
     Mathlib Initiative certified in a joint statement that both the statement
     and the proof are correct. A human-readable account is still being worked

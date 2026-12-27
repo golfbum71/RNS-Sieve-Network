@@ -119,7 +119,7 @@ def two_survivors_persist : Prop :=
 
 However big a number you pick, there is a prime at least that big: with finitely many primes, two different survivors would both have to sit at the one safe position, 1.
 
-Above every bound there is a prime: two survivors cannot both sit on the one safe position.
+At or above every bound there is a prime: two survivors cannot both sit on the one safe position.
 
 **In mathematical notation:**
 
@@ -131,7 +131,7 @@ Above every bound there is a prime: two survivors cannot both sit on the one saf
 /-- In plain words: However big a number you pick, there is a prime at least that big: with finitely
 many primes, two different survivors would both have to sit at the one safe position, 1.
 
-**Infinitude by pigeonhole.** Above every bound there is a prime: if every
+**Infinitude by pigeonhole.** At or above every bound there is a prime: if every
 prime were below the bound, every position other than 1 would be closed, yet
 two different positions survive. -/
 def pigeonhole_primes_unbounded : Prop :=

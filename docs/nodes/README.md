@@ -93,7 +93,7 @@
 | 91 | [`RandomRotation`](RandomRotation.md) | rotating every wheel at random | proved in Lean |
 | 92 | [`ErdosSmallGaps`](ErdosSmallGaps.md) | some prime gaps are well below average | proved in Lean |
 | 92 | [`TraversalOrder`](TraversalOrder.md) | the order a single rotating wheel visits the survivors | proved in Lean |
-| 93 | [`SmallWheelSurvivors`](SmallWheelSurvivors.md) | survivors match the share when the wheels stay below log x | proved in Lean |
+| 93 | [`SmallWheelSurvivors`](SmallWheelSurvivors.md) | survivors match the share with the wheels up to log x | proved in Lean |
 | 94 | [`SieveDataLimits`](SieveDataLimits.md) | what the multiple counts alone can decide | proved in Lean |
 | 95 | [`LargerSieve`](LargerSieve.md) | Gallagher's larger sieve: when each wheel leaves few positions | proved in Lean |
 | 96 | [`ArithmeticLargeSieve`](ArithmeticLargeSieve.md) | the large sieve: many blocked positions on every wheel | planned: new, not yet proved |

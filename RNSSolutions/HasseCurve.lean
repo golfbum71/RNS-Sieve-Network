@@ -21,9 +21,10 @@ odd function is 0 (Mathlib's `quadraticChar_sum_comp_eq_zero_of_odd`). Each
 first coordinate then has one plus the character many second coordinates
 (`quadraticChar_card_sqrts`), so the count is the wheel size.
 
-Hasse's bound is a step from Weil's bound (`StepanovWeil.weil_pattern_bound`,
-cited) for the pattern 0, 1, 2, whose three members sit on different positions
-of every wheel from 3 on.
+Hasse's bound is proved twice: first (the earlier route) as a step from Weil's
+bound (`StepanovWeil.weil_pattern_bound`, cited) for the pattern 0, 1, 2, whose
+three members sit on different positions of every wheel from 3 on; then
+unconditionally from Jacobsthal's sums (the designated route).
 -/
 
 namespace RNS.HasseCurve

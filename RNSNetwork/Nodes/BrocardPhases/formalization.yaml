@@ -180,7 +180,7 @@ conclusions:
   designated: lean-proof
 - id: step_c_identity
   declaration: RNS.BrocardPhases.step_c_identity
-  summary: "The primes in the window number exactly the main term (window length less one, times the product of one minus each reciprocal of the primes up to the base prime) minus the phase error (the signed sum, over every set of those primes, of the two ends' remainders on the set's product, over that product)."
+  summary: "For consecutive primes p < P, the primes in the window number exactly the main term (window length less one, times the product of one minus each reciprocal of the primes up to the base prime) minus the phase error (the signed sum, over every set of those primes, of the two ends' remainders on the set's product, over that product)."
   plain: "For consecutive primes p < P, the number of primes in the window between p² and P² equals exactly the main term (window length less one times the product of 1 − 1/q over primes q up to p) minus the phase error."
   math: |
     If $P$ is next after $p$:
@@ -199,7 +199,7 @@ conclusions:
 - id: brocard_at_iff
   declaration: RNS.BrocardPhases.brocard_at_iff
   summary: "The window at one base prime holds at least four primes exactly when the phase error is at most the main term minus 4."
-  plain: "The window between p² and P² holds at least four primes exactly when the phase error is at most the main term minus 4."
+  plain: "For a prime p and the next prime P, the window between p² and P² holds at least four primes exactly when the phase error is at most the main term minus 4."
   math: |
     If $P$ is next after $p$:
 
@@ -285,8 +285,8 @@ conclusions:
   designated: lean-proof
 - id: column_step_c
   declaration: RNS.BrocardPhases.column_step_c
-  summary: "The primes on one track number exactly the track's slots times the product of one minus each reciprocal of the wheels from 5 to the base prime, minus the track error (the signed sum, over every set of those wheels, of the slots over the set's product less the slots the product covers)."
-  plain: "For primes 5 ≤ p < P, the primes on one track in the window number exactly the track's slots times the product of 1 − 1/q over the wheels q from 5 to p, minus the track error."
+  summary: "For a prime p from 5 on and P with no prime strictly between them, the primes on one track number exactly the track's slots times the product of one minus each reciprocal of the wheels from 5 to the base prime, minus the track error (the signed sum, over every set of those wheels, of the slots over the set's product less the slots the product covers)."
+  plain: "For a prime p ≥ 5 and P with no prime strictly between them, the primes on one track in the window number exactly the track's slots times the product of 1 − 1/q over the wheels q from 5 to p, minus the track error."
   math: |
     If $p \ge 5$ and $P$ is next after $p$, then for $r = 1$ and $r = 5$:
 
@@ -303,8 +303,8 @@ conclusions:
   designated: lean-proof
 - id: brocard_at_iff_columns
   declaration: RNS.BrocardPhases.brocard_at_iff_columns
-  summary: "The window holds at least four primes exactly when the two track errors together are at most the two track main terms together minus 4."
-  plain: "The window holds at least four primes exactly when the two track errors together are at most the two track main terms together minus 4."
+  summary: "For a prime p from 5 on and the next prime P, the window holds at least four primes exactly when the two track errors together are at most the two track main terms together minus 4."
+  plain: "For a prime p ≥ 5 and the next prime P, the window holds at least four primes exactly when the two track errors together are at most the two track main terms together minus 4."
   math: |
     If $p \ge 5$ and $P$ is next after $p$:
 

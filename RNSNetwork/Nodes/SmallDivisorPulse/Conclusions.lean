@@ -10,13 +10,14 @@ import Mathlib.Order.Interval.Finset.Nat
 /-!
 # SmallDivisorPulse — every small number divides a speed of any counterexample
 
-The runner to be lonely stands still; the others have the distinct nonzero
+The runner to be lonely stands still; the others have the distinct
 speeds in `S`. If some number from 2 up to the number of runners divides none of
 the speeds, then at the time one over that number every moving runner sits a
 whole number of that number's parts away from the start, never 0 of them, so at
 least one part, which is at least one over the number of runners
-(`small_divisor_time_works`). So in a set of speeds that is never lonely, each
-number from 2 up to the number of runners divides some speed, and their least
+(`small_divisor_time_works`). So, by that claim, in a set of speeds that is
+never lonely each number from 2 up to the number of runners divides some speed
+(not stated as a claim), and their least
 common multiple divides the product of the speeds
 (`counterexample_lcm_dvd_product`).
 

@@ -90,7 +90,7 @@ conclusions:
     designated: lean-proof
   - id: pigeonhole_primes_unbounded
     declaration: RNS.PigeonholeWheel.pigeonhole_primes_unbounded
-    summary: "Above every bound there is a prime: two survivors cannot both sit on the one safe position."
+    summary: "At or above every bound there is a prime: two survivors cannot both sit on the one safe position."
     plain: "However big a number you pick, there is a prime at least that big: with finitely many primes, two different survivors would both have to sit at the one safe position, 1."
     math: |
       $$\text{for every } N \text{ there is a prime } p \ge N$$

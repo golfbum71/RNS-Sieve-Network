@@ -30,9 +30,9 @@ included), copied from PNT+ (`BrunTitchmarsh.primesBetween`). -/
 noncomputable def primesBetween (a b : ℝ) : ℕ :=
   (Finset.Icc (Nat.ceil a) (Nat.floor b)).filter Nat.Prime |>.card
 
-/-- In plain words: In any window of length y, the number of primes is at most twice the length
-divided by the log of any sieve level above 1, plus an error that depends only on that level
-(outside source).
+/-- In plain words: In any window of length y starting above zero, the number of primes is at most twice
+the length divided by the log of any sieve level above 1, plus an error that depends only on that
+level (outside source).
 
 **Primes in a short window** (outside source; word for word the statement
 of PNT+ `BrunTitchmarsh.primesBetween_le`, with its section variables

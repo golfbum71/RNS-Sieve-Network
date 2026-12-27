@@ -55,9 +55,9 @@ def three_consecutive_sum_zero : Prop :=
 <a id="three_consecutive_point_count"></a>
 ### `three_consecutive_point_count`
 
-On such a wheel, the curve y² = x(x + 1)(x + 2) has exactly as many points as the wheel has positions.
+On a prime wheel whose size is 3 more than a multiple of 4, the curve y² = x(x + 1)(x + 2) has exactly as many pairs of positions (x, y) as the wheel has positions, not counting the point at infinity.
 
-On a prime wheel of size 3 more than a multiple of 4, the curve y² = x(x + 1)(x + 2) has exactly the wheel size many points.
+On a prime wheel of size 3 more than a multiple of 4, the curve y² = x(x + 1)(x + 2) has exactly the wheel size many pairs (x, y), not counting the point at infinity.
 
 **In mathematical notation:**
 
@@ -69,8 +69,9 @@ For $`p \equiv 3 \pmod 4`$:
 ```
 
 ```lean
-/-- In plain words: On such a wheel, the curve y² = x(x + 1)(x + 2) has exactly as many points as
-the wheel has positions.
+/-- In plain words: On a prime wheel whose size is 3 more than a multiple of 4, the curve y² = x(x +
+1)(x + 2) has exactly as many pairs of positions (x, y) as the wheel has positions, not counting the
+point at infinity.
 
 **The supersingular count.** On a prime wheel whose size leaves remainder 3
 on dividing by 4, the pairs of positions with the second squared equal to the
@@ -192,7 +193,7 @@ def hasse_bound : Prop :=
 
 ## Explanation
 
-On an odd prime wheel, multiply three consecutive positions together and ask whether the product is a square. Shifted by one, that product is x³ − x, so its quadratic character counts the points of the elliptic curve y² = x³ − x on the wheel. When the wheel size leaves remainder 3 on dividing by 4, the character sum is exactly 0 and the curve has exactly the wheel size many points (the supersingular case). On every odd prime wheel the squared character sum is at most four times the wheel size: Hasse's theorem (1933) for this curve, proved unconditionally by Jacobsthal's method (1907): twist the curve by every position of the wheel, add the squares of the twisted sums using only the two-offset sums of QuadraticCharSum, and compare with the twists by squares. The same Jacobsthal also gave the Jacobsthal function of the survivor gaps.
+On an odd prime wheel, multiply three consecutive positions together and ask whether the product is a square. Shifted by one, that product is x³ − x, so its quadratic character counts the points of the elliptic curve y² = x³ − x on the wheel. When the wheel size leaves remainder 3 on dividing by 4, the character sum is exactly 0 and the curve has exactly the wheel size many pairs (x, y), not counting the point at infinity (the supersingular case). On every odd prime wheel the squared character sum is at most four times the wheel size: Hasse's theorem (1933) for this curve, proved unconditionally by Jacobsthal's method (1907): twist the curve by every position of the wheel, add the squares of the twisted sums using only the two-offset sums of QuadraticCharSum, and compare with the twists by squares. The same Jacobsthal also gave the Jacobsthal function of the survivor gaps.
 
 **What it adds:** QuadraticCharSum settles two offsets exactly; this node uses it to bound three consecutive offsets with Hasse's sharp constant, with no input from Weil. An earlier version took Hasse's bound from the cited Weil bound; that step is kept as a second justification.
 

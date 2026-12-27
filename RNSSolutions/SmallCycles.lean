@@ -173,7 +173,7 @@ private theorem not_cycle_129 : syr^[8] 129 ≠ 129 := by decide +kernel
 weakened bound as a named hypothesis. -/
 theorem no_small_cycles_step (hland : syr_landing) : no_small_cycles := by
   unfold no_small_cycles
-  -- Take Ellison's bound, a number x and a length m with 1 ≤ m ≤ the number of binary digits of x,
+  -- Take Ellison's bound, a number x and a length m with 1 ≤ m ≤ the ceiling of log2 x,
   -- and suppose x returns to itself.
   intro hE x m hm hlog hcyc
   -- size: 2^(m-1) < x

@@ -18,8 +18,9 @@ product.
 When the wheel size leaves remainder 3 on dividing by 4, the character sum is
 exactly 0 and the curve has exactly `p` points with both coordinates on the
 wheel (the supersingular case). For every odd prime wheel, the square of the
-character sum is at most 4 times the wheel size: Hasse's bound (1933), here
-taken from Weil's bound for three offsets (node `StepanovWeil`).
+character sum is at most 4 times the wheel size: Hasse's bound (1933), proved
+here unconditionally from Jacobsthal's sums; the route from Weil's bound for
+three offsets (node `StepanovWeil`) is kept as a second justification.
 
 Proof: `RNSSolutions/HasseCurve.lean`. Metadata: `formalization.yaml`.
 -/
@@ -37,8 +38,9 @@ def three_consecutive_sum_zero : Prop :=
   ∀ (p : ℕ) [Fact p.Prime], p % 4 = 3 →
     ∑ x : ZMod p, quadraticChar (ZMod p) (x * (x + 1) * (x + 2)) = 0
 
-/-- In plain words: On such a wheel, the curve y² = x(x + 1)(x + 2) has exactly as many points as
-the wheel has positions.
+/-- In plain words: On a prime wheel whose size is 3 more than a multiple of 4, the curve y² = x(x +
+1)(x + 2) has exactly as many pairs of positions (x, y) as the wheel has positions, not counting the
+point at infinity.
 
 **The supersingular count.** On a prime wheel whose size leaves remainder 3
 on dividing by 4, the pairs of positions with the second squared equal to the

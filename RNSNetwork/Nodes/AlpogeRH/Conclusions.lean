@@ -11,7 +11,7 @@ import Mathlib.NumberTheory.LSeries.RiemannZeta
 
 Every nontrivial zero of the Riemann zeta function has real part one half,
 in Mathlib's wording (`RiemannHypothesis`). Levent Alpöge released a Lean
-proof on 2026-11-20 (about 17 million lines, depending only on Mathlib); the
+proof on 2026-11-20 (about 17 million lines, reported to depend only on Mathlib); the
 Lean FRO and the Mathlib Initiative certified the statement and the proof on
 2026-11-21. That proof is not rebuilt in this repository, so nodes that use
 the Riemann hypothesis take this claim as a named hypothesis.

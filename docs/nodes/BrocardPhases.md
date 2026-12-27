@@ -254,7 +254,7 @@ def collision_floor : Prop :=
 
 For consecutive primes p < P, the number of primes in the window between p² and P² equals exactly the main term (window length less one times the product of 1 − 1/q over primes q up to p) minus the phase error.
 
-The primes in the window number exactly the main term (window length less one, times the product of one minus each reciprocal of the primes up to the base prime) minus the phase error (the signed sum, over every set of those primes, of the two ends' remainders on the set's product, over that product).
+For consecutive primes p < P, the primes in the window number exactly the main term (window length less one, times the product of one minus each reciprocal of the primes up to the base prime) minus the phase error (the signed sum, over every set of those primes, of the two ends' remainders on the set's product, over that product).
 
 **In mathematical notation:**
 
@@ -291,7 +291,7 @@ def step_c_identity : Prop :=
 <a id="brocard_at_iff"></a>
 ### `brocard_at_iff`
 
-The window between p² and P² holds at least four primes exactly when the phase error is at most the main term minus 4.
+For a prime p and the next prime P, the window between p² and P² holds at least four primes exactly when the phase error is at most the main term minus 4.
 
 The window at one base prime holds at least four primes exactly when the phase error is at most the main term minus 4.
 
@@ -305,8 +305,8 @@ N(p, P) \ge 4 \iff \mathcal{E} \le \mathcal{M} - 4
 ```
 
 ```lean
-/-- In plain words: The window between p² and P² holds at least four primes exactly when the phase
-error is at most the main term minus 4.
+/-- In plain words: For a prime p and the next prime P, the window between p² and P² holds at least four
+primes exactly when the phase error is at most the main term minus 4.
 
 **Brocard at one base prime, as one inequality.** Under the same
 conditions, the window holds at least four primes exactly when the phase
@@ -469,9 +469,9 @@ def window_two_columns : Prop :=
 <a id="column_step_c"></a>
 ### `column_step_c`
 
-For primes 5 ≤ p < P, the primes on one track in the window number exactly the track's slots times the product of 1 − 1/q over the wheels q from 5 to p, minus the track error.
+For a prime p ≥ 5 and P with no prime strictly between them, the primes on one track in the window number exactly the track's slots times the product of 1 − 1/q over the wheels q from 5 to p, minus the track error.
 
-The primes on one track number exactly the track's slots times the product of one minus each reciprocal of the wheels from 5 to the base prime, minus the track error (the signed sum, over every set of those wheels, of the slots over the set's product less the slots the product covers).
+For a prime p from 5 on and P with no prime strictly between them, the primes on one track number exactly the track's slots times the product of one minus each reciprocal of the wheels from 5 to the base prime, minus the track error (the signed sum, over every set of those wheels, of the slots over the set's product less the slots the product covers).
 
 **In mathematical notation:**
 
@@ -483,8 +483,9 @@ N_r = \mathcal{M}_r - \mathcal{E}_r
 ```
 
 ```lean
-/-- In plain words: For primes 5 ≤ p < P, the primes on one track in the window number exactly the
-track's slots times the product of 1 − 1/q over the wheels q from 5 to p, minus the track error.
+/-- In plain words: For a prime p ≥ 5 and P with no prime strictly between them, the primes on one track
+in the window number exactly the track's slots times the product of 1 − 1/q over the wheels q from 5
+to p, minus the track error.
 
 **Track Step C identity.** For a prime `p` from 5 on and `P` above it with
 no prime strictly between, and `r` = 1 or 5, the primes of track `r` in the
@@ -508,9 +509,9 @@ def column_step_c : Prop :=
 <a id="brocard_at_iff_columns"></a>
 ### `brocard_at_iff_columns`
 
-The window holds at least four primes exactly when the two track errors together are at most the two track main terms together minus 4.
+For a prime p ≥ 5 and the next prime P, the window holds at least four primes exactly when the two track errors together are at most the two track main terms together minus 4.
 
-The window holds at least four primes exactly when the two track errors together are at most the two track main terms together minus 4.
+For a prime p from 5 on and the next prime P, the window holds at least four primes exactly when the two track errors together are at most the two track main terms together minus 4.
 
 **In mathematical notation:**
 
@@ -522,8 +523,8 @@ If $`p \ge 5`$ and $`P`$ is next after $`p`$:
 ```
 
 ```lean
-/-- In plain words: The window holds at least four primes exactly when the two track errors together
-are at most the two track main terms together minus 4.
+/-- In plain words: For a prime p ≥ 5 and the next prime P, the window holds at least four primes
+exactly when the two track errors together are at most the two track main terms together minus 4.
 
 **Brocard at one base prime, by tracks.** Under the same conditions, the
 window holds at least four primes exactly when the two track errors together

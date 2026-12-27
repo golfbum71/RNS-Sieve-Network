@@ -90,7 +90,7 @@ def counterexample_lcm_dvd_product : Prop :=
 
 ## Explanation
 
-Normalize so the runner to be lonely stands still and the others have whole-number speeds. If no speed is divisible by some number from 2 up to the field size, then at the time one over that number every moving runner is at least one over that number from the start, which is enough. So in any set of speeds that is never lonely, every number from 2 up to the field size divides some speed, and their least common multiple divides the product of the speeds. Rosenfeld 2025, Lemma 4. The general form of the even/odd pulse. Uses only the vocabulary of PileUpLock (no claim of it), so no arrow is drawn. Times are fractions, as in PileUpLock.
+Normalize so the runner to be lonely stands still and the others have whole-number speeds. If no speed is divisible by some number from 2 up to the field size, then at the time one over that number every moving runner is at least one over that number from the start, which is enough. So, by the first claim, in any set of speeds that is never lonely every number from 2 up to the field size divides some speed (not stated as a claim), and their least common multiple divides the product of the speeds. Rosenfeld 2025, Lemma 4. The general form of the even/odd pulse. Uses only the vocabulary of PileUpLock (no claim of it), so no arrow is drawn. Times are fractions, as in PileUpLock.
 
 **Key step:** small_divisor_time_works_holds: at time 1/j a runner whose speed is not a multiple of j sits at a nonzero fraction r/j of the track, which is at least 1/j from the start in both directions.
 

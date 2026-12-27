@@ -20,10 +20,12 @@ when no speed times the numerator is a multiple of the number of runners
 When the number of runners is prime, the consecutive speeds 1, 2, … up to one
 less than it are lonely at such a time exactly when the numerator is not a
 multiple of the number of runners (`consecutive_prime_field`): these are the
-tight cases, with every runner at its own fence post. This is the easy half of
-Sungkawichai and Trakulthongchai's Remark 3.2 (arXiv 2604.23906), the reason
-their method needs the number of runners prime. Their polynomial method over the
-remainders for a prime number of runners (Proposition 4.1) is not proved here.
+tight cases, with every runner at its own fence post. This is the prime case of
+the easy half of Sungkawichai and Trakulthongchai's Remark 3.2 (arXiv
+2604.23906); the remark itself needs no prime, and the prime condition comes from
+their Proposition 4.1. Not proved here: that these are the only lonely times, and
+their polynomial method over the remainders for a prime number of runners
+(Proposition 4.1).
 
 Proof: `RNSSolutions/FieldSizeTimes.lean`. Metadata: `formalization.yaml`.
 -/

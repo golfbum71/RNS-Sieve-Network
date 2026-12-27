@@ -14,8 +14,11 @@ A good time with one denominator is also a good time with any multiple of it
 (stretch the numerator by the same factor), and whether a list is good depends
 only on the speeds' remainders. So a list whose remainders were already good at
 a smaller cycle never needs checking at a larger cycle built on it
-(`bad_lists_lift`); likewise a list whose all-but-one share a factor with the
-smaller cycle still shares it with the larger one (`proper_lifts`). This is the
+(`bad_lists_lift`, the lonely-time half of Trakulthongchai's Lemma 7); and a
+number sharing a factor with the smaller cycle shares one with every multiple of
+it (`proper_lifts`), the fact behind the lemma's other half. Here "lonely" means
+at least one n-th of a lap from the start, with n chosen freely (the number of
+speeds plus 1 in the application). This is the
 same climb as rotating one more wheel into the combined cycle.
 
 Trakulthongchai 2026, Definition 6 and Lemma 7 (arXiv 2511.22427), the sieve
@@ -57,8 +60,9 @@ only on each speed's remainder for that number.
 def good_residues : Prop :=
   ∀ (n d : ℕ) (R : Multiset ℤ), good_at n d (R.map (fun r => r % (d : ℤ))) ↔ good_at n d R
 
-/-- In plain words: If the speeds' remainders for one cycle have a lonely time, then their
-remainders for any multiple of that cycle have one too (Trakulthongchai's Lemma 7).
+/-- In plain words: If the speeds' remainders for one cycle have a lonely time, then their remainders
+for any multiple of that cycle have one too (the lonely-time half of Trakulthongchai's Lemma 7;
+lonely here means at least one n-th of a lap from the start, with n chosen freely).
 
 **Bad lists at a larger cycle lie over bad lists at the smaller.** If the
 remainders of a list for the cycle `d` are good, so are its remainders for any

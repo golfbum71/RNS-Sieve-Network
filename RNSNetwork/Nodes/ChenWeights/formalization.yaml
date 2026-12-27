@@ -24,7 +24,7 @@ conclusions:
 - id: chen_weight_le
   declaration: RNS.ChenWeights.chen_weight_le
   summary: "Below the cube of the cutoff, one minus half the wheel factors, half the wheel-times-two-large-primes splittings and half the squared wheel factors is at most the indicator of having at most two prime factors."
-  plain: "For any number below the cube of the cut-off, Chen's weight (1 minus half its small prime factors, minus half its splittings as small prime × two large primes, minus half its squared small prime factors) is at most 1 if the number has at most two prime factors, and at most 0 otherwise."
+  plain: "For any cut-off and any number from 1 up to just below its cube, Chen's weight (1 minus half its small prime factors, minus half its splittings as small prime × two large primes, minus half its squared small prime factors) is at most 1 if the number has at most two prime factors, and at most 0 otherwise."
   math: |
     For $1 \le n < y^3$:
 
@@ -44,7 +44,7 @@ sources:
   relationship: Lemma 11
 related:
 - node: AlmostPrimeWindow
-  note: survivors that are primes or semiprimes
+  note: "survivors that are primes or semiprimes; the proof re-derives the needed form (at most two prime factors, all at least the cut-off, below its cube) as a private lemma, because window_almost_prime is stated for wheel-free numbers from the cut-off on and the weight works with prime-factor counts directly"
 - node: LowerBoundSieve
   note: the lower sieve these weights feed
 - node: ParityBarrier

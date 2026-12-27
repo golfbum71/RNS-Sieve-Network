@@ -23,9 +23,9 @@ Otherwise $`m`$ is a **free index**.
 <a id="balanced_product"></a>
 ### `balanced_product`
 
-Multiplying two numbers each written as (turns × cycle + remainder) gives turns x a b + a b1 + b a1 and remainder a1 b1, for any cycle length.
+Multiplying two numbers each written as (turns × cycle + remainder) gives turns x a b + a b1 + b a1 and remainder a1 b1, for any cycle length, as an identity before the remainder product is carried.
 
-For any cycle length, the product's turn count is x a b + a b1 + b a1 and its remainder a1 b1.
+For any cycle length, the product's turn count is x a b + a b1 + b a1 and its remainder a1 b1, as an identity before any carrying (the remainders are not bounded).
 
 **In mathematical notation:**
 
@@ -37,8 +37,9 @@ For all integers $`x, a, b, a_1, b_1`$:
 ```
 
 ```lean
-/-- In plain words: Multiplying two numbers each written as (turns × cycle + remainder) gives turns
-x a b + a b1 + b a1 and remainder a1 b1, for any cycle length.
+/-- In plain words: Multiplying two numbers each written as (turns × cycle + remainder) gives turns x a
+b + a b1 + b a1 and remainder a1 b1, for any cycle length, as an identity before the remainder
+product is carried.
 
 **Balanced product.** For any cycle length `x`, turn counts `a, b` and
 remainders `a₁, b₁`, the product's turn count is `x a b + a b₁ + b a₁` and its

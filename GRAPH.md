@@ -1547,7 +1547,7 @@ graph LR
     c17["smooth_count_lower"]
     c18["smooth_buchstab"]
   end
-  subgraph s8["<b>93. SmallWheelSurvivors — survivors match the share when the wheels stay below log x</b>"]
+  subgraph s8["<b>93. SmallWheelSurvivors — survivors match the share with the wheels up to log x</b>"]
     c19["legendre_error"]
     c20["small_wheel_survivors"]
   end
@@ -3489,9 +3489,9 @@ Nodes that apply the RNS to published work: proven results, cited theorems, or s
   - [J. Allikvere, Fourteen and fifteen lonely runners, arXiv 2609.02604 (preprint)](https://arxiv.org/abs/2609.02604) — fourteen and fifteen runners, unrefereed; cited as lonely_fourteen_fifteen
   - [T. Tao, Some remarks on the lonely runner conjecture, arXiv 1701.02048](https://arxiv.org/abs/1701.02048) — each case reduces to a finite check; cited as tao_finite_check
 - [`ModulusLift`](docs/nodes/ModulusLift.md)
-  - [T. Trakulthongchai, Nine and ten lonely runners, Electron. J. Combin. 33(2) (2026) P2.46, arXiv 2511.22427](https://arxiv.org/abs/2511.22427) — Definition 6 and Lemma 7, the modulus sieve this node proves
+  - [T. Trakulthongchai, Nine and ten lonely runners, Electron. J. Combin. 33(2) (2026) P2.46, arXiv 2511.22427](https://arxiv.org/abs/2511.22427) — Definition 6 and Lemma 7; this node proves the two lifting facts behind Lemma 7 (the lonely-time half, and that a common factor with the cycle survives to its multiples), not the lemma as stated
 - [`FieldSizeTimes`](docs/nodes/FieldSizeTimes.md)
-  - [T. Sungkawichai and T. Trakulthongchai, Eleven, twelve, and thirteen lonely runners, arXiv 2604.23906](https://arxiv.org/abs/2604.23906) — Remark 3.2 (easy half proved here); Proposition 4.1 not proved
+  - [T. Sungkawichai and T. Trakulthongchai, Eleven, twelve, and thirteen lonely runners, arXiv 2604.23906](https://arxiv.org/abs/2604.23906) — Remark 3.2 (the prime case of its easy half proved here; the remark itself needs no prime); Proposition 4.1 not proved
   - [L. Goddyn and E. B. Wong, Tight instances of the lonely runner, Integers 6 (2006) A38](https://www.sfu.ca/~goddyn/Papers/063tight_lonely_runner.tex.txt) — the consecutive speeds are the basic tight instance
 - [`LonelyConnections`](docs/nodes/LonelyConnections.md)
   - [G. Perarnau and O. Serra, The Lonely Runner Conjecture turns 60, arXiv 2409.20160 (survey)](https://arxiv.org/abs/2409.20160) — Section 3 (connections) and Section 10 (variants): the statements cited here
@@ -3694,7 +3694,7 @@ Nodes that apply the RNS to published work: proven results, cited theorems, or s
 | 91 | [`RandomRotation`](docs/nodes/RandomRotation.md) | rotating every wheel at random | proved in Lean |
 | 92 | [`ErdosSmallGaps`](docs/nodes/ErdosSmallGaps.md) | some prime gaps are well below average | proved in Lean |
 | 92 | [`TraversalOrder`](docs/nodes/TraversalOrder.md) | the order a single rotating wheel visits the survivors | proved in Lean |
-| 93 | [`SmallWheelSurvivors`](docs/nodes/SmallWheelSurvivors.md) | survivors match the share when the wheels stay below log x | proved in Lean |
+| 93 | [`SmallWheelSurvivors`](docs/nodes/SmallWheelSurvivors.md) | survivors match the share with the wheels up to log x | proved in Lean |
 | 94 | [`SieveDataLimits`](docs/nodes/SieveDataLimits.md) | what the multiple counts alone can decide | proved in Lean |
 | 95 | [`LargerSieve`](docs/nodes/LargerSieve.md) | Gallagher's larger sieve: when each wheel leaves few positions | proved in Lean |
 | 96 | [`ArithmeticLargeSieve`](docs/nodes/ArithmeticLargeSieve.md) | the large sieve: many blocked positions on every wheel | planned: new, not yet proved |

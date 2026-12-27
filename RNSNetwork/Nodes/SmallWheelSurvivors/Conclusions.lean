@@ -6,7 +6,7 @@ Authors: Geoffrey Fischer
 import RNSNetwork.Nodes.MertensThird.Conclusions
 
 /-!
-# SmallWheelSurvivors — survivors match the share when the wheels stay below log x
+# SmallWheelSurvivors — survivors match the share with the wheels up to log x
 
 Legendre's identity counts the survivors of a set of wheels up to `x` exactly,
 as a sum over the sets of wheels of `x` divided by their product, rounded
@@ -22,8 +22,8 @@ largest wheel: the survivors times `log log x` over `x` tend to e to minus
 Euler's constant. Heath-Brown, Lectures on sieves, Corollary 1.2.
 
 Compare `CeilingOvershoot`: with the wheels up to the square root of `x` the
-same share overshoots the primes by a fixed factor; the exact match holds
-only while the wheels stay small.
+same share overshoots the primes by a fixed factor, while with the wheels up
+to log x the asymptotic match holds.
 
 Proof: `RNSSolutions/SmallWheelSurvivors.lean`. Rests on `BrunPureSieve`
 (`legendre_exact`) and `MertensThird` (`mertens_third`).

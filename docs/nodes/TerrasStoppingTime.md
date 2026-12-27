@@ -226,15 +226,14 @@ S^k(x) < x
 /-- **Terras's conjecture** (his Conjecture 2.9, the coefficient stopping time
 conjecture), stated only, never claimed. For every start from 2 on, the number is
 below its start at the coefficient stopping time. Together with
-`coeff_stop_le_stop` this says the two stopping times are equal; and when there is
-no coefficient stopping time there is no stopping time either. Open. -/
+`coeff_stop_le_stop` this says the two stopping times are equal. Open. -/
 def terras_coefficient_conjecture : Prop :=
   ∀ x k : Nat, 2 ≤ x → IsCoeffStop x k → syr^[k] x < x
 ```
 
 ## Explanation
 
-Terras (1976), the first major paper on the Collatz map, read with the one-digit step of CollatzHub. The coefficient stopping time of a number is the first step where the growth factor (3 to the number of odd steps, over 2 to the number of steps) falls below 1. Stated here: every pattern of odd and even steps is taken by some ending below the matching power of 2 (the existence half of Terras's Theorem 1.2); a step count is a coefficient stopping time exactly when the largest power of 3 not above 2^k is above 2^(k-1), so the counts 3, 6, 9, 11, 14, ... never occur (Theorem 2.1 and Corollary 2.5); the coefficient stopping time is fixed on each residue class modulo 2^k (Proposition 1.6); and it never comes after the stopping time (Proposition 1.8). Also the finite-block law for paradoxical sequences (Rozier and Terracol): along a residue class modulo 2^j, a pattern whose growth factor is below 1 returns to its start only on an initial block of the class, set by the gap 2^j - 3^u. Terras's conjecture that the two stopping times agree from 2 on is stated and never claimed.
+Terras (1976), the first major paper on the Collatz map, read with the one-digit step of CollatzHub. The coefficient stopping time of a number is the first step where the growth factor (3 to the number of odd steps, over 2 to the number of steps) falls below 1. Stated here: every pattern of odd and even steps is taken by some ending below the matching power of 2 (the existence half of Terras's Theorem 1.2); a step count is a coefficient stopping time exactly when k is 1, or the largest power of 3 not above 2^k is above 2^(k-1), so the counts 3, 6, 9, 11, 14, ... never occur (Theorem 2.1 and Corollary 2.5); the coefficient stopping time is fixed on each residue class modulo 2^k (Proposition 1.6); and it never comes after the stopping time (Proposition 1.8). Also the finite-block law for paradoxical sequences (Rozier and Terracol): along a residue class modulo 2^j, a pattern whose growth factor is below 1 returns to its start only on an initial block of the class, set by the gap 2^j - 3^u. Terras's conjecture that the two stopping times agree from 2 on is stated and never claimed.
 
 **Key step:** shape_realized_step: build the starting number one bit at a time; adding 2^n does not change the first n steps (ending_decides) and flips step n (fork_rules), so any next step can be chosen.
 

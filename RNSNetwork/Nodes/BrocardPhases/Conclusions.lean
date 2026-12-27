@@ -34,8 +34,9 @@ Five exact facts and one exact identity.
   leaves 0 or 4 on division by 6; and the slot leaves one more than the
   offset on division by 24.
 * **Collision floor.** If two wheels share a slot above the base prime's
-  square, and the smaller is the smallest prime factor of the slot, then the
-  smaller wheel squared times the larger is below the slot.
+  square, and every prime factor of the remaining factor is at least the first
+  wheel, then the first wheel squared times the second is at most the slot, so
+  below the window's top.
 * **Step C identity.** The number of primes in the window equals the main
   term (the window length, less one, times the product over the primes up to
   the base prime of one minus its reciprocal) minus the phase error: a signed
@@ -170,8 +171,8 @@ def step_c_identity : Prop :=
   ∀ p P : ℕ, p.Prime → p < P → (∀ r : ℕ, r.Prime → r < P → r ≤ p) →
     (window_primes p P : ℚ) = main_term p P - phase_error p P
 
-/-- In plain words: The window between p² and P² holds at least four primes exactly when the phase
-error is at most the main term minus 4.
+/-- In plain words: For a prime p and the next prime P, the window between p² and P² holds at least four
+primes exactly when the phase error is at most the main term minus 4.
 
 **Brocard at one base prime, as one inequality.** Under the same
 conditions, the window holds at least four primes exactly when the phase
@@ -250,8 +251,9 @@ primes plus its 6n−1 primes. -/
 def window_two_columns : Prop :=
   ∀ p P : ℕ, p.Prime → window_primes p P = column_primes p P 1 + column_primes p P 5
 
-/-- In plain words: For primes 5 ≤ p < P, the primes on one track in the window number exactly the
-track's slots times the product of 1 − 1/q over the wheels q from 5 to p, minus the track error.
+/-- In plain words: For a prime p ≥ 5 and P with no prime strictly between them, the primes on one track
+in the window number exactly the track's slots times the product of 1 − 1/q over the wheels q from 5
+to p, minus the track error.
 
 **Track Step C identity.** For a prime `p` from 5 on and `P` above it with
 no prime strictly between, and `r` = 1 or 5, the primes of track `r` in the
@@ -261,8 +263,8 @@ def column_step_c : Prop :=
     (r = 1 ∨ r = 5) →
     (column_primes p P r : ℚ) = column_main p P r - column_error p P r
 
-/-- In plain words: The window holds at least four primes exactly when the two track errors together
-are at most the two track main terms together minus 4.
+/-- In plain words: For a prime p ≥ 5 and the next prime P, the window holds at least four primes
+exactly when the two track errors together are at most the two track main terms together minus 4.
 
 **Brocard at one base prime, by tracks.** Under the same conditions, the
 window holds at least four primes exactly when the two track errors together

@@ -16,8 +16,9 @@ node:
     fixed step-mod-the-wheel per rung, while the rungs climb by a fixed step in size, so one fixed
     backward rotation walks the survivors from largest to smallest. When the step shares no factor
     with the wheel (it is a product of other wheels, so it never does), one full turn lands on every
-    reading exactly once, a single closed cycle, the star polygon on the wheel, whose winding number
-    is the inverse of the stride. The visiting-order sawtooth, distinct from this network's Sawtooth
+    reading exactly once, a single closed cycle (the star polygon on the wheel with the stride as
+    its step); the inverse of the stride is the number of rungs it takes to move the reading
+    forward one notch. The visiting-order sawtooth, distinct from this network's Sawtooth
     node (Legendre's survivor-count-minus-share). Original to this network; the three-gap structure
     of the run lengths is noted as motivation but not formalized here.
   key_step: "traversal_covers_holds: on a prime wheel the positions form a field, so \"start plus spacing times step number\" never repeats itself, and a map from a finite set to itself that never repeats hits everything."
@@ -84,9 +85,9 @@ conclusions:
 - id: traversal_winding
   declaration: RNS.TraversalOrder.traversal_winding
   summary: >-
-    The stride has a multiplicative inverse on the wheel, the number of rungs one notch jumps, the
-    winding number of the star polygon.
-  plain: "On a prime wheel, a spacing that is not a multiple of the wheel can be undone: some number of steps lands exactly one position further on (the winding number of the star polygon)."
+    The stride has a multiplicative inverse on the wheel, the number of rungs it takes to move
+    the reading forward one notch.
+  plain: "On a prime wheel, a spacing that is not a multiple of the wheel can be undone: some number of steps lands exactly one position further on (the number of rungs it takes to move the reading forward one notch)."
   math: |
     For a prime $p$ with $p \nmid s$ there is $y$ with
 

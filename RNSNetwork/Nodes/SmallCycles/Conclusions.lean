@@ -41,9 +41,10 @@ def EllisonWeak : Prop :=
   ∀ x y : Nat, 12 ≤ x → x ≠ 13 → x ≠ 14 → x ≠ 16 → x ≠ 19 → x ≠ 27 →
     3 ^ y < 2 ^ x → 18 ^ x < 10 ^ x * (2 ^ x - 3 ^ y)
 
-/-- In plain words: Assuming a weakened form of Ellison's bound, no positive number comes back to
-itself after m halving-style Collatz steps, for any m from 1 up to the number of binary digits
-of the number (Sterin-Woods Open Problem 3.2).
+/-- In plain words: Assuming a weakened form of Ellison's bound, no positive number comes back to itself
+after m halving-style Collatz steps, for any m from 1 up to the ceiling of log2 of the number (its
+number of binary digits, or one less when the number is a power of 2) (Sterin-Woods Open Problem
+3.2).
 
 **No small positive Collatz cycles** (Stérin–Woods Open Problem 3.2, literal
 reading), conditional on `EllisonWeak`: no `x` returns to itself after `m` one-digit

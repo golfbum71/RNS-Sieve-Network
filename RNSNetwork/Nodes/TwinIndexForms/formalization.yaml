@@ -37,8 +37,8 @@ node:
 conclusions:
   - id: balanced_product
     declaration: RNS.TwinIndexForms.balanced_product
-    summary: "For any cycle length, the product's turn count is x a b + a b1 + b a1 and its remainder a1 b1."
-    plain: "Multiplying two numbers each written as (turns × cycle + remainder) gives turns x a b + a b1 + b a1 and remainder a1 b1, for any cycle length."
+    summary: "For any cycle length, the product's turn count is x a b + a b1 + b a1 and its remainder a1 b1, as an identity before any carrying (the remainders are not bounded)."
+    plain: "Multiplying two numbers each written as (turns × cycle + remainder) gives turns x a b + a b1 + b a1 and remainder a1 b1, for any cycle length, as an identity before the remainder product is carried."
     math: |
       For all integers $x, a, b, a_1, b_1$:
 

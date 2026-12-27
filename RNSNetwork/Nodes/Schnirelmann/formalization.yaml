@@ -19,8 +19,8 @@ node:
     upper bound for the Goldbach pairs of a number, which carries a factor
     for the wheels from 5 up that divide the number. That factor does not pile
     up on average: its square, added over the numbers up to N, is at most a
-    constant times N. So the squares of the Goldbach pair counts up to N total
-    at most a constant times N cubed over the fourth power of log N, while the
+    constant times N. So, from some point on, the squares of the Goldbach pair
+    counts up to N total at most a constant times N cubed over the fourth power of log N, while the
     counts themselves total at least the square of the number of primes up to
     half of N. By the Cauchy-Schwarz inequality and Chebyshev's lower bound
     for the number of primes, a positive share of numbers are sums of two

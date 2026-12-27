@@ -30,8 +30,9 @@ Proof: `RNSSolutions/TwinIndexForms.lean`. Metadata: `formalization.yaml`.
 
 namespace RNS.TwinIndexForms
 
-/-- In plain words: Multiplying two numbers each written as (turns × cycle + remainder) gives turns
-x a b + a b1 + b a1 and remainder a1 b1, for any cycle length.
+/-- In plain words: Multiplying two numbers each written as (turns × cycle + remainder) gives turns x a
+b + a b1 + b a1 and remainder a1 b1, for any cycle length, as an identity before the remainder
+product is carried.
 
 **Balanced product.** For any cycle length `x`, turn counts `a, b` and
 remainders `a₁, b₁`, the product's turn count is `x a b + a b₁ + b a₁` and its

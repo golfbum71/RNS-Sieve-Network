@@ -122,9 +122,9 @@ def good_residues : Prop :=
 <a id="bad_lists_lift"></a>
 ### `bad_lists_lift`
 
-If the speeds' remainders for one cycle have a lonely time, then their remainders for any multiple of that cycle have one too (Trakulthongchai's Lemma 7).
+If the speeds' remainders for one cycle have a lonely time, then their remainders for any multiple of that cycle have one too (the lonely-time half of Trakulthongchai's Lemma 7; lonely here means at least one n-th of a lap from the start, with n chosen freely).
 
-If a list's remainders for a cycle are good, so are its remainders for every multiple of that cycle (Trakulthongchai's Lemma 7).
+If a list's remainders for a cycle are good, so are its remainders for every multiple of that cycle (the lonely-time half of Trakulthongchai's Lemma 7).
 
 **In mathematical notation:**
 
@@ -136,8 +136,9 @@ R \bmod d \text{ good at } d \ \Longrightarrow \ R \bmod d' \text{ good at } d'
 ```
 
 ```lean
-/-- In plain words: If the speeds' remainders for one cycle have a lonely time, then their
-remainders for any multiple of that cycle have one too (Trakulthongchai's Lemma 7).
+/-- In plain words: If the speeds' remainders for one cycle have a lonely time, then their remainders
+for any multiple of that cycle have one too (the lonely-time half of Trakulthongchai's Lemma 7;
+lonely here means at least one n-th of a lap from the start, with n chosen freely).
 
 **Bad lists at a larger cycle lie over bad lists at the smaller.** If the
 remainders of a list for the cycle `d` are good, so are its remainders for any
@@ -187,7 +188,7 @@ def proper_lifts : Prop :=
 
 ## Explanation
 
-A list of speeds is good at a denominator when some time with that denominator is lonely. A good time with one denominator is also good with any multiple of it (stretch the numerator by the same factor), and whether a list is good depends only on the speeds' remainders. So a list whose remainders were good at a smaller cycle never needs checking at a larger cycle built on it (bad_lists_lift); a list whose all-but-one share a factor with the smaller cycle still shares it with the larger one (proper_lifts). This is the same climb as rotating one more wheel into the combined cycle. Trakulthongchai 2026, Definition 6 and Lemma 7: the sieve on the modulus that took the record to nine and ten runners. Uses only the vocabulary of PileUpLock.
+A list of speeds is good at a denominator when some time with that denominator is lonely. A good time with one denominator is also good with any multiple of it (stretch the numerator by the same factor), and whether a list is good depends only on the speeds' remainders. So a list whose remainders were good at a smaller cycle never needs checking at a larger cycle built on it (bad_lists_lift); a number sharing a factor with the smaller cycle shares one with every multiple of it (proper_lifts), the fact behind the lemma's other half. Together these are the lifting facts behind Lemma 7, not the lemma as stated. This is the same climb as rotating one more wheel into the combined cycle. Trakulthongchai 2026, Definition 6 and Lemma 7: the sieve on the modulus that took the record to nine and ten runners. Uses only the vocabulary of PileUpLock.
 
 **Key step:** far_scale_holds: multiplying both the number of parts and the position by the same positive number multiplies every distance by it, so "far" is unchanged; everything else is bookkeeping on top.
 
@@ -195,7 +196,7 @@ A list of speeds is good at a denominator when some time with that denominator i
 
 Published work this node rests on or relates to; each entry says how.
 
-- [T. Trakulthongchai, Nine and ten lonely runners, Electron. J. Combin. 33(2) (2026) P2.46, arXiv 2511.22427](https://arxiv.org/abs/2511.22427) — Definition 6 and Lemma 7, the modulus sieve this node proves
+- [T. Trakulthongchai, Nine and ten lonely runners, Electron. J. Combin. 33(2) (2026) P2.46, arXiv 2511.22427](https://arxiv.org/abs/2511.22427) — Definition 6 and Lemma 7; this node proves the two lifting facts behind Lemma 7 (the lonely-time half, and that a common factor with the cycle survives to its multiples), not the lemma as stated
 
 ## Related nodes
 

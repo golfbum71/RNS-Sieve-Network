@@ -57,9 +57,9 @@ def team_shift : Prop :=
 <a id="team_shift_step"></a>
 ### `team_shift_step`
 
-If the Lonely Runner Conjecture holds for one runner fewer, then any team of nonzero speeds sharing a factor, plus one speed that factor does not divide, has a lonely moment.
+If the Lonely Runner Conjecture holds for one runner fewer, then any team of at least two nonzero speeds, no more than the conjecture covers, sharing a factor, plus one speed that factor does not divide, has a lonely moment.
 
-If the Lonely Runner Conjecture holds for one runner fewer, a team of nonzero speeds sharing a factor, plus a speed that factor does not divide, has a lonely moment.
+If the Lonely Runner Conjecture holds for one runner fewer, a team of at least two nonzero speeds, no more than the conjecture covers, sharing a factor, plus a speed that factor does not divide, has a lonely moment.
 
 **In mathematical notation:**
 
@@ -71,9 +71,9 @@ T \cup \{u\} \text{ has a lonely time}
 ```
 
 ```lean
-/-- In plain words: If the Lonely Runner Conjecture holds for one runner fewer, then any team of
-nonzero speeds sharing a factor, plus one speed that factor does not divide, has a lonely
-moment.
+/-- In plain words: If the Lonely Runner Conjecture holds for one runner fewer, then any team of at
+least two nonzero speeds, no more than the conjecture covers, sharing a factor, plus one speed that
+factor does not divide, has a lonely moment.
 
 **Rosenfeld's reduction.** If the Lonely Runner Conjecture holds for fields
 of up to `c + 1` runners, then a set made of a team of `2` to `c` nonzero speeds

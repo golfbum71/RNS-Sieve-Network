@@ -9,7 +9,7 @@ import Mathlib.NumberTheory.Padics.PadicVal.Basic
 /-!
 # CollatzLaws — exact laws from the Collatz notes, sections 42 to 49
 
-Three exact results from `docs/COLLATZ_NOTES.md`, stated with `CollatzHub`'s
+Exact results from `docs/COLLATZ_NOTES.md`, stated with `CollatzHub`'s
 one-digit step `syr` (halve an even number, send an odd `x` to `(3x + 1)/2`) and its
 odd-step count `tOdd`:
 

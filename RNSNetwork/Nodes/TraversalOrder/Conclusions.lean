@@ -21,8 +21,10 @@ index climbs by one, that reading advances by the fixed amount `step % p`
 from the largest down to the smallest. When `step` shares no factor with the
 rotating wheel (it is a product of other wheels, so it never does), one full
 turn lands on every reading exactly once (`traversal_covers`): the visit is a
-single closed cycle, the star polygon `{p / y}`, whose winding number `y` is
-the inverse of the stride (`traversal_winding`).
+single closed cycle (the star polygon with the stride as its step); the
+inverse of the stride is the number of rungs it takes to move the reading
+forward one notch (`traversal_winding`). `traversal_covers` is stated on wheel
+positions (the remainder of the rung number).
 
 The node named `Sawtooth` in this network is a different object — Legendre's
 survivor-count-minus-share. This is the visiting-order sawtooth. The
@@ -65,13 +67,12 @@ def traversal_covers : Prop :=
   ∀ (p : Nat), p.Prime → ∀ (base step : ZMod p), step ≠ 0 →
     Function.Bijective (fun j : ZMod p => base + step * j)
 
-/-- In plain words: On a prime wheel, a spacing that is not a multiple of the wheel can be undone:
-some number of steps lands exactly one position further on (the winding number of the star
-polygon).
+/-- In plain words: On a prime wheel, a spacing that is not a multiple of the wheel can be undone: some
+number of steps lands exactly one position further on (the number of rungs it takes to move the
+reading forward one notch).
 
-**Winding number.** The stride has a multiplicative inverse on the wheel:
-the number of rungs one notch of the wheel jumps — the winding number `y` of
-the star polygon `{p / y}`. -/
+**Inverse of the stride.** The stride has a multiplicative inverse on the
+wheel: the number of rungs it takes to move the reading forward one notch. -/
 def traversal_winding : Prop :=
   ∀ (p : Nat), p.Prime → ∀ (step : ZMod p), step ≠ 0 →
     ∃ y : ZMod p, step * y = 1

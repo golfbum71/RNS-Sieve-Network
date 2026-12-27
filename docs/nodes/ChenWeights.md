@@ -21,7 +21,7 @@ $`\tau(n)`$ is the number of ways to write $`n = p_1 p_2 p_3`$ with primes $`p_1
 <a id="chen_weight_le"></a>
 ### `chen_weight_le`
 
-For any number below the cube of the cut-off, Chen's weight (1 minus half its small prime factors, minus half its splittings as small prime × two large primes, minus half its squared small prime factors) is at most 1 if the number has at most two prime factors, and at most 0 otherwise.
+For any cut-off and any number from 1 up to just below its cube, Chen's weight (1 minus half its small prime factors, minus half its splittings as small prime × two large primes, minus half its squared small prime factors) is at most 1 if the number has at most two prime factors, and at most 0 otherwise.
 
 Below the cube of the cutoff, one minus half the wheel factors, half the wheel-times-two-large-primes splittings and half the squared wheel factors is at most the indicator of having at most two prime factors.
 
@@ -35,10 +35,10 @@ For $`1 \le n < y^3`$:
 ```
 
 ```lean
-/-- In plain words: For any number below the cube of the cut-off, Chen's weight (1 minus half its
-small prime factors, minus half its splittings as small prime × two large primes, minus half its
-squared small prime factors) is at most 1 if the number has at most two prime factors, and at
-most 0 otherwise.
+/-- In plain words: For any cut-off and any number from 1 up to just below its cube, Chen's weight (1
+minus half its small prime factors, minus half its splittings as small prime × two large primes,
+minus half its squared small prime factors) is at most 1 if the number has at most two prime
+factors, and at most 0 otherwise.
 
 **Chen's weight is at most the indicator of at most two prime factors.**
 For `1 ≤ n < y ^ 3`: one minus half the wheels dividing `n`, minus half the
@@ -80,7 +80,7 @@ Published work this node rests on or relates to; each entry says how.
 
 Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
 
-- [`AlmostPrimeWindow`](AlmostPrimeWindow.md) — survivors that are primes or semiprimes
+- [`AlmostPrimeWindow`](AlmostPrimeWindow.md) — survivors that are primes or semiprimes; the proof re-derives the needed form (at most two prime factors, all at least the cut-off, below its cube) as a private lemma, because window_almost_prime is stated for wheel-free numbers from the cut-off on and the weight works with prime-factor counts directly
 - [`LowerBoundSieve`](LowerBoundSieve.md) — the lower sieve these weights feed
 - [`ParityBarrier`](ParityBarrier.md) — why weights cannot remove the semiprimes
 

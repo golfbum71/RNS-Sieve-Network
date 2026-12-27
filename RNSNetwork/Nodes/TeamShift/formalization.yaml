@@ -51,9 +51,10 @@ conclusions:
   designated: lean-proof
 - id: team_shift_step
   declaration: RNS.TeamShift.team_shift_step
-  summary: If the Lonely Runner Conjecture holds for one runner fewer, a team of nonzero speeds sharing
-    a factor, plus a speed that factor does not divide, has a lonely moment.
-  plain: "If the Lonely Runner Conjecture holds for one runner fewer, then any team of nonzero speeds sharing a factor, plus one speed that factor does not divide, has a lonely moment."
+  summary: If the Lonely Runner Conjecture holds for one runner fewer, a team of at least two nonzero
+    speeds, no more than the conjecture covers, sharing a factor, plus a speed that factor does not
+    divide, has a lonely moment.
+  plain: "If the Lonely Runner Conjecture holds for one runner fewer, then any team of at least two nonzero speeds, no more than the conjecture covers, sharing a factor, plus one speed that factor does not divide, has a lonely moment."
   math: |
     Suppose $\mathrm{LR}(c)$ holds. Let $T$ be a set of nonzero integer speeds, all multiples of $q$, with $2 \le |T| \le c$, and $u \notin T$ with $q \nmid u$. Then
 
