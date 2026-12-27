@@ -156,9 +156,44 @@ def run_periodic : Prop :=
 
 **Proof:** `RNS.CollatzLaws.run_periodic_step` in [`RNSSolutions/CollatzLaws.lean`](../../RNSSolutions/CollatzLaws.lean); joined to its inputs in [`RNSSolutions/Assemble.lean`](../../RNSSolutions/Assemble.lean)
 
+<a id="ternary_zeros_two_pow"></a>
+### `ternary_zeros_two_pow`
+
+For an even number e of at least 2, 2^e + 2 ends in exactly one more zero in base 3 than e − 1 does.
+
+For even e at least 2, the number of base-3 zeros at the end of 2^e + 2 is one more than at the end of e - 1.
+
+**In mathematical notation:**
+
+Write $`\nu_3(x)`$ for the number of times 3 divides $`x`$. For every even $`e \ge 2`$:
+
+
+```math
+\nu_3\!\left(2^e + 2\right) = \nu_3(e - 1) + 1
+```
+
+
+Equivalently $`\nu_3\!\left(\tfrac{2^e + 2}{3}\right) = \nu_3(e - 1)`$, the form of the source.
+
+```lean
+/-- In plain words: For an even number e of at least 2, 2^e + 2 ends in exactly one more zero in
+base 3 than e − 1 does.
+
+**Base-3 zeros of 2^e + 2.** For every even `e ≥ 2`, the number of times 3
+divides `2^e + 2` is one more than the number of times 3 divides `e − 1`.
+(Lemma 1 of the all-even note in KokunoYumeto's collatz-workbench, stated there
+as `ν₃((2^e + 2)/3) = ν₃(e − 1)`.) -/
+def ternary_zeros_two_pow : Prop :=
+  ∀ e : Nat, Even e → 2 ≤ e → multiplicity 3 (2 ^ e + 2) = multiplicity 3 (e - 1) + 1
+```
+
+**Rests on:** no other node (Mathlib and the Vocabulary only)
+
+**Proof:** `RNS.CollatzLaws.ternary_zeros_two_pow_holds` in [`RNSSolutions/CollatzLaws.lean`](../../RNSSolutions/CollatzLaws.lean)
+
 ## Explanation
 
-Exact results from COLLATZ_NOTES sections 42, 44 and 49, with CollatzHub's one-digit step. The same-quotient law: after any number of steps, the number reached divided by 3 to the number of odd steps, rounded down, equals the start divided by 2 to the number of steps, rounded down. Pioneer climbs never share a value: two pioneers whose climbs to their peaks meet are the same number. Powers of 3 repeat modulo powers of 2 (3^(2^(j+1)) leaves remainder 1 on division by 2^(j+3)), so what follows a run is periodic in the run length.
+Exact results from COLLATZ_NOTES sections 42, 44 and 49, with CollatzHub's one-digit step. The same-quotient law: after any number of steps, the number reached divided by 3 to the number of odd steps, rounded down, equals the start divided by 2 to the number of steps, rounded down. Pioneer climbs never share a value: two pioneers whose climbs to their peaks meet are the same number. Powers of 3 repeat modulo powers of 2 (3^(2^(j+1)) leaves remainder 1 on division by 2^(j+3)), so what follows a run is periodic in the run length. The mirror law, powers of 2 against powers of 3: for even e, 2^e + 2 ends in one more base-3 zero than e - 1 does (Lemma 1 of KokunoYumeto's all-even note, added 2026-12-27).
 
 **Key step:** below_window: a start below 2^k ends below 3^(number of odd steps) after k steps; combined with CollatzHub's carry law (the top part of a number just gets multiplied by 3 per odd step), the top part survives as the whole quotient.
 
@@ -167,6 +202,7 @@ Exact results from COLLATZ_NOTES sections 42, 44 and 49, with CollatzHub's one-d
 Published work this node rests on or relates to; each entry says how.
 
 - [Collatz notes, sections 42, 44 and 49 (docs/COLLATZ_NOTES.md)](https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/COLLATZ_NOTES.md) — original to this project; the periodicity of 3 modulo powers of 2 is classical
+- [KokunoYumeto, collatz-workbench: all even interior exponents (note of 16 September 2026), Lemma 1](https://github.com/KokunoYumeto/collatz-workbench/blob/main/collatz_reconstruction/research_program/all_even_join_extension_20260916/note.md) — states and proves ternary_zeros_two_pow (its Lemma 1), which places each of its families of shared-future pairs on its base-3 layer; the Lean proof here uses Mathlib's lifting-the-exponent lemma instead of the note's cubing argument
 
 ## Related nodes
 
@@ -182,6 +218,7 @@ How this node was found and built, including changes of approach that the final 
 - 2026-12-01: CollatzLaws: same-quotient law, pioneer peaks, run periodicity (draft)
 - 2026-12-01: CollatzLaws: same-quotient law, pioneer peaks, run periodicity, built clean (standard axioms); the Collatz map page
 - 2026-12-01: CollatzLaws: build date in local time (Nov 30), section 52 heading to match
+- 2026-12-27: CollatzLaws: base-3 zeros of 2^e + 2 (Lemma 1 of KokunoYumeto's all-even note), built clean (standard axioms)
 
 ## Files
 

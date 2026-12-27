@@ -118,10 +118,10 @@ conclusions:
     imports_status: none
     justifications:
       - id: lean-proof
-        kind: lean-draft
+        kind: lean-noncompliant
         solution: RNSSolutions/CollatzLaws.lean
         declaration: RNS.CollatzLaws.ternary_zeros_two_pow_holds
-        note: "Draft proof, awaiting the GitHub build."
+        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-27). Recorded as noncompliant only because no Comparator receipt exists yet."
     designated: lean-proof
 
 related:
@@ -147,3 +147,5 @@ history:
     note: "CollatzLaws: same-quotient law, pioneer peaks, run periodicity, built clean (standard axioms); the Collatz map page"
   - date: "2026-12-01"
     note: "CollatzLaws: build date in local time (Nov 30), section 52 heading to match"
+  - date: "2026-12-27"
+    note: "CollatzLaws: base-3 zeros of 2^e + 2 (Lemma 1 of KokunoYumeto's all-even note), built clean (standard axioms)"
