@@ -37,7 +37,7 @@ def brun_theorem : Prop := Summable twin_reciprocal
 
 - `twin_reciprocal` (this node) — One over `n` plus one over `n + 2` when `n` and `n + 2` are both prime, and zero otherwise.
 
-**Rests on:** [`BrunAnalytic.twin_prime_count_bound`](BrunAnalytic.md#twin_prime_count_bound)
+**Rests on:** [`PatternReciprocals.summable_of_count_bound_rpow`](PatternReciprocals.md#summable_of_count_bound_rpow), [`BrunAnalytic.twin_prime_count_bound`](BrunAnalytic.md#twin_prime_count_bound)
 
 **Proof:** `RNS.BrunTheorem.brun_theorem_step` in [`RNSSolutions/BrunTheorem.lean`](../../RNSSolutions/BrunTheorem.lean)
 

@@ -24,6 +24,7 @@ conclusions:
   math: |
     $$\sum_{\substack{p,\ p+2 \\ \text{both prime}}} \left(\frac1p + \frac{1}{p+2}\right) < \infty$$
   imports:
+  - PatternReciprocals.v1.summable_of_count_bound_rpow
   - BrunAnalytic.v1.twin_prime_count_bound
   imports_status: identified
   justifications:

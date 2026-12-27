@@ -10,9 +10,6 @@ import Mathlib.Tactic.NormNum
 /-!
 # Proofs for BrunTwinSum
 
-Built clean by `lake build RNSSolutions` on 2026-11-06; `#print axioms` shows only
-the standard three.
-
 Imports claims only. `brun_sum_finite` is a step from
 `BrunTheorem.brun_theorem`, taken as a named hypothesis: the two nodes add
 the same terms (one over `p` plus one over `p + 2` for each twin pair), with
@@ -30,8 +27,10 @@ theorem brun_sum_finite_step (h : RNS.BrunTheorem.brun_theorem) : brun_sum_finit
   have e : twin_reciprocal = RNS.BrunTheorem.twin_reciprocal := by
     funext p
     unfold twin_reciprocal RNS.BrunTheorem.twin_reciprocal
+    -- The only difference is the cast of `p + 2`: `push_cast` moves it, and the two sides are
+    -- then the same term.
     push_cast
-    all_goals rfl
+    rfl
   -- So the claim is Brun's theorem word for word.
   unfold brun_sum_finite
   rw [e]

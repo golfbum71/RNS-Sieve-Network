@@ -14,6 +14,54 @@ $`T`$ is a pattern: any finite set of whole numbers $`t \ge 0`$ (the offsets).
 
 ## Claims
 
+<a id="summable_of_count_bound_rpow"></a>
+### `summable_of_count_bound_rpow`
+
+If, from some point on, the positions up to N with some property number at most a constant times N divided by (log N) to a power above 1, then adding up 1 over each such position gives a finite total.
+
+If, from some start on, the positions with a property up to N number at most a constant times N / (log N)^a for a power a above 1, then the reciprocals of those positions add up to a finite total.
+
+**In mathematical notation:**
+
+Suppose $`\alpha > 1`$ and there are constants $`C`$ and $`N_0`$ with, for all $`N \ge N_0`$,
+
+
+```math
+\#\{\,1 \le n \le N : P(n)\,\} \le \frac{C\,N}{(\log N)^{\alpha}}
+```
+
+
+Then
+
+
+```math
+\sum_{\substack{n \ge 1 \\ P(n)}} \frac1n < \infty
+```
+
+```lean
+/-- In plain words: If, from some point on, the positions up to N with some property number at most
+a constant times N divided by (log N) to a power above 1, then adding up 1 over each such position
+gives a finite total.
+
+**The general fact, for any power above 1.** If, from some start on, the
+positions with `P` up to `N` number at most a constant times `N` over
+(log N)^α with α > 1, then the reciprocals of the positions with `P` add up to
+a finite total. -/
+def summable_of_count_bound_rpow : Prop :=
+  ∀ (P : ℕ → Prop) (α : ℝ), 1 < α → (∃ C N₀ : ℝ, ∀ N : ℕ, N₀ ≤ (N : ℝ) →
+      (position_count P N : ℝ) ≤ C * N / Real.log N ^ α) →
+    Summable (reciprocal_of P)
+```
+
+**Terms used:**
+
+- `position_count` (this node) — The positions from 1 to `N` with the property `P`.
+- `reciprocal_of` (this node) — One over the position when it has the property `P`, and zero otherwise (also zero at position 0).
+
+**Rests on:** no other node (Mathlib and the Vocabulary only)
+
+**Proof:** `RNS.PatternReciprocals.summable_of_count_bound_rpow_holds` in [`RNSSolutions/PatternReciprocals.lean`](../../RNSSolutions/PatternReciprocals.lean)
+
 <a id="summable_of_count_bound"></a>
 ### `summable_of_count_bound`
 
@@ -138,11 +186,11 @@ def pattern_reciprocal_summable : Prop :=
 
 ## Explanation
 
-For every pattern of two or more offsets, the reciprocals of the positions where the position plus every offset is prime add up to a finite total. The pattern 0, 2 gives Brun's theorem in the form that adds 1 over the smaller twin (the larger twin's term is smaller, so Brun's form follows); triples such as 0, 2, 6, quadruples such as 0, 2, 6, 8 and pairs at any gap are covered too. The node first proves a general fact: if the positions with some property, up to any point past a start, number at most a constant times that point over the square of its logarithm, then their reciprocals add up to a finite total (the stretch from one power of 2 to the next adds at most a constant over the square of the exponent). A position fitting a pattern with two different offsets puts a prime pair at the gap between them, so GapPairs gives the count. As proved, differs from the plan: the node rests on GapPairs, not on PatternUpperBound, since the pair bound already has the square of the logarithm that convergence needs; and the pattern need not be admissible (an inadmissible pattern has only finitely many positions, and the statement holds for it too).
+For every pattern of two or more offsets, the reciprocals of the positions where the position plus every offset is prime add up to a finite total. The pattern 0, 2 gives Brun's theorem in the form that adds 1 over the smaller twin (the larger twin's term is smaller, so Brun's form follows); triples such as 0, 2, 6, quadruples such as 0, 2, 6, 8 and pairs at any gap are covered too. The node first proves a general fact: if the positions with some property, up to any point past a start, number at most a constant times that point over a power above 1 of its logarithm, then their reciprocals add up to a finite total (the stretch from one power of 2 to the next adds at most a constant over the exponent to that power); the square is the case the patterns use, and BrunTheorem uses the power 3/2. A position fitting a pattern with two different offsets puts a prime pair at the gap between them, so GapPairs gives the count. As proved, differs from the plan: the node rests on GapPairs, not on PatternUpperBound, since the pair bound already has the square of the logarithm that convergence needs; and the pattern need not be admissible (an inadmissible pattern has only finitely many positions, and the statement holds for it too).
 
 **What it adds:** BrunTheorem covers twins only, from BrunAnalytic's bound with the logarithm to the power 3/2. This node covers every pattern of two or more, and its general fact can be reused for any count bound of the same shape (GermainReciprocals uses it).
 
-**Key step:** block_le_tail: split the positions into stretches from 2^k to 2^(k+1); each adds at most (count up to 2^(k+1)) / 2^k, which the count bound makes at most a constant over (k + 1)², and those add up to a finite total.
+**Key step:** block_le_tail: split the positions into stretches from 2^k to 2^(k+1); each adds at most (count up to 2^(k+1)) / 2^k, which the count bound makes at most a constant over (k + 1) to the power α, and those add up to a finite total since α > 1.
 
 ## Published sources
 
@@ -169,6 +217,7 @@ How this node was found and built, including changes of approach that the final 
 
 ## Used by
 
+- [`BrunTheorem`](BrunTheorem.md)
 - [`PatternReciprocals`](PatternReciprocals.md)
 - [`GermainReciprocals`](GermainReciprocals.md)
 
