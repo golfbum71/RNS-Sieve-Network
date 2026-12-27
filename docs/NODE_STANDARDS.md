@@ -176,8 +176,10 @@ These rules carry those lessons into the network.
   not `gw` and `kw`.
 - Two- and three-letter names are allowed only for bound variables inside a
   proof. A helper `def` or `lemma` name says what it is.
-- Claim names in `Conclusions.lean` are never renamed (other nodes and
-  Assemble refer to them); this rule applies to helpers and to new work.
+- A claim name in `Conclusions.lean` changes only to meet these standards
+  (for example a name that misreads what the claim assumes), never to change
+  what the claim says, and every reference (other nodes, Assemble, the yaml)
+  changes in the same commit, with no alias left behind.
 
 ### 6.4 Main proofs are short and say where they end up
 

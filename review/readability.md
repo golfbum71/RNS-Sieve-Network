@@ -14,8 +14,8 @@ the standard; this angle judges what the lint can only count. Uses
 - **Names** (6.3). Do helper names say what they are? Do related objects have
   related names? A theorem name describes its conclusion; a name must not
   advertise more than the statement (`…_iff` with one direction, `…_eq`
-  proving `≤`). Claim names are never renamed; this applies to helpers and
-  new work only.
+  proving `≤`). A claim name changes only to meet the standards, never to
+  change what the claim says (NODE_STANDARDS 6.3).
 - **Constants** (6.5). Does each chosen constant, cut-off and
   `maxHeartbeats` say which later step needs it?
 - **Routine, Key, Step** (6.6). Are the labels right — nothing marked Routine

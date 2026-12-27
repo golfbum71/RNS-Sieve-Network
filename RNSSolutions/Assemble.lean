@@ -177,8 +177,8 @@ theorem RNS.ColumnStructure.col_minus_composite_has_proper_minus_factor_holds : 
   RNS.ColumnStructure.col_minus_composite_has_proper_minus_factor_step RNS.Wheel6.prime_gt_three_is_candidate_holds
 
 /-- `SingularSeries`, `Admissibility` → `HardyLittlewood`. -/
-theorem RNS.HardyLittlewood.twin_prime_conjecture_implies_infinite_twin_primes_holds : RNS.HardyLittlewood.twin_prime_conjecture_implies_infinite_twin_primes :=
-  RNS.HardyLittlewood.twin_prime_conjecture_implies_infinite_twin_primes_step RNS.SingularSeries.hardy_littlewood_constant_pos_holds RNS.Admissibility.zero_two_admissible_holds
+theorem RNS.HardyLittlewood.infinite_twin_primes_of_hardy_littlewood_conjecture_holds : RNS.HardyLittlewood.infinite_twin_primes_of_hardy_littlewood_conjecture :=
+  RNS.HardyLittlewood.infinite_twin_primes_of_hardy_littlewood_conjecture_step RNS.SingularSeries.hardy_littlewood_constant_pos_holds RNS.Admissibility.zero_two_admissible_holds
 
 /-- `Wheel6` → `SophieGermainWheel`. -/
 theorem RNS.SophieGermainWheel.sophie_germain_mod_six_holds : RNS.SophieGermainWheel.sophie_germain_mod_six :=
@@ -224,7 +224,7 @@ theorem RNS.GapTracks.prime_gap_same_track_of_six_dvd_holds : RNS.GapTracks.prim
 #print axioms RNS.ShieldCertificates.backward_ap_prime_run_forces_divisibility_holds
 #print axioms RNS.ColumnStructure.col_minus_has_minus_prime_factor_holds
 #print axioms RNS.ColumnStructure.col_minus_composite_has_proper_minus_factor_holds
-#print axioms RNS.HardyLittlewood.twin_prime_conjecture_implies_infinite_twin_primes_holds
+#print axioms RNS.HardyLittlewood.infinite_twin_primes_of_hardy_littlewood_conjecture_holds
 #print axioms RNS.SophieGermainWheel.sophie_germain_mod_six_holds
 #print axioms RNS.SophieGermainWheel.sophie_germain_last_digit_holds
 #print axioms RNS.GapTracks.twin_prime_mod_six_holds

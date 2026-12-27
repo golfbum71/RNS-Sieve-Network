@@ -22,8 +22,8 @@ The Lean statement is written for every pattern, as Hardy and Littlewood's formu
 
 ## Claims
 
-<a id="twin_prime_conjecture_implies_infinite_twin_primes"></a>
-### `twin_prime_conjecture_implies_infinite_twin_primes`
+<a id="infinite_twin_primes_of_hardy_littlewood_conjecture"></a>
+### `infinite_twin_primes_of_hardy_littlewood_conjecture`
 
 If the Hardy-Littlewood prediction for twin primes is true, there are infinitely many twin primes.
 
@@ -41,12 +41,8 @@ many twin primes.
 
 **The conjecture would give infinitely many twin primes.** If the
 Hardy–Littlewood conjecture holds for the twin pattern {0, 2}, then there are
-infinitely many primes whose successor-but-one is also prime.
-
-About the name: here "twin prime conjecture" means the Hardy–Littlewood count for the twin pattern
-{0, 2}, the strong form that predicts how many twin primes there are, not the bare statement that
-there are infinitely many. -/
-def twin_prime_conjecture_implies_infinite_twin_primes : Prop :=
+infinitely many primes whose successor-but-one is also prime. -/
+def infinite_twin_primes_of_hardy_littlewood_conjecture : Prop :=
   hardy_littlewood_conjecture ({0, 2} : Finset Nat) →
     {n : ℕ | n.Prime ∧ (n + 2).Prime}.Infinite
 ```
@@ -59,13 +55,13 @@ def twin_prime_conjecture_implies_infinite_twin_primes : Prop :=
 
 **Open conjectures in its hypotheses (assumed, never claimed):** `hardy_littlewood_conjecture`
 
-**Proof:** `RNS.HardyLittlewood.twin_prime_conjecture_implies_infinite_twin_primes_step` in [`RNSSolutions/HardyLittlewood.lean`](../../RNSSolutions/HardyLittlewood.lean); joined to its inputs in [`RNSSolutions/Assemble.lean`](../../RNSSolutions/Assemble.lean)
+**Proof:** `RNS.HardyLittlewood.infinite_twin_primes_of_hardy_littlewood_conjecture_step` in [`RNSSolutions/HardyLittlewood.lean`](../../RNSSolutions/HardyLittlewood.lean); joined to its inputs in [`RNSSolutions/Assemble.lean`](../../RNSSolutions/Assemble.lean)
 
 ## Explanation
 
 The prime-pattern count is stated to grow like the constant times the number divided by its logarithm raised to the number of offsets. Proved: if that holds for the twin pattern, there are infinitely many twin primes.
 
-**Key step:** main_term_tendsto_atTop: the predicted count, a positive constant times N over (log N) squared, grows without bound; a count that matches it cannot stay below a fixed finite number.
+**Key step:** main_term_tendsto_atTop: the predicted count, a positive constant times N over (log N)^k with k the number of offsets (squared for the twin pattern), grows without bound; a count that matches it cannot stay below a fixed finite number.
 
 ## Published sources
 

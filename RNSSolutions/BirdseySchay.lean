@@ -512,7 +512,7 @@ theorem birdsey_schay_implies_twin_asymptotic_step
 count gives infinitely many twin primes. -/
 theorem birdsey_schay_implies_infinite_twin_primes_step
     (h_hl : birdsey_schay_implies_twin_asymptotic)
-    (h_inf : RNS.HardyLittlewood.twin_prime_conjecture_implies_infinite_twin_primes) :
+    (h_inf : RNS.HardyLittlewood.infinite_twin_primes_of_hardy_littlewood_conjecture) :
     birdsey_schay_implies_infinite_twin_primes :=
   fun hBS => h_inf (h_hl hBS)
 
