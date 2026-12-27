@@ -37,7 +37,6 @@ import RNSNetwork.Nodes.MenonIdentity.Conclusions
 import RNSNetwork.Nodes.GallagherAverage.Conclusions
 import RNSNetwork.Nodes.PrimeGapsBridge.Conclusions
 import RNSNetwork.Nodes.RamanujanSums.Conclusions
-import RNSNetwork.Nodes.BrunTwinSum.Conclusions
 import RNSNetwork.Nodes.GapMoments.Conclusions
 import RNSNetwork.Nodes.SophieGermainPowers.Conclusions
 import RNSNetwork.Nodes.SophieGermainTheorem.Conclusions
@@ -58,8 +57,6 @@ import RNSNetwork.Nodes.BrunTwinCount.Conclusions
 import RNSNetwork.Nodes.BrunTruncation.Conclusions
 import RNSNetwork.Nodes.BrunTwinBound.Conclusions
 import RNSNetwork.Nodes.MertensSecond.Conclusions
-import RNSNetwork.Nodes.BrunAnalytic.Conclusions
-import RNSNetwork.Nodes.BrunTheorem.Conclusions
 import RNSNetwork.Nodes.BuchstabIdentity.Conclusions
 import RNSNetwork.Nodes.ChenWeights.Conclusions
 import RNSNetwork.Nodes.SmoothNumbers.Conclusions
