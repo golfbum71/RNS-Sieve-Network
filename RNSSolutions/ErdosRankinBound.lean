@@ -56,6 +56,11 @@ open RNS.PrimeNumberTheorem RNS.MertensTauCeti RNS.MertensSecond
 
 /-! ### Prime counts -/
 
+/-- **Routine.** Membership in `primes_in` (as in `RNSSolutions/ErdosRankin.lean`). -/
+theorem mem_primes_in {lo hi p : ℕ} : p ∈ primes_in lo hi ↔ lo < p ∧ p ≤ hi ∧ p.Prime := by
+  unfold primes_in
+  rw [Finset.mem_filter, Finset.mem_Ioc, and_assoc]
+
 /-- **Routine.** The primes above `lo` up to `hi` are `π(hi) − π(lo)` in number. -/
 theorem primes_in_card {lo hi : ℕ} (h : lo ≤ hi) :
     ((primes_in lo hi).card : ℝ) = (Nat.primeCounting hi : ℝ) - Nat.primeCounting lo := by
