@@ -531,7 +531,7 @@ the wheel divides the frequency, minus 1 if not.
 
 ### 52. `BrunTwinSum` — the twin primes' reciprocals add up to a finite total
 - Prior work: Brun (1919). Its sieve heart is the twin share of `ShareBounds`.
-- Lean: `twin_reciprocal`, `brun_sum_finite` (cited, not proved; a proof would
+- Lean: `brun_sum_finite` (over `BrunTheorem.twin_reciprocal`; cited, not proved; a proof would
   use Mathlib's Selberg sieve and a Mertens-type estimate)
 - Status: Cited (2026-11-05).
 - Update 2026-11-06: now proved in this network, by Brun's own route, as a
