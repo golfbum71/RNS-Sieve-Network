@@ -4,12 +4,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Geoffrey Fischer
 -/
 import RNSNetwork.Nodes.PolynomialPatterns.Conclusions
+import RNSSolutions.Shared.GrowthFacts
 import Mathlib
 
 /-!
 # Proofs for PolynomialPatterns
 
-Imports claims only, never other nodes' proofs. Rests on no other node.
+Imports claims, and the shared routine facts in `RNSSolutions.Shared.GrowthFacts`; never another node's proofs. Rests on no other node.
 
 Idea. The finite check: carry a polynomial to the remainders on division by
 the wheel. Because no prime divides all its coefficients, it does not become
@@ -149,33 +150,6 @@ theorem sq_add_one_admissible_holds : sq_add_one_admissible := by
     calc (poly_blocked {X ^ 2 + 1} 2).card ≤ ({1} : Finset ℕ).card := Finset.card_le_card hsub
       _ < 2 := by decide
 
-/-- **Routine.** N over log N grows without bound. -/
-private theorem tendsto_natCast_div_log_atTop :
-    Tendsto (fun N : ℕ => (N : ℝ) / Real.log N) atTop atTop := by
-  -- First for real numbers:
-  have hreal : Tendsto (fun x : ℝ => x / Real.log x) atTop atTop := by
-    -- log x / x tends to 0,
-    have hz : Tendsto (fun x : ℝ => Real.log x / x) atTop (𝓝 0) := by
-      have h := Real.tendsto_pow_log_div_mul_add_atTop 1 0 1 one_ne_zero
-      simpa using h
-    -- and is positive from 1 on,
-    have hpos : ∀ᶠ x : ℝ in atTop, Real.log x / x ∈ Set.Ioi (0 : ℝ) := by
-      filter_upwards [eventually_gt_atTop (1 : ℝ)] with x hx
-      have hlog : 0 < Real.log x := Real.log_pos hx
-      have hxpos : 0 < x := lt_trans one_pos hx
-      exact Set.mem_Ioi.mpr (by positivity)
-    -- so it tends to 0 from above,
-    have hnW : Tendsto (fun x : ℝ => Real.log x / x) atTop (nhdsWithin 0 (Set.Ioi 0)) :=
-      tendsto_nhdsWithin_iff.mpr ⟨hz, hpos⟩
-    -- and its reciprocal x / log x tends to infinity.
-    have hinv := tendsto_inv_nhdsGT_zero.comp hnW
-    have heq : ((fun y : ℝ => y⁻¹) ∘ fun x : ℝ => Real.log x / x) = fun x : ℝ => x / Real.log x := by
-      funext x
-      rw [Function.comp_apply, inv_div]
-    rwa [heq] at hinv
-  -- Restrict to whole numbers.
-  exact hreal.comp tendsto_natCast_atTop_atTop
-
 /-- The claim `landau_of_bateman_horn`. -/
 theorem landau_of_bateman_horn_holds : landau_of_bateman_horn := by
   -- Take the positive constant C and the Bateman-Horn prediction.
@@ -184,28 +158,15 @@ theorem landau_of_bateman_horn_holds : landau_of_bateman_horn := by
   have hequiv := hBH C hlim
   -- That main term grows without bound,
   have hmain : Tendsto (fun x : ℕ => C / 2 * (x : ℝ) / Real.log x) atTop atTop := by
-    have h := tendsto_natCast_div_log_atTop.const_mul_atTop (show (0 : ℝ) < C / 2 by positivity)
-    simpa only [mul_div_assoc] using h
+    have h := (RNS.GrowthFacts.tendsto_natCast_div_log_pow_atTop 1).const_mul_atTop
+      (show (0 : ℝ) < C / 2 by positivity)
+    simpa only [pow_one, mul_div_assoc] using h
   -- so the count does too.
   have hcount : Tendsto (fun x : ℕ => (sq_add_one_count x : ℝ)) atTop atTop :=
     hequiv.symm.tendsto_atTop hmain
-  -- Suppose only finitely many such primes existed.
-  by_contra hfin
-  rw [Set.not_infinite] at hfin
-  -- The count eventually passes (their number) + 1.
-  obtain ⟨B, hB⟩ := eventually_atTop.mp
-    (tendsto_atTop.mp hcount ((hfin.toFinset.card : ℝ) + 1))
-  have h1 := hB B le_rfl
-  -- But the count can never exceed their number.
-  have hbound : sq_add_one_count B ≤ hfin.toFinset.card := by
-    unfold sq_add_one_count
-    apply Finset.card_le_card
-    intro n hn
-    rw [Finset.mem_filter] at hn
-    exact hfin.mem_toFinset.mpr hn.2
-  have h2 : (sq_add_one_count B : ℝ) ≤ (hfin.toFinset.card : ℝ) := by exact_mod_cast hbound
-  -- Contradiction.
-  linarith
+  -- A count of the primes n² + 1 that grows without bound makes them infinitely many.
+  exact RNS.GrowthFacts.infinite_of_tendsto_count sq_add_one_count
+    (fun _ => ⟨_, rfl, fun _ hn => (Finset.mem_filter.mp hn).2⟩) hcount
 
 #print axioms RNS.PolynomialPatterns.poly_admissible_iff_holds
 #print axioms RNS.PolynomialPatterns.sq_add_one_admissible_holds

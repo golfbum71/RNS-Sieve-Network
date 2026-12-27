@@ -32,7 +32,12 @@ namespace RNS.HardyLittlewood
 
 /-- **The Hardy–Littlewood conjecture** for an offset pattern (open, never
 claimed): the actual count of prime patterns below the bound is
-asymptotically equivalent to the predicted main term. -/
+asymptotically equivalent to the predicted main term.
+
+It is meant only for admissible patterns. The definition is written for every
+pattern, and it is false for the others: for {0, 2, 4} the predicted term is 0
+(the wheel 3 has no free position), while the count is 1 from N = 4 on (the
+start 3). -/
 def hardy_littlewood_conjecture (T : Finset Nat) : Prop :=
   Asymptotics.IsEquivalent Filter.atTop
     (fun N => (actual_tuple_count T N : Real))
@@ -47,7 +52,7 @@ infinitely many primes whose successor-but-one is also prime.
 
 About the name: here "twin prime conjecture" means the Hardy–Littlewood count for the twin pattern
 {0, 2}, the strong form that predicts how many twin primes there are, not the bare statement that
-there are infinitely many. The name is kept because other files refer to it. -/
+there are infinitely many. -/
 def twin_prime_conjecture_implies_infinite_twin_primes : Prop :=
   hardy_littlewood_conjecture ({0, 2} : Finset Nat) →
     {n : ℕ | n.Prime ∧ (n + 2).Prime}.Infinite

@@ -16,6 +16,11 @@ below is met by filling in the metadata, never by editing a generated page.
 - Do not re-prove another node's result inside a proof file to avoid the
   arrow. If a node re-derives something another node already proves, either
   switch to importing it or say in the node's notes why it stands alone.
+- Routine facts that several proofs need and that are not anyone's result
+  (growth of N over a power of log N, a count growing without bound making a
+  set infinite) live once in `RNSSolutions/Shared/` and are imported from
+  there. That folder holds no claims and draws no arrows; a proof file may
+  import it, and no other proof file.
 - A node that is related to another in content (same objects, a sharper or
   more special statement, the other side of the same definition) but does not
   take its result as a hypothesis lists it under `related:` in its

@@ -16,9 +16,9 @@
 ```
 
 
-The Lean statement is written for every pattern, as Hardy and Littlewood's formula is; only admissible patterns are meant. For an inadmissible pattern such as $`\{0, 2, 4\}`$ the prediction is $`0`$ while the count stays at $`1`$, so the statement is false there.
-
 where $`\mathfrak{S}(T)`$ is the product of the wheel correction factors of `SingularSeries`, and $`\sim`$ means the ratio tends to $`1`$.
+
+The Lean statement is written for every pattern, as Hardy and Littlewood's formula is; only admissible patterns are meant. For an inadmissible pattern such as $`\{0, 2, 4\}`$ the prediction is $`0`$ while the count stays at $`1`$, so the statement is false there.
 
 ## Claims
 
@@ -45,7 +45,7 @@ infinitely many primes whose successor-but-one is also prime.
 
 About the name: here "twin prime conjecture" means the Hardy–Littlewood count for the twin pattern
 {0, 2}, the strong form that predicts how many twin primes there are, not the bare statement that
-there are infinitely many. The name is kept because other files refer to it. -/
+there are infinitely many. -/
 def twin_prime_conjecture_implies_infinite_twin_primes : Prop :=
   hardy_littlewood_conjecture ({0, 2} : Finset Nat) →
     {n : ℕ | n.Prime ∧ (n + 2).Prime}.Infinite

@@ -262,7 +262,8 @@ def lint_node(name, data, ctx, rep):
     if os.path.exists(sol_path):
         sol = read(sol_path)
         for m in re.finditer(r"^import RNSSolutions\.(\S+)", sol, re.M):
-            if not m.group(1).startswith(name + "."):
+            # Shared routine facts (RNSSolutions/Shared) are not a node's proof and may be imported.
+            if not m.group(1).startswith(name + ".") and not m.group(1).startswith("Shared."):
                 rep.add(name, "error", f"proof file imports another node's proof RNSSolutions.{m.group(1)} (NODE_STANDARDS 1)")
         for m in re.finditer(r"^import RNSNetwork\.Nodes\.(\w+)\.Conclusions", sol, re.M):
             other = m.group(1)
