@@ -53,6 +53,9 @@ import RNSSolutions.BrunTwinCount
 import RNSSolutions.BrunTruncation
 import RNSSolutions.BrunTwinBound
 import RNSSolutions.MertensSecond
+import RNSSolutions.BrunAnalytic
+import RNSSolutions.BrunTheorem
+import RNSSolutions.BrunTwinSum
 import RNSSolutions.BuchstabIdentity
 import RNSSolutions.ChenWeights
 import RNSSolutions.SmoothNumbers
