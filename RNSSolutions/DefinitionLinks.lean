@@ -226,7 +226,7 @@ theorem lonely_runner_upto_one : RNS.PileUpLock.lonely_runner_upto 1 := by
       rw [mul_one]
       rcases lt_or_gt_of_ne hv with hneg | hposu
       · rw [abs_of_neg hneg]
-        rw [← Int.add_emod_self (a := u) (b := 2 * -u)]
+        rw [← Int.add_mul_emod_self_left u (2 * -u) 1]
         rw [Int.emod_eq_of_lt (by linarith) (by linarith)]
         ring
       · rw [abs_of_pos hposu]
