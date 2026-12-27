@@ -149,7 +149,6 @@ theorem block_le_tail (P : ℕ → Prop) (α C N₀ : ℝ)
     push_cast
     rw [pow_succ]
     field_simp
-    ring
   linarith
 
 /-- The claim `summable_of_count_bound_rpow`: the general fact for any power `α` above 1. -/
@@ -198,12 +197,14 @@ theorem summable_of_count_bound_rpow_holds : summable_of_count_bound_rpow := by
   have hg0 : ∀ k, 0 ≤ g k := by
     intro k
     rw [hgdef]
+    dsimp only
     have h1 : (0 : ℝ) ≤ if k < k₀ then (2 : ℝ) else 0 := by split_ifs <;> norm_num
     exact add_nonneg h1 (hpow0 k)
   -- Each stretch is at most the matching term of g:
   have hblock : ∀ k, block P k ≤ g k := by
     intro k
     rw [hgdef]
+    dsimp only
     by_cases hk : k < k₀
     · -- an early stretch is at most 2;
       rw [ite_eq_left hk]
