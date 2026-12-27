@@ -234,6 +234,12 @@ These rules carry those lessons into the network.
   ends of a range), a case where two plausible definitions disagree, and a
   case that ties the definition to a known value (the twin pattern's factor 2
   at the wheel of size 2).
+- When the same object is defined twice (once in the network's words and once
+  copied word for word from Tau Ceti, PNT+ or Mathlib, or once in the
+  Vocabulary and once inside a node), `RNSSolutions/DefinitionLinks.lean`
+  proves the two agree, says where they part if they do, and is the place to
+  add the next such link. A new node that brings in a second spelling of an
+  existing object adds its link there in the same change.
 - A check that needs a node's result takes it as a named hypothesis, as the
   proof files do; the checks file imports claims only. It is not a node and
   draws no arrows.
