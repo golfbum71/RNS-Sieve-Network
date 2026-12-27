@@ -14,7 +14,8 @@ import wheel
 KIND = {
     "verified": "Proved in Lean",
     "conditional_built": "Proved in Lean, assuming an open conjecture",
-    "cited_built": "Cited from a published paper",
+    "cited_built": "Proved in a published paper, not yet formalized",
+    "cited_rest": "Proved in Lean from published results not yet formalized",
     "draft": "Proof drafted, not yet built",
     "planned": "Planned: proved in a source file",
     "conditional": "Planned: will assume an open conjecture",
@@ -51,6 +52,7 @@ h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: v
 .k-verified circle { fill: var(--verified-f); stroke: var(--verified-s); }
 .k-conditional_built circle { fill: var(--verified-f); stroke: var(--amber-s); stroke-width: 3; }
 .k-cited_built circle { fill: var(--cited-f); stroke: var(--cited-s); }
+.k-cited_rest circle { fill: var(--verified-f); stroke: var(--cited-s); stroke-width: 3; }
 .k-draft circle { fill: var(--hollow); stroke: var(--verified-s); stroke-dasharray: 2 2; }
 .k-planned circle { fill: var(--hollow); stroke: var(--verified-s); stroke-dasharray: 3 2; }
 .k-conditional circle { fill: var(--hollow); stroke: var(--amber-s); stroke-dasharray: 3 2; }

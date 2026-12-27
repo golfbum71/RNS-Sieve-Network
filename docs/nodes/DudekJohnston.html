@@ -57,6 +57,7 @@ h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: v
 .k-verified circle { fill: var(--verified-f); stroke: var(--verified-s); }
 .k-conditional_built circle { fill: var(--verified-f); stroke: var(--amber-s); stroke-width: 3; }
 .k-cited_built circle { fill: var(--cited-f); stroke: var(--cited-s); }
+.k-cited_rest circle { fill: var(--verified-f); stroke: var(--cited-s); stroke-width: 3; }
 .k-draft circle { fill: var(--hollow); stroke: var(--verified-s); stroke-dasharray: 2 2; }
 .k-planned circle { fill: var(--hollow); stroke: var(--verified-s); stroke-dasharray: 3 2; }
 .k-conditional circle { fill: var(--hollow); stroke: var(--amber-s); stroke-dasharray: 3 2; }
@@ -95,7 +96,7 @@ ul { padding-left: 20px; } li { margin: 5px 0; }
   <a href="https://github.com/golfbum71/RNS-Sieve-Network">Repository</a>
 </header>
 <main>
-<h1>DudekJohnston</h1><div class="title">a near-prime between every pair of squares</div><span class="chip k-cited_built"><svg width="14" height="14"><circle cx="7" cy="7" r="5"/></svg>Cited from a published paper</span><span class="chip">ring 1</span><span class="chip">Gaps between survivors and between primes</span><p><a href="#explanation">Explanation ↓</a></p><h2>Notation</h2><div class="math"><p>$\Omega(a)$ is the number of prime factors of $a$, counted with repeats.</p></div><h2>Claims (1)</h2><div class="claim" id="dudek_johnston_statement"><div class="cid">dudek_johnston_statement</div><div class="cst">cited</div><p>Between any two consecutive squares there is a number with at most four prime factors (cited).</p><div>Between every two consecutive squares lies a number with at most four prime factors (cited).</div><div class="math formula"><p>For every $n \ge 1$ there is a number $a$ with</p><p>$$n^2 &lt; a &lt; (n+1)^2 \ \text{ and } \ \Omega(a) \le 4$$</p></div><pre><code>/-- In plain words: Between any two consecutive squares there is a number with at most four prime
+<h1>DudekJohnston</h1><div class="title">a near-prime between every pair of squares</div><span class="chip k-cited_built"><svg width="14" height="14"><circle cx="7" cy="7" r="5"/></svg>Proved in a published paper, not yet formalized</span><span class="chip">ring 1</span><span class="chip">Gaps between survivors and between primes</span><p><a href="#explanation">Explanation ↓</a></p><h2>Notation</h2><div class="math"><p>$\Omega(a)$ is the number of prime factors of $a$, counted with repeats.</p></div><h2>Claims (1)</h2><div class="claim" id="dudek_johnston_statement"><div class="cid">dudek_johnston_statement</div><div class="cst">cited</div><p>Between any two consecutive squares there is a number with at most four prime factors (cited).</p><div>Between every two consecutive squares lies a number with at most four prime factors (cited).</div><div class="math formula"><p>For every $n \ge 1$ there is a number $a$ with</p><p>$$n^2 &lt; a &lt; (n+1)^2 \ \text{ and } \ \Omega(a) \le 4$$</p></div><pre><code>/-- In plain words: Between any two consecutive squares there is a number with at most four prime
 factors (cited).
 
 **Dudek–Johnston, Theorem 1.2** (cited): for every n from 1 on, some number

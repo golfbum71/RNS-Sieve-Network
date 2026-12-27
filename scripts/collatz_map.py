@@ -128,6 +128,7 @@ CSS = """
 .nodechip svg circle { stroke-width: 2; }
 .k-verified svg circle { fill: var(--verified-f); stroke: var(--verified-s); }
 .k-conditional_built svg circle { fill: var(--verified-f); stroke: var(--amber-s); stroke-width: 3; }
+.k-cited_rest svg circle { fill: var(--verified-f); stroke: var(--cited-s); stroke-width: 3; }
 .k-draft svg circle { fill: var(--hollow); stroke: var(--verified-s); stroke-dasharray: 2 2; }
 .theme { border-top: 1px solid var(--line2); padding-top: 6px; margin-top: 22px; scroll-margin-top: 70px; }
 .theme h3 { margin: 6px 0 4px; font-size: 18px; }

@@ -56,6 +56,9 @@ def load_nodes():
             # Open statements written out in Conclusions.lean but never claimed:
             # [{id, summary}] (optional).
             "open_statements": data.get("open_statements") or [],
+            # Published theorems a claim assumes that are proved but not yet
+            # formalized: [{id, summary, math, source: {title, authors, url, locator}}].
+            "cited_statements": data.get("cited_statements") or [],
             # Family diagram on GRAPH.md (optional; otherwise GROUPS below).
             "group": meta.get("group"),
             # Readability (NODE_STANDARDS section 6): the step the argument turns
@@ -67,7 +70,41 @@ def load_nodes():
         }
         node["statements"] = read_statements(name) if node["built"] else {}
         nodes[name] = node
+    mark_cited_reliance(nodes)
     return nodes
+
+
+def mark_cited_reliance(nodes):
+    """Record on every claim the published-but-unformalized results it rests on.
+
+    A claim rests on such a result when it lists a cited input, or imports a claim
+    that is itself cited from a paper, or imports a claim that (in turn) rests on
+    one. The result goes in c["_cited_via"] as a sorted list of names."""
+    memo = {}
+
+    def via(node, cid, seen=()):
+        key = (node, cid)
+        if key in memo:
+            return memo[key]
+        if key in seen or node not in nodes:
+            return set()
+        c = next((x for x in nodes[node]["conclusions"] if x.get("id") == cid), None)
+        if c is None:
+            return set()
+        out = set()
+        if is_cited(c) and seen:
+            out.add(f"{node}.{cid}")
+        for ci in c.get("cited_inputs") or []:
+            out.add(f"{node}.{ci}")
+        for ref in c.get("imports") or []:
+            src, claim = node_of(ref)
+            out |= via(src, claim, seen + (key,))
+        memo[key] = out
+        return out
+
+    for n in nodes.values():
+        for c in n["conclusions"]:
+            c["_cited_via"] = sorted(via(n["name"], c["id"]) - {f'{n["name"]}.{c["id"]}'})
 
 
 def read_statements(name):
@@ -346,11 +383,12 @@ def claim_kind(c):
     return ("cited_built" if is_cited(c) else
             "draft" if is_draft(c) else
             "external" if is_external(c) else
-            "conditional_built" if c.get("open_inputs") else "verified")
+            "conditional_built" if c.get("open_inputs") else
+            "cited_rest" if c.get("_cited_via") else "verified")
 
 
 def node_kind(n):
-    """One of: verified, conditional_built, cited_built, planned, conditional, cited, new, external."""
+    """One of: verified, conditional_built, cited_built, cited_rest, planned, conditional, cited, new, external."""
     if n["built"]:
         if any(is_draft(c) for c in n["conclusions"]):
             return "draft"
@@ -360,6 +398,8 @@ def node_kind(n):
             return "cited_built"
         if opens_of(n):
             return "conditional_built"
+        if any(c.get("_cited_via") for c in n["conclusions"]):
+            return "cited_rest"
         return "verified"
     return {"Conditional": "conditional", "Cited": "cited", "New": "new",
             "External": "external"}.get(n["planned"].get("source_status"), "planned")
@@ -368,7 +408,8 @@ def node_kind(n):
 STATUS_WORDS = {
     "verified": "proved in Lean",
     "conditional_built": "proved in Lean; rests on open conjectures as hypotheses",
-    "cited_built": "cited from a published paper; not proved in Lean",
+    "cited_built": "proved in a published paper; not yet formalized in Lean",
+    "cited_rest": "proved in Lean from published results not yet formalized",
     "draft": "proof drafted, not yet built",
     "planned": "planned: proved in source file",
     "conditional": "planned: conditional",
@@ -392,6 +433,8 @@ def claim_word(c):
             ", assuming open conjecture(s)" if c.get("open_inputs") else "")
     if c.get("open_inputs"):
         return "proved in Lean, assuming open conjecture(s)"
+    if c.get("_cited_via"):
+        return "proved in Lean from published result(s) not yet formalized"
     return "proved in Lean"
 
 
@@ -406,6 +449,7 @@ def label(text):
 CLASSDEFS = """  classDef verified fill:#dafbe1,stroke:#1a7f37,color:#1f2328;
   classDef conditional_built fill:#dafbe1,stroke:#9a6700,color:#1f2328,stroke-width:2px;
   classDef cited_built fill:#ddf4ff,stroke:#0969da,color:#1f2328;
+  classDef cited_rest fill:#dafbe1,stroke:#0969da,color:#1f2328,stroke-width:2px;
   classDef planned fill:#ffffff,stroke:#1a7f37,color:#57606a,stroke-dasharray: 5 4;
   classDef conditional fill:#ffffff,stroke:#9a6700,color:#57606a,stroke-dasharray: 5 4;
   classDef cited fill:#ffffff,stroke:#0969da,color:#57606a,stroke-dasharray: 5 4;
@@ -414,7 +458,7 @@ CLASSDEFS = """  classDef verified fill:#dafbe1,stroke:#1a7f37,color:#1f2328;
   classDef external fill:#fbefff,stroke:#8250df,color:#1f2328;
   classDef openconj fill:#fff8c5,stroke:#9a6700,color:#1f2328;"""
 
-KINDS = ["verified", "conditional_built", "cited_built", "draft", "planned", "conditional", "cited", "new",
+KINDS = ["verified", "conditional_built", "cited_built", "cited_rest", "draft", "planned", "conditional", "cited", "new",
          "external"]
 
 
@@ -819,6 +863,27 @@ def related_section(n, nodes):
     return md + "\n"
 
 
+def cited_statements_section(n):
+    """Published theorems the node assumes, proved in the literature but not yet in Lean."""
+    if not n["cited_statements"]:
+        return ""
+    md = ("## Proved, not formalized (published theorems taken as hypotheses)\n\n"
+          "Written out in `Conclusions.lean` and assumed by the claims above. Each is a "
+          "proved, published theorem whose proof is not yet in Lean; the source says where.\n\n")
+    for o in n["cited_statements"]:
+        src = o.get("source") or {}
+        md += (f'<a id="{o["id"].lower()}"></a>\n### `{o["id"]}` (proved in the literature, not formalized)\n\n'
+               f'{" ".join(str(o.get("summary", "")).split())}\n\n')
+        if o.get("math"):
+            md += "**In mathematical notation:**\n\n" + math_md(o["math"])
+        if src:
+            md += f"**Source:** {source_link(src)}" + (f", {src['locator']}" if src.get("locator") else "") + "\n\n"
+        stmt = n["statements"].get(o["id"])
+        if stmt:
+            md += "```lean\n" + stmt.strip() + "\n```\n\n"
+    return md
+
+
 def open_statements_section(n):
     """Open statements the node writes out exactly but never claims."""
     if not n["open_statements"]:
@@ -905,6 +970,12 @@ def write_node_page(n, nodes, edges):
             if c.get("open_inputs"):
                 md += ("**Open conjectures in its hypotheses (assumed, never claimed):** "
                        + ", ".join(f"`{o}`" for o in c["open_inputs"]) + "\n\n")
+            if c.get("cited_inputs"):
+                md += ("**Published theorems in its hypotheses (proved, not yet formalized):** "
+                       + ", ".join(f"[`{o}`](#{o.lower()})" for o in c["cited_inputs"]) + "\n\n")
+            if c.get("_cited_via"):
+                md += ("**Rests on proved but unformalized results:** "
+                       + ", ".join(f"`{v}`" for v in c["_cited_via"]) + "\n\n")
             j = designated(c)
             if j.get("kind") == "literature":
                 md += (f"**Justification:** cited — {j.get('source', '')}, "
@@ -921,6 +992,7 @@ def write_node_page(n, nodes, edges):
                            "[`RNSSolutions/Assemble.lean`](../../RNSSolutions/Assemble.lean)")
                 md += "\n\n"
         md += open_statements_section(n)
+        md += cited_statements_section(n)
         md += expl
         md += history_section(n)
         users = sorted({dst for (src, dst) in edges if src == name},

@@ -371,6 +371,7 @@ graph LR
   classDef verified fill:#dafbe1,stroke:#1a7f37,color:#1f2328;
   classDef conditional_built fill:#dafbe1,stroke:#9a6700,color:#1f2328,stroke-width:2px;
   classDef cited_built fill:#ddf4ff,stroke:#0969da,color:#1f2328;
+  classDef cited_rest fill:#dafbe1,stroke:#0969da,color:#1f2328,stroke-width:2px;
   classDef planned fill:#ffffff,stroke:#1a7f37,color:#57606a,stroke-dasharray: 5 4;
   classDef conditional fill:#ffffff,stroke:#9a6700,color:#57606a,stroke-dasharray: 5 4;
   classDef cited fill:#ffffff,stroke:#0969da,color:#57606a,stroke-dasharray: 5 4;
@@ -669,9 +670,8 @@ graph LR
   o3{{"<i>open conjecture</i><br/>HL_conjecture_B"}}
   o4{{"<i>open conjecture</i><br/>LinearForms_conjecture"}}
   o5{{"<i>open conjecture</i><br/>birdsey_schay_heuristic"}}
-  o6{{"<i>open conjecture</i><br/>sq_add_one_constant_converges"}}
-  o7{{"<i>open conjecture</i><br/>bateman_horn_sq_add_one"}}
-  o8{{"<i>open conjecture</i><br/>PrimeTuplesConjecture"}}
+  o6{{"<i>open conjecture</i><br/>bateman_horn_sq_add_one"}}
+  o7{{"<i>open conjecture</i><br/>PrimeTuplesConjecture"}}
   c49 ==> c8
   c6 ==> c9
   c4 ==> c51
@@ -724,13 +724,13 @@ graph LR
   c30 ==> c62
   c31 ==> c62
   o6 -.-> c36
-  o7 -.-> c36
   c48 ==> c41
   c48 ==> c42
-  o8 -.-> c45
+  o7 -.-> c45
   classDef verified fill:#dafbe1,stroke:#1a7f37,color:#1f2328;
   classDef conditional_built fill:#dafbe1,stroke:#9a6700,color:#1f2328,stroke-width:2px;
   classDef cited_built fill:#ddf4ff,stroke:#0969da,color:#1f2328;
+  classDef cited_rest fill:#dafbe1,stroke:#0969da,color:#1f2328,stroke-width:2px;
   classDef planned fill:#ffffff,stroke:#1a7f37,color:#57606a,stroke-dasharray: 5 4;
   classDef conditional fill:#ffffff,stroke:#9a6700,color:#57606a,stroke-dasharray: 5 4;
   classDef cited fill:#ffffff,stroke:#0969da,color:#57606a,stroke-dasharray: 5 4;
@@ -744,7 +744,7 @@ graph LR
   class c23,c40 cited_built;
   class c43,c44,c45,c46,c47 external;
   class p1 stub;
-  class o1,o2,o3,o4,o5,o6,o7,o8 openconj;
+  class o1,o2,o3,o4,o5,o6,o7 openconj;
   click c48 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/SquareRootShield.md#square_root_shield" _blank
   click c1 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/Admissibility.md#admissible_of_large_primes" _blank
   click c2 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/Admissibility.md#zero_two_admissible" _blank
@@ -933,6 +933,7 @@ graph LR
   classDef verified fill:#dafbe1,stroke:#1a7f37,color:#1f2328;
   classDef conditional_built fill:#dafbe1,stroke:#9a6700,color:#1f2328,stroke-width:2px;
   classDef cited_built fill:#ddf4ff,stroke:#0969da,color:#1f2328;
+  classDef cited_rest fill:#dafbe1,stroke:#0969da,color:#1f2328,stroke-width:2px;
   classDef planned fill:#ffffff,stroke:#1a7f37,color:#57606a,stroke-dasharray: 5 4;
   classDef conditional fill:#ffffff,stroke:#9a6700,color:#57606a,stroke-dasharray: 5 4;
   classDef cited fill:#ffffff,stroke:#0969da,color:#57606a,stroke-dasharray: 5 4;
@@ -1273,6 +1274,7 @@ graph LR
   classDef verified fill:#dafbe1,stroke:#1a7f37,color:#1f2328;
   classDef conditional_built fill:#dafbe1,stroke:#9a6700,color:#1f2328,stroke-width:2px;
   classDef cited_built fill:#ddf4ff,stroke:#0969da,color:#1f2328;
+  classDef cited_rest fill:#dafbe1,stroke:#0969da,color:#1f2328,stroke-width:2px;
   classDef planned fill:#ffffff,stroke:#1a7f37,color:#57606a,stroke-dasharray: 5 4;
   classDef conditional fill:#ffffff,stroke:#9a6700,color:#57606a,stroke-dasharray: 5 4;
   classDef cited fill:#ffffff,stroke:#0969da,color:#57606a,stroke-dasharray: 5 4;
@@ -1281,9 +1283,10 @@ graph LR
   classDef external fill:#fbefff,stroke:#8250df,color:#1f2328;
   classDef openconj fill:#fff8c5,stroke:#9a6700,color:#1f2328;
   classDef stub fill:#f6f8fa,stroke:#d0d7de,color:#57606a;
-  class c7,c8,c9,c10,c11,c12,c13,c15,c16,c17,c18,c19,c20,c21,c22,c23,c24,c26,c27,c29,c30,c31,c32,c33,c34,c35,c36,c37,c38,c39,c40,c41,c42,c43,c44,c45,c46,c47,c48,c49,c50,c51,c52,c53,c54,c55,c56,c57,c58,c59,c60,c61,c62,c63,c64,c65,c66,c67,c68,c69,c70,c71,c72,c73,c74,c75,c76,c77,c78,c79,c80,c81,c82,c83,c84,c85,c86,c87,c88,c89,c90,c91,c92,c93,c94,c95,c96,c97,c98,c99,c100,c101,c102,c103,c104,c105,c106,c107,c108,c109,c110,c111,c112,c113,c114,c115,c119 verified;
+  class c7,c8,c9,c10,c11,c12,c13,c15,c16,c17,c18,c19,c20,c21,c22,c23,c24,c26,c27,c29,c30,c31,c32,c33,c34,c35,c36,c37,c38,c39,c40,c41,c42,c43,c44,c45,c46,c47,c48,c49,c50,c51,c52,c53,c54,c55,c56,c57,c58,c59,c60,c61,c62,c63,c64,c65,c66,c67,c68,c69,c70,c71,c72,c73,c74,c75,c76,c77,c78,c79,c80,c81,c82,c83,c84,c85,c86,c87,c88,c89,c90,c92,c93,c94,c95,c96,c97,c98,c99,c100,c101,c102,c103,c104,c105,c106,c107,c108,c109,c110,c111,c112,c113,c114,c115,c119 verified;
   class c1,c2,c3,c4,c5,c6 conditional_built;
   class c14,c25,c28,c117 cited_built;
+  class c91 cited_rest;
   class p4 new;
   class p1,p2,p3,c116,c118 external;
   class o1,o2,o3,o4 openconj;
@@ -1477,6 +1480,7 @@ graph LR
   classDef verified fill:#dafbe1,stroke:#1a7f37,color:#1f2328;
   classDef conditional_built fill:#dafbe1,stroke:#9a6700,color:#1f2328,stroke-width:2px;
   classDef cited_built fill:#ddf4ff,stroke:#0969da,color:#1f2328;
+  classDef cited_rest fill:#dafbe1,stroke:#0969da,color:#1f2328,stroke-width:2px;
   classDef planned fill:#ffffff,stroke:#1a7f37,color:#57606a,stroke-dasharray: 5 4;
   classDef conditional fill:#ffffff,stroke:#9a6700,color:#57606a,stroke-dasharray: 5 4;
   classDef cited fill:#ffffff,stroke:#0969da,color:#57606a,stroke-dasharray: 5 4;
@@ -1676,6 +1680,7 @@ graph LR
   classDef verified fill:#dafbe1,stroke:#1a7f37,color:#1f2328;
   classDef conditional_built fill:#dafbe1,stroke:#9a6700,color:#1f2328,stroke-width:2px;
   classDef cited_built fill:#ddf4ff,stroke:#0969da,color:#1f2328;
+  classDef cited_rest fill:#dafbe1,stroke:#0969da,color:#1f2328,stroke-width:2px;
   classDef planned fill:#ffffff,stroke:#1a7f37,color:#57606a,stroke-dasharray: 5 4;
   classDef conditional fill:#ffffff,stroke:#9a6700,color:#57606a,stroke-dasharray: 5 4;
   classDef cited fill:#ffffff,stroke:#0969da,color:#57606a,stroke-dasharray: 5 4;
@@ -1684,9 +1689,10 @@ graph LR
   classDef external fill:#fbefff,stroke:#8250df,color:#1f2328;
   classDef openconj fill:#fff8c5,stroke:#9a6700,color:#1f2328;
   classDef stub fill:#f6f8fa,stroke:#d0d7de,color:#57606a;
-  class c1,c2,c4,c5,c7,c8,c9,c10,c11,c12,c13,c15,c16,c17,c18,c19,c20,c21,c22,c23,c24,c25,c27,c33,c34,c35,c36,c37,c38,c39,c40,c41,c43,c44,c45,c46,c47,c48,c49,c50 verified;
+  class c1,c2,c4,c5,c7,c8,c9,c10,c11,c12,c13,c15,c16,c17,c18,c19,c20,c21,c22,c23,c24,c25,c27,c33,c34,c35,c36,c37,c38,c39,c40,c41,c43,c44,c45,c46,c47,c48,c50 verified;
   class c42 conditional_built;
   class c26,c29 cited_built;
+  class c49 cited_rest;
   class c3,c6,c14,c28,c30,c31,c32 external;
   class p1,p2,p3 stub;
   click c34 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/SurvivorCount.md#general_survivor_count" _blank
@@ -1807,6 +1813,7 @@ graph LR
   classDef verified fill:#dafbe1,stroke:#1a7f37,color:#1f2328;
   classDef conditional_built fill:#dafbe1,stroke:#9a6700,color:#1f2328,stroke-width:2px;
   classDef cited_built fill:#ddf4ff,stroke:#0969da,color:#1f2328;
+  classDef cited_rest fill:#dafbe1,stroke:#0969da,color:#1f2328,stroke-width:2px;
   classDef planned fill:#ffffff,stroke:#1a7f37,color:#57606a,stroke-dasharray: 5 4;
   classDef conditional fill:#ffffff,stroke:#9a6700,color:#57606a,stroke-dasharray: 5 4;
   classDef cited fill:#ffffff,stroke:#0969da,color:#57606a,stroke-dasharray: 5 4;
@@ -2081,6 +2088,7 @@ graph LR
   classDef verified fill:#dafbe1,stroke:#1a7f37,color:#1f2328;
   classDef conditional_built fill:#dafbe1,stroke:#9a6700,color:#1f2328,stroke-width:2px;
   classDef cited_built fill:#ddf4ff,stroke:#0969da,color:#1f2328;
+  classDef cited_rest fill:#dafbe1,stroke:#0969da,color:#1f2328,stroke-width:2px;
   classDef planned fill:#ffffff,stroke:#1a7f37,color:#57606a,stroke-dasharray: 5 4;
   classDef conditional fill:#ffffff,stroke:#9a6700,color:#57606a,stroke-dasharray: 5 4;
   classDef cited fill:#ffffff,stroke:#0969da,color:#57606a,stroke-dasharray: 5 4;
@@ -2204,6 +2212,7 @@ graph LR
   classDef verified fill:#dafbe1,stroke:#1a7f37,color:#1f2328;
   classDef conditional_built fill:#dafbe1,stroke:#9a6700,color:#1f2328,stroke-width:2px;
   classDef cited_built fill:#ddf4ff,stroke:#0969da,color:#1f2328;
+  classDef cited_rest fill:#dafbe1,stroke:#0969da,color:#1f2328,stroke-width:2px;
   classDef planned fill:#ffffff,stroke:#1a7f37,color:#57606a,stroke-dasharray: 5 4;
   classDef conditional fill:#ffffff,stroke:#9a6700,color:#57606a,stroke-dasharray: 5 4;
   classDef cited fill:#ffffff,stroke:#0969da,color:#57606a,stroke-dasharray: 5 4;
@@ -2301,6 +2310,7 @@ graph LR
   classDef verified fill:#dafbe1,stroke:#1a7f37,color:#1f2328;
   classDef conditional_built fill:#dafbe1,stroke:#9a6700,color:#1f2328,stroke-width:2px;
   classDef cited_built fill:#ddf4ff,stroke:#0969da,color:#1f2328;
+  classDef cited_rest fill:#dafbe1,stroke:#0969da,color:#1f2328,stroke-width:2px;
   classDef planned fill:#ffffff,stroke:#1a7f37,color:#57606a,stroke-dasharray: 5 4;
   classDef conditional fill:#ffffff,stroke:#9a6700,color:#57606a,stroke-dasharray: 5 4;
   classDef cited fill:#ffffff,stroke:#0969da,color:#57606a,stroke-dasharray: 5 4;
@@ -2756,7 +2766,6 @@ The results nothing else builds on, each with everything beneath it.
 - [`PolynomialPatterns.poly_admissible_iff`](docs/nodes/PolynomialPatterns.md#poly_admissible_iff) — proved in Lean
 - [`PolynomialPatterns.sq_add_one_admissible`](docs/nodes/PolynomialPatterns.md#sq_add_one_admissible) — proved in Lean
 - [`PolynomialPatterns.landau_of_bateman_horn`](docs/nodes/PolynomialPatterns.md#landau_of_bateman_horn) — proved in Lean, assuming open conjecture(s)
-  - `sq_add_one_constant_converges` — open conjecture, taken as a hypothesis
   - `bateman_horn_sq_add_one` — open conjecture, taken as a hypothesis
 - [`SmoothNumbers.smooth_count_lower`](docs/nodes/SmoothNumbers.md#smooth_count_lower) — proved in Lean
 - [`SmoothNumbers.smooth_buchstab`](docs/nodes/SmoothNumbers.md#smooth_buchstab) — proved in Lean
@@ -2986,7 +2995,7 @@ The results nothing else builds on, each with everything beneath it.
   - [`Sawtooth.legendre_count`](docs/nodes/Sawtooth.md#legendre_count) — proved in Lean
 - [`BrocardPhases.brocard_at_iff`](docs/nodes/BrocardPhases.md#brocard_at_iff) — proved in Lean
   - [`Sawtooth.legendre_count`](docs/nodes/Sawtooth.md#legendre_count) — proved in Lean
-- [`BrocardPhases.large_gap_windows`](docs/nodes/BrocardPhases.md#large_gap_windows) — proved in Lean
+- [`BrocardPhases.large_gap_windows`](docs/nodes/BrocardPhases.md#large_gap_windows) — proved in Lean from published result(s) not yet formalized
   - [`PrimeGapCMS.cms_prime_gap`](docs/nodes/PrimeGapCMS.md#cms_prime_gap) — cited
   - [`AlpogeRH.riemann_hypothesis`](docs/nodes/AlpogeRH.md#riemann_hypothesis) — outside source, proved in Lean in another project
 - [`BrocardPhases.column_slot_count`](docs/nodes/BrocardPhases.md#column_slot_count) — proved in Lean
@@ -3069,7 +3078,6 @@ exactly the following, each recorded as such rather than claimed:
 - `oppermann_bound_holds` — assumed by [`GapConjectures.oppermann_of_bound`](docs/nodes/GapConjectures.md#oppermann_of_bound)
 - `oppermann_conjecture` — assumed by [`GapConjectures.andrica_of_oppermann`](docs/nodes/GapConjectures.md#andrica_of_oppermann), [`GapConjectures.legendre_of_oppermann`](docs/nodes/GapConjectures.md#legendre_of_oppermann), [`GapConjectures.brocard_of_oppermann`](docs/nodes/GapConjectures.md#brocard_of_oppermann)
 - `birdsey_schay_heuristic` — assumed by [`BirdseySchay.twin_count_at_squares`](docs/nodes/BirdseySchay.md#twin_count_at_squares), [`BirdseySchay.birdsey_schay_implies_twin_asymptotic`](docs/nodes/BirdseySchay.md#birdsey_schay_implies_twin_asymptotic), [`BirdseySchay.birdsey_schay_implies_infinite_twin_primes`](docs/nodes/BirdseySchay.md#birdsey_schay_implies_infinite_twin_primes)
-- `sq_add_one_constant_converges` — assumed by [`PolynomialPatterns.landau_of_bateman_horn`](docs/nodes/PolynomialPatterns.md#landau_of_bateman_horn)
 - `bateman_horn_sq_add_one` — assumed by [`PolynomialPatterns.landau_of_bateman_horn`](docs/nodes/PolynomialPatterns.md#landau_of_bateman_horn)
 - `bateman_horn_conjecture` — assumed by 
 - `lonely_runner_upto` — assumed by [`TeamShift.team_shift_step`](docs/nodes/TeamShift.md#team_shift_step), [`ResidueReduction.residue_check_forces_divisor`](docs/nodes/ResidueReduction.md#residue_check_forces_divisor)
@@ -3624,7 +3632,7 @@ Nodes that apply the RNS to published work: proven results, cited theorems, or s
 | 17 | [`GapConjectures`](docs/nodes/GapConjectures.md) | Legendre, Brocard, Oppermann, Andrica | proved in Lean; rests on open conjectures as hypotheses |
 | 18 | [`SophieGermainWheel`](docs/nodes/SophieGermainWheel.md) | where Sophie Germain primes can sit | proved in Lean |
 | 19 | [`GapTracks`](docs/nodes/GapTracks.md) | which gaps each column allows | proved in Lean |
-| 20 | [`DudekJohnston`](docs/nodes/DudekJohnston.md) | a near-prime between every pair of squares | cited from a published paper; not proved in Lean |
+| 20 | [`DudekJohnston`](docs/nodes/DudekJohnston.md) | a near-prime between every pair of squares | proved in a published paper; not yet formalized in Lean |
 | 21 | [`UniformSubdivision`](docs/nodes/UniformSubdivision.md) | equal shares of survivors in equal intervals | proved in Lean |
 | 22 | [`LehmerSplit`](docs/nodes/LehmerSplit.md) | Lehmer's even split | proved in Lean |
 | 23 | [`SurvivorSymmetry`](docs/nodes/SurvivorSymmetry.md) | survivors are mirror-symmetric | proved in Lean |
@@ -3647,14 +3655,14 @@ Nodes that apply the RNS to published work: proven results, cited theorems, or s
 | 43 | [`RoughInPrimeGaps`](docs/nodes/RoughInPrimeGaps.md) | almost every prime gap holds a survivor of the wheels below its length | outside source: proved in Lean in another project |
 | 44 | [`BonseCeiling`](docs/nodes/BonseCeiling.md) | from four wheels on, the ceiling sits inside one cycle | proved in Lean |
 | 45 | [`PillaiBrauer`](docs/nodes/PillaiBrauer.md) | runs where no member is coprime to all the others | proved in Lean |
-| 46 | [`KanoldBound`](docs/nodes/KanoldBound.md) | every stretch of 2^k numbers holds a survivor of k wheels | cited from a published paper; not proved in Lean |
+| 46 | [`KanoldBound`](docs/nodes/KanoldBound.md) | every stretch of 2^k numbers holds a survivor of k wheels | proved in a published paper; not yet formalized in Lean |
 | 47 | [`MenonIdentity`](docs/nodes/MenonIdentity.md) | a gcd sum over the survivors of one cycle | proved in Lean |
-| 48 | [`GallagherAverage`](docs/nodes/GallagherAverage.md) | the wheel correction is 1 on average | cited from a published paper; not proved in Lean |
+| 48 | [`GallagherAverage`](docs/nodes/GallagherAverage.md) | the wheel correction is 1 on average | proved in a published paper; not yet formalized in Lean |
 | 49 | [`LongGaps`](docs/nodes/LongGaps.md) | blocked runs become long prime gaps | outside source: proved in Lean in another project |
 | 50 | [`PrimeGapsBridge`](docs/nodes/PrimeGapsBridge.md) | the network's admissibility is PrimeGapsLib's | proved in Lean |
 | 51 | [`RamanujanSums`](docs/nodes/RamanujanSums.md) | the survivor pattern's frequencies, wheel by wheel | proved in Lean |
 | 52 | [`BrunTwinSum`](docs/nodes/BrunTwinSum.md) | the twin primes' reciprocals add up to a finite total | proved in Lean |
-| 53 | [`GapMoments`](docs/nodes/GapMoments.md) | the survivor gaps are spread as evenly as their average allows | cited from a published paper; not proved in Lean |
+| 53 | [`GapMoments`](docs/nodes/GapMoments.md) | the survivor gaps are spread as evenly as their average allows | proved in a published paper; not yet formalized in Lean |
 | 54 | [`SophieGermainPowers`](docs/nodes/SophieGermainPowers.md) | on the wheel of size 2p+1, p-th powers have three positions | proved in Lean |
 | 55 | [`SophieGermainTheorem`](docs/nodes/SophieGermainTheorem.md) | the first case of Fermat's Last Theorem for Sophie Germain primes | proved in Lean |
 | 56 | [`GermainAuxiliary`](docs/nodes/GermainAuxiliary.md) | Sophie Germain's theorem with any suitable wheel | proved in Lean |
@@ -3699,7 +3707,7 @@ Nodes that apply the RNS to published work: proven results, cited theorems, or s
 | 95 | [`LargerSieve`](docs/nodes/LargerSieve.md) | Gallagher's larger sieve: when each wheel leaves few positions | proved in Lean |
 | 96 | [`ArithmeticLargeSieve`](docs/nodes/ArithmeticLargeSieve.md) | the large sieve: many blocked positions on every wheel | planned: new, not yet proved |
 | 97 | [`Schnirelmann`](docs/nodes/Schnirelmann.md) | every number is a sum of boundedly many primes | proved in Lean |
-| 98 | [`MaierMatrix`](docs/nodes/MaierMatrix.md) | short windows with too many and too few primes | cited from a published paper; not proved in Lean |
+| 98 | [`MaierMatrix`](docs/nodes/MaierMatrix.md) | short windows with too many and too few primes | proved in a published paper; not yet formalized in Lean |
 | 99 | [`GallagherLocal`](docs/nodes/GallagherLocal.md) | one wheel's correction averages to 1 | proved in Lean |
 | 100 | [`ChenWeights`](docs/nodes/ChenWeights.md) | Chen's weights for numbers with at most two prime factors | proved in Lean |
 | 101 | [`SelbergBound`](docs/nodes/SelbergBound.md) | Selberg's upper bound sieve | proved in Lean |
@@ -3712,8 +3720,8 @@ Nodes that apply the RNS to published work: proven results, cited theorems, or s
 | 108 | [`BrocardWindowLength`](docs/nodes/BrocardWindowLength.md) | the window between two prime squares from 5 on is a multiple of 24 | proved in Lean |
 | 109 | [`QuadraticCharSum`](docs/nodes/QuadraticCharSum.md) | on one wheel, the residue character of a pair pattern adds up to −1 | proved in Lean |
 | 110 | [`HasseCurve`](docs/nodes/HasseCurve.md) | three consecutive positions, and Hasse's bound for y² = x³ − x | proved in Lean |
-| 111 | [`StepanovWeil`](docs/nodes/StepanovWeil.md) | the square-root bound for the residue character of any pattern | cited from a published paper; not proved in Lean |
-| 112 | [`VonKochBound`](docs/nodes/VonKochBound.md) | the Riemann hypothesis as an error term, against the Brocard window | cited from a published paper; not proved in Lean |
+| 111 | [`StepanovWeil`](docs/nodes/StepanovWeil.md) | the square-root bound for the residue character of any pattern | proved in a published paper; not yet formalized in Lean |
+| 112 | [`VonKochBound`](docs/nodes/VonKochBound.md) | the Riemann hypothesis as an error term, against the Brocard window | proved in a published paper; not yet formalized in Lean |
 | 113 | [`BirchTateRational`](docs/nodes/BirchTateRational.md) | 24 times ζ(−1) is −2 | proved in Lean |
 | 114 | [`ProgressionPNT`](docs/nodes/ProgressionPNT.md) | every width shares its primes equally among its survivor columns | planned: cited from a paper |
 | 115 | [`DenseDivisibility`](docs/nodes/DenseDivisibility.md) | a cycle built from small wheels splits into two factors of any size | proved in Lean |
@@ -3734,13 +3742,13 @@ Nodes that apply the RNS to published work: proven results, cited theorems, or s
 | 130 | [`TerrasStoppingTime`](docs/nodes/TerrasStoppingTime.md) | Terras's coefficient stopping time | proved in Lean |
 | 131 | [`SmallCycles`](docs/nodes/SmallCycles.md) | no small positive Collatz cycles | proved in Lean |
 | 132 | [`CollatzLaws`](docs/nodes/CollatzLaws.md) | exact laws from the Collatz notes | proved in Lean |
-| 133 | [`BrocardPhases`](docs/nodes/BrocardPhases.md) | what the square start fixes in a Brocard window, and the exact error term | proved in Lean |
+| 133 | [`BrocardPhases`](docs/nodes/BrocardPhases.md) | what the square start fixes in a Brocard window, and the exact error term | proved in Lean from published results not yet formalized |
 | 134 | [`AlpogeRH`](docs/nodes/AlpogeRH.md) | the Riemann hypothesis (Alpöge, 2026, Lean) | outside source: proved in Lean in another project |
-| 135 | [`PrimeGapCMS`](docs/nodes/PrimeGapCMS.md) | a prime within 22/25 of the square root times the log (cited) | cited from a published paper; not proved in Lean |
+| 135 | [`PrimeGapCMS`](docs/nodes/PrimeGapCMS.md) | a prime within 22/25 of the square root times the log (cited) | proved in a published paper; not yet formalized in Lean |
 | 137 | [`TwinLift`](docs/nodes/TwinLift.md) | every viable twin position survives the next wheel | proved in Lean |
 | 138 | [`TwinIndexForms`](docs/nodes/TwinIndexForms.md) | the twin index and the forms 6xy ± x ± y | proved in Lean |
 | 139 | [`FermatMersenneWheels`](docs/nodes/FermatMersenneWheels.md) | Fermat and Mersenne numbers on the wheels | proved in Lean |
-| 140 | [`LottPonagandla`](docs/nodes/LottPonagandla.md) | polynomial progressions in the generalized twin primes (cited) | cited from a published paper; not proved in Lean |
+| 140 | [`LottPonagandla`](docs/nodes/LottPonagandla.md) | polynomial progressions in the generalized twin primes (cited) | proved in a published paper; not yet formalized in Lean |
 | 141 | [`TwinSquareWindow`](docs/nodes/TwinSquareWindow.md) | twin primes as open pairs below the next prime's square | proved in Lean |
 | 142 | [`RationalPyramid`](docs/nodes/RationalPyramid.md) | rooms, pairs, the pyramid of fractions, and the trails to the reals | proved in Lean |
 | 143 | [`AdmissibleTuplesTauCeti`](docs/nodes/AdmissibleTuplesTauCeti.md) | admissible patterns and the W-trick (Tau Ceti) | outside source: proved in Lean in another project |

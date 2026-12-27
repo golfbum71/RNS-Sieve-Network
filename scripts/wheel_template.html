@@ -48,6 +48,7 @@ svg#wheel.dragging { cursor: grabbing; }
 .k-verified circle.dot { fill: var(--verified-f); stroke: var(--verified-s); }
 .k-conditional_built circle.dot { fill: var(--verified-f); stroke: var(--amber-s); stroke-width: 3; }
 .k-cited_built circle.dot { fill: var(--cited-f); stroke: var(--cited-s); }
+.k-cited_rest circle.dot { fill: var(--verified-f); stroke: var(--cited-s); stroke-width: 3; }
 .k-draft circle.dot { fill: var(--hollow); stroke: var(--verified-s); stroke-dasharray: 2 2; }
 .k-planned circle.dot { fill: var(--hollow); stroke: var(--verified-s); stroke-dasharray: 3 2; }
 .k-conditional circle.dot { fill: var(--hollow); stroke: var(--amber-s); stroke-dasharray: 3 2; }
@@ -119,6 +120,7 @@ pre { background: var(--code); border: 1px solid var(--line2); border-radius: 6p
 .math .katex { font-size: 1.08em; }
 .math .katex-display { margin: 8px 0; overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
 .muted { color: var(--ink2); }
+.citedc { background: var(--cited-f); border-radius: 4px; padding: 0 5px; }
 .openc { background: var(--open-f); border-radius: 4px; padding: 0 5px;
   font: 12px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 ul.src { padding-left: 18px; margin: 4px 0; } ul.src li { margin: 4px 0; }
@@ -186,7 +188,8 @@ const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;
 const KIND = {
   verified: "Proved in Lean",
   conditional_built: "Proved in Lean, assuming an open conjecture",
-  cited_built: "Cited from a published paper",
+  cited_built: "Proved in a published paper, not yet formalized",
+  cited_rest: "Proved in Lean from published results not yet formalized",
   draft: "Proof drafted, not yet built",
   planned: "Planned: proved in a source file",
   conditional: "Planned: will assume an open conjecture",
@@ -385,6 +388,8 @@ function select(name) {
       if (c.math) h += `<div class="math formula">${mathHtml(c.math)}</div>`;
       if (c.rests_on.length) h += `<div class="cst" style="margin-top:6px">Rests on: ${c.rests_on.map(([s, cl]) => `<span class="nodelink" data-node="${esc(s)}">${esc(s)}.${esc(cl)}</span>`).join("")}</div>`;
       if (c.open.length) h += `<div class="cst">Assumes: ${c.open.map(o => `<span class="openc">${esc(o)}</span>`).join(" ")}</div>`;
+      if (c.cited_in.length) h += `<div class="cst">Assumes (proved in a paper, not formalized): ${c.cited_in.map(o => `<span class="citedc">${esc(o)}</span>`).join(" ")}</div>`;
+      if (c.cited_via.length) h += `<div class="cst">Rests on proved but unformalized results: ${c.cited_via.map(o => `<span class="citedc">${esc(o)}</span>`).join(" ")}</div>`;
       if (c.statement) h += `<details><summary>Lean statement</summary><pre>${esc(c.statement)}</pre></details>`;
       h += `<div class="links" style="margin-top:6px">
         <a href="${repo}/RNSNetwork/Nodes/${esc(n.name)}/Conclusions.lean${lineHash(c.line)}" target="_blank" rel="noopener">Statement in Conclusions.lean ↗</a>`;
@@ -392,6 +397,11 @@ function select(name) {
       if (c.cite) h += `<span class="muted">Cited: ${esc(c.cite)}. Not proved in Lean.</span>`;
       h += `</div></div>`;
     }
+  }
+  if (n.cited_statements && n.cited_statements.length) {
+    h += `<h3>Proved, not formalized</h3>`;
+    for (const o of n.cited_statements) h += `<div class="claim"><div class="cid">${esc(o.id)}</div><div>${esc(o.summary)}</div>` +
+      (o.url ? `<div class="links"><a href="${esc(o.url)}" target="_blank" rel="noopener">${esc(o.source)} ↗</a></div>` : "") + `</div>`;
   }
   h += `<h3 id="explanation">Explanation</h3><p>${esc(n.description)}</p>`;
   if (n.improves) h += `<p><b>What it adds:</b> ${esc(n.improves)}</p>`;

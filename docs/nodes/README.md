@@ -23,7 +23,7 @@
 | 17 | [`GapConjectures`](GapConjectures.md) | Legendre, Brocard, Oppermann, Andrica | proved in Lean; rests on open conjectures as hypotheses |
 | 18 | [`SophieGermainWheel`](SophieGermainWheel.md) | where Sophie Germain primes can sit | proved in Lean |
 | 19 | [`GapTracks`](GapTracks.md) | which gaps each column allows | proved in Lean |
-| 20 | [`DudekJohnston`](DudekJohnston.md) | a near-prime between every pair of squares | cited from a published paper; not proved in Lean |
+| 20 | [`DudekJohnston`](DudekJohnston.md) | a near-prime between every pair of squares | proved in a published paper; not yet formalized in Lean |
 | 21 | [`UniformSubdivision`](UniformSubdivision.md) | equal shares of survivors in equal intervals | proved in Lean |
 | 22 | [`LehmerSplit`](LehmerSplit.md) | Lehmer's even split | proved in Lean |
 | 23 | [`SurvivorSymmetry`](SurvivorSymmetry.md) | survivors are mirror-symmetric | proved in Lean |
@@ -46,14 +46,14 @@
 | 43 | [`RoughInPrimeGaps`](RoughInPrimeGaps.md) | almost every prime gap holds a survivor of the wheels below its length | outside source: proved in Lean in another project |
 | 44 | [`BonseCeiling`](BonseCeiling.md) | from four wheels on, the ceiling sits inside one cycle | proved in Lean |
 | 45 | [`PillaiBrauer`](PillaiBrauer.md) | runs where no member is coprime to all the others | proved in Lean |
-| 46 | [`KanoldBound`](KanoldBound.md) | every stretch of 2^k numbers holds a survivor of k wheels | cited from a published paper; not proved in Lean |
+| 46 | [`KanoldBound`](KanoldBound.md) | every stretch of 2^k numbers holds a survivor of k wheels | proved in a published paper; not yet formalized in Lean |
 | 47 | [`MenonIdentity`](MenonIdentity.md) | a gcd sum over the survivors of one cycle | proved in Lean |
-| 48 | [`GallagherAverage`](GallagherAverage.md) | the wheel correction is 1 on average | cited from a published paper; not proved in Lean |
+| 48 | [`GallagherAverage`](GallagherAverage.md) | the wheel correction is 1 on average | proved in a published paper; not yet formalized in Lean |
 | 49 | [`LongGaps`](LongGaps.md) | blocked runs become long prime gaps | outside source: proved in Lean in another project |
 | 50 | [`PrimeGapsBridge`](PrimeGapsBridge.md) | the network's admissibility is PrimeGapsLib's | proved in Lean |
 | 51 | [`RamanujanSums`](RamanujanSums.md) | the survivor pattern's frequencies, wheel by wheel | proved in Lean |
 | 52 | [`BrunTwinSum`](BrunTwinSum.md) | the twin primes' reciprocals add up to a finite total | proved in Lean |
-| 53 | [`GapMoments`](GapMoments.md) | the survivor gaps are spread as evenly as their average allows | cited from a published paper; not proved in Lean |
+| 53 | [`GapMoments`](GapMoments.md) | the survivor gaps are spread as evenly as their average allows | proved in a published paper; not yet formalized in Lean |
 | 54 | [`SophieGermainPowers`](SophieGermainPowers.md) | on the wheel of size 2p+1, p-th powers have three positions | proved in Lean |
 | 55 | [`SophieGermainTheorem`](SophieGermainTheorem.md) | the first case of Fermat's Last Theorem for Sophie Germain primes | proved in Lean |
 | 56 | [`GermainAuxiliary`](GermainAuxiliary.md) | Sophie Germain's theorem with any suitable wheel | proved in Lean |
@@ -98,7 +98,7 @@
 | 95 | [`LargerSieve`](LargerSieve.md) | Gallagher's larger sieve: when each wheel leaves few positions | proved in Lean |
 | 96 | [`ArithmeticLargeSieve`](ArithmeticLargeSieve.md) | the large sieve: many blocked positions on every wheel | planned: new, not yet proved |
 | 97 | [`Schnirelmann`](Schnirelmann.md) | every number is a sum of boundedly many primes | proved in Lean |
-| 98 | [`MaierMatrix`](MaierMatrix.md) | short windows with too many and too few primes | cited from a published paper; not proved in Lean |
+| 98 | [`MaierMatrix`](MaierMatrix.md) | short windows with too many and too few primes | proved in a published paper; not yet formalized in Lean |
 | 99 | [`GallagherLocal`](GallagherLocal.md) | one wheel's correction averages to 1 | proved in Lean |
 | 100 | [`ChenWeights`](ChenWeights.md) | Chen's weights for numbers with at most two prime factors | proved in Lean |
 | 101 | [`SelbergBound`](SelbergBound.md) | Selberg's upper bound sieve | proved in Lean |
@@ -111,8 +111,8 @@
 | 108 | [`BrocardWindowLength`](BrocardWindowLength.md) | the window between two prime squares from 5 on is a multiple of 24 | proved in Lean |
 | 109 | [`QuadraticCharSum`](QuadraticCharSum.md) | on one wheel, the residue character of a pair pattern adds up to −1 | proved in Lean |
 | 110 | [`HasseCurve`](HasseCurve.md) | three consecutive positions, and Hasse's bound for y² = x³ − x | proved in Lean |
-| 111 | [`StepanovWeil`](StepanovWeil.md) | the square-root bound for the residue character of any pattern | cited from a published paper; not proved in Lean |
-| 112 | [`VonKochBound`](VonKochBound.md) | the Riemann hypothesis as an error term, against the Brocard window | cited from a published paper; not proved in Lean |
+| 111 | [`StepanovWeil`](StepanovWeil.md) | the square-root bound for the residue character of any pattern | proved in a published paper; not yet formalized in Lean |
+| 112 | [`VonKochBound`](VonKochBound.md) | the Riemann hypothesis as an error term, against the Brocard window | proved in a published paper; not yet formalized in Lean |
 | 113 | [`BirchTateRational`](BirchTateRational.md) | 24 times ζ(−1) is −2 | proved in Lean |
 | 114 | [`ProgressionPNT`](ProgressionPNT.md) | every width shares its primes equally among its survivor columns | planned: cited from a paper |
 | 115 | [`DenseDivisibility`](DenseDivisibility.md) | a cycle built from small wheels splits into two factors of any size | proved in Lean |
@@ -133,13 +133,13 @@
 | 130 | [`TerrasStoppingTime`](TerrasStoppingTime.md) | Terras's coefficient stopping time | proved in Lean |
 | 131 | [`SmallCycles`](SmallCycles.md) | no small positive Collatz cycles | proved in Lean |
 | 132 | [`CollatzLaws`](CollatzLaws.md) | exact laws from the Collatz notes | proved in Lean |
-| 133 | [`BrocardPhases`](BrocardPhases.md) | what the square start fixes in a Brocard window, and the exact error term | proved in Lean |
+| 133 | [`BrocardPhases`](BrocardPhases.md) | what the square start fixes in a Brocard window, and the exact error term | proved in Lean from published results not yet formalized |
 | 134 | [`AlpogeRH`](AlpogeRH.md) | the Riemann hypothesis (Alpöge, 2026, Lean) | outside source: proved in Lean in another project |
-| 135 | [`PrimeGapCMS`](PrimeGapCMS.md) | a prime within 22/25 of the square root times the log (cited) | cited from a published paper; not proved in Lean |
+| 135 | [`PrimeGapCMS`](PrimeGapCMS.md) | a prime within 22/25 of the square root times the log (cited) | proved in a published paper; not yet formalized in Lean |
 | 137 | [`TwinLift`](TwinLift.md) | every viable twin position survives the next wheel | proved in Lean |
 | 138 | [`TwinIndexForms`](TwinIndexForms.md) | the twin index and the forms 6xy ± x ± y | proved in Lean |
 | 139 | [`FermatMersenneWheels`](FermatMersenneWheels.md) | Fermat and Mersenne numbers on the wheels | proved in Lean |
-| 140 | [`LottPonagandla`](LottPonagandla.md) | polynomial progressions in the generalized twin primes (cited) | cited from a published paper; not proved in Lean |
+| 140 | [`LottPonagandla`](LottPonagandla.md) | polynomial progressions in the generalized twin primes (cited) | proved in a published paper; not yet formalized in Lean |
 | 141 | [`TwinSquareWindow`](TwinSquareWindow.md) | twin primes as open pairs below the next prime's square | proved in Lean |
 | 142 | [`RationalPyramid`](RationalPyramid.md) | rooms, pairs, the pyramid of fractions, and the trails to the reals | proved in Lean |
 | 143 | [`AdmissibleTuplesTauCeti`](AdmissibleTuplesTauCeti.md) | admissible patterns and the W-trick (Tau Ceti) | outside source: proved in Lean in another project |

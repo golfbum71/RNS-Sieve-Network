@@ -87,8 +87,8 @@ noncomputable def sq_add_one_partial (z : ℕ) : ℝ :=
   ∏ p ∈ active_primes z,
     (1 - ((poly_blocked {X ^ 2 + 1} p).card : ℝ) / (p : ℝ)) / (1 - 1 / (p : ℝ))
 
-/-- **The constant exists and is positive** (a theorem, not proved here; a
-named hypothesis). -/
+/-- **The constant exists and is positive** (a published theorem, proved in the
+literature but not yet formalized here; a named cited hypothesis). -/
 def sq_add_one_constant_converges : Prop :=
   ∃ C : ℝ, 0 < C ∧ Tendsto sq_add_one_partial atTop (𝓝 C)
 

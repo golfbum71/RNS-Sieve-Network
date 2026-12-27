@@ -34,6 +34,7 @@ def mark(kind, c):
         "verified": (c["verified_f"], c["verified_s"], 2, None),
         "conditional_built": (c["verified_f"], c["amber_s"], 3, None),
         "cited_built": (c["cited_f"], c["cited_s"], 2, None),
+        "cited_rest": (c["verified_f"], c["cited_s"], 3, None),
         "draft": (c["hollow"], c["verified_s"], 2, "2 2"),
         "planned": (c["hollow"], c["verified_s"], 2, "3 2"),
         "conditional": (c["hollow"], c["amber_s"], 2, "3 2"),
@@ -44,7 +45,8 @@ def mark(kind, c):
 
 
 LEGEND = [("verified", "Proved in Lean"), ("conditional_built", "Proved, assuming an open conjecture"),
-          ("cited_built", "Cited from a paper"), ("new", "Planned"), ("external", "Outside source")]
+          ("cited_built", "Proved in a paper, not formalized"),
+          ("cited_rest", "Proved in Lean from unformalized results"), ("new", "Planned"), ("external", "Outside source")]
 
 
 def esc(text):

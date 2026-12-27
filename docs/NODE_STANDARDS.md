@@ -26,6 +26,25 @@ below is met by filling in the metadata, never by editing a generated page.
   alone.
 - For planned nodes, `planned: rests_on:` lists the nodes it will rest on, so
   the dashed arrows are right before any Lean exists.
+- **Proved, not formalized.** A claim may assume three kinds of input, and
+  each is marked so the wheel shows how much rests on Lean alone:
+  - another node's claim: an arrow (`imports:`), as above;
+  - an open conjecture: `open_inputs:` (amber; never claimed);
+  - a published theorem that is proved but not yet in Lean: `cited_inputs:`.
+    Each cited input is a `def … : Prop` in `Conclusions.lean`, written out
+    under the node's `cited_statements:` with an `id:`, a `summary:`,
+    optionally `math:`, and a `source:` (`title`, `url`, `locator`). The lint
+    refuses a cited input with no entry or no source url, and one listed as
+    both open and cited.
+  A whole published result the network uses in several places is better as
+  its own cited node (`kind: literature`), so that it gets arrows. Either way
+  the graph works out, claim by claim, everything proved but not formalized
+  that a claim rests on, through every arrow upstream. A built node with no
+  open inputs that rests on such a result is shown as "Proved in Lean from
+  published results not yet formalized" (green with a blue ring), not as
+  "Proved in Lean"; its page lists exactly which results it rests on. When one
+  of those results is formalized (here or in an outside project), switching it
+  to a proof turns every node downstream back to plain green.
 
 ## 2. A note on what the node is and what it does
 

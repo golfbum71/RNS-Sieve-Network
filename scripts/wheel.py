@@ -251,6 +251,8 @@ def claim_data(n, c):
         "line": line_of(f"RNSNetwork/Nodes/{n['name']}/Conclusions.lean", c["id"], ["def"]),
         "rests_on": [list(g.node_of(r)) for r in c.get("imports") or []],
         "open": c.get("open_inputs") or [],
+        "cited_in": c.get("cited_inputs") or [],
+        "cited_via": c.get("_cited_via") or [],
         "proof": proof,
         "cite": cite,
     }
@@ -300,6 +302,12 @@ def node_data(n, nodes, edges, par, depth, angle, vocab_used):
         "order": n["order"],
         "related": [{"node": r.get("node", ""), "note": " ".join(str(r.get("note", "")).split())}
                     for r in n["related"]],
+        "cited_statements": [{
+            "id": o["id"],
+            "summary": " ".join(str(o.get("summary", "")).split()),
+            "source": (o.get("source") or {}).get("title", ""),
+            "url": (o.get("source") or {}).get("url", ""),
+        } for o in n.get("cited_statements") or []] if n["built"] else [],
         "open_statements": [{
             "id": o["id"],
             "summary": " ".join(str(o.get("summary", "")).split()),

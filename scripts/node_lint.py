@@ -195,7 +195,7 @@ def lint_node(name, data, ctx, rep):
                 continue
             imports.append((parts[0], parts[-1]))
             imported_nodes.add(parts[0])
-        opens = set(c.get("open_inputs") or [])
+        opens = set(c.get("open_inputs") or []) | set(c.get("cited_inputs") or [])
         all_imports = list(imports)
         # The step to read is the designated justification's declaration (a node may keep an older
         # route for the record); fall back to `<claim>_step`.
@@ -210,7 +210,7 @@ def lint_node(name, data, ctx, rep):
                 if other == name or (other, oclaim) in imports or oclaim in opens or ctx["is_open"](other, oclaim):
                     continue
                 rep.add(name, "error", f"{where}: {step_name} assumes {other}.{oclaim}, which is not an "
-                                       f"imports: entry or an open input, so the graph has no arrow for it (NODE_STANDARDS 1)")
+                                       f"imports: entry, an open input or a cited input, so the graph has no arrow for it (NODE_STANDARDS 1)")
             own_proof = read(os.path.join(SOLUTIONS, f"{name}.lean"))
             for other, oclaim in imports:
                 # Within one node a step may call the node's own proved claim directly.
@@ -235,6 +235,19 @@ def lint_node(name, data, ctx, rep):
             for other, oclaim in imports if block else []:
                 if f"{oclaim}_holds" not in block and f"{other}.{oclaim}" not in block:
                     rep.add(name, "error", f"{where}: Assemble.lean line for {cid} does not use {other}.{oclaim}")
+
+        # Cited inputs: published theorems not yet formalized, each written out under
+        # cited_statements with a source to check (NODE_STANDARDS 1).
+        cited_ids = {o.get("id"): o for o in data.get("cited_statements") or []}
+        for ci in c.get("cited_inputs") or []:
+            if ci in claim_ids:
+                rep.add(name, "error", f"{where}: cited input {ci} is also listed as a claim")
+            elif ci not in cited_ids:
+                rep.add(name, "error", f"{where}: cited input {ci} has no cited_statements entry")
+            elif not (cited_ids[ci].get("source") or {}).get("url"):
+                rep.add(name, "error", f"{where}: cited statement {ci} has no source url")
+            if ci in (c.get("open_inputs") or []):
+                rep.add(name, "error", f"{where}: {ci} is listed both as open and as cited")
 
         # Open conjectures are hypotheses, never claims.
         for oi in c.get("open_inputs") or []:
@@ -355,8 +368,9 @@ def main():
         """True when the claim is listed as an open input or open statement somewhere in the node."""
         d = metas.get(node) or {}
         names = {o.get("id") for o in d.get("open_statements") or []}
+        names |= {o.get("id") for o in d.get("cited_statements") or []}
         for c in d.get("conclusions") or []:
-            names |= set(c.get("open_inputs") or [])
+            names |= set(c.get("open_inputs") or []) | set(c.get("cited_inputs") or [])
         return claim in names
 
     def has_holds(node, claim):

@@ -313,7 +313,7 @@
 <g transform="translate(247.4,-241.9)"><circle r="8" fill="#dafbe1" stroke="#1a7f37" stroke-width="2"/><text transform="rotate(-44.4)" font-size="13" fill="#1f2328" dominant-baseline="central" text-anchor="start"><tspan x="15" dy="-0.55em">Terras</tspan><tspan x="15" dy="1.1em">StoppingTime</tspan></text></g>
 <g transform="translate(222.5,-265.0)"><circle r="8" fill="#dafbe1" stroke="#1a7f37" stroke-width="2"/><text transform="rotate(-50.0)" font-size="13" fill="#1f2328" dominant-baseline="central" text-anchor="start"><tspan x="15" dy="0">SmallCycles</tspan></text></g>
 <g transform="translate(195.4,-285.6)"><circle r="8" fill="#dafbe1" stroke="#1a7f37" stroke-width="2"/><text transform="rotate(-55.6)" font-size="13" fill="#1f2328" dominant-baseline="central" text-anchor="start"><tspan x="15" dy="0">CollatzLaws</tspan></text></g>
-<g transform="translate(12.6,345.8)"><circle r="8" fill="#dafbe1" stroke="#1a7f37" stroke-width="2"/><text transform="rotate(87.9)" font-size="13" fill="#1f2328" dominant-baseline="central" text-anchor="start"><tspan x="15" dy="0">BrocardPhases</tspan></text></g>
+<g transform="translate(12.6,345.8)"><circle r="8" fill="#dafbe1" stroke="#0969da" stroke-width="3"/><text transform="rotate(87.9)" font-size="13" fill="#1f2328" dominant-baseline="central" text-anchor="start"><tspan x="15" dy="0">BrocardPhases</tspan></text></g>
 <g transform="translate(-182.5,170.8)"><circle r="8" fill="#fbefff" stroke="#8250df" stroke-width="2"/><text transform="rotate(316.9)" font-size="13" fill="#1f2328" dominant-baseline="central" text-anchor="end"><tspan x="-15" dy="0">AlpogeRH</tspan></text></g>
 <g transform="translate(-192.7,159.2)"><circle r="8" fill="#ddf4ff" stroke="#0969da" stroke-width="2"/><text transform="rotate(320.4)" font-size="13" fill="#1f2328" dominant-baseline="central" text-anchor="end"><tspan x="-15" dy="0">PrimeGapCMS</tspan></text></g>
 <g transform="translate(249.8,10.3)"><circle r="8" fill="#dafbe1" stroke="#1a7f37" stroke-width="2"/><text transform="rotate(2.4)" font-size="13" fill="#1f2328" dominant-baseline="central" text-anchor="start"><tspan x="15" dy="0">TwinLift</tspan></text></g>
@@ -338,8 +338,9 @@
 <text y="50" font-size="13" font-weight="400" fill="#57606a" text-anchor="middle">Vocabulary.lean</text>
 <circle cx="-1082" cy="1132" r="8" fill="#dafbe1" stroke="#1a7f37" stroke-width="2"/><text x="-1066" y="1132" font-size="17" fill="#57606a" dominant-baseline="central">Proved in Lean</text>
 <circle cx="-903.6" cy="1132" r="8" fill="#dafbe1" stroke="#9a6700" stroke-width="3"/><text x="-887.6" y="1132" font-size="17" fill="#57606a" dominant-baseline="central">Proved, assuming an open conjecture</text>
-<circle cx="-523.6" cy="1132" r="8" fill="#ddf4ff" stroke="#0969da" stroke-width="2"/><text x="-507.6" y="1132" font-size="17" fill="#57606a" dominant-baseline="central">Cited from a paper</text>
-<circle cx="-306.80000000000007" cy="1132" r="8" fill="#ffffff" stroke="#6e7781" stroke-width="2" stroke-dasharray="3 2"/><text x="-290.80000000000007" y="1132" font-size="17" fill="#57606a" dominant-baseline="central">Planned</text>
-<circle cx="-195.60000000000008" cy="1132" r="8" fill="#fbefff" stroke="#8250df" stroke-width="2"/><text x="-179.60000000000008" y="1132" font-size="17" fill="#57606a" dominant-baseline="central">Outside source</text>
+<circle cx="-523.6" cy="1132" r="8" fill="#ddf4ff" stroke="#0969da" stroke-width="2"/><text x="-507.6" y="1132" font-size="17" fill="#57606a" dominant-baseline="central">Proved in a paper, not formalized</text>
+<circle cx="-162.8" cy="1132" r="8" fill="#dafbe1" stroke="#0969da" stroke-width="3"/><text x="-146.8" y="1132" font-size="17" fill="#57606a" dominant-baseline="central">Proved in Lean from unformalized results</text>
+<circle cx="265.2" cy="1132" r="8" fill="#ffffff" stroke="#6e7781" stroke-width="2" stroke-dasharray="3 2"/><text x="281.2" y="1132" font-size="17" fill="#57606a" dominant-baseline="central">Planned</text>
+<circle cx="376.4" cy="1132" r="8" fill="#fbefff" stroke="#8250df" stroke-width="2"/><text x="392.4" y="1132" font-size="17" fill="#57606a" dominant-baseline="central">Outside source</text>
 <text x="1082" y="1132" font-size="17" fill="#57606a" text-anchor="end" dominant-baseline="central">Click for the interactive wheel</text>
 </svg>

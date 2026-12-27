@@ -132,18 +132,48 @@ def landau_of_bateman_horn : Prop :=
 
 **Terms used:**
 
-- `sq_add_one_constant_converges` (this node) — The constant exists and is positive (a theorem, not proved here; a named hypothesis).
+- `sq_add_one_constant_converges` (this node) — The constant exists and is positive (a published theorem, proved in the literature but not yet formalized here; a named cited hypothesis).
 - `bateman_horn_sq_add_one` (this node) — The Bateman–Horn conjecture for the square plus one (open; a named hypothesis).
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
-**Open conjectures in its hypotheses (assumed, never claimed):** `sq_add_one_constant_converges`, `bateman_horn_sq_add_one`
+**Open conjectures in its hypotheses (assumed, never claimed):** `bateman_horn_sq_add_one`
+
+**Published theorems in its hypotheses (proved, not yet formalized):** [`sq_add_one_constant_converges`](#sq_add_one_constant_converges)
+
+**Rests on proved but unformalized results:** `PolynomialPatterns.sq_add_one_constant_converges`
 
 **Proof:** `RNS.PolynomialPatterns.landau_of_bateman_horn_holds` in [`RNSSolutions/PolynomialPatterns.lean`](../../RNSSolutions/PolynomialPatterns.lean)
 
+## Proved, not formalized (published theorems taken as hypotheses)
+
+Written out in `Conclusions.lean` and assumed by the claims above. Each is a proved, published theorem whose proof is not yet in Lean; the source says where.
+
+<a id="sq_add_one_constant_converges"></a>
+### `sq_add_one_constant_converges` (proved in the literature, not formalized)
+
+The Bateman-Horn constant for n^2 + 1 exists and is positive: the partial products over the wheels converge to a positive limit. A known theorem (it follows from the prime number theorem for the remainders 1 and 3 on division by 4), proved in the literature but not yet formalized here.
+
+**In mathematical notation:**
+
+```math
+\exists\, C > 0:\quad \prod_{p < z} \frac{1 - \omega(p)/p}{1 - 1/p} \longrightarrow C \quad (z \to \infty),
+```
+
+where $`\omega(p)`$ is the number of roots of $`n^2 + 1`$ on the wheel $`p`$.
+
+**Source:** [P. T. Bateman and R. A. Horn, A heuristic asymptotic formula concerning the distribution of prime numbers, Math. Comp. 16 (1962), 363-367](https://www.ams.org/journals/mcom/1962-16-079/S0025-5718-1962-0148632-7/home.html), the discussion of the convergence of the constant
+
+```lean
+/-- **The constant exists and is positive** (a published theorem, proved in the
+literature but not yet formalized here; a named cited hypothesis). -/
+def sq_add_one_constant_converges : Prop :=
+  ∃ C : ℝ, 0 < C ∧ Tendsto sq_add_one_partial atTop (𝓝 C)
+```
+
 ## Explanation
 
-For polynomial patterns such as n^2 + 1, a wheel blocks the roots of the polynomials on that wheel, and admissibility asks that no wheel be fully blocked. Stated: the Bateman-Horn conjecture as a named hypothesis, with the step that it gives infinitely many primes of the form n^2 + 1 (Landau's fourth problem). The constant's convergence for n^2 + 1 depends on how primes split between remainders 1 and 3 on division by 4, so it also enters as a hypothesis. As proved, differs from the plan: the Bateman-Horn conjecture is stated for the single polynomial n^2 + 1 (bateman_horn_sq_add_one), not for general polynomial patterns; the general statement stays planned. The convergence of its constant (sq_add_one_constant_converges, with the limit positive) is a known theorem, not an open conjecture, but it is not proved here, so it is taken as a hypothesis as planned. The finite check needs that no prime divides every coefficient of any polynomial, and checks the wheels up to the total degree. The step does not use the Admissibility node, so the planned arrow from it is not drawn. The counts of blocked positions for n^2 + 1 on every wheel (1, none, or 2) are not stated; only the wheel 2 is needed for admissibility.
+For polynomial patterns such as n^2 + 1, a wheel blocks the roots of the polynomials on that wheel, and admissibility asks that no wheel be fully blocked. Stated: the Bateman-Horn conjecture as a named hypothesis, with the step that it gives infinitely many primes of the form n^2 + 1 (Landau's fourth problem). The constant's convergence for n^2 + 1 depends on how primes split between remainders 1 and 3 on division by 4, so it also enters as a hypothesis. As proved, differs from the plan: the Bateman-Horn conjecture is stated for the single polynomial n^2 + 1 (bateman_horn_sq_add_one), not for general polynomial patterns; the general statement stays planned. The convergence of its constant (sq_add_one_constant_converges, with the limit positive) is a known theorem, not an open conjecture; it is not yet formalized here, so it is taken as a cited input (proved, not formalized), not as an open one. The finite check needs that no prime divides every coefficient of any polynomial, and checks the wheels up to the total degree. The step does not use the Admissibility node, so the planned arrow from it is not drawn. The counts of blocked positions for n^2 + 1 on every wheel (1, none, or 2) are not stated; only the wheel 2 is needed for admissibility.
 
 **What it adds:** Admissibility treats patterns of offsets; this node extends the blocked count to polynomial patterns, reduces admissibility to the wheels up to the total degree (for polynomials whose coefficients share no prime), and shows how Bateman-Horn for n^2 + 1 would give Landau's fourth problem.
 
