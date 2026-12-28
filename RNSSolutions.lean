@@ -53,6 +53,8 @@ import RNSSolutions.BrunTwinCount
 import RNSSolutions.BrunTruncation
 import RNSSolutions.BrunTwinBound
 import RNSSolutions.MertensSecond
+import RNSSolutions.BrunAnalytic
+import RNSSolutions.BrunTheorem
 import RNSSolutions.BuchstabIdentity
 import RNSSolutions.ChenWeights
 import RNSSolutions.SmoothNumbers
@@ -117,3 +119,4 @@ import RNSSolutions.BandSmoothCount
 import RNSSolutions.ErdosRankinBound
 import RNSSolutions.DefinitionLinks
 import RNSSolutions.Shared.GrowthFacts
+import RNSSolutions.Shared.BrunSieveFacts
