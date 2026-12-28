@@ -8,7 +8,7 @@ For each claim the network records what it says, what other claims it rests
 on, and how it is justified. You can read off what any result depends on
 without opening a single proof.
 
-**Where things stand:** 131 of 146 nodes are built, holding 490 claims: 463 proved in Lean, 18 taken from outside sources proved in Lean in other projects and 9 cited from a published paper. They are joined by 248 arrows, each a Lean-checked step. Of the other 15 nodes, drawn dashed or purple, 6 are planned citations of published results; 6 are new work, stated or scoped but not yet proved; 3 are outside sources, proved in Lean in other projects and cited here.
+**Where things stand:** 132 of 147 nodes are built, holding 495 claims: 468 proved in Lean, 18 taken from outside sources proved in Lean in other projects and 9 cited from a published paper. They are joined by 252 arrows, each a Lean-checked step. Of the other 15 nodes, drawn dashed or purple, 6 are planned citations of published results; 6 are new work, stated or scoped but not yet proved; 3 are outside sources, proved in Lean in other projects and cited here.
 
 ## How to read the graph
 
@@ -53,7 +53,7 @@ graph LR
   g7["<b>One wheel at a time: squares, characters and the number 24</b><br/>6 built, 0 planned or outside"]
   g8["<b>Sieve methods: Brun, Hooley, Selberg</b><br/>21 built, 5 planned or outside"]
   g9["<b>Primes in the columns of large cycles: level of distribution and Elliott-Halberstam</b><br/>1 built, 3 planned or outside"]
-  g10["<b>The Lonely Runner: pile-ups, shifts and residue sieves</b><br/>7 built, 3 planned or outside"]
+  g10["<b>The Lonely Runner: pile-ups, shifts and residue sieves</b><br/>8 built, 3 planned or outside"]
   g1 ==> g2
   g1 ==> g4
   g1 ==> g5
@@ -2228,7 +2228,7 @@ graph LR
 
 ### The Lonely Runner: pile-ups, shifts and residue sieves
 
-Nodes: [`PileUpLock`](docs/nodes/PileUpLock.md), [`SmallDivisorPulse`](docs/nodes/SmallDivisorPulse.md), [`TeamShift`](docs/nodes/TeamShift.md), [`ResidueReduction`](docs/nodes/ResidueReduction.md), [`LonelyRecords`](docs/nodes/LonelyRecords.md), [`ModulusLift`](docs/nodes/ModulusLift.md), [`FieldSizeTimes`](docs/nodes/FieldSizeTimes.md), [`LonelyConnections`](docs/nodes/LonelyConnections.md), [`JacobsthalTightness`](docs/nodes/JacobsthalTightness.md), [`TightFromBlockedRun`](docs/nodes/TightFromBlockedRun.md).
+Nodes: [`PileUpLock`](docs/nodes/PileUpLock.md), [`SmallDivisorPulse`](docs/nodes/SmallDivisorPulse.md), [`TeamShift`](docs/nodes/TeamShift.md), [`ResidueReduction`](docs/nodes/ResidueReduction.md), [`LonelyRecords`](docs/nodes/LonelyRecords.md), [`ModulusLift`](docs/nodes/ModulusLift.md), [`FieldSizeTimes`](docs/nodes/FieldSizeTimes.md), [`LonelyConnections`](docs/nodes/LonelyConnections.md), [`JacobsthalTightness`](docs/nodes/JacobsthalTightness.md), [`TightFromBlockedRun`](docs/nodes/TightFromBlockedRun.md), [`ThreeKindTimes`](docs/nodes/ThreeKindTimes.md).
 
 ```mermaid
 graph LR
@@ -2281,7 +2281,16 @@ graph LR
     c25["accelerated_even"]
     c26["several_acceleration_tight"]
   end
+  subgraph s11["<b>152. ThreeKindTimes — Geo's combined method: team times, prime times and field-size times</b>"]
+    c27["team_together_iff_reference"]
+    c28["team_together_iff"]
+    c29["common_factor_reduction"]
+    c30["three_kinds_cover_step"]
+    c31["prime_times_step"]
+  end
   o1{{"<i>open conjecture</i><br/>lonely_runner_upto"}}
+  o2{{"<i>open conjecture</i><br/>three_kinds_cover"}}
+  o3{{"<i>open conjecture</i><br/>prime_field_prime_times"}}
   c3 ==> c4
   c5 ==> c6
   c7 ==> c8
@@ -2303,6 +2312,12 @@ graph LR
   c24 ==> c26
   c25 ==> c26
   c17 ==> c26
+  c1 ==> c28
+  c12 ==> c29
+  c12 ==> c30
+  o2 -.-> c30
+  c12 ==> c31
+  o3 -.-> c31
   classDef verified fill:#dafbe1,stroke:#1a7f37,color:#1f2328;
   classDef conditional_built fill:#dafbe1,stroke:#9a6700,color:#1f2328,stroke-width:2px;
   classDef cited_built fill:#ddf4ff,stroke:#0969da,color:#1f2328;
@@ -2315,10 +2330,10 @@ graph LR
   classDef external fill:#fbefff,stroke:#8250df,color:#1f2328;
   classDef openconj fill:#fff8c5,stroke:#9a6700,color:#1f2328;
   classDef stub fill:#f6f8fa,stroke:#d0d7de,color:#57606a;
-  class c1,c2,c3,c4,c5,c6,c7,c9,c11,c12,c13,c14,c15,c16,c17,c18,c19,c20,c21,c22,c23,c24,c25,c26 verified;
-  class c8,c10 conditional_built;
+  class c1,c2,c3,c4,c5,c6,c7,c9,c11,c12,c13,c14,c15,c16,c17,c18,c19,c20,c21,c22,c23,c24,c25,c26,c27,c28,c29 verified;
+  class c8,c10,c30,c31 conditional_built;
   class p1,p2,p3 cited;
-  class o1 openconj;
+  class o1,o2,o3 openconj;
   click c1 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/PileUpLock.md#pack_together_iff" _blank
   click c2 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/PileUpLock.md#locked_never_separated" _blank
   click c3 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/PileUpLock.md#pile_up_frees_iff" _blank
@@ -2348,6 +2363,11 @@ graph LR
   click c24 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/TightFromBlockedRun.md#accelerated_large" _blank
   click c25 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/TightFromBlockedRun.md#accelerated_even" _blank
   click c26 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/TightFromBlockedRun.md#several_acceleration_tight" _blank
+  click c27 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/ThreeKindTimes.md#team_together_iff_reference" _blank
+  click c28 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/ThreeKindTimes.md#team_together_iff" _blank
+  click c29 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/ThreeKindTimes.md#common_factor_reduction" _blank
+  click c30 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/ThreeKindTimes.md#three_kinds_cover_step" _blank
+  click c31 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/ThreeKindTimes.md#prime_times_step" _blank
 ```
 
 
@@ -2851,7 +2871,6 @@ The results nothing else builds on, each with everything beneath it.
   - [`BirchTateRational.zeta_neg_one`](docs/nodes/BirchTateRational.md#zeta_neg_one) — proved in Lean
 - [`DenseDivisibility.densely_divisible_factor`](docs/nodes/DenseDivisibility.md#densely_divisible_factor) — proved in Lean
   - [`DenseDivisibility.smooth_densely_divisible`](docs/nodes/DenseDivisibility.md#smooth_densely_divisible) — proved in Lean
-- [`PileUpLock.pack_together_iff`](docs/nodes/PileUpLock.md#pack_together_iff) — proved in Lean
 - [`PileUpLock.locked_never_separated`](docs/nodes/PileUpLock.md#locked_never_separated) — proved in Lean
 - [`PileUpLock.shared_point_pile_up`](docs/nodes/PileUpLock.md#shared_point_pile_up) — proved in Lean
   - [`PileUpLock.pile_up_frees_iff`](docs/nodes/PileUpLock.md#pile_up_frees_iff) — proved in Lean
@@ -3056,6 +3075,17 @@ The results nothing else builds on, each with everything beneath it.
   - [`MertensTauCeti.mertens_third_limit`](docs/nodes/MertensTauCeti.md#mertens_third_limit) — outside source, proved in Lean in another project
   - [`MertensSecond.prime_reciprocal_upper`](docs/nodes/MertensSecond.md#prime_reciprocal_upper) — proved in Lean
     - [`MertensSecond.mertens_second_remainder`](docs/nodes/MertensSecond.md#mertens_second_remainder) — outside source, proved in Lean in another project
+- [`ThreeKindTimes.team_together_iff_reference`](docs/nodes/ThreeKindTimes.md#team_together_iff_reference) — proved in Lean
+- [`ThreeKindTimes.team_together_iff`](docs/nodes/ThreeKindTimes.md#team_together_iff) — proved in Lean
+  - [`PileUpLock.pack_together_iff`](docs/nodes/PileUpLock.md#pack_together_iff) — proved in Lean
+- [`ThreeKindTimes.common_factor_reduction`](docs/nodes/ThreeKindTimes.md#common_factor_reduction) — proved in Lean
+  - [`ModulusLift.far_scale`](docs/nodes/ModulusLift.md#far_scale) — proved in Lean
+- [`ThreeKindTimes.three_kinds_cover_step`](docs/nodes/ThreeKindTimes.md#three_kinds_cover_step) — proved in Lean, assuming open conjecture(s)
+  - `three_kinds_cover` — open conjecture, taken as a hypothesis
+  - [`ModulusLift.far_scale`](docs/nodes/ModulusLift.md#far_scale) — proved in Lean
+- [`ThreeKindTimes.prime_times_step`](docs/nodes/ThreeKindTimes.md#prime_times_step) — proved in Lean, assuming open conjecture(s)
+  - `prime_field_prime_times` — open conjecture, taken as a hypothesis
+  - [`ModulusLift.far_scale`](docs/nodes/ModulusLift.md#far_scale) — proved in Lean
 
 ## What the network takes on trust
 
@@ -3078,6 +3108,8 @@ exactly the following, each recorded as such rather than claimed:
 - `bateman_horn_conjecture` — assumed by 
 - `lonely_runner_upto` — assumed by [`TeamShift.team_shift_step`](docs/nodes/TeamShift.md#team_shift_step), [`ResidueReduction.residue_check_forces_divisor`](docs/nodes/ResidueReduction.md#residue_check_forces_divisor)
 - `PrimeTuplesConjecture` — assumed by [`AdmissibleTuplesTauCeti.prime_tuples_infinite_twins`](docs/nodes/AdmissibleTuplesTauCeti.md#prime_tuples_infinite_twins)
+- `three_kinds_cover` — assumed by [`ThreeKindTimes.three_kinds_cover_step`](docs/nodes/ThreeKindTimes.md#three_kinds_cover_step)
+- `prime_field_prime_times` — assumed by [`ThreeKindTimes.prime_times_step`](docs/nodes/ThreeKindTimes.md#prime_times_step)
 
 **Published results, cited rather than proved in Lean:**
 
@@ -3602,6 +3634,9 @@ Nodes that apply the RNS to published work: proven results, cited theorems, or s
 - [`ErdosRankinBound`](docs/nodes/ErdosRankinBound.md)
   - [K. Ford, Sieve Methods Lecture Notes, Spring 2023](https://mail.ford126.web.illinois.edu/sieve2023.pdf) — Section 8.2.1, the Westzynthius-Erdős-Rankin argument and its parameters
   - [R. A. Rankin, The difference between consecutive prime numbers, J. London Math. Soc. 13 (1938)](https://doi.org/10.1112/jlms/s1-13.4.242) — the gap bound whose blocked-run form on the wheels is proved here
+- [`ThreeKindTimes`](docs/nodes/ThreeKindTimes.md)
+  - [Original to this project (Geoffrey Fischer, 2026-12-28) - the combination of team, prime and field-size times](https://github.com/golfbum71/RNS-Sieve-Network) — original work; the statements and the computer checks are this project's
+  - [M. Rosenfeld, The lonely runner conjecture holds for eight runners, Math. Comp. (2026), doi 10.1090/mcom/4243, arXiv 2509.14111](https://arxiv.org/abs/2509.14111) — the rational-time form of loneliness used here, and the team (Lemma 5) and small-denominator (Lemma 4) ideas this combines
 
 ## Node index
 
@@ -3753,3 +3788,4 @@ Nodes that apply the RNS to published work: proven results, cited theorems, or s
 | 149 | [`MertensFirstTauCeti`](docs/nodes/MertensFirstTauCeti.md) | Mertens' first theorem, explicit (Tau Ceti) | outside source: proved in Lean in another project |
 | 150 | [`BandSmoothCount`](docs/nodes/BandSmoothCount.md) | few numbers are built only from mid-sized wheels | proved in Lean |
 | 151 | [`ErdosRankinBound`](docs/nodes/ErdosRankinBound.md) | Rankin's bound for the longest blocked run (Erdős-Rankin, stage 2) | proved in Lean |
+| 152 | [`ThreeKindTimes`](docs/nodes/ThreeKindTimes.md) | Geo's combined method: team times, prime times and field-size times | proved in Lean; rests on open conjectures as hypotheses |

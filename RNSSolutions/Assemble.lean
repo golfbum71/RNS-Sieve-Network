@@ -82,6 +82,9 @@ import RNSSolutions.BandSmoothCount
 import RNSSolutions.SmoothNumbers
 import RNSSolutions.ErdosRankin
 import RNSSolutions.ErdosRankinBound
+import RNSSolutions.ThreeKindTimes
+import RNSSolutions.PileUpLock
+import RNSSolutions.ModulusLift
 
 /-!
 # Assembling the network
@@ -879,3 +882,27 @@ theorem RNS.ErdosRankinBound.erdos_rankin_bound_of_outside
     (RNS.MertensSecond.prime_reciprocal_upper_step hms)
 
 #print axioms RNS.ErdosRankinBound.erdos_rankin_bound_of_outside
+
+/-- `PileUpLock` → `ThreeKindTimes`: the team rule is the pack rule with speeds measured from one
+member. -/
+theorem RNS.ThreeKindTimes.team_together_iff_holds : RNS.ThreeKindTimes.team_together_iff :=
+  RNS.ThreeKindTimes.team_together_iff_step RNS.PileUpLock.pack_together_iff_holds
+
+#print axioms RNS.ThreeKindTimes.team_together_iff_holds
+
+/-- `ModulusLift` → `ThreeKindTimes`: dividing out a common factor, the lonely moment carried back
+by stretching the lap. -/
+theorem RNS.ThreeKindTimes.common_factor_reduction_holds : RNS.ThreeKindTimes.common_factor_reduction :=
+  RNS.ThreeKindTimes.common_factor_reduction_step RNS.ModulusLift.far_scale_holds
+
+/-- `ModulusLift` → `ThreeKindTimes`: the three kinds give the conjecture. -/
+theorem RNS.ThreeKindTimes.three_kinds_cover_step_holds : RNS.ThreeKindTimes.three_kinds_cover_step :=
+  RNS.ThreeKindTimes.three_kinds_cover_step_holds_from RNS.ModulusLift.far_scale_holds
+
+/-- `ModulusLift` → `ThreeKindTimes`: the prime pattern gives prime fields. -/
+theorem RNS.ThreeKindTimes.prime_times_step_holds : RNS.ThreeKindTimes.prime_times_step :=
+  RNS.ThreeKindTimes.prime_times_step_holds_from RNS.ModulusLift.far_scale_holds
+
+#print axioms RNS.ThreeKindTimes.common_factor_reduction_holds
+#print axioms RNS.ThreeKindTimes.three_kinds_cover_step_holds
+#print axioms RNS.ThreeKindTimes.prime_times_step_holds

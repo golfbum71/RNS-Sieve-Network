@@ -150,5 +150,6 @@
 | 149 | [`MertensFirstTauCeti`](MertensFirstTauCeti.md) | Mertens' first theorem, explicit (Tau Ceti) | outside source: proved in Lean in another project |
 | 150 | [`BandSmoothCount`](BandSmoothCount.md) | few numbers are built only from mid-sized wheels | proved in Lean |
 | 151 | [`ErdosRankinBound`](ErdosRankinBound.md) | Rankin's bound for the longest blocked run (Erdős-Rankin, stage 2) | proved in Lean |
+| 152 | [`ThreeKindTimes`](ThreeKindTimes.md) | Geo's combined method: team times, prime times and field-size times | proved in Lean; rests on open conjectures as hypotheses |
 
 See [`GRAPH.md`](../../GRAPH.md) for the diagrams.
