@@ -3,11 +3,7 @@ Copyright (c) 2026 Geoffrey Fischer. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Geoffrey Fischer
 -/
-import RNSSolutions.Wheel6
-import RNSSolutions.CRT
 import RNSSolutions.SquareRootShield
-import RNSSolutions.Admissibility
-import RNSSolutions.SurvivorCount
 import RNSSolutions.SingularSeries
 import RNSSolutions.TwinConstant
 import RNSSolutions.Pruning
@@ -25,7 +21,6 @@ import RNSSolutions.GapTracks
 import RNSSolutions.UniformSubdivision
 import RNSSolutions.LehmerSplit
 import RNSSolutions.Sawtooth
-import RNSSolutions.SurvivorSymmetry
 import RNSSolutions.SpreadBounds
 import RNSSolutions.TwinShare
 import RNSSolutions.LehmerExcess
@@ -100,15 +95,6 @@ finished proofs into a step's hypotheses, giving the conclusion outright.
 Each is one line, because all the mathematics is already in the step and in
 the upstream proof.
 -/
-
-/-- `CRT` → `SurvivorCount` (twin pattern). -/
-theorem RNS.SurvivorCount.twin_survivor_count_holds : RNS.SurvivorCount.twin_survivor_count :=
-  RNS.SurvivorCount.twin_survivor_count_step RNS.CRT.crt_map_bijective_holds
-
-/-- `CRT` → `SurvivorCount` (any pattern). -/
-theorem RNS.SurvivorCount.general_survivor_count_holds :
-    RNS.SurvivorCount.general_survivor_count :=
-  RNS.SurvivorCount.general_survivor_count_step RNS.CRT.crt_map_bijective_holds
 
 /-- `SurvivorCount` → `SingularSeries` (local density). -/
 theorem RNS.SingularSeries.local_density_factorization_holds :
@@ -207,8 +193,6 @@ theorem RNS.GapTracks.prime_gap_forbidden_two_from_six_plus_one_holds : RNS.GapT
 theorem RNS.GapTracks.prime_gap_same_track_of_six_dvd_holds : RNS.GapTracks.prime_gap_same_track_of_six_dvd :=
   RNS.GapTracks.prime_gap_same_track_of_six_dvd_step RNS.Wheel6.prime_gt_three_is_candidate_holds
 
-#print axioms RNS.SurvivorCount.twin_survivor_count_holds
-#print axioms RNS.SurvivorCount.general_survivor_count_holds
 #print axioms RNS.SingularSeries.local_density_factorization_holds
 #print axioms RNS.TwinConstant.twin_prime_constant_eq_classical_holds
 #print axioms RNS.Pruning.valid_starting_residues_card_formula_holds
@@ -338,13 +322,6 @@ theorem RNS.GermainAuxiliary.fermat_first_case_thirteen_holds :
 #print axioms RNS.GermainAuxiliary.fermat_first_case_seven_holds
 #print axioms RNS.GermainAuxiliary.fermat_first_case_thirteen_holds
 
-/-- `SurvivorSymmetry`: the counting form of the mirror, from the position form. -/
-theorem RNS.SurvivorSymmetry.survivor_count_reflection_holds :
-    RNS.SurvivorSymmetry.survivor_count_reflection :=
-  RNS.SurvivorSymmetry.survivor_count_reflection_step
-    RNS.SurvivorSymmetry.survivor_reflection_holds
-
-#print axioms RNS.SurvivorSymmetry.survivor_count_reflection_holds
 
 /-- `BonseCeiling` → `Schatunowsky`: 30 is the largest number whose survivors are all prime. -/
 theorem RNS.Schatunowsky.schatunowsky_bound_holds : RNS.Schatunowsky.schatunowsky_bound :=
