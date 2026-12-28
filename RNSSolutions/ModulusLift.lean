@@ -108,13 +108,9 @@ theorem gcd_ne_one_of_dvd_holds : gcd_ne_one_of_dvd := by
   -- Suppose the number shares a factor with the cycle but not with the multiple.
   intro A d d' hdd hne hone
   apply hne
-  -- Their common factor divides the number ...
-  have h1 : ((Int.gcd A d : ℕ) : ℤ) ∣ A := Int.gcd_dvd_left A d
-  -- ... and divides the multiple, since the cycle divides it.
-  have h2 : ((Int.gcd A d : ℕ) : ℤ) ∣ (d' : ℤ) :=
-    dvd_trans (Int.gcd_dvd_right A d) (Int.natCast_dvd_natCast.mpr hdd)
-  -- So it divides the number's common factor with the multiple, which is 1,
-  have h3 : Int.gcd A d ∣ Int.gcd A d' := Int.dvd_gcd h1 h2
+  -- The common factor with the cycle divides the common factor with the multiple, which is 1,
+  have h3 : Int.gcd A d ∣ Int.gcd A d' :=
+    Int.gcd_dvd_gcd_of_dvd_right A (Int.natCast_dvd_natCast.mpr hdd)
   rw [hone] at h3
   -- so it is 1, contradicting "shares a factor".
   exact Nat.dvd_one.mp h3

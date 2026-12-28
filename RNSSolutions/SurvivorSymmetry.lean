@@ -15,37 +15,15 @@ joined in `RNSSolutions/Assemble.lean`.
 
 namespace RNS.SurvivorSymmetry
 
-/-- **Key.**
-
-A wheel of the cycle divides a position exactly when it divides the
-position's reflection. -/
-private theorem dvd_reflection_iff (W : Finset Nat) (k q : Nat) (hk : k ≤ W.prod id)
-    (hq : q ∈ W) : q ∣ k ↔ q ∣ W.prod id - k := by
-  -- The wheel divides the cycle length.
-  have hP : q ∣ W.prod id := Finset.dvd_prod_of_mem id hq
-  -- (cycle length − position) + position = cycle length.
-  have e : W.prod id - k + k = W.prod id := Nat.sub_add_cancel hk
-  -- Two directions.
-  constructor
-  -- If it divides the position, it divides the difference.
-  · intro h
-    exact Nat.dvd_sub hP h
-  -- If it divides the difference, it divides (difference + position) and the difference, so it
-  -- divides the position.
-  · intro h
-    rw [← e] at hP
-    exact (Nat.dvd_add_right h).mp hP
-
-/-- **Mirror symmetry**, proved. -/
+/-- **Mirror symmetry**, proved. Every wheel divides the cycle length, so it divides a position
+exactly when it divides the cycle length minus that position. -/
 theorem survivor_reflection_holds : survivor_reflection := by
   -- Take the wheels and a position within one cycle.
   intro W k hk
-  -- Two directions, each using the lemma above for every wheel.
-  constructor
-  · intro h q hq hd
-    exact h q hq ((dvd_reflection_iff W k q hk hq).mpr hd)
-  · intro h q hq hd
-    exact h q hq ((dvd_reflection_iff W k q hk hq).mp hd)
+  -- Every wheel divides the cycle length.
+  have hcycle : ∀ q ∈ W, q ∣ W.prod id := fun q hq => Finset.dvd_prod_of_mem id hq
+  -- So, wheel by wheel, dividing the reflection is the same as dividing the position.
+  exact forall₂_congr fun q hq => not_congr (Nat.dvd_sub_iff_right hk (hcycle q hq)).symm
 
 /-- **Mirror symmetry, counting form**, from the position-by-position form.
 Split the cycle's survivors at `t`. Those up to `t` are the survivors up to

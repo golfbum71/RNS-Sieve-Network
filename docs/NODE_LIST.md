@@ -62,9 +62,7 @@ The number of positions in the combined cycle that survive every wheel is
 the product, over the wheels, of the open positions on each one: one at the
 wheel of size 2 and two fewer than the wheel size elsewhere for the twin pattern (a number and the number two above it),
 and the wheel size minus `w` for a general pattern.
-- Lean: `wheel_survivors_card_formula` (Part A, Step 4);
-  `local_survivors_gen_card`, `wheel_survivors_gen_card_formula`
-  (Part B, Step 4)
+- Lean: `twin_survivor_count`, `local_survivor_count`, `general_survivor_count`
 - Rests on: `CRT` (the source's admissibility hypothesis is unused and
   was dropped)
 - Status: Clean

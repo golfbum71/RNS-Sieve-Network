@@ -91,7 +91,7 @@ def survivor_count_reflection : Prop :=
 
 Within one cycle (a position at most the cycle length), a position survives the wheels exactly when its reflection in the combined cycle survives. Counting form (Legendre's mirror for phi(x, a)): for a non-empty set of wheels and a point before the end of the cycle, the survivors up to the point and up to its mirror point together number one full cycle's survivors.
 
-**Key step:** dvd_reflection_iff: every wheel divides the cycle length, so, for a position at most the cycle length, a wheel divides the position exactly when it divides the cycle length minus that position.
+**Key step:** survivor_reflection_holds: every wheel divides the cycle length, so, for a position at most the cycle length, a wheel divides the position exactly when it divides the cycle length minus that position.
 
 ## Published sources
 
