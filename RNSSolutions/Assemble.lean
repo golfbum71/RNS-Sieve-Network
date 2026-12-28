@@ -5,16 +5,11 @@ Authors: Geoffrey Fischer
 -/
 import RNSSolutions.Wheel6
 import RNSSolutions.CRT
-import RNSSolutions.SquareRootShield
 import RNSSolutions.Admissibility
 import RNSSolutions.SurvivorCount
 import RNSSolutions.SingularSeries
 import RNSSolutions.TwinConstant
-import RNSSolutions.Pruning
 import RNSSolutions.WheelOrder
-import RNSSolutions.ShieldCertificates
-import RNSSolutions.Infinitude
-import RNSSolutions.ColumnStructure
 import RNSSolutions.DirichletColumns
 import RNSSolutions.HardyLittlewood
 import RNSSolutions.HensleyRichards
@@ -122,59 +117,6 @@ theorem RNS.TwinConstant.twin_prime_constant_eq_classical_holds :
   RNS.TwinConstant.twin_prime_constant_eq_classical_step
     RNS.SingularSeries.factor_multipliable_holds
 
-/-- `SurvivorCount` → `Pruning`. -/
-theorem RNS.Pruning.valid_starting_residues_card_formula_holds : RNS.Pruning.valid_starting_residues_card_formula :=
-  RNS.Pruning.valid_starting_residues_card_formula_step RNS.SurvivorCount.general_survivor_count_holds
-
-/-- `SquareRootShield` → `ShieldCertificates`. -/
-theorem RNS.ShieldCertificates.prime_of_shield_cover_holds : RNS.ShieldCertificates.prime_of_shield_cover :=
-  RNS.ShieldCertificates.prime_of_shield_cover_step RNS.SquareRootShield.square_root_shield_holds
-
-/-- `SquareRootShield` → `ShieldCertificates`. -/
-theorem RNS.ShieldCertificates.family_prime_of_shield_cover_holds : RNS.ShieldCertificates.family_prime_of_shield_cover :=
-  RNS.ShieldCertificates.family_prime_of_shield_cover_step RNS.SquareRootShield.square_root_shield_holds
-
-/-- `SquareRootShield` → `ShieldCertificates`. -/
-theorem RNS.ShieldCertificates.forward_ap_prime_of_active_shield_holds : RNS.ShieldCertificates.forward_ap_prime_of_active_shield :=
-  RNS.ShieldCertificates.forward_ap_prime_of_active_shield_step RNS.SquareRootShield.square_root_shield_holds
-
-/-- `SquareRootShield` → `ShieldCertificates`. -/
-theorem RNS.ShieldCertificates.backward_ap_prime_of_active_shield_holds : RNS.ShieldCertificates.backward_ap_prime_of_active_shield :=
-  RNS.ShieldCertificates.backward_ap_prime_of_active_shield_step RNS.SquareRootShield.square_root_shield_holds
-
-/-- `SquareRootShield` → `ShieldCertificates`. -/
-theorem RNS.ShieldCertificates.tuple_prime_of_active_shield_holds : RNS.ShieldCertificates.tuple_prime_of_active_shield :=
-  RNS.ShieldCertificates.tuple_prime_of_active_shield_step RNS.SquareRootShield.square_root_shield_holds
-
-/-- `SquareRootShield` → `ShieldCertificates`. -/
-theorem RNS.ShieldCertificates.window_prime_iff_holds : RNS.ShieldCertificates.window_prime_iff :=
-  RNS.ShieldCertificates.window_prime_iff_step RNS.SquareRootShield.square_root_shield_holds
-
-/-- `SquareRootShield` → `ShieldCertificates`. -/
-theorem RNS.ShieldCertificates.window_twin_iff_holds : RNS.ShieldCertificates.window_twin_iff :=
-  RNS.ShieldCertificates.window_twin_iff_step RNS.SquareRootShield.square_root_shield_holds
-
-/-- `Admissibility` → `ShieldCertificates`: Lagrange–Waring for actual prime runs, from the
-pattern criterion. -/
-theorem RNS.ShieldCertificates.ap_prime_run_forces_divisibility_holds :
-    RNS.ShieldCertificates.ap_prime_run_forces_divisibility :=
-  RNS.ShieldCertificates.ap_prime_run_forces_divisibility_step
-    RNS.Admissibility.ap_offsets_admissible_iff_holds
-
-/-- `Admissibility` → `ShieldCertificates`: Lagrange–Waring for backward prime runs. -/
-theorem RNS.ShieldCertificates.backward_ap_prime_run_forces_divisibility_holds :
-    RNS.ShieldCertificates.backward_ap_prime_run_forces_divisibility :=
-  RNS.ShieldCertificates.backward_ap_prime_run_forces_divisibility_step
-    RNS.Admissibility.ap_offsets_admissible_iff_holds
-
-/-- `Wheel6` → `ColumnStructure`. -/
-theorem RNS.ColumnStructure.col_minus_has_minus_prime_factor_holds : RNS.ColumnStructure.col_minus_has_minus_prime_factor :=
-  RNS.ColumnStructure.col_minus_has_minus_prime_factor_step RNS.Wheel6.prime_gt_three_is_candidate_holds
-
-/-- `Wheel6` → `ColumnStructure`. -/
-theorem RNS.ColumnStructure.col_minus_composite_has_proper_minus_factor_holds : RNS.ColumnStructure.col_minus_composite_has_proper_minus_factor :=
-  RNS.ColumnStructure.col_minus_composite_has_proper_minus_factor_step RNS.Wheel6.prime_gt_three_is_candidate_holds
-
 /-- `SingularSeries`, `Admissibility` → `HardyLittlewood`. -/
 theorem RNS.HardyLittlewood.infinite_twin_primes_of_hardy_littlewood_conjecture_holds : RNS.HardyLittlewood.infinite_twin_primes_of_hardy_littlewood_conjecture :=
   RNS.HardyLittlewood.infinite_twin_primes_of_hardy_littlewood_conjecture_step RNS.SingularSeries.hardy_littlewood_constant_pos_holds RNS.Admissibility.zero_two_admissible_holds
@@ -211,18 +153,6 @@ theorem RNS.GapTracks.prime_gap_same_track_of_six_dvd_holds : RNS.GapTracks.prim
 #print axioms RNS.SurvivorCount.general_survivor_count_holds
 #print axioms RNS.SingularSeries.local_density_factorization_holds
 #print axioms RNS.TwinConstant.twin_prime_constant_eq_classical_holds
-#print axioms RNS.Pruning.valid_starting_residues_card_formula_holds
-#print axioms RNS.ShieldCertificates.prime_of_shield_cover_holds
-#print axioms RNS.ShieldCertificates.family_prime_of_shield_cover_holds
-#print axioms RNS.ShieldCertificates.forward_ap_prime_of_active_shield_holds
-#print axioms RNS.ShieldCertificates.backward_ap_prime_of_active_shield_holds
-#print axioms RNS.ShieldCertificates.tuple_prime_of_active_shield_holds
-#print axioms RNS.ShieldCertificates.window_prime_iff_holds
-#print axioms RNS.ShieldCertificates.window_twin_iff_holds
-#print axioms RNS.ShieldCertificates.ap_prime_run_forces_divisibility_holds
-#print axioms RNS.ShieldCertificates.backward_ap_prime_run_forces_divisibility_holds
-#print axioms RNS.ColumnStructure.col_minus_has_minus_prime_factor_holds
-#print axioms RNS.ColumnStructure.col_minus_composite_has_proper_minus_factor_holds
 #print axioms RNS.HardyLittlewood.infinite_twin_primes_of_hardy_littlewood_conjecture_holds
 #print axioms RNS.SophieGermainWheel.sophie_germain_mod_six_holds
 #print axioms RNS.SophieGermainWheel.sophie_germain_last_digit_holds
