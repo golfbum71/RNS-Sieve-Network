@@ -148,7 +148,7 @@ def backward_ap_hits_wheel : Prop :=
 wheel, is shorter than the wheel.
 
 **Run-length bound, backward.** -/
-def backward_ap_prime_run_length_lt_of_above : Prop :=
+def backward_ap_prime_run_length_lt_of_lt_bottom : Prop :=
   ∀ top step count q : Nat, q.Prime → ¬ q ∣ step → q < top - (count - 1) * step →
     (∀ i ∈ Finset.range count, (top - i * step).Prime) → count < q
 

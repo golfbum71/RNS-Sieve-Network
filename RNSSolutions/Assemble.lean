@@ -87,6 +87,9 @@ import RNSSolutions.BandSmoothCount
 import RNSSolutions.SmoothNumbers
 import RNSSolutions.ErdosRankin
 import RNSSolutions.ErdosRankinBound
+import RNSSolutions.ThreeKindTimes
+import RNSSolutions.PileUpLock
+import RNSSolutions.ModulusLift
 
 /-!
 # Assembling the network
@@ -123,8 +126,9 @@ theorem RNS.TwinConstant.twin_prime_constant_eq_classical_holds :
     RNS.SingularSeries.factor_multipliable_holds
 
 /-- `SurvivorCount` → `Pruning`. -/
-theorem RNS.Pruning.valid_starting_residues_card_formula_holds : RNS.Pruning.valid_starting_residues_card_formula :=
-  RNS.Pruning.valid_starting_residues_card_formula_step RNS.SurvivorCount.general_survivor_count_holds
+theorem RNS.Pruning.card_wheel_survivors_gen_ap_offsets_holds :
+    RNS.Pruning.card_wheel_survivors_gen_ap_offsets :=
+  RNS.Pruning.card_wheel_survivors_gen_ap_offsets_step RNS.SurvivorCount.general_survivor_count_holds
 
 /-- `SquareRootShield` → `ShieldCertificates`. -/
 theorem RNS.ShieldCertificates.prime_of_shield_cover_holds : RNS.ShieldCertificates.prime_of_shield_cover :=
@@ -211,7 +215,7 @@ theorem RNS.GapTracks.prime_gap_same_track_of_six_dvd_holds : RNS.GapTracks.prim
 #print axioms RNS.SurvivorCount.general_survivor_count_holds
 #print axioms RNS.SingularSeries.local_density_factorization_holds
 #print axioms RNS.TwinConstant.twin_prime_constant_eq_classical_holds
-#print axioms RNS.Pruning.valid_starting_residues_card_formula_holds
+#print axioms RNS.Pruning.card_wheel_survivors_gen_ap_offsets_holds
 #print axioms RNS.ShieldCertificates.prime_of_shield_cover_holds
 #print axioms RNS.ShieldCertificates.family_prime_of_shield_cover_holds
 #print axioms RNS.ShieldCertificates.forward_ap_prime_of_active_shield_holds
@@ -949,3 +953,27 @@ theorem RNS.ErdosRankinBound.erdos_rankin_bound_of_outside
     (RNS.MertensSecond.prime_reciprocal_upper_step hms)
 
 #print axioms RNS.ErdosRankinBound.erdos_rankin_bound_of_outside
+
+/-- `PileUpLock` → `ThreeKindTimes`: the team rule is the pack rule with speeds measured from one
+member. -/
+theorem RNS.ThreeKindTimes.team_together_iff_holds : RNS.ThreeKindTimes.team_together_iff :=
+  RNS.ThreeKindTimes.team_together_iff_step RNS.PileUpLock.pack_together_iff_holds
+
+#print axioms RNS.ThreeKindTimes.team_together_iff_holds
+
+/-- `ModulusLift` → `ThreeKindTimes`: dividing out a common factor, the lonely moment carried back
+by stretching the lap. -/
+theorem RNS.ThreeKindTimes.common_factor_reduction_holds : RNS.ThreeKindTimes.common_factor_reduction :=
+  RNS.ThreeKindTimes.common_factor_reduction_step RNS.ModulusLift.far_scale_holds
+
+/-- `ModulusLift` → `ThreeKindTimes`: the three kinds give the conjecture. -/
+theorem RNS.ThreeKindTimes.three_kinds_cover_step_holds : RNS.ThreeKindTimes.three_kinds_cover_step :=
+  RNS.ThreeKindTimes.three_kinds_cover_step_holds_from RNS.ModulusLift.far_scale_holds
+
+/-- `ModulusLift` → `ThreeKindTimes`: the prime pattern gives prime fields. -/
+theorem RNS.ThreeKindTimes.prime_times_step_holds : RNS.ThreeKindTimes.prime_times_step :=
+  RNS.ThreeKindTimes.prime_times_step_holds_from RNS.ModulusLift.far_scale_holds
+
+#print axioms RNS.ThreeKindTimes.common_factor_reduction_holds
+#print axioms RNS.ThreeKindTimes.three_kinds_cover_step_holds
+#print axioms RNS.ThreeKindTimes.prime_times_step_holds

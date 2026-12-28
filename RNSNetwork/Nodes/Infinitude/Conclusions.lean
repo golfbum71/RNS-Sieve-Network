@@ -22,23 +22,17 @@ Source of record: `rns_sieve_6.lean` (`rns_primes_unbounded`,
 
 namespace RNS.Infinitude
 
-/-- In plain words: However big a number you pick, there is a prime at least that big (Euclid:
-multiply all the wheels below it and add one).
+/-- In plain words: However big a number you pick, there is a prime at least that big.
 
-**Euclid, via the combined cycle.** At or above every bound there is a prime:
-the combined cycle of all primes below the bound, plus one, has a prime
-factor that cannot be below the bound. -/
+**Euclid's theorem.** At or above every bound there is a prime. -/
 def euclid_primes_unbounded : Prop :=
   ∀ limit : Nat, ∃ p, p.Prime ∧ limit ≤ p
 
-/-- In plain words: No number has all the primes below it; if it did, there would not be enough ways
-to build the numbers up to a big enough ceiling.
+/-- In plain words: No number has all the primes below it.
 
-**No finite supply of wheels, by counting.** For no bound are all primes
-below it: if they were, every number would be a square times a divisor of the
-fixed combined cycle, and there are too few such pairs to cover every number
-up to a large enough ceiling. -/
-def squarefree_counting_no_finite_supply : Prop :=
+**No bound exceeds every prime.** The same fact as Euclid's theorem in its other
+form, proved independently by counting square-free parts. -/
+def squarefree_primes_unbounded : Prop :=
   ∀ limit : Nat, ¬ ∀ p, p.Prime → p < limit
 
 end RNS.Infinitude

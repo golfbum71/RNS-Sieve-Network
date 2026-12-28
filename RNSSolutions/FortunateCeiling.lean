@@ -5,6 +5,7 @@ Authors: Geoffrey Fischer
 -/
 import RNSNetwork.Nodes.FortunateCeiling.Conclusions
 import RNSNetwork.Nodes.ShieldCertificates.Conclusions
+import RNSSolutions.Shared.WheelFacts
 import Mathlib.Tactic.Positivity                  -- `Finset.prod_pos`
 import Mathlib.Data.Nat.Prime.Basic               -- `Nat.not_prime_of_dvd_of_lt`
 import Mathlib.Data.Nat.Prime.Infinite            -- `Nat.exists_infinite_primes`
@@ -38,14 +39,6 @@ which uses Mathlib's Dirichlet theorem.
 
 namespace RNS.FortunateCeiling
 
-/-- **Routine.** The cycle of the wheels is positive. -/
-private theorem cycle_pos (L : Nat) : 0 < primorial_modulus L := by
-  unfold primorial_modulus
-  apply Finset.prod_pos
-  intro q hq
-  unfold active_primes at hq
-  exact (Finset.mem_filter.mp hq).2.pos
-
 /-- The claim `shift_avoids_wheels`. -/
 theorem shift_avoids_wheels_holds : shift_avoids_wheels := by
   -- Suppose a wheel q below L divided m.
@@ -61,7 +54,7 @@ theorem shift_avoids_wheels_holds : shift_avoids_wheels := by
   -- hence the prime cycle + m,
   have hsum : q ∣ primorial_modulus L + m := Nat.dvd_add hqQ hdvd
   -- and q is at most the cycle.
-  have hQ : q ≤ primorial_modulus L := Nat.le_of_dvd (cycle_pos L) hqQ
+  have hQ : q ≤ primorial_modulus L := Nat.le_of_dvd (WheelFacts.primorial_modulus_pos L) hqQ
   -- A prime's divisors are 1 and itself; q is not 1 and is smaller than cycle + m. Contradiction.
   rcases hP.eq_one_or_self_of_dvd q hsum with h1 | h2
   · exact hq.one_lt.ne' h1
@@ -278,7 +271,7 @@ theorem smallest_composite_shift_spec_holds : smallest_composite_shift_spec := b
   -- The product of the first n primes is positive,
   have hQ : 0 < ∏ i ∈ Finset.range n, Nat.nth Nat.Prime i := by
     rw [first_primes_eq_cycle_holds n]
-    exact cycle_pos _
+    exact WheelFacts.primorial_modulus_pos _
   -- so a composite shift exists, and the smallest one has the property.
   exact Nat.sInf_mem (composite_set_nonempty _ hQ)
 

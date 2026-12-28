@@ -38,7 +38,7 @@ information as one position on each individual wheel.
 ### 3. `SquareRootShield` — trial division only needs small wheels
 A number is prime exactly when no prime at or below the square root of the
 ceiling divides it.
-- Lean: `square_root_shield` (Part A, Step 5)
+- Lean: `square_root_shield`
 - Rests on: Mathlib only
 - Status: Clean
 
@@ -91,11 +91,11 @@ textbook value: 2 times the product, over odd primes, of one minus one over
 - Status: Clean
 
 ### 8. `Pruning` — which starting positions are worth testing
-Once the Lagrange–Waring condition is met, the number of starting positions
-left to test for an evenly spaced prime run is an exact product over the
-wheels: one fewer than the wheel size where the wheel divides the spacing,
-and the run length fewer elsewhere.
-- Lean: `valid_starting_residues_card_formula` (Part E)
+For any spacing, the number of starting positions left to test for an evenly
+spaced prime run is an exact product over the wheels: one fewer than the wheel
+size where the wheel divides the spacing, and the run length fewer elsewhere
+(0 when the run is at least as long as the wheel).
+- Lean: `card_wheel_survivors_gen_ap_offsets`
 - Rests on: `SurvivorCount` (with no admissibility hypothesis on the survivor
   count, `Admissibility` is not needed)
 - Status: Clean
@@ -123,11 +123,14 @@ divide the spacing must block one of any run as long as the wheel itself,
 which caps the run length and forces the Lagrange–Waring condition on real
 prime runs. Between a cutoff and its square, prime means exactly "no wheel
 divides it."
-- Lean: `prime_of_shield_cover`, `family_prime_of_shield_cover`,
+- Lean: `prime_of_shield_cover`, `active_primes_cover`,
+  `family_prime_of_shield_cover`,
   `forward_ap_prime_of_active_shield`, `backward_ap_prime_of_active_shield`,
   `tuple_prime_of_active_shield`, `ap_hits_wheel`,
   `ap_prime_run_length_lt_of_lt_start`, `ap_prime_run_forces_divisibility`,
-  `window_prime_iff`, `window_twin_iff`, and the backward versions
+  `window_prime_iff`, `window_twin_iff`, `backward_ap_hits_wheel`,
+  `backward_ap_prime_run_length_lt_of_lt_bottom`,
+  `backward_ap_prime_run_forces_divisibility`
 - Rests on: `SquareRootShield` (the certificates and windows) and
   `Admissibility` (`ap_prime_run_forces_divisibility` and its backward
   version: a prime run's offset pattern is admissible, so
@@ -142,8 +145,7 @@ divides it."
 Euclid's argument using the combined cycle plus one; and a counting
 argument showing a fixed finite set of wheels cannot build enough
 square-free parts for every number.
-- Lean: `rns_primes_unbounded`, `rns_wheel_supply_cannot_be_finite`,
-  `rns_infinitude_via_squarefree_counting`
+- Lean: `euclid_primes_unbounded`, `squarefree_primes_unbounded`
 - Rests on: Vocabulary only
 - Status: Clean
 
@@ -1721,3 +1723,9 @@ For all large x, some choice of one blocked position per wheel up to x blocks a 
 - Lean: `erdos_rankin_bound`; joined to the outside claims as `erdos_rankin_bound_of_outside` (PNT+'s prime number theorem and Mertens second, Tau Ceti's Mertens third and first)
 - Rests on: `ErdosRankin`, `BandSmoothCount`, `PrimeNumberTheorem`, `MertensTauCeti`, `MertensSecond`
 - Status: Clean. Proved; `#print axioms` shows only the standard three (GitHub Actions build, 2026-12-27).
+
+### 152. `ThreeKindTimes` — Geo's combined method: team times, prime times and field-size times (Lonely Runner)
+The runner to be lonely stands still. Three kinds of time: a team time (a team of at least two runners held together), a prime time (prime denominator, the prime break-out) and a field-size time (denominator the number of runners). Open statements, never claimed, for speeds with no common factor: one of the three kinds always gives a lonely time (`three_kinds_cover`), and a prime time does whenever the number of runners is prime (`prime_field_prime_times`); checked by computer for fields of 3 to 8 runners with small speeds and no common factor, which is evidence, not proof. Proved: the team rule (a team is together exactly when the denominator divides the greatest common factor of its speed differences times the numerator), that sets with no common factor are enough (`common_factor_reduction`), and the steps from each open statement to the lonely-runner statement.
+- Lean: `team_together_iff_reference`, `team_together_iff`, `common_factor_reduction`, `three_kinds_cover_step`, `prime_times_step`
+- Rests on: `PileUpLock`, `ModulusLift`
+- Status: Clean. Proved; `#print axioms` shows only the standard three (GitHub Actions build, 2026-12-28). The two open statements are stated, never claimed.

@@ -416,8 +416,8 @@ def backward_ap_hits_wheel : Prop :=
 
 **Proof:** `RNS.ShieldCertificates.backward_ap_hits_wheel_holds` in [`RNSSolutions/ShieldCertificates.lean`](../../RNSSolutions/ShieldCertificates.lean)
 
-<a id="backward_ap_prime_run_length_lt_of_above"></a>
-### `backward_ap_prime_run_length_lt_of_above`
+<a id="backward_ap_prime_run_length_lt_of_lt_bottom"></a>
+### `backward_ap_prime_run_length_lt_of_lt_bottom`
 
 An evenly spaced run of primes going down, whose bottom term is above such a wheel, is shorter than the wheel.
 
@@ -437,14 +437,14 @@ a - id \text{ prime for all } 0 \le i < k \ \Longrightarrow \ k < q
 wheel, is shorter than the wheel.
 
 **Run-length bound, backward.** -/
-def backward_ap_prime_run_length_lt_of_above : Prop :=
+def backward_ap_prime_run_length_lt_of_lt_bottom : Prop :=
   ∀ top step count q : Nat, q.Prime → ¬ q ∣ step → q < top - (count - 1) * step →
     (∀ i ∈ Finset.range count, (top - i * step).Prime) → count < q
 ```
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
-**Proof:** `RNS.ShieldCertificates.backward_ap_prime_run_length_lt_of_above_holds` in [`RNSSolutions/ShieldCertificates.lean`](../../RNSSolutions/ShieldCertificates.lean)
+**Proof:** `RNS.ShieldCertificates.backward_ap_prime_run_length_lt_of_lt_bottom_holds` in [`RNSSolutions/ShieldCertificates.lean`](../../RNSSolutions/ShieldCertificates.lean)
 
 <a id="backward_ap_prime_run_forces_divisibility"></a>
 ### `backward_ap_prime_run_forces_divisibility`
@@ -497,7 +497,7 @@ Published work this node rests on or relates to; each entry says how.
 
 Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
 
-- [`Pruning`](Pruning.md) — Pruning counts the starting positions for a run whose spacing meets the Lagrange–Waring condition; the forward and backward certificates here prove the runs it finds are prime
+- [`Pruning`](Pruning.md) — Pruning counts the starting positions for a run, and the count is 0 when a wheel in use breaks the Lagrange–Waring condition; the forward and backward certificates here prove the runs it finds are prime
 
 ## History
 
@@ -505,6 +505,7 @@ How this node was found and built, including changes of approach that the final 
 
 - 2026-12-07: Tie the progression nodes together: Admissibility -> ShieldCertificates (re-applied on current main from progression-arrows)
 - 2026-12-28: The two Lagrange-Waring claims strengthened to the classical theorem: the condition that the run starts above its length is gone, and the one true exception (the length is a prime and is the first term) is stated instead
+- 2026-12-28: Outside review: backward_ap_prime_run_length_lt_of_above renamed backward_ap_prime_run_length_lt_of_lt_bottom, matching its forward twin (statement unchanged); the backward claims are now proved from the forward ones
 
 ## Used by
 

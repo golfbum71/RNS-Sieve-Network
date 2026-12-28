@@ -130,3 +130,4 @@ import RNSNetwork.Nodes.ErdosRankin.Conclusions
 import RNSNetwork.Nodes.MertensFirstTauCeti.Conclusions
 import RNSNetwork.Nodes.BandSmoothCount.Conclusions
 import RNSNetwork.Nodes.ErdosRankinBound.Conclusions
+import RNSNetwork.Nodes.ThreeKindTimes.Conclusions

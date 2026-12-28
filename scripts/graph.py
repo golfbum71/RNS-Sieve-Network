@@ -338,7 +338,7 @@ GROUPS = [
     ("lonely", "The Lonely Runner: pile-ups, shifts and residue sieves", [
         "PileUpLock", "SmallDivisorPulse", "TeamShift", "ResidueReduction", "LonelyRecords",
         "ModulusLift", "FieldSizeTimes", "LonelyConnections", "JacobsthalTightness",
-        "TightFromBlockedRun"]),
+        "TightFromBlockedRun", "ThreeKindTimes"]),
 ]
 GROUP_TITLE = {key: title for key, title, _ in GROUPS}
 GROUP_TITLE["other"] = "Other"

@@ -11,7 +11,7 @@
 <a id="euclid_primes_unbounded"></a>
 ### `euclid_primes_unbounded`
 
-However big a number you pick, there is a prime at least that big (Euclid: multiply all the wheels below it and add one).
+However big a number you pick, there is a prime at least that big.
 
 At or above every bound there is a prime (Euclid, via the combined cycle plus one).
 
@@ -22,12 +22,9 @@ At or above every bound there is a prime (Euclid, via the combined cycle plus on
 ```
 
 ```lean
-/-- In plain words: However big a number you pick, there is a prime at least that big (Euclid:
-multiply all the wheels below it and add one).
+/-- In plain words: However big a number you pick, there is a prime at least that big.
 
-**Euclid, via the combined cycle.** At or above every bound there is a prime:
-the combined cycle of all primes below the bound, plus one, has a prime
-factor that cannot be below the bound. -/
+**Euclid's theorem.** At or above every bound there is a prime. -/
 def euclid_primes_unbounded : Prop :=
   ∀ limit : Nat, ∃ p, p.Prime ∧ limit ≤ p
 ```
@@ -36,10 +33,10 @@ def euclid_primes_unbounded : Prop :=
 
 **Proof:** `RNS.Infinitude.euclid_primes_unbounded_holds` in [`RNSSolutions/Infinitude.lean`](../../RNSSolutions/Infinitude.lean)
 
-<a id="squarefree_counting_no_finite_supply"></a>
-### `squarefree_counting_no_finite_supply`
+<a id="squarefree_primes_unbounded"></a>
+### `squarefree_primes_unbounded`
 
-No number has all the primes below it; if it did, there would not be enough ways to build the numbers up to a big enough ceiling.
+No number has all the primes below it.
 
 No bound has all primes below it (square-free counting).
 
@@ -50,20 +47,17 @@ No bound has all primes below it (square-free counting).
 ```
 
 ```lean
-/-- In plain words: No number has all the primes below it; if it did, there would not be enough ways
-to build the numbers up to a big enough ceiling.
+/-- In plain words: No number has all the primes below it.
 
-**No finite supply of wheels, by counting.** For no bound are all primes
-below it: if they were, every number would be a square times a divisor of the
-fixed combined cycle, and there are too few such pairs to cover every number
-up to a large enough ceiling. -/
-def squarefree_counting_no_finite_supply : Prop :=
+**No bound exceeds every prime.** The same fact as Euclid's theorem in its other
+form, proved independently by counting square-free parts. -/
+def squarefree_primes_unbounded : Prop :=
   ∀ limit : Nat, ¬ ∀ p, p.Prime → p < limit
 ```
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
-**Proof:** `RNS.Infinitude.squarefree_counting_no_finite_supply_holds` in [`RNSSolutions/Infinitude.lean`](../../RNSSolutions/Infinitude.lean)
+**Proof:** `RNS.Infinitude.squarefree_primes_unbounded_holds` in [`RNSSolutions/Infinitude.lean`](../../RNSSolutions/Infinitude.lean)
 
 ## Explanation
 
@@ -90,6 +84,7 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 How this node was found and built, including changes of approach that the final proof does not show.
 
 - 2026-11-04: First batch of 20 nodes split out of rns_sieve_6.lean, infinitude sections; claims, proofs and Assemble lines written together (commit: All 20 nodes, Assemble, regenerated graph)
+- 2026-12-28: Outside review: squarefree_counting_no_finite_supply renamed squarefree_primes_unbounded, matching its sibling claims; statement unchanged
 
 ## Files
 

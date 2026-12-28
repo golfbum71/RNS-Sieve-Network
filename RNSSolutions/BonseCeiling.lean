@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Geoffrey Fischer
 -/
 import RNSNetwork.Nodes.BonseCeiling.Conclusions
+import RNSSolutions.Shared.WheelFacts
 import Mathlib.NumberTheory.Bertrand   -- `Nat.exists_prime_lt_and_le_two_mul`; brings in the
                                        -- big-operator lemmas used below
 import Mathlib.Tactic.NormNum.Prime    -- `norm_num` proving small numbers prime
@@ -45,13 +46,6 @@ private theorem subset_prod_dvd {s : Finset Nat} {m : Nat} (h : s ⊆ active_pri
   unfold primorial_modulus
   exact Dvd.intro_left _ (Finset.prod_sdiff h)
 
-/-- **Routine.**
-
-The combined cycle is positive. -/
-private theorem primorial_pos (m : Nat) : 0 < primorial_modulus m := by
-  unfold primorial_modulus
-  exact Finset.prod_pos fun i hi => (Finset.mem_filter.mp hi).2.pos
-
 /-- **Step.**
 
 For a prime `q` below `p`, the cycle for `p` is at least `q` times the
@@ -72,7 +66,7 @@ private theorem cycle_step {q p : Nat} (hq : q.Prime) (hqp : q < p) :
   have hdvd := subset_prod_dvd hsub
   rw [Finset.prod_insert hnot] at hdvd
   -- ... and is at most it.
-  exact Nat.le_of_dvd (primorial_pos p) hdvd
+  exact Nat.le_of_dvd (WheelFacts.primorial_modulus_pos p) hdvd
 
 /-- **Routine.**
 
@@ -130,7 +124,7 @@ theorem ceiling_inside_cycle_holds : ceiling_inside_cycle := by
         have h210 : ({2, 3, 5, 7} : Finset Nat).prod id = 210 := by decide
         -- so the product below p is at least 210,
         have hle210 : 210 ≤ primorial_modulus p := by
-          rw [← h210]; exact Nat.le_of_dvd (primorial_pos p) (subset_prod_dvd hsub)
+          rw [← h210]; exact Nat.le_of_dvd (WheelFacts.primorial_modulus_pos p) (subset_prod_dvd hsub)
         -- and p² is at most 169.
         have hsq : p ^ 2 ≤ 13 ^ 2 := Nat.pow_le_pow_left hp13 2
         norm_num at hsq
@@ -145,7 +139,7 @@ theorem ceiling_inside_cycle_holds : ceiling_inside_cycle := by
         have h30030 : ({2, 3, 5, 7, 11, 13} : Finset Nat).prod id = 30030 := by decide
         -- so the product below p is at least 30030,
         have hle : 30030 ≤ primorial_modulus p := by
-          rw [← h30030]; exact Nat.le_of_dvd (primorial_pos p) (subset_prod_dvd hsub)
+          rw [← h30030]; exact Nat.le_of_dvd (WheelFacts.primorial_modulus_pos p) (subset_prod_dvd hsub)
         -- and p² is at most 361.
         have hsq : p ^ 2 ≤ 19 ^ 2 := Nat.pow_le_pow_left hp19 2
         norm_num at hsq

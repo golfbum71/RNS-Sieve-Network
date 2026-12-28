@@ -46,7 +46,7 @@ def square_root_shield : Prop :=
 
 A number from 2 up to the ceiling is prime exactly when no prime smaller than it, and at or below the square root of the ceiling, divides it.
 
-**Key step:** A number that is not prime has a factor no bigger than its own square root, and the smallest factor of that factor is a prime that is just as small (Nat.prime_def_le_sqrt and Nat.minFac).
+**Key step:** The smallest prime factor of a number that is not prime has a square no bigger than the number (Nat.minFac_sq_le_self), so it is at most the square root of the number, and of the ceiling.
 
 ## Published sources
 

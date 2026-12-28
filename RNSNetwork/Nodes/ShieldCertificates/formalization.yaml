@@ -284,8 +284,8 @@ conclusions:
           Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-04). Recorded as noncompliant only because no Comparator
           receipt exists yet.
     designated: lean-proof
-  - id: backward_ap_prime_run_length_lt_of_above
-    declaration: RNS.ShieldCertificates.backward_ap_prime_run_length_lt_of_above
+  - id: backward_ap_prime_run_length_lt_of_lt_bottom
+    declaration: RNS.ShieldCertificates.backward_ap_prime_run_length_lt_of_lt_bottom
     summary: "The run-length bound for backward runs."
     plain: "An evenly spaced run of primes going down, whose bottom term is above such a wheel, is shorter than the wheel."
     math: |
@@ -298,7 +298,7 @@ conclusions:
       - id: lean-proof
         kind: lean-noncompliant
         solution: RNSSolutions/ShieldCertificates.lean
-        declaration: RNS.ShieldCertificates.backward_ap_prime_run_length_lt_of_above_holds
+        declaration: RNS.ShieldCertificates.backward_ap_prime_run_length_lt_of_lt_bottom_holds
         note: >-
           Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-04). Recorded as noncompliant only because no Comparator
           receipt exists yet.
@@ -343,7 +343,7 @@ sources:
     relationship: "the classical theorem of Waring and Lagrange with its exception, for increasing progressions of an odd number of terms above 3; the claim here covers every length, and allows spacing zero"
 related:
 - node: Pruning
-  note: "Pruning counts the starting positions for a run whose spacing meets the Lagrange–Waring condition; the forward and backward certificates here prove the runs it finds are prime"
+  note: "Pruning counts the starting positions for a run, and the count is 0 when a wheel in use breaks the Lagrange–Waring condition; the forward and backward certificates here prove the runs it finds are prime"
 
 # How the node was found and built (seeded from the commit log, 2026-12-12;
 # add changes of approach and dead ends by hand).
@@ -352,3 +352,5 @@ history:
     note: "Tie the progression nodes together: Admissibility -> ShieldCertificates (re-applied on current main from progression-arrows)"
   - date: "2026-12-28"
     note: "The two Lagrange-Waring claims strengthened to the classical theorem: the condition that the run starts above its length is gone, and the one true exception (the length is a prime and is the first term) is stated instead"
+  - date: "2026-12-28"
+    note: "Outside review: backward_ap_prime_run_length_lt_of_above renamed backward_ap_prime_run_length_lt_of_lt_bottom, matching its forward twin (statement unchanged); the backward claims are now proved from the forward ones"

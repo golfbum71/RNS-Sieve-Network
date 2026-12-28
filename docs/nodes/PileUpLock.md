@@ -194,6 +194,7 @@ How this node was found and built, including changes of approach that the final 
 ## Used by
 
 - [`PileUpLock`](PileUpLock.md)
+- [`ThreeKindTimes`](ThreeKindTimes.md)
 
 ## Files
 
