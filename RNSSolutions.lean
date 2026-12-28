@@ -121,3 +121,4 @@ import RNSSolutions.DefinitionLinks
 import RNSSolutions.Shared.GrowthFacts
 import RNSSolutions.Shared.WheelFacts
 import RNSSolutions.Shared.BrunSieveFacts
+import RNSSolutions.ThreeKindTimes

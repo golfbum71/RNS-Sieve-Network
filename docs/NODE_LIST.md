@@ -1721,3 +1721,9 @@ For all large x, some choice of one blocked position per wheel up to x blocks a 
 - Lean: `erdos_rankin_bound`; joined to the outside claims as `erdos_rankin_bound_of_outside` (PNT+'s prime number theorem and Mertens second, Tau Ceti's Mertens third and first)
 - Rests on: `ErdosRankin`, `BandSmoothCount`, `PrimeNumberTheorem`, `MertensTauCeti`, `MertensSecond`
 - Status: Clean. Proved; `#print axioms` shows only the standard three (GitHub Actions build, 2026-12-27).
+
+### 152. `ThreeKindTimes` — Geo's combined method: team times, prime times and field-size times (Lonely Runner)
+The runner to be lonely stands still. Three kinds of time: a team time (a team of at least two runners held together), a prime time (prime denominator, the prime break-out) and a field-size time (denominator the number of runners). Open statements, never claimed: one of the three kinds always gives a lonely time (`three_kinds_cover`), and a prime time does whenever the number of runners is prime (`prime_field_prime_times`); checked by computer for fields of 3 to 8 runners with small speeds, which is evidence, not proof. Proved: the team rule (a team is together exactly when the denominator divides the greatest common factor of its speed differences times the numerator) and the steps from each open statement to the lonely-runner statement.
+- Lean: `team_together_iff_reference`, `team_together_iff`, `three_kinds_cover_step`, `prime_times_step`
+- Rests on: `PileUpLock`
+- Status: Draft, waiting for the GitHub build.

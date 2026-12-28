@@ -1,0 +1,136 @@
+# Node metadata, following the shape of IEANTN's formalization.yaml.
+# Lonely Runner family, built 2026-12-28. See docs/NODE_LIST.md.
+
+node:
+  id: ThreeKindTimes.v1
+  family: ThreeKindTimes
+  version: v1
+  order: 152
+  kind: original
+  status: active
+  group: lonely
+  title: 'Geo''s combined method: team times, prime times and field-size times'
+  description: 'Geo''s combined method for the Lonely Runner, stated so that a later proof can plug
+    into it. The runner to be lonely stands still. Three kinds of time are tried: a team time, when a team
+    of at least two runners sharing a factor is held together and the others are spread; a prime time,
+    when the denominator is a prime, so every runner whose speed the prime does not divide is off the
+    start (the prime break-out); and a field-size time, when the denominator is the number of runners
+    (the tight sets). The open statement three_kinds_cover says one of the three kinds always gives a lonely
+    time; prime_field_prime_times says a prime time alone does whenever the number of runners is prime.
+    Both are open and never claimed here. Checked by computer (Python, 2026-12-28) on fields of runners with positive speeds, one of them the target, speeds measured from the target, all speed differences sharing no common factor, prime denominators below 200: the three kinds found a lonely time in every case tried, for fields of 3 runners with speeds up to 30 (8130 fields), 4 up to 25, 5 up to 20 (74760), 6 up to 16, 7 up to 14 (24010) and 8 up to 13 (10296). Prime times alone were enough for the fields of 3, 5 and 7 runners; fields of 4 and 6 runners needed field-size times in 84 and 66 cases, and fields of 8 in 20. These checks are evidence, not proof. Proved in Lean:
+    the team rule (a team is together exactly when the denominator divides the greatest common factor of
+    its speed differences times the numerator) and the two steps from the open statements to the
+    lonely-runner statement.'
+  improves: 'PileUpLock''s pack rule measures runners from the start; here the same rule measures a team
+    from one of its own members, so a team can be held together anywhere on the track, not only at the
+    start. The combination of the three kinds of time is new: earlier nodes use each kind separately
+    (TeamShift, FieldSizeTimes, SmallDivisorPulse).'
+  key_step: "team_together_iff_holds: the pack rule of PileUpLock with every speed measured from one chosen speed."
+  notation: |
+    $\|x\|$ is the distance from $x$ to the nearest whole number.
+
+    $S$ is a finite set of nonzero integer speeds (the runner to be lonely stands still). A time $t = k/m$ is **lonely** for $S$ when $\|vt\| \ge \dfrac{1}{|S|+1}$ for every $v \in S$.
+
+    A team $T \subseteq S$ is **together** at $t = k/m$ when $m \mid (a-b)k$ for all $a, b \in T$.
+
+    $\mathrm{LR}(c)$, the lonely runner statement up to $c$: every set of at most $c$ nonzero integer speeds has a lonely time.
+conclusions:
+- id: team_together_iff_reference
+  declaration: RNS.ThreeKindTimes.team_together_iff_reference
+  summary: A team is together exactly when every member is at the same place as one chosen member.
+  plain: "A team is together at a time exactly when every member is at the same place as one chosen member, that is, when the denominator divides each member's speed difference from that member times the numerator."
+  math: |
+    For $a \in T$:
+
+    $$T \text{ together at } \tfrac{k}{m} \iff m \mid (b-a)k \ \text{ for every } b \in T$$
+  imports: []
+  imports_status: none
+  justifications:
+  - id: lean-proof
+    kind: lean-draft
+    solution: RNSSolutions/ThreeKindTimes.lean
+    declaration: RNS.ThreeKindTimes.team_together_iff_reference_holds
+    note: Draft, waiting for the GitHub build.
+  designated: lean-proof
+- id: team_together_iff
+  declaration: RNS.ThreeKindTimes.team_together_iff
+  summary: All members of a team are at the same place as one chosen speed exactly when the denominator
+    divides the greatest common factor of their differences from that speed, times the numerator.
+  plain: "Every member of a team is at the same place as one chosen runner exactly when the denominator divides the numerator times the greatest common factor of the members' speed differences from that runner, so whether a team frees the target is a finite check over that many numerators."
+  math: |
+    For any speed $a$:
+
+    $$m \mid (b-a)k \ \text{ for every } b \in T \iff m \mid \gcd_{b \in T}(b-a)\cdot k$$
+  imports:
+  - PileUpLock.v1.pack_together_iff
+  imports_status: identified
+  justifications:
+  - id: lean-proof
+    kind: lean-draft
+    solution: RNSSolutions/ThreeKindTimes.lean
+    declaration: RNS.ThreeKindTimes.team_together_iff_step
+    note: Draft, waiting for the GitHub build.
+  designated: lean-proof
+- id: three_kinds_cover_step
+  declaration: RNS.ThreeKindTimes.three_kinds_cover_step
+  summary: If the three kinds of time cover every set of speeds for fields up to a given size, the
+    Lonely Runner Conjecture holds for fields up to that size.
+  plain: "If the three kinds of time cover every set of speeds for fields up to a given size, then the Lonely Runner Conjecture holds for fields up to that size."
+  math: |
+    $$\text{three kinds cover up to } c \ \Longrightarrow\ \mathrm{LR}(c)$$
+  imports: []
+  imports_status: none
+  open_inputs:
+  - three_kinds_cover
+  justifications:
+  - id: lean-proof
+    kind: lean-draft
+    solution: RNSSolutions/ThreeKindTimes.lean
+    declaration: RNS.ThreeKindTimes.three_kinds_cover_step_holds
+    note: Draft, waiting for the GitHub build.
+  designated: lean-proof
+- id: prime_times_step
+  declaration: RNS.ThreeKindTimes.prime_times_step
+  summary: If prime fields always have prime-denominator lonely times, every set of speeds whose number
+    of runners is prime has a lonely moment.
+  plain: "If prime fields always have prime-denominator lonely times, then every set of speeds whose number of runners is prime has a lonely moment."
+  math: |
+    If $|S| \le c$ and $|S|+1$ is prime, and prime fields up to $c$ have prime lonely times, then $S$ has a lonely time.
+  imports: []
+  imports_status: none
+  open_inputs:
+  - prime_field_prime_times
+  justifications:
+  - id: lean-proof
+    kind: lean-draft
+    solution: RNSSolutions/ThreeKindTimes.lean
+    declaration: RNS.ThreeKindTimes.prime_times_step_holds
+    note: Draft, waiting for the GitHub build.
+  designated: lean-proof
+open_statements:
+- id: three_kinds_cover
+  summary: "Every set of at most c distinct nonzero speeds has a lonely time that is a team time, a prime time or a field-size time (Geo's combined method; checked by computer, open)."
+- id: prime_field_prime_times
+  summary: "When the number of runners is prime, every set of at most c distinct nonzero speeds has a lonely time with a prime denominator (checked by computer for fields of 3, 5 and 7 runners, open)."
+sources:
+- title: Original to this project (Geoffrey Fischer, 2026-12-28) - the combination of team, prime and field-size times
+  url: https://github.com/golfbum71/RNS-Sieve-Network
+  relationship: original work; the statements and the computer checks are this project's
+- title: M. Rosenfeld, The lonely runner conjecture holds for eight runners, Math. Comp. (2026), doi 10.1090/mcom/4243,
+    arXiv 2509.14111
+  url: https://arxiv.org/abs/2509.14111
+  relationship: the rational-time form of loneliness used here, and the team (Lemma 5) and small-denominator (Lemma 4) ideas this combines
+related:
+- node: TeamShift
+  note: the team kind of time used to add one runner to a team
+- node: FieldSizeTimes
+  note: the field-size kind of time, with its exact test
+- node: SmallDivisorPulse
+  note: a prime-type time, a denominator dividing no speed
+- node: TightFromBlockedRun
+  note: the tight sets, where only field-size times work
+history:
+  - date: "2026-12-28"
+    note: "Geo's idea: split the pack into a team held together and the coprime runners spread one by one; then combine with the prime break-out and, from the computer checks, field-size times. Tested in Python before any Lean: team split alone 88 to 95 percent for fields of 4 to 6 runners against 2 to 21 percent for the whole pack at the start; the three kinds together found a lonely time in every case tried."
+  - date: "2026-12-28"
+    note: "ThreeKindTimes: open statements, team rule and steps (draft)"

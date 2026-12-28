@@ -87,6 +87,7 @@ import RNSSolutions.BandSmoothCount
 import RNSSolutions.SmoothNumbers
 import RNSSolutions.ErdosRankin
 import RNSSolutions.ErdosRankinBound
+import RNSSolutions.ThreeKindTimes
 
 /-!
 # Assembling the network
@@ -949,3 +950,10 @@ theorem RNS.ErdosRankinBound.erdos_rankin_bound_of_outside
     (RNS.MertensSecond.prime_reciprocal_upper_step hms)
 
 #print axioms RNS.ErdosRankinBound.erdos_rankin_bound_of_outside
+
+/-- `PileUpLock` → `ThreeKindTimes`: the team rule is the pack rule with speeds measured from one
+member. -/
+theorem RNS.ThreeKindTimes.team_together_iff_holds : RNS.ThreeKindTimes.team_together_iff :=
+  RNS.ThreeKindTimes.team_together_iff_step RNS.PileUpLock.pack_together_iff_holds
+
+#print axioms RNS.ThreeKindTimes.team_together_iff_holds
