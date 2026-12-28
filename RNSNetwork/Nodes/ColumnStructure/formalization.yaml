@@ -1,0 +1,121 @@
+# Node metadata, following the shape of IEANTN's formalization.yaml.
+# See docs/NODE_LIST.md for the plain-language list of all nodes.
+
+node:
+  id: ColumnStructure.v1
+  family: ColumnStructure
+  version: v1
+  order: 12
+  kind: paper
+  status: active
+  title: "how the two columns multiply"
+  description: >-
+    A product of two numbers from the 6n-1 column lands in the 6n+1 column,
+    and so on for all four combinations; each prime above 3 hits the 6n-1
+    column at exactly one position per cycle; every number in the 6n-1 column
+    has a prime factor from that same column.
+  key_step: "minus_factor_aux: if all prime factors of a 6n−1 number were 6n+1 primes, their product would leave remainder 1 on division by 6, not 5."
+  notation: |
+    The two columns are numbered from position $n = 0$: the $6n-1$ column is written $6n+5$ (5, 11, 17, …), and the $6n+1$ column is 1, 7, 13, ….
+
+conclusions:
+  - id: columns_multiply
+    declaration: RNS.ColumnStructure.columns_multiply
+    summary: "How the 6n-1 and 6n+1 columns multiply into each other."
+    plain: "Multiplying two numbers from the 6n−1 column gives a 6n+1 number; mixing the columns gives a 6n−1 number; two 6n+1 numbers give a 6n+1 number."
+    math: |
+      For all $a, b \ge 0$, each product lands in the column shown:
+
+      $$\begin{aligned} (6a+5)(6b+5) &\equiv 1 \pmod 6 \\ (6a+5)(6b+1) &\equiv 5 \pmod 6 \\ (6a+1)(6b+5) &\equiv 5 \pmod 6 \\ (6a+1)(6b+1) &\equiv 1 \pmod 6 \end{aligned}$$
+    imports: []
+    imports_status: none
+    justifications:
+      - id: lean-proof
+        kind: lean-noncompliant
+        solution: RNSSolutions/ColumnStructure.lean
+        declaration: RNS.ColumnStructure.columns_multiply_holds
+        note: >-
+          Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-04). Recorded as noncompliant only because no Comparator
+          receipt exists yet.
+    designated: lean-proof
+  - id: col_minus_periodicity
+    declaration: RNS.ColumnStructure.col_minus_periodicity
+    summary: "Each prime other than 2 and 3 divides the 6n-1 column at exactly one position per cycle."
+    plain: "Each prime other than 2 and 3 divides the 6n−1 column at exactly one position in every stretch of that prime's length."
+    math: |
+      For every prime $p \ne 2, 3$ there is one position $r$ with $0 \le r < p$ such that, for every $n \ge 0$:
+
+      $$p \mid 6n+5 \iff n \equiv r \pmod p$$
+    imports: []
+    imports_status: none
+    justifications:
+      - id: lean-proof
+        kind: lean-noncompliant
+        solution: RNSSolutions/ColumnStructure.lean
+        declaration: RNS.ColumnStructure.col_minus_periodicity_holds
+        note: >-
+          Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-04). Recorded as noncompliant only because no Comparator
+          receipt exists yet.
+    designated: lean-proof
+  - id: col_minus_has_minus_prime_factor
+    declaration: RNS.ColumnStructure.col_minus_has_minus_prime_factor
+    summary: "Every 6n-1 number has a 6n-1 prime factor."
+    plain: "Every number in the 6n−1 column has at least one prime factor that is itself in the 6n−1 column."
+    math: |
+      For every $n \ge 0$ there is a prime $p$ with
+
+      $$p \mid 6n+5 \ \text{ and } \ p \equiv 5 \pmod 6$$
+    imports: 
+      - Wheel6.v1.prime_gt_three_is_candidate
+    imports_status: identified
+    justifications:
+      - id: lean-proof
+        kind: lean-noncompliant
+        solution: RNSSolutions/ColumnStructure.lean
+        declaration: RNS.ColumnStructure.col_minus_has_minus_prime_factor_step
+        assembled: RNSSolutions/Assemble.lean (RNS.ColumnStructure.col_minus_has_minus_prime_factor_holds)
+        note: >-
+          Lean proof of the step from the imported claims, taken as named
+          hypotheses; the proof file imports claims only, never proofs. Recorded as noncompliant only because no Comparator
+          receipt exists yet.
+    designated: lean-proof
+  - id: col_minus_composite_has_proper_minus_factor
+    declaration: RNS.ColumnStructure.col_minus_composite_has_proper_minus_factor
+    summary: "A composite 6n-1 number has a smaller 6n-1 prime factor."
+    plain: "A composite number in the 6n−1 column has a smaller prime factor in the 6n−1 column."
+    math: |
+      If $6n+5$ is not prime, there is a prime $p < 6n+5$ with
+
+      $$p \mid 6n+5 \ \text{ and } \ p \equiv 5 \pmod 6$$
+    imports: 
+      - Wheel6.v1.prime_gt_three_is_candidate
+    imports_status: identified
+    justifications:
+      - id: lean-proof
+        kind: lean-noncompliant
+        solution: RNSSolutions/ColumnStructure.lean
+        declaration: RNS.ColumnStructure.col_minus_composite_has_proper_minus_factor_step
+        assembled: RNSSolutions/Assemble.lean (RNS.ColumnStructure.col_minus_composite_has_proper_minus_factor_holds)
+        note: >-
+          Lean proof of the step from the imported claims, taken as named
+          hypotheses; the proof file imports claims only, never proofs. Recorded as noncompliant only because no Comparator
+          receipt exists yet.
+    designated: lean-proof
+
+sources:
+  - title: "Modular arithmetic (Wikipedia)"
+    url: "https://en.wikipedia.org/wiki/Modular_arithmetic"
+    relationship: "remainders multiply, which gives the four column products; the column form and the per-cycle hit position are the network's own"
+  - title: "Primality test (Wikipedia), simple methods"
+    url: "https://en.wikipedia.org/wiki/Primality_test"
+    relationship: "the 6n-1 and 6n+1 columns as the only places primes above 3 can sit"
+  - title: "rns_sieve_6.lean, Part C and column lemmas"
+    authors: ["Geoffrey Fischer"]
+    type: "lean-file"
+    relationship: formalizes
+
+# How the node was found and built (seeded from the commit log, 2026-12-23;
+# add changes of approach and dead ends by hand).
+history:
+  - date: "2026-11-04"
+    note: "First batch of 20 nodes split out of rns_sieve_6.lean, Part C and column lemmas; claims, proofs and Assemble lines written together (commit: All 20 nodes, Assemble, regenerated graph)"
