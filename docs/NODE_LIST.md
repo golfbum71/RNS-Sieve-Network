@@ -46,9 +46,10 @@ ceiling divides it.
 An offset pattern only has to be checked at the wheels no larger than the
 number of offsets; the pattern {0, 2, 4} fails at the wheel of size 3; an
 evenly spaced run passes exactly when every wheel up to its length divides
-the spacing (the Lagrange–Waring condition).
-- Lean: `admissible_of_large_primes`, `admissible_zero_two_four_false`
-  (Part B, Step 1); `ap_offsets_admissible_iff` (Part D)
+the spacing (the Lagrange–Waring condition, stated for patterns: both
+directions, any spacing).
+- Lean: `admissible_of_small_primes`, `zero_two_admissible`,
+  `zero_two_four_not_admissible`, `ap_offsets_admissible_iff`
 - Rests on: Vocabulary only
 - Status: Clean
 
@@ -61,9 +62,7 @@ The number of positions in the combined cycle that survive every wheel is
 the product, over the wheels, of the open positions on each one: one at the
 wheel of size 2 and two fewer than the wheel size elsewhere for the twin pattern (a number and the number two above it),
 and the wheel size minus `w` for a general pattern.
-- Lean: `wheel_survivors_card_formula` (Part A, Step 4);
-  `local_survivors_gen_card`, `wheel_survivors_gen_card_formula`
-  (Part B, Step 4)
+- Lean: `twin_survivor_count`, `local_survivor_count`, `general_survivor_count`
 - Rests on: `CRT` (the source's admissibility hypothesis is unused and
   was dropped)
 - Status: Clean
@@ -1529,7 +1528,7 @@ The conjecture (Wills 1967, Cusick 1973) as an open hypothesis in formal-conject
 ### 123. `ModulusLift` — a check passed at one cycle carries up to every multiple of it
 A list of speeds good at a denominator is good at every multiple of it; being good depends only on the remainders; so lists whose remainders were good at a smaller cycle never need checking at a larger cycle built on it, and a shared factor with the smaller cycle carries up. Trakulthongchai 2026, Definition 6 and Lemma 7: the modulus sieve behind nine and ten runners. The same climb as rotating one more wheel into the combined cycle.
 - Sources: [Trakulthongchai, Nine and ten lonely runners, Electron. J. Combin. 33(2) P2.46, arXiv 2511.22427](https://arxiv.org/abs/2511.22427)
-- Lean: `far_scale`, `good_lifts`, `good_residues`, `bad_lists_lift`, `proper_lifts` (with `good_at`; vocabulary from `PileUpLock`)
+- Lean: `far_scale`, `good_lifts`, `good_residues`, `good_at_map_emod_of_dvd`, `gcd_ne_one_of_dvd` (with `good_at`; vocabulary from `PileUpLock`)
 - Rests on: nothing (related: `ResidueReduction`, `CRT`)
 - Status: Clean. Proved; `#print axioms` shows only the standard three (GitHub Actions build, 2026-11-23).
 

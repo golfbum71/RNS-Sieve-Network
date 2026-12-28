@@ -12,6 +12,7 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Push                             -- `push Not`
 import RNSNetwork.Nodes.SurvivorCount.Conclusions
 import RNSNetwork.Nodes.SingularSeries.Conclusions
+import RNSSolutions.Shared.WheelFacts
 
 /-!
 # Proofs for SingularSeries
@@ -427,12 +428,6 @@ theorem hardy_littlewood_constant_pos_holds : hardy_littlewood_constant_pos := b
 
 /-! ## Local density, as a step from `SurvivorCount` -/
 
-/-- **Routine.** Everything in the list of active wheels is a prime. -/
-private theorem mem_active_primes_is_prime (limit : Nat) (q : Nat)
-    (hq : q ∈ active_primes limit) : q.Prime := by
-  unfold active_primes at hq
-  exact (Finset.mem_filter.mp hq).2
-
 -- (Each wheel's survivor share (q − covered)/q = factor × (1 − 1/q)^k.)
 /-- **Routine.** Each wheel's survivor share (q − covered)/q equals its singular-series factor
 times (1 − 1/q)^k. -/
@@ -473,7 +468,7 @@ theorem local_density_factorization_step
     rw [Nat.cast_prod]
     apply Finset.prod_congr rfl
     intro q hq
-    have hwlt : w T q < q := hT q (mem_active_primes_is_prime limit q hq)
+    have hwlt : w T q < q := hT q (WheelFacts.prime_of_mem_active_primes hq)
     exact Nat.cast_sub hwlt.le
   -- The cycle is the product of the wheels.
   have hcast_den : (primorial_modulus limit : Real) = ∏ q ∈ active_primes limit, (q : Real) := by
@@ -484,7 +479,7 @@ theorem local_density_factorization_step
   rw [hcast_num, hcast_den, ← Finset.prod_div_distrib, ← Finset.prod_mul_distrib]
   apply Finset.prod_congr rfl
   intro q hq
-  exact local_density_factor_eq T hk q (mem_active_primes_is_prime limit q hq)
+  exact local_density_factor_eq T hk q (WheelFacts.prime_of_mem_active_primes hq)
 
 end RNS.SingularSeries
 

@@ -84,10 +84,10 @@ size 2, position 1 of the wheel of size 3 and position 4 of the wheel of size 5,
 cannot cover all the positions of any larger wheel. Takes the node `Admissibility`'s
 "only the small wheels need checking" as a named hypothesis. -/
 theorem admissible_five_offsets_of_small_wheels
-    (h_small : RNS.Admissibility.admissible_of_large_primes) :
+    (h_small : RNS.Admissibility.admissible_of_small_primes) :
     is_admissible ({0, 2, 6, 8, 12} : Finset Nat) := by
   -- Roadmap: reduce to the wheels no larger than five, then check each one by computation.
-  unfold RNS.Admissibility.admissible_of_large_primes at h_small
+  unfold RNS.Admissibility.admissible_of_small_primes at h_small
   apply h_small
   intro p hp hle
   -- The pattern has five offsets, so only wheels up to five need checking.
@@ -110,8 +110,8 @@ including the count would give six. -/
 theorem ap_offsets_five_terms_five_offsets : (ap_offsets 30 5).card = 5 := by
   decide +kernel
 
-/-- **Check.** With spacing 0 every term is 0, so the run collapses to a single offset. This is
-why `Admissibility.ap_offsets_admissible_iff` assumes a nonzero spacing. -/
+/-- **Check.** With spacing 0 every term is 0, so the run collapses to a single offset,
+however many terms it has. -/
 theorem ap_offsets_zero_spacing_collapses : ap_offsets 0 3 = ({0} : Finset Nat) := by
   decide +kernel
 
