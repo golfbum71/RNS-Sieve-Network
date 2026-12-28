@@ -8,13 +8,13 @@ import Mathlib
 /-!
 # Growth facts shared by several proofs
 
-Two routine facts that more than one node's proof needs. This file is not a
-node, holds no claims and draws no arrows.
+Two routine facts about growth and counting, used for showing that a set is
+infinite once a count of its members is known to grow.
 
 * `tendsto_natCast_div_log_pow_atTop`: N over any power of log N grows
   without bound.
-* `infinite_of_tendsto_count`: a set of whole numbers is infinite when some
-  count of its members grows without bound.
+* `infinite_of_tendsto_count`: a set is infinite when some count of its
+  members grows without bound.
 -/
 
 namespace RNS.GrowthFacts
@@ -46,11 +46,11 @@ theorem tendsto_natCast_div_log_pow_atTop (k : ℕ) :
   -- Restrict to whole numbers.
   exact hreal.comp tendsto_natCast_atTop_atTop
 
-/-- **Routine.** A set `S` of whole numbers is infinite if a count `f` of its members
-grows without bound: each value `f N` counts a finite set of members of `S`, and a
-finite `S` would cap every such count at its own size. -/
-theorem infinite_of_tendsto_count {S : Set ℕ} (f : ℕ → ℕ)
-    (hf : ∀ N, ∃ s : Finset ℕ, f N = s.card ∧ ∀ n ∈ s, n ∈ S)
+/-- **Routine.** A set `S` is infinite if a count `f` of its members grows without bound:
+each value `f N` counts a finite set of members of `S`, and a finite `S` would cap every
+such count at its own size. -/
+theorem infinite_of_tendsto_count {α : Type*} {S : Set α} (f : ℕ → ℕ)
+    (hf : ∀ N, ∃ s : Finset α, f N = s.card ∧ ∀ n ∈ s, n ∈ S)
     (h : Tendsto (fun N => (f N : ℝ)) atTop atTop) : S.Infinite := by
   by_contra hfin
   rw [Set.not_infinite] at hfin
