@@ -3,7 +3,6 @@ Copyright (c) 2026 Geoffrey Fischer. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Geoffrey Fischer
 -/
-import Mathlib.Algebra.Field.ZMod        -- remainders modulo a prime form a field
 import Mathlib.Tactic.Push               -- `push Not`
 import Mathlib.Tactic.NormNum.Prime            -- `norm_num` proving small numbers prime
 import RNSNetwork.Nodes.Admissibility.Conclusions
@@ -92,52 +91,9 @@ private theorem ap_offsets_card (d k : Nat) (hd : d ≠ 0) : (ap_offsets d k).ca
   -- So the image has as many elements as 0, 1, ..., k − 1, which is `k`.
   rw [Finset.card_image_of_injective _ hinj, Finset.card_range]
 
-/-- **Step.** When the wheel does not divide the spacing and the run is at least as long as the
-wheel, the run covers every position of that wheel. -/
-private theorem w_ap_offsets_of_not_dvd (d k p : Nat) (hp : p.Prime) (hnd : ¬ p ∣ d)
-    (hpk : p ≤ k) : w (ap_offsets d k) p = p := by
-  -- The remainders on a prime wheel form a field, so the spacing can be divided by.
-  have : Fact p.Prime := ⟨hp⟩
-  have : NeZero p := ⟨hp.pos.ne'⟩
-  unfold w ap_offsets
-  -- The covered positions are the remainders of the terms.
-  simp only [Finset.image_image, Function.comp_def]
-  -- Show that set is all of 0, 1, ..., wheel − 1.
-  have himg : (Finset.range k).image (fun i => i * d % p) = Finset.range p := by
-    ext x
-    simp only [Finset.mem_image, Finset.mem_range]
-    constructor
-    -- Every remainder is below the wheel.
-    · rintro ⟨i, _, rfl⟩
-      exact Nat.mod_lt _ hp.pos
-    -- Conversely, take any position `x` of the wheel; we find a term of the run landing on it.
-    · intro hxp
-      -- The spacing is not 0 on this wheel, because the wheel does not divide it.
-      have hdne : (d : ZMod p) ≠ 0 := fun h => hnd ((ZMod.natCast_eq_zero_iff d p).mp h)
-      -- Let `y` be the position divided by the spacing, worked out on the wheel. This is the term
-      -- number we want.
-      set y : ZMod p := (x : ZMod p) * (d : ZMod p)⁻¹ with hydef
-      -- That term number is below the wheel, hence below the run's length.
-      have hylt : y.val < p := ZMod.val_lt y
-      have hyk : y.val < k := lt_of_lt_of_le hylt hpk
-      refine ⟨y.val, hyk, ?_⟩
-      -- Term number `y` times the spacing equals the position `x` on the wheel, because `y` was `x`
-      -- divided by the spacing.
-      have hcast : ((y.val * d : ℕ) : ZMod p) = (x : ZMod p) := by
-        push_cast
-        rw [ZMod.natCast_rightInverse y, hydef, mul_assoc, inv_mul_cancel₀ hdne, mul_one]
-      -- Now turn that equality on the wheel back into an equality of ordinary remainders.
-      have hlt : (y.val * d) % p < p := Nat.mod_lt _ hp.pos
-      have heqcast : (((y.val * d) % p : ℕ) : ZMod p) = ((x : ℕ) : ZMod p) := by
-        rw [ZMod.natCast_mod (y.val * d) p]
-        exact hcast
-      have hveq := congrArg ZMod.val heqcast
-      rwa [ZMod.val_cast_of_lt hlt, ZMod.val_cast_of_lt hxp] at hveq
-  -- So the covered positions are all the wheel's positions.
-  rw [himg, Finset.card_range]
-
-/-- The claim `ap_offsets_admissible_iff` (Lagrange-Waring): an evenly spaced run is admissible
-exactly when every prime up to its length divides the spacing. -/
+/-- The claim `ap_offsets_admissible_iff` (the Lagrange-Waring condition for patterns): an evenly
+spaced run with a nonzero spacing is admissible exactly when every prime up to its length divides
+the spacing. -/
 theorem ap_offsets_admissible_iff_holds : ap_offsets_admissible_iff := by
   unfold ap_offsets_admissible_iff
   intro d k hd
@@ -147,9 +103,10 @@ theorem ap_offsets_admissible_iff_holds : ap_offsets_admissible_iff := by
   · intro hadm p hp hpk
     unfold is_admissible at hadm
     -- If some small prime did not divide the spacing, the run would cover every position of that
-    -- wheel (step above), contradicting admissibility.
+    -- wheel, contradicting admissibility.
     by_contra hnd
-    have hw := w_ap_offsets_of_not_dvd d k p hp hnd hpk
+    have hw : w (ap_offsets d k) p = p :=
+      (w_ap_offsets_of_not_dvd hp hnd).trans (min_eq_right hpk)
     have hlt := hadm p hp
     omega
   -- Second direction: if every small prime divides the spacing, the run is admissible.
