@@ -9,9 +9,11 @@ import RNSNetwork.Vocabulary
 # Infinitude — two independent proofs that primes never run out
 
 The same fact, proved two different ways. First, Euclid's argument using the
-combined cycle plus one. Second, a counting argument: a fixed finite set of
-wheels can only build boundedly many square-free numbers, too few to serve
-as the square-free part of every number up to a large enough bound.
+combined cycle plus one. Second, a counting argument: every number is a square
+times a square-free number. If a fixed finite set of wheels held every prime,
+each square-free number would be at most the combined cycle M, and each number
+up to (M + 2)² would be the square of a number up to M + 2 times one of those.
+There are too few such pairs to make them all.
 
 Proof: `RNSSolutions/Infinitude.lean`; rests on no other node. Metadata:
 `formalization.yaml`.

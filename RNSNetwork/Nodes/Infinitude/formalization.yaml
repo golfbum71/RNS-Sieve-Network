@@ -11,8 +11,8 @@ node:
   title: "two independent proofs that primes never run out"
   description: >-
     Euclid's argument using the combined cycle plus one; and a counting
-    argument showing a fixed finite set of wheels cannot build enough
-    square-free parts for every number.
+    argument: every number is a square times a square-free number, and with a
+    fixed finite set of wheels there are too few such pairs to make every number.
   key_step: "euclid_primes_unbounded_holds: the combined cycle plus one leaves remainder 1 on every wheel, so its smallest prime factor is a new prime at or past the limit. The second proof counts: every number is a square times a square-free part, and with finitely many primes there are too few such pairs."
 
 conclusions:

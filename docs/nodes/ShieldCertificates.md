@@ -112,7 +112,7 @@ def family_prime_of_shield_cover : Prop :=
 <a id="forward_ap_prime_of_active_shield"></a>
 ### `forward_ap_prime_of_active_shield`
 
-The certificate for an evenly spaced run going up: if each term survives the wheels below the bound and the last term is below the bound squared, every term is prime.
+The certificate for an evenly spaced run going up: if every term is at least 2 and survives the wheels below the bound, and the last term is below the bound squared, then every term is prime.
 
 Certifying an evenly spaced forward run.
 
@@ -126,8 +126,9 @@ Let $`n_i = a + id`$ for $`0 \le i < k`$, with every $`n_i \ge 2`$, last term $`
 ```
 
 ```lean
-/-- In plain words: The certificate for an evenly spaced run going up: if each term survives the
-wheels below the bound and the last term is below the bound squared, every term is prime.
+/-- In plain words: The certificate for an evenly spaced run going up: if every term is at least 2 and
+survives the wheels below the bound, and the last term is below the bound squared, then every term
+is prime.
 
 **Certifying a forward run** (a, a plus the spacing, …), given its last
 term is within the ceiling. -/
@@ -149,7 +150,7 @@ def forward_ap_prime_of_active_shield : Prop :=
 <a id="backward_ap_prime_of_active_shield"></a>
 ### `backward_ap_prime_of_active_shield`
 
-The certificate for an evenly spaced run going down from a top term below the bound squared.
+The certificate for an evenly spaced run going down: if every term is at least 2 and survives the wheels below the bound, and the top term is below the bound squared, then every term is prime.
 
 Certifying an evenly spaced backward run.
 
@@ -163,8 +164,9 @@ Let $`n_i = a - id`$ for $`0 \le i < k`$, with every $`n_i \ge 2`$, top term $`a
 ```
 
 ```lean
-/-- In plain words: The certificate for an evenly spaced run going down from a top term below the
-bound squared.
+/-- In plain words: The certificate for an evenly spaced run going down: if every term is at least 2
+and survives the wheels below the bound, and the top term is below the bound squared, then every
+term is prime.
 
 **Certifying a backward run** (a, a minus the spacing, …), given its first
 term is within the ceiling. -/
@@ -253,9 +255,9 @@ def ap_hits_wheel : Prop :=
 <a id="ap_prime_run_length_lt_of_lt_start"></a>
 ### `ap_prime_run_length_lt_of_lt_start`
 
-An evenly spaced run of primes that starts above such a wheel must be shorter than the wheel.
+An evenly spaced run of primes that starts above a prime wheel not dividing its spacing must be shorter than that wheel.
 
-An all-prime run starting above such a wheel is shorter than the wheel.
+An all-prime run starting above a prime wheel that does not divide its spacing is shorter than that wheel.
 
 **In mathematical notation:**
 
@@ -267,8 +269,8 @@ a + id \text{ prime for all } 0 \le i < k \ \Longrightarrow \ k < q
 ```
 
 ```lean
-/-- In plain words: An evenly spaced run of primes that starts above such a wheel must be shorter
-than the wheel.
+/-- In plain words: An evenly spaced run of primes that starts above a prime wheel not dividing
+its spacing must be shorter than that wheel.
 
 **Run-length bound.** An all-prime forward run starting above a prime
 wheel that does not divide the spacing is shorter than that wheel. -/
@@ -419,7 +421,7 @@ def backward_ap_hits_wheel : Prop :=
 <a id="backward_ap_prime_run_length_lt_of_lt_bottom"></a>
 ### `backward_ap_prime_run_length_lt_of_lt_bottom`
 
-An evenly spaced run of primes going down, whose bottom term is above such a wheel, is shorter than the wheel.
+An evenly spaced run of primes going down, whose bottom term is above a prime wheel not dividing the step, is shorter than that wheel.
 
 The run-length bound for backward runs.
 
@@ -433,8 +435,8 @@ a - id \text{ prime for all } 0 \le i < k \ \Longrightarrow \ k < q
 ```
 
 ```lean
-/-- In plain words: An evenly spaced run of primes going down, whose bottom term is above such a
-wheel, is shorter than the wheel.
+/-- In plain words: An evenly spaced run of primes going down, whose bottom term is above a prime
+wheel not dividing the step, is shorter than that wheel.
 
 **Run-length bound, backward.** -/
 def backward_ap_prime_run_length_lt_of_lt_bottom : Prop :=
