@@ -106,7 +106,7 @@ graph LR
     c6["general_survivor_count"]
   end
   subgraph s5["<b>8. Pruning — which starting positions are worth testing</b>"]
-    c7["valid_starting_residues_card_formula"]
+    c7["card_wheel_survivors_gen_ap_offsets"]
   end
   subgraph s6["<b>9. WheelOrder — what each wheel adds when wheels arrive in order</b>"]
     c8["wheel_marginal_new_formula"]
@@ -126,12 +126,12 @@ graph LR
     c20["window_prime_iff"]
     c21["window_twin_iff"]
     c22["backward_ap_hits_wheel"]
-    c23["backward_ap_prime_run_length_lt_of_above"]
+    c23["backward_ap_prime_run_length_lt_of_lt_bottom"]
     c24["backward_ap_prime_run_forces_divisibility"]
   end
   subgraph s8["<b>11. Infinitude — two independent proofs that primes never run out</b>"]
     c25["euclid_primes_unbounded"]
-    c26["squarefree_counting_no_finite_supply"]
+    c26["squarefree_primes_unbounded"]
   end
   subgraph s9["<b>12. ColumnStructure — how the two columns multiply</b>"]
     c27["columns_multiply"]
@@ -390,7 +390,7 @@ graph LR
   click c5 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/SurvivorCount.md#local_survivor_count" _blank
   click c6 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/SurvivorCount.md#general_survivor_count" _blank
   click c133 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/SingularSeries.md#local_density_factorization" _blank
-  click c7 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/Pruning.md#valid_starting_residues_card_formula" _blank
+  click c7 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/Pruning.md#card_wheel_survivors_gen_ap_offsets" _blank
   click c8 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/WheelOrder.md#wheel_marginal_new_formula" _blank
   click c9 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/WheelOrder.md#prime_gt_five_digit_ok" _blank
   click c10 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/WheelOrder.md#wheel_gap_floor" _blank
@@ -406,10 +406,10 @@ graph LR
   click c20 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/ShieldCertificates.md#window_prime_iff" _blank
   click c21 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/ShieldCertificates.md#window_twin_iff" _blank
   click c22 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/ShieldCertificates.md#backward_ap_hits_wheel" _blank
-  click c23 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/ShieldCertificates.md#backward_ap_prime_run_length_lt_of_above" _blank
+  click c23 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/ShieldCertificates.md#backward_ap_prime_run_length_lt_of_lt_bottom" _blank
   click c24 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/ShieldCertificates.md#backward_ap_prime_run_forces_divisibility" _blank
   click c25 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/Infinitude.md#euclid_primes_unbounded" _blank
-  click c26 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/Infinitude.md#squarefree_counting_no_finite_supply" _blank
+  click c26 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/Infinitude.md#squarefree_primes_unbounded" _blank
   click c27 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/ColumnStructure.md#columns_multiply" _blank
   click c28 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/ColumnStructure.md#col_minus_periodicity" _blank
   click c29 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/ColumnStructure.md#col_minus_has_minus_prime_factor" _blank
@@ -2379,7 +2379,7 @@ The results nothing else builds on, each with everything beneath it.
 - [`Admissibility.zero_two_four_not_admissible`](docs/nodes/Admissibility.md#zero_two_four_not_admissible) — proved in Lean
 - [`SurvivorCount.local_survivor_count`](docs/nodes/SurvivorCount.md#local_survivor_count) — proved in Lean
 - [`SingularSeries.delta_bound`](docs/nodes/SingularSeries.md#delta_bound) — proved in Lean
-- [`Pruning.valid_starting_residues_card_formula`](docs/nodes/Pruning.md#valid_starting_residues_card_formula) — proved in Lean
+- [`Pruning.card_wheel_survivors_gen_ap_offsets`](docs/nodes/Pruning.md#card_wheel_survivors_gen_ap_offsets) — proved in Lean
   - [`SurvivorCount.general_survivor_count`](docs/nodes/SurvivorCount.md#general_survivor_count) — proved in Lean
     - [`CRT.crt_map_bijective`](docs/nodes/CRT.md#crt_map_bijective) — proved in Lean
 - [`WheelOrder.wheel_marginal_new_formula`](docs/nodes/WheelOrder.md#wheel_marginal_new_formula) — proved in Lean
@@ -2402,11 +2402,11 @@ The results nothing else builds on, each with everything beneath it.
 - [`ShieldCertificates.window_twin_iff`](docs/nodes/ShieldCertificates.md#window_twin_iff) — proved in Lean
   - [`SquareRootShield.square_root_shield`](docs/nodes/SquareRootShield.md#square_root_shield) — proved in Lean
 - [`ShieldCertificates.backward_ap_hits_wheel`](docs/nodes/ShieldCertificates.md#backward_ap_hits_wheel) — proved in Lean
-- [`ShieldCertificates.backward_ap_prime_run_length_lt_of_above`](docs/nodes/ShieldCertificates.md#backward_ap_prime_run_length_lt_of_above) — proved in Lean
+- [`ShieldCertificates.backward_ap_prime_run_length_lt_of_lt_bottom`](docs/nodes/ShieldCertificates.md#backward_ap_prime_run_length_lt_of_lt_bottom) — proved in Lean
 - [`ShieldCertificates.backward_ap_prime_run_forces_divisibility`](docs/nodes/ShieldCertificates.md#backward_ap_prime_run_forces_divisibility) — proved in Lean
   - [`Admissibility.ap_offsets_admissible_iff`](docs/nodes/Admissibility.md#ap_offsets_admissible_iff) — proved in Lean
 - [`Infinitude.euclid_primes_unbounded`](docs/nodes/Infinitude.md#euclid_primes_unbounded) — proved in Lean
-- [`Infinitude.squarefree_counting_no_finite_supply`](docs/nodes/Infinitude.md#squarefree_counting_no_finite_supply) — proved in Lean
+- [`Infinitude.squarefree_primes_unbounded`](docs/nodes/Infinitude.md#squarefree_primes_unbounded) — proved in Lean
 - [`ColumnStructure.columns_multiply`](docs/nodes/ColumnStructure.md#columns_multiply) — proved in Lean
 - [`ColumnStructure.col_minus_periodicity`](docs/nodes/ColumnStructure.md#col_minus_periodicity) — proved in Lean
 - [`ColumnStructure.col_minus_has_minus_prime_factor`](docs/nodes/ColumnStructure.md#col_minus_has_minus_prime_factor) — proved in Lean
@@ -3162,7 +3162,7 @@ Nodes that apply the RNS to published work: proven results, cited theorems, or s
   - G. H. Hardy, J. E. Littlewood, [Some problems of 'Partitio numerorum'; III: On the expression of a number as a sum of primes, Acta Math. 44 (1923), 1-70](https://archive.ymsc.tsinghua.edu.cn/pacm_paperurl/20170108203038474495327) — Conjecture B, p. 42 — the twin-prime constant in its classical form
   - [OEIS A005597, decimal expansion of the twin prime constant](https://oeis.org/A005597) — the product over the odd primes, 0.66016...; the node's constant is twice it, about 1.3203
 - [`Pruning`](docs/nodes/Pruning.md)
-  - [Divisibility of Common Difference of Arithmetic Sequence of Primes (ProofWiki)](https://www.proofwiki.org/wiki/Divisibility_of_Common_Difference_of_Arithmetic_Sequence_of_Primes) — the condition this node starts from, classical
+  - [Divisibility of Common Difference of Arithmetic Sequence of Primes (ProofWiki)](https://www.proofwiki.org/wiki/Divisibility_of_Common_Difference_of_Arithmetic_Sequence_of_Primes) — the classical condition on the spacing; here it is what keeps the product from being 0 at the wheels no longer than the run
 - [`WheelOrder`](docs/nodes/WheelOrder.md)
   - [Wheel factorization (Wikipedia)](https://en.wikipedia.org/wiki/Wheel_factorization) — the computing method of skipping blocked positions; this node's first-blocking count is the network's own form of it, and the digit-distance claims are original here
 - [`ShieldCertificates`](docs/nodes/ShieldCertificates.md)

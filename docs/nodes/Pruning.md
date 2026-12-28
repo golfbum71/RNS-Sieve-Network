@@ -16,35 +16,36 @@ $`d`$ is the spacing and $`k`$ is the length of the evenly spaced run $`n,\ n+d,
 
 ## Claims
 
-<a id="valid_starting_residues_card_formula"></a>
-### `valid_starting_residues_card_formula`
+<a id="card_wheel_survivors_gen_ap_offsets"></a>
+### `card_wheel_survivors_gen_ap_offsets`
 
-For an evenly spaced run of at least one term, once every prime up to the run's length divides the spacing, the starting positions where no term of the run is divisible by any wheel (the positions worth testing for runs whose terms all exceed the limit) number a product over the wheels: wheel − 1 for wheels that divide the spacing, wheel − (run length) for the others.
+For an evenly spaced run of at least one term, the starting positions where no term of the run is divisible by any wheel (the positions worth testing for runs whose terms all exceed the limit) number a product over the wheels: wheel − 1 for wheels that divide the spacing, wheel − (run length) for the others, counted as 0 when the run is at least as long as the wheel.
 
-Once the Lagrange-Waring condition holds, the starting positions where no term of the run is divisible by any wheel number exactly a product over the wheels.
+For any spacing, the starting positions where no term of the run is divisible by any wheel number exactly a product over the wheels.
 
 **In mathematical notation:**
 
-For $`d \ge 0`$ and $`k \ge 1`$, if every prime $`p \le k`$ divides $`d`$, then
+For $`d \ge 0`$ and $`k \ge 1`$:
 
 
 ```math
-\begin{aligned} &\#\{\,n \bmod M : q \nmid n + id \text{ for all } q < L,\ 0 \le i < k\,\} \\[4pt] &\qquad = \prod_{q < L} \begin{cases} q - 1 & \text{if } q \mid d \\ q - k & \text{if } q \nmid d \end{cases} \end{aligned}
+\begin{aligned} &\#\{\,n \bmod M : q \nmid n + id \text{ for all } q < L,\ 0 \le i < k\,\} \\[4pt] &\qquad = \prod_{q < L} \begin{cases} q - 1 & \text{if } q \mid d \\ \max(q - k, 0) & \text{if } q \nmid d \end{cases} \end{aligned}
 ```
 
 ```lean
-/-- In plain words: For an evenly spaced run of at least one term, once every prime up to the
-run's length divides the spacing, the starting positions where no term of the run is divisible by
-any wheel (the positions worth testing for runs whose terms all exceed the limit) number a product
-over the wheels: wheel − 1 for wheels that divide the spacing, wheel − (run length) for the others.
+/-- In plain words: For an evenly spaced run of at least one term, the starting positions where no
+term of the run is divisible by any wheel (the positions worth testing for runs whose terms all
+exceed the limit) number a product over the wheels: wheel − 1 for wheels that divide the spacing,
+wheel − (run length) for the others, counted as 0 when the run is at least as long as the wheel.
 
-**Exact pruning count.** For a run length of at least 1, and the
-Lagrange–Waring condition met, the starting positions of the
-combined cycle that survive every active wheel number exactly the product
-over those wheels of: one fewer than the wheel size where the wheel divides
-the spacing, and the run length fewer elsewhere. -/
-def valid_starting_residues_card_formula : Prop :=
-  ∀ d k L : Nat, 1 ≤ k → (∀ p, p.Prime → p ≤ k → p ∣ d) →
+**Exact pruning count.** For any spacing and a run length of at least 1, the
+starting positions of the combined cycle that survive every active wheel number
+exactly the product over those wheels of: one fewer than the wheel size where
+the wheel divides the spacing, and the run length fewer elsewhere. The
+subtraction stops at 0, which is the true count there: a run at least as long
+as a wheel that does not divide its spacing always meets that wheel. -/
+def card_wheel_survivors_gen_ap_offsets : Prop :=
+  ∀ d k L : Nat, 1 ≤ k →
     (wheel_survivors_gen (ap_offsets d k) L).card =
       ∏ q ∈ active_primes L, (if q ∣ d then q - 1 else q - k)
 ```
@@ -57,11 +58,11 @@ def valid_starting_residues_card_formula : Prop :=
 
 **Rests on:** [`SurvivorCount.general_survivor_count`](SurvivorCount.md#general_survivor_count)
 
-**Proof:** `RNS.Pruning.valid_starting_residues_card_formula_step` in [`RNSSolutions/Pruning.lean`](../../RNSSolutions/Pruning.lean); joined to its inputs in [`RNSSolutions/Assemble.lean`](../../RNSSolutions/Assemble.lean)
+**Proof:** `RNS.Pruning.card_wheel_survivors_gen_ap_offsets_step` in [`RNSSolutions/Pruning.lean`](../../RNSSolutions/Pruning.lean); joined to its inputs in [`RNSSolutions/Assemble.lean`](../../RNSSolutions/Assemble.lean)
 
 ## Explanation
 
-Once the Lagrange–Waring condition is met, the number of starting positions where no term of an evenly spaced run is divisible by any wheel (the positions left to test for a prime run whose terms all exceed the limit) is an exact product over the wheels: one fewer than the wheel size where the wheel divides the spacing, and the run length fewer elsewhere.
+For any spacing, the number of starting positions where no term of an evenly spaced run is divisible by any wheel (the positions left to test for a prime run whose terms all exceed the limit) is an exact product over the wheels: one fewer than the wheel size where the wheel divides the spacing, and the run length fewer elsewhere (0 when the run is at least as long as the wheel). So positions are left only when every wheel in use that is no longer than the run divides the spacing, the Lagrange–Waring condition at those wheels.
 
 **Key step:** w_ap_offsets_of_not_dvd (shared with Admissibility): on a wheel that does not divide the spacing, the run's terms land on different positions until the wheel is full, so on a wheel bigger than the run it covers exactly as many positions as it has terms.
 
@@ -69,13 +70,13 @@ Once the Lagrange–Waring condition is met, the number of starting positions wh
 
 Published work this node rests on or relates to; each entry says how.
 
-- [Divisibility of Common Difference of Arithmetic Sequence of Primes (ProofWiki)](https://www.proofwiki.org/wiki/Divisibility_of_Common_Difference_of_Arithmetic_Sequence_of_Primes) — the condition this node starts from, classical
+- [Divisibility of Common Difference of Arithmetic Sequence of Primes (ProofWiki)](https://www.proofwiki.org/wiki/Divisibility_of_Common_Difference_of_Arithmetic_Sequence_of_Primes) — the classical condition on the spacing; here it is what keeps the product from being 0 at the wheels no longer than the run
 
 ## Related nodes
 
 Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
 
-- [`Admissibility`](Admissibility.md) — the Lagrange–Waring condition this node assumes is exactly admissibility of the run's offset pattern (ap_offsets_admissible_iff)
+- [`Admissibility`](Admissibility.md) — the count here is not 0 exactly when no wheel in use is covered by the run's offset pattern; over all wheels that is admissibility (ap_offsets_admissible_iff)
 - [`ShieldCertificates`](ShieldCertificates.md) — ShieldCertificates forces the Lagrange–Waring condition on real prime runs, and its forward and backward certificates prove that a run found among these starting positions is prime
 
 ## History
@@ -84,6 +85,7 @@ How this node was found and built, including changes of approach that the final 
 
 - 2026-11-04: First batch of 20 nodes split out of rns_sieve_6.lean, Part E; claims, proofs and Assemble lines written together (commit: All 20 nodes, Assemble, regenerated graph)
 - 2026-12-28: valid_starting_residues_card_formula strengthened: its nonzero-spacing condition was never used and is gone
+- 2026-12-28: valid_starting_residues_card_formula renamed card_wheel_survivors_gen_ap_offsets and strengthened: the Lagrange-Waring condition was not needed, because the count is truly 0 where it fails
 
 ## Files
 
