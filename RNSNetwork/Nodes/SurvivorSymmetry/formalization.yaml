@@ -13,7 +13,7 @@ node:
     wheels exactly when its reflection in the combined cycle survives. Counting form (Legendre's
     mirror for phi(x, a)): for a non-empty set of wheels and a point before the end of the cycle, the
     survivors up to the point and up to its mirror point together number one full cycle's survivors."
-  key_step: "dvd_reflection_iff: every wheel divides the cycle length, so, for a position at most the cycle length, a wheel divides the position exactly when it divides the cycle length minus that position."
+  key_step: "survivor_reflection_holds: every wheel divides the cycle length, so, for a position at most the cycle length, a wheel divides the position exactly when it divides the cycle length minus that position."
   notation: |
     $W$ is a finite set of whole numbers (the wheel sizes), and $M = \prod_{q \in W} q$ is the cycle length.
 
