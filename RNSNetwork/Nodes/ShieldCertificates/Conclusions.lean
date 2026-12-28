@@ -55,8 +55,9 @@ def family_prime_of_shield_cover : Prop :=
     (∀ q, q.Prime → q * q ≤ X → q ∈ P) → (∀ i ∈ s, 2 ≤ f i) → (∀ i ∈ s, f i ≤ X) →
     (∀ i ∈ s, ∀ q ∈ P, q < f i → ¬ q ∣ f i) → ∀ i ∈ s, (f i).Prime
 
-/-- In plain words: The certificate for an evenly spaced run going up: if each term survives the
-wheels below the bound and the last term is below the bound squared, every term is prime.
+/-- In plain words: The certificate for an evenly spaced run going up: if every term is at least 2 and
+survives the wheels below the bound, and the last term is below the bound squared, then every term
+is prime.
 
 **Certifying a forward run** (a, a plus the spacing, …), given its last
 term is within the ceiling. -/
@@ -66,8 +67,9 @@ def forward_ap_prime_of_active_shield : Prop :=
     (∀ i ∈ Finset.range k, ∀ q ∈ active_primes L, q < a + i * d → ¬ q ∣ a + i * d) →
     ∀ i ∈ Finset.range k, (a + i * d).Prime
 
-/-- In plain words: The certificate for an evenly spaced run going down from a top term below the
-bound squared.
+/-- In plain words: The certificate for an evenly spaced run going down: if every term is at least 2
+and survives the wheels below the bound, and the top term is below the bound squared, then every
+term is prime.
 
 **Certifying a backward run** (a, a minus the spacing, …), given its first
 term is within the ceiling. -/
@@ -96,8 +98,8 @@ divides some term among any run at least as long as the wheel. -/
 def ap_hits_wheel : Prop :=
   ∀ a d k q : Nat, q.Prime → ¬ q ∣ d → q ≤ k → ∃ i ∈ Finset.range k, q ∣ a + i * d
 
-/-- In plain words: An evenly spaced run of primes that starts above such a wheel must be shorter
-than the wheel.
+/-- In plain words: An evenly spaced run of primes that starts above a prime wheel not dividing
+its spacing must be shorter than that wheel.
 
 **Run-length bound.** An all-prime forward run starting above a prime
 wheel that does not divide the spacing is shorter than that wheel. -/
@@ -144,8 +146,8 @@ def backward_ap_hits_wheel : Prop :=
   ∀ top step count q : Nat, q.Prime → ¬ q ∣ step → q ≤ count →
     (count - 1) * step ≤ top → ∃ i ∈ Finset.range count, q ∣ top - i * step
 
-/-- In plain words: An evenly spaced run of primes going down, whose bottom term is above such a
-wheel, is shorter than the wheel.
+/-- In plain words: An evenly spaced run of primes going down, whose bottom term is above a prime
+wheel not dividing the step, is shorter than that wheel.
 
 **Run-length bound, backward.** -/
 def backward_ap_prime_run_length_lt_of_lt_bottom : Prop :=

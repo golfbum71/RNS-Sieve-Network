@@ -143,8 +143,8 @@ divides it."
 
 ### 11. `Infinitude` — two independent proofs that primes never run out
 Euclid's argument using the combined cycle plus one; and a counting
-argument showing a fixed finite set of wheels cannot build enough
-square-free parts for every number.
+argument: every number is a square times a square-free number, and with a
+fixed finite set of wheels there are too few such pairs to make every number.
 - Lean: `euclid_primes_unbounded`, `squarefree_primes_unbounded`
 - Rests on: Vocabulary only
 - Status: Clean

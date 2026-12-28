@@ -96,7 +96,7 @@ conclusions:
   - id: forward_ap_prime_of_active_shield
     declaration: RNS.ShieldCertificates.forward_ap_prime_of_active_shield
     summary: "Certifying an evenly spaced forward run."
-    plain: "The certificate for an evenly spaced run going up: if each term survives the wheels below the bound and the last term is below the bound squared, every term is prime."
+    plain: "The certificate for an evenly spaced run going up: if every term is at least 2 and survives the wheels below the bound, and the last term is below the bound squared, then every term is prime."
     math: |
       Let $n_i = a + id$ for $0 \le i < k$, with every $n_i \ge 2$, last term $a + (k-1)d \le X$, and $X < L^2$. Then
 
@@ -118,7 +118,7 @@ conclusions:
   - id: backward_ap_prime_of_active_shield
     declaration: RNS.ShieldCertificates.backward_ap_prime_of_active_shield
     summary: "Certifying an evenly spaced backward run."
-    plain: "The certificate for an evenly spaced run going down from a top term below the bound squared."
+    plain: "The certificate for an evenly spaced run going down: if every term is at least 2 and survives the wheels below the bound, and the top term is below the bound squared, then every term is prime."
     math: |
       Let $n_i = a - id$ for $0 \le i < k$, with every $n_i \ge 2$, top term $a \le X$, and $X < L^2$. Then
 
@@ -180,8 +180,8 @@ conclusions:
     designated: lean-proof
   - id: ap_prime_run_length_lt_of_lt_start
     declaration: RNS.ShieldCertificates.ap_prime_run_length_lt_of_lt_start
-    summary: "An all-prime run starting above such a wheel is shorter than the wheel."
-    plain: "An evenly spaced run of primes that starts above such a wheel must be shorter than the wheel."
+    summary: "An all-prime run starting above a prime wheel that does not divide its spacing is shorter than that wheel."
+    plain: "An evenly spaced run of primes that starts above a prime wheel not dividing its spacing must be shorter than that wheel."
     math: |
       For a prime $q \nmid d$ with $q < a$:
 
@@ -287,7 +287,7 @@ conclusions:
   - id: backward_ap_prime_run_length_lt_of_lt_bottom
     declaration: RNS.ShieldCertificates.backward_ap_prime_run_length_lt_of_lt_bottom
     summary: "The run-length bound for backward runs."
-    plain: "An evenly spaced run of primes going down, whose bottom term is above such a wheel, is shorter than the wheel."
+    plain: "An evenly spaced run of primes going down, whose bottom term is above a prime wheel not dividing the step, is shorter than that wheel."
     math: |
       Let $a$ be the top term, $d$ the step and $k$ the count. For a prime $q \nmid d$ smaller than the last term $a - (k-1)d$:
 
