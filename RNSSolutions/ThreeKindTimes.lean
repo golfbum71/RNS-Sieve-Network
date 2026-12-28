@@ -48,20 +48,23 @@ theorem prime_times_step_holds : prime_times_step := by
 /-- **Check** (team together away from the start): speeds 1 and 3 at time 1/2 are both
 half a lap round, so the team is together; a definition that asked the team to be at the
 start (PileUpLock's pack) would say no. -/
-theorem check_team_together_off_start : team_together {1, 3} 2 1 := by decide
+theorem check_team_together_off_start : team_together {1, 3} 2 1 := by
+  unfold team_together; decide
 
 /-- **Check**: speeds 1 and 2 at time 1/2 are at different places. -/
-theorem check_team_apart : ¬ team_together {1, 2} 2 1 := by decide
+theorem check_team_apart : ¬ team_together {1, 2} 2 1 := by
+  unfold team_together; decide
 
 /-- **Check** (field-size kind): speeds 1, 2, 3 (a field of four runners with the target)
 are lonely at time 1/4, a time of the field-size kind; a definition that took the
 field size to be the number of moving runners would use the denominator 3, which is not
 lonely here. -/
 theorem check_field_size_kind : kind_time {1, 2, 3} 4 1 :=
-  ⟨by decide, Or.inr (Or.inr (by decide))⟩
+  ⟨by unfold lonely_at far; decide, Or.inr (Or.inr (by decide))⟩
 
 /-- **Check**: speeds 1, 2, 3 are not lonely at time 1/3. -/
-theorem check_not_lonely_third : ¬ lonely_at {1, 2, 3} 3 1 := by decide
+theorem check_not_lonely_third : ¬ lonely_at {1, 2, 3} 3 1 := by
+  unfold lonely_at far; decide
 
 end RNS.ThreeKindTimes
 
