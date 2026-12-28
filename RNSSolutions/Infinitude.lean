@@ -7,6 +7,7 @@ import Mathlib.Data.Nat.Squarefree       -- `Nat.sq_mul_squarefree`
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Push               -- `push Not`
 import RNSNetwork.Nodes.Infinitude.Conclusions
+import RNSSolutions.Shared.WheelFacts
 
 /-!
 # Proofs for Infinitude
@@ -22,25 +23,13 @@ meanings (square-free part, square part) are the same.
 
 namespace RNS.Infinitude
 
-/-- **Routine.** Everything in the list of active wheels is a prime. -/
-private theorem mem_active_primes_is_prime (limit : Nat) (q : Nat)
-    (hq : q ∈ active_primes limit) : q.Prime := by
-  unfold active_primes at hq
-  exact (Finset.mem_filter.mp hq).2
-
 /-- **Routine.** The combined cycle (product of the wheels) is positive. -/
 private theorem primorial_modulus_pos (limit : Nat) : 0 < primorial_modulus limit := by
   unfold primorial_modulus
   -- A product of positive numbers is positive; each wheel is a prime, hence positive.
   apply Finset.prod_pos
   intro q hq
-  exact (mem_active_primes_is_prime limit q hq).pos
-
-/-- **Routine.** Every active wheel divides the combined cycle. -/
-private theorem active_prime_dvd_primorial_modulus (limit : Nat) (q : Nat)
-    (hq : q ∈ active_primes limit) : q ∣ primorial_modulus limit := by
-  unfold primorial_modulus
-  exact Finset.dvd_prod_of_mem id hq
+  exact (WheelFacts.prime_of_mem_active_primes hq).pos
 
 /-- The claim `euclid_primes_unbounded` (Euclid). -/
 theorem euclid_primes_unbounded_holds : euclid_primes_unbounded := by
@@ -71,7 +60,7 @@ theorem euclid_primes_unbounded_holds : euclid_primes_unbounded := by
     exact ⟨hlt, hp_prime⟩
   -- so p divides the combined cycle.
   have hp_dvd_primorial : p ∣ primorial_modulus limit :=
-    active_prime_dvd_primorial_modulus limit p hp_mem
+    Finset.dvd_prod_of_mem id hp_mem
   -- p divides both the cycle and the cycle plus one, so p divides 1,
   have hp_dvd_one : p ∣ 1 := by
     have hiff := Nat.dvd_add_right hp_dvd_primorial (c := 1)

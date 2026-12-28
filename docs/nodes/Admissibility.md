@@ -16,8 +16,8 @@ $`T`$ is **admissible** when $`w_T(p) < p`$ for every prime $`p`$.
 
 ## Claims
 
-<a id="admissible_of_large_primes"></a>
-### `admissible_of_large_primes`
+<a id="admissible_of_small_primes"></a>
+### `admissible_of_small_primes`
 
 To decide whether a pattern of offsets you pick passes the admissibility test (no wheel has all its positions covered), you only need to look at the wheels no bigger than the number of offsets; any bigger wheel always has a free position left over.
 
@@ -41,7 +41,7 @@ of offsets; any bigger wheel always has a free position left over.
 number of offsets is completely covered, the pattern is admissible: a larger
 wheel has more positions than the pattern has offsets, so it can never be
 covered. -/
-def admissible_of_large_primes : Prop :=
+def admissible_of_small_primes : Prop :=
   ∀ T : Finset Nat, (∀ p, p.Prime → p ≤ T.card → w T p < p) → is_admissible T
 ```
 
@@ -52,12 +52,12 @@ def admissible_of_large_primes : Prop :=
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
-**Proof:** `RNS.Admissibility.admissible_of_large_primes_holds` in [`RNSSolutions/Admissibility.lean`](../../RNSSolutions/Admissibility.lean)
+**Proof:** `RNS.Admissibility.admissible_of_small_primes_holds` in [`RNSSolutions/Admissibility.lean`](../../RNSSolutions/Admissibility.lean)
 
 <a id="zero_two_admissible"></a>
 ### `zero_two_admissible`
 
-The twin pattern (a number and the number two above it) never fills up every position of any wheel, so nothing stops it from repeating forever.
+The twin pattern (a number and the number two above it) never fills up every position of any wheel, so no wheel rules it out.
 
 The twin pattern {0, 2} is admissible.
 
@@ -69,7 +69,7 @@ w_{\{0,2\}}(p) < p \ \text{ for every prime } p
 
 ```lean
 /-- In plain words: The twin pattern (a number and the number two above it) never fills up every
-position of any wheel, so nothing stops it from repeating forever.
+position of any wheel, so no wheel rules it out.
 
 **The twin pattern is admissible.** The offsets {0, 2} never cover every
 position of any wheel. -/
@@ -127,9 +127,9 @@ def zero_two_four_not_admissible : Prop :=
 <a id="ap_offsets_admissible_iff"></a>
 ### `ap_offsets_admissible_iff`
 
-An evenly spaced run of numbers, with the spacing and length you choose, is never ruled out by any wheel (passes the admissibility test) exactly when every prime up to the run's length divides the spacing. Whether such runs of primes really go on forever is the open prime k-tuples conjecture.
+An evenly spaced run of numbers, with a nonzero spacing and a length you choose, is never ruled out by any wheel (passes the admissibility test) exactly when every prime up to the run's length divides the spacing. Whether such runs of primes really go on forever is the open prime k-tuples conjecture.
 
-An evenly spaced run is admissible exactly when every prime up to its length divides the spacing (Lagrange-Waring).
+An evenly spaced run with a nonzero spacing is admissible exactly when every prime up to its length divides the spacing (Lagrange-Waring).
 
 **In mathematical notation:**
 
@@ -141,9 +141,9 @@ For every spacing $`d \ge 1`$ and every length $`k \ge 0`$:
 ```
 
 ```lean
-/-- In plain words: An evenly spaced run of numbers, with the spacing and length you choose, is never
-ruled out by any wheel (passes the admissibility test) exactly when every prime up to the run's
-length divides the spacing. Whether such runs of primes really go on forever is the open prime
+/-- In plain words: An evenly spaced run of numbers, with a nonzero spacing and a length you
+choose, is never ruled out by any wheel (passes the admissibility test) exactly when every prime up
+to the run's length divides the spacing. Whether such runs of primes really go on forever is the open prime
 k-tuples conjecture.
 
 **The Lagrange–Waring condition.** For a nonzero spacing, the pattern of
@@ -165,7 +165,7 @@ def ap_offsets_admissible_iff : Prop :=
 
 ## Explanation
 
-An offset pattern only has to be checked at the wheels no larger than the number of offsets; the pattern {0, 2, 4} fails at the wheel of size 3; an evenly spaced run passes exactly when every wheel up to its length divides the spacing (the Lagrange–Waring condition).
+An offset pattern only has to be checked at the wheels no larger than the number of offsets; the pattern {0, 2, 4} fails at the wheel of size 3; an evenly spaced run with a nonzero spacing passes exactly when every wheel up to its length divides the spacing (the Lagrange–Waring condition).
 
 **Key step:** w_le_card: a pattern can cover at most as many positions of a wheel as it has offsets, so a wheel larger than the pattern always keeps a free position. Every claim here reduces to checking the few small wheels.
 
@@ -180,7 +180,7 @@ Published work this node rests on or relates to; each entry says how.
 Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
 
 - [`Pruning`](Pruning.md) — counts the starting positions for an evenly spaced run once the Lagrange–Waring condition (ap_offsets_admissible_iff) holds
-- [`AdmissibleTuplesTauCeti`](AdmissibleTuplesTauCeti.md) — Tau Ceti proves the same check in residue language (isAdmissible_iff_card_image_mod_lt, both directions); admissible_of_large_primes here is its wheel-position form. The Lagrange–Waring claim here has no Tau Ceti counterpart
+- [`AdmissibleTuplesTauCeti`](AdmissibleTuplesTauCeti.md) — Tau Ceti proves the same check in residue language (isAdmissible_iff_card_image_mod_lt, both directions); admissible_of_small_primes here is its wheel-position form. The Lagrange–Waring claim here has no Tau Ceti counterpart
 
 ## History
 
@@ -189,6 +189,7 @@ How this node was found and built, including changes of approach that the final 
 - 2026-11-03: Foundation nodes: CRT, SquareRootShield, Admissibility
 - 2026-11-04: Targeted Mathlib imports; Admissibility field instance
 - 2026-12-07: Tie the progression nodes together: Admissibility -> ShieldCertificates (re-applied on current main from progression-arrows)
+- 2026-12-28: Outside review: admissible_of_large_primes renamed admissible_of_small_primes (its hypothesis is about the small primes; statement unchanged); the texts now state the nonzero spacing
 
 ## Used by
 

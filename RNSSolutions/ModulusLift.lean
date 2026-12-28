@@ -9,9 +9,6 @@ import Mathlib.Tactic
 /-!
 # Proofs for ModulusLift
 
-Built clean by `lake build RNSSolutions` on 2026-11-23; `#print axioms` shows only
-`propext`, `Classical.choice`, `Quot.sound`.
-
 The remainder of `c * y` for `c * d` is `c` times the remainder of `y` for `d`,
 so both distances from the start scale by `c`. A good time `t / d` is the time
 `(t * e) / (d * e)`. Remainders: `(r % d) * t` and `r * t` leave the same
@@ -92,8 +89,9 @@ theorem good_residues_holds : good_residues := by
     obtain ⟨a, ha, rfl⟩ := Multiset.mem_map.mp hr
     exact (key a t).mpr (ht a ha)
 
-/-- The claim `bad_lists_lift`, from `good_lifts` and `good_residues`. -/
-theorem bad_lists_lift_step (hL : good_lifts) (hR : good_residues) : bad_lists_lift := by
+/-- The claim `good_at_map_emod_of_dvd`, from `good_lifts` and `good_residues`. -/
+theorem good_at_map_emod_of_dvd_step (hL : good_lifts) (hR : good_residues) :
+    good_at_map_emod_of_dvd := by
   intro n d d' R hd' hdd hgood
   -- Replace the remainders by the speeds themselves (only remainders matter),
   rw [hR n d R] at hgood
@@ -101,12 +99,12 @@ theorem bad_lists_lift_step (hL : good_lifts) (hR : good_residues) : bad_lists_l
   -- then lift from the cycle to its multiple.
   exact hL n d d' R hd' hdd hgood
 
-/-- The claim `bad_lists_lift`, proved outright by plugging in the two claims above. -/
-theorem bad_lists_lift_holds : bad_lists_lift :=
-  bad_lists_lift_step good_lifts_holds good_residues_holds
+/-- The claim `good_at_map_emod_of_dvd`, proved outright by plugging in the two claims above. -/
+theorem good_at_map_emod_of_dvd_holds : good_at_map_emod_of_dvd :=
+  good_at_map_emod_of_dvd_step good_lifts_holds good_residues_holds
 
-/-- The claim `proper_lifts`. -/
-theorem proper_lifts_holds : proper_lifts := by
+/-- The claim `gcd_ne_one_of_dvd`. -/
+theorem gcd_ne_one_of_dvd_holds : gcd_ne_one_of_dvd := by
   -- Suppose the number shares a factor with the cycle but not with the multiple.
   intro A d d' hdd hne hone
   apply hne
@@ -126,5 +124,5 @@ end RNS.ModulusLift
 #print axioms RNS.ModulusLift.far_scale_holds
 #print axioms RNS.ModulusLift.good_lifts_holds
 #print axioms RNS.ModulusLift.good_residues_holds
-#print axioms RNS.ModulusLift.bad_lists_lift_holds
-#print axioms RNS.ModulusLift.proper_lifts_holds
+#print axioms RNS.ModulusLift.good_at_map_emod_of_dvd_holds
+#print axioms RNS.ModulusLift.gcd_ne_one_of_dvd_holds

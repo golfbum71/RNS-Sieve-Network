@@ -14,9 +14,9 @@ A good time with one denominator is also a good time with any multiple of it
 (stretch the numerator by the same factor), and whether a list is good depends
 only on the speeds' remainders. So a list whose remainders were already good at
 a smaller cycle never needs checking at a larger cycle built on it
-(`bad_lists_lift`, the lonely-time half of Trakulthongchai's Lemma 7); and a
+(`good_at_map_emod_of_dvd`, the lonely-time half of Trakulthongchai's Lemma 7); and a
 number sharing a factor with the smaller cycle shares one with every multiple of
-it (`proper_lifts`), the fact behind the lemma's other half. Here "lonely" means
+it (`gcd_ne_one_of_dvd`), the fact behind the lemma's other half. Here "lonely" means
 at least one n-th of a lap from the start, with n chosen freely (the number of
 speeds plus 1 in the application). This is the
 same climb as rotating one more wheel into the combined cycle.
@@ -64,10 +64,11 @@ def good_residues : Prop :=
 for any multiple of that cycle have one too (the lonely-time half of Trakulthongchai's Lemma 7;
 lonely here means at least one n-th of a lap from the start, with n chosen freely).
 
-**Bad lists at a larger cycle lie over bad lists at the smaller.** If the
+**Good remainders at a cycle stay good at its multiples.** If the
 remainders of a list for the cycle `d` are good, so are its remainders for any
-multiple `d'` of `d`. -/
-def bad_lists_lift : Prop :=
+multiple `d'` of `d`. Read backwards: a list that is bad at the larger cycle was already bad at
+the smaller. -/
+def good_at_map_emod_of_dvd : Prop :=
   ∀ (n d d' : ℕ) (R : Multiset ℤ), 0 < d' → d ∣ d' →
     good_at n d (R.map (fun r => r % (d : ℤ))) → good_at n d' (R.map (fun r => r % (d' : ℤ)))
 
@@ -76,7 +77,7 @@ multiple of that length.
 
 **A shared factor with the cycle carries up.** If a number shares a factor
 with the cycle `d`, it shares one with every multiple of `d`. -/
-def proper_lifts : Prop :=
+def gcd_ne_one_of_dvd : Prop :=
   ∀ (A : ℤ) (d d' : ℕ), d ∣ d' → Int.gcd A d ≠ 1 → Int.gcd A d' ≠ 1
 
 end RNS.ModulusLift
