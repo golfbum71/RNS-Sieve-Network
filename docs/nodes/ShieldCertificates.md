@@ -17,9 +17,9 @@ The condition $`X < L^2`$ says the primes below $`L`$ reach past the square root
 <a id="prime_of_shield_cover"></a>
 ### `prime_of_shield_cover`
 
-A number up to a ceiling is proved prime if it survives a set of wheels that includes every prime whose square is at most the ceiling.
+A number from 2 up to a ceiling is proved prime if no smaller wheel divides it, in a set of wheels that includes every prime whose square is at most the ceiling.
 
-Surviving a set of wheels that covers the square root of the ceiling proves primality.
+For a number from 2 up to the ceiling, surviving a set of wheels that covers every prime up to the square root of the ceiling proves primality.
 
 **In mathematical notation:**
 
@@ -31,8 +31,8 @@ Let $`2 \le n \le X`$, and let $`P`$ be a finite set of numbers containing every
 ```
 
 ```lean
-/-- In plain words: A number up to a ceiling is proved prime if it survives a set of wheels that
-includes every prime whose square is at most the ceiling.
+/-- In plain words: A number from 2 up to a ceiling is proved prime if no smaller wheel divides it, in
+a set of wheels that includes every prime whose square is at most the ceiling.
 
 **The shield certificate.** If a finite set of wheels contains every
 prime whose square is at most the ceiling, then a number from 2 up to the
@@ -356,7 +356,7 @@ def window_prime_iff : Prop :=
 <a id="window_twin_iff"></a>
 ### `window_twin_iff`
 
-In the same window, a pair n, n + 2 are both prime exactly when no wheel below the cut-off divides either one.
+When n and n + 2 both lie between a cut-off and just below its square, both are prime exactly when no wheel below the cut-off divides either one.
 
 The two-way window for twin pairs.
 
@@ -370,8 +370,8 @@ For $`L \le n`$ and $`n + 2 < L^2`$:
 ```
 
 ```lean
-/-- In plain words: In the same window, a pair n, n + 2 are both prime exactly when no wheel below
-the cut-off divides either one.
+/-- In plain words: When n and n + 2 both lie between a cut-off and just below its square, both are
+prime exactly when no wheel below the cut-off divides either one.
 
 **The two-way window for twin pairs.** -/
 def window_twin_iff : Prop :=
@@ -482,7 +482,7 @@ def backward_ap_prime_run_forces_divisibility : Prop :=
 
 ## Explanation
 
-If a set of wheels covers every prime up to the square root of the ceiling, surviving them proves primality, for single numbers, evenly spaced runs in either direction, and offset patterns. Conversely, a wheel that does not divide the spacing must block one of any run as long as the wheel itself, which caps the run length and forces the Lagrange–Waring condition on real prime runs. Between a cutoff and its square, prime means exactly "no wheel divides it." The certificates and windows rest on SquareRootShield; the Lagrange–Waring claims for real prime runs rest on Admissibility (a prime run's offset pattern is admissible); the other obstruction claims rest on no other node.
+If a set of wheels covers every prime up to the square root of the ceiling, surviving them (no smaller wheel in the set divides the number) proves a number from 2 up to the ceiling prime, for single numbers, evenly spaced runs in either direction, and offset patterns. Conversely, a prime wheel that does not divide the spacing must divide one term of any run as long as the wheel itself, which caps the length of prime runs starting above the wheel and forces the Lagrange–Waring condition, with its one exception, on all prime runs. From a cutoff to just below its square, a number is prime exactly when no wheel below the cutoff divides it. The certificates and windows rest on SquareRootShield; the Lagrange–Waring claims for real prime runs rest on Admissibility (a prime run's offset pattern is admissible); the other obstruction claims rest on no other node.
 
 **What it adds:** Over Admissibility: the Lagrange–Waring condition there is about offset patterns; here it is forced on actual runs of primes, in both directions, and the square-root shield turns surviving the wheels into a primality certificate for each term of a run.
 

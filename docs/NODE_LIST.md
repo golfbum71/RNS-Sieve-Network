@@ -36,8 +36,8 @@ information as one position on each individual wheel.
 - Status: Clean
 
 ### 3. `SquareRootShield` — trial division only needs small wheels
-A number is prime exactly when no prime at or below the square root of the
-ceiling divides it.
+A number from 2 up to the ceiling is prime exactly when no prime smaller than
+it, and at or below the square root of the ceiling, divides it.
 - Lean: `square_root_shield`
 - Rests on: Mathlib only
 - Status: Clean
@@ -117,12 +117,14 @@ most one further step of 10.
 
 ### 10. `ShieldCertificates` — certifying primes, and why prime runs stop
 If a set of wheels covers every prime up to the square root of the ceiling,
-surviving them proves primality, for single numbers, evenly spaced runs in
-either direction, and offset patterns. Conversely, a wheel that does not
-divide the spacing must block one of any run as long as the wheel itself,
-which caps the run length and forces the Lagrange–Waring condition on real
-prime runs. Between a cutoff and its square, prime means exactly "no wheel
-divides it."
+surviving them (no smaller wheel in the set divides the number) proves a
+number from 2 up to the ceiling prime, for single numbers, evenly spaced
+runs in either direction, and offset patterns. Conversely, a prime wheel
+that does not divide the spacing must divide one term of any run as long as
+the wheel itself, which caps the length of prime runs starting above the
+wheel and forces the Lagrange–Waring condition, with its one exception, on
+all prime runs. From a cutoff to just below its square, a number is prime
+exactly when no wheel below the cutoff divides it.
 - Lean: `prime_of_shield_cover`, `active_primes_cover`,
   `family_prime_of_shield_cover`,
   `forward_ap_prime_of_active_shield`, `backward_ap_prime_of_active_shield`,

@@ -33,8 +33,8 @@ private theorem prime_has_no_small_proper_factor (x : Nat) (hx : x.Prime) :
   -- ... and it cannot be the number itself (it is smaller).
   · exact absurd h2 hplt.ne
 
-/-- The claim `square_root_shield`: below the ceiling, primality is decided by the primes up to the
-square root of the ceiling. -/
+/-- The claim `square_root_shield`: from 2 up to the ceiling, primality is decided by the primes up
+to the square root of the ceiling. -/
 theorem square_root_shield_holds : square_root_shield := by
   unfold square_root_shield
   -- Take a number from 2 up to the ceiling.
