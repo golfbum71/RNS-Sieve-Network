@@ -26,7 +26,8 @@ open RNS.GrowthFacts
 
 /-- **Step.** For a pattern whose Hardy–Littlewood constant is positive, the predicted count
 grows without bound. -/
-theorem main_term_tendsto_atTop (T : Finset Nat) (hconst : 0 < hardy_littlewood_constant T) :
+theorem tendsto_hardy_littlewood_main_term_atTop (T : Finset Nat)
+    (hconst : 0 < hardy_littlewood_constant T) :
     Filter.Tendsto (fun N : ℕ => hardy_littlewood_main_term T N) Filter.atTop
       Filter.atTop := by
   -- The prediction is constant × N / (log N)^(number of offsets).
@@ -38,20 +39,21 @@ theorem main_term_tendsto_atTop (T : Finset Nat) (hconst : 0 < hardy_littlewood_
 
 /-- **Step.** If the Hardy–Littlewood conjecture holds for a pattern whose constant is positive,
 the pattern has infinitely many prime starts. -/
-theorem infinite_tuples_of_hardy_littlewood (T : Finset Nat)
+theorem infinite_tuples_of_hardy_littlewood_conjecture (T : Finset Nat)
     (hconst : 0 < hardy_littlewood_constant T) (h : hardy_littlewood_conjecture T) :
     {n : ℕ | ∀ t ∈ T, (n + t).Prime}.Infinite :=
   -- The actual count grows like the prediction, which grows without bound,
   -- and it counts prime starts only.
   infinite_of_tendsto_count (actual_tuple_count T)
     (fun _ => ⟨_, rfl, fun _ hn => (Finset.mem_filter.mp hn).2⟩)
-    (h.tendsto_atTop_iff.mpr (main_term_tendsto_atTop T hconst))
+    (h.tendsto_atTop_iff.mpr (tendsto_hardy_littlewood_main_term_atTop T hconst))
 
 /-- The claim `infinite_twin_primes_of_hardy_littlewood_conjecture`.
 
 **Step:** positivity of the constant and admissibility of {0, 2} imply that
 the Hardy–Littlewood conjecture for the twin pattern would give infinitely
-many twin primes. It is the case {0, 2} of `infinite_tuples_of_hardy_littlewood`. -/
+many twin primes. It is the case {0, 2} of
+`infinite_tuples_of_hardy_littlewood_conjecture`. -/
 theorem infinite_twin_primes_of_hardy_littlewood_conjecture_step
     (h_pos : RNS.SingularSeries.hardy_littlewood_constant_pos)
     (h_adm : RNS.Admissibility.zero_two_admissible) :
@@ -59,7 +61,8 @@ theorem infinite_twin_primes_of_hardy_littlewood_conjecture_step
   intro h
   -- Every start of the twin pattern is a twin prime.
   refine Set.Infinite.mono (fun n hn => ?_)
-    (infinite_tuples_of_hardy_littlewood ({0, 2} : Finset Nat) (h_pos _ h_adm (by decide)) h)
+    (infinite_tuples_of_hardy_littlewood_conjecture ({0, 2} : Finset Nat)
+      (h_pos _ h_adm (by decide)) h)
   exact ⟨by simpa using hn 0 (by simp), hn 2 (by simp)⟩
 
 end RNS.HardyLittlewood

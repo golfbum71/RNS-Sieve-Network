@@ -61,7 +61,7 @@ def infinite_twin_primes_of_hardy_littlewood_conjecture : Prop :=
 
 The prime-pattern count is stated to grow like the constant times the number divided by its logarithm raised to the number of offsets. Proved: if that holds for the twin pattern, there are infinitely many twin primes.
 
-**Key step:** main_term_tendsto_atTop: the predicted count, a positive constant times N over (log N)^k with k the number of offsets (squared for the twin pattern), grows without bound; a count that matches it cannot stay below a fixed finite number.
+**Key step:** tendsto_hardy_littlewood_main_term_atTop: the predicted count, a positive constant times N over (log N)^k with k the number of offsets (squared for the twin pattern), grows without bound; a count that matches it cannot stay below a fixed finite number.
 
 ## Published sources
 
