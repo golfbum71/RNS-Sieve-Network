@@ -33,7 +33,8 @@ def euclid_primes_unbounded : Prop :=
 /-- In plain words: No number has all the primes below it.
 
 **No bound exceeds every prime.** The same fact as Euclid's theorem in its other
-form, proved independently by counting square-free parts. -/
+form, proved independently by counting pairs of a square and a square-free
+number. -/
 def squarefree_primes_unbounded : Prop :=
   ∀ limit : Nat, ¬ ∀ p, p.Prime → p < limit
 

@@ -11,8 +11,8 @@ import RNSNetwork.Vocabulary
 For every number from 2 up to and including a ceiling: it is prime exactly
 when no prime at or below the square root of the ceiling divides it (other
 than the number itself). This
-is what turns the wheel into a sieve: whatever survives the small wheels
-below the ceiling is certified prime.
+is what turns the wheel into a sieve: whatever number from 2 up to the ceiling
+survives the small wheels is certified prime.
 
 Proof: `RNSSolutions/SquareRootShield.lean`. Metadata: `formalization.yaml`.
 Source of record: `rns_sieve_6.lean`, Part A, Step 5 (`square_root_shield`).

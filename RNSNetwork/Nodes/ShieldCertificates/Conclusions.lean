@@ -9,12 +9,14 @@ import RNSNetwork.Vocabulary
 # ShieldCertificates — certifying primes, and why prime runs stop
 
 If a set of wheels covers every prime up to the square root of the ceiling,
-surviving them proves primality: for single numbers, evenly spaced runs in
-either direction, and offset patterns. Conversely, a wheel that does not
-divide the spacing must block one term of any run as long as the wheel
-itself; that caps the length of real prime runs and forces the
-Lagrange–Waring condition on them. Between a cutoff and its square, a number
-is prime exactly when no wheel below the cutoff divides it.
+surviving them (no smaller wheel in the set divides the number) proves a number
+from 2 up to the ceiling prime: for single numbers, evenly spaced runs in
+either direction, and offset patterns. Conversely, a prime wheel that does not
+divide the spacing must divide one term of any run as long as the wheel
+itself; that caps the length of prime runs starting above the wheel, and forces
+the Lagrange–Waring condition, with its one exception, on all prime runs. From
+a cutoff to just below its square, a number is prime exactly when no wheel
+below the cutoff divides it.
 
 Proof: `RNSSolutions/ShieldCertificates.lean`. The certificate and window
 claims assume `SquareRootShield.square_root_shield`; the two Lagrange–Waring
@@ -27,8 +29,8 @@ Source of record: `rns_sieve_6.lean`, "Shield Certificates" sections.
 
 namespace RNS.ShieldCertificates
 
-/-- In plain words: A number up to a ceiling is proved prime if it survives a set of wheels that
-includes every prime whose square is at most the ceiling.
+/-- In plain words: A number from 2 up to a ceiling is proved prime if no smaller wheel divides it, in
+a set of wheels that includes every prime whose square is at most the ceiling.
 
 **The shield certificate.** If a finite set of wheels contains every
 prime whose square is at most the ceiling, then a number from 2 up to the
@@ -129,8 +131,8 @@ def window_prime_iff : Prop :=
   ∀ cutoff n : Nat, cutoff ≤ n → n < cutoff * cutoff →
     (n.Prime ↔ ∀ q ∈ active_primes cutoff, ¬ q ∣ n)
 
-/-- In plain words: In the same window, a pair n, n + 2 are both prime exactly when no wheel below
-the cut-off divides either one.
+/-- In plain words: When n and n + 2 both lie between a cut-off and just below its square, both are
+prime exactly when no wheel below the cut-off divides either one.
 
 **The two-way window for twin pairs.** -/
 def window_twin_iff : Prop :=

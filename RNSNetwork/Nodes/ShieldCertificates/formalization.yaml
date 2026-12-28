@@ -10,13 +10,16 @@ node:
   status: active
   title: "certifying primes, and why prime runs stop"
   description: >-
-    If a set of wheels covers every prime up to the square root of the
-    ceiling, surviving them proves primality, for single numbers, evenly
-    spaced runs in either direction, and offset patterns. Conversely, a wheel
-    that does not divide the spacing must block one of any run as long as the
-    wheel itself, which caps the run length and forces the Lagrange–Waring
-    condition on real prime runs. Between a cutoff and its square, prime means
-    exactly "no wheel divides it." The certificates and windows rest on
+    If a set of wheels covers every prime up to the square root of the ceiling,
+    surviving them (no smaller wheel in the set divides the number) proves a
+    number from 2 up to the ceiling prime, for single numbers, evenly spaced
+    runs in either direction, and offset patterns. Conversely, a prime wheel
+    that does not divide the spacing must divide one term of any run as long as
+    the wheel itself, which caps the length of prime runs starting above the
+    wheel and forces the Lagrange–Waring condition, with its one exception, on
+    all prime runs. From a cutoff to just below its square, a number is prime
+    exactly when no wheel below the cutoff divides it.
+    The certificates and windows rest on
     SquareRootShield; the Lagrange–Waring claims for real prime runs rest on
     Admissibility (a prime run's offset pattern is admissible); the other
     obstruction claims rest on no other node.
@@ -34,8 +37,8 @@ node:
 conclusions:
   - id: prime_of_shield_cover
     declaration: RNS.ShieldCertificates.prime_of_shield_cover
-    summary: "Surviving a set of wheels that covers the square root of the ceiling proves primality."
-    plain: "A number up to a ceiling is proved prime if it survives a set of wheels that includes every prime whose square is at most the ceiling."
+    summary: "For a number from 2 up to the ceiling, surviving a set of wheels that covers every prime up to the square root of the ceiling proves primality."
+    plain: "A number from 2 up to a ceiling is proved prime if no smaller wheel divides it, in a set of wheels that includes every prime whose square is at most the ceiling."
     math: |
       Let $2 \le n \le X$, and let $P$ be a finite set of numbers containing every prime $q$ with $q^2 \le X$. Then
 
@@ -246,7 +249,7 @@ conclusions:
   - id: window_twin_iff
     declaration: RNS.ShieldCertificates.window_twin_iff
     summary: "The two-way window for twin pairs."
-    plain: "In the same window, a pair n, n + 2 are both prime exactly when no wheel below the cut-off divides either one."
+    plain: "When n and n + 2 both lie between a cut-off and just below its square, both are prime exactly when no wheel below the cut-off divides either one."
     math: |
       For $L \le n$ and $n + 2 < L^2$:
 
