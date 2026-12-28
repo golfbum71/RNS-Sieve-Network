@@ -18,14 +18,8 @@ logarithm raised to the number of offsets.
 it appears only as the hypothesis of the one claim this node makes, that the
 conjecture for the twin pattern would give infinitely many twin primes.
 
-Proof: `RNSSolutions/HardyLittlewood.lean`, which assumes
-`SingularSeries.hardy_littlewood_constant_pos` and
-`Admissibility.zero_two_admissible`. Metadata: `formalization.yaml`.
-
-Source of record: `rns_sieve_6.lean`, Part B Step 5 and Lemma 3. The source's
-`hardy_littlewood_conjecture` also takes an admissibility proof as an argument
-that its body never uses; it is dropped here, so the twin-pattern instance can
-be written without a proof term in this file.
+The claim rests on two facts about the twin pattern {0, 2}: its
+Hardy–Littlewood constant is positive, and it is admissible.
 -/
 
 namespace RNS.HardyLittlewood
