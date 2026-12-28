@@ -5,7 +5,7 @@ Authors: Geoffrey Fischer
 -/
 import Mathlib.Algebra.Field.ZMod        -- remainders modulo a prime form a field
 import Mathlib.Data.Nat.Prime.Basic
-import Mathlib.Tactic.Push               -- `push Not`
+import Mathlib.Tactic.LinearCombination
 import RNSNetwork.Nodes.SquareRootShield.Conclusions
 import RNSNetwork.Nodes.Admissibility.Conclusions
 import RNSNetwork.Nodes.ShieldCertificates.Conclusions
@@ -23,10 +23,10 @@ offset pattern, and the pattern criterion then gives the divisibility; the runs
 that start at or below their length reduce to that case or have spacing 0. The
 other obstruction claims rest on no other node.
 
-Tactic proofs are copied from the "Shield Certificates" sections of
-`rns_sieve_6.lean`. The one adaptation: the source unfolds a private
-`shield_radius` to reach `p ≤ Nat.sqrt X`, which the network's statement of
-the square-root shield now states directly.
+The claims about backward runs come from the forward ones: a run going down is
+a forward run read from its bottom term.
+
+Adapted from the "Shield Certificates" sections of `rns_sieve_6.lean`.
 -/
 
 namespace RNS.ShieldCertificates
@@ -54,10 +54,8 @@ private theorem active_cover_aux (X L : Nat) (hL : X < L * L) :
     ∀ q, q.Prime → q * q ≤ X → q ∈ active_primes L := by
   -- Take such a prime q.
   intro q hq hqq
-  unfold active_primes
-  rw [Finset.mem_filter, Finset.mem_range]
   -- It is prime; show it is below L.
-  refine ⟨?_, hq⟩
+  refine WheelFacts.mem_active_primes.mpr ⟨?_, hq⟩
   -- If q were at least L, then q² ≥ L² > X. Contradiction.
   by_contra hqL
   have hLq : L ≤ q := not_lt.mp hqL
@@ -147,8 +145,8 @@ private theorem ap_hits_wheel_aux (a d k q : Nat) (hq : q.Prime) (hnd : ¬ q ∣
   -- and a + y d = a − a = 0 on the wheel.
   apply (ZMod.natCast_eq_zero_iff (a + y.val * d) q).mp
   push_cast
-  rw [ZMod.natCast_rightInverse y, hydef, mul_assoc, inv_mul_cancel₀ hdne, mul_one]
-  exact add_eq_zero_iff_eq_neg.mpr (neg_neg _).symm
+  rw [ZMod.natCast_rightInverse y, hydef]
+  linear_combination (-(a : ZMod q)) * inv_mul_cancel₀ hdne
 
 /-- **Step.** In a run of primes, such a wheel must equal one of the terms. -/
 private theorem run_hits_wheel_aux (a d k q : Nat) (hq : q.Prime) (hnd : ¬ q ∣ d)
@@ -303,12 +301,7 @@ private theorem window_aux (h_srs : RNS.SquareRootShield.square_root_shield)
   constructor
   -- A prime n divisible by a wheel q below the cut-off:
   · intro hp q hq hdvd
-    have hqp : q.Prime := by
-      unfold active_primes at hq
-      exact (Finset.mem_filter.mp hq).2
-    have hqlt : q < cutoff := by
-      unfold active_primes at hq
-      exact Finset.mem_range.mp (Finset.mem_filter.mp hq).1
+    obtain ⟨hqlt, hqp⟩ := WheelFacts.mem_active_primes.mp hq
     -- it would equal q, but q is below the cut-off and n is not.
     rcases hp.eq_one_or_self_of_dvd q hdvd with h1 | hqn
     · exact hqp.one_lt.ne' h1
@@ -349,84 +342,57 @@ theorem window_twin_iff_step (h_srs : RNS.SquareRootShield.square_root_shield) :
 
 /-! ## Backward runs (the divisibility claim is a step from `Admissibility`) -/
 
-/-- **Key.** The backward run: the wheel divides term number top / step on the wheel. -/
-private theorem backward_hits_aux (top step count q : Nat) (hq : q.Prime)
-    (hnd : ¬ q ∣ step) (hqk : q ≤ count) (hfit : (count - 1) * step ≤ top) :
-    ∃ i ∈ Finset.range count, q ∣ top - i * step := by
-  -- The wheel's positions form a field.
-  have : Fact q.Prime := ⟨hq⟩
-  have : NeZero q := ⟨hq.pos.ne'⟩
-  -- The step is not 0 on the wheel.
-  have hdne : (step : ZMod q) ≠ 0 := fun h => hnd ((ZMod.natCast_eq_zero_iff step q).mp h)
-  -- Let y = top / step on the wheel.
-  set y : ZMod q := (top : ZMod q) * (step : ZMod q)⁻¹ with hydef
-  -- y is within the run,
-  have hylt : y.val < count := lt_of_lt_of_le (ZMod.val_lt y) hqk
-  -- and y × step is at most top (the run fits above 0).
-  have hle : y.val * step ≤ top := by
-    have hi : y.val ≤ count - 1 := by omega
-    exact le_trans (Nat.mul_le_mul hi (le_refl step)) hfit
-  -- top − y × step = top − top = 0 on the wheel.
-  refine ⟨y.val, Finset.mem_range.mpr hylt, ?_⟩
-  apply (ZMod.natCast_eq_zero_iff (top - y.val * step) q).mp
-  rw [Nat.cast_sub hle]
-  push_cast
-  rw [ZMod.natCast_rightInverse y, hydef, mul_assoc, inv_mul_cancel₀ hdne, mul_one, sub_self]
-
-/-- **Step.** In a backward run of primes, such a wheel must equal one of the terms. -/
-private theorem backward_run_hits_aux (top step count q : Nat) (hq : q.Prime)
-    (hnd : ¬ q ∣ step) (hqk : q ≤ count) (hfit : (count - 1) * step ≤ top)
-    (hall : ∀ i ∈ Finset.range count, (top - i * step).Prime) :
-    ∃ i ∈ Finset.range count, top - i * step = q := by
-  obtain ⟨i, hi, hdvd⟩ := backward_hits_aux top step count q hq hnd hqk hfit
-  refine ⟨i, hi, ?_⟩
-  rcases (hall i hi).eq_one_or_self_of_dvd q hdvd with h1 | hself
-  · exact absurd h1 hq.one_lt.ne'
-  · exact hself.symm
-
-/-- **Step.** If no term equals the wheel, the backward run is shorter than the wheel. -/
-private theorem backward_length_lt_aux (top step count q : Nat) (hq : q.Prime)
-    (hnd : ¬ q ∣ step) (hfit : (count - 1) * step ≤ top)
-    (hall : ∀ i ∈ Finset.range count, (top - i * step).Prime)
-    (hnoq : ∀ i ∈ Finset.range count, top - i * step ≠ q) : count < q := by
-  by_contra hkq
-  have hqk : q ≤ count := not_lt.mp hkq
-  obtain ⟨i, hi, heq⟩ := backward_run_hits_aux top step count q hq hnd hqk hfit hall
-  exact hnoq i hi heq
-
-/-- **Step.** If the bottom term is above the wheel, no term equals it, so the backward run is
-shorter. -/
-private theorem backward_length_lt_of_above_aux (top step count q : Nat)
-    (hq : q.Prime) (hnd : ¬ q ∣ step) (hbot : q < top - (count - 1) * step)
-    (hall : ∀ i ∈ Finset.range count, (top - i * step).Prime) : count < q := by
-  -- The run fits above 0 (otherwise the bottom term would be 0, not above q).
-  have hfit : (count - 1) * step ≤ top := by
-    by_contra h
-    have h0 : top - (count - 1) * step = 0 :=
-      Nat.sub_eq_zero_of_le (le_of_lt (not_le.mp h))
-    rw [h0] at hbot
-    exact Nat.not_lt_zero q hbot
-  -- Every term is at least the bottom term, which is above q.
-  refine backward_length_lt_aux top step count q hq hnd hfit hall ?_
-  intro i hi h
-  have hi' : i ≤ count - 1 := by
-    have := Finset.mem_range.mp hi
-    omega
-  have hmul : i * step ≤ (count - 1) * step := Nat.mul_le_mul hi' (le_refl step)
-  generalize i * step = A at hmul h
-  generalize (count - 1) * step = B at hmul hbot
+/-- **Step.** Reading a backward run upward: counted from the bottom term, term number `j` is the
+backward run's term number `count − 1 − j`. -/
+private theorem backward_term_eq {top step count j : Nat} (hfit : (count - 1) * step ≤ top)
+    (hj : j < count) :
+    top - (count - 1 - j) * step = top - (count - 1) * step + j * step := by
+  -- The whole drop is the drop to the term plus j more steps.
+  have hj' : j ≤ count - 1 := by omega
+  have hsplit : (count - 1) * step = (count - 1 - j) * step + j * step := by
+    rw [← Nat.add_mul, Nat.sub_add_cancel hj']
+  generalize (count - 1) * step = B at hsplit hfit ⊢
+  generalize (count - 1 - j) * step = C at hsplit ⊢
+  generalize j * step = D at hsplit ⊢
   omega
 
-/-- The claim `backward_ap_hits_wheel`. -/
+/-- **Step.** If the bottom term of a backward run is positive, the run fits above 0. -/
+private theorem backward_run_fits {top step count : Nat}
+    (hbot : 0 < top - (count - 1) * step) : (count - 1) * step ≤ top := by
+  generalize (count - 1) * step = B at hbot ⊢
+  omega
+
+/-- **Step.** If every term of a backward run is prime, so is every term of the forward run from its
+bottom term. -/
+private theorem forward_prime_of_backward {top step count : Nat}
+    (hfit : (count - 1) * step ≤ top)
+    (hall : ∀ i ∈ Finset.range count, (top - i * step).Prime) :
+    ∀ j ∈ Finset.range count, (top - (count - 1) * step + j * step).Prime := by
+  intro j hj
+  have hjlt := Finset.mem_range.mp hj
+  rw [← backward_term_eq hfit hjlt]
+  exact hall (count - 1 - j) (Finset.mem_range.mpr (by omega))
+
+/-- The claim `backward_ap_hits_wheel`: the forward run from the bottom term meets the wheel. -/
 theorem backward_ap_hits_wheel_holds : backward_ap_hits_wheel := by
   unfold backward_ap_hits_wheel
-  exact backward_hits_aux
+  intro top step count q hq hnd hqk hfit
+  obtain ⟨j, hj, hdvd⟩ :=
+    ap_hits_wheel_aux (top - (count - 1) * step) step count q hq hnd hqk
+  have hjlt := Finset.mem_range.mp hj
+  refine ⟨count - 1 - j, Finset.mem_range.mpr (by omega), ?_⟩
+  rw [backward_term_eq hfit hjlt]
+  exact hdvd
 
-/-- The claim `backward_ap_prime_run_length_lt_of_above`. -/
-theorem backward_ap_prime_run_length_lt_of_above_holds :
-    backward_ap_prime_run_length_lt_of_above := by
-  unfold backward_ap_prime_run_length_lt_of_above
-  exact backward_length_lt_of_above_aux
+/-- The claim `backward_ap_prime_run_length_lt_of_lt_bottom`: the forward bound, for the run read
+upward from its bottom term. -/
+theorem backward_ap_prime_run_length_lt_of_lt_bottom_holds :
+    backward_ap_prime_run_length_lt_of_lt_bottom := by
+  unfold backward_ap_prime_run_length_lt_of_lt_bottom
+  intro top step count q hq hnd hbot hall
+  have hfit := backward_run_fits (lt_of_le_of_lt (Nat.zero_le q) hbot)
+  exact run_length_lt_of_lt_start_aux (top - (count - 1) * step) step count q hq hnd hbot
+    (forward_prime_of_backward hfit hall)
 
 /-- **Lagrange–Waring for backward prime runs.** Read from its bottom term
 upward, a backward run is a forward run, so the forward step applies. -/
@@ -440,26 +406,10 @@ theorem backward_ap_prime_run_forces_divisibility_step
   intro top step count hall p hp hpk hne
   have hcount : 0 < count := lt_of_lt_of_le hp.pos hpk
   -- The bottom term is a prime, so the run stays above 0.
-  have hbot : 0 < top - (count - 1) * step :=
-    (hall (count - 1) (Finset.mem_range.mpr (by omega))).pos
+  have hfit := backward_run_fits (hall (count - 1) (Finset.mem_range.mpr (by omega))).pos
   -- applied to the run read upward from its bottom term.
-  refine hfwd (top - (count - 1) * step) step count ?_ p hp hpk hne
-  -- Term j going up is term (count − 1 − j) going down,
-  intro j hj
-  have hjlt := Finset.mem_range.mp hj
-  have hj' : j ≤ count - 1 := by omega
-  have hsplit : (count - 1) * step = (count - 1 - j) * step + j * step := by
-    rw [← Nat.add_mul, Nat.sub_add_cancel hj']
-  have hmem : count - 1 - j ∈ Finset.range count := Finset.mem_range.mpr (by omega)
-  -- which is prime.
-  have hprime := hall (count - 1 - j) hmem
-  have heq : top - (count - 1) * step + j * step = top - (count - 1 - j) * step := by
-    generalize (count - 1) * step = B at hsplit hbot ⊢
-    generalize (count - 1 - j) * step = C at hsplit ⊢
-    generalize j * step = D at hsplit ⊢
-    omega
-  rw [heq]
-  exact hprime
+  exact hfwd (top - (count - 1) * step) step count (forward_prime_of_backward hfit hall)
+    p hp hpk hne
 
 end RNS.ShieldCertificates
 
@@ -475,5 +425,5 @@ end RNS.ShieldCertificates
 #print axioms RNS.ShieldCertificates.window_prime_iff_step
 #print axioms RNS.ShieldCertificates.window_twin_iff_step
 #print axioms RNS.ShieldCertificates.backward_ap_hits_wheel_holds
-#print axioms RNS.ShieldCertificates.backward_ap_prime_run_length_lt_of_above_holds
+#print axioms RNS.ShieldCertificates.backward_ap_prime_run_length_lt_of_lt_bottom_holds
 #print axioms RNS.ShieldCertificates.backward_ap_prime_run_forces_divisibility_step

@@ -4,21 +4,19 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Geoffrey Fischer
 -/
 import Mathlib.Data.Nat.Prime.Basic   -- `Nat.minFac` facts
-import Mathlib.Tactic.Push                     -- `push Not`
+import Mathlib.Data.Nat.Sqrt          -- `Nat.le_sqrt'`, `Nat.sqrt_lt_self`
 import RNSNetwork.Nodes.SquareRootShield.Conclusions
 
 /-!
 # Proof for SquareRootShield
 
-Proves `RNS.SquareRootShield.square_root_shield`. The tactic proof is the one
-from `squareRootShield` in the `HardyLittlewood` repository (already compiled
-on this Lean version), with the two private helpers written out in place.
+Proves `RNS.SquareRootShield.square_root_shield`. Adapted from
+`squareRootShield` in the `HardyLittlewood` repository.
 
-Idea: a prime has no prime factor smaller than itself. Conversely, a number
-that is not prime has some divisor between 2 and its square root (Mathlib's
-`Nat.prime_def_le_sqrt`); that divisor's smallest prime factor is then a prime
-factor of the number, smaller than it, and at most the square root of the
-ceiling.
+Idea: a prime has no prime factor smaller than itself. Conversely, the square
+of a composite number's smallest prime factor is at most the number (Mathlib's
+`Nat.minFac_sq_le_self`), so that factor is smaller than the number and at most
+the square root of the ceiling.
 -/
 
 namespace RNS.SquareRootShield
@@ -52,35 +50,16 @@ theorem square_root_shield_holds : square_root_shield := by
   · intro hnot
     -- Suppose it were not prime.
     by_contra hxp
-    -- Mathlib: a number is prime exactly when nothing from 2 up to its square root divides it.
-    have hiff := Nat.prime_def_le_sqrt (p := x)
-    -- So some number from 2 up to its square root does divide it.
-    have hstep : ¬ ∀ m, 2 ≤ m → m ≤ x.sqrt → ¬ m ∣ x := by
-      intro hall
-      exact hxp (hiff.mpr ⟨hx2, hall⟩)
-    push Not at hstep
-    -- Call that divisor `m`.
-    obtain ⟨m, hm2, hmle, hmdvd⟩ := hstep
-    -- Let `p` be the smallest prime factor of `m`.
-    set p := m.minFac with hp_def
-    have hm1 : m ≠ 1 := by omega
-    -- `p` is prime ...
-    have hp_prime : p.Prime := Nat.minFac_prime hm1
-    have hp_dvd_m : p ∣ m := Nat.minFac_dvd m
-    -- ... divides our number (it divides `m`, which divides the number) ...
-    have hp_dvd_x : p ∣ x := hp_dvd_m.trans hmdvd
-    -- ... and is no larger than `m`, hence no larger than the number's square root.
-    have hp_le_m : p ≤ m := Nat.minFac_le (by omega)
-    have hp_le_sqrtx : p ≤ Nat.sqrt x := hp_le_m.trans hmle
-    -- The number is at most the ceiling, so its square root is at most the ceiling's square root.
-    have hsqrtx_le_sqrtX : Nat.sqrt x ≤ Nat.sqrt X := Nat.sqrt_le_sqrt hxX
-    have hp_le_sqrtX : p ≤ Nat.sqrt X := hp_le_sqrtx.trans hsqrtx_le_sqrtX
-    -- The square root of a number from 2 on is smaller than the number, so `p` is smaller than the
-    -- number.
-    have hsqrtx_lt_x : Nat.sqrt x < x := Nat.sqrt_lt_self (by omega)
-    have hp_lt_x : p < x := lt_of_le_of_lt hp_le_sqrtx hsqrtx_lt_x
-    -- So `p` is a small prime dividing the number, which we assumed impossible.
-    exact hnot ⟨p, hp_prime, hp_dvd_x, hp_lt_x, hp_le_sqrtX⟩
+    -- The square of its smallest prime factor is then at most the number, so that factor is at most
+    -- the number's square root,
+    have hle_sqrt : x.minFac ≤ Nat.sqrt x :=
+      Nat.le_sqrt'.mpr (Nat.minFac_sq_le_self (by omega) hxp)
+    -- which is smaller than the number,
+    have hlt : x.minFac < x := lt_of_le_of_lt hle_sqrt (Nat.sqrt_lt_self (by omega))
+    -- and at most the ceiling's square root.
+    have hle_ceiling : x.minFac ≤ Nat.sqrt X := hle_sqrt.trans (Nat.sqrt_le_sqrt hxX)
+    -- So it is a small prime dividing the number, which we assumed impossible.
+    exact hnot ⟨x.minFac, Nat.minFac_prime (by omega), Nat.minFac_dvd x, hlt, hle_ceiling⟩
 
 end RNS.SquareRootShield
 

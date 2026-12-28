@@ -12,24 +12,19 @@ import RNSSolutions.Shared.WheelFacts
 /-!
 # Proofs for Infinitude
 
-Rests on no other node. Tactic proofs are copied from `rns_sieve_6.lean`.
+Rests on no other node. Adapted from `rns_sieve_6.lean`.
 
-One adaptation: `rns_sieve_6.lean` (v5.1) switched to `exists_sq_mul_squarefree`,
-whose witnesses come in the order (square part, square-free part). This
-proof uses `Nat.sq_mul_squarefree` instead, which gives them in the order (square-free part, square
-part). So `aOf`/`bOf` are extracted as in the source's earlier v4 file; their
-meanings (square-free part, square part) are the same.
+* Euclid's proof: the combined cycle plus one has a prime factor, and that
+  prime divides neither the cycle nor 1, so it is not one of the wheels.
+* The counting proof: every number is a square times a square-free number
+  (`Nat.sq_mul_squarefree`). If every prime were below the limit, the
+  square-free number would be at most the combined cycle, and there would be
+  too few such pairs to build every number up to a large enough ceiling. In the
+  proof `aOf` is the square-free part and `bOf` the square root of the square
+  part.
 -/
 
 namespace RNS.Infinitude
-
-/-- **Routine.** The combined cycle (product of the wheels) is positive. -/
-private theorem primorial_modulus_pos (limit : Nat) : 0 < primorial_modulus limit := by
-  unfold primorial_modulus
-  -- A product of positive numbers is positive; each wheel is a prime, hence positive.
-  apply Finset.prod_pos
-  intro q hq
-  exact (WheelFacts.prime_of_mem_active_primes hq).pos
 
 /-- The claim `euclid_primes_unbounded` (Euclid). -/
 theorem euclid_primes_unbounded_holds : euclid_primes_unbounded := by
@@ -40,7 +35,7 @@ theorem euclid_primes_unbounded_holds : euclid_primes_unbounded := by
   set N := primorial_modulus limit + 1 with hNdef
   -- N is at least 2 (the cycle is at least 1).
   have hN2 : 2 ≤ N := by
-    have := primorial_modulus_pos limit
+    have := WheelFacts.primorial_modulus_pos limit
     omega
   have hN1 : N ≠ 1 := by omega
   -- Let p be the smallest prime factor of N.
@@ -54,10 +49,8 @@ theorem euclid_primes_unbounded_holds : euclid_primes_unbounded := by
   by_contra hlt
   push Not at hlt
   -- Then p is one of the active wheels,
-  have hp_mem : p ∈ active_primes limit := by
-    unfold active_primes
-    rw [Finset.mem_filter, Finset.mem_range]
-    exact ⟨hlt, hp_prime⟩
+  have hp_mem : p ∈ active_primes limit :=
+    WheelFacts.mem_active_primes.mpr ⟨hlt, hp_prime⟩
   -- so p divides the combined cycle.
   have hp_dvd_primorial : p ∣ primorial_modulus limit :=
     Finset.dvd_prod_of_mem id hp_mem
@@ -70,13 +63,33 @@ theorem euclid_primes_unbounded_holds : euclid_primes_unbounded := by
   have hp1 : p = 1 := Nat.dvd_one.mp hp_dvd_one
   exact hp_prime.one_lt.ne' hp1
 
+/-- **Step.** A square-free number whose prime factors are all below the limit is at most the combined
+cycle: it is the product of its prime factors, and they are all active wheels. -/
+private theorem squarefree_le_primorial_modulus {limit a : Nat} (hsf : Squarefree a)
+    (hlt : ∀ q ∈ a.primeFactors, q < limit) : a ≤ primorial_modulus limit := by
+  have hsub : a.primeFactors ⊆ active_primes limit := fun q hq =>
+    WheelFacts.mem_active_primes.mpr ⟨hlt q hq, Nat.prime_of_mem_primeFactors hq⟩
+  -- So it divides the product of all the wheels.
+  have hdvd : ∏ q ∈ a.primeFactors, q ∣ primorial_modulus limit := by
+    unfold primorial_modulus
+    exact Finset.prod_dvd_prod_of_subset a.primeFactors (active_primes limit) id hsub
+  rw [Nat.prod_primeFactors_of_squarefree hsf] at hdvd
+  exact Nat.le_of_dvd (WheelFacts.primorial_modulus_pos limit) hdvd
+
+/-- **Routine.** If a square times a positive number is at most another square, the first root is at
+most the second. -/
+private theorem le_of_sq_mul_le_sq {a b c : Nat} (ha : 0 < a) (h : b ^ 2 * a ≤ c ^ 2) : b ≤ c := by
+  -- If b were bigger, its square alone would already be too big.
+  by_contra hlt
+  have hsq : c ^ 2 < b ^ 2 := Nat.pow_lt_pow_left (not_le.mp hlt) (by norm_num)
+  exact absurd ((Nat.le_mul_of_pos_right (b ^ 2) ha).trans h) (not_le.mpr hsq)
+
 /-- **Key.** The counting proof: if every prime were below the limit, the numbers up to (cycle + 2)²
 could not all be built. -/
 private theorem wheel_supply_aux (limit : Nat) (hbound : ∀ p, p.Prime → p < limit) :
     False := by
-  -- Let M be the combined cycle; it is positive.
+  -- Let M be the combined cycle.
   set M := primorial_modulus limit with hMdef
-  have hMpos : 0 < M := primorial_modulus_pos limit
   -- Count the numbers from 1 up to X = (M + 2)².
   set X := (M + 2) ^ 2 with hXdef
   -- Every number is a square times a square-free number.
@@ -88,57 +101,16 @@ private theorem wheel_supply_aux (limit : Nat) (hbound : ∀ p, p.Prime → p < 
   set bOf : Nat → Nat := fun n => (hdecomp n).choose_spec.choose with hbOfdef
   have hspec : ∀ n, (bOf n) ^ 2 * (aOf n) = n ∧ Squarefree (aOf n) :=
     fun n => (hdecomp n).choose_spec.choose_spec
-  -- The square-free part is at most M:
-  have ha_le : ∀ n ∈ Finset.Icc 1 X, aOf n ≤ M := by
-    intro n hn
-    obtain ⟨heq, hsf⟩ := hspec n
-    -- its prime factors are all below the limit, so all are active wheels;
-    have ha_pf_sub : (aOf n).primeFactors ⊆ active_primes limit := by
-      intro q hq
-      have hqp : q.Prime := Nat.prime_of_mem_primeFactors hq
-      have hqlt : q < limit := hbound q hqp
-      unfold active_primes
-      rw [Finset.mem_filter, Finset.mem_range]
-      exact ⟨hqlt, hqp⟩
-    -- being square-free, it is the product of its prime factors;
-    have ha_eq : ∏ q ∈ (aOf n).primeFactors, q = aOf n := by
-      have h := Nat.prod_primeFactors_sdiff_of_squarefree hsf
-        (Finset.empty_subset (aOf n).primeFactors)
-      simpa using h
-    -- so it divides the product of all the wheels, M,
-    have ha_dvd : aOf n ∣ M := by
-      rw [hMdef]
-      unfold primorial_modulus
-      rw [← ha_eq]
-      exact Finset.prod_dvd_prod_of_subset (aOf n).primeFactors (active_primes limit) id
-        ha_pf_sub
-    -- and so it is at most M.
-    exact Nat.le_of_dvd hMpos ha_dvd
-  -- The square root part is at most M + 2:
+  -- The square-free part is at most M,
+  have ha_le : ∀ n, aOf n ≤ M := fun n =>
+    squarefree_le_primorial_modulus (hspec n).2
+      (fun q hq => hbound q (Nat.prime_of_mem_primeFactors hq))
+  -- and the square root part is at most M + 2.
   have hb_le : ∀ n ∈ Finset.Icc 1 X, bOf n ≤ M + 2 := by
     intro n hn
-    simp only [Finset.mem_Icc] at hn
-    obtain ⟨heq, hsf⟩ := hspec n
-    -- suppose it were bigger;
-    by_contra hblt
-    push Not at hblt
-    -- then its square is bigger than (M + 2)², which is X;
-    have hb2 : (M + 2) ^ 2 < (bOf n) ^ 2 := Nat.pow_lt_pow_left hblt (by norm_num)
-    -- the square-free part is at least 1,
-    have han0 : aOf n ≠ 0 := by
-      intro ha0
-      rw [ha0, Nat.mul_zero] at heq
-      omega
-    have hanpos : 1 ≤ aOf n := Nat.one_le_iff_ne_zero.mpr han0
-    -- so n = square × square-free is at least the square, bigger than X,
-    have hcalc : (bOf n) ^ 2 ≤ (bOf n) ^ 2 * aOf n := by
-      calc (bOf n) ^ 2 = (bOf n) ^ 2 * 1 := by ring
-        _ ≤ (bOf n) ^ 2 * aOf n := Nat.mul_le_mul_left _ hanpos
-    rw [heq] at hcalc
-    have hnX : n ≤ X := hn.2
-    rw [hXdef] at hnX
-    -- contradicting n ≤ X.
-    omega
+    apply le_of_sq_mul_le_sq (Nat.pos_of_ne_zero (hspec n).2.ne_zero)
+    rw [(hspec n).1]
+    exact (Finset.mem_Icc.mp hn).2
   -- Different numbers give different pairs (the pair rebuilds the number).
   have hinj : Set.InjOn (fun n => (bOf n, aOf n)) (Finset.Icc 1 X) := by
     intro n1 _ n2 _ heq
@@ -153,7 +125,7 @@ private theorem wheel_supply_aux (limit : Nat) (hbound : ∀ p, p.Prime → p < 
       (bOf n, aOf n) ∈ (Finset.range (M + 3)) ×ˢ (Finset.range (M + 1)) := by
     intro n hn
     rw [Finset.mem_product, Finset.mem_range, Finset.mem_range]
-    exact ⟨by have := hb_le n hn; omega, by have := ha_le n hn; omega⟩
+    exact ⟨by have := hb_le n hn; omega, by have := ha_le n; omega⟩
   -- So the count X is at most (M + 3)(M + 1).
   have hcard_le := Finset.card_le_card_of_injOn (fun n => (bOf n, aOf n)) hmaps hinj
   rw [Finset.card_product, Finset.card_range, Finset.card_range] at hcard_le
@@ -166,12 +138,12 @@ private theorem wheel_supply_aux (limit : Nat) (hbound : ∀ p, p.Prime → p < 
   -- But X = (M + 2)² = M² + 4M + 4 is bigger than (M + 3)(M + 1) = M² + 4M + 3. Contradiction.
   nlinarith [hcard_le]
 
-/-- The claim `squarefree_counting_no_finite_supply`: it is exactly the counting lemma above. -/
-theorem squarefree_counting_no_finite_supply_holds : squarefree_counting_no_finite_supply := by
-  unfold squarefree_counting_no_finite_supply
+/-- The claim `squarefree_primes_unbounded`: it is exactly the counting lemma above. -/
+theorem squarefree_primes_unbounded_holds : squarefree_primes_unbounded := by
+  unfold squarefree_primes_unbounded
   exact wheel_supply_aux
 
 end RNS.Infinitude
 
 #print axioms RNS.Infinitude.euclid_primes_unbounded_holds
-#print axioms RNS.Infinitude.squarefree_counting_no_finite_supply_holds
+#print axioms RNS.Infinitude.squarefree_primes_unbounded_holds

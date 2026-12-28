@@ -11,7 +11,9 @@ import RNSNetwork.Vocabulary
 
 Small facts read straight off the shared definitions, kept once.
 
+* `mem_active_primes`: the active wheels are the primes below the limit.
 * `prime_of_mem_active_primes`: every active wheel is a prime.
+* `primorial_modulus_pos`: the combined cycle is positive.
 * `card_ap_offsets_le`: an evenly spaced run has at most as many offsets as terms.
 * `w_ap_offsets_of_dvd`: a wheel dividing the spacing of an evenly spaced run
   is covered at one position only.
@@ -21,13 +23,21 @@ Small facts read straight off the shared definitions, kept once.
 
 namespace RNS.WheelFacts
 
+/-- **Routine.** The active wheels are the primes below the limit. -/
+theorem mem_active_primes {limit q : Nat} : q ∈ active_primes limit ↔ q < limit ∧ q.Prime := by
+  unfold active_primes
+  rw [Finset.mem_filter, Finset.mem_range]
+
 /-- **Routine.** Everything in the list of active wheels is a prime. -/
 theorem prime_of_mem_active_primes {limit q : Nat} (hq : q ∈ active_primes limit) :
-    q.Prime := by
-  -- The active wheels are the primes below the limit, picked out by a filter; read off the "is
-  -- prime" part.
-  unfold active_primes at hq
-  exact (Finset.mem_filter.mp hq).2
+    q.Prime :=
+  (mem_active_primes.mp hq).2
+
+/-- **Routine.** The combined cycle (the product of the wheels) is positive. -/
+theorem primorial_modulus_pos (limit : Nat) : 0 < primorial_modulus limit := by
+  unfold primorial_modulus
+  -- A product of positive numbers is positive; each wheel is a prime, hence positive.
+  exact Finset.prod_pos fun q hq => (prime_of_mem_active_primes hq).pos
 
 /-- **Routine.** An evenly spaced run has at most as many different offsets as terms. -/
 theorem card_ap_offsets_le (d k : Nat) : (ap_offsets d k).card ≤ k := by

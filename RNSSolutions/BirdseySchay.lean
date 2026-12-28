@@ -9,6 +9,7 @@ import RNSNetwork.Nodes.ShareAsymptotics.Conclusions
 import RNSNetwork.Nodes.PrimeNumberTheorem.Conclusions
 import RNSNetwork.Nodes.SingularSeries.Conclusions
 import RNSNetwork.Nodes.Admissibility.Conclusions
+import RNSSolutions.Shared.WheelFacts
 import Mathlib.Data.Nat.PrimeFin                       -- `Nat.infinite_setOfPred_prime`
 import Mathlib.Data.Nat.Prime.Nth                      -- `Nat.nth_prime_zero_eq_two`
 import Mathlib.Data.Nat.Find                           -- `Nat.findGreatest`
@@ -60,14 +61,6 @@ namespace RNS.BirdseySchay
 open Filter Topology
 
 /-! ## Small facts -/
-
-/-- **Routine.** The combined cycle (the product of the wheels below a bound) is positive. -/
-private theorem cycle_pos (L : ℕ) : 0 < primorial_modulus L := by
-  unfold primorial_modulus
-  apply Finset.prod_pos
-  intro q hq
-  unfold active_primes at hq
-  exact (Finset.mem_filter.mp hq).2.pos
 
 /-- The number of primes up to the `n`-th prime (counting 2 as the 0-th) is
 `n + 1`. -/
@@ -129,7 +122,7 @@ theorem corrected_share_limit_step
   simp only [Pi.div_apply]
   -- The combined cycle is not 0,
   have hM : (primorial_modulus (q + 1) : ℝ) ≠ 0 := by
-    exact_mod_cast (cycle_pos (q + 1)).ne'
+    exact_mod_cast (WheelFacts.primorial_modulus_pos (q + 1)).ne'
   -- and log q is not 0.
   have hq1 : (1 : ℝ) < q := by exact_mod_cast (show 1 < q by omega)
   have hL : Real.log q ≠ 0 := (Real.log_pos hq1).ne'

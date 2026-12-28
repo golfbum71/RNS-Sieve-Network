@@ -126,8 +126,9 @@ theorem RNS.TwinConstant.twin_prime_constant_eq_classical_holds :
     RNS.SingularSeries.factor_multipliable_holds
 
 /-- `SurvivorCount` → `Pruning`. -/
-theorem RNS.Pruning.valid_starting_residues_card_formula_holds : RNS.Pruning.valid_starting_residues_card_formula :=
-  RNS.Pruning.valid_starting_residues_card_formula_step RNS.SurvivorCount.general_survivor_count_holds
+theorem RNS.Pruning.card_wheel_survivors_gen_ap_offsets_holds :
+    RNS.Pruning.card_wheel_survivors_gen_ap_offsets :=
+  RNS.Pruning.card_wheel_survivors_gen_ap_offsets_step RNS.SurvivorCount.general_survivor_count_holds
 
 /-- `SquareRootShield` → `ShieldCertificates`. -/
 theorem RNS.ShieldCertificates.prime_of_shield_cover_holds : RNS.ShieldCertificates.prime_of_shield_cover :=
@@ -214,7 +215,7 @@ theorem RNS.GapTracks.prime_gap_same_track_of_six_dvd_holds : RNS.GapTracks.prim
 #print axioms RNS.SurvivorCount.general_survivor_count_holds
 #print axioms RNS.SingularSeries.local_density_factorization_holds
 #print axioms RNS.TwinConstant.twin_prime_constant_eq_classical_holds
-#print axioms RNS.Pruning.valid_starting_residues_card_formula_holds
+#print axioms RNS.Pruning.card_wheel_survivors_gen_ap_offsets_holds
 #print axioms RNS.ShieldCertificates.prime_of_shield_cover_holds
 #print axioms RNS.ShieldCertificates.family_prime_of_shield_cover_holds
 #print axioms RNS.ShieldCertificates.forward_ap_prime_of_active_shield_holds

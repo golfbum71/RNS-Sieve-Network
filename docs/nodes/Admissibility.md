@@ -181,7 +181,7 @@ Published work this node rests on or relates to; each entry says how.
 
 Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
 
-- [`Pruning`](Pruning.md) — counts the starting positions for an evenly spaced run once the Lagrange–Waring condition (ap_offsets_admissible_iff) holds
+- [`Pruning`](Pruning.md) — counts the starting positions for an evenly spaced run; the count is 0 when a wheel in use breaks the Lagrange–Waring condition (ap_offsets_admissible_iff)
 - [`AdmissibleTuplesTauCeti`](AdmissibleTuplesTauCeti.md) — Tau Ceti proves the same check in residue language (isAdmissible_iff_card_image_mod_lt, both directions); admissible_of_small_primes here is its wheel-position form. The Lagrange–Waring claim here has no Tau Ceti counterpart
 
 ## History

@@ -5,6 +5,9 @@ Authors: Geoffrey Fischer
 -/
 import Mathlib.Algebra.Field.ZMod        -- remainders modulo a prime form a field
 import Mathlib.Data.Nat.Factors          -- `Nat.primeFactorsList`
+import Mathlib.Tactic.IntervalCases
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.NormNum.Prime      -- `norm_num` proving small numbers not prime
 import Mathlib.Tactic.Push               -- `push Not`
 import RNSNetwork.Nodes.Wheel6.Conclusions
 import RNSNetwork.Nodes.ColumnStructure.Conclusions
@@ -32,46 +35,48 @@ theorem columns_multiply_holds : columns_multiply := by
   -- and check each one by expanding (6a + 5)(6b + 5) = 6(6ab + 5a + 5b + 4) + 1 and so on.
   (simp only [col_minus, col_plus]; ring)
 
+/-- **Routine.** 6 is not 0 on a prime wheel other than 2 and 3. -/
+private theorem six_ne_zero_of_prime {p : Nat} (hp : p.Prime) (hp2 : p ≠ 2) (hp3 : p ≠ 3) :
+    (6 : ZMod p) ≠ 0 := by
+  intro h6
+  -- Otherwise the prime divides 6, so it is at most 6; try each number from 2 to 6.
+  have hdvd : p ∣ 6 := (ZMod.natCast_eq_zero_iff 6 p).mp (by exact_mod_cast h6)
+  clear h6
+  have hle : p ≤ 6 := Nat.le_of_dvd (by norm_num) hdvd
+  have hge : 2 ≤ p := hp.two_le
+  interval_cases p
+  -- 2 and 3 are excluded,
+  · exact hp2 rfl
+  · exact hp3 rfl
+  -- 4 is not prime, 5 does not divide 6, and 6 is not prime.
+  · exact absurd hp (by norm_num)
+  · exact absurd hdvd (by norm_num)
+  · exact absurd hp (by norm_num)
+
 /-- The claim `col_minus_periodicity`. -/
 theorem col_minus_periodicity_holds : col_minus_periodicity := by
   unfold col_minus_periodicity
   -- Take a prime other than 2 and 3.
-  intro p hp _hp2 _hp3
+  intro p hp hp2 hp3
   -- Its positions form a field.
   have : Fact p.Prime := ⟨hp⟩
   have : NeZero p := ⟨hp.pos.ne'⟩
-  -- 6 is not 0 on this wheel:
-  have h6ne : (6 : ZMod p) ≠ 0 := by
-    intro h6
-    -- otherwise the prime divides 6 = 2 × 3,
-    have hdvd : p ∣ 6 := (ZMod.natCast_eq_zero_iff 6 p).mp (by exact_mod_cast h6)
-    have h23 : p ∣ 2 * 3 := by norm_num; exact hdvd
-    -- so it divides 2 or 3,
-    rcases hp.dvd_mul.mp h23 with h | h
-    -- and so it is at most 2 or at most 3, making it 2 or 3. Contradiction.
-    · have hle : p ≤ 2 := Nat.le_of_dvd (by norm_num) h
-      have hge : 2 ≤ p := hp.two_le
-      omega
-    · have hle : p ≤ 3 := Nat.le_of_dvd (by norm_num) h
-      have hge : 2 ≤ p := hp.two_le
-      omega
-  -- Let x = −5/6 on the wheel: the one position where 6n + 5 is 0.
-  set x : ZMod p := -5 * (6 : ZMod p)⁻¹ with hxdef
-  have h6inv : (6 : ZMod p) * (6 : ZMod p)⁻¹ = 1 := mul_inv_cancel₀ h6ne
+  -- 6 is not 0 on this wheel, so it has an inverse c there.
+  obtain ⟨c, hc⟩ : ∃ c : ZMod p, 6 * c = 1 :=
+    ⟨(6 : ZMod p)⁻¹, mul_inv_cancel₀ (six_ne_zero_of_prime hp hp2 hp3)⟩
+  -- Let x = −5c, that is −5/6 on the wheel: the one position where 6n + 5 is 0.
+  set x : ZMod p := -5 * c with hxdef
   -- For any n: 6n + 5 = 0 on the wheel exactly when n = x.
   have hchar : ∀ n : Nat, (6 * (n : ZMod p) + 5 = 0) ↔ (n : ZMod p) = x := by
     intro n
     rw [hxdef]
     constructor
-    -- If 6n + 5 = 0, then 6n = −5; divide by 6.
+    -- If 6n + 5 = 0, multiply by c.
     · intro h
-      apply mul_left_cancel₀ h6ne
-      rw [mul_left_comm, h6inv, mul_one]
-      exact add_eq_zero_iff_eq_neg.mp h
-    -- If n = x, then 6n = −5, so 6n + 5 = 0.
+      linear_combination c * h - (n : ZMod p) * hc
+    -- If n = −5c, multiply by 6.
     · intro h
-      rw [h, mul_left_comm, h6inv, mul_one]
-      exact add_eq_zero_iff_eq_neg.mpr rfl
+      linear_combination 6 * h - 5 * hc
   -- The answer is the position of x as a whole number below p.
   refine ⟨x.val, ZMod.val_lt x, ?_⟩
   intro n
