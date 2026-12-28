@@ -304,7 +304,9 @@ that very prime (as 3, 5, 7 does).
 
 **Lagrange–Waring.** If every term of a forward run is prime, every prime up to
 the run's length divides the spacing, with one exception: a length that is a
-prime need not divide it when it is also the first term. -/
+prime need not divide it when it is also the first term. The classical theorem
+is about increasing runs; here a zero spacing (one prime repeated) is allowed
+too, and every prime divides it. -/
 def ap_prime_run_forces_divisibility : Prop :=
   ∀ a d k : Nat, (∀ i ∈ Finset.range k, (a + i * d).Prime) →
     ∀ p, p.Prime → p ≤ k → (p = k → a ≠ k) → p ∣ d
@@ -489,7 +491,7 @@ If a set of wheels covers every prime up to the square root of the ceiling, surv
 Published work this node rests on or relates to; each entry says how.
 
 - [Divisibility of Common Difference of Arithmetic Sequence of Primes (ProofWiki)](https://www.proofwiki.org/wiki/Divisibility_of_Common_Difference_of_Arithmetic_Sequence_of_Primes) — the same condition, stated there for the primes below the number of terms
-- [A. Guibert, on primes in arithmetic progression, J. Math. Pures Appl. (2) 7 (1862), p. 414](https://www.numdam.org/item/JMPA_1862_2_7__414_0.pdf) — the classical theorem of Waring and Lagrange with its exception, for progressions of an odd number of terms above 3; the claim here covers every length
+- [A. Guibert, on primes in arithmetic progression, J. Math. Pures Appl. (2) 7 (1862), p. 414](https://www.numdam.org/item/JMPA_1862_2_7__414_0.pdf) — the classical theorem of Waring and Lagrange with its exception, for increasing progressions of an odd number of terms above 3; the claim here covers every length, and allows spacing zero
 
 ## Related nodes
 
