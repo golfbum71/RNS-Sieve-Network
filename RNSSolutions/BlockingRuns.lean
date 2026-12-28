@@ -5,6 +5,7 @@ Authors: Geoffrey Fischer
 -/
 import RNSNetwork.Nodes.CRT.Conclusions
 import RNSNetwork.Nodes.BlockingRuns.Conclusions
+import RNSSolutions.Shared.WheelFacts
 
 /-!
 # Proofs for BlockingRuns
@@ -18,13 +19,6 @@ hypothesis; `longest_blocked_run_eq_max_gap_sub_one` is proved as a step from
 namespace RNS.BlockingRuns
 
 open RNS.CRT
-
-/-- **Routine.**
-
-The cycle length is not zero. -/
-private theorem primorial_ne_zero (limit : Nat) : primorial_modulus limit ≠ 0 := by
-  unfold primorial_modulus
-  exact Finset.prod_ne_zero_iff.mpr fun q hq => (Finset.mem_filter.mp hq).2.ne_zero
 
 /-- **Routine.**
 
@@ -59,7 +53,7 @@ theorem blocked_run_is_shift_step (hC : crt_map_bijective) : blocked_run_is_shif
   -- cover.
   intro limit s L b hrun
   -- The cycle length is not zero.
-  have hP := primorial_ne_zero limit
+  have hP := (WheelFacts.primorial_modulus_pos limit).ne'
   have : NeZero (primorial_modulus limit) := ⟨hP⟩
   -- Chinese Remainder Theorem: some position x of the cycle sits at −b on every wheel.
   obtain ⟨x, hx⟩ := (hC limit).2 (fun q => - b q)
@@ -93,7 +87,7 @@ theorem longest_blocked_run_eq_max_gap_sub_one_step (hS : blocked_run_is_shift) 
   -- Take the wheels and a length L.
   intro limit L
   -- The cycle length is positive.
-  have hP := Nat.pos_of_ne_zero (primorial_ne_zero limit)
+  have hP := WheelFacts.primorial_modulus_pos limit
   -- Two directions.
   constructor
   -- First direction: a blocked stretch gives a survivor gap at least L + 1.
