@@ -125,7 +125,7 @@ private theorem wheel_survivors_eq_gen_zero_two (limit : Nat) :
   ext n
   unfold wheel_survivors wheel_survivors_gen
   simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_insert,
-    Finset.mem_singleton, forall_eq_or_imp, forall_eq, Nat.cast_zero, Nat.cast_ofNat, add_zero,
+    Finset.mem_singleton, forall_eq_or_imp, forall_eq, Nat.cast_zero, Nat.cast_ofNat, neg_zero,
     ne_eq, add_eq_zero_iff_eq_neg]
 
 /-- **Step.** The pattern {0, 2} covers one position of the wheel of size 2, and two positions of

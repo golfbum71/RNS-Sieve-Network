@@ -18,7 +18,8 @@ Imports claims only. The certificate claims are proved as steps from
 two Lagrange–Waring claims for actual prime runs (forward and backward) are
 proved as steps from `Admissibility.ap_offsets_admissible_iff`, taken as the
 hypothesis `h_lw`: a prime run that starts above its length has an admissible
-offset pattern, and the pattern criterion then gives the divisibility. The
+offset pattern, and the pattern criterion then gives the divisibility; the runs
+that start at or below their length reduce to that case or have spacing 0. The
 other obstruction claims rest on no other node.
 
 Tactic proofs are copied from the "Shield Certificates" sections of
@@ -248,22 +249,50 @@ private theorem ap_prime_run_admissible (a d k : Nat) (hka : k < a)
       exact Finset.card_image_le.trans (Finset.card_range k).le
     exact lt_of_le_of_lt (Finset.card_image_le.trans h1) (not_le.mp hqk)
 
-/-- **Lagrange–Waring for prime runs, from the pattern criterion.** The run's
-pattern is admissible (above), so `Admissibility.ap_offsets_admissible_iff`
-gives every prime up to the length dividing the spacing. -/
-theorem ap_prime_run_forces_divisibility_step
-    (h_lw : RNS.Admissibility.ap_offsets_admissible_iff) :
-    ap_prime_run_forces_divisibility := by
-  unfold ap_prime_run_forces_divisibility
-  -- Take the run (starting above its length, all prime) and a prime p up to the length.
-  intro a d k hka hall p hp hpk
+/-- **Step.** A prime run starting above its length has an admissible pattern (above), so
+`Admissibility.ap_offsets_admissible_iff` gives every prime up to the length dividing the
+spacing. -/
+private theorem dvd_spacing_of_lt_start (h_lw : RNS.Admissibility.ap_offsets_admissible_iff)
+    {a d k p : Nat} (hka : k < a) (hall : ∀ i ∈ Finset.range k, (a + i * d).Prime)
+    (hp : p.Prime) (hpk : p ≤ k) : p ∣ d := by
   -- With spacing 0 everything divides it.
   rcases Nat.eq_zero_or_pos d with hd0 | hdpos
   · rw [hd0]
     exact dvd_zero p
-  -- Otherwise the run's pattern is admissible (above), and the Lagrange-Waring criterion gives p
-  -- dividing the spacing.
+  -- Otherwise the pattern criterion gives p dividing the spacing.
   · exact (h_lw d k hdpos.ne').mp (ap_prime_run_admissible a d k hka hall) p hp hpk
+
+/-- **Lagrange–Waring for prime runs, from the pattern criterion.** Compare the first term with the
+length: above it the step applies directly, at it the step applies to the run without its last
+term, and below it the spacing is 0. -/
+theorem ap_prime_run_forces_divisibility_step
+    (h_lw : RNS.Admissibility.ap_offsets_admissible_iff) :
+    ap_prime_run_forces_divisibility := by
+  unfold ap_prime_run_forces_divisibility
+  -- Take the run (all prime) and a prime p up to the length, not the excepted one.
+  intro a d k hall p hp hpk hne
+  have hp2 := hp.two_le
+  rcases Nat.lt_trichotomy a k with hak | hak | hak
+  -- The run starts below its length: then term number a is a × (1 + d).
+  · have ha : a.Prime := by simpa using hall 0 (Finset.mem_range.mpr (by omega))
+    have hterm := hall a (Finset.mem_range.mpr hak)
+    have hdvd : a ∣ a + a * d := dvd_add (dvd_refl a) (dvd_mul_right a d)
+    -- That term is prime, so it equals a, and the spacing is 0.
+    have heq : a = a + a * d :=
+      (hterm.eq_one_or_self_of_dvd a hdvd).resolve_left ha.ne_one
+    have hprod : a * d = 0 := by
+      generalize a * d = A at heq ⊢
+      omega
+    rw [(Nat.mul_eq_zero.mp hprod).resolve_left ha.ne_zero]
+    exact dvd_zero p
+  -- The run starts at its length: then p is below the length, and the run without its last term
+  -- starts above its own length.
+  · have hpne : p ≠ k := fun h => hne h hak
+    refine dvd_spacing_of_lt_start h_lw (k := k - 1) (by omega) (fun i hi => ?_) hp (by omega)
+    have hik := Finset.mem_range.mp hi
+    exact hall i (Finset.mem_range.mpr (by omega))
+  -- The run starts above its length.
+  · exact dvd_spacing_of_lt_start h_lw hak hall hp hpk
 
 /-! ## The two-way window (steps from the square-root shield) -/
 
@@ -410,9 +439,13 @@ theorem backward_ap_prime_run_forces_divisibility_step
   have hfwd := ap_prime_run_forces_divisibility_step h_lw
   unfold ap_prime_run_forces_divisibility at hfwd
   unfold backward_ap_prime_run_forces_divisibility
-  intro top step count hka hall p hp hpk
+  intro top step count hall p hp hpk hne
+  have hcount : 0 < count := lt_of_lt_of_le hp.pos hpk
+  -- The bottom term is a prime, so the run stays above 0.
+  have hbot : 0 < top - (count - 1) * step :=
+    (hall (count - 1) (Finset.mem_range.mpr (by omega))).pos
   -- applied to the run read upward from its bottom term.
-  refine hfwd (top - (count - 1) * step) step count hka ?_ p hp hpk
+  refine hfwd (top - (count - 1) * step) step count ?_ p hp hpk hne
   -- Term j going up is term (count − 1 − j) going down,
   intro j hj
   have hjlt := Finset.mem_range.mp hj
@@ -423,7 +456,7 @@ theorem backward_ap_prime_run_forces_divisibility_step
   -- which is prime.
   have hprime := hall (count - 1 - j) hmem
   have heq : top - (count - 1) * step + j * step = top - (count - 1 - j) * step := by
-    generalize (count - 1) * step = B at hsplit hka ⊢
+    generalize (count - 1) * step = B at hsplit hbot ⊢
     generalize (count - 1 - j) * step = C at hsplit ⊢
     generalize j * step = D at hsplit ⊢
     omega

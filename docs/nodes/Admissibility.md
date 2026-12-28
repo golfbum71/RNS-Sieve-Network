@@ -146,7 +146,10 @@ choose, is never ruled out by any wheel (passes the admissibility test) exactly 
 to the run's length divides the spacing. Whether such runs of primes really go on forever is the open prime
 k-tuples conjecture.
 
-**The Lagrange–Waring condition.** For a nonzero spacing, the pattern of
+**The Lagrange–Waring condition, for patterns.** This is about the offsets alone; the classical
+theorem, about runs of actual primes, is `ap_prime_run_forces_divisibility` in
+`ShieldCertificates`. The spacing is nonzero, as in the classical theorem, where
+the terms increase. For a nonzero spacing, the pattern of
 an evenly spaced run passes the admissibility test exactly when every prime
 no larger than the run length divides the spacing. -/
 def ap_offsets_admissible_iff : Prop :=
@@ -173,7 +176,7 @@ An offset pattern only has to be checked at the wheels no larger than the number
 
 Published work this node rests on or relates to; each entry says how.
 
-- [Divisibility of Common Difference of Arithmetic Sequence of Primes (ProofWiki)](https://www.proofwiki.org/wiki/Divisibility_of_Common_Difference_of_Arithmetic_Sequence_of_Primes) — the evenly spaced case (the Lagrange-Waring condition), classical
+- [Divisibility of Common Difference of Arithmetic Sequence of Primes (ProofWiki)](https://www.proofwiki.org/wiki/Divisibility_of_Common_Difference_of_Arithmetic_Sequence_of_Primes) — the classical theorem is about runs of primes (proved in ShieldCertificates); ap_offsets_admissible_iff is its condition for offset patterns, in both directions
 
 ## Related nodes
 

@@ -105,15 +105,16 @@ def ap_prime_run_length_lt_of_lt_start : Prop :=
   ∀ a d k q : Nat, q.Prime → ¬ q ∣ d → q < a →
     (∀ i ∈ Finset.range k, (a + i * d).Prime) → k < q
 
-/-- In plain words: If an evenly spaced run of primes starts above its own length, every prime up to
-that length divides the spacing.
+/-- In plain words: In an evenly spaced run of primes, every prime below the run's length divides the
+spacing. The length itself, when it is a prime, divides the spacing too, unless the run starts at
+that very prime (as 3, 5, 7 does).
 
-**Lagrange–Waring, for actual prime runs.** If an all-prime forward run
-starts above its own length, every prime up to that length divides the
-spacing. -/
+**Lagrange–Waring.** If every term of a forward run is prime, every prime up to
+the run's length divides the spacing, with one exception: a length that is a
+prime need not divide it when it is also the first term. -/
 def ap_prime_run_forces_divisibility : Prop :=
-  ∀ a d k : Nat, k < a → (∀ i ∈ Finset.range k, (a + i * d).Prime) →
-    ∀ p, p.Prime → p ≤ k → p ∣ d
+  ∀ a d k : Nat, (∀ i ∈ Finset.range k, (a + i * d).Prime) →
+    ∀ p, p.Prime → p ≤ k → (p = k → a ≠ k) → p ∣ d
 
 /-- In plain words: Between a cut-off and just below its square, a number is prime exactly when no
 wheel below the cut-off divides it.
@@ -149,13 +150,14 @@ def backward_ap_prime_run_length_lt_of_above : Prop :=
   ∀ top step count q : Nat, q.Prime → ¬ q ∣ step → q < top - (count - 1) * step →
     (∀ i ∈ Finset.range count, (top - i * step).Prime) → count < q
 
-/-- In plain words: If an evenly spaced run of primes going down has its bottom term above its
-length, every prime up to that length divides the step (Lagrange-Waring for backward runs).
+/-- In plain words: In an evenly spaced run of primes going down, every prime below the run's length
+divides the step. The length itself, when it is a prime, divides the step too, unless the run ends
+at that very prime (as 7, 5, 3 does).
 
-**Lagrange–Waring, backward.** -/
+**Lagrange–Waring, backward.** The same theorem read from the top term down, so
+the exception is about the bottom term. -/
 def backward_ap_prime_run_forces_divisibility : Prop :=
-  ∀ top step count : Nat, count < top - (count - 1) * step →
-    (∀ i ∈ Finset.range count, (top - i * step).Prime) →
-    ∀ p, p.Prime → p ≤ count → p ∣ step
+  ∀ top step count : Nat, (∀ i ∈ Finset.range count, (top - i * step).Prime) →
+    ∀ p, p.Prime → p ≤ count → (p = count → top - (count - 1) * step ≠ count) → p ∣ step
 
 end RNS.ShieldCertificates
