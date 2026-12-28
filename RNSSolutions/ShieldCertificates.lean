@@ -9,6 +9,7 @@ import Mathlib.Tactic.Push               -- `push Not`
 import RNSNetwork.Nodes.SquareRootShield.Conclusions
 import RNSNetwork.Nodes.Admissibility.Conclusions
 import RNSNetwork.Nodes.ShieldCertificates.Conclusions
+import RNSSolutions.Shared.WheelFacts
 
 /-!
 # Proofs for ShieldCertificates
@@ -244,23 +245,16 @@ private theorem ap_prime_run_admissible (a d k : Nat) (hka : k < a)
     have hcard := Finset.card_lt_card hssub
     rwa [Finset.card_range] at hcard
   -- Large: the run has at most k offsets, fewer than q.
-  · have h1 : (ap_offsets d k).card ≤ k := by
-      unfold ap_offsets
-      exact Finset.card_image_le.trans (Finset.card_range k).le
-    exact lt_of_le_of_lt (Finset.card_image_le.trans h1) (not_le.mp hqk)
+  · exact lt_of_le_of_lt (Finset.card_image_le.trans (WheelFacts.card_ap_offsets_le d k))
+      (not_le.mp hqk)
 
 /-- **Step.** A prime run starting above its length has an admissible pattern (above), so
 `Admissibility.ap_offsets_admissible_iff` gives every prime up to the length dividing the
 spacing. -/
 private theorem dvd_spacing_of_lt_start (h_lw : RNS.Admissibility.ap_offsets_admissible_iff)
     {a d k p : Nat} (hka : k < a) (hall : ∀ i ∈ Finset.range k, (a + i * d).Prime)
-    (hp : p.Prime) (hpk : p ≤ k) : p ∣ d := by
-  -- With spacing 0 everything divides it.
-  rcases Nat.eq_zero_or_pos d with hd0 | hdpos
-  · rw [hd0]
-    exact dvd_zero p
-  -- Otherwise the pattern criterion gives p dividing the spacing.
-  · exact (h_lw d k hdpos.ne').mp (ap_prime_run_admissible a d k hka hall) p hp hpk
+    (hp : p.Prime) (hpk : p ≤ k) : p ∣ d :=
+  (h_lw d k).mp (ap_prime_run_admissible a d k hka hall) p hp hpk
 
 /-- **Lagrange–Waring for prime runs, from the pattern criterion.** Compare the first term with the
 length: above it the step applies directly, at it the step applies to the run without its last

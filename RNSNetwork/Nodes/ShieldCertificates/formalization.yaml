@@ -340,7 +340,7 @@ sources:
   - title: "A. Guibert, on primes in arithmetic progression, J. Math. Pures Appl. (2) 7 (1862), p. 414"
     type: "paper"
     url: "https://www.numdam.org/item/JMPA_1862_2_7__414_0.pdf"
-    relationship: "the classical theorem of Waring and Lagrange with its exception, for progressions of an odd number of terms above 3; the claim here covers every length"
+    relationship: "the classical theorem of Waring and Lagrange with its exception, for increasing progressions of an odd number of terms above 3; the claim here covers every length, and allows spacing zero"
 related:
 - node: Pruning
   note: "Pruning counts the starting positions for a run whose spacing meets the Lagrange–Waring condition; the forward and backward certificates here prove the runs it finds are prime"

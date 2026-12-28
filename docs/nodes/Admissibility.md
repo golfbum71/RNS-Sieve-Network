@@ -127,13 +127,13 @@ def zero_two_four_not_admissible : Prop :=
 <a id="ap_offsets_admissible_iff"></a>
 ### `ap_offsets_admissible_iff`
 
-An evenly spaced run of numbers, with a nonzero spacing and a length you choose, is never ruled out by any wheel (passes the admissibility test) exactly when every prime up to the run's length divides the spacing. Whether such runs of primes really go on forever is the open prime k-tuples conjecture.
+An evenly spaced run of numbers, with the spacing and length you choose, is never ruled out by any wheel (passes the admissibility test) exactly when every prime up to the run's length divides the spacing. Whether runs of primes with such a nonzero spacing really go on forever is the open prime k-tuples conjecture.
 
-An evenly spaced run with a nonzero spacing is admissible exactly when every prime up to its length divides the spacing (Lagrange-Waring).
+An evenly spaced run is admissible exactly when every prime up to its length divides the spacing (the pattern form of the Lagrange-Waring condition, both directions, any spacing).
 
 **In mathematical notation:**
 
-For every spacing $`d \ge 1`$ and every length $`k \ge 0`$:
+For every spacing $`d \ge 0`$ and every length $`k \ge 0`$:
 
 
 ```math
@@ -141,20 +141,19 @@ For every spacing $`d \ge 1`$ and every length $`k \ge 0`$:
 ```
 
 ```lean
-/-- In plain words: An evenly spaced run of numbers, with a nonzero spacing and a length you
-choose, is never ruled out by any wheel (passes the admissibility test) exactly when every prime up
-to the run's length divides the spacing. Whether such runs of primes really go on forever is the open prime
-k-tuples conjecture.
+/-- In plain words: An evenly spaced run of numbers, with the spacing and length you choose, is
+never ruled out by any wheel (passes the admissibility test) exactly when every prime up to the
+run's length divides the spacing. Whether runs of primes with such a nonzero spacing really go on
+forever is the open prime k-tuples conjecture.
 
-**The Lagrange–Waring condition, for patterns.** This is about the offsets alone; the classical
-theorem, about runs of actual primes, is `ap_prime_run_forces_divisibility` in
-`ShieldCertificates`. The spacing is nonzero, as in the classical theorem, where
-the terms increase. For a nonzero spacing, the pattern of
-an evenly spaced run passes the admissibility test exactly when every prime
-no larger than the run length divides the spacing. -/
+**The pattern form of the Lagrange–Waring condition.** The classical theorem is
+about increasing runs of actual primes and goes one way: the run forces the
+divisibility. (That theorem is `ap_prime_run_forces_divisibility` in
+`ShieldCertificates`.) This claim is about the offsets alone, goes both ways,
+and holds for every spacing, zero included, where the run is a single offset
+and every prime divides the spacing. -/
 def ap_offsets_admissible_iff : Prop :=
-  ∀ d k : Nat, d ≠ 0 →
-    (is_admissible (ap_offsets d k) ↔ ∀ p, p.Prime → p ≤ k → p ∣ d)
+  ∀ d k : Nat, is_admissible (ap_offsets d k) ↔ ∀ p, p.Prime → p ≤ k → p ∣ d
 ```
 
 **Terms used:**
@@ -168,7 +167,7 @@ def ap_offsets_admissible_iff : Prop :=
 
 ## Explanation
 
-An offset pattern only has to be checked at the wheels no larger than the number of offsets; the pattern {0, 2, 4} fails at the wheel of size 3; an evenly spaced run with a nonzero spacing passes exactly when every wheel up to its length divides the spacing (the Lagrange–Waring condition).
+An offset pattern only has to be checked at the wheels no larger than the number of offsets; the pattern {0, 2, 4} fails at the wheel of size 3; an evenly spaced run passes exactly when every wheel up to its length divides the spacing (the Lagrange–Waring condition, stated for patterns). The classical theorem is about increasing runs of primes and goes one way; the pattern form here goes both ways and holds for every spacing, zero included.
 
 **Key step:** w_le_card: a pattern can cover at most as many positions of a wheel as it has offsets, so a wheel larger than the pattern always keeps a free position. Every claim here reduces to checking the few small wheels.
 
@@ -176,7 +175,7 @@ An offset pattern only has to be checked at the wheels no larger than the number
 
 Published work this node rests on or relates to; each entry says how.
 
-- [Divisibility of Common Difference of Arithmetic Sequence of Primes (ProofWiki)](https://www.proofwiki.org/wiki/Divisibility_of_Common_Difference_of_Arithmetic_Sequence_of_Primes) — the classical theorem is about runs of primes (proved in ShieldCertificates); ap_offsets_admissible_iff is its condition for offset patterns, in both directions
+- [Divisibility of Common Difference of Arithmetic Sequence of Primes (ProofWiki)](https://www.proofwiki.org/wiki/Divisibility_of_Common_Difference_of_Arithmetic_Sequence_of_Primes) — the classical theorem is about runs of primes (proved in ShieldCertificates); ap_offsets_admissible_iff is its condition for offset patterns, in both directions and for every spacing
 
 ## Related nodes
 
@@ -193,6 +192,7 @@ How this node was found and built, including changes of approach that the final 
 - 2026-11-04: Targeted Mathlib imports; Admissibility field instance
 - 2026-12-07: Tie the progression nodes together: Admissibility -> ShieldCertificates (re-applied on current main from progression-arrows)
 - 2026-12-28: Outside review: admissible_of_large_primes renamed admissible_of_small_primes (its hypothesis is about the small primes; statement unchanged); the texts now state the nonzero spacing
+- 2026-12-28: ap_offsets_admissible_iff strengthened: the nonzero-spacing condition was not needed and is gone; the texts now separate this pattern form from the classical theorem about primes
 
 ## Used by
 

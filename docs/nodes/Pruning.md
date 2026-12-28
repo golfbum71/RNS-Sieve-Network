@@ -19,13 +19,13 @@ $`d`$ is the spacing and $`k`$ is the length of the evenly spaced run $`n,\ n+d,
 <a id="valid_starting_residues_card_formula"></a>
 ### `valid_starting_residues_card_formula`
 
-For a run of at least one term with a nonzero spacing, once every prime up to the run's length divides the spacing, the starting positions where no term of the run is divisible by any wheel (the positions worth testing for runs whose terms all exceed the limit) number a product over the wheels: wheel − 1 for wheels that divide the spacing, wheel − (run length) for the others.
+For an evenly spaced run of at least one term, once every prime up to the run's length divides the spacing, the starting positions where no term of the run is divisible by any wheel (the positions worth testing for runs whose terms all exceed the limit) number a product over the wheels: wheel − 1 for wheels that divide the spacing, wheel − (run length) for the others.
 
 Once the Lagrange-Waring condition holds, the starting positions where no term of the run is divisible by any wheel number exactly a product over the wheels.
 
 **In mathematical notation:**
 
-For $`d \ge 1`$ and $`k \ge 1`$, if every prime $`p \le k`$ divides $`d`$, then
+For $`d \ge 0`$ and $`k \ge 1`$, if every prime $`p \le k`$ divides $`d`$, then
 
 
 ```math
@@ -33,18 +33,18 @@ For $`d \ge 1`$ and $`k \ge 1`$, if every prime $`p \le k`$ divides $`d`$, then
 ```
 
 ```lean
-/-- In plain words: For a run of at least one term with a nonzero spacing, once every prime up to the
+/-- In plain words: For an evenly spaced run of at least one term, once every prime up to the
 run's length divides the spacing, the starting positions where no term of the run is divisible by
 any wheel (the positions worth testing for runs whose terms all exceed the limit) number a product
 over the wheels: wheel − 1 for wheels that divide the spacing, wheel − (run length) for the others.
 
-**Exact pruning count.** For a nonzero spacing, a run length of at least
-1, and the Lagrange–Waring condition met, the starting positions of the
+**Exact pruning count.** For a run length of at least 1, and the
+Lagrange–Waring condition met, the starting positions of the
 combined cycle that survive every active wheel number exactly the product
 over those wheels of: one fewer than the wheel size where the wheel divides
 the spacing, and the run length fewer elsewhere. -/
 def valid_starting_residues_card_formula : Prop :=
-  ∀ d k L : Nat, d ≠ 0 → 1 ≤ k → (∀ p, p.Prime → p ≤ k → p ∣ d) →
+  ∀ d k L : Nat, 1 ≤ k → (∀ p, p.Prime → p ≤ k → p ∣ d) →
     (wheel_survivors_gen (ap_offsets d k) L).card =
       ∏ q ∈ active_primes L, (if q ∣ d then q - 1 else q - k)
 ```
@@ -63,7 +63,7 @@ def valid_starting_residues_card_formula : Prop :=
 
 Once the Lagrange–Waring condition is met, the number of starting positions where no term of an evenly spaced run is divisible by any wheel (the positions left to test for a prime run whose terms all exceed the limit) is an exact product over the wheels: one fewer than the wheel size where the wheel divides the spacing, and the run length fewer elsewhere.
 
-**Key step:** w_ap_offsets_of_gt_not_dvd: on a wheel bigger than the run that does not divide the spacing, the run's terms all land on different positions, so it covers exactly as many positions as it has terms.
+**Key step:** w_ap_offsets_of_not_dvd (shared with Admissibility): on a wheel that does not divide the spacing, the run's terms land on different positions until the wheel is full, so on a wheel bigger than the run it covers exactly as many positions as it has terms.
 
 ## Published sources
 
@@ -83,6 +83,7 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 How this node was found and built, including changes of approach that the final proof does not show.
 
 - 2026-11-04: First batch of 20 nodes split out of rns_sieve_6.lean, Part E; claims, proofs and Assemble lines written together (commit: All 20 nodes, Assemble, regenerated graph)
+- 2026-12-28: valid_starting_residues_card_formula strengthened: its nonzero-spacing condition was never used and is gone
 
 ## Files
 

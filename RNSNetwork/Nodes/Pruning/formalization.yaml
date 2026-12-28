@@ -15,7 +15,7 @@ node:
     positions left to test for a prime run whose terms all exceed the limit) is an exact product
     over the wheels: one fewer than the wheel size where the wheel divides the
     spacing, and the run length fewer elsewhere.
-  key_step: "w_ap_offsets_of_gt_not_dvd: on a wheel bigger than the run that does not divide the spacing, the run's terms all land on different positions, so it covers exactly as many positions as it has terms."
+  key_step: "w_ap_offsets_of_not_dvd (shared with Admissibility): on a wheel that does not divide the spacing, the run's terms land on different positions until the wheel is full, so on a wheel bigger than the run it covers exactly as many positions as it has terms."
   notation: |
     $q$ runs over the primes below the limit $L$ (the wheels).
 
@@ -27,9 +27,9 @@ conclusions:
   - id: valid_starting_residues_card_formula
     declaration: RNS.Pruning.valid_starting_residues_card_formula
     summary: "Once the Lagrange-Waring condition holds, the starting positions where no term of the run is divisible by any wheel number exactly a product over the wheels."
-    plain: "For a run of at least one term with a nonzero spacing, once every prime up to the run's length divides the spacing, the starting positions where no term of the run is divisible by any wheel (the positions worth testing for runs whose terms all exceed the limit) number a product over the wheels: wheel − 1 for wheels that divide the spacing, wheel − (run length) for the others."
+    plain: "For an evenly spaced run of at least one term, once every prime up to the run's length divides the spacing, the starting positions where no term of the run is divisible by any wheel (the positions worth testing for runs whose terms all exceed the limit) number a product over the wheels: wheel − 1 for wheels that divide the spacing, wheel − (run length) for the others."
     math: |
-      For $d \ge 1$ and $k \ge 1$, if every prime $p \le k$ divides $d$, then
+      For $d \ge 0$ and $k \ge 1$, if every prime $p \le k$ divides $d$, then
 
       $$\begin{aligned} &\#\{\,n \bmod M : q \nmid n + id \text{ for all } q < L,\ 0 \le i < k\,\} \\[4pt] &\qquad = \prod_{q < L} \begin{cases} q - 1 & \text{if } q \mid d \\ q - k & \text{if } q \nmid d \end{cases} \end{aligned}$$
     imports: 
@@ -67,3 +67,5 @@ related:
 history:
   - date: "2026-11-04"
     note: "First batch of 20 nodes split out of rns_sieve_6.lean, Part E; claims, proofs and Assemble lines written together (commit: All 20 nodes, Assemble, regenerated graph)"
+  - date: "2026-12-28"
+    note: "valid_starting_residues_card_formula strengthened: its nonzero-spacing condition was never used and is gone"

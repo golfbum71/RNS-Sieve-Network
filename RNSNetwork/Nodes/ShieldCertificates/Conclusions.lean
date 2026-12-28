@@ -111,7 +111,9 @@ that very prime (as 3, 5, 7 does).
 
 **Lagrange–Waring.** If every term of a forward run is prime, every prime up to
 the run's length divides the spacing, with one exception: a length that is a
-prime need not divide it when it is also the first term. -/
+prime need not divide it when it is also the first term. The classical theorem
+is about increasing runs; here a zero spacing (one prime repeated) is allowed
+too, and every prime divides it. -/
 def ap_prime_run_forces_divisibility : Prop :=
   ∀ a d k : Nat, (∀ i ∈ Finset.range k, (a + i * d).Prime) →
     ∀ p, p.Prime → p ≤ k → (p = k → a ≠ k) → p ∣ d
