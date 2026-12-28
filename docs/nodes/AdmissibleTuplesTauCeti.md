@@ -232,7 +232,7 @@ Published work this node rests on or relates to; each entry says how.
 
 Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
 
-- [`Admissibility`](Admissibility.md) — the same objects in wheel language: its admissible_of_large_primes is the one-way form of admissible_iff_card_image_mod_lt here (wheel positions w_T(p) in place of Tau Ceti's residues h mod p); its Lagrange–Waring claim has no Tau Ceti counterpart
+- [`Admissibility`](Admissibility.md) — the same objects in wheel language: its admissible_of_small_primes is the one-way form of admissible_iff_card_image_mod_lt here (wheel positions w_T(p) in place of Tau Ceti's residues h mod p); its Lagrange–Waring claim has no Tau Ceti counterpart
 - [`HardyLittlewood`](HardyLittlewood.md) — the same step from a pattern conjecture to infinitely many twin primes: there from the Hardy-Littlewood conjecture for {0, 2}, here from the qualitative prime k-tuples conjecture
 - [`InadmissibleOccurrences`](InadmissibleOccurrences.md) — the other side of admissible_of_infinite_prime_translates: there a pattern that covers a whole wheel has every all-prime starting point pinned down, here such a pattern is shown to have only finitely many
 - [`LottPonagandla`](LottPonagandla.md) — its description explains the W-trick in words (freeze the small wheels at a position open for every offset); admissible_exists_coprime_shift is that step in Lean
