@@ -106,3 +106,5 @@ sources:
 history:
   - date: "2026-11-03"
     note: "Counting layer: SurvivorCount, SingularSeries, TwinConstant, Assemble"
+  - date: "2026-12-28"
+    note: "Outside review: the twin count is now derived from the general count as the pattern {0, 2}, in place of its own copy of the proof; statements unchanged"

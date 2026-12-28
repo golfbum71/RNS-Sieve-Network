@@ -7,18 +7,18 @@ import Mathlib.Algebra.Field.ZMod        -- remainders modulo a prime form a fie
 import Mathlib.Tactic.Push               -- `push Not`
 import Mathlib.Tactic.NormNum.Prime            -- `norm_num` proving small numbers prime
 import RNSNetwork.Nodes.Admissibility.Conclusions
+import RNSSolutions.Shared.WheelFacts
 
 /-!
 # Proofs for Admissibility
 
-Proves the four conclusions of `RNS.Admissibility`. Each tactic proof is
-copied from `rns_sieve_6.lean` (Part B Step 1 and Part D); the only changes
-are an `unfold` of the stated claim at the start, and the helper
-`admissible_of_large_primes` renamed `admissible_of_large_primes_aux` so it
-does not collide with the claim of the same name.
+Proves the four conclusions of `RNS.Admissibility`, adapted from
+`rns_sieve_6.lean` (Part B Step 1 and Part D).
 -/
 
 namespace RNS.Admissibility
+
+open RNS.WheelFacts
 
 /-- **Routine.** A pattern covers at most as many positions of a wheel as it has offsets: the
 covered positions are the offsets' remainders, and there can be no more remainders than offsets. -/
@@ -31,7 +31,7 @@ private theorem w_le_card (T : Finset Nat) (p : Nat) : w T p ≤ T.card := by
 
 /-- **Key.** Only the small wheels matter: if every wheel no larger than the number of offsets keeps
 a free position, then every wheel does. -/
-private theorem admissible_of_large_primes_aux (T : Finset Nat) :
+private theorem admissible_of_small_primes_aux (T : Finset Nat) :
     (∀ p, p.Prime → p ≤ T.card → w T p < p) → is_admissible T := by
   -- Take any prime wheel. We must show the pattern leaves at least one of its positions free.
   intro h p hp
@@ -45,16 +45,16 @@ private theorem admissible_of_large_primes_aux (T : Finset Nat) :
     -- positions.
     exact lt_of_le_of_lt (w_le_card T p) hle
 
-/-- The claim `admissible_of_large_primes`: it is exactly the helper above. -/
-theorem admissible_of_large_primes_holds : admissible_of_large_primes := by
-  unfold admissible_of_large_primes
-  exact admissible_of_large_primes_aux
+/-- The claim `admissible_of_small_primes`: it is exactly the helper above. -/
+theorem admissible_of_small_primes_holds : admissible_of_small_primes := by
+  unfold admissible_of_small_primes
+  exact admissible_of_small_primes_aux
 
 /-- The claim `zero_two_admissible`: the twin pattern {0, 2} keeps a free position on every wheel. -/
 theorem zero_two_admissible_holds : zero_two_admissible := by
   unfold zero_two_admissible
   -- By the key step, only wheels no larger than 2 (the number of offsets) need checking.
-  apply admissible_of_large_primes_aux
+  apply admissible_of_small_primes_aux
   intro p hp hle
   -- The pattern {0, 2} has two offsets.
   have hcard : ({0, 2} : Finset Nat).card = 2 := by decide
@@ -92,31 +92,6 @@ private theorem ap_offsets_card (d k : Nat) (hd : d ≠ 0) : (ap_offsets d k).ca
   -- So the image has as many elements as 0, 1, ..., k − 1, which is `k`.
   rw [Finset.card_image_of_injective _ hinj, Finset.card_range]
 
-/-- **Step.** When the wheel divides the spacing, every term of the run has remainder 0, so the run
-covers exactly one position of that wheel. -/
-private theorem w_ap_offsets_of_dvd (d k p : Nat) (_hp : p.Prime) (hdvd : p ∣ d)
-    (hk : 1 ≤ k) : w (ap_offsets d k) p = 1 := by
-  unfold w ap_offsets
-  rw [Finset.image_image]
-  -- Restate the goal: the set of remainders of the terms has exactly one element.
-  show ((Finset.range k).image (fun i => i * d % p)).card = 1
-  -- Show that set is exactly {0}.
-  have himg : (Finset.range k).image (fun i => i * d % p) = {0} := by
-    ext x
-    simp only [Finset.mem_image, Finset.mem_range, Finset.mem_singleton]
-    constructor
-    -- Every term is a multiple of the spacing, hence of the wheel, so its remainder is 0.
-    · rintro ⟨i, _, rfl⟩
-      obtain ⟨c, hc⟩ := hdvd.mul_left i
-      rw [hc]
-      exact Nat.mul_mod_right p c
-    -- Conversely, 0 is the remainder of the first term (the term 0 itself).
-    · rintro rfl
-      exact ⟨0, by omega, by simp⟩
-  -- A one-element set has size one.
-  rw [himg]
-  exact Finset.card_singleton 0
-
 /-- **Step.** When the wheel does not divide the spacing and the run is at least as long as the
 wheel, the run covers every position of that wheel. -/
 private theorem w_ap_offsets_of_not_dvd (d k p : Nat) (hp : p.Prime) (hnd : ¬ p ∣ d)
@@ -125,9 +100,8 @@ private theorem w_ap_offsets_of_not_dvd (d k p : Nat) (hp : p.Prime) (hnd : ¬ p
   have : Fact p.Prime := ⟨hp⟩
   have : NeZero p := ⟨hp.pos.ne'⟩
   unfold w ap_offsets
-  rw [Finset.image_image]
-  -- Restate the goal: the set of remainders of the terms has as many elements as the wheel.
-  show ((Finset.range k).image (fun i => i * d % p)).card = p
+  -- The covered positions are the remainders of the terms.
+  simp only [Finset.image_image, Function.comp_def]
   -- Show that set is all of 0, 1, ..., wheel − 1.
   have himg : (Finset.range k).image (fun i => i * d % p) = Finset.range p := by
     ext x
@@ -181,7 +155,7 @@ theorem ap_offsets_admissible_iff_holds : ap_offsets_admissible_iff := by
   -- Second direction: if every small prime divides the spacing, the run is admissible.
   · intro hall
     -- By the key step, only wheels no larger than the run's length need checking.
-    apply admissible_of_large_primes_aux
+    apply admissible_of_small_primes_aux
     intro p hp hple
     -- The run's number of offsets is its length.
     rw [ap_offsets_card d k hd] at hple
@@ -191,12 +165,12 @@ theorem ap_offsets_admissible_iff_holds : ap_offsets_admissible_iff := by
     -- This wheel divides the spacing, so the run covers only one of its positions, fewer than the
     -- wheel's size.
     have hdvd := hall p hp hple
-    rw [w_ap_offsets_of_dvd d k p hp hdvd hk1]
+    rw [w_ap_offsets_of_dvd hdvd hk1]
     exact hp.one_lt
 
 end RNS.Admissibility
 
-#print axioms RNS.Admissibility.admissible_of_large_primes_holds
+#print axioms RNS.Admissibility.admissible_of_small_primes_holds
 #print axioms RNS.Admissibility.zero_two_admissible_holds
 #print axioms RNS.Admissibility.zero_two_four_not_admissible_holds
 #print axioms RNS.Admissibility.ap_offsets_admissible_iff_holds

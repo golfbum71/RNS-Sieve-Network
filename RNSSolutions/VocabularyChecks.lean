@@ -84,10 +84,10 @@ size 2, position 1 of the wheel of size 3 and position 4 of the wheel of size 5,
 cannot cover all the positions of any larger wheel. Takes the node `Admissibility`'s
 "only the small wheels need checking" as a named hypothesis. -/
 theorem admissible_five_offsets_of_small_wheels
-    (h_small : RNS.Admissibility.admissible_of_large_primes) :
+    (h_small : RNS.Admissibility.admissible_of_small_primes) :
     is_admissible ({0, 2, 6, 8, 12} : Finset Nat) := by
   -- Roadmap: reduce to the wheels no larger than five, then check each one by computation.
-  unfold RNS.Admissibility.admissible_of_large_primes at h_small
+  unfold RNS.Admissibility.admissible_of_small_primes at h_small
   apply h_small
   intro p hp hle
   -- The pattern has five offsets, so only wheels up to five need checking.

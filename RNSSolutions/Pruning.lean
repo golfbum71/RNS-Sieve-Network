@@ -7,6 +7,7 @@ import Mathlib.Algebra.Field.ZMod        -- remainders modulo a prime form a fie
 import Mathlib.Tactic.Push               -- `push Not`
 import RNSNetwork.Nodes.SurvivorCount.Conclusions
 import RNSNetwork.Nodes.Pruning.Conclusions
+import RNSSolutions.Shared.WheelFacts
 
 /-!
 # Proof for Pruning
@@ -14,43 +15,15 @@ import RNSNetwork.Nodes.Pruning.Conclusions
 Imports claims only. The conclusion is proved as a step from
 `SurvivorCount.general_survivor_count`, taken as the hypothesis `h_gen`.
 
-Tactic proofs: `w_ap_offsets_of_dvd` and `w_ap_offsets_of_gt_not_dvd` are
-copied from `rns_sieve_6.lean` (Parts D and E). In the main step, the
+Tactic proofs: `w_ap_offsets_of_gt_not_dvd` is copied from `rns_sieve_6.lean`
+(Part E); `w_ap_offsets_of_dvd` is shared with `Admissibility`. In the main step, the
 source's two `ite` rewrites (which its own comment flags as unverified) are
 replaced by `simp [hqd]`, which settles the `if` from the case hypothesis.
 -/
 
 namespace RNS.Pruning
 
-/-- **Routine.** Everything in the list of active wheels is a prime. -/
-private theorem mem_active_primes_is_prime (limit : Nat) (q : Nat)
-    (hq : q ∈ active_primes limit) : q.Prime := by
-  unfold active_primes at hq
-  exact (Finset.mem_filter.mp hq).2
-
-/-- **Step.** When the wheel divides the spacing, every term of the run has remainder 0, so the run
-covers exactly one position. -/
-private theorem w_ap_offsets_of_dvd (d k p : Nat) (_hp : p.Prime) (hdvd : p ∣ d)
-    (hk : 1 ≤ k) : w (ap_offsets d k) p = 1 := by
-  unfold w ap_offsets
-  rw [Finset.image_image]
-  -- Restate: the set of remainders of the terms has one element.
-  show ((Finset.range k).image (fun i => i * d % p)).card = 1
-  -- Show that set is {0}.
-  have himg : (Finset.range k).image (fun i => i * d % p) = {0} := by
-    ext x
-    simp only [Finset.mem_image, Finset.mem_range, Finset.mem_singleton]
-    constructor
-    -- Every term is a multiple of the spacing, hence of the wheel.
-    · rintro ⟨i, _, rfl⟩
-      obtain ⟨c, hc⟩ := hdvd.mul_left i
-      rw [hc]
-      exact Nat.mul_mod_right p c
-    -- And 0 is the first term's remainder.
-    · rintro rfl
-      exact ⟨0, by omega, by simp⟩
-  rw [himg]
-  exact Finset.card_singleton 0
+open RNS.WheelFacts
 
 /-- **Key.** When the wheel does not divide the spacing and is at least the run length, the terms
 land on different positions, so the run covers as many positions as it has terms. -/
@@ -59,9 +32,8 @@ private theorem w_ap_offsets_of_gt_not_dvd (d k q : Nat) (hq : q.Prime) (hnd : �
   -- The positions of a prime wheel form a field.
   have : Fact q.Prime := ⟨hq⟩
   unfold w ap_offsets
-  rw [Finset.image_image]
-  -- Restate: the set of remainders has `k` elements.
-  show ((Finset.range k).image (fun i => i * d % q)).card = k
+  -- The covered positions are the remainders of the terms.
+  simp only [Finset.image_image, Function.comp_def]
   -- It is enough that different term numbers give different remainders.
   have hinj : Set.InjOn (fun i => i * d % q) ↑(Finset.range k) := by
     -- Take term numbers `i` and `j` below `k` with the same remainder.
@@ -98,11 +70,11 @@ theorem valid_starting_residues_card_formula_step
   apply Finset.prod_congr rfl
   intro q hq
   -- The wheel is prime.
-  have hqp : q.Prime := mem_active_primes_is_prime L q hq
+  have hqp : q.Prime := prime_of_mem_active_primes hq
   -- Two cases.
   by_cases hqd : q ∣ d
   -- The wheel divides the spacing: one position covered, so wheel − 1 survive.
-  · rw [w_ap_offsets_of_dvd d k q hqp hqd hk]
+  · rw [w_ap_offsets_of_dvd hqd hk]
     simp [hqd]
   -- The wheel does not divide the spacing: then it is bigger than the run length (every prime up to
   -- the length divides the spacing),

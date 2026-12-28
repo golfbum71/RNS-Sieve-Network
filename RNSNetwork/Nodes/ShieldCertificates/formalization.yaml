@@ -199,12 +199,12 @@ conclusions:
     designated: lean-proof
   - id: ap_prime_run_forces_divisibility
     declaration: RNS.ShieldCertificates.ap_prime_run_forces_divisibility
-    summary: "An all-prime run starting above its length has every prime up to its length dividing the spacing."
-    plain: "If an evenly spaced run of primes starts above its own length, every prime up to that length divides the spacing."
+    summary: "Lagrange-Waring: in an all-prime run, every prime up to the length divides the spacing, except possibly the length itself when the run starts there."
+    plain: "In an evenly spaced run of primes, every prime below the run's length divides the spacing. The length itself, when it is a prime, divides the spacing too, unless the run starts at that very prime (as 3, 5, 7 does)."
     math: |
-      If $k < a$ and $a + id$ is prime for all $0 \le i < k$, then
+      If $a + id$ is prime for all $0 \le i < k$, then
 
-      $$p \mid d \ \text{ for every prime } p \le k$$
+      $$p \mid d \ \text{ for every prime } p \le k, \text{ except possibly } p = k = a$$
     imports:
       - Admissibility.v1.ap_offsets_admissible_iff
     imports_status: identified
@@ -217,7 +217,8 @@ conclusions:
         note: >-
           Lean proof of the step from the imported claim, taken as a named
           hypothesis: a prime run starting above its length has an admissible
-          offset pattern, and the pattern criterion gives the divisibility.
+          offset pattern, and the pattern criterion gives the divisibility; runs
+          starting at or below their length reduce to that case or have spacing 0.
           Recorded as noncompliant only because no Comparator receipt exists yet.
     designated: lean-proof
   - id: window_prime_iff
@@ -304,12 +305,12 @@ conclusions:
     designated: lean-proof
   - id: backward_ap_prime_run_forces_divisibility
     declaration: RNS.ShieldCertificates.backward_ap_prime_run_forces_divisibility
-    summary: "The Lagrange-Waring condition for backward runs."
-    plain: "If an evenly spaced run of primes going down has its bottom term above its length, every prime up to that length divides the step (Lagrange-Waring for backward runs)."
+    summary: "Lagrange-Waring read downward: every prime up to the length divides the step, except possibly the length itself when the run ends there."
+    plain: "In an evenly spaced run of primes going down, every prime below the run's length divides the step. The length itself, when it is a prime, divides the step too, unless the run ends at that very prime (as 7, 5, 3 does)."
     math: |
-      Let $a$ be the top term, $d$ the step and $k$ the count, with $k < a - (k-1)d$. If $a - id$ is prime for all $0 \le i < k$, then
+      Let $a$ be the top term, $d$ the step and $k$ the count. If $a - id$ is prime for all $0 \le i < k$, then
 
-      $$p \mid d \ \text{ for every prime } p \le k$$
+      $$p \mid d \ \text{ for every prime } p \le k, \text{ except possibly } p = k = a - (k-1)d$$
     imports:
       - Admissibility.v1.ap_offsets_admissible_iff
     imports_status: identified
@@ -322,7 +323,8 @@ conclusions:
         note: >-
           Lean proof of the step from the imported claim, taken as a named
           hypothesis: a prime run starting above its length has an admissible
-          offset pattern, and the pattern criterion gives the divisibility.
+          offset pattern, and the pattern criterion gives the divisibility; runs
+          starting at or below their length reduce to that case or have spacing 0.
           Recorded as noncompliant only because no Comparator receipt exists yet.
     designated: lean-proof
 
@@ -334,7 +336,11 @@ sources:
   - title: "Divisibility of Common Difference of Arithmetic Sequence of Primes (ProofWiki)"
     type: "paper"
     url: "https://www.proofwiki.org/wiki/Divisibility_of_Common_Difference_of_Arithmetic_Sequence_of_Primes"
-    relationship: "the condition the run-length claims force, classical"
+    relationship: "the same condition, stated there for the primes below the number of terms"
+  - title: "A. Guibert, on primes in arithmetic progression, J. Math. Pures Appl. (2) 7 (1862), p. 414"
+    type: "paper"
+    url: "https://www.numdam.org/item/JMPA_1862_2_7__414_0.pdf"
+    relationship: "the classical theorem of Waring and Lagrange with its exception, for progressions of an odd number of terms above 3; the claim here covers every length"
 related:
 - node: Pruning
   note: "Pruning counts the starting positions for a run whose spacing meets the Lagrange–Waring condition; the forward and backward certificates here prove the runs it finds are prime"
@@ -344,3 +350,5 @@ related:
 history:
   - date: "2026-12-07"
     note: "Tie the progression nodes together: Admissibility -> ShieldCertificates (re-applied on current main from progression-arrows)"
+  - date: "2026-12-28"
+    note: "The two Lagrange-Waring claims strengthened to the classical theorem: the condition that the run starts above its length is gone, and the one true exception (the length is a prime and is the first term) is stated instead"

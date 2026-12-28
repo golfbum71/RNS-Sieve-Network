@@ -119,8 +119,8 @@ def good_residues : Prop :=
 
 **Proof:** `RNS.ModulusLift.good_residues_holds` in [`RNSSolutions/ModulusLift.lean`](../../RNSSolutions/ModulusLift.lean)
 
-<a id="bad_lists_lift"></a>
-### `bad_lists_lift`
+<a id="good_at_map_emod_of_dvd"></a>
+### `good_at_map_emod_of_dvd`
 
 If the speeds' remainders for one cycle have a lonely time, then their remainders for any multiple of that cycle have one too (the lonely-time half of Trakulthongchai's Lemma 7; lonely here means at least one n-th of a lap from the start, with n chosen freely).
 
@@ -140,10 +140,11 @@ R \bmod d \text{ good at } d \ \Longrightarrow \ R \bmod d' \text{ good at } d'
 for any multiple of that cycle have one too (the lonely-time half of Trakulthongchai's Lemma 7;
 lonely here means at least one n-th of a lap from the start, with n chosen freely).
 
-**Bad lists at a larger cycle lie over bad lists at the smaller.** If the
+**Good remainders at a cycle stay good at its multiples.** If the
 remainders of a list for the cycle `d` are good, so are its remainders for any
-multiple `d'` of `d`. -/
-def bad_lists_lift : Prop :=
+multiple `d'` of `d`. Read backwards: a list that is bad at the larger cycle was already bad at
+the smaller. -/
+def good_at_map_emod_of_dvd : Prop :=
   ∀ (n d d' : ℕ) (R : Multiset ℤ), 0 < d' → d ∣ d' →
     good_at n d (R.map (fun r => r % (d : ℤ))) → good_at n d' (R.map (fun r => r % (d' : ℤ)))
 ```
@@ -154,10 +155,10 @@ def bad_lists_lift : Prop :=
 
 **Rests on:** [`ModulusLift.good_lifts`](ModulusLift.md#good_lifts), [`ModulusLift.good_residues`](ModulusLift.md#good_residues)
 
-**Proof:** `RNS.ModulusLift.bad_lists_lift_step` in [`RNSSolutions/ModulusLift.lean`](../../RNSSolutions/ModulusLift.lean)
+**Proof:** `RNS.ModulusLift.good_at_map_emod_of_dvd_step` in [`RNSSolutions/ModulusLift.lean`](../../RNSSolutions/ModulusLift.lean)
 
-<a id="proper_lifts"></a>
-### `proper_lifts`
+<a id="gcd_ne_one_of_dvd"></a>
+### `gcd_ne_one_of_dvd`
 
 If a number shares a factor with a cycle length, it shares a factor with every multiple of that length.
 
@@ -178,17 +179,17 @@ multiple of that length.
 
 **A shared factor with the cycle carries up.** If a number shares a factor
 with the cycle `d`, it shares one with every multiple of `d`. -/
-def proper_lifts : Prop :=
+def gcd_ne_one_of_dvd : Prop :=
   ∀ (A : ℤ) (d d' : ℕ), d ∣ d' → Int.gcd A d ≠ 1 → Int.gcd A d' ≠ 1
 ```
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
-**Proof:** `RNS.ModulusLift.proper_lifts_holds` in [`RNSSolutions/ModulusLift.lean`](../../RNSSolutions/ModulusLift.lean)
+**Proof:** `RNS.ModulusLift.gcd_ne_one_of_dvd_holds` in [`RNSSolutions/ModulusLift.lean`](../../RNSSolutions/ModulusLift.lean)
 
 ## Explanation
 
-A list of speeds is good at a denominator when some time with that denominator is lonely. A good time with one denominator is also good with any multiple of it (stretch the numerator by the same factor), and whether a list is good depends only on the speeds' remainders. So a list whose remainders were good at a smaller cycle never needs checking at a larger cycle built on it (bad_lists_lift); a number sharing a factor with the smaller cycle shares one with every multiple of it (proper_lifts), the fact behind the lemma's other half. Together these are the lifting facts behind Lemma 7, not the lemma as stated. This is the same climb as rotating one more wheel into the combined cycle. Trakulthongchai 2026, Definition 6 and Lemma 7: the sieve on the modulus that took the record to nine and ten runners. Uses only the vocabulary of PileUpLock.
+A list of speeds is good at a denominator when some time with that denominator is lonely. A good time with one denominator is also good with any multiple of it (stretch the numerator by the same factor), and whether a list is good depends only on the speeds' remainders. So a list whose remainders were good at a smaller cycle never needs checking at a larger cycle built on it (good_at_map_emod_of_dvd); a number sharing a factor with the smaller cycle shares one with every multiple of it (gcd_ne_one_of_dvd), the fact behind the lemma's other half. Together these are the lifting facts behind Lemma 7, not the lemma as stated. This is the same climb as rotating one more wheel into the combined cycle. Trakulthongchai 2026, Definition 6 and Lemma 7: the sieve on the modulus that took the record to nine and ten runners. Uses only the vocabulary of PileUpLock.
 
 **Key step:** far_scale_holds: multiplying both the number of parts and the position by the same positive number multiplies every distance by it, so "far" is unchanged; everything else is bookkeeping on top.
 
@@ -211,6 +212,7 @@ How this node was found and built, including changes of approach that the final 
 
 - 2026-11-23: ModulusLift, FieldSizeTimes: statements and proofs (draft); LonelyConnections, JacobsthalTightness planned (cited) with links to the Jacobsthal nodes
 - 2026-11-23: ModulusLift, FieldSizeTimes: built clean (standard axioms); node list and graph with LonelyConnections, JacobsthalTightness
+- 2026-12-28: Outside review: bad_lists_lift renamed good_at_map_emod_of_dvd and proper_lifts renamed gcd_ne_one_of_dvd, after what they conclude; statements unchanged
 
 ## Used by
 

@@ -284,29 +284,30 @@ def ap_prime_run_length_lt_of_lt_start : Prop :=
 <a id="ap_prime_run_forces_divisibility"></a>
 ### `ap_prime_run_forces_divisibility`
 
-If an evenly spaced run of primes starts above its own length, every prime up to that length divides the spacing.
+In an evenly spaced run of primes, every prime below the run's length divides the spacing. The length itself, when it is a prime, divides the spacing too, unless the run starts at that very prime (as 3, 5, 7 does).
 
-An all-prime run starting above its length has every prime up to its length dividing the spacing.
+Lagrange-Waring: in an all-prime run, every prime up to the length divides the spacing, except possibly the length itself when the run starts there.
 
 **In mathematical notation:**
 
-If $`k < a`$ and $`a + id`$ is prime for all $`0 \le i < k`$, then
+If $`a + id`$ is prime for all $`0 \le i < k`$, then
 
 
 ```math
-p \mid d \ \text{ for every prime } p \le k
+p \mid d \ \text{ for every prime } p \le k, \text{ except possibly } p = k = a
 ```
 
 ```lean
-/-- In plain words: If an evenly spaced run of primes starts above its own length, every prime up to
-that length divides the spacing.
+/-- In plain words: In an evenly spaced run of primes, every prime below the run's length divides the
+spacing. The length itself, when it is a prime, divides the spacing too, unless the run starts at
+that very prime (as 3, 5, 7 does).
 
-**Lagrange–Waring, for actual prime runs.** If an all-prime forward run
-starts above its own length, every prime up to that length divides the
-spacing. -/
+**Lagrange–Waring.** If every term of a forward run is prime, every prime up to
+the run's length divides the spacing, with one exception: a length that is a
+prime need not divide it when it is also the first term. -/
 def ap_prime_run_forces_divisibility : Prop :=
-  ∀ a d k : Nat, k < a → (∀ i ∈ Finset.range k, (a + i * d).Prime) →
-    ∀ p, p.Prime → p ≤ k → p ∣ d
+  ∀ a d k : Nat, (∀ i ∈ Finset.range k, (a + i * d).Prime) →
+    ∀ p, p.Prime → p ≤ k → (p = k → a ≠ k) → p ∣ d
 ```
 
 **Rests on:** [`Admissibility.ap_offsets_admissible_iff`](Admissibility.md#ap_offsets_admissible_iff)
@@ -446,28 +447,29 @@ def backward_ap_prime_run_length_lt_of_above : Prop :=
 <a id="backward_ap_prime_run_forces_divisibility"></a>
 ### `backward_ap_prime_run_forces_divisibility`
 
-If an evenly spaced run of primes going down has its bottom term above its length, every prime up to that length divides the step (Lagrange-Waring for backward runs).
+In an evenly spaced run of primes going down, every prime below the run's length divides the step. The length itself, when it is a prime, divides the step too, unless the run ends at that very prime (as 7, 5, 3 does).
 
-The Lagrange-Waring condition for backward runs.
+Lagrange-Waring read downward: every prime up to the length divides the step, except possibly the length itself when the run ends there.
 
 **In mathematical notation:**
 
-Let $`a`$ be the top term, $`d`$ the step and $`k`$ the count, with $`k < a - (k-1)d`$. If $`a - id`$ is prime for all $`0 \le i < k`$, then
+Let $`a`$ be the top term, $`d`$ the step and $`k`$ the count. If $`a - id`$ is prime for all $`0 \le i < k`$, then
 
 
 ```math
-p \mid d \ \text{ for every prime } p \le k
+p \mid d \ \text{ for every prime } p \le k, \text{ except possibly } p = k = a - (k-1)d
 ```
 
 ```lean
-/-- In plain words: If an evenly spaced run of primes going down has its bottom term above its
-length, every prime up to that length divides the step (Lagrange-Waring for backward runs).
+/-- In plain words: In an evenly spaced run of primes going down, every prime below the run's length
+divides the step. The length itself, when it is a prime, divides the step too, unless the run ends
+at that very prime (as 7, 5, 3 does).
 
-**Lagrange–Waring, backward.** -/
+**Lagrange–Waring, backward.** The same theorem read from the top term down, so
+the exception is about the bottom term. -/
 def backward_ap_prime_run_forces_divisibility : Prop :=
-  ∀ top step count : Nat, count < top - (count - 1) * step →
-    (∀ i ∈ Finset.range count, (top - i * step).Prime) →
-    ∀ p, p.Prime → p ≤ count → p ∣ step
+  ∀ top step count : Nat, (∀ i ∈ Finset.range count, (top - i * step).Prime) →
+    ∀ p, p.Prime → p ≤ count → (p = count → top - (count - 1) * step ≠ count) → p ∣ step
 ```
 
 **Rests on:** [`Admissibility.ap_offsets_admissible_iff`](Admissibility.md#ap_offsets_admissible_iff)
@@ -486,7 +488,8 @@ If a set of wheels covers every prime up to the square root of the ceiling, surv
 
 Published work this node rests on or relates to; each entry says how.
 
-- [Divisibility of Common Difference of Arithmetic Sequence of Primes (ProofWiki)](https://www.proofwiki.org/wiki/Divisibility_of_Common_Difference_of_Arithmetic_Sequence_of_Primes) — the condition the run-length claims force, classical
+- [Divisibility of Common Difference of Arithmetic Sequence of Primes (ProofWiki)](https://www.proofwiki.org/wiki/Divisibility_of_Common_Difference_of_Arithmetic_Sequence_of_Primes) — the same condition, stated there for the primes below the number of terms
+- [A. Guibert, on primes in arithmetic progression, J. Math. Pures Appl. (2) 7 (1862), p. 414](https://www.numdam.org/item/JMPA_1862_2_7__414_0.pdf) — the classical theorem of Waring and Lagrange with its exception, for progressions of an odd number of terms above 3; the claim here covers every length
 
 ## Related nodes
 
@@ -499,6 +502,7 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 How this node was found and built, including changes of approach that the final proof does not show.
 
 - 2026-12-07: Tie the progression nodes together: Admissibility -> ShieldCertificates (re-applied on current main from progression-arrows)
+- 2026-12-28: The two Lagrange-Waring claims strengthened to the classical theorem: the condition that the run starts above its length is gone, and the one true exception (the length is a prime and is the first term) is stated instead
 
 ## Used by
 

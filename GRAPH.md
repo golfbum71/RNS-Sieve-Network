@@ -545,7 +545,7 @@ Nodes: [`Admissibility`](docs/nodes/Admissibility.md), [`SingularSeries`](docs/n
 ```mermaid
 graph LR
   subgraph s1["<b>4. Admissibility — which offset patterns no wheel rules out</b>"]
-    c1["admissible_of_large_primes"]
+    c1["admissible_of_small_primes"]
     c2["zero_two_admissible"]
     c3["zero_two_four_not_admissible"]
     c4["ap_offsets_admissible_iff"]
@@ -746,7 +746,7 @@ graph LR
   class p1 stub;
   class o1,o2,o3,o4,o5,o6,o7 openconj;
   click c48 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/SquareRootShield.md#square_root_shield" _blank
-  click c1 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/Admissibility.md#admissible_of_large_primes" _blank
+  click c1 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/Admissibility.md#admissible_of_small_primes" _blank
   click c2 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/Admissibility.md#zero_two_admissible" _blank
   click c3 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/Admissibility.md#zero_two_four_not_admissible" _blank
   click c4 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/Admissibility.md#ap_offsets_admissible_iff" _blank
@@ -2258,8 +2258,8 @@ graph LR
     c12["far_scale"]
     c13["good_lifts"]
     c14["good_residues"]
-    c15["bad_lists_lift"]
-    c16["proper_lifts"]
+    c15["good_at_map_emod_of_dvd"]
+    c16["gcd_ne_one_of_dvd"]
   end
   subgraph s7["<b>124. FieldSizeTimes — times with the number of runners as denominator</b>"]
     c17["field_size_far_iff"]
@@ -2334,8 +2334,8 @@ graph LR
   click c12 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/ModulusLift.md#far_scale" _blank
   click c13 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/ModulusLift.md#good_lifts" _blank
   click c14 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/ModulusLift.md#good_residues" _blank
-  click c15 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/ModulusLift.md#bad_lists_lift" _blank
-  click c16 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/ModulusLift.md#proper_lifts" _blank
+  click c15 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/ModulusLift.md#good_at_map_emod_of_dvd" _blank
+  click c16 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/ModulusLift.md#gcd_ne_one_of_dvd" _blank
   click c17 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/FieldSizeTimes.md#field_size_far_iff" _blank
   click c18 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/FieldSizeTimes.md#field_size_lonely_iff" _blank
   click c19 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/FieldSizeTimes.md#consecutive_prime_field" _blank
@@ -2355,7 +2355,7 @@ graph LR
 
 The results nothing else builds on, each with everything beneath it.
 
-- [`Admissibility.admissible_of_large_primes`](docs/nodes/Admissibility.md#admissible_of_large_primes) — proved in Lean
+- [`Admissibility.admissible_of_small_primes`](docs/nodes/Admissibility.md#admissible_of_small_primes) — proved in Lean
 - [`Admissibility.zero_two_four_not_admissible`](docs/nodes/Admissibility.md#zero_two_four_not_admissible) — proved in Lean
 - [`SurvivorCount.local_survivor_count`](docs/nodes/SurvivorCount.md#local_survivor_count) — proved in Lean
 - [`SingularSeries.delta_bound`](docs/nodes/SingularSeries.md#delta_bound) — proved in Lean
@@ -2865,11 +2865,11 @@ The results nothing else builds on, each with everything beneath it.
   - `lonely_runner_upto` — open conjecture, taken as a hypothesis
   - [`TeamShift.team_shift`](docs/nodes/TeamShift.md#team_shift) — proved in Lean
 - [`ResidueReduction.small_field_checks`](docs/nodes/ResidueReduction.md#small_field_checks) — proved in Lean
-- [`ModulusLift.bad_lists_lift`](docs/nodes/ModulusLift.md#bad_lists_lift) — proved in Lean
+- [`ModulusLift.good_at_map_emod_of_dvd`](docs/nodes/ModulusLift.md#good_at_map_emod_of_dvd) — proved in Lean
   - [`ModulusLift.good_lifts`](docs/nodes/ModulusLift.md#good_lifts) — proved in Lean
     - [`ModulusLift.far_scale`](docs/nodes/ModulusLift.md#far_scale) — proved in Lean
   - [`ModulusLift.good_residues`](docs/nodes/ModulusLift.md#good_residues) — proved in Lean
-- [`ModulusLift.proper_lifts`](docs/nodes/ModulusLift.md#proper_lifts) — proved in Lean
+- [`ModulusLift.gcd_ne_one_of_dvd`](docs/nodes/ModulusLift.md#gcd_ne_one_of_dvd) — proved in Lean
 - [`FieldSizeTimes.consecutive_prime_field`](docs/nodes/FieldSizeTimes.md#consecutive_prime_field) — proved in Lean
   - [`FieldSizeTimes.field_size_lonely_iff`](docs/nodes/FieldSizeTimes.md#field_size_lonely_iff) — proved in Lean
     - [`FieldSizeTimes.field_size_far_iff`](docs/nodes/FieldSizeTimes.md#field_size_far_iff) — proved in Lean
@@ -3120,7 +3120,7 @@ Nodes that apply the RNS to published work: proven results, cited theorems, or s
   - [Trial division (Wikipedia)](https://en.wikipedia.org/wiki/Trial_division) — the method, classical
   - Geoffrey Fischer, [HardyLittlewood repository, squareRootShield](https://github.com/golfbum71/HardyLittlewood/tree/403c0fb30dd82e37345ac207c3a802bf01688f6b) — the tactic proof copied here
 - [`Admissibility`](docs/nodes/Admissibility.md)
-  - [Divisibility of Common Difference of Arithmetic Sequence of Primes (ProofWiki)](https://www.proofwiki.org/wiki/Divisibility_of_Common_Difference_of_Arithmetic_Sequence_of_Primes) — the evenly spaced case (the Lagrange-Waring condition), classical
+  - [Divisibility of Common Difference of Arithmetic Sequence of Primes (ProofWiki)](https://www.proofwiki.org/wiki/Divisibility_of_Common_Difference_of_Arithmetic_Sequence_of_Primes) — the classical theorem is about runs of primes (proved in ShieldCertificates); ap_offsets_admissible_iff is its condition for offset patterns, in both directions
 - [`SurvivorCount`](docs/nodes/SurvivorCount.md)
   - [Euler's totient function (Wikipedia)](https://en.wikipedia.org/wiki/Euler%27s_totient_function) — the product formula over the primes, the single-number case of this node's counts
   - [First Hardy-Littlewood conjecture (Wikipedia)](https://en.wikipedia.org/wiki/First_Hardy%E2%80%93Littlewood_conjecture) — the local factors of the singular series, which are this node's per-wheel open-position counts divided by the wheel size
@@ -3134,7 +3134,8 @@ Nodes that apply the RNS to published work: proven results, cited theorems, or s
 - [`WheelOrder`](docs/nodes/WheelOrder.md)
   - [Wheel factorization (Wikipedia)](https://en.wikipedia.org/wiki/Wheel_factorization) — the computing method of skipping blocked positions; this node's first-blocking count is the network's own form of it, and the digit-distance claims are original here
 - [`ShieldCertificates`](docs/nodes/ShieldCertificates.md)
-  - [Divisibility of Common Difference of Arithmetic Sequence of Primes (ProofWiki)](https://www.proofwiki.org/wiki/Divisibility_of_Common_Difference_of_Arithmetic_Sequence_of_Primes) — the condition the run-length claims force, classical
+  - [Divisibility of Common Difference of Arithmetic Sequence of Primes (ProofWiki)](https://www.proofwiki.org/wiki/Divisibility_of_Common_Difference_of_Arithmetic_Sequence_of_Primes) — the same condition, stated there for the primes below the number of terms
+  - [A. Guibert, on primes in arithmetic progression, J. Math. Pures Appl. (2) 7 (1862), p. 414](https://www.numdam.org/item/JMPA_1862_2_7__414_0.pdf) — the classical theorem of Waring and Lagrange with its exception, for progressions of an odd number of terms above 3; the claim here covers every length
 - [`Infinitude`](docs/nodes/Infinitude.md)
   - [Euclid, Elements, Book IX, Proposition 20 (D. E. Joyce's edition)](https://mathcs.clarku.edu/~djoyce/elements/bookIX/propIX20.html) — the classical argument behind the first proof
   - [Number of Primes is Infinite, Proof 6 (ProofWiki)](https://www.proofwiki.org/wiki/Number_of_Primes_is_Infinite/Proof_6) — the square-times-squarefree counting argument behind the second proof

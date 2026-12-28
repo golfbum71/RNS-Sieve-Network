@@ -122,7 +122,7 @@ open_statements:
   summary: "Every admissible pattern of offsets has infinitely many starting points at which all its offsets are prime (the prime k-tuples conjecture, as Tau Ceti states it)."
 related:
 - node: Admissibility
-  note: "the same objects in wheel language: its admissible_of_large_primes is the one-way form of admissible_iff_card_image_mod_lt here (wheel positions w_T(p) in place of Tau Ceti's residues h mod p); its Lagrange–Waring claim has no Tau Ceti counterpart"
+  note: "the same objects in wheel language: its admissible_of_small_primes is the one-way form of admissible_iff_card_image_mod_lt here (wheel positions w_T(p) in place of Tau Ceti's residues h mod p); its Lagrange–Waring claim has no Tau Ceti counterpart"
 - node: HardyLittlewood
   note: "the same step from a pattern conjecture to infinitely many twin primes: there from the Hardy-Littlewood conjecture for {0, 2}, here from the qualitative prime k-tuples conjecture"
 - node: InadmissibleOccurrences
