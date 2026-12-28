@@ -3,6 +3,7 @@ Copyright (c) 2026 Geoffrey Fischer. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Geoffrey Fischer
 -/
+import Mathlib.Data.Nat.ModEq              -- `Nat.ModEq.cancel_right_of_coprime`
 import RNSNetwork.Vocabulary
 
 /-!
@@ -13,6 +14,8 @@ Small facts read straight off the shared definitions, kept once.
 * `prime_of_mem_active_primes`: every active wheel is a prime.
 * `w_ap_offsets_of_dvd`: a wheel dividing the spacing of an evenly spaced run
   is covered at one position only.
+* `w_ap_offsets_of_not_dvd`: any other prime wheel is covered at as many
+  positions as the run has terms, until the whole wheel is covered.
 -/
 
 namespace RNS.WheelFacts
@@ -48,5 +51,38 @@ theorem w_ap_offsets_of_dvd {d k p : Nat} (hdvd : p ∣ d) (hk : 1 ≤ k) :
   -- A one-element set has size one.
   rw [himg]
   exact Finset.card_singleton 0
+
+/-- **Key.** When a prime wheel does not divide the spacing, the terms of the run land on different
+positions until the wheel is full. So the run covers as many positions as it has terms, or the
+whole wheel, whichever is smaller. -/
+theorem w_ap_offsets_of_not_dvd {d k p : Nat} (hp : p.Prime) (hnd : ¬ p ∣ d) :
+    w (ap_offsets d k) p = min k p := by
+  unfold w ap_offsets
+  -- The covered positions are the remainders of the terms.
+  simp only [Finset.image_image, Function.comp_def]
+  -- Among the first `min k p` terms, different term numbers give different remainders:
+  have hinj : Set.InjOn (fun i => i * d % p) ↑(Finset.range (min k p)) := by
+    intro i hi j hj hij
+    simp only [Finset.mem_coe, Finset.mem_range, lt_min_iff] at hi hj
+    -- the spacing shares no factor with the wheel, so it can be cancelled,
+    have hmod : i % p = j % p :=
+      Nat.ModEq.cancel_right_of_coprime ((Nat.Prime.coprime_iff_not_dvd hp).mpr hnd) hij
+    -- and both term numbers are below the wheel, so they are their own remainders.
+    rwa [Nat.mod_eq_of_lt hi.2, Nat.mod_eq_of_lt hj.2] at hmod
+  apply le_antisymm
+  -- At most: there are `k` terms, and only `p` remainders.
+  · apply le_min
+    · exact Finset.card_image_le.trans (Finset.card_range k).le
+    · have hsub : (Finset.range k).image (fun i => i * d % p) ⊆ Finset.range p := by
+        intro x hx
+        obtain ⟨i, _, rfl⟩ := Finset.mem_image.mp hx
+        exact Finset.mem_range.mpr (Nat.mod_lt _ hp.pos)
+      exact (Finset.card_le_card hsub).trans (Finset.card_range p).le
+  -- At least: the first `min k p` terms already give that many.
+  · calc min k p = ((Finset.range (min k p)).image (fun i => i * d % p)).card := by
+          rw [Finset.card_image_of_injOn hinj, Finset.card_range]
+      _ ≤ ((Finset.range k).image (fun i => i * d % p)).card :=
+          Finset.card_le_card
+            (Finset.image_subset_image (Finset.range_subset_range.mpr (min_le_left k p)))
 
 end RNS.WheelFacts

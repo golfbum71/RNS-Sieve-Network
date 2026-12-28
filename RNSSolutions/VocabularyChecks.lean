@@ -110,8 +110,8 @@ including the count would give six. -/
 theorem ap_offsets_five_terms_five_offsets : (ap_offsets 30 5).card = 5 := by
   decide +kernel
 
-/-- **Check.** With spacing 0 every term is 0, so the run collapses to a single offset. This is
-why `Admissibility.ap_offsets_admissible_iff` assumes a nonzero spacing. -/
+/-- **Check.** With spacing 0 every term is 0, so the run collapses to a single offset,
+however many terms it has. -/
 theorem ap_offsets_zero_spacing_collapses : ap_offsets 0 3 = ({0} : Finset Nat) := by
   decide +kernel
 
