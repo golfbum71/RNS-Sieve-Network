@@ -11,16 +11,19 @@ node:
   group: lonely
   title: 'Geo''s combined method: team times, prime times and field-size times'
   description: 'Geo''s combined method for the Lonely Runner, stated so that a later proof can plug
-    into it. The runner to be lonely stands still. Three kinds of time are tried: a team time, when a team
-    of at least two runners sharing a factor is held together and the others are spread; a prime time,
+    into it. The runner to be lonely stands still. Three kinds of time are tried: a team time, when two or
+    more of the moving runners are at the same place (a team held together) at a lonely time; a prime time,
     when the denominator is a prime, so every runner whose speed the prime does not divide is off the
     start (the prime break-out); and a field-size time, when the denominator is the number of runners
-    (the tight sets). The open statement three_kinds_cover says one of the three kinds always gives a lonely
-    time; prime_field_prime_times says a prime time alone does whenever the number of runners is prime.
-    Both are open and never claimed here. Checked by computer (Python, 2026-12-28) on fields of runners with positive speeds, one of them the target, speeds measured from the target, all speed differences sharing no common factor, prime denominators below 200: the three kinds found a lonely time in every case tried, for fields of 3 runners with speeds up to 30 (8130 fields), 4 up to 25, 5 up to 20 (74760), 6 up to 16, 7 up to 14 (24010) and 8 up to 13 (10296). Prime times alone were enough for the fields of 3, 5 and 7 runners; fields of 4 and 6 runners needed field-size times in 84 and 66 cases, and fields of 8 in 20. These checks are evidence, not proof. Proved in Lean:
+    (the tight sets). The open statement three_kinds_cover says that, for speeds with no common factor, one of
+    the three kinds always gives a lonely time; prime_field_prime_times says a prime time alone does
+    whenever, in addition, the number of runners is prime. Both are open and never claimed here. The no
+    common factor condition is needed: a single runner of speed 2 is lonely only at times like 1/4, none
+    of the three kinds; common_factor_reduction shows that sets with no common factor are enough. Checked by computer (Python, 2026-12-28) on fields of runners with positive speeds, one of them the target, speeds measured from the target, all speed differences sharing no common factor, prime denominators below 200: the three kinds found a lonely time in every case tried, for fields of 3 runners with speeds up to 30 (8130 fields), 4 up to 25, 5 up to 20 (74760), 6 up to 16, 7 up to 14 (24010) and 8 up to 13 (10296). Prime times alone were enough for the fields of 3, 5 and 7 runners; fields of 4 and 6 runners needed field-size times in 84 and 66 cases, and fields of 8 in 20. These checks are evidence, not proof. Proved in Lean:
     the team rule (a team is together exactly when the denominator divides the greatest common factor of
     its speed differences times the numerator) and the two steps from the open statements to the
-    lonely-runner statement.'
+    lonely-runner statement, through common_factor_reduction (divide out the common factor, find the
+    lonely moment, then cut the lap into that many times more parts, ModulusLift''s stretching rule).'
   improves: 'PileUpLock''s pack rule measures runners from the start; here the same rule measures a team
     from one of its own members, so a team can be held together anywhere on the track, not only at the
     start. The combination of the three kinds of time is new: earlier nodes use each kind separately
@@ -71,47 +74,66 @@ conclusions:
     declaration: RNS.ThreeKindTimes.team_together_iff_step
     note: Draft, waiting for the GitHub build.
   designated: lean-proof
+- id: common_factor_reduction
+  declaration: RNS.ThreeKindTimes.common_factor_reduction
+  summary: If every set of speeds with no common factor, up to a given size, has a lonely moment, then
+    every set of speeds up to that size has one.
+  plain: "If every set of speeds with no common factor, up to a given size, has a lonely moment, then every set of speeds up to that size has one: divide out the common factor, find the lonely moment, then cut the lap into that many times more parts."
+  math: |
+    If every $S$ with $|S| \le c$, $0 \notin S$ and $\gcd(S) = 1$ has a lonely time, then $\mathrm{LR}(c)$. The lonely time $k/m$ of $S/g$ is the lonely time $k/(gm)$ of $S$.
+  imports:
+  - ModulusLift.v1.far_scale
+  imports_status: identified
+  justifications:
+  - id: lean-proof
+    kind: lean-draft
+    solution: RNSSolutions/ThreeKindTimes.lean
+    declaration: RNS.ThreeKindTimes.common_factor_reduction_step
+    note: Draft, waiting for the GitHub build.
+  designated: lean-proof
 - id: three_kinds_cover_step
   declaration: RNS.ThreeKindTimes.three_kinds_cover_step
-  summary: If the three kinds of time cover every set of speeds for fields up to a given size, the
-    Lonely Runner Conjecture holds for fields up to that size.
+  summary: If the three kinds of time cover every set of speeds with no common factor for fields up to a
+    given size, the Lonely Runner Conjecture holds for fields up to that size.
   plain: "If the three kinds of time cover every set of speeds for fields up to a given size, then the Lonely Runner Conjecture holds for fields up to that size."
   math: |
     $$\text{three kinds cover up to } c \ \Longrightarrow\ \mathrm{LR}(c)$$
-  imports: []
-  imports_status: none
+  imports:
+  - ModulusLift.v1.far_scale
+  imports_status: identified
   open_inputs:
   - three_kinds_cover
   justifications:
   - id: lean-proof
     kind: lean-draft
     solution: RNSSolutions/ThreeKindTimes.lean
-    declaration: RNS.ThreeKindTimes.three_kinds_cover_step_holds
+    declaration: RNS.ThreeKindTimes.three_kinds_cover_step_holds_from
     note: Draft, waiting for the GitHub build.
   designated: lean-proof
 - id: prime_times_step
   declaration: RNS.ThreeKindTimes.prime_times_step
-  summary: If prime fields always have prime-denominator lonely times, every set of speeds whose number
-    of runners is prime has a lonely moment.
-  plain: "If prime fields always have prime-denominator lonely times, then every set of speeds whose number of runners is prime has a lonely moment."
+  summary: If prime fields up to a given size always have prime-denominator lonely times, every set of
+    speeds up to that size whose number of runners is prime has a lonely moment.
+  plain: "If prime fields up to a given size always have prime-denominator lonely times, then every set of speeds, up to that size, whose number of runners is prime has a lonely moment."
   math: |
-    If $|S| \le c$ and $|S|+1$ is prime, and prime fields up to $c$ have prime lonely times, then $S$ has a lonely time.
-  imports: []
-  imports_status: none
+    If $|S| \le c$ and $|S|+1$ is prime, and prime fields up to $c$ with no common factor have prime lonely times, then $S$ has a lonely time.
+  imports:
+  - ModulusLift.v1.far_scale
+  imports_status: identified
   open_inputs:
   - prime_field_prime_times
   justifications:
   - id: lean-proof
     kind: lean-draft
     solution: RNSSolutions/ThreeKindTimes.lean
-    declaration: RNS.ThreeKindTimes.prime_times_step_holds
+    declaration: RNS.ThreeKindTimes.prime_times_step_holds_from
     note: Draft, waiting for the GitHub build.
   designated: lean-proof
 open_statements:
 - id: three_kinds_cover
-  summary: "Every set of at most c distinct nonzero speeds has a lonely time that is a team time, a prime time or a field-size time (Geo's combined method; checked by computer, open)."
+  summary: "Every set of at most c distinct nonzero speeds with no common factor has a lonely time that is a team time, a prime time or a field-size time (Geo's combined method; checked by computer, open)."
 - id: prime_field_prime_times
-  summary: "When the number of runners is prime, every set of at most c distinct nonzero speeds has a lonely time with a prime denominator (checked by computer for fields of 3, 5 and 7 runners, open)."
+  summary: "When the number of runners is prime, every set of at most c distinct nonzero speeds with no common factor has a lonely time with a prime denominator (checked by computer for fields of 3, 5 and 7 runners, open)."
 sources:
 - title: Original to this project (Geoffrey Fischer, 2026-12-28) - the combination of team, prime and field-size times
   url: https://github.com/golfbum71/RNS-Sieve-Network
@@ -134,3 +156,5 @@ history:
     note: "Geo's idea: split the pack into a team held together and the coprime runners spread one by one; then combine with the prime break-out and, from the computer checks, field-size times. Tested in Python before any Lean: team split alone 88 to 95 percent for fields of 4 to 6 runners against 2 to 21 percent for the whole pack at the start; the three kinds together found a lonely time in every case tried."
   - date: "2026-12-28"
     note: "ThreeKindTimes: open statements, team rule and steps (draft)"
+  - date: "2026-12-28"
+    note: "Independent review (correctness) found both open statements false as first written: a single runner of speed 2 is lonely only at times like 1/4, none of the three kinds. The computer checks had only used speeds with no common factor. Fixed by stating both open statements for speeds with no common factor and adding common_factor_reduction (from ModulusLift's far_scale), so the steps still reach the full statement."

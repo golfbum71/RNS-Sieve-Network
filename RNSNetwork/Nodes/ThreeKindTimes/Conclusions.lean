@@ -12,8 +12,8 @@ import Mathlib.Data.Nat.Prime.Defs
 Geo's combined method for the Lonely Runner. The runner to be lonely stands
 still; the others have the speeds in `S`. Three kinds of time are tried:
 
-* a **team time**: some team of at least two runners is together (the pack is
-  split into a team, held together, and the rest);
+* a **team time**: some two or more moving runners are at the same place (the
+  pack is split into a team, held together, and the rest);
 * a **prime time**: the denominator is a prime (every runner whose speed the
   prime does not divide is off the start);
 * a **field-size time**: the denominator is the number of runners (the tight
@@ -21,11 +21,13 @@ still; the others have the speeds in `S`. Three kinds of time are tried:
 
 The open statement `three_kinds_cover` says one of these kinds always gives a
 lonely time; `prime_field_prime_times` says a prime time always does when the
-number of runners is prime. Both were checked by computer on many speed sets
-(see `formalization.yaml`), which is evidence, not proof; here they are stated,
-never claimed. Proved: when a team is together (`team_together_iff_reference`,
-`team_together_iff`), and that each open statement gives the lonely-runner
-statement it is meant to (`three_kinds_cover_step`, `prime_times_step`).
+number of runners is prime. Both are stated for speeds with no common factor and were checked by
+computer on many such sets (see `formalization.yaml`), which is evidence, not
+proof; here they are stated, never claimed. Proved: when a team is together
+(`team_together_iff_reference`, `team_together_iff`), that sets with no common
+factor are enough (`common_factor_reduction`), and that each open statement
+gives the lonely-runner statement it is meant to (`three_kinds_cover_step`,
+`prime_times_step`).
 
 Original to this project. Proof: `RNSSolutions/ThreeKindTimes.lean`.
 -/
@@ -46,17 +48,23 @@ def kind_time (S : Finset ℤ) (m : ℕ) (k : ℤ) : Prop :=
   lonely_at S m k ∧
     ((∃ T ⊆ S, 2 ≤ T.card ∧ team_together T m k) ∨ m.Prime ∨ m = S.card + 1)
 
+/-- **No common factor**: the only numbers dividing every speed in `S` are `1` and `-1`. -/
+def no_common_factor (S : Finset ℤ) : Prop :=
+  ∀ q : ℤ, (∀ v ∈ S, q ∣ v) → q ∣ 1
+
 /-- **The three kinds cover** fields of up to `c + 1` runners: every set of at
-most `c` distinct nonzero speeds has a lonely time of one of the three kinds.
-Open; checked by computer on many sets, never claimed. -/
+most `c` distinct nonzero speeds with no common factor has a lonely time of one
+of the three kinds. Open; checked by computer on many sets, never claimed. -/
 def three_kinds_cover (c : ℕ) : Prop :=
-  ∀ S : Finset ℤ, 0 ∉ S → S.card ≤ c → ∃ m : ℕ, ∃ k : ℤ, kind_time S m k
+  ∀ S : Finset ℤ, 0 ∉ S → S.card ≤ c → no_common_factor S →
+    ∃ m : ℕ, ∃ k : ℤ, kind_time S m k
 
 /-- **Prime fields use prime times**: when the number of runners is prime, every
-set of at most `c` distinct nonzero speeds has a lonely time whose denominator
-is a prime. Open; checked by computer on many sets, never claimed. -/
+set of at most `c` distinct nonzero speeds with no common factor has a lonely
+time whose denominator is a prime. Open; checked by computer on many sets, never
+claimed. -/
 def prime_field_prime_times (c : ℕ) : Prop :=
-  ∀ S : Finset ℤ, 0 ∉ S → S.card ≤ c → (S.card + 1).Prime →
+  ∀ S : Finset ℤ, 0 ∉ S → S.card ≤ c → (S.card + 1).Prime → no_common_factor S →
     ∃ p : ℕ, ∃ k : ℤ, p.Prime ∧ lonely_at S p k
 
 /-- In plain words: A team is together at a time exactly when every member is at the same place
@@ -82,6 +90,16 @@ def team_together_iff : Prop :=
   ∀ (T : Finset ℤ) (a : ℤ) (m : ℕ) (k : ℤ),
     (∀ b ∈ T, (m : ℤ) ∣ (b - a) * k) ↔ (m : ℤ) ∣ T.gcd (fun b => b - a) * k
 
+/-- In plain words: If every set of speeds with no common factor, up to a given size, has a lonely
+moment, then every set of speeds up to that size has one: divide out the common factor, find the
+lonely moment, then cut the lap into that many times more parts.
+
+**Dividing out a common factor.** -/
+def common_factor_reduction : Prop :=
+  ∀ c : ℕ,
+    (∀ S : Finset ℤ, 0 ∉ S → S.card ≤ c → no_common_factor S → has_lonely_time S) →
+      lonely_runner_upto c
+
 /-- In plain words: If the three kinds of time cover every set of speeds for fields up to a
 given size, then the Lonely Runner Conjecture holds for fields up to that size.
 
@@ -89,8 +107,8 @@ given size, then the Lonely Runner Conjecture holds for fields up to that size.
 def three_kinds_cover_step : Prop :=
   ∀ c : ℕ, three_kinds_cover c → lonely_runner_upto c
 
-/-- In plain words: If prime fields always have prime-denominator lonely times, then every set of
-speeds whose number of runners is prime has a lonely moment.
+/-- In plain words: If prime fields up to a given size always have prime-denominator lonely times,
+then every set of speeds, up to that size, whose number of runners is prime has a lonely moment.
 
 **The prime pattern gives the conjecture for prime fields.** -/
 def prime_times_step : Prop :=
