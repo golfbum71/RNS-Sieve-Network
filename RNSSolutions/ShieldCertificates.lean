@@ -5,6 +5,7 @@ Authors: Geoffrey Fischer
 -/
 import Mathlib.Algebra.Field.ZMod        -- remainders modulo a prime form a field
 import Mathlib.Data.Nat.Prime.Basic
+import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import RNSNetwork.Nodes.SquareRootShield.Conclusions
 import RNSNetwork.Nodes.Admissibility.Conclusions
@@ -190,60 +191,31 @@ theorem ap_prime_run_length_lt_of_lt_start_holds : ap_prime_run_length_lt_of_lt_
   unfold ap_prime_run_length_lt_of_lt_start
   exact run_length_lt_of_lt_start_aux
 
-/-- A spacing step: the remainder that `a + i * d` hits zero at is the
-complement of `a`'s remainder. -/
-private theorem dvd_of_mod_eq_complement (a d i q : Nat) (hq : 0 < q)
-    (h : i * d % q = (q - a % q) % q) : q ∣ a + i * d := by
-  -- The remainder of a + i d is (a's remainder) + (q − a's remainder), which is q or 0, leaving 0.
-  apply Nat.dvd_of_mod_eq_zero
-  rw [Nat.add_mod, h]
-  have hr : a % q < q := Nat.mod_lt _ hq
-  rcases Nat.eq_zero_or_pos (a % q) with h0 | hpos
-  · rw [h0, Nat.sub_zero, Nat.mod_self, Nat.add_zero, Nat.zero_mod]
-  · rw [Nat.mod_eq_of_lt (Nat.sub_lt hq hpos), Nat.add_sub_of_le hr.le, Nat.mod_self]
-
 /-- **A prime run's pattern is admissible.** If every term of a forward run
 is prime and the run starts above its length, no wheel is covered by the
-run's offset pattern: a wheel no larger than the length would have to divide
-some term, and a larger wheel has more positions than the run has terms. -/
+run's offset pattern: a wheel no larger than the length must divide the spacing,
+so it is covered at one position only, and a larger wheel has more positions
+than the run has terms. -/
 private theorem ap_prime_run_admissible (a d k : Nat) (hka : k < a)
     (hall : ∀ i ∈ Finset.range k, (a + i * d).Prime) :
     is_admissible (ap_offsets d k) := by
   -- Take a prime wheel q.
   intro q hq
-  unfold w
   -- Two cases: q small (at most k) or large.
   by_cases hqk : q ≤ k
-  -- Small: the run's remainders lie in 0, ..., q − 1,
-  · have hsub : (ap_offsets d k).image (fun t => t % q) ⊆ Finset.range q := by
-      intro x hx
-      obtain ⟨t, _, rfl⟩ := Finset.mem_image.mp hx
-      exact Finset.mem_range.mpr (Nat.mod_lt _ hq.pos)
-    -- and they miss the position q − (a's remainder):
-    have hmiss : (q - a % q) % q ∉ (ap_offsets d k).image (fun t => t % q) := by
-      intro hx
-      -- otherwise some term would be a multiple of q,
-      obtain ⟨t, ht, hteq⟩ := Finset.mem_image.mp hx
-      unfold ap_offsets at ht
-      obtain ⟨i, hi, rfl⟩ := Finset.mem_image.mp ht
-      have hdvd : q ∣ a + i * d := dvd_of_mod_eq_complement a d i q hq.pos hteq
-      -- hence equal to q,
-      rcases (hall i hi).eq_one_or_self_of_dvd q hdvd with h1 | hself
-      · exact hq.one_lt.ne' h1
+  · by_cases hqd : q ∣ d
+    -- Small and dividing the spacing: one position covered.
+    · rw [WheelFacts.w_ap_offsets_of_dvd hqd (hq.one_lt.le.trans hqk)]
+      exact hq.one_lt
+    -- Small and not dividing the spacing: some term would equal q,
+    · obtain ⟨i, _, heq⟩ := run_hits_wheel_aux a d k q hq hqd hqk hall
       -- but every term is at least a, which is above k ≥ q.
-      · have hle : a ≤ q := by
-          rw [hself]
-          exact Nat.le_add_right a (i * d)
-        omega
-    -- So they cover fewer than q positions.
-    have hssub : (ap_offsets d k).image (fun t => t % q) ⊂ Finset.range q :=
-      Finset.ssubset_iff_subset_ne.mpr ⟨hsub, fun h => hmiss (by
-        rw [h]
-        exact Finset.mem_range.mpr (Nat.mod_lt _ hq.pos))⟩
-    have hcard := Finset.card_lt_card hssub
-    rwa [Finset.card_range] at hcard
+      have hle : a ≤ a + i * d := Nat.le_add_right a (i * d)
+      rw [heq] at hle
+      exact absurd (hle.trans hqk) (not_le.mpr hka)
   -- Large: the run has at most k offsets, fewer than q.
-  · exact lt_of_le_of_lt (Finset.card_image_le.trans (WheelFacts.card_ap_offsets_le d k))
+  · unfold w
+    exact lt_of_le_of_lt (Finset.card_image_le.trans (WheelFacts.card_ap_offsets_le d k))
       (not_le.mp hqk)
 
 /-- **Step.** A prime run starting above its length has an admissible pattern (above), so
@@ -311,15 +283,9 @@ private theorem window_aux (h_srs : RNS.SquareRootShield.square_root_shield)
   · intro hall
     -- n is at least 2 (a cut-off of 0 or 1 makes the window empty),
     have hn2 : 2 ≤ n := by
-      rcases Nat.lt_or_ge n 2 with hsmall | hbig
-      · exfalso
-        have hn1 : n ≤ 1 := Nat.le_of_lt_succ hsmall
-        have hc : cutoff ≤ 1 := le_trans hlo hn1
-        have hsq : cutoff * cutoff ≤ cutoff * 1 := Nat.mul_le_mul (le_refl cutoff) hc
-        rw [Nat.mul_one] at hsq
-        have hself : n < n := lt_of_lt_of_le hhi (le_trans hsq hlo)
-        exact absurd hself (lt_irrefl n)
-      · exact hbig
+      by_contra hlt
+      have hc : cutoff ≤ 1 := by omega
+      nlinarith [Nat.mul_le_mul_left cutoff hc]
     -- and the certificate applies with the wheels below the cut-off covering.
     exact cover_aux h_srs n n (active_primes cutoff) hn2 le_rfl
       (active_cover_aux n cutoff hhi) (fun q hq _ => hall q hq)

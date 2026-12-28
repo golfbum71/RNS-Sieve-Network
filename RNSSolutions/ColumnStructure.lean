@@ -18,8 +18,7 @@ import RNSNetwork.Nodes.ColumnStructure.Conclusions
 Imports claims only. The two prime-factor conclusions are proved as steps from
 `Wheel6.prime_gt_three_is_candidate`, taken as the hypothesis `h_w6`.
 
-Tactic proofs are copied from `rns_sieve_6.lean` (Part C and the column
-lemmas), with each call to `prime_gt_three_is_candidate` replaced by `h_w6`.
+Adapted from `rns_sieve_6.lean` (Part C and the column lemmas).
 -/
 
 namespace RNS.ColumnStructure
@@ -85,36 +84,9 @@ theorem col_minus_periodicity_holds : col_minus_periodicity := by
     unfold col_minus; push_cast; ring
   -- So p divides the entry exactly when n = x on the wheel.
   rw [← ZMod.natCast_eq_zero_iff (col_minus n) p, hcol, hchar n]
-  -- Turn "n = x on the wheel" into "remainder of n is x's position":
-  constructor
-  · intro h
-    -- one way, reduce n first ...
-    have heq : ((n % p : ℕ) : ZMod p) = x := by
-      rw [ZMod.natCast_mod n p]; exact h
-    have hval := congrArg ZMod.val heq
-    rw [ZMod.val_natCast] at hval
-    rwa [Nat.mod_eq_of_lt (Nat.mod_lt n hp.pos)] at hval
-  -- ... the other way, rebuild from the remainder.
-  · intro h
-    have heq : ((n % p : ℕ) : ZMod p) = x := by
-      rw [h]; exact ZMod.natCast_rightInverse x
-    rw [ZMod.natCast_mod n p] at heq
-    exact heq
-
-/-- **Routine.** A product of numbers each leaving remainder 1 on division by 6 leaves remainder 1. -/
-private theorem list_prod_mod_six_of_all_one_mod_six :
-    ∀ l : List Nat, (∀ p ∈ l, p % 6 = 1) → l.prod % 6 = 1 := by
-  -- Build the list one number at a time.
-  intro l
-  induction l with
-  -- An empty product is 1.
-  | nil => intro _; simp
-  | cons a t ih =>
-      -- Adding a number with remainder 1 to a product with remainder 1 gives remainder 1 × 1 = 1.
-      intro h
-      have ha : a % 6 = 1 := h a (List.mem_cons.mpr (Or.inl rfl))
-      have ht : ∀ p ∈ t, p % 6 = 1 := fun p hp => h p (List.mem_cons.mpr (Or.inr hp))
-      rw [List.prod_cons, Nat.mul_mod, ha, ih ht]
+  -- "n = x on the wheel" says exactly that the remainder of n is x's position.
+  have hpos := ZMod.natCast_eq_natCast_iff' n x.val p
+  rwa [ZMod.natCast_zmod_val, Nat.mod_eq_of_lt (ZMod.val_lt x)] at hpos
 
 /-- **Key.** Every 6n − 1 number has a 6n − 1 prime factor. -/
 private theorem minus_factor_aux (h_w6 : RNS.Wheel6.prime_gt_three_is_candidate)
@@ -151,9 +123,14 @@ private theorem minus_factor_aux (h_w6 : RNS.Wheel6.prime_gt_three_is_candidate)
     unfold is_candidate at hcand
     simp only [Bool.or_eq_true, beq_iff_eq] at hcand
     omega
-  -- So the product of its prime factors leaves remainder 1,
-  have hprodmod : (col_minus n).primeFactorsList.prod % 6 = 1 :=
-    list_prod_mod_six_of_all_one_mod_six _ hall1
+  -- So the product of its prime factors leaves the remainder of a product of ones, which is 1,
+  have hones : ((col_minus n).primeFactorsList.map (· % 6)).prod = 1 := by
+    apply List.prod_eq_one
+    intro r hr
+    obtain ⟨p, hp, rfl⟩ := List.mem_map.mp hr
+    exact hall1 p hp
+  have hprodmod : (col_minus n).primeFactorsList.prod % 6 = 1 := by
+    rw [List.prod_nat_mod, hones]
   -- but that product is the number itself, which leaves 5. Contradiction.
   have hne0 : col_minus n ≠ 0 := by unfold col_minus; omega
   rw [Nat.prod_primeFactorsList hne0] at hprodmod
