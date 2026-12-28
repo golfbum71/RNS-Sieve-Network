@@ -11,7 +11,6 @@ import RNSSolutions.ShieldCertificates
 import RNSSolutions.Infinitude
 import RNSSolutions.ColumnStructure
 import RNSSolutions.DirichletColumns
-import RNSSolutions.HardyLittlewood
 import RNSSolutions.HensleyRichards
 import RNSSolutions.LinearForms
 import RNSSolutions.GapConjectures
@@ -118,5 +117,4 @@ import RNSSolutions.ErdosRankin
 import RNSSolutions.BandSmoothCount
 import RNSSolutions.ErdosRankinBound
 import RNSSolutions.DefinitionLinks
-import RNSSolutions.Shared.GrowthFacts
 import RNSSolutions.Shared.BrunSieveFacts
