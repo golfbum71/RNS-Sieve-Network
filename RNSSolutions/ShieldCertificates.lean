@@ -288,9 +288,13 @@ theorem ap_prime_run_forces_divisibility_step
   -- The run starts at its length: then p is below the length, and the run without its last term
   -- starts above its own length.
   · have hpne : p ≠ k := fun h => hne h hak
-    refine dvd_spacing_of_lt_start h_lw (k := k - 1) (by omega) (fun i hi => ?_) hp (by omega)
-    have hik := Finset.mem_range.mp hi
-    exact hall i (Finset.mem_range.mpr (by omega))
+    have hstart : k - 1 < a := by omega
+    have hpk' : p ≤ k - 1 := by omega
+    have hall' : ∀ i ∈ Finset.range (k - 1), (a + i * d).Prime := by
+      intro i hi
+      have hik := Finset.mem_range.mp hi
+      exact hall i (Finset.mem_range.mpr (by omega))
+    exact dvd_spacing_of_lt_start h_lw hstart hall' hp hpk'
   -- The run starts above its length.
   · exact dvd_spacing_of_lt_start h_lw hak hall hp hpk
 
