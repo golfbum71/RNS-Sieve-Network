@@ -88,6 +88,7 @@ import RNSSolutions.SmoothNumbers
 import RNSSolutions.ErdosRankin
 import RNSSolutions.ErdosRankinBound
 import RNSSolutions.ThreeKindTimes
+import RNSSolutions.PileUpLock
 
 /-!
 # Assembling the network
