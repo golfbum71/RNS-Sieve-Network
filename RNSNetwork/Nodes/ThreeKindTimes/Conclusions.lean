@@ -19,8 +19,8 @@ still; the others have the speeds in `S`. Three kinds of time are tried:
 * a **field-size time**: the denominator is the number of runners (the tight
   sets, one runner per fence post).
 
-The open statement `three_kinds_cover` says one of these kinds always gives a
-lonely time; `prime_field_prime_times` says a prime time always does when the
+The open statement `three_kinds_cover` says that, for speeds with no common
+factor, one of these kinds always gives a lonely time; `prime_field_prime_times` says a prime time always does when the
 number of runners is prime. Both are stated for speeds with no common factor and were checked by
 computer on many such sets (see `formalization.yaml`), which is evidence, not
 proof; here they are stated, never claimed. Proved: when a team is together
@@ -100,15 +100,16 @@ def common_factor_reduction : Prop :=
     (∀ S : Finset ℤ, 0 ∉ S → S.card ≤ c → no_common_factor S → has_lonely_time S) →
       lonely_runner_upto c
 
-/-- In plain words: If the three kinds of time cover every set of speeds for fields up to a
-given size, then the Lonely Runner Conjecture holds for fields up to that size.
+/-- In plain words: If the three kinds of time cover every set of speeds with no common factor for
+fields up to a given size, then the Lonely Runner Conjecture holds for fields up to that size.
 
 **The three kinds give the conjecture.** -/
 def three_kinds_cover_step : Prop :=
   ∀ c : ℕ, three_kinds_cover c → lonely_runner_upto c
 
-/-- In plain words: If prime fields up to a given size always have prime-denominator lonely times,
-then every set of speeds, up to that size, whose number of runners is prime has a lonely moment.
+/-- In plain words: If prime fields up to a given size always have prime-denominator lonely times
+for speeds with no common factor, then every set of speeds, up to that size, whose number of runners
+is prime has a lonely moment.
 
 **The prime pattern gives the conjecture for prime fields.** -/
 def prime_times_step : Prop :=

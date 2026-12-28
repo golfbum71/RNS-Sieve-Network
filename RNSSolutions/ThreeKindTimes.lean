@@ -10,7 +10,7 @@ import Mathlib.Tactic
 /-!
 # Proofs for ThreeKindTimes
 
-Draft (2026-12-28).
+Built clean, standard axioms only (GitHub Actions, 2026-12-28).
 
 Two members at the same place as a chosen member are at the same place as each
 other (the difference of two multiples is a multiple). The team rule is
