@@ -3120,7 +3120,7 @@ Nodes that apply the RNS to published work: proven results, cited theorems, or s
   - [Trial division (Wikipedia)](https://en.wikipedia.org/wiki/Trial_division) — the method, classical
   - Geoffrey Fischer, [HardyLittlewood repository, squareRootShield](https://github.com/golfbum71/HardyLittlewood/tree/403c0fb30dd82e37345ac207c3a802bf01688f6b) — the tactic proof copied here
 - [`Admissibility`](docs/nodes/Admissibility.md)
-  - [Divisibility of Common Difference of Arithmetic Sequence of Primes (ProofWiki)](https://www.proofwiki.org/wiki/Divisibility_of_Common_Difference_of_Arithmetic_Sequence_of_Primes) — the classical theorem is about runs of primes (proved in ShieldCertificates); ap_offsets_admissible_iff is its condition for offset patterns, in both directions
+  - [Divisibility of Common Difference of Arithmetic Sequence of Primes (ProofWiki)](https://www.proofwiki.org/wiki/Divisibility_of_Common_Difference_of_Arithmetic_Sequence_of_Primes) — the classical theorem is about runs of primes (proved in ShieldCertificates); ap_offsets_admissible_iff is its condition for offset patterns, in both directions and for every spacing
 - [`SurvivorCount`](docs/nodes/SurvivorCount.md)
   - [Euler's totient function (Wikipedia)](https://en.wikipedia.org/wiki/Euler%27s_totient_function) — the product formula over the primes, the single-number case of this node's counts
   - [First Hardy-Littlewood conjecture (Wikipedia)](https://en.wikipedia.org/wiki/First_Hardy%E2%80%93Littlewood_conjecture) — the local factors of the singular series, which are this node's per-wheel open-position counts divided by the wheel size
@@ -3135,7 +3135,7 @@ Nodes that apply the RNS to published work: proven results, cited theorems, or s
   - [Wheel factorization (Wikipedia)](https://en.wikipedia.org/wiki/Wheel_factorization) — the computing method of skipping blocked positions; this node's first-blocking count is the network's own form of it, and the digit-distance claims are original here
 - [`ShieldCertificates`](docs/nodes/ShieldCertificates.md)
   - [Divisibility of Common Difference of Arithmetic Sequence of Primes (ProofWiki)](https://www.proofwiki.org/wiki/Divisibility_of_Common_Difference_of_Arithmetic_Sequence_of_Primes) — the same condition, stated there for the primes below the number of terms
-  - [A. Guibert, on primes in arithmetic progression, J. Math. Pures Appl. (2) 7 (1862), p. 414](https://www.numdam.org/item/JMPA_1862_2_7__414_0.pdf) — the classical theorem of Waring and Lagrange with its exception, for progressions of an odd number of terms above 3; the claim here covers every length
+  - [A. Guibert, on primes in arithmetic progression, J. Math. Pures Appl. (2) 7 (1862), p. 414](https://www.numdam.org/item/JMPA_1862_2_7__414_0.pdf) — the classical theorem of Waring and Lagrange with its exception, for increasing progressions of an odd number of terms above 3; the claim here covers every length, and allows spacing zero
 - [`Infinitude`](docs/nodes/Infinitude.md)
   - [Euclid, Elements, Book IX, Proposition 20 (D. E. Joyce's edition)](https://mathcs.clarku.edu/~djoyce/elements/bookIX/propIX20.html) — the classical argument behind the first proof
   - [Number of Primes is Infinite, Proof 6 (ProofWiki)](https://www.proofwiki.org/wiki/Number_of_Primes_is_Infinite/Proof_6) — the square-times-squarefree counting argument behind the second proof

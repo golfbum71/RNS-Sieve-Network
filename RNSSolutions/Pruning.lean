@@ -30,7 +30,7 @@ theorem valid_starting_residues_card_formula_step
     valid_starting_residues_card_formula := by
   unfold valid_starting_residues_card_formula
   -- Take the spacing, run length and limit, with every small prime dividing the spacing.
-  intro d k L _hd hk hfloor
+  intro d k L hk hfloor
   -- The survivor count is a product over the wheels of (wheel − covered positions).
   rw [h_gen (ap_offsets d k) L]
   -- Compare the two products wheel by wheel.

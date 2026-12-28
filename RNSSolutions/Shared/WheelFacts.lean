@@ -12,6 +12,7 @@ import RNSNetwork.Vocabulary
 Small facts read straight off the shared definitions, kept once.
 
 * `prime_of_mem_active_primes`: every active wheel is a prime.
+* `card_ap_offsets_le`: an evenly spaced run has at most as many offsets as terms.
 * `w_ap_offsets_of_dvd`: a wheel dividing the spacing of an evenly spaced run
   is covered at one position only.
 * `w_ap_offsets_of_not_dvd`: any other prime wheel is covered at as many
@@ -27,6 +28,12 @@ theorem prime_of_mem_active_primes {limit q : Nat} (hq : q ∈ active_primes lim
   -- prime" part.
   unfold active_primes at hq
   exact (Finset.mem_filter.mp hq).2
+
+/-- **Routine.** An evenly spaced run has at most as many different offsets as terms. -/
+theorem card_ap_offsets_le (d k : Nat) : (ap_offsets d k).card ≤ k := by
+  -- The offsets are the image of the term numbers 0, 1, ..., k − 1.
+  unfold ap_offsets
+  exact Finset.card_image_le.trans (Finset.card_range k).le
 
 /-- **Step.** When the wheel divides the spacing, every term of the run has remainder 0, so the run
 covers exactly one position of that wheel. -/

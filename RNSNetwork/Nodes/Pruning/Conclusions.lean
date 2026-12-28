@@ -23,18 +23,18 @@ Source of record: `rns_sieve_6.lean`, Part E
 
 namespace RNS.Pruning
 
-/-- In plain words: For a run of at least one term with a nonzero spacing, once every prime up to the
+/-- In plain words: For an evenly spaced run of at least one term, once every prime up to the
 run's length divides the spacing, the starting positions where no term of the run is divisible by
 any wheel (the positions worth testing for runs whose terms all exceed the limit) number a product
 over the wheels: wheel − 1 for wheels that divide the spacing, wheel − (run length) for the others.
 
-**Exact pruning count.** For a nonzero spacing, a run length of at least
-1, and the Lagrange–Waring condition met, the starting positions of the
+**Exact pruning count.** For a run length of at least 1, and the
+Lagrange–Waring condition met, the starting positions of the
 combined cycle that survive every active wheel number exactly the product
 over those wheels of: one fewer than the wheel size where the wheel divides
 the spacing, and the run length fewer elsewhere. -/
 def valid_starting_residues_card_formula : Prop :=
-  ∀ d k L : Nat, d ≠ 0 → 1 ≤ k → (∀ p, p.Prime → p ≤ k → p ∣ d) →
+  ∀ d k L : Nat, 1 ≤ k → (∀ p, p.Prime → p ≤ k → p ∣ d) →
     (wheel_survivors_gen (ap_offsets d k) L).card =
       ∏ q ∈ active_primes L, (if q ∣ d then q - 1 else q - k)
 

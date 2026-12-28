@@ -45,8 +45,9 @@ ceiling divides it.
 ### 4. `Admissibility` — which offset patterns no wheel rules out
 An offset pattern only has to be checked at the wheels no larger than the
 number of offsets; the pattern {0, 2, 4} fails at the wheel of size 3; an
-evenly spaced run with a nonzero spacing passes exactly when every wheel up to
-its length divides the spacing (the Lagrange–Waring condition).
+evenly spaced run passes exactly when every wheel up to its length divides
+the spacing (the Lagrange–Waring condition, stated for patterns: both
+directions, any spacing).
 - Lean: `admissible_of_small_primes`, `zero_two_admissible`,
   `zero_two_four_not_admissible`, `ap_offsets_admissible_iff`
 - Rests on: Vocabulary only

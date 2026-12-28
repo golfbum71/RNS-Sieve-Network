@@ -79,24 +79,11 @@ theorem zero_two_four_not_admissible_holds : zero_two_four_not_admissible := by
   -- Lean checks this by computation, giving the contradiction.
   exact absurd h3 (by decide)
 
-/-- **Routine.** The evenly spaced run 0, spacing, 2 × spacing, ... with `k` terms has exactly `k`
-different offsets, as long as the spacing is not zero. -/
-private theorem ap_offsets_card (d k : Nat) (hd : d ≠ 0) : (ap_offsets d k).card = k := by
-  -- The run is the image of 0, 1, ..., k − 1 under "multiply by the spacing".
-  unfold ap_offsets
-  -- Multiplying by a nonzero spacing never sends two different numbers to the same place.
-  have hinj : Function.Injective (fun i : Nat => i * d) := by
-    intro a b hab
-    exact Nat.eq_of_mul_eq_mul_right (Nat.pos_of_ne_zero hd) hab
-  -- So the image has as many elements as 0, 1, ..., k − 1, which is `k`.
-  rw [Finset.card_image_of_injective _ hinj, Finset.card_range]
-
-/-- The claim `ap_offsets_admissible_iff` (the Lagrange-Waring condition for patterns): an evenly
-spaced run with a nonzero spacing is admissible exactly when every prime up to its length divides
-the spacing. -/
+/-- The claim `ap_offsets_admissible_iff` (the pattern form of the Lagrange-Waring condition): an
+evenly spaced run is admissible exactly when every prime up to its length divides the spacing. -/
 theorem ap_offsets_admissible_iff_holds : ap_offsets_admissible_iff := by
   unfold ap_offsets_admissible_iff
-  intro d k hd
+  intro d k
   -- Two directions.
   constructor
   -- First direction: admissible means every small prime divides the spacing.
@@ -114,14 +101,14 @@ theorem ap_offsets_admissible_iff_holds : ap_offsets_admissible_iff := by
     -- By the key step, only wheels no larger than the run's length need checking.
     apply admissible_of_small_primes_aux
     intro p hp hple
-    -- The run's number of offsets is its length.
-    rw [ap_offsets_card d k hd] at hple
+    -- The run has at most as many offsets as terms.
+    have hpk : p ≤ k := hple.trans (card_ap_offsets_le d k)
     have h2 := hp.two_le
     -- The run has at least one term, since the wheel (at least 2) is no larger than its length.
     have hk1 : 1 ≤ k := by omega
     -- This wheel divides the spacing, so the run covers only one of its positions, fewer than the
     -- wheel's size.
-    have hdvd := hall p hp hple
+    have hdvd := hall p hp hpk
     rw [w_ap_offsets_of_dvd hdvd hk1]
     exact hp.one_lt
 
