@@ -32,7 +32,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/BuchstabIdentity.lean
     declaration: RNS.BuchstabIdentity.legendre_phi_recurrence_holds
-    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-08). Recorded as noncompliant only because no Comparator receipt exists yet."
+    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet."
   designated: lean-proof
 - id: buchstab_identity
   declaration: RNS.BuchstabIdentity.buchstab_identity
@@ -49,7 +49,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/BuchstabIdentity.lean
     declaration: RNS.BuchstabIdentity.buchstab_identity_holds
-    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-08). Recorded as noncompliant only because no Comparator receipt exists yet."
+    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet."
   designated: lean-proof
 - id: buchstab_product_identity
   declaration: RNS.BuchstabIdentity.buchstab_product_identity
@@ -66,7 +66,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/BuchstabIdentity.lean
     declaration: RNS.BuchstabIdentity.buchstab_product_identity_holds
-    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-08). Recorded as noncompliant only because no Comparator receipt exists yet."
+    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet."
   designated: lean-proof
 - id: weighted_legendre_recurrence
   declaration: RNS.BuchstabIdentity.weighted_legendre_recurrence
@@ -83,7 +83,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/BuchstabIdentity.lean
     declaration: RNS.BuchstabIdentity.weighted_legendre_recurrence_holds
-    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-27). Recorded as noncompliant only because no Comparator receipt exists yet."
+    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet."
   designated: lean-proof
 - id: weighted_legendre
   declaration: RNS.BuchstabIdentity.weighted_legendre
@@ -100,7 +100,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/BuchstabIdentity.lean
     declaration: RNS.BuchstabIdentity.weighted_legendre_holds
-    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-27). Recorded as noncompliant only because no Comparator receipt exists yet."
+    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet."
   designated: lean-proof
 - id: weighted_buchstab
   declaration: RNS.BuchstabIdentity.weighted_buchstab
@@ -117,7 +117,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/BuchstabIdentity.lean
     declaration: RNS.BuchstabIdentity.weighted_buchstab_holds
-    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-27). Recorded as noncompliant only because no Comparator receipt exists yet."
+    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet."
   designated: lean-proof
 - id: weighted_buchstab_iterate
   declaration: RNS.BuchstabIdentity.weighted_buchstab_iterate
@@ -134,7 +134,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/BuchstabIdentity.lean
     declaration: RNS.BuchstabIdentity.weighted_buchstab_iterate_holds
-    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-27). Recorded as noncompliant only because no Comparator receipt exists yet."
+    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet."
   designated: lean-proof
 sources:
 - title: K. Ford, Sieve Methods Lecture Notes, Spring 2023

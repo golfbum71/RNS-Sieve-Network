@@ -48,7 +48,7 @@ conclusions:
         kind: lean-noncompliant
         solution: RNSSolutions/TwinLift.lean
         declaration: RNS.TwinLift.twin_lift_two_blocked_holds
-        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-09). Recorded as noncompliant only because no Comparator receipt exists yet."
+        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet."
     designated: lean-proof
   - id: twin_lift_count
     declaration: RNS.TwinLift.twin_lift_count
@@ -65,7 +65,7 @@ conclusions:
         kind: lean-noncompliant
         solution: RNSSolutions/TwinLift.lean
         declaration: RNS.TwinLift.twin_lift_count_holds
-        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-09). Recorded as noncompliant only because no Comparator receipt exists yet."
+        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet."
     designated: lean-proof
 
 sources:

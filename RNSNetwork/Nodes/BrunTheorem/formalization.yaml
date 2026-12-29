@@ -30,7 +30,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/BrunTheorem.lean
     declaration: RNS.BrunTheorem.brun_theorem_step
-    note: Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-06); the step
+    note: Lean proof checked by `lake build RNSSolutions` (standard axioms only); the step
       takes its import as a named hypothesis. In RNSSolutions/Assemble.lean every arrow inside the network
       is joined (`brun_theorem_of_mertens_second`), leaving only the outside claim
       MertensSecond.mertens_second_remainder. Recorded as noncompliant only because no Comparator receipt

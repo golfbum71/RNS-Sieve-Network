@@ -46,7 +46,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/BrunSharp.lean
     declaration: RNS.BrunSharp.twin_count_loglog_step
-    note: Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-26). The
+    note: Lean proof checked by `lake build RNSSolutions` (standard axioms only). The
       step takes its imports as named hypotheses; in RNSSolutions/Assemble.lean every arrow inside the network is joined
       (`twin_count_loglog_of_mertens_second`), leaving only the outside claim
       MertensSecond.mertens_second_remainder. Recorded as noncompliant only because no

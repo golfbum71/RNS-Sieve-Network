@@ -40,7 +40,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/SelbergBound.lean
     declaration: RNS.SelbergBound.bounding_sum_pos_holds
-    note: Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-09). The work
+    note: Lean proof checked by `lake build RNSSolutions` (standard axioms only). The work
       is Mellendijk's PrimeNumberTheoremAnd proof, ported to RNSSolutions/SelbergBound/ with small proof-step
       changes for current Mathlib (four, counting two `contrapose!` to `contrapose`), each noted in its file header. Recorded as noncompliant only because
       no Comparator receipt exists yet.
@@ -59,7 +59,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/SelbergBound.lean
     declaration: RNS.SelbergBound.selberg_bound_holds
-    note: Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-09). The work
+    note: Lean proof checked by `lake build RNSSolutions` (standard axioms only). The work
       is Mellendijk's PrimeNumberTheoremAnd proof, ported to RNSSolutions/SelbergBound/ with small proof-step
       changes for current Mathlib (four, counting two `contrapose!` to `contrapose`), each noted in its file header. Recorded as noncompliant only because
       no Comparator receipt exists yet.

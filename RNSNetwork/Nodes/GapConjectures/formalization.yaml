@@ -49,7 +49,7 @@ conclusions:
         solution: RNSSolutions/GapConjectures.lean
         declaration: RNS.GapConjectures.legendre_of_jacobsthal_holds
         note: >-
-          Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-04). Recorded as noncompliant only because no Comparator
+          Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator
           receipt exists yet.
     designated: lean-proof
   - id: brocard_of_four_survivors
@@ -67,7 +67,7 @@ conclusions:
         solution: RNSSolutions/GapConjectures.lean
         declaration: RNS.GapConjectures.brocard_of_four_survivors_holds
         note: >-
-          Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-04). Recorded as noncompliant only because no Comparator
+          Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator
           receipt exists yet.
     designated: lean-proof
   - id: oppermann_of_bound
@@ -85,7 +85,7 @@ conclusions:
         solution: RNSSolutions/GapConjectures.lean
         declaration: RNS.GapConjectures.oppermann_of_bound_holds
         note: >-
-          Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-04). Recorded as noncompliant only because no Comparator
+          Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator
           receipt exists yet.
     designated: lean-proof
   - id: andrica_of_oppermann
@@ -103,7 +103,7 @@ conclusions:
         solution: RNSSolutions/GapConjectures.lean
         declaration: RNS.GapConjectures.andrica_of_oppermann_holds
         note: >-
-          Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-04). Recorded as noncompliant only because no Comparator
+          Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator
           receipt exists yet.
     designated: lean-proof
   - id: legendre_of_oppermann
@@ -121,7 +121,7 @@ conclusions:
         solution: RNSSolutions/GapConjectures.lean
         declaration: RNS.GapConjectures.legendre_of_oppermann_holds
         note: >-
-          Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-04). Recorded as noncompliant only because no Comparator
+          Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator
           receipt exists yet.
     designated: lean-proof
 
@@ -139,7 +139,7 @@ conclusions:
         kind: lean-noncompliant
         solution: RNSSolutions/GapConjectures.lean
         declaration: RNS.GapConjectures.brocard_of_oppermann_holds
-        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-22). Recorded as noncompliant only because no Comparator receipt exists yet."
+        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet."
     designated: lean-proof
 sources:
   - title: "Legendre's conjecture (Wikipedia)"
