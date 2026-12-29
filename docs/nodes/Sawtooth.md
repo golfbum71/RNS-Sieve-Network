@@ -200,7 +200,7 @@ Published work this node rests on or relates to; each entry says how.
 
 Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
 
-- [`BrunPureSieve`](BrunPureSieve.md) — Its legendre_exact is the same statement as legendre_count here, reached by a different route (a pointwise expansion of each number's sign, where this node takes BuchstabIdentity's weighted identity). Kept as a second route on purpose (Geoffrey Fischer's rule for results reached two ways)
+- [`BrunPureSieve`](BrunPureSieve.md) — Proves legendre_count a second way (legendre_count_pointwise, a pointwise expansion of each number's sign), recorded as the second-route justification; this node's designated proof takes BuchstabIdentity's weighted identity. Two routes kept on purpose (Geoffrey Fischer's rule for results reached two ways)
 
 ## History
 
@@ -216,6 +216,7 @@ How this node was found and built, including changes of approach that the final 
 - [`LehmerExcess`](LehmerExcess.md)
 - [`GermainCriterion`](GermainCriterion.md)
 - [`Sawtooth`](Sawtooth.md)
+- [`SmallWheelSurvivors`](SmallWheelSurvivors.md)
 - [`BrocardPhases`](BrocardPhases.md)
 - [`DiscrepancyBound`](DiscrepancyBound.md)
 
