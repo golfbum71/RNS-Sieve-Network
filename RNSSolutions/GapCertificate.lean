@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Geoffrey Fischer
 -/
 import RNSNetwork.Nodes.GapCertificate.Conclusions
+import RNSSolutions.Shared.WheelFacts
 import Mathlib.Tactic.NormNum.Prime    -- `norm_num` deciding small numbers prime or not
 import Mathlib.Tactic.IntervalCases    -- the fourteen cases below 14
 
@@ -223,7 +224,7 @@ theorem survivor_gaps_even_holds : survivor_gaps_even := by
   have h2 : 2 ∣ primorial_modulus limit := by
     unfold primorial_modulus
     exact Finset.dvd_prod_of_mem id
-      (Finset.mem_filter.mpr ⟨Finset.mem_range.mpr (by omega), Nat.prime_two⟩)
+      (WheelFacts.mem_active_primes.mpr ⟨by omega, Nat.prime_two⟩)
   -- So every survivor is odd (otherwise 2 would divide its common factor with the cycle).
   have hodd : ∀ y : Nat, Nat.gcd y (primorial_modulus limit) = 1 → ¬ 2 ∣ y := by
     intro y hy h2y

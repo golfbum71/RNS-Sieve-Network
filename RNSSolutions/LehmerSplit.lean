@@ -7,6 +7,7 @@ import Mathlib.Tactic.Ring
 import RNSNetwork.Nodes.UniformSubdivision.Conclusions
 import RNSNetwork.Nodes.BuchstabIdentity.Conclusions
 import RNSNetwork.Nodes.LehmerSplit.Conclusions
+import RNSSolutions.Shared.SurvivorFacts
 
 /-!
 # Proofs for LehmerSplit
@@ -20,60 +21,6 @@ BuchstabIdentity's `legendre_phi_recurrence`), taken as named hypotheses;
 namespace RNS.LehmerSplit
 
 open RNS.UniformSubdivision
-
-/-- **Routine.**
-
-The arithmetic behind the split. If the rotating prime is `k * t + 1` and
-`M` is `k` times a quotient `m` plus a remainder below `k`, then `M` times the
-prime, divided by `k`, rounds down to `M * t + m`, and that, divided by the
-prime, rounds down to `m`. -/
-private theorem lehmer_floor (M k t m b : Nat) (hab : k * m + b = M) (hb : b < k) :
-    M * (k * t + 1) / k = M * t + m ∧ (M * t + m) / (k * t + 1) = m := by
-  -- Write M as k × m + b.
-  subst hab
-  -- b × t is at most k × t.
-  have hbt : b * t ≤ k * t := Nat.mul_le_mul (Nat.le_of_lt hb) (Nat.le_refl t)
-  -- Expand M × (k t + 1).
-  have e2 : (k * m + b) * (k * t + 1) = k * (k * (m * t)) + k * (b * t) + k * m + b := by ring
-  -- Expand M × t + m.
-  have e5 : (k * m + b) * t + m = k * (m * t) + b * t + m := by ring
-  -- Two divisions to check.
-  constructor
-  -- First: M(kt + 1)/k is M t + m, by checking it is between the two neighbouring multiples of k.
-  · apply Nat.div_eq_of_lt_le
-    · have e1 : ((k * m + b) * t + m) * k = k * (k * (m * t)) + k * (b * t) + k * m := by ring
-      rw [e1, e2]
-      omega
-    · have e3 : ((k * m + b) * t + m + 1) * k = k * (k * (m * t)) + k * (b * t) + k * m + k := by
-        ring
-      rw [e2, e3]
-      omega
-  -- Second: (M t + m)/(kt + 1) is m, by the same kind of check.
-  · apply Nat.div_eq_of_lt_le
-    · have e4 : m * (k * t + 1) = k * (m * t) + m := by ring
-      rw [e4, e5]
-      omega
-    · have e6 : (m + 1) * (k * t + 1) = k * (m * t) + m + k * t + 1 := by ring
-      rw [e5, e6]
-      omega
-
-/-- **Routine.**
-
-A prime leaving remainder 1 on division by `k` forces `k` to be positive
-and the prime to be `k * t + 1` for some `t`. -/
-private theorem prime_eq_mul_add_one (p k : Nat) (hp : p.Prime) (hpk : p % k = 1) :
-    0 < k ∧ ∃ t, k * t + 1 = p := by
-  -- Two things to show.
-  refine ⟨?_, p / k, ?_⟩
-  -- k is positive: if k were 0 the remainder would be p itself, not 1.
-  · rcases Nat.eq_zero_or_pos k with h | h
-    · rw [h, Nat.mod_zero] at hpk
-      have := hp.one_lt
-      omega
-    · exact h
-  -- And p = k × (p / k) + 1, since p leaves remainder 1.
-  · have := Nat.div_add_mod p k
-    omega
 
 /-- **Routine.**
 
@@ -98,21 +45,6 @@ private theorem column_survivors_upto_zero (W : Finset Nat) (r : Nat) :
   simp only [Finset.mem_filter, Finset.mem_Icc] at hk
   omega
 
-/-- **Routine.** For a prime `p` leaving remainder 1 on division by `k`, write `p = k t + 1`. The end
-of the `a`-th of `k` equal pieces of the cycle `M p` is `a t` old cycles plus the overhang `a M / k`,
-and dividing that end by `p` gives the overhang back. -/
-private theorem piece_end (p k a M : ℕ) (hp : p.Prime) (hpk : p % k = 1) :
-    ∃ t, 0 < k ∧ k * t + 1 = p ∧ a * (M * p) / k = a * t * M + a * M / k ∧
-      (a * t * M + a * M / k) / p = a * M / k := by
-  obtain ⟨hk, t, hpt⟩ := prime_eq_mul_add_one p k hp hpk
-  obtain ⟨hE, hEp⟩ := lehmer_floor (a * M) k t (a * M / k) (a * M % k) (Nat.div_add_mod _ _)
-    (Nat.mod_lt _ hk)
-  rw [hpt] at hE hEp
-  refine ⟨t, hk, hpt, ?_, ?_⟩
-  · rw [← Nat.mul_assoc, hE, Nat.mul_right_comm]
-  · rw [Nat.mul_right_comm] at hEp
-    exact hEp
-
 /-- **Lehmer's even split**, as a step from `frozen_wheels_repeat` and BuchstabIdentity's
 `legendre_phi_recurrence` (Meissel's identity). -/
 theorem lehmer_even_split_step (h_rep : frozen_wheels_repeat)
@@ -120,7 +52,7 @@ theorem lehmer_even_split_step (h_rep : frozen_wheels_repeat)
   -- Take the wheels, the extra wheel p (remainder 1 on division by k) and the piece number a.
   intro W p k a hp hW hpW hpk
   -- Write p = k t + 1; the end of the a-th piece is a t old cycles plus the overhang a M / k.
-  obtain ⟨t, -, hpt, hend, hEp'⟩ := piece_end p k a (W.prod id) hp hpk
+  obtain ⟨t, -, hpt, hend, hEp'⟩ := RNS.SurvivorFacts.piece_end p k a (W.prod id) hp.one_lt hpk
   -- Meissel's identity, as a subtraction.
   have h_rem : ∀ N, (survivors_upto (insert p W) N).card
       = (survivors_upto W N).card - (survivors_upto W (N / p)).card := fun N => by
@@ -160,7 +92,7 @@ theorem lehmer_even_split_column_step (h_rep : column_frozen_repeat)
   -- Take the wheels, the extra wheel p, the piece number a and the column r.
   intro W p k a r hp hW hpW h2 h3 hpk hp6
   -- Write p = k t + 1; the end of the a-th piece is a t old cycles plus the overhang a M / k.
-  obtain ⟨t, -, hpt, hend, hEp'⟩ := piece_end p k a (W.prod id) hp hpk
+  obtain ⟨t, -, hpt, hend, hEp'⟩ := RNS.SurvivorFacts.piece_end p k a (W.prod id) hp.one_lt hpk
   -- A wheel on the 6n+1 side keeps every column in place.
   have hr : ∀ j, p * j % 6 = r ↔ j % 6 = r := by
     intro j

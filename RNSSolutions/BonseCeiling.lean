@@ -43,7 +43,7 @@ private theorem cycle_step {q p : Nat} (hq : q.Prime) (hqp : q < p) :
     q * primorial_modulus q ≤ primorial_modulus p := by
   -- `q` is not a wheel below itself.
   have hnot : q ∉ active_primes q := fun h =>
-    (lt_irrefl q) (Finset.mem_range.mp (Finset.mem_filter.mp h).1)
+    (lt_irrefl q) (WheelFacts.mem_active_primes.mp h).1
   -- `q` together with the wheels below it are all wheels below `p`.
   have hsub : insert q (active_primes q) ⊆ active_primes p := by
     intro x hx
