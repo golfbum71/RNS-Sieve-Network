@@ -75,6 +75,7 @@ How this node was found and built, including changes of approach that the final 
 - 2026-11-08: Scoped from Ford's notes, Section 1.11.1
 - 2026-12-26: BrunSharp: draft. As proved, differs from the plan: rests on BrunAnalytic's twin product bound and MertensSecond instead of ShareAsymptotics; the stopping point is about 8 log log N rather than 4 log(1/V(z)), which is the same size.
 - 2026-12-26: BrunSharp built clean on the first GitHub build (standard axioms); constant 515.
+- 2026-12-29: Pre-review pass: the wrapper cube_div_six_le_exp removed; Mathlib's Real.pow_div_factorial_le_exp used at its one use
 
 ## Files
 

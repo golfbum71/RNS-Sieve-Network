@@ -49,15 +49,6 @@ namespace RNS.BrunSharp
 open RNS.BrunPureSieve RNS.BrunTwinCount RNS.BrunTruncation RNS.BrunTwinBound
 open RNS.BrunAnalytic RNS.MertensSecond RNS.BrunSieveFacts
 
-/-! ### Small facts -/
-
-/-- **Routine.** λ³/6 ≤ e^λ for λ ≥ 0. -/
-theorem cube_div_six_le_exp (x : ℝ) (hx : 0 ≤ x) : x ^ 3 / 6 ≤ Real.exp x := by
-  have h := Real.pow_div_factorial_le_exp x hx 3
-  have h6 : ((Nat.factorial 3 : ℕ) : ℝ) = 6 := by norm_num [Nat.factorial]
-  rw [h6] at h
-  exact h
-
 /-! ### The count -/
 
 -- Long proof with logarithms and exponentials; the default heartbeat limit runs out.
@@ -82,7 +73,12 @@ theorem sharp_core (B : ℝ) (hB0 : 0 ≤ B)
   have hell0 : 0 < ell := by rw [← hell]; exact Real.exp_pos _
   have hlamne : lam ≠ 0 := hlam0.ne'
   have hellne : ell ≠ 0 := hell0.ne'
-  have hcube : lam ^ 3 / 6 ≤ ell := by rw [← hell]; exact cube_div_six_le_exp lam hlam0.le
+  -- λ³/3! ≤ e^λ (Mathlib's `Real.pow_div_factorial_le_exp`), and 3! = 6.
+  have hcube : lam ^ 3 / 6 ≤ ell := by
+    rw [← hell]
+    have h := Real.pow_div_factorial_le_exp lam hlam0.le 3
+    norm_num [Nat.factorial] at h
+    exact h
   -- ℓ ≥ 80 λ (since λ² ≥ 484).
   have hl22 : 22 ≤ lam := by linarith
   have hlamsq : 484 ≤ lam ^ 2 := by nlinarith [hl22]
