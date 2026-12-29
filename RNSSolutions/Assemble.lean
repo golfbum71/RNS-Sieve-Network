@@ -23,7 +23,9 @@ import RNSSolutions.GapConjectures
 import RNSSolutions.SophieGermainWheel
 import RNSSolutions.GapTracks
 import RNSSolutions.UniformSubdivision
+import RNSSolutions.BuchstabIdentity
 import RNSSolutions.LehmerSplit
+import RNSSolutions.Sawtooth
 import RNSSolutions.SurvivorSymmetry
 import RNSSolutions.SpreadBounds
 import RNSSolutions.TwinShare
@@ -78,6 +80,7 @@ import RNSSolutions.TerrasStoppingTime
 import RNSSolutions.SmallCycles
 import RNSSolutions.CollatzLaws
 import RNSSolutions.BrocardPhases
+import RNSSolutions.LargestGap
 import RNSSolutions.TwinSquareWindow
 import RNSSolutions.BrunSharp
 import RNSSolutions.ErdosSmallGaps
@@ -907,6 +910,13 @@ theorem RNS.GoldbachStacks.distance_rule_holds : RNS.GoldbachStacks.distance_rul
 #print axioms RNS.GoldbachStacks.rail_rule_holds
 #print axioms RNS.GoldbachStacks.distance_rule_holds
 
+/-- `UniformSubdivision`, `BuchstabIdentity` → `LargestGap`: adding one wheel at most doubles the
+largest gap, minus one over the new prime. -/
+theorem RNS.LargestGap.largest_gap_add_wheel_holds : RNS.LargestGap.largest_gap_add_wheel :=
+  RNS.LargestGap.largest_gap_add_wheel_step RNS.UniformSubdivision.frozen_wheels_repeat_holds
+    RNS.BuchstabIdentity.legendre_phi_recurrence_holds
+
+#print axioms RNS.LargestGap.largest_gap_add_wheel_holds
 
 /-- `SquareRootShield` → `TwinSquareWindow`. -/
 theorem RNS.TwinSquareWindow.open_below_next_square_holds : RNS.TwinSquareWindow.open_below_next_square :=
