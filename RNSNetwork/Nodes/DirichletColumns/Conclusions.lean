@@ -8,8 +8,8 @@ import RNSNetwork.Vocabulary
 /-!
 # DirichletColumns — both columns hold infinitely many primes
 
-Infinitely many entries of each of the two columns 6n-1 and 6n+1 are prime,
-and past any position there is a later prime entry. This is Dirichlet's
+Infinitely many entries of each of the two columns 6n-1 and 6n+1 are prime
+(so past any position there is a later prime entry). This is Dirichlet's
 theorem on primes in arithmetic progressions, which Mathlib proves, applied to
 the two columns.
 
@@ -32,17 +32,5 @@ def col_minus_primes_infinite : Prop :=
 **Infinitely many 6n+1 entries are prime.** -/
 def col_plus_primes_infinite : Prop :=
   {n : ℕ | (col_plus n).Prime}.Infinite
-
-/-- In plain words: However far along the 6n−1 column you go, there is a prime further along.
-
-**Past any position, a later 6n-1 entry is prime.** -/
-def col_minus_primes_unbounded : Prop :=
-  ∀ N : ℕ, ∃ n > N, (col_minus n).Prime
-
-/-- In plain words: However far along the 6n+1 column you go, there is a prime further along.
-
-**Past any position, a later 6n+1 entry is prime.** -/
-def col_plus_primes_unbounded : Prop :=
-  ∀ N : ℕ, ∃ n > N, (col_plus n).Prime
 
 end RNS.DirichletColumns

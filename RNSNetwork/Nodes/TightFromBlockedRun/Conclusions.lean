@@ -10,7 +10,7 @@ import Mathlib.RingTheory.Coprime.Basic
 # TightFromBlockedRun — a run of blocked numbers makes a tight lonely runner
 
 Take the consecutive speeds 1 up to one less than the number of runners. They
-are tight: some time gives every runner exactly one part (one over the number
+are tight: some time gives every runner at least one part (one over the number
 of runners) of a lap of room, and no time gives more (Dirichlet's pigeonhole,
 `consecutive_covered`). Now speed up one of them, the runner of speed `r`, to
 `m` times its speed. If every number from (number of runners − r) up to

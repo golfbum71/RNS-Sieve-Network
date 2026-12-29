@@ -10,8 +10,8 @@ import RNSNetwork.Vocabulary
 
 Every Sophie Germain prime above 3 lies in the 6n-1 column; none ends in the
 digit 7; so above 5 its last digit is 1, 3 or 9. These narrow where to look;
-they say nothing about whether there are infinitely many (that is
-`LinearForms`).
+they say nothing about whether there are infinitely many; `LinearForms` shows
+that Dickson's conjecture (open) would give infinitely many.
 
 Proof: `RNSSolutions/SophieGermainWheel.lean`. The column claim assumes
 `Wheel6.prime_gt_three_is_candidate`; the last-digit claim assumes
