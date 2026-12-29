@@ -45,8 +45,9 @@ theorem sophie_germain_mod_six_step (h_w6 : RNS.Wheel6.prime_gt_three_is_candida
   -- Remainder 5 is what we wanted.
   · exact h5
 
-/-- **Step.** A Sophie Germain prime never ends in 7: then 2p + 1 would end in 5. -/
-private theorem not_ends_in_seven_aux (p : Nat) (hp : sophie_germain p) : p % 10 ≠ 7 := by
+/-- The claim `sophie_germain_not_ends_in_seven`: if p ended in 7, then 2p + 1 would end in 5. -/
+theorem sophie_germain_not_ends_in_seven_holds : sophie_germain_not_ends_in_seven := by
+  intro p hp
   -- Keep the fact that 2p + 1 is prime.
   obtain ⟨_, hq_prime⟩ := hp
   -- Suppose p ends in 7.
@@ -58,11 +59,6 @@ private theorem not_ends_in_seven_aux (p : Nat) (hp : sophie_germain p) : p % 10
   -- A prime multiple of 5 is 5 itself, but 2p + 1 is at least 15. Contradiction.
   rcases hq_prime.eq_one_or_self_of_dvd 5 h5dvd with hc | hc <;> omega
 
-/-- The claim `sophie_germain_not_ends_in_seven`: it is exactly the step above. -/
-theorem sophie_germain_not_ends_in_seven_holds : sophie_germain_not_ends_in_seven := by
-  unfold sophie_germain_not_ends_in_seven
-  exact not_ends_in_seven_aux
-
 /-- **Step:** the last-digit wheel implies a Sophie Germain prime above 5 ends
 in 1, 3 or 9. -/
 theorem sophie_germain_last_digit_step (h_d5 : RNS.WheelOrder.prime_gt_five_digit_ok) :
@@ -70,8 +66,8 @@ theorem sophie_germain_last_digit_step (h_d5 : RNS.WheelOrder.prime_gt_five_digi
   unfold sophie_germain_last_digit
   -- Take a Sophie Germain prime above 5.
   intro p hp hgt
-  -- It does not end in 7 (step above).
-  have hne7 := not_ends_in_seven_aux p hp
+  -- It does not end in 7 (claim above).
+  have hne7 := sophie_germain_not_ends_in_seven_holds p hp
   obtain ⟨hp_prime, _⟩ := hp
   -- By WheelOrder, a prime above 5 ends in 1, 3, 7 or 9.
   have hdigit := h_d5 p hp_prime hgt
