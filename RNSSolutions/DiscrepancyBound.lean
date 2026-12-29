@@ -64,9 +64,8 @@ private theorem count_upto_succ_of_surv (W : Finset ℕ) (b : ℕ)
     (hb : ∀ q ∈ W, ¬ q ∣ b + 1) :
     count_upto W (b + 1) = count_upto W b + 1 := by
   have h : survivors_upto W (b + 1) = insert (b + 1) (survivors_upto W b) := by
-    rw [survivors_upto, ← Finset.insert_Icc_right_eq_Icc_add_one (by omega), Finset.filter_insert,
-      if_pos hb]
-    rfl
+    simp only [survivors_upto]
+    rw [← Finset.insert_Icc_right_eq_Icc_add_one (by omega), Finset.filter_insert, if_pos hb]
   have hnot : b + 1 ∉ survivors_upto W b := by
     intro hk
     simp only [survivors_upto, Finset.mem_filter, Finset.mem_Icc] at hk
@@ -99,6 +98,29 @@ private theorem count_upto_eq_of_gap (W : Finset ℕ) {lo hi : ℕ} (hle : lo �
 private theorem share_nonneg (W : Finset ℕ) : 0 ≤ share W := by
   unfold share
   exact div_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _)
+
+/-- **Routine.** Two upper bounds for `X`, one falling and one rising in `t`, combine to
+`2 D - 1 / p`: the first wins when `t` is at least 1, the second when it is below 1. -/
+private theorem upper_combine {X D t p : ℚ} (hp2 : 2 ≤ p) (ht : 0 ≤ t) (hA : X ≤ 2 * D - t / p)
+    (hB : X ≤ 2 * D - 1 + t * (p - 1) / p) : X ≤ 2 * D - 1 / p := by
+  have hppos : 0 < p := by linarith
+  by_cases hT : 1 ≤ t
+  · have h7 : 0 ≤ (t - 1) / p := div_nonneg (by linarith) hppos.le
+    have h8 : (t - 1) / p = t / p - 1 / p := sub_div _ _ _
+    linarith
+  · have h7 : 0 ≤ (1 - t) * (p - 1) / p := div_nonneg (mul_nonneg (by linarith) (by linarith))
+      hppos.le
+    have h8 : 2 * D - 1 + t * (p - 1) / p = 2 * D - 1 / p - (1 - t) * (p - 1) / p := by
+      field_simp
+      ring
+    linarith
+
+/-- **Routine.** The mirror of `upper_combine`, for lower bounds. -/
+private theorem lower_combine {X D t p : ℚ} (hp2 : 2 ≤ p) (ht : 0 ≤ t)
+    (hA : -2 * D + t / p ≤ X) (hB : -2 * D + 1 - t * (p - 1) / p ≤ X) :
+    -(2 * D - 1 / p) ≤ X := by
+  have h := upper_combine (X := -X) hp2 ht (by linarith) (by linarith)
+  linarith
 
 /-- **Step (upper side).** With `q = n / p` and the old discrepancy bound `D`, the new
 discrepancy at `n` is at most `2 * D - 1 / p`.
@@ -176,19 +198,7 @@ private theorem upper_side (W : Finset ℕ) (p : ℕ) (D : ℚ) (hp : p.Prime)
     rw [idB] at this
     linarith
   -- choose the bound by whether `r` times the share is at least 1
-  by_cases hT : 1 ≤ (r : ℚ) * share W
-  · -- Bound A wins
-    have h7 : 0 ≤ ((r : ℚ) * share W - 1) / p := div_nonneg (by linarith) hppos.le
-    have h8 : ((r : ℚ) * share W - 1) / p = (r : ℚ) * share W / p - 1 / p := sub_div _ _ _
-    linarith
-  · -- Bound B wins
-    have h7 : 0 ≤ (1 - (r : ℚ) * share W) * ((p : ℚ) - 1) / p :=
-      div_nonneg (mul_nonneg (by linarith) (by linarith)) hppos.le
-    have h8 : 2 * D - 1 + (r : ℚ) * share W * ((p : ℚ) - 1) / p
-        = 2 * D - 1 / p - (1 - (r : ℚ) * share W) * ((p : ℚ) - 1) / p := by
-      field_simp
-      ring
-    linarith
+  exact upper_combine hp2 (mul_nonneg (by positivity) hs0) hA hB
 
 /-- **Routine.** A bound `D` that holds at 0 and at 1 is at least one half: 1 survives every wheel,
 so the count jumps by 1 between them while the share moves by one share in between, so the
@@ -225,7 +235,7 @@ private theorem lower_side_pos (W : Finset ℕ) (p : ℕ) (D : ℚ) (hp : p.Prim
   -- 1 survives every wheel
   have one_surv : ∀ w ∈ W, ¬ w ∣ 0 + 1 := by
     intro w hw h
-    exact (hW w hw).one_lt.ne' (Nat.dvd_one.mp h)
+    exact (hW w hw).not_dvd_one h
   -- the last old survivor `a` at or below `q`, with no survivor strictly between
   obtain ⟨a, ⟨ha1, ha2⟩, ha_le, hamax⟩ : ∃ a, (1 ≤ a ∧ ∀ w ∈ W, ¬ w ∣ a) ∧ a ≤ q ∧
       ∀ k, a < k → k ≤ q → ¬ (1 ≤ k ∧ ∀ w ∈ W, ¬ w ∣ k) :=
@@ -305,19 +315,7 @@ private theorem lower_side_pos (W : Finset ℕ) (p : ℕ) (D : ℚ) (hp : p.Prim
     rw [idB] at this
     linarith
   -- choose the bound by whether `r` times the share is at least 1
-  by_cases hT : 1 ≤ (r : ℚ) * share W
-  · -- Bound A wins
-    have h7 : 0 ≤ ((r : ℚ) * share W - 1) / p := div_nonneg (by linarith) hppos.le
-    have h8 : ((r : ℚ) * share W - 1) / p = (r : ℚ) * share W / p - 1 / p := sub_div _ _ _
-    linarith
-  · -- Bound B wins
-    have h7 : 0 ≤ (1 - (r : ℚ) * share W) * ((p : ℚ) - 1) / p :=
-      div_nonneg (mul_nonneg (by linarith) (by linarith)) hppos.le
-    have h8 : -2 * D + 1 - (r : ℚ) * share W * ((p : ℚ) - 1) / p
-        = -(2 * D - 1 / p) + (1 - (r : ℚ) * share W) * ((p : ℚ) - 1) / p := by
-      field_simp
-      ring
-    linarith
+  exact lower_combine hp2 (mul_nonneg (by positivity) hs0) hA hB
 
 /-- **Step (lower side).** With `q = n / p` and the old discrepancy bound `D`, the new
 discrepancy just before `n + 1` is at least `-(2 * D - 1 / p)`.
@@ -336,12 +334,7 @@ private theorem lower_side (W : Finset ℕ) (p : ℕ) (D : ℚ) (hp : p.Prime)
   classical
   have hppos : (0 : ℚ) < p := by exact_mod_cast hp.pos
   have hp2 : (2 : ℚ) ≤ p := by exact_mod_cast hp.two_le
-  have hpp : 0 < p := hp.pos
   have hs0 := share_nonneg W
-  -- 1 survives every wheel
-  have one_surv : ∀ w ∈ W, ¬ w ∣ 0 + 1 := by
-    intro w hw h
-    exact (hW w hw).one_lt.ne' (Nat.dvd_one.mp h)
   -- the bound `D` is at least one half
   have hhalf : 1 ≤ 2 * D := two_D_ge_one W D hW hD
   have hpinv : 1 / (p : ℚ) ≤ 1 / 2 := one_div_le_one_div_of_le (by norm_num) hp2
@@ -421,12 +414,9 @@ theorem discrepancy_bound_insert_step
   -- above any point there is an old survivor (one more than a multiple of the cycle)
   have hex : ∀ q : ℕ, ∃ b, q + 1 ≤ b ∧ ∀ w ∈ W, ¬ w ∣ b := by
     intro q
-    refine ⟨W.prod id * (q + 1) + 1, Nat.le_succ_of_le (Nat.le_mul_of_pos_left _ hPpos), ?_⟩
-    intro w hw hdvd
-    have hwP : w ∣ W.prod id * (q + 1) :=
-      dvd_mul_of_dvd_left (Finset.dvd_prod_of_mem id hw) (q + 1)
-    have h1 : w ∣ 1 := (Nat.dvd_add_right hwP).mp hdvd
-    exact (hW w hw).one_lt.ne' (Nat.dvd_one.mp h1)
+    refine ⟨1 + (q + 1) * W.prod id, by nlinarith, ?_⟩
+    exact (RNS.SurvivorFacts.survives_add_mul_prod W 1 (q + 1)).mpr
+      (fun w hw => (hW w hw).not_dvd_one)
   -- now check the bound at every whole number `n`
   unfold discrepancy_bound
   intro n

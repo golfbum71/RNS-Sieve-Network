@@ -76,7 +76,7 @@ theorem add_wheel_stretch_step (h : progression_holds_survivor) : add_wheel_stre
     by_cases h0 : r ∣ x
     · refine ⟨1, le_rfl, fun h1 => ?_⟩
       have h01 : r ∣ 1 := (Nat.dvd_add_iff_right h0).mpr h1
-      exact hr.one_lt.ne' (Nat.dvd_one.mp h01)
+      exact hr.not_dvd_one h01
     -- otherwise x itself works.
     · exact ⟨0, Nat.zero_le _, by simpa using h0⟩
   -- No old wheel divides the new prime `r` (they are different primes).

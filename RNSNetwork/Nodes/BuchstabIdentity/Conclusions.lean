@@ -23,9 +23,9 @@ wheel, the positions it is the first new wheel to block. Those are the
 multiples of that wheel which no old wheel and no smaller new wheel blocks,
 counted as survivors up to the bound divided by that wheel.
 
-The product form is the same bookkeeping for shares: the share escaping every
-new wheel is one minus, over each new wheel, its share times the share
-escaping the smaller new wheels.
+The same bookkeeping for shares (the share escaping every new wheel is one
+minus, over each new wheel, its share times the share escaping the smaller new
+wheels) is Mathlib's `Finset.prod_one_sub_ordered`, used directly.
 
 Proof: `RNSSolutions/BuchstabIdentity.lean`. Rests on no other node.
 Metadata: `formalization.yaml`.
@@ -57,18 +57,6 @@ def buchstab_identity : Prop :=
     ((survivors_upto (W ∪ E) N).card : ℤ) =
       ((survivors_upto W N).card : ℤ) -
         ∑ q ∈ E, ((survivors_upto (W ∪ E.filter (fun r => r < q)) (N / q)).card : ℤ)
-
-/-- In plain words: The product of (1 − each share) equals 1 minus the sum, over each share, of that
-share times the product of (1 − share) for all the smaller ones.
-
-**The product form.** For any shares `x` of the wheels in `E`, the
-product of one minus each share is one minus, over each wheel `q`, its share
-times the product of one minus the shares of the wheels smaller than `q`. Stated
-for any ordered labels and shares in any commutative ring (Mathlib's
-`Finset.prod_one_sub_ordered`); the wheels and real shares are one case. -/
-def buchstab_product_identity : Prop :=
-  ∀ (ι R : Type) [LinearOrder ι] [CommRing R] (E : Finset ι) (x : ι → R),
-    ∏ q ∈ E, (1 - x q) = 1 - ∑ q ∈ E, x q * ∏ r ∈ E.filter (fun r => r < q), (1 - x r)
 
 /-! ## Weights, a fixed factor, and the iterated form
 

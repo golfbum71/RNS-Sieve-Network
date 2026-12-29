@@ -22,11 +22,9 @@ prime wheel `p` at most doubles the bound, minus one over the new prime. If the
 old wheels' discrepancy never exceeds `D`, the new wheels' discrepancy never exceeds
 `2 * D - 1 / p`.
 
-The proof uses Meissel's identity (`BuchstabIdentity.legendre_phi_recurrence`): the
-new discrepancy at a point is the old discrepancy there minus the old
-discrepancy at the point divided by `p`. Going the other way from the point (to the first survivor above the
-point divided by `p`, or the last one below it) gives two bounds, and one of
-them always reaches `2 * D - 1 / p`.
+By Meissel's identity, the new discrepancy at a point is the old discrepancy
+there minus the old discrepancy at the point divided by `p`; the proof file
+turns this into the bound.
 
 Proof: `RNSSolutions/DiscrepancyBound.lean`. Metadata: `formalization.yaml`.
 -/
