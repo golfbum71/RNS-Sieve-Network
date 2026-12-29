@@ -145,9 +145,9 @@ conclusions:
   summary: If every sped-up speed r has the numbers from (number of runners minus r) to (its multiplier
     times that) minus one blocked by its wheels, the speeds are distinct, lonely at one over the number
     of runners and never strictly lonely (Goddyn and Wong, Theorem 3.1).
-  plain: "Give every speed a multiplier of at least 1. If every sped-up speed r has its own blocked run (from n − r to its multiplier times n − r, minus one), then speeding up all of them at once still gives a tight set."
+  plain: "Give every speed from 1 to n − 1 a multiplier of at least 1. If every sped-up speed r has its own blocked run (from n − r to its multiplier times n − r, minus one), then speeding up all of them at once still gives a tight set."
   math: |
-    Let $n \ge 2$ and choose a multiplier $m_j \ge 1$ for each $j$. If $\mathrm{BR}(r, m_r)$ holds for every $1 \le r \le n-1$ with $m_r \ge 2$, then the set $\{\,m_j\, j : 1 \le j \le n-1\,\}$
+    Let $n \ge 2$ and choose a multiplier $m_j \ge 1$ for each $1 \le j \le n-1$. If $\mathrm{BR}(r, m_r)$ holds for every $1 \le r \le n-1$ with $m_r \ge 2$, then the set $\{\,m_j\, j : 1 \le j \le n-1\,\}$
 
     $$\begin{aligned} & \text{has } n - 1 \text{ members,} \\ & \text{has the lonely time } t = \tfrac1n, \\ & \text{and is never strictly lonely} \end{aligned}$$
   imports:
@@ -199,3 +199,5 @@ history:
     note: "single_acceleration_tight downgraded from a claim to a corollary in the proof file: it is several_acceleration_tight with all other multipliers 1, and its separate proof repeated the general one (outside review; the old proof is in RNSSolutions/TightFromBlockedRun.lean up to commit f3e65c1)"
   - date: "2026-12-29"
     note: "consecutive_covered now follows from Mathlib's Dirichlet approximation theorem (outside review); the earlier proof by sorting the runners into boxes by hand is in RNSSolutions/TightFromBlockedRun.lean up to commit 7274a84"
+  - date: "2026-12-29"
+    note: "Outside review: several_acceleration_tight asks for multipliers of at least 1 only on the speeds 1 to n − 1, the only ones it uses; long proof steps split into named lemmas"

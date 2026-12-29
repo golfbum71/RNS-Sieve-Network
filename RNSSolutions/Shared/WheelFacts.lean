@@ -7,12 +7,15 @@ import Mathlib.NumberTheory.PrimeCounting   -- `Nat.primesLE`
 import Mathlib.Data.Nat.ModEq              -- `Nat.ModEq.cancel_right_of_coprime`
 import Mathlib.Tactic.Ring
 import RNSNetwork.Vocabulary
+import RNSNetwork.Nodes.Wheel6.Conclusions
 
 /-!
 # Routine facts about the wheels, shared by several proofs
 
 Small facts read straight off the shared definitions, kept once.
 
+* `mod_six_cases`: given the claim `Wheel6.prime_gt_three_is_candidate`, a prime above 3
+  leaves remainder 1 or 5 on division by 6.
 * `mem_active_primes`: the active wheels are the primes below the limit.
 * `prime_of_mem_active_primes`: every active wheel is a prime.
 * `primorial_modulus_pos`: the combined cycle is positive.
@@ -30,6 +33,14 @@ Small facts read straight off the shared definitions, kept once.
 -/
 
 namespace RNS.WheelFacts
+
+/-- **Routine.** Given the claim `Wheel6.prime_gt_three_is_candidate`, a prime above 3 leaves
+remainder 1 or 5 on division by 6. -/
+theorem mod_six_cases (h_w6 : RNS.Wheel6.prime_gt_three_is_candidate) {p : Nat} (hp : p.Prime)
+    (h3 : 3 < p) : p % 6 = 1 ∨ p % 6 = 5 := by
+  have h := h_w6 p hp h3
+  unfold is_candidate at h
+  simpa only [Bool.or_eq_true, beq_iff_eq] using h
 
 /-- **Routine.** The active wheels are the primes below the limit. -/
 theorem mem_active_primes {limit q : Nat} : q ∈ active_primes limit ↔ q < limit ∧ q.Prime := by

@@ -401,6 +401,70 @@ private theorem coprime_speed {n r m q : ℤ} (hr2 : 2 ≤ r)
     rw [h] at hcop
     rcases Int.isUnit_iff.mp (isCoprime_self.mp hcop) with h2 | h2 <;> omega
 
+/-- **Step.** At stage `t`, with the runner `r = t + 1` sped up: for each prime `p` dividing `r`, the
+speed `r / p` is still present, unchanged. It is not sped up, since a sped-up speed is above half
+the field (`accelerated_large`) and `r / p` is at most half of `r`. -/
+private theorem stage_mem_div_prime {n : ℕ} {mult : ℤ → ℤ} (t : ℕ) {r : ℤ} (hr1 : 1 ≤ r)
+    (hrn : r ≤ (n : ℤ) - 1)
+    (hcases : ∀ j, 1 ≤ j → j ≤ (n : ℤ) - 1 → mult j = 1 ∨ 2 ≤ mult j)
+    (hlarge : ∀ r, 1 ≤ r → r ≤ (n : ℤ) - 1 → 2 ≤ mult r →
+      (n : ℤ) + 1 ≤ 2 * r ∧ mult r * ((n : ℤ) - r) ≤ (n : ℤ) - 1) :
+    ∀ p : ℕ, p.Prime → (p : ℤ) ∣ r → r / p ∈ insert (mult r * r)
+      (((Finset.Icc (1 : ℤ) ((n : ℤ) - 1)).image (stage_value mult t)).erase r) := by
+  intro p hp hpr
+  obtain ⟨hw1, hw2⟩ := div_prime_speed hr1 hp hpr
+  obtain ⟨w, hw⟩ : ∃ w : ℤ, w = r / (p : ℤ) := ⟨_, rfl⟩
+  rw [← hw] at hw1 hw2 ⊢
+  have hwm : mult w = 1 := by
+    rcases hcases w hw1 (by linarith) with h | h
+    · exact h
+    · exfalso
+      have := (hlarge w hw1 (by linarith) h).1
+      linarith
+  apply Finset.mem_insert_of_mem
+  refine Finset.mem_erase.mpr ⟨by linarith, Finset.mem_image.mpr
+    ⟨w, Finset.mem_Icc.mpr ⟨hw1, by linarith⟩, ?_⟩⟩
+  unfold stage_value
+  split_ifs
+  · rw [hwm, one_mul]
+  · rfl
+
+/-- **Step.** At stage `t`, with the runner `r = t + 1` sped up from its blocked run: every remainder
+`q` coprime to `r` is met by a speed from `mult r * (n - r)` to `n - 1` that is still present,
+unchanged (`coprime_speed`). It is not sped up, since two even speeds are not coprime
+(`accelerated_even`). -/
+private theorem stage_coprime_speed {n : ℕ} {mult : ℤ → ℤ} (t : ℕ) {r : ℤ} (hr1 : 1 ≤ r)
+    (hrn : r ≤ (n : ℤ) - 1) (h2 : 2 ≤ mult r)
+    (hrunr : blocked_run r ((n : ℤ) - r) (mult r * ((n : ℤ) - r) - 1))
+    (hcases : ∀ j, 1 ≤ j → j ≤ (n : ℤ) - 1 → mult j = 1 ∨ 2 ≤ mult j)
+    (heven : ∀ r, 1 ≤ r → r ≤ (n : ℤ) - 1 → 2 ≤ mult r → 2 ∣ r) :
+    ∀ q : ℤ, IsCoprime q r → ∃ b ∈ insert (mult r * r)
+      (((Finset.Icc (1 : ℤ) ((n : ℤ) - 1)).image (stage_value mult t)).erase r),
+      mult r * ((n : ℤ) - r) ≤ b ∧ b ≤ (n : ℤ) + r ∧ r ∣ b - q := by
+  intro q hq
+  obtain ⟨r2, hr2⟩ := heven r hr1 hrn h2
+  obtain ⟨b, hbbig, hbn, hbr, hbq, hcop⟩ := coprime_speed (by omega) hrunr hq
+  -- The run starts at n − r, which is at least 1, so b is at least 1,
+  have hb1 : 1 ≤ b := by
+    nlinarith [mul_nonneg (show (0 : ℤ) ≤ mult r - 2 by linarith)
+      (show (0 : ℤ) ≤ (n : ℤ) - r - 1 by linarith)]
+  -- and not sped up at stage t (two even speeds are not coprime).
+  have hgb : stage_value mult t b = b := by
+    unfold stage_value
+    split_ifs with hbt
+    · rcases hcases b hb1 hbn with hmb | hmb
+      · rw [hmb, one_mul]
+      · exfalso
+        obtain ⟨b2, hb2⟩ := heven b hb1 hbn hmb
+        obtain ⟨s, t', hst⟩ := hcop
+        have h2one : (2 : ℤ) ∣ 1 := by
+          rw [← hst, hb2, hr2]
+          exact ⟨s * b2 + t' * r2, by ring⟩
+        omega
+    · rfl
+  refine ⟨b, Finset.mem_insert_of_mem (Finset.mem_erase.mpr ⟨hbr, Finset.mem_image.mpr
+    ⟨b, Finset.mem_Icc.mpr ⟨hb1, hbn⟩, hgb⟩⟩), hbbig, by linarith, hbq⟩
+
 /-- **Step.** Speeding the runners up one at a time: at every stage `t` (the runners up to `t`
 sped up), the speeds are never strictly lonely. Stage 0 is the consecutive speeds; each later
 stage is one `one_step_replacement`, whose two conditions hold because a sped-up runner is above
@@ -408,7 +472,7 @@ half the field and even (`accelerated_large`, `accelerated_even`). -/
 private theorem stages_never_strictly_lonely (n : ℕ) (mult : ℤ → ℤ) (hn : 2 ≤ n)
     (hrun : ∀ r, 1 ≤ r → r ≤ (n : ℤ) - 1 → 2 ≤ mult r →
       blocked_run r ((n : ℤ) - r) (mult r * ((n : ℤ) - r) - 1))
-    (hcases : ∀ j, mult j = 1 ∨ 2 ≤ mult j)
+    (hcases : ∀ j, 1 ≤ j → j ≤ (n : ℤ) - 1 → mult j = 1 ∨ 2 ≤ mult j)
     (hlarge : ∀ r, 1 ≤ r → r ≤ (n : ℤ) - 1 → 2 ≤ mult r →
       (n : ℤ) + 1 ≤ 2 * r ∧ mult r * ((n : ℤ) - r) ≤ (n : ℤ) - 1)
     (heven : ∀ r, 1 ≤ r → r ≤ (n : ℤ) - 1 → 2 ≤ mult r → 2 ∣ r) :
@@ -440,7 +504,7 @@ private theorem stages_never_strictly_lonely (n : ℕ) (mult : ℤ → ℤ) (hn 
       fun j hj => stage_value_of_ne hr hj
     have hgr : stage_value mult t r = r := stage_value_before hr
     have hgr' : stage_value mult (t + 1) r = mult r * r := stage_value_after hr
-    rcases hcases r with h1 | h2
+    rcases hcases r hr1 hrn with h1 | h2
     · -- runner r is not sped up: nothing changes
       apply never_strictly_lonely_mono n _ ih'
       intro y hy
@@ -452,61 +516,85 @@ private theorem stages_never_strictly_lonely (n : ℕ) (mult : ℤ → ℤ) (hn 
     · -- runner r is sped up: one replacement
       have hstep := one_step_replacement_holds n
         ((Finset.Icc (1 : ℤ) ((n : ℤ) - 1)).image (stage_value mult t)) r (mult r) hn hr1
-        (by linarith) h2 ih' ?c1 ?c2
-      · apply never_strictly_lonely_mono n _ hstep
-        intro y hy
-        rcases Finset.mem_insert.mp hy with h | h
-        · rw [h]
-          exact Finset.mem_image.mpr ⟨r, hrI, hgr'⟩
-        · obtain ⟨hyr, hyX⟩ := Finset.mem_erase.mp h
-          obtain ⟨j, hj, rfl⟩ := Finset.mem_image.mp hyX
-          have hjr : j ≠ r := by
-            rintro rfl
-            exact hyr hgr
-          exact Finset.mem_image.mpr ⟨j, hj, hgj j hjr⟩
-      · -- the runner r / p is an unchanged speed
-        intro p hp hpr
-        obtain ⟨hw1, hw2⟩ := div_prime_speed hr1 hp hpr
-        obtain ⟨w, hw⟩ : ∃ w : ℤ, w = r / (p : ℤ) := ⟨_, rfl⟩
-        rw [← hw] at hw1 hw2 ⊢
-        have hwm : mult w = 1 := by
-          rcases hcases w with h | h
-          · exact h
-          · exfalso
-            have := (hlarge w hw1 (by linarith) h).1
-            linarith
-        apply Finset.mem_insert_of_mem
-        refine Finset.mem_erase.mpr ⟨by linarith, Finset.mem_image.mpr
-          ⟨w, Finset.mem_Icc.mpr ⟨hw1, by linarith⟩, ?_⟩⟩
-        unfold stage_value
-        split_ifs
-        · rw [hwm, one_mul]
-        · rfl
-      · -- each coprime remainder has an unchanged speed from n - r to n - 1
-        intro q hq
-        obtain ⟨r2, hr2⟩ := heven r hr1 hrn h2
-        obtain ⟨b, hbbig, hbn, hbr, hbq, hcop⟩ :=
-          coprime_speed (by omega) (hrun r hr1 hrn h2) hq
-        -- The run starts at n − r, which is at least 1, so b is at least 1,
-        have hb1 : 1 ≤ b := by
-          nlinarith [mul_nonneg (show (0 : ℤ) ≤ mult r - 2 by linarith)
-            (show (0 : ℤ) ≤ (n : ℤ) - r - 1 by linarith)]
-        -- and not sped up at stage t (two even speeds are not coprime).
-        have hgb : stage_value mult t b = b := by
-          unfold stage_value
-          split_ifs with hbt
-          · rcases hcases b with hmb | hmb
-            · rw [hmb, one_mul]
-            · exfalso
-              obtain ⟨b2, hb2⟩ := heven b hb1 hbn hmb
-              obtain ⟨s, t', hst⟩ := hcop
-              have h2one : (2 : ℤ) ∣ 1 := by
-                rw [← hst, hb2, hr2]
-                exact ⟨s * b2 + t' * r2, by ring⟩
-              omega
-          · rfl
-        refine ⟨b, Finset.mem_insert_of_mem (Finset.mem_erase.mpr ⟨hbr, Finset.mem_image.mpr
-          ⟨b, Finset.mem_Icc.mpr ⟨hb1, hbn⟩, hgb⟩⟩), hbbig, by linarith, hbq⟩
+        (by linarith) h2 ih' (stage_mem_div_prime t hr1 hrn hcases hlarge)
+        (stage_coprime_speed t hr1 hrn h2 (hrun r hr1 hrn h2) hcases heven)
+      apply never_strictly_lonely_mono n _ hstep
+      intro y hy
+      rcases Finset.mem_insert.mp hy with h | h
+      · rw [h]
+        exact Finset.mem_image.mpr ⟨r, hrI, hgr'⟩
+      · obtain ⟨hyr, hyX⟩ := Finset.mem_erase.mp h
+        obtain ⟨j, hj, rfl⟩ := Finset.mem_image.mp hyX
+        have hjr : j ≠ r := by
+          rintro rfl
+          exact hyr hgr
+        exact Finset.mem_image.mpr ⟨j, hj, hgj j hjr⟩
+
+/-- **Step.** The new speeds are all different: two speeds not sped up are different; a sped-up
+speed is above `n` and the others below; and two sped-up speeds with equal values have equal
+multipliers, since their difference times `n` is small. -/
+private theorem multi_accelerated_injOn {n : ℕ} {mult : ℤ → ℤ}
+    (hcases : ∀ j, 1 ≤ j → j ≤ (n : ℤ) - 1 → mult j = 1 ∨ 2 ≤ mult j)
+    (hbig : ∀ j, 1 ≤ j → j ≤ (n : ℤ) - 1 → 2 ≤ mult j →
+      (n : ℤ) + 1 ≤ mult j * j ∧ 0 < mult j * ((n : ℤ) - j) ∧
+        mult j * ((n : ℤ) - j) ≤ (n : ℤ) - 1) :
+    Set.InjOn (fun j => mult j * j) (Finset.Icc (1 : ℤ) ((n : ℤ) - 1) : Set ℤ) := by
+  intro a ha b hb hab
+  rw [Finset.coe_Icc, Set.mem_Icc] at ha hb
+  simp only at hab
+  -- compare two runners a, b by whether each is sped up.
+  rcases hcases a ha.1 ha.2 with ha1 | ha1 <;> rcases hcases b hb.1 hb.2 with hb1 | hb1
+  -- Neither sped up: a = b.
+  · rw [ha1, hb1, one_mul, one_mul] at hab
+    exact hab
+  -- Only one sped up: the sped-up speed is above n, the other below. Contradiction.
+  · rw [ha1, one_mul] at hab
+    have := (hbig b hb.1 hb.2 hb1).1
+    linarith
+  · rw [hb1, one_mul] at hab
+    have := (hbig a ha.1 ha.2 ha1).1
+    linarith
+  -- Both sped up: the multipliers must agree (the difference times n is small),
+  · obtain ⟨_, ha2, ha3⟩ := hbig a ha.1 ha.2 ha1
+    obtain ⟨_, hb2, hb3⟩ := hbig b hb.1 hb.2 hb1
+    have hkey : (mult a - mult b) * (n : ℤ) =
+        mult a * ((n : ℤ) - a) - mult b * ((n : ℤ) - b) := by linear_combination hab
+    have hm : mult a = mult b := by
+      by_contra hne
+      rcases lt_or_gt_of_ne hne with h | h
+      · have h' : (mult a - mult b) * (n : ℤ) ≤ -1 * (n : ℤ) :=
+          mul_le_mul_of_nonneg_right (by linarith) (by linarith)
+        linarith
+      · have h' : 1 * (n : ℤ) ≤ (mult a - mult b) * (n : ℤ) :=
+          mul_le_mul_of_nonneg_right (by linarith) (by linarith)
+        linarith
+    -- and then a = b.
+    rw [hm] at hab
+    exact mul_left_cancel₀ (by omega) hab
+
+/-- **Step.** No new speed is a multiple of `n`: a speed not sped up is from 1 to `n - 1`, and for a
+sped-up speed `j`, `n` would divide `mult j * (n - j)`, which is positive and below `n`. -/
+private theorem multi_accelerated_not_dvd {n : ℕ} {mult : ℤ → ℤ}
+    (hcases : ∀ j, 1 ≤ j → j ≤ (n : ℤ) - 1 → mult j = 1 ∨ 2 ≤ mult j)
+    (hbig : ∀ j, 1 ≤ j → j ≤ (n : ℤ) - 1 → 2 ≤ mult j →
+      (n : ℤ) + 1 ≤ mult j * j ∧ 0 < mult j * ((n : ℤ) - j) ∧
+        mult j * ((n : ℤ) - j) ≤ (n : ℤ) - 1)
+    {v : ℤ} (hv : v ∈ multi_accelerated n mult) : ¬ (n : ℤ) ∣ v := by
+  intro hdiv
+  unfold multi_accelerated at hv
+  obtain ⟨j, hj, rfl⟩ := Finset.mem_image.mp hv
+  rw [Finset.mem_Icc] at hj
+  rcases hcases j hj.1 hj.2 with hj1 | hj1
+  · rw [hj1, one_mul] at hdiv
+    have := Int.le_of_dvd (by linarith) hdiv
+    linarith
+  · obtain ⟨_, hj2, hj3⟩ := hbig j hj.1 hj.2 hj1
+    have h2 : (n : ℤ) ∣ mult j * ((n : ℤ) - j) := by
+      have : mult j * ((n : ℤ) - j) = (n : ℤ) * mult j - mult j * j := by ring
+      rw [this]
+      exact dvd_sub (dvd_mul_right _ _) hdiv
+    have := Int.le_of_dvd hj2 h2
+    linarith
 
 /-- The claim `several_acceleration_tight`, from `FieldSizeTimes`. Roadmap: every sped-up speed is
 above n and even (from `accelerated_large` and `accelerated_even`); the new speeds are all
@@ -523,7 +611,8 @@ theorem several_acceleration_tight_step (hF : RNS.FieldSizeTimes.field_size_far_
   have heven : ∀ r, 1 ≤ r → r ≤ (n : ℤ) - 1 → 2 ≤ mult r → 2 ∣ r :=
     fun r h1 h2 hm => accelerated_even_holds n r (mult r) h1 h2 hm (hrun r h1 h2 hm)
   -- Each multiplier is 1 or at least 2.
-  have hcases : ∀ j, mult j = 1 ∨ 2 ≤ mult j := fun j => by have := hmult j; omega
+  have hcases : ∀ j, 1 ≤ j → j ≤ (n : ℤ) - 1 → mult j = 1 ∨ 2 ≤ mult j :=
+    fun j h1 h2 => by have := hmult j h1 h2; omega
   -- what a sped-up speed looks like
   have hbig : ∀ j, 1 ≤ j → j ≤ (n : ℤ) - 1 → 2 ≤ mult j →
       (n : ℤ) + 1 ≤ mult j * j ∧ 0 < mult j * ((n : ℤ) - j) ∧
@@ -533,41 +622,8 @@ theorem several_acceleration_tight_step (hF : RNS.FieldSizeTimes.field_size_far_
     have h2n : 2 * (n : ℤ) ≤ mult j * n :=
       mul_le_mul_of_nonneg_right hm (by linarith)
     refine ⟨by linarith, mul_pos (by omega) (by omega), hl2⟩
-  -- the number of distinct speeds
-  -- The new speeds are all different:
-  have hinj : Set.InjOn (fun j => mult j * j) (Finset.Icc (1 : ℤ) ((n : ℤ) - 1) : Set ℤ) := by
-    intro a ha b hb hab
-    rw [Finset.coe_Icc, Set.mem_Icc] at ha hb
-    simp only at hab
-    -- compare two runners a, b by whether each is sped up.
-    rcases hcases a with ha1 | ha1 <;> rcases hcases b with hb1 | hb1
-    -- Neither sped up: a = b.
-    · rw [ha1, hb1, one_mul, one_mul] at hab
-      exact hab
-    -- Only one sped up: the sped-up speed is above n, the other below. Contradiction.
-    · rw [ha1, one_mul] at hab
-      have := (hbig b hb.1 hb.2 hb1).1
-      linarith
-    · rw [hb1, one_mul] at hab
-      have := (hbig a ha.1 ha.2 ha1).1
-      linarith
-    -- Both sped up: the multipliers must agree (the difference times n is small),
-    · obtain ⟨_, ha2, ha3⟩ := hbig a ha.1 ha.2 ha1
-      obtain ⟨_, hb2, hb3⟩ := hbig b hb.1 hb.2 hb1
-      have hkey : (mult a - mult b) * (n : ℤ) =
-          mult a * ((n : ℤ) - a) - mult b * ((n : ℤ) - b) := by linear_combination hab
-      have hm : mult a = mult b := by
-        by_contra hne
-        rcases lt_or_gt_of_ne hne with h | h
-        · have h' : (mult a - mult b) * (n : ℤ) ≤ -1 * (n : ℤ) :=
-            mul_le_mul_of_nonneg_right (by linarith) (by linarith)
-          linarith
-        · have h' : 1 * (n : ℤ) ≤ (mult a - mult b) * (n : ℤ) :=
-            mul_le_mul_of_nonneg_right (by linarith) (by linarith)
-          linarith
-      -- and then a = b.
-      rw [hm] at hab
-      exact mul_left_cancel₀ (by have := hmult b; omega) hab
+  -- The new speeds are all different.
+  have hinj := multi_accelerated_injOn hcases hbig
   -- n − 1 runners,
   have hcardI : (Finset.Icc (1 : ℤ) ((n : ℤ) - 1)).card = n - 1 := by
     rw [Int.card_Icc]
@@ -578,25 +634,9 @@ theorem several_acceleration_tight_step (hF : RNS.FieldSizeTimes.field_size_far_
     unfold multi_accelerated
     rw [Finset.card_image_of_injOn hinj, hcardI]
   refine ⟨hcard, ⟨by omega, fun v hv => ?_⟩, ?_⟩
-  · -- lonely at the time 1 / n
+  · -- lonely at the time 1 / n: no speed is a multiple of n
     rw [hcard, Nat.sub_add_cancel (by omega), hF n (v * 1) (by omega), mul_one]
-    intro hdiv
-    unfold multi_accelerated at hv
-    obtain ⟨j, hj, rfl⟩ := Finset.mem_image.mp hv
-    rw [Finset.mem_Icc] at hj
-    -- A speed not sped up is between 1 and n − 1;
-    rcases hcases j with hj1 | hj1
-    · rw [hj1, one_mul] at hdiv
-      have := Int.le_of_dvd (by linarith) hdiv
-      linarith
-    -- a sped-up speed j would make n divide mult(j)(n − j), which is positive and below n.
-    · obtain ⟨_, hj2, hj3⟩ := hbig j hj.1 hj.2 hj1
-      have h2 : (n : ℤ) ∣ mult j * ((n : ℤ) - j) := by
-        have : mult j * ((n : ℤ) - j) = (n : ℤ) * mult j - mult j * j := by ring
-        rw [this]
-        exact dvd_sub (dvd_mul_right _ _) hdiv
-      have := Int.le_of_dvd hj2 h2
-      linarith
+    exact multi_accelerated_not_dvd hcases hbig hv
   · -- never strictly lonely: speed the runners up one at a time
     -- Stage t: the runners up to t have been sped up.
     have hstage := stages_never_strictly_lonely n mult hn hrun hcases hlarge heven
@@ -643,7 +683,7 @@ theorem single_acceleration_tight (hF : RNS.FieldSizeTimes.field_size_far_iff) {
       · exact ⟨r, Finset.mem_Icc.mpr ⟨hr1, hrn⟩, by simp only [if_true]; exact h.symm⟩
       · exact ⟨v, hv, by simp only [if_neg hne, one_mul]⟩
   rw [← hset]
-  refine several_acceleration_tight_step hF n _ hn (fun j => ?_) (fun s _ _ hs => ?_)
+  refine several_acceleration_tight_step hF n _ hn (fun j _ _ => ?_) (fun s _ _ hs => ?_)
   · show 1 ≤ if j = r then m else 1
     split_ifs <;> omega
   -- Only r is sped up, and its run is blocked.

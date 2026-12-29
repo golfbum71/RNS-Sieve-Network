@@ -66,32 +66,6 @@ def cousin_prime_mod_six : Prop :=
 
 **Proof:** `RNS.GapTracks.cousin_prime_mod_six_step` in [`RNSSolutions/GapTracks.lean`](../../RNSSolutions/GapTracks.lean); joined to its inputs in [`RNSSolutions/Assemble.lean`](../../RNSSolutions/Assemble.lean)
 
-<a id="sexy_prime_same_track"></a>
-### `sexy_prime_same_track`
-
-Adding 6 to a number never changes its remainder on division by 6, so it stays in the same column.
-
-Adding 6 never changes the column.
-
-**In mathematical notation:**
-
-```math
-p + 6 \equiv p \pmod 6
-```
-
-```lean
-/-- In plain words: Adding 6 to a number never changes its remainder on division by 6, so it stays
-in the same column.
-
-**Adding 6 keeps the column** (true for every number, prime or not). -/
-def sexy_prime_same_track : Prop :=
-  ∀ p : Nat, p % 6 = (p + 6) % 6
-```
-
-**Rests on:** no other node (Mathlib and the Vocabulary only)
-
-**Proof:** `RNS.GapTracks.sexy_prime_same_track_holds` in [`RNSSolutions/GapTracks.lean`](../../RNSSolutions/GapTracks.lean)
-
 <a id="sexy_middle_not_always_blocked"></a>
 ### `sexy_middle_not_always_blocked`
 
@@ -121,7 +95,7 @@ def sexy_middle_not_always_blocked : Prop :=
 
 **Terms used:**
 
-- `sexy_middle` (this node) — The one wheel number strictly between a number and that number plus 6, in the other column.
+- `sexy_middle` (this node) — For a number `p` in a column (`p % 6 = 1` or `p % 6 = 5`), the one wheel number strictly between `p` and `p + 6`, which is in the other column.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
@@ -130,13 +104,13 @@ def sexy_middle_not_always_blocked : Prop :=
 <a id="prime_gap_forbidden_four_from_six_minus_one"></a>
 ### `prime_gap_forbidden_four_from_six_minus_one`
 
-Starting from a prime one below a multiple of 6, the gap to any later prime never leaves remainder 4 on division by 6.
+Starting from a number one below a multiple of 6 (a prime in the 6n-1 column, for example), the gap to any later prime never leaves remainder 4 on division by 6.
 
-From the 6n-1 column, no prime gap leaves remainder 4 on division by 6.
+From the 6n-1 column, no gap to a prime leaves remainder 4 on division by 6.
 
 **In mathematical notation:**
 
-For primes $`3 < p < q`$:
+For $`p < q`$ with $`q`$ prime:
 
 
 ```math
@@ -144,12 +118,12 @@ p \equiv 5 \pmod 6 \ \Longrightarrow \ q - p \not\equiv 4 \pmod 6
 ```
 
 ```lean
-/-- In plain words: Starting from a prime one below a multiple of 6, the gap to any later prime
-never leaves remainder 4 on division by 6.
+/-- In plain words: Starting from a number one below a multiple of 6 (a prime in the 6n-1 column,
+for example), the gap to any later prime never leaves remainder 4 on division by 6.
 
-**From the 6n-1 column, no gap leaves remainder 4.** -/
+**From the 6n-1 column, no gap to a prime leaves remainder 4.** -/
 def prime_gap_forbidden_four_from_six_minus_one : Prop :=
-  ∀ p q : Nat, p.Prime → q.Prime → 3 < p → p < q → p % 6 = 5 → (q - p) % 6 ≠ 4
+  ∀ p q : Nat, q.Prime → p < q → p % 6 = 5 → (q - p) % 6 ≠ 4
 ```
 
 **Rests on:** [`Wheel6.prime_gt_three_is_candidate`](Wheel6.md#prime_gt_three_is_candidate)
@@ -159,13 +133,13 @@ def prime_gap_forbidden_four_from_six_minus_one : Prop :=
 <a id="prime_gap_forbidden_two_from_six_plus_one"></a>
 ### `prime_gap_forbidden_two_from_six_plus_one`
 
-Starting from a prime one above a multiple of 6, the gap to any later prime never leaves remainder 2 on division by 6.
+Starting from a number above 3 that is one above a multiple of 6 (a prime in the 6n+1 column, for example), the gap to any later prime never leaves remainder 2 on division by 6.
 
-From the 6n+1 column, no prime gap leaves remainder 2 on division by 6.
+From the 6n+1 column, no gap to a prime leaves remainder 2 on division by 6.
 
 **In mathematical notation:**
 
-For primes $`3 < p < q`$:
+For $`3 < p < q`$ with $`q`$ prime:
 
 
 ```math
@@ -173,28 +147,28 @@ p \equiv 1 \pmod 6 \ \Longrightarrow \ q - p \not\equiv 2 \pmod 6
 ```
 
 ```lean
-/-- In plain words: Starting from a prime one above a multiple of 6, the gap to any later prime
-never leaves remainder 2 on division by 6.
+/-- In plain words: Starting from a number above 3 that is one above a multiple of 6 (a prime in the
+6n+1 column, for example), the gap to any later prime never leaves remainder 2 on division by 6.
 
-**From the 6n+1 column, no gap leaves remainder 2.** -/
+**From the 6n+1 column, no gap to a prime leaves remainder 2.** -/
 def prime_gap_forbidden_two_from_six_plus_one : Prop :=
-  ∀ p q : Nat, p.Prime → q.Prime → 3 < p → p < q → p % 6 = 1 → (q - p) % 6 ≠ 2
+  ∀ p q : Nat, q.Prime → 3 < p → p < q → p % 6 = 1 → (q - p) % 6 ≠ 2
 ```
 
 **Rests on:** [`Wheel6.prime_gt_three_is_candidate`](Wheel6.md#prime_gt_three_is_candidate)
 
 **Proof:** `RNS.GapTracks.prime_gap_forbidden_two_from_six_plus_one_step` in [`RNSSolutions/GapTracks.lean`](../../RNSSolutions/GapTracks.lean); joined to its inputs in [`RNSSolutions/Assemble.lean`](../../RNSSolutions/Assemble.lean)
 
-<a id="prime_gap_same_track_of_six_dvd"></a>
-### `prime_gap_same_track_of_six_dvd`
+<a id="mod_six_eq_of_six_dvd_sub"></a>
+### `mod_six_eq_of_six_dvd_sub`
 
-If the gap between two primes above 3 is a multiple of 6, both primes are in the same column.
+If the distance between two numbers is a multiple of 6, they leave the same remainder on division by 6; so two primes a multiple of 6 apart sit in the same column.
 
-A prime gap that is a multiple of 6 keeps both primes in the same column.
+A gap that is a multiple of 6 keeps the column.
 
 **In mathematical notation:**
 
-For primes $`3 < p < q`$:
+For $`p \le q`$:
 
 
 ```math
@@ -202,17 +176,17 @@ For primes $`3 < p < q`$:
 ```
 
 ```lean
-/-- In plain words: If the gap between two primes above 3 is a multiple of 6, both primes are in the
-same column.
+/-- In plain words: If the distance between two numbers is a multiple of 6, they leave the same
+remainder on division by 6; so two primes a multiple of 6 apart sit in the same column.
 
-**A gap that is a multiple of 6 keeps both primes in the same column.** -/
-def prime_gap_same_track_of_six_dvd : Prop :=
-  ∀ p q : Nat, p.Prime → q.Prime → 3 < p → p < q → (q - p) % 6 = 0 → p % 6 = q % 6
+**A gap that is a multiple of 6 keeps the column.** -/
+def mod_six_eq_of_six_dvd_sub : Prop :=
+  ∀ p q : Nat, p ≤ q → (q - p) % 6 = 0 → p % 6 = q % 6
 ```
 
-**Rests on:** [`Wheel6.prime_gt_three_is_candidate`](Wheel6.md#prime_gt_three_is_candidate)
+**Rests on:** no other node (Mathlib and the Vocabulary only)
 
-**Proof:** `RNS.GapTracks.prime_gap_same_track_of_six_dvd_step` in [`RNSSolutions/GapTracks.lean`](../../RNSSolutions/GapTracks.lean); joined to its inputs in [`RNSSolutions/Assemble.lean`](../../RNSSolutions/Assemble.lean)
+**Proof:** `RNS.GapTracks.mod_six_eq_of_six_dvd_sub_holds` in [`RNSSolutions/GapTracks.lean`](../../RNSSolutions/GapTracks.lean)
 
 ## Explanation
 
@@ -233,6 +207,7 @@ Published work this node rests on or relates to; each entry says how.
 How this node was found and built, including changes of approach that the final proof does not show.
 
 - 2026-11-04: First batch of 20 nodes split out of twin_cousin_sexy_tracks.lean and prime_gap_track_constraint.lean; claims, proofs and Assemble lines written together (commit: All 20 nodes, Assemble, regenerated graph)
+- 2026-12-29: Outside review: unused conditions dropped (primality of the start in the forbidden-gap claims; primality altogether in the same-column claim, renamed mod_six_eq_of_six_dvd_sub, which now needs no Wheel6). sexy_prime_same_track is the case q = p + 6 of that claim, so it became the corollary add_six_mod_six in the proof file
 
 ## Files
 

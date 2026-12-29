@@ -11,10 +11,11 @@ node:
   title: "Hardy and Littlewood's two conjectures clash"
   description: >-
     If an admissible pattern packs more offsets into a window than there are
-    primes up to that length, Conjecture A (every admissible pattern
-    repeats forever) and Conjecture B (prime counts are subadditive) cannot
+    primes up to that length, the prime k-tuples conjecture (every admissible
+    pattern repeats forever) and the second Hardy-Littlewood conjecture (prime
+    counts are subadditive) cannot
     both hold.
-  key_step: "Conjecture A puts the whole pattern on primes somewhere far out, which packs more primes into one window than Conjecture B allows (B says no window of length y, starting past 2, beats the first y numbers)."
+  key_step: "The prime k-tuples conjecture puts the whole pattern on primes somewhere far out, which packs more primes into one window than the second Hardy-Littlewood conjecture allows (it says no window of length y, starting past 2, beats the first y numbers)."
   notation: |
     $T$ is a pattern: any finite set of whole numbers $t \ge 0$ (the offsets).
 
@@ -22,31 +23,31 @@ node:
 
     $\pi(x)$ is the number of primes up to $x$.
 
-    **Conjecture A:** for every nonempty admissible $T$, infinitely many $n$ make $n + t$ prime for all $t \in T$.
+    **Prime k-tuples conjecture:** for every nonempty admissible $T$, infinitely many $n$ make $n + t$ prime for all $t \in T$.
 
-    **Conjecture B:** for all whole numbers $x, y \ge 2$,
+    **Second Hardy-Littlewood conjecture:** for all whole numbers $x, y \ge 2$,
 
     $$\pi(x + y) \le \pi(x) + \pi(y)$$
 
 conclusions:
-  - id: HL_A_and_B_incompatible
-    declaration: RNS.HensleyRichards.HL_A_and_B_incompatible
-    summary: "Given a dense enough admissible pattern, Hardy-Littlewood Conjectures A and B cannot both hold."
+  - id: not_prime_tuples_and_second_hardy_littlewood
+    declaration: RNS.HensleyRichards.not_prime_tuples_and_second_hardy_littlewood
+    summary: "Given a dense enough admissible pattern, the prime k-tuples conjecture and the second Hardy-Littlewood conjecture cannot both hold."
     plain: "If you can find an admissible pattern that fits inside a window of some length and has more members than there are primes up to that length, then Hardy and Littlewood's two conjectures cannot both be true."
     math: |
-      Suppose there is a nonempty admissible $T$ with every offset below some $y \ge 2$, and more offsets than there are primes up to $y$:
+      Suppose there is an admissible $T$ with every offset below some $y \ge 2$, and more offsets than there are primes up to $y$:
 
       $$|T| > \pi(y)$$
 
-      Then conjectures A and B are not both true.
+      Then the two conjectures are not both true.
     imports: []
     imports_status: none
-    open_inputs: ["HL_conjecture_A", "HL_conjecture_B"]  # open conjectures: they appear only inside the conclusion (not both true); the claim is unconditional apart from the dense pattern it is given
+    open_inputs: ["prime_tuples_conjecture", "second_hardy_littlewood_conjecture"]  # open conjectures: they appear only inside the conclusion (not both true); the claim is unconditional apart from the dense pattern it is given
     justifications:
       - id: lean-proof
         kind: lean-noncompliant
         solution: RNSSolutions/HensleyRichards.lean
-        declaration: RNS.HensleyRichards.HL_A_and_B_incompatible_holds
+        declaration: RNS.HensleyRichards.not_prime_tuples_and_second_hardy_littlewood_holds
         note: >-
           Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator
           receipt exists yet.
@@ -69,7 +70,7 @@ sources:
     relationship: "survey of the same result"
 related:
 - node: HardyLittlewood
-  note: "states Conjecture A for one pattern at a time; this node shows the full Conjecture A clashes with Conjecture B"
+  note: "states the prime k-tuples conjecture for one pattern at a time; this node shows the full conjecture clashes with the second Hardy-Littlewood conjecture"
 - node: Admissibility
   note: "defines the admissible patterns whose dense packing causes the clash"
 
@@ -78,3 +79,5 @@ related:
 history:
   - date: "2026-11-04"
     note: "First batch of 20 nodes split out of rns_sieve_6_parts_J_K.lean, Part J; claims, proofs and Assemble lines written together (commit: All 20 nodes, Assemble, regenerated graph)"
+  - date: "2026-12-29"
+    note: "Outside review: renamed to the standard names (prime k-tuples conjecture, second Hardy-Littlewood conjecture; the 1923 paper's letters A and B are other conjectures); the unused nonempty-pattern condition dropped from the claim"
