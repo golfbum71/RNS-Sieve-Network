@@ -16,8 +16,6 @@ import Mathlib.Tactic.Ring
 /-!
 # Proofs for GapPairs
 
-Built clean on GitHub (standard axioms only, 2026-11-14; Ford's first-power form added and built clean 2026-11-15).
-
 Imports claims only. `pair_factor_le_correction` and
 `correction_le_totient_ratio_sq` are proved outright (Mathlib only): a number
 over its totient is the product, over its prime factors, of the prime over the
@@ -245,7 +243,7 @@ end RNS.GapPairs
 #print axioms RNS.GapPairs.gap_pair_bound_totient_step
 #print axioms RNS.GapPairs.goldbach_pair_bound_totient_step
 
-/-! ## Ford's first-power form (added 2026-11-15)
+/-! ## Ford's first-power form
 
 `gap_pair_bound_ford` is a step from `PatternUpperBound.pattern_count_le` and
 `BadWheels.blocked_le_card` / `blocked_eq_card_iff`: the pair at gap `h` is the

@@ -9,9 +9,6 @@ import RNSSolutions.SelbergBound.Selberg
 /-!
 # Proofs for SelbergBound
 
-Built clean by `lake build RNSSolutions` on 2026-11-09; `#print axioms` shows only
-the standard three.
-
 Rests on no other node. The work is in `RNSSolutions/SelbergBound/` (`Aux`,
 `Basic`, `Selberg`): Arend Mellendijk's Selberg sieve from PrimeNumberTheoremAnd
 (commit 127b50e), ported here so this repository's build checks it. Besides imports and one namespace

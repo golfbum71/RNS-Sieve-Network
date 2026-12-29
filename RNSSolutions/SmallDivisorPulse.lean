@@ -10,9 +10,6 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
 /-!
 # Proofs for SmallDivisorPulse
 
-Built clean by `lake build RNSSolutions` on 2026-11-23; `#print axioms` shows only
-`propext`, `Classical.choice`, `Quot.sound`.
-
 At the time `1 / j`, a speed not divisible by `j` leaves a remainder from 1 to
 `j - 1`, so the runner is at least one `j`-th of a lap from the start both ways,
 and one `j`-th is at least one over the number of runners. For the product:

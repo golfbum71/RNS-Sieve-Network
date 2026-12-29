@@ -10,9 +10,6 @@ import Mathlib.Data.Nat.Prime.Basic
 /-!
 # Proofs for CollatzHub
 
-Status: all seventeen claims built clean on GitHub, 2026-11-24; `#print axioms`
-shows only the standard axioms.
-
 Most claims are remainder bookkeeping: unfold the two maps, split on each
 `if`, and let `omega` check the linear arithmetic in every case. The run
 formula is an induction on the run length (one factor of 2 traded for one
@@ -1456,7 +1453,7 @@ end RNS.CollatzHub
 #print axioms RNS.CollatzHub.terras_certificate_holds
 #print axioms RNS.CollatzHub.terras_needs_long_trip_holds
 
-/-! ## Joining a climb on the way up (from 2026-11-28, merged 2026-12-06, built clean, standard axioms) -/
+/-! ## Joining a climb on the way up -/
 
 namespace RNS.CollatzHub
 

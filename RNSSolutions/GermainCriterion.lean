@@ -26,9 +26,6 @@ cited node `HurwitzZetaZero` (through Corollary 3.2), and so do Erdős's
 conjecture (`two_wheel_remainders_of_split_step`) and Germain's Corollary 1.4
 (`two_wheel_split_iff_step`).
 
-Built clean by `lake build RNSSolutions` on 2026-11-05; `#print axioms` shows only
-the standard three for every theorem here.
-
 Idea. For the wheels `p`, `q`, the signed sum of `Sawtooth` has four terms:
 the remainders of `a p q`, `a q`, `a p` and `a` on division by `k`, with signs
 `+ - - +`. If `p` leaves remainder 1, the first two agree and so do the last

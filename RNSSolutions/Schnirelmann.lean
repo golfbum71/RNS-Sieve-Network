@@ -9,7 +9,7 @@ import RNSNetwork.Nodes.Schnirelmann.Conclusions
 /-!
 # Proofs for Schnirelmann
 
-Imports claims only. Built clean on GitHub (standard axioms only, 2026-11-14).
+Imports claims only.
 
 * `goldbach_first_moment`: a pair of primes up to `N` is a Goldbach pair of
   its sum, which is at most `2 * N` (Mathlib only).

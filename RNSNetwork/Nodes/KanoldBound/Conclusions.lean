@@ -39,7 +39,7 @@ def stretch_holds_survivor : Prop :=
 
 end RNS.KanoldBound
 
-/-! ## The step Kanold's proof uses: adding one wheel (added 2026-11-22)
+/-! ## The step Kanold's proof uses: adding one wheel
 
 Kanold's 1967 argument for two to the number of wheels splits into cases by
 the size of the wheels and uses Rosser's explicit prime estimates for the

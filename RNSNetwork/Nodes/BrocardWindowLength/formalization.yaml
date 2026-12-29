@@ -29,7 +29,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/BrocardWindowLength.lean
     declaration: RNS.BrocardWindowLength.window_length_mod_24_step
-    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-22). Recorded as noncompliant only because no Comparator receipt exists yet."
+    note: "Lean step checked by `lake build RNSSolutions` (standard axioms only, 2026-11-22), from its imports taken as named hypotheses. Recorded as noncompliant only because no Comparator receipt exists yet."
   designated: lean-proof
 - id: window_length_lower
   declaration: RNS.BrocardWindowLength.window_length_lower

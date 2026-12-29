@@ -11,9 +11,6 @@ import Mathlib.Algebra.Order.GroupWithZero.Basic
 /-!
 # Proofs for TerrasStoppingTime
 
-Status: all five claims built clean on GitHub, 2026-11-29; `#print axioms`
-shows only the standard axioms.
-
 Every claim here rests on `CollatzHub` claims, taken as named hypotheses:
 
 * `shape_realized_step` uses `ending_decides` and `fork_rules`. It builds the

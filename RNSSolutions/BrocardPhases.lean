@@ -12,9 +12,6 @@ import Mathlib.Tactic
 /-!
 # Proofs for BrocardPhases
 
-Built clean by `lake build RNSSolutions` on 2026-12-02; `#print axioms` shows only
-`propext`, `Classical.choice`, `Quot.sound`.
-
 The hit rule, the residue condition and the square-offset rule are read on
 the wheel of `q` (`ZMod q`). The slot classes take `UnitSquares24`'s
 `prime_sq_mod_24` as a hypothesis. The collision floor uses the smallest prime
