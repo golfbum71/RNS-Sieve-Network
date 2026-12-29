@@ -90,11 +90,6 @@ theorem mod_six_eq_of_six_dvd_sub_holds : mod_six_eq_of_six_dvd_sub := by
   intro p q hpq hgap
   omega
 
-/-- Corollary of `mod_six_eq_of_six_dvd_sub`: adding 6 keeps the column (true for every number,
-prime or not). -/
-theorem add_six_mod_six (p : Nat) : p % 6 = (p + 6) % 6 :=
-  mod_six_eq_of_six_dvd_sub_holds p (p + 6) (by omega) (by omega)
-
 end RNS.GapTracks
 
 #print axioms RNS.GapTracks.twin_prime_mod_six_step
@@ -103,4 +98,3 @@ end RNS.GapTracks
 #print axioms RNS.GapTracks.prime_gap_forbidden_four_from_six_minus_one_step
 #print axioms RNS.GapTracks.prime_gap_forbidden_two_from_six_plus_one_step
 #print axioms RNS.GapTracks.mod_six_eq_of_six_dvd_sub_holds
-#print axioms RNS.GapTracks.add_six_mod_six
