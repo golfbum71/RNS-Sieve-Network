@@ -151,6 +151,7 @@ How this node was found and built, including changes of approach that the final 
 
 ## Used by
 
+- [`SmallDivisorPulse`](SmallDivisorPulse.md)
 - [`FieldSizeTimes`](FieldSizeTimes.md)
 - [`TightFromBlockedRun`](TightFromBlockedRun.md)
 

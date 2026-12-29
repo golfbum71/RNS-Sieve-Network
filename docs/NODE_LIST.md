@@ -1501,7 +1501,7 @@ As proved, differs from the plan: times are fractions (equivalent to real times,
 If no speed is divisible by a number from 2 up to the field size, the time one over that number works; so the least common multiple of 2 up to the field size divides the product of a counterexample's speeds. Rosenfeld 2025, Lemma 4; the general form of the even/odd pulse.
 - Sources: [Rosenfeld, The lonely runner conjecture holds for eight runners, Math. Comp. (2026), arXiv 2509.14111](https://arxiv.org/abs/2509.14111)
 - Lean: `small_divisor_time_works`, `counterexample_lcm_dvd_product`
-- Rests on: nothing (related: `PileUpLock`)
+- Rests on: `FieldSizeTimes` (related: `PileUpLock`)
 - Status: Clean. Proved; `#print axioms` shows only the standard three.
 
 ### 120. `TeamShift` — a team sharing a factor: shift the clock, the team stays put, the last runner moves
