@@ -14,6 +14,8 @@ import RNSNetwork.Nodes.Wheel6.Conclusions
 
 Small facts read straight off the shared definitions, kept once.
 
+* `card_primes_Ioc_add_primeCounting`: the primes in a window plus the primes below it are the
+  primes up to its top.
 * `mod_six_cases`: given the claim `Wheel6.prime_gt_three_is_candidate`, a prime above 3
   leaves remainder 1 or 5 on division by 6.
 * `mem_active_primes`: the active wheels are the primes below the limit.
@@ -33,6 +35,23 @@ Small facts read straight off the shared definitions, kept once.
 -/
 
 namespace RNS.WheelFacts
+
+/-- **Routine.** The primes above `lo` up to `hi`, together with the primes up to `lo`, are the primes
+up to `hi`. -/
+theorem card_primes_Ioc_add_primeCounting {lo hi : ℕ} (h : lo ≤ hi) :
+    ((Finset.Ioc lo hi).filter Nat.Prime).card + Nat.primeCounting lo = Nat.primeCounting hi := by
+  have hsub : Nat.primesLE lo ⊆ Nat.primesLE hi := Nat.primesLE_mono h
+  -- The primes up to hi that are not up to lo are the primes in the window.
+  have heq : Nat.primesLE hi \ Nat.primesLE lo = (Finset.Ioc lo hi).filter Nat.Prime := by
+    ext p
+    simp only [Finset.mem_sdiff, Nat.mem_primesLE, Finset.mem_filter, Finset.mem_Ioc]
+    constructor
+    · rintro ⟨⟨h1, h2⟩, h3⟩
+      exact ⟨⟨by by_contra hc; exact h3 ⟨by omega, h2⟩, h1⟩, h2⟩
+    · rintro ⟨⟨h1, h2⟩, h3⟩
+      exact ⟨⟨h2, h3⟩, fun h' => absurd h'.1 (by omega)⟩
+  have h' := Finset.card_sdiff_add_card_eq_card hsub
+  rwa [heq, Nat.primesLE_card_eq_primeCounting, Nat.primesLE_card_eq_primeCounting] at h'
 
 /-- **Routine.** Given the claim `Wheel6.prime_gt_three_is_candidate`, a prime above 3 leaves
 remainder 1 or 5 on division by 6. -/

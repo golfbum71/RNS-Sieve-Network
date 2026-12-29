@@ -204,10 +204,11 @@ Germain primes.
 - Status: Conditional, Clean
 
 ### 17. `GapConjectures` — Legendre, Brocard, Oppermann, Andrica
-Each named survivor bound, a statement about one window just above a square
-(the every-window forms are false, corrected 2026-12-27), implies its
-conjecture; Oppermann's conjecture implies both Andrica's and Legendre's, giving Legendre two independent
-routes.
+Each named survivor bound, a statement about one window at or just above a
+square (the every-window forms are false, corrected 2026-12-27), implies its
+conjecture; Oppermann's conjecture implies Andrica's, Legendre's and Brocard's,
+giving Legendre and Brocard two independent routes each (Brocard from
+Oppermann is new here).
 - Lean (`rns_open_conjectures.lean`):
   `legendre_conjecture_of_jacobsthal_bound`,
   `brocard_conjecture_of_four_survivors_bound`,
@@ -215,8 +216,8 @@ routes.
   `andrica_conjecture_of_oppermann_conjecture`,
   `legendre_conjecture_of_oppermann_conjecture`
 - Rests on: no other node; open inputs
-  `jacobsthal_bound_holds`, `four_survivors_bound_holds`,
-  `oppermann_bound_holds`, `oppermann_conjecture`
+  `legendre_window_bound`, `four_survivors_bound`,
+  `oppermann_window_bound`, `oppermann_conjecture`
 - Status: Conditional, Clean
 - Notes: [`BROCARD_NOTES.md`](BROCARD_NOTES.md) records the Brocard window
   worked in wheel terms (2026-11-11) and the known method behind each idea:
@@ -240,15 +241,15 @@ The smaller of two twin primes above 3 always lies in the 6n-1 column, and
 the smaller of two cousin primes in the 6n+1 column. In general, a gap
 starting from the 6n-1 column never leaves remainder 4 on division by 6, and
 a gap starting from the 6n+1 column never leaves remainder 2; a gap that is a
-multiple of 6 keeps both primes in the same column. One claim is refuted
+multiple of 6 keeps both primes in the same column (Mathlib's
+`Nat.modEq_iff_dvd'`, not a claim here). One claim is refuted
 rather than proved: the wheel number between two primes six apart (the one
 in the other column) is not always composite (5, 7, 11 is a counterexample).
 - Lean (`twin_cousin_sexy_tracks.lean`, `prime_gap_track_constraint.lean`):
   `twin_prime_mod_six`, `cousin_prime_mod_six`,
   `sexy_middle_not_always_blocked`,
   `prime_gap_forbidden_four_from_six_minus_one`,
-  `prime_gap_forbidden_two_from_six_plus_one`,
-  `mod_six_eq_of_six_dvd_sub`
+  `prime_gap_forbidden_two_from_six_plus_one`
 - Rests on: `Wheel6`
 - Status: Clean
 
@@ -1067,8 +1068,8 @@ Check here before searching again. Links pinned to a commit were current on
   member, so the pattern occurs only finitely often. Corollary: the
   prime-gap block 2, 4, 2, 4, 2 occurs only once, at 5, 7, 11, 13, 17, 19
   (offsets 0, 2, 6, 8, 12, 14 cover every position on the wheel of size
-  5). This is `OeisA1223.conjecture` in formal-conjectures, listed as
-  solved with the proof hosted elsewhere. Proved directly from `w`; `Admissibility` is only related.
+  5). This implies `OeisA1223.conjecture` in formal-conjectures (stated
+  there as the guess being false), listed as solved with the proof hosted elsewhere. Proved directly from `w`; `Admissibility` is only related.
 - **Done (node `GapCertificate`, 2026-11-05; standard axioms only): also refutes de Polignac's 1849 guess.** **The Lacampagne-Selfridge counterexample** (Tier 2; Erdos Problem 854).
   For the wheels up to 13 (cycle 30030), the gaps between consecutive
   survivors take every even value up to the largest gap, 22, except 20.

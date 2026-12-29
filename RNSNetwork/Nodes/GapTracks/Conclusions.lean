@@ -12,7 +12,8 @@ The smaller of two twin primes above 3 always lies in the 6n-1 column, and
 the smaller of two cousin primes in the 6n+1 column. In general, a gap
 starting from the 6n-1 column never leaves remainder 4 on division by 6, and
 a gap starting from the 6n+1 column never leaves remainder 2; a gap that is a
-multiple of 6 keeps both primes in the same column. One claim is refuted
+multiple of 6 keeps both primes in the same column (Mathlib's
+`Nat.modEq_iff_dvd'`, not a claim here). One claim is refuted
 rather than proved: the wheel number between two primes six apart is not
 always composite.
 
@@ -67,12 +68,5 @@ def prime_gap_forbidden_four_from_six_minus_one : Prop :=
 **From the 6n+1 column, no gap to a prime leaves remainder 2.** -/
 def prime_gap_forbidden_two_from_six_plus_one : Prop :=
   ∀ p q : Nat, q.Prime → 3 < p → p < q → p % 6 = 1 → (q - p) % 6 ≠ 2
-
-/-- In plain words: If the distance between two numbers is a multiple of 6, they leave the same
-remainder on division by 6; so two primes a multiple of 6 apart sit in the same column.
-
-**A gap that is a multiple of 6 keeps the column.** -/
-def mod_six_eq_of_six_dvd_sub : Prop :=
-  ∀ p q : Nat, p ≤ q → (q - p) % 6 = 0 → p % 6 = q % 6
 
 end RNS.GapTracks
