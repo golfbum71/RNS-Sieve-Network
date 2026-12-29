@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Geoffrey Fischer
 -/
 import RNSNetwork.Nodes.SmoothNumbers.Conclusions
+import RNSSolutions.Shared.SurvivorFacts
 import Mathlib
 
 /-!
@@ -109,28 +110,13 @@ theorem smooth_buchstab_holds : smooth_buchstab := by
 theorem smooth_count_lower_holds : smooth_count_lower := by
   -- Take wheels each at most y, with y^u ≤ x.
   intro W y u x hW hWy hy hyx
-  -- Group the sets of at most u wheels by size j.
-  have hmap : ((W.powerset.filter (fun D => D.card ≤ u) : Finset (Finset Nat)) : Set (Finset Nat)).MapsTo
-      (fun D => D.card) (Finset.range (u + 1) : Set Nat) := by
-    intro D hD
-    exact Finset.mem_coe.mpr (Finset.mem_range.mpr
-      (Nat.lt_succ_of_le (Finset.mem_filter.mp (Finset.mem_coe.mp hD)).2))
-  -- They number the sum over j ≤ u of (number of wheels choose j).
+  -- Grouped by size j, the sets of at most u wheels number the sum over j ≤ u of (number of wheels
+  -- choose j) (shared `SurvivorFacts.sum_filter_card_le_eq`).
   have hcount : (W.powerset.filter (fun D => D.card ≤ u)).card =
       ∑ j ∈ Finset.range (u + 1), W.card.choose j := by
-    rw [Finset.card_eq_sum_card_fiberwise hmap]
-    refine Finset.sum_congr rfl (fun j hj => ?_)
-    have hj' : j ≤ u := Nat.lt_succ_iff.mp (Finset.mem_range.mp hj)
-    have hfib : (W.powerset.filter (fun D => D.card ≤ u)).filter (fun D => D.card = j) =
-        W.powersetCard j := by
-      ext D
-      simp only [Finset.mem_filter, Finset.mem_powerset, Finset.mem_powersetCard]
-      constructor
-      · rintro ⟨⟨h1, _⟩, h3⟩
-        exact ⟨h1, h3⟩
-      · rintro ⟨h1, h3⟩
-        exact ⟨⟨h1, by omega⟩, h3⟩
-    rw [hfib, Finset.card_powersetCard]
+    rw [Finset.card_eq_sum_ones (W.powerset.filter (fun D => D.card ≤ u)),
+      RNS.SurvivorFacts.sum_filter_card_le_eq (f := fun _ => 1)]
+    simp only [smul_eq_mul, mul_one]
   rw [← hcount]
   -- Send each set to the product of its wheels.
   apply Finset.card_le_card_of_injOn (fun D => ∏ p ∈ D, p)

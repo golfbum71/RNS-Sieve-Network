@@ -7,6 +7,7 @@ import RNSNetwork.Vocabulary
 import Mathlib.Data.Finset.Card
 import Mathlib.Algebra.BigOperators.Associated
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Data.Finset.Powerset
 import Mathlib.Tactic.Ring
 import Mathlib.Data.Nat.Squarefree       -- `Nat.coprime_iff_isRelPrime`
 import Mathlib.Algebra.Squarefree.Basic  -- `Finset.squarefree_prod_of_pairwise_isCoprime`
@@ -20,6 +21,7 @@ import Mathlib.Algebra.Squarefree.Basic  -- `Finset.squarefree_prod_of_pairwise_
   is the count of the numbers passing a test that multiplying by the new prime carries to another
   test (with the column test it is the column form).
 * `prod_dvd_iff`, `prod_div_prod_eq_prod_sdiff`, `prod_squarefree_of_primes`: products of wheels.
+* `sum_filter_card_le_eq`: a sum over the sets of at most `t` wheels, grouped by size.
 * `lehmer_floor`, `eq_mul_add_one_of_mod_eq_one`: the floor arithmetic behind splitting a cycle
   into `k` equal pieces when the new wheel leaves remainder 1 on division by `k`; `piece_count`:
   the survivor count at the end of each piece, shared by UniformSubdivision and LehmerSplit.
@@ -222,5 +224,23 @@ theorem piece_count (new old div : Nat → Nat) (M p k t a : Nat) (hp : 1 < p)
   rw [hdiv, hrep] at h
   rw [hend]
   exact h
+
+/-- **Routine.** A sum over the sets of at most `t` wheels of a value depending only on the size
+groups by size: there are (number of wheels choose `j`) sets of each size `j`. -/
+theorem sum_filter_card_le_eq {α M : Type*} [AddCommMonoid M] (s : Finset α) (t : Nat)
+    (f : Nat → M) :
+    ∑ D ∈ s.powerset.filter (fun D => D.card ≤ t), f D.card =
+      ∑ j ∈ Finset.range (t + 1), (s.card.choose j) • f j := by
+  have hmap : ∀ D ∈ s.powerset.filter (fun D => D.card ≤ t), D.card ∈ Finset.range (t + 1) :=
+    fun D hD => Finset.mem_range.mpr (Nat.lt_succ_of_le (Finset.mem_filter.mp hD).2)
+  rw [← Finset.sum_fiberwise_of_maps_to' hmap f]
+  refine Finset.sum_congr rfl fun j hj => ?_
+  have hj' : j ≤ t := Nat.lt_succ_iff.mp (Finset.mem_range.mp hj)
+  -- The sets of size j among those of size at most t are Mathlib's `powersetCard j`.
+  have hfib : (s.powerset.filter (fun D => D.card ≤ t)).filter (fun D => D.card = j) =
+      s.powersetCard j := by
+    rw [Finset.filter_filter, Finset.powersetCard_eq_filter]
+    exact Finset.filter_congr fun D _ => ⟨And.right, fun h => ⟨by omega, h⟩⟩
+  rw [hfib, Finset.sum_const, Finset.card_powersetCard]
 
 end RNS.SurvivorFacts

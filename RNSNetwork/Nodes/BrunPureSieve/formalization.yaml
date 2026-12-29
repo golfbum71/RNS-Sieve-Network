@@ -142,3 +142,5 @@ history:
     note: "Outside review, Geoffrey Fischer's rule on special implementations: twin_bonferroni_upper was bonferroni_even_fn at g(n) = n(n + 2) with nothing of its own, so the claim is removed; BrunTwinBound now takes bonferroni_even_fn"
   - date: "2026-12-29"
     note: "Outside review: bonferroni_even and bonferroni_odd noted as the any-function versions at g = id; kept in the classical floor-count form by Geoffrey Fischer's decision"
+  - date: "2026-12-29"
+    note: "Outside review: grouping the sets by size now uses the shared SurvivorFacts.sum_filter_card_le_eq (with Mathlib's Finset.powersetCard_eq_filter), shared with SmoothNumbers"

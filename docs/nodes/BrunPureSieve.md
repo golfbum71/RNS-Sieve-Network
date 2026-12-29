@@ -211,6 +211,7 @@ How this node was found and built, including changes of approach that the final 
 - 2026-12-29: Outside review: the second route to Legendre's count renamed legendre_count_holds (in this namespace); the exact case of the pointwise sum now uses Mathlib's Finset.sum_powerset_neg_one_pow_card
 - 2026-12-29: Outside review, Geoffrey Fischer's rule on special implementations: twin_bonferroni_upper was bonferroni_even_fn at g(n) = n(n + 2) with nothing of its own, so the claim is removed; BrunTwinBound now takes bonferroni_even_fn
 - 2026-12-29: Outside review: bonferroni_even and bonferroni_odd noted as the any-function versions at g = id; kept in the classical floor-count form by Geoffrey Fischer's decision
+- 2026-12-29: Outside review: grouping the sets by size now uses the shared SurvivorFacts.sum_filter_card_le_eq (with Mathlib's Finset.powersetCard_eq_filter), shared with SmoothNumbers
 
 ## Used by
 
