@@ -5,6 +5,7 @@ Authors: Geoffrey Fischer
 -/
 import RNSNetwork.Nodes.BrunTwinBound.Conclusions
 import RNSNetwork.Nodes.BrunTwinCount.Conclusions
+import RNSNetwork.Nodes.BrunAnalytic.Conclusions
 import Mathlib.Algebra.BigOperators.Group.Finset.Powerset -- `Finset.sum_powerset_insert`
 import Mathlib.Algebra.BigOperators.Ring.Finset            -- `Finset.mul_sum`
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset      -- `Finset.prod_nonneg`
@@ -345,5 +346,30 @@ theorem twin_prime_count_le_of_parts (hsb : twin_sifted_bound) (hcl : twin_count
     exact_mod_cast hcl L N
   have hmul := mul_le_mul_of_nonneg_left hPE (Nat.cast_nonneg (α := ℝ) N)
   linarith
+
+/-- **Step.** The twin product over the wheels below `L` is at most `2 (1/a)²` when
+`0 < a ≤ log L` (from `BrunAnalytic.twin_product_bound`). -/
+theorem twin_product_le_two_mul_inv_sq (hpb : RNS.BrunAnalytic.twin_product_bound) {L : ℕ}
+    (hL2n : 2 ≤ L) {a : ℝ} (ha0 : 0 < a) (h : a ≤ Real.log L) :
+    ∏ p ∈ active_primes L, (1 - twin_g p) ≤ 2 * (1 / a) ^ 2 := by
+  have hlogLpos : 0 < Real.log L := by linarith
+  -- The product is at most 2 / (log L)², and 1 / log L ≤ 1 / a.
+  have h1 := hpb L hL2n
+  have h2 : 1 / Real.log L ≤ 1 / a := one_div_le_one_div_of_le ha0 h
+  have h3 : (1 / Real.log L) ^ 2 ≤ (1 / a) ^ 2 :=
+    pow_le_pow_left₀ (div_pos one_pos hlogLpos).le h2 2
+  linarith
+
+/-- **Step.** The positions below the largest wheel `L` are at most `N / X` when `L ≤ e^A`,
+`X = e^c`, `A + c ≤ ℓ` and `N = e^ℓ`. -/
+theorem wheel_le_mul_one_div {L N : ℕ} {A c ell X : ℝ} (hLexp : (L : ℝ) ≤ Real.exp A)
+    (hX : X = Real.exp c) (h : A + c ≤ ell) (hN : Real.exp ell = N) :
+    (L : ℝ) ≤ (N : ℝ) * (1 / X) := by
+  have hXpos : 0 < X := by rw [hX]; exact Real.exp_pos c
+  rw [mul_one_div, le_div_iff₀ hXpos]
+  calc (L : ℝ) * X ≤ Real.exp A * X := mul_le_mul_of_nonneg_right hLexp hXpos.le
+    _ = Real.exp (A + c) := by rw [hX, ← Real.exp_add]
+    _ ≤ Real.exp ell := Real.exp_le_exp.mpr h
+    _ = N := hN
 
 end RNS.BrunSieveFacts

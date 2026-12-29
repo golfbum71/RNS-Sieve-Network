@@ -201,43 +201,6 @@ private theorem twin_share_sum_le {B u : ℝ}
   have := hB (L : ℝ) hL2'
   linarith
 
-/-- **Step (part 2).** The product of (1 − twin share) over the wheels below L is at most 2/u¹²
-when log L ≥ u⁶. -/
-private theorem twin_product_le_two_div (hpb : twin_product_bound) {L : ℕ} {u : ℝ}
-    (hL2n : 2 ≤ L) (hu0 : 0 < u) (hlogL1 : u ^ 6 ≤ Real.log L) :
-    ∏ p ∈ active_primes L, (1 - twin_g p) ≤ 2 * (1 / u ^ 12) := by
-  have hu6pos : (0 : ℝ) < u ^ 6 := pow_pos hu0 6
-  -- twin_product_bound at L,
-  have h1 := hpb L hL2n
-  have hlogLpos : 0 < Real.log L := by linarith
-  -- with 1/log L ≤ 1/u⁶,
-  have h2 : 1 / Real.log L ≤ 1 / u ^ 6 := one_div_le_one_div_of_le hu6pos hlogL1
-  -- squared.
-  have h3 : (1 / Real.log L) ^ 2 ≤ (1 / u ^ 6) ^ 2 :=
-    pow_le_pow_left₀ (div_pos one_pos hlogLpos).le h2 2
-  have h4 : (1 / u ^ 6) ^ 2 = 1 / u ^ 12 := by ring
-  linarith
-
-/-- **Step (part 4).** The positions below L: L ≤ N/u¹² when L ≤ e^(u⁶ + 1), N = e^(u⁸) and
-u ≥ 204 + 8K. -/
-private theorem wheel_le_div_pow_twelve {L N K : ℕ} {u : ℝ} (hu : 204 + 8 * (K : ℝ) ≤ u)
-    (hLexp : (L : ℝ) ≤ Real.exp (u ^ 6 + 1)) (hNexp : Real.exp (u ^ 8) = N) :
-    (L : ℝ) ≤ (N : ℝ) * (1 / u ^ 12) := by
-  have hK0 : (0 : ℝ) ≤ K := Nat.cast_nonneg K
-  have hu0 : 0 < u := by linarith
-  have hlogu : Real.log u ≤ u := by linarith [Real.log_le_sub_one_of_pos hu0]
-  have hu12pos : (0 : ℝ) < u ^ 12 := pow_pos hu0 12
-  rw [mul_one_div, le_div_iff₀ hu12pos]
-  -- L × u¹² ≤ e^(u⁶ + 1 + 12 log u) ≤ e^(u⁸) = N.
-  have hsmall := pow_six_add_one_add_log_le_pow_eight u (2 * (K : ℝ) + 2) (by linarith)
-    (by linarith) hlogu
-  calc (L : ℝ) * u ^ 12 ≤ Real.exp (u ^ 6 + 1) * u ^ 12 :=
-        mul_le_mul_of_nonneg_right hLexp hu12pos.le
-    _ = Real.exp (u ^ 6 + 1 + 12 * Real.log u) := by
-        rw [pow_twelve_eq_exp hu0, ← Real.exp_add]
-    _ ≤ Real.exp (u ^ 8) := Real.exp_le_exp.mpr hsmall
-    _ = N := hNexp
-
 /-- **The count at N = e^(u⁸).** The twin count is at most 5N/u¹². Choose the largest wheel
 L ≈ e^(u⁶) and the stopping point m ≈ 23u + K. Part 1: the truncation error (sets of 2m + 1
 wheels) is at most 1/u¹². Part 2: the product of (1 − twin share) is at most 2/u¹². Part 3: the
@@ -286,7 +249,10 @@ theorem twin_prime_count_le_five_mul_div_pow_twelve (B : ℝ) (hB0 : 0 ≤ B)
   have hE1 := truncation_error_le (L := L) (m := m) hes hu0 hlogu0 hlogu hB0 hK3
     (by rw [hmR]; linarith) hSB
   -- Part 2: the product.
-  have hP := twin_product_le_two_div hpb hL2n hu0 hlogL1
+  have hP0 := twin_product_le_two_mul_inv_sq hpb hL2n (pow_pos hu0 6) hlogL1
+  have hP : ∏ p ∈ active_primes L, (1 - twin_g p) ≤ 2 * (1 / u ^ 12) := by
+    have h4 : (1 / u ^ 6) ^ 2 = 1 / u ^ 12 := by ring
+    rwa [h4] at hP0
   -- Part 3: the twin roots over the sets used.
   have htle : ((2 * m : ℕ) : ℝ) ≤ 46 * u + (2 * K + 2) := by
     rw [htR, hmR]
@@ -294,7 +260,9 @@ theorem twin_prime_count_le_five_mul_div_pow_twelve (B : ℝ) (hB0 : 0 ≤ B)
   have hR := twin_roots_sum_le (L := L) (m := m) (K := K) (N := N) hu0 hLpos hlogL2 htle
     hpoly hlogu hNexp
   -- Part 4: the positions below L.
-  have hLN := wheel_le_div_pow_twelve hu hLexp hNexp
+  have hsmall := pow_six_add_one_add_log_le_pow_eight u (2 * (K : ℝ) + 2) (by linarith)
+    (by linarith) hlogu
+  have hLN := wheel_le_mul_one_div hLexp (pow_twelve_eq_exp hu0) hsmall hNexp
   -- Adding up (shared `twin_prime_count_le_of_parts`): product plus truncation error ≤ 3/u¹².
   have hPE : ∏ p ∈ active_primes L, (1 - twin_g p) +
       ((active_primes L).val.map twin_g).esymm (2 * m + 1) ≤ 3 * (1 / u ^ 12) := by linarith
