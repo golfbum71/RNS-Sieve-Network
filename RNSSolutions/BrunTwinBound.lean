@@ -17,7 +17,7 @@ import Mathlib.Tactic.NormNum
 # Proofs for BrunTwinBound
 
 Imports claims only, never other nodes' proofs. The bound is a step from
-`BrunPureSieve.bonferroni_even_fn` (at g(n) = n(n + 2)), `BrunTwinCount.twin_multiples_count`
+`BrunPureSieve.bonferroni_even_fn` (at g(n) = n(n + 2)), `BrunTwinCount.shift_multiples_count` (at c = 2)
 and `BrunTruncation.truncation_error`, taken as named hypotheses; the arrows
 are joined in `RNSSolutions/Assemble.lean`. The link to twin primes rests on
 no other node.
@@ -50,7 +50,7 @@ theorem twin_rho_div_prod (D : Finset ℕ) :
 
 /-- The claim `twin_sifted_bound`, from Brun's Bonferroni bound for twins, the twin multiples count
 and the truncation error. -/
-theorem twin_sifted_bound_step (hbon : bonferroni_even_fn) (hcount : twin_multiples_count)
+theorem twin_sifted_bound_step (hbon : bonferroni_even_fn) (hcount : shift_multiples_count)
     (htr : truncation_error) : twin_sifted_bound := by
   -- Take the wheels, N and an even cut-off t.
   intro W N t hW ht
@@ -78,7 +78,8 @@ theorem twin_sifted_bound_step (hbon : bonferroni_even_fn) (hcount : twin_multip
     have hDW : D ⊆ W := Finset.mem_powerset.mp (Finset.mem_filter.mp hD).1
     have hDp : ∀ p ∈ D, p.Prime := fun p hp => hW p (hDW hp)
     -- and its multiple count is N × (its twin share) up to an error of its twin roots;
-    have hc := hcount D N hDp
+    have hc := hcount D 2 N hDp
+    rw [← RNS.BrunSieveFacts.twin_rho_eq_shift_rho D hDp] at hc
     rw [← twin_rho_div_prod D]
     rw [abs_le, mul_div_assoc] at hc
     -- whichever the sign, the term is within the bound.

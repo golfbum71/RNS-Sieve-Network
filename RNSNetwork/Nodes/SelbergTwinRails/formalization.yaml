@@ -40,7 +40,7 @@ conclusions:
     $$\begin{aligned} &\#\{\,1 \le m \le N : \gcd(Q_z,\ m(m+2)) = 1\,\} \\ &\qquad \le \frac{N}{H(z, y)} + \sum_{\substack{d \mid Q_z \\ d \le y}} 6^{\omega(d)} \end{aligned}$$
   imports:
   - SelbergBound.v1.selberg_bound
-  - BrunTwinCount.v1.twin_multiples_count
+  - BrunTwinCount.v1.shift_multiples_count
   imports_status: identified
   justifications:
   - id: lean-proof

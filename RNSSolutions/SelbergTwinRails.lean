@@ -23,7 +23,7 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real   -- `Real.sqrt`, `Real.log`, 
 # Proofs for SelbergTwinRails
 
 Imports claims only. `selberg_twin_columns_bound` is a step from
-`SelbergBound.selberg_bound` and `BrunTwinCount.twin_multiples_count`, taken as
+`SelbergBound.selberg_bound` and `BrunTwinCount.shift_multiples_count` (at shift 2), taken as
 named hypotheses.
 `twin_selberg_sum_lower` is proved outright (Mathlib only).
 `selberg_twin_bound` is a step from `selberg_twin_columns_bound` and
@@ -155,7 +155,7 @@ private theorem multSum_eq (N z : ℕ) (y : ℝ) (hy : 1 ≤ y) (d : ℕ) :
 /-- The error of each divisor of the wheel product is at most 2 to the number
 of its prime factors (`BrunTwinCount`). -/
 private theorem rem_le (N z : ℕ) (y : ℝ) (hy : 1 ≤ y)
-    (h_tc : RNS.BrunTwinCount.twin_multiples_count)
+    (h_tc : RNS.BrunTwinCount.shift_multiples_count)
     {d : ℕ} (hd : d ∣ twin_wheel_product z) :
     |BoundingSieve.rem (s := (twin_sieve N z y hy).toBoundingSieve) d| ≤
       (2 : ℝ) ^ ArithmeticFunction.cardDistinctFactors d := by
@@ -167,15 +167,17 @@ private theorem rem_le (N z : ℕ) (y : ℝ) (hy : 1 ≤ y)
         ((Nat.dvd_of_mem_primeFactors hp).trans hd))⟩
   have hprod : ∏ p ∈ d.primeFactors, p = d := Nat.prod_primeFactors_of_squarefree hsq
   have hprod' : d.primeFactors.prod id = d := hprod
-  have hrho : RNS.BrunTwinCount.twin_rho d.primeFactors = 2 ^ d.primeFactors.card := by
-    unfold RNS.BrunTwinCount.twin_rho
-    rw [Finset.prod_congr rfl (fun p hp => ite_eq_right (by have := (hD p hp).2; omega)),
+  -- No wheel here divides 2 (all are at least 5), so each has two roots.
+  have hrho : RNS.BrunTwinCount.shift_rho 2 d.primeFactors = 2 ^ d.primeFactors.card := by
+    unfold RNS.BrunTwinCount.shift_rho
+    rw [Finset.prod_congr rfl (fun p hp => ite_eq_right
+        (fun h => by have := Nat.le_of_dvd two_pos h; have := (hD p hp).2; omega)),
       Finset.prod_const]
   have hnu : twin_nu d = (2 : ℝ) ^ d.primeFactors.card / d := by
     rw [twin_nu_apply hd0, Finset.prod_div_distrib, Finset.prod_const]
     congr 1
     rw [← Nat.cast_prod, hprod]
-  have key := h_tc d.primeFactors N (fun p hp => (hD p hp).1)
+  have key := h_tc d.primeFactors 2 N (fun p hp => (hD p hp).1)
   rw [hprod', hrho] at key
   unfold BoundingSieve.rem
   rw [multSum_eq]
@@ -222,7 +224,7 @@ private theorem bounding_eq (N z : ℕ) (y : ℝ) (hy : 1 ≤ y) :
 for the twin columns. -/
 theorem selberg_twin_columns_bound_step
     (h_sb : RNS.SelbergBound.selberg_bound)
-    (h_tc : RNS.BrunTwinCount.twin_multiples_count) :
+    (h_tc : RNS.BrunTwinCount.shift_multiples_count) :
     selberg_twin_columns_bound := by
   intro N z y hy
   have h := h_sb (twin_sieve N z y hy)

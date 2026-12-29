@@ -59,7 +59,7 @@ def selberg_twin_columns_bound : Prop :=
 - `twin_selberg_sum` (this node) — Selberg's twin sum: over the divisors `l` of the wheel product with `l²` at most the level `y`, the product over the prime factors of `l` of 2 over (the prime − 2).
 - `twin_wheel_product` (this node) — The product of the wheels from 5 up to (not including) `z`.
 
-**Rests on:** [`SelbergBound.selberg_bound`](SelbergBound.md#selberg_bound), [`BrunTwinCount.twin_multiples_count`](BrunTwinCount.md#twin_multiples_count)
+**Rests on:** [`SelbergBound.selberg_bound`](SelbergBound.md#selberg_bound), [`BrunTwinCount.shift_multiples_count`](BrunTwinCount.md#shift_multiples_count)
 
 **Proof:** `RNS.SelbergTwinRails.selberg_twin_columns_bound_step` in [`RNSSolutions/SelbergTwinRails.lean`](../../RNSSolutions/SelbergTwinRails.lean)
 

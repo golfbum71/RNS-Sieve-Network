@@ -16,45 +16,6 @@ $`\rho_c(d) = \prod_{p \mid d} \rho_c(p)`$ with $`\rho_c(p) = 1`$ if $`p \mid c`
 
 ## Claims
 
-<a id="twin_multiples_count"></a>
-### `twin_multiples_count`
-
-For a product of different prime wheels, the positions m up to N where the product divides m × (m + 2) number N times (the number of twin roots) divided by the product, off by at most the number of twin roots.
-
-Up to N, the twin multiples of a product of distinct prime wheels number N times twin_rho over the product, off by at most twin_rho.
-
-**In mathematical notation:**
-
-For every $`N \ge 0`$:
-
-
-```math
-\left|\ \#\{\,1 \le m \le N : d \mid m(m+2)\,\} - N\,\frac{\rho(d)}{d}\ \right| \le \rho(d)
-```
-
-```lean
-/-- In plain words: For a product of different prime wheels, the positions m up to N where the
-product divides m × (m + 2) number N times (the number of twin roots) divided by the product,
-off by at most the number of twin roots.
-
-**The twin multiples count.** For a set of distinct prime wheels with
-product `d`, the positions `m` from 1 to `N` where `d` divides `m (m + 2)`
-number `N · twin_rho / d`, off by at most `twin_rho`. -/
-def twin_multiples_count : Prop :=
-  ∀ (D : Finset Nat) (N : Nat), (∀ p ∈ D, p.Prime) →
-    |((((Finset.Ioc 0 N).filter (fun m => D.prod id ∣ m * (m + 2))).card : ℕ) : ℝ)
-        - (N : ℝ) * ((twin_rho D : ℕ) : ℝ) / ((D.prod id : ℕ) : ℝ)|
-      ≤ ((twin_rho D : ℕ) : ℝ)
-```
-
-**Terms used:**
-
-- `twin_rho` (this node) — The number of twin roots in one cycle of the product of `D`: one for the wheel at 2, two for every other wheel, multiplied together.
-
-**Rests on:** [`BrunTwinCount.shift_multiples_count`](BrunTwinCount.md#shift_multiples_count)
-
-**Proof:** `RNS.BrunTwinCount.twin_multiples_count_step` in [`RNSSolutions/BrunTwinCount.lean`](../../RNSSolutions/BrunTwinCount.lean)
-
 <a id="shift_multiples_count"></a>
 ### `shift_multiples_count`
 
@@ -96,7 +57,7 @@ def shift_multiples_count : Prop :=
 
 ## Explanation
 
-For distinct prime wheels with product d, the positions m from 1 to N where d divides m times m plus 2 number N times twin_rho divided by d, off by at most twin_rho, where twin_rho is one for the wheel at 2 and two for each other wheel, multiplied together. Both counts are special cases of PatternUpperBound's multiples count for any set of linear forms (here m and m + c), and are proved from it; they are kept as claims because BrunTwinBound and SelbergTwinRails use them with the explicit root count rather than the blocked counts of a set of forms.
+For distinct prime wheels with product d, the positions m from 1 to N where d divides m times m plus c number N times shift_rho divided by d, off by at most shift_rho, where shift_rho is one for a wheel dividing c and two for each other wheel, multiplied together; the twin count is c = 2. This is a special case of PatternUpperBound's multiples count for any set of linear forms (here m and m + c), and is proved from it; it is kept as a claim because BrunTwinBound and SelbergTwinRails use it with the explicit root count rather than the blocked counts of a set of forms.
 
 **What it adds:** BrunPureSieve bounds the twin survivors by inclusion-exclusion whose terms count twin multiples of products of wheels; this node counts those multiples, used in BrunTwinBound.
 
@@ -120,10 +81,10 @@ How this node was found and built, including changes of approach that the final 
 - 2026-11-09: SelbergTwinRails: prime pairs at any gap and Goldbach pairs, built clean (standard axioms); BrunTwinCount: multiples count at any shift
 - 2026-12-29: Outside review: the twin count is now the shift count at c = 2 (six twin lemmas removed); the periodic-count lemmas moved to the shared PeriodicCount module; title says the count is up to an error of the number of twin roots
 - 2026-12-29: Outside review, Geoffrey Fischer's rule on special implementations: the counts are the general multiples count of PatternUpperBound at the forms m and m + c, with no method of their own, so they are now proved from it (BrunTwinCount rests on PatternUpperBound); the claims stay, since BrunTwinBound and SelbergTwinRails use the explicit root counts
+- 2026-12-29: Outside review, Geoffrey Fischer's rule on special implementations: twin_multiples_count was shift_multiples_count at c = 2 with the root count rewritten, so the claim is removed; BrunTwinBound and SelbergTwinRails take shift_multiples_count at c = 2, with twin_rho = shift_rho 2 for prime wheels in the shared BrunSieveFacts
 
 ## Used by
 
-- [`BrunTwinCount`](BrunTwinCount.md)
 - [`BrunTwinBound`](BrunTwinBound.md)
 - [`SelbergTwinRails`](SelbergTwinRails.md)
 

@@ -40,7 +40,7 @@ conclusions:
     $$\begin{aligned} S_W(N) \le\ & N \left(\ \prod_{p \in W} \bigl(1 - g(p)\bigr) + e_{t+1}\right) \\ & + \sum_{\substack{d \mid M \\ \omega(d) \le t}} \rho(d) \end{aligned}$$
   imports:
   - BrunPureSieve.v1.bonferroni_even_fn
-  - BrunTwinCount.v1.twin_multiples_count
+  - BrunTwinCount.v1.shift_multiples_count
   - BrunTruncation.v1.truncation_error
   imports_status: identified
   justifications:

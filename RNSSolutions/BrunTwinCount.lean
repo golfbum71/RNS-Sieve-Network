@@ -18,11 +18,8 @@ Imports claims only, never other nodes' proofs.
   position (the residue 0) when it divides `c`, and two (0 and minus `c`) otherwise, which is
   `shift_rho`. At `c = 0` the two forms are one form, `m`; for prime wheels the product divides
   `m · m` exactly when it divides `m`, and every wheel blocks one position.
-* `twin_multiples_count` is a step from `shift_multiples_count` at `c = 2`: a prime wheel divides
-  2 exactly when it is 2.
-
-The special counts are kept as claims because `BrunTwinBound` and `SelbergTwinRails` use them with
-the explicit root count (`twin_rho`, `shift_rho`) rather than the blocked counts of a set of forms.
+The count is kept as a claim because `SelbergTwinRails` and `BrunTwinBound` use it with the
+explicit root count `shift_rho` rather than the blocked counts of a set of forms.
 -/
 
 namespace RNS.BrunTwinCount
@@ -135,20 +132,6 @@ theorem shift_multiples_count_step (h : pattern_multiples_count) : shift_multipl
     rw [hfilt, hrho]
     exact h {(1, 0), (1, c)} D N hD
 
-/-- **Routine.** For prime wheels the twin root count is the root count at shift 2: a prime
-divides 2 exactly when it is 2. -/
-theorem twin_rho_eq_shift_rho (D : Finset ℕ) (hD : ∀ p ∈ D, p.Prime) :
-    twin_rho D = shift_rho 2 D :=
-  Finset.prod_congr rfl fun p hp => by
-    simp only [Nat.prime_dvd_prime_iff_eq (hD p hp) Nat.prime_two]
-
-/-- The claim `twin_multiples_count`, from `shift_multiples_count` at shift 2. -/
-theorem twin_multiples_count_step (h : shift_multiples_count) : twin_multiples_count := by
-  intro D N hD
-  rw [twin_rho_eq_shift_rho D hD]
-  exact h D 2 N hD
-
 end RNS.BrunTwinCount
 
 #print axioms RNS.BrunTwinCount.shift_multiples_count_step
-#print axioms RNS.BrunTwinCount.twin_multiples_count_step
