@@ -64,7 +64,8 @@ theorem sawtooth_identity_step (hL : legendre_count) : sawtooth_identity := by
   have hSW := Finset.mem_powerset.mp hS
   -- For each choice: (a k-ths of the cycle) / (chosen product) = a × (other product) / k, and the
   -- cycle / (chosen product) = (other product).
-  rw [floor_step W S hW hSW, RNS.SurvivorFacts.prod_div_prod_eq_prod_sdiff W S hW hSW]
+  rw [floor_step W S hW hSW, RNS.SurvivorFacts.prod_div_prod_eq_prod_sdiff W S
+    (fun q hq => (hW q (hSW hq)).ne_zero) hSW]
   -- a × (other product) = k × (quotient) + (remainder).
   have h := Nat.div_add_mod (a * (W \ S).prod id) k
   have h2 : (k : Int) * ((a * (W \ S).prod id / k : Nat) : Int)
