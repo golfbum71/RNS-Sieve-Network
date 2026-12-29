@@ -44,8 +44,8 @@ conclusions:
       file imports claims only, never proofs. Recorded as noncompliant only because no Comparator
       receipt exists yet.
   designated: lean-proof
-- id: longest_blocked_run_eq_max_gap_sub_one
-  declaration: RNS.BlockingRuns.longest_blocked_run_eq_max_gap_sub_one
+- id: exists_blocked_run_iff_exists_survivor_gap_ge
+  declaration: RNS.BlockingRuns.exists_blocked_run_iff_exists_survivor_gap_ge
   summary: Some setting blocks a run of a given length exactly when some gap between consecutive
     survivors is at least one longer.
   plain: "Some choice of blocked positions covers a stretch of a given length exactly when some gap between consecutive survivors is at least one longer than that stretch."
@@ -64,8 +64,8 @@ conclusions:
   - id: lean-proof
     kind: lean-noncompliant
     solution: RNSSolutions/BlockingRuns.lean
-    declaration: RNS.BlockingRuns.longest_blocked_run_eq_max_gap_sub_one_step
-    assembled: RNSSolutions/Assemble.lean (RNS.BlockingRuns.longest_blocked_run_eq_max_gap_sub_one_holds)
+    declaration: RNS.BlockingRuns.exists_blocked_run_iff_exists_survivor_gap_ge_step
+    assembled: RNSSolutions/Assemble.lean (RNS.BlockingRuns.exists_blocked_run_iff_exists_survivor_gap_ge_holds)
     note: Lean proof of the step from the imported claim, taken as a named hypothesis; the proof
       file imports claims only, never proofs. Recorded as noncompliant only because no Comparator
       receipt exists yet.
@@ -92,3 +92,5 @@ history:
     note: "Add BlockingRuns: settings are shifts; longest blocked run = largest survivor gap - 1"
   - date: "2026-11-05"
     note: "BlockingRuns: have instead of haveI (linter)"
+  - date: "2026-12-29"
+    note: "Outside review: longest_blocked_run_eq_max_gap_sub_one renamed exists_blocked_run_iff_exists_survivor_gap_ge (the claim is an if-and-only-if for each length, not an equality of a longest run and a largest gap); same statement"

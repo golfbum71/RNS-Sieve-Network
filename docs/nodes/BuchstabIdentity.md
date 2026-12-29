@@ -338,6 +338,9 @@ How this node was found and built, including changes of approach that the final 
 
 ## Used by
 
+- [`UniformSubdivision`](UniformSubdivision.md)
+- [`LehmerSplit`](LehmerSplit.md)
+- [`LargestGap`](LargestGap.md)
 - [`PetiteSieve`](PetiteSieve.md)
 
 ## Files

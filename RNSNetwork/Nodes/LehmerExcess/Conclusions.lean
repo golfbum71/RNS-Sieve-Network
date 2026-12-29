@@ -28,7 +28,7 @@ fraction `a / k` of the cycle).
 
 namespace RNS.LehmerExcess
 
-/-- In plain words: For at least one wheel, when every wheel leaves remainder (k − 1) on division by k,
+/-- In plain words: For a nonempty set of wheels, each leaving remainder (k − 1) on division by k,
 the count of survivors at the end of each of the first k − 1 of the k equal pieces of the cycle
 differs from its fair share by an exact formula: plus or minus two to the number of wheels, scaled
 by how far the piece is from the middle.

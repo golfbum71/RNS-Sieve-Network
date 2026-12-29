@@ -17,7 +17,7 @@ $`\Phi_W(x) = \#\{\,1 \le n \le x : q \nmid n \text{ for all } q \in W\,\}`$ cou
 <a id="lehmer_excess_closed_form"></a>
 ### `lehmer_excess_closed_form`
 
-For at least one wheel, when every wheel leaves remainder (k − 1) on division by k, the count of survivors at the end of each of the first k − 1 of the k equal pieces of the cycle differs from its fair share by an exact formula: plus or minus two to the number of wheels, scaled by how far the piece is from the middle.
+For a nonempty set of wheels, each leaving remainder (k − 1) on division by k, the count of survivors at the end of each of the first k − 1 of the k equal pieces of the cycle differs from its fair share by an exact formula: plus or minus two to the number of wheels, scaled by how far the piece is from the middle.
 
 With every wheel one short of the number of intervals, twice the number of intervals times the excess at the end of each interval is minus (minus one to the number of wheels) times two to the number of wheels times (twice the count of intervals minus their number).
 
@@ -31,7 +31,7 @@ Let $`W`$ be nonempty with $`q \equiv -1 \pmod k`$ for every $`q \in W`$, and $`
 ```
 
 ```lean
-/-- In plain words: For at least one wheel, when every wheel leaves remainder (k − 1) on division by k,
+/-- In plain words: For a nonempty set of wheels, each leaving remainder (k − 1) on division by k,
 the count of survivors at the end of each of the first k − 1 of the k equal pieces of the cycle
 differs from its fair share by an exact formula: plus or minus two to the number of wheels, scaled
 by how far the piece is from the middle.
@@ -60,7 +60,7 @@ def lehmer_excess_closed_form : Prop :=
 
 ## Explanation
 
-When every wheel leaves remainder one less than the number of intervals (for six intervals, every wheel on the 6n-1 side), the survivor count's excess over its proportional share at the end of each interval except the last (for at least one wheel) has an exact closed form, of size two to the number of wheels times the distance of the fraction from one half. The 6n-1 side of Lehmer's picture, and the natural partner to UniformSubdivision's 6n-1-side claim. Checked numerically beforehand on 1,479 cases.
+When every wheel leaves remainder one less than the number of intervals (for six intervals, every wheel on the 6n-1 side), the survivor count's excess over its proportional share at the end of each interval except the last (for a nonempty set of wheels) has an exact closed form, of size two to the number of wheels times the distance of the fraction from one half. The 6n-1 side of Lehmer's picture, and the natural partner to UniformSubdivision's 6n-1-side claim. Checked numerically beforehand on 1,479 cases.
 
 **Key step:** prod_mod: a product of wheels each one short of k leaves remainder 1 on division by k for an even number of wheels and k − 1 for an odd number; feeding that into the Sawtooth identity turns every term into the same two-valued pattern.
 

@@ -280,11 +280,12 @@ difference in the overhang.
   form is a special case); restated by Grob and Schmitt, arXiv:1905.03117
   (2019), Theorems 6-9. The 6n+1-side column form uses Lehmer's mechanism;
   the 6n-1-side correction was not found in the literature searched.
-- Lean: `frozen_wheels_repeat`, `one_wheel_removed`, `uniform_subdivision`,
+- Lean: `frozen_wheels_repeat`, `uniform_subdivision`,
   `uniform_subdivision_plus_side`, `uniform_subdivision_minus_side`,
   `column_frozen_repeat`, `column_one_wheel_removed` (proved in `RNSSolutions/UniformSubdivision.lean`; no source file)
-- Rests on: Vocabulary only
-- Status: Clean. All seven claims proved; `#print axioms` shows only the
+- Rests on: `BuchstabIdentity` (`legendre_phi_recurrence`, Meissel's identity, for
+  `uniform_subdivision`)
+- Status: Clean. All six claims proved; `#print axioms` shows only the
   standard three (Geoffrey Fischer, 2026-11-04). Checked numerically
   beforehand on 3,647 cases.
 
@@ -292,7 +293,7 @@ difference in the overhang.
 If one wheel leaves remainder 1 on division by a chosen number of intervals, the survivors of the cycle split evenly across that many equal intervals (endpoints rounded down). With wheels 2 and 3 frozen, each column splits evenly when a wheel leaves remainder 1 on division by the least common multiple of 6 and the number of intervals. UniformSubdivision's whole-count claim is the case of the rotating prime minus one intervals.
 - Sources: [D. H. Lehmer, The distribution of totatives, Canad. J. Math. 7 (1955), 347-357](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/A1B6054448396406512E4ECE51DC6ADD/S0008414X00030467a.pdf/distribution_of_totatives.pdf) — Theorem 4 is the whole-count form
 - Lean: `lehmer_even_split`, `lehmer_even_split_column` (proved in `RNSSolutions/LehmerSplit.lean`)
-- Rests on: `UniformSubdivision`
+- Rests on: `UniformSubdivision`, `BuchstabIdentity`
 - Status: Clean. Both claims proved; `#print axioms` shows only the standard three.
 
 ### 23. `SurvivorSymmetry` — survivors are mirror-symmetric
@@ -347,7 +348,7 @@ For the wheels up to 13 (cycle 30030), the gaps between consecutive survivors ta
 ### 30. `BlockingRuns` — blocking runs and the largest survivor gap
 A setting of the wheels (one blocked position per wheel) is a shift of the ordinary sieve, by the Chinese Remainder Theorem; so a run of consecutive numbers can be blocked by some setting exactly when some gap between consecutive survivors is at least one longer. This is proved for each length; so the longest blocked run is one less than the largest survivor gap (Jacobsthal's function of the cycle length, standard background). Once JacobsthalQuadratic is added (planned), such runs will be at most a constant times the square of the number of wheels.
 - Sources: [DeepMind formal-conjectures, Erdős Problem 687 / Green's Open Problem 46](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/687.lean) — states the problem
-- Lean: `blocked_run_is_shift`, `longest_blocked_run_eq_max_gap_sub_one` (proved in `RNSSolutions/BlockingRuns.lean`)
+- Lean: `blocked_run_is_shift`, `exists_blocked_run_iff_exists_survivor_gap_ge` (proved in `RNSSolutions/BlockingRuns.lean`)
 - Rests on: `CRT`
 - Status: Clean. Both claims proved; `#print axioms` shows only the standard three.
 
@@ -378,12 +379,12 @@ Hardy–Littlewood term's 387,236 (ratio 1.132).
 Adding one wheel at most doubles the largest gap between the survivor count and its proportional share, minus one over the new prime (Codecà and Nair 1998, Theorem 1(i)). The gap bound is stated at the whole numbers: at most the bound at the top of each jump, at least minus the bound just before the next whole number, which is the same as a bound at every real point. Proof: by Meissel's identity the new gap is the old gap at the point minus the old gap at the point divided by the new prime; comparing with the first survivor above (or the last one below) the point divided by the new prime gives two bounds, and one of them always reaches twice the bound minus one over the new prime. Checked numerically beforehand on 156 cases (wheels from 2 to 13, cycles up to 100,000). As proved, differs from the plan: the bound is proved in this discrete form directly, with no supremum over real fractions. Still planned: the exact mean-square formula.
 - Sources: [P. Codecà and M. Nair, Extremal values of Delta(x,N), Canad. Math. Bull. 41 (1998), 335-347](https://doi.org/10.4153/CMB-1998-046-3) — Theorem 1(i); Theorem 3(i) for the mean square
 - Lean: `largest_gap_add_wheel` (step, assembled) (with `share`, `gap_bound`) (`RNSSolutions/LargestGap.lean`); still planned: `mean_square_gap`
-- Rests on: `UniformSubdivision` (`frozen_wheels_repeat`, `one_wheel_removed`); planned also `Sawtooth`
+- Rests on: `UniformSubdivision` (`frozen_wheels_repeat`), `BuchstabIdentity` (`legendre_phi_recurrence`); planned also `Sawtooth`
 - Scope: mean_square_gap: Tier 3: its proof integrates the squared gap over the cycle (Theorem 4(v), via Franel's formula) and needs real integration.
 - Status: Partly built. `largest_gap_add_wheel` built on GitHub, standard axioms only. `mean_square_gap` planned.
 
 ### 34. `LehmerExcess` — the closed form for the 6n-1 type (Codecà–Nair)
-When every wheel leaves remainder one less than the number of intervals (for six intervals, every wheel on the 6n-1 side), the survivor count's excess over its proportional share at the end of each interval except the last (for at least one wheel) has an exact closed form, of size two to the number of wheels times the distance of the fraction from one half. The 6n-1 side of Lehmer's picture, and the natural partner to UniformSubdivision's 6n-1-side claim. Checked numerically beforehand on 1,479 cases.
+When every wheel leaves remainder one less than the number of intervals (for six intervals, every wheel on the 6n-1 side), the survivor count's excess over its proportional share at the end of each interval except the last (for a nonempty set of wheels) has an exact closed form, of size two to the number of wheels times the distance of the fraction from one half. The 6n-1 side of Lehmer's picture, and the natural partner to UniformSubdivision's 6n-1-side claim. Checked numerically beforehand on 1,479 cases.
 - Sources: [P. Codecà and M. Nair, Extremal values of Delta(x,N), Canad. Math. Bull. 41 (1998), 335-347](https://doi.org/10.4153/CMB-1998-046-3) — Theorem 2 and the identity in its proof (read from the paper); [D. H. Lehmer, The distribution of totatives, Canad. J. Math. 7 (1955), 347-357](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/A1B6054448396406512E4ECE51DC6ADD/S0008414X00030467a.pdf/distribution_of_totatives.pdf) — Theorem 8, as recorded in the node list; not yet checked against the paper
 - Lean: `lehmer_excess_closed_form` (proved in `RNSSolutions/LehmerExcess.lean`)
 - Rests on: `Sawtooth`
@@ -763,7 +764,8 @@ million.
 
 Not given new nodes, because the network already has them: Legendre's
 identities for the survivor count (periodicity and the one-wheel recurrence
-are `UniformSubdivision.frozen_wheels_repeat` and `one_wheel_removed`; the
+are `UniformSubdivision.frozen_wheels_repeat` and
+`BuchstabIdentity.legendre_phi_recurrence`; the
 mirror is `SurvivorSymmetry`; the signed count is `Sawtooth.legendre_count`),
 and Dirichlet's theorem for the columns (`DirichletColumns`).
 
@@ -1011,7 +1013,7 @@ Check here before searching again. Links pinned to a commit were current on
   over survivor positions, proved equal to their supremum over real
   fractions; (2) their inequalities (7) and (8) by the neighbouring-survivor
   argument; (3) the case split that gives Thm 1(i). Their identity (I) is
-  `UniformSubdivision.one_wheel_removed` written as a gap.
+  `BuchstabIdentity.legendre_phi_recurrence` written as a gap.
 
 **Tier 3: needs heavier Mathlib**
 - **Mean-square identity** (Codecà and Nair 1998, Thm 3(i); moved up from

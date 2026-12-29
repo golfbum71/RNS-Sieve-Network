@@ -6,6 +6,7 @@ Authors: Geoffrey Fischer
 import Mathlib
 import RNSNetwork.Nodes.LargestGap.Conclusions
 import RNSNetwork.Nodes.UniformSubdivision.Conclusions
+import RNSNetwork.Nodes.BuchstabIdentity.Conclusions
 
 /-!
 # Proofs for LargestGap
@@ -377,14 +378,14 @@ private theorem lower_side (W : Finset ℕ) (p : ℕ) (D : ℚ) (hp : p.Prime)
 /-- The claim `largest_gap_add_wheel`: **adding one wheel at most doubles the
 largest gap, minus one over the new prime**, as a step from
 `UniformSubdivision.frozen_wheels_repeat` and
-`UniformSubdivision.one_wheel_removed`.
+`BuchstabIdentity.legendre_phi_recurrence` (Meissel's identity).
 
 Roadmap: Meissel's identity writes the new count through the old one; frozen
 wheels give the new share (the old share times (p − 1)/p); then the upper and
 lower sides above finish the two halves of the bound. -/
 theorem largest_gap_add_wheel_step
     (hF : RNS.UniformSubdivision.frozen_wheels_repeat)
-    (hO : RNS.UniformSubdivision.one_wheel_removed) : largest_gap_add_wheel := by
+    (hL : RNS.BuchstabIdentity.legendre_phi_recurrence) : largest_gap_add_wheel := by
   intro W p D hp hW hpW hD0
   classical
   -- the old gap bound, spelled out
@@ -395,7 +396,9 @@ theorem largest_gap_add_wheel_step
   have hM : ∀ n : ℕ, count_upto (insert p W) n = count_upto W n - count_upto W (n / p) := by
     intro n
     unfold count_upto
-    rw [hO W p n hp hW hpW,
+    have hO := hL W p n hW hp hpW
+    rw [show (survivors_upto (insert p W) n).card
+        = (survivors_upto W n).card - (survivors_upto W (n / p)).card by omega,
       Nat.cast_sub (Finset.card_le_card (survivors_upto_mono W (Nat.div_le_self n p)))]
   -- the new share: the old share times (p − 1)/p
   have hshare : share (insert p W) = share W * ((p : ℚ) - 1) / p := by

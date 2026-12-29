@@ -43,24 +43,6 @@ conclusions:
     declaration: RNS.UniformSubdivision.frozen_wheels_repeat_holds
     note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet.
   designated: lean-proof
-- id: one_wheel_removed
-  declaration: RNS.UniformSubdivision.one_wheel_removed
-  summary: Adding a new prime wheel removes exactly its multiples, which match one-for-one
-    the old survivors up to the bound divided by the new prime (Meissel's identity).
-  plain: "Adding a new prime wheel removes exactly its multiples among the old survivors, and those match one-for-one the old survivors up to the bound divided by the new prime (Meissel's identity)."
-  math: |
-    For every $N \ge 0$:
-
-    $$\Phi_{W+p}(N) = \Phi_W(N) - \Phi_W\!\left(\left\lfloor \tfrac{N}{p} \right\rfloor\right)$$
-  imports: []
-  imports_status: none
-  justifications:
-  - id: lean-proof
-    kind: lean-noncompliant
-    solution: RNSSolutions/UniformSubdivision.lean
-    declaration: RNS.UniformSubdivision.one_wheel_removed_holds
-    note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet.
-  designated: lean-proof
 - id: uniform_subdivision
   declaration: RNS.UniformSubdivision.uniform_subdivision
   summary: With one wheel rotating, the full cycle splits into as many equal intervals as
@@ -71,14 +53,18 @@ conclusions:
     For every $K \ge 0$:
 
     $$\Phi_{W+p}\!\left(\left\lfloor \frac{K M p}{p-1} \right\rfloor\right) = K\,\Phi_W(M)$$
-  imports: []
-  imports_status: none
+  imports:
+  - BuchstabIdentity.v1.legendre_phi_recurrence
+  imports_status: identified
   justifications:
   - id: lean-proof
     kind: lean-noncompliant
     solution: RNSSolutions/UniformSubdivision.lean
-    declaration: RNS.UniformSubdivision.uniform_subdivision_holds
-    note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet.
+    declaration: RNS.UniformSubdivision.uniform_subdivision_step
+    assembled: RNSSolutions/Assemble.lean (RNS.UniformSubdivision.uniform_subdivision_holds)
+    note: Lean step checked by `lake build RNSSolutions` (standard axioms only), from its import
+      taken as a named hypothesis. Recorded as noncompliant only because no Comparator receipt
+      exists yet.
   designated: lean-proof
 - id: uniform_subdivision_plus_side
   declaration: RNS.UniformSubdivision.uniform_subdivision_plus_side
@@ -177,3 +163,5 @@ history:
     note: "Record frozen_wheels_repeat as proved on the UniformSubdivision page"
   - date: "2026-11-04"
     note: "Mark UniformSubdivision as built: all five claims proved"
+  - date: "2026-12-29"
+    note: "Outside review: one_wheel_removed was the same statement as BuchstabIdentity.legendre_phi_recurrence (covered by another means), so it was dropped; uniform_subdivision, LehmerSplit and LargestGap now take Buchstab's claim. Meissel's identity with a test is proved once in RNSSolutions/Shared/SurvivorFacts.lean and gives both Buchstab's claim and the column form"

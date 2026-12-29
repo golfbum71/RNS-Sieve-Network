@@ -56,7 +56,7 @@ def largest_gap_add_wheel : Prop :=
 
 - `gap_bound` (this node) — The gap between the survivor count and its share stays within `D`.
 
-**Rests on:** [`UniformSubdivision.frozen_wheels_repeat`](UniformSubdivision.md#frozen_wheels_repeat), [`UniformSubdivision.one_wheel_removed`](UniformSubdivision.md#one_wheel_removed)
+**Rests on:** [`UniformSubdivision.frozen_wheels_repeat`](UniformSubdivision.md#frozen_wheels_repeat), [`BuchstabIdentity.legendre_phi_recurrence`](BuchstabIdentity.md#legendre_phi_recurrence)
 
 **Proof:** `RNS.LargestGap.largest_gap_add_wheel_step` in [`RNSSolutions/LargestGap.lean`](../../RNSSolutions/LargestGap.lean)
 
@@ -89,6 +89,7 @@ How this node was found and built, including changes of approach that the final 
 - 2026-12-08: LargestGap: name the quotient and remainder, witness and arithmetic fixes from the build
 - 2026-12-08: LargestGap: adding a wheel at most doubles the largest gap, minus one over the new prime, built clean (standard axioms)
 - 2026-12-08: LargestGap: node list, graph and wheel site regenerated
+- 2026-12-29: Meissel's identity now taken from BuchstabIdentity.legendre_phi_recurrence (UniformSubdivision.one_wheel_removed said the same and was dropped)
 
 ## Files
 

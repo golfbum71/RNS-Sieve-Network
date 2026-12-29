@@ -46,7 +46,7 @@ conclusions:
     $$\begin{aligned} & D \text{ is a gap bound for } W \\ &\quad \Longrightarrow \ 2D - \tfrac1p \ \text{ is one for } W \cup \{p\} \end{aligned}$$
   imports:
   - UniformSubdivision.v1.frozen_wheels_repeat
-  - UniformSubdivision.v1.one_wheel_removed
+  - BuchstabIdentity.v1.legendre_phi_recurrence
   imports_status: identified
   justifications:
   - id: lean-proof
@@ -82,3 +82,5 @@ history:
     note: "LargestGap: adding a wheel at most doubles the largest gap, minus one over the new prime, built clean (standard axioms)"
   - date: "2026-12-08"
     note: "LargestGap: node list, graph and wheel site regenerated"
+  - date: "2026-12-29"
+    note: "Meissel's identity now taken from BuchstabIdentity.legendre_phi_recurrence (UniformSubdivision.one_wheel_removed said the same and was dropped)"

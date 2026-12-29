@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Geoffrey Fischer
 -/
 import RNSNetwork.Nodes.BuchstabIdentity.Conclusions
+import RNSSolutions.Shared.SurvivorFacts
 import Mathlib
 
 /-!
@@ -52,72 +53,16 @@ private theorem filter_insert_lt {E : Finset Nat} {a q : Nat} (hlt : ∀ x ∈ E
   · rintro ⟨hx, hxq⟩
     exact ⟨Or.inr hx, hxq⟩
 
-/-- The claim `legendre_phi_recurrence`. -/
+/-- The claim `legendre_phi_recurrence`: Meissel's identity (shared `SurvivorFacts`) with no test. -/
 theorem legendre_phi_recurrence_holds : legendre_phi_recurrence := by
   -- Take prime wheels W, a new prime q not in W, and N.
   intro W q N hW hq hqW
-  -- q is positive.
-  have hq0 : 0 < q := hq.pos
-  -- The old survivors split into those q divides and those it does not.
-  have hsplit : ((survivors_upto W N).filter (fun k => q ∣ k)).card +
-      ((survivors_upto W N).filter (fun k => ¬ q ∣ k)).card = (survivors_upto W N).card :=
-    Finset.card_filter_add_card_filter_not _
-  -- Those q does not divide are the survivors of W with q added.
-  have h1 : (survivors_upto W N).filter (fun k => ¬ q ∣ k) = survivors_upto (insert q W) N := by
-    ext k
-    simp only [survivors_upto, Finset.mem_filter, Finset.mem_Icc, Finset.mem_insert,
-      forall_eq_or_imp]
-    tauto
-  -- Those q divides match one-for-one the old survivors up to N / q (divide by q / multiply by q):
-  have h2 : ((survivors_upto W N).filter (fun k => q ∣ k)).card =
-      (survivors_upto W (N / q)).card := by
-    apply Finset.card_nbij' (fun k => k / q) (fun j => q * j)
-    -- a multiple k = q j of q that survives W gives j:
-    · intro k hk
-      simp only [Finset.mem_coe, survivors_upto, Finset.mem_filter, Finset.mem_Icc] at hk ⊢
-      obtain ⟨⟨⟨h1k, hkN⟩, hsurv⟩, hqk⟩ := hk
-      obtain ⟨j, rfl⟩ := hqk
-      rw [Nat.mul_div_cancel_left j hq0]
-      refine ⟨⟨?_, ?_⟩, ?_⟩
-      -- j is at least 1,
-      · rcases Nat.eq_zero_or_pos j with hj | hj
-        · subst hj; simp at h1k
-        · exact hj
-      -- at most N / q,
-      · exact (Nat.le_div_iff_mul_le hq0).mpr (by rw [mul_comm]; exact hkN)
-      -- and survives W (a wheel dividing j would divide q j).
-      · intro r hr hrj
-        exact hsurv r hr (Dvd.dvd.mul_left hrj q)
-    -- a survivor j up to N / q gives q j:
-    · intro j hj
-      simp only [Finset.mem_coe, survivors_upto, Finset.mem_filter, Finset.mem_Icc] at hj ⊢
-      obtain ⟨⟨hj1, hjN⟩, hsurv⟩ := hj
-      refine ⟨⟨⟨?_, ?_⟩, ?_⟩, dvd_mul_right q j⟩
-      -- q j is at least 1,
-      · have := Nat.mul_pos hq0 hj1
-        omega
-      -- at most N,
-      · have := (Nat.le_div_iff_mul_le hq0).mp hjN
-        rw [mul_comm]; exact this
-      -- and survives W: a wheel dividing q j divides q or j; it is not q (q is not in W), and it
-      -- does not divide j.
-      · intro r hr hrd
-        rcases (Nat.Prime.dvd_mul (hW r hr)).mp hrd with h | h
-        · have hrq : r = q := (Nat.prime_dvd_prime_iff_eq (hW r hr) hq).mp h
-          subst hrq
-          exact hqW hr
-        · exact hsurv r hr h
-    -- Multiplying and dividing undo each other, both ways.
-    · intro k hk
-      simp only [Finset.mem_coe, Finset.mem_filter] at hk
-      show q * (k / q) = k
-      exact Nat.mul_div_cancel' hk.2
-    · intro j _
-      show q * j / q = j
-      exact Nat.mul_div_cancel_left j hq0
-  -- Put the two parts together.
-  rw [← h1, ← h2]
-  omega
+  have h := RNS.SurvivorFacts.filter_one_wheel_removed W q N (fun _ => True) (fun _ => True)
+    hq hW hqW (fun _ => Iff.rfl)
+  rw [Finset.filter_true_of_mem (fun _ _ => trivial),
+    Finset.filter_true_of_mem (fun _ _ => trivial),
+    Finset.filter_true_of_mem (fun _ _ => trivial)] at h
+  exact h
 
 /-- The claim `buchstab_identity`. -/
 theorem buchstab_identity_holds : buchstab_identity := by
