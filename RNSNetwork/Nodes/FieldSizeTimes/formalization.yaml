@@ -84,7 +84,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/FieldSizeTimes.lean
     declaration: RNS.FieldSizeTimes.consecutive_field_step
-    note: Lean step checked by `lake build RNSSolutions` (standard axioms only, 2026-12-29), from its
+    note: Lean step checked by `lake build RNSSolutions` (standard axioms only, 2026-12-28), from its
       imports taken as named hypotheses. Recorded as noncompliant only because no Comparator receipt exists
       yet.
   designated: lean-proof
