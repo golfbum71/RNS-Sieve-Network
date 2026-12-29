@@ -19,14 +19,11 @@ import RNSSolutions.DirichletColumns
 import RNSSolutions.HardyLittlewood
 import RNSSolutions.HensleyRichards
 import RNSSolutions.LinearForms
-import RNSSolutions.GapConjectures
 import RNSSolutions.SophieGermainWheel
 import RNSSolutions.GapTracks
 import RNSSolutions.UniformSubdivision
-import RNSSolutions.LehmerSplit
 import RNSSolutions.Sawtooth
 import RNSSolutions.SurvivorSymmetry
-import RNSSolutions.SpreadBounds
 import RNSSolutions.TwinShare
 import RNSSolutions.LehmerExcess
 import RNSSolutions.ShareBounds
@@ -231,26 +228,7 @@ theorem RNS.GapTracks.prime_gap_forbidden_two_from_six_plus_one_holds : RNS.GapT
 #print axioms RNS.GapTracks.prime_gap_forbidden_four_from_six_minus_one_holds
 #print axioms RNS.GapTracks.prime_gap_forbidden_two_from_six_plus_one_holds
 
-/-- `UniformSubdivision` → `LehmerSplit` (whole count). -/
-theorem RNS.LehmerSplit.lehmer_even_split_holds : RNS.LehmerSplit.lehmer_even_split :=
-  RNS.LehmerSplit.lehmer_even_split_step RNS.UniformSubdivision.frozen_wheels_repeat_holds
-    RNS.UniformSubdivision.one_wheel_removed_holds
 
-/-- `UniformSubdivision` → `LehmerSplit` (each column). -/
-theorem RNS.LehmerSplit.lehmer_even_split_column_holds :
-    RNS.LehmerSplit.lehmer_even_split_column :=
-  RNS.LehmerSplit.lehmer_even_split_column_step
-    RNS.UniformSubdivision.column_frozen_repeat_holds
-    RNS.UniformSubdivision.column_one_wheel_removed_holds
-
-#print axioms RNS.LehmerSplit.lehmer_even_split_holds
-#print axioms RNS.LehmerSplit.lehmer_even_split_column_holds
-
-/-- `Sawtooth` → `SpreadBounds`. -/
-theorem RNS.SpreadBounds.interval_spread_bound_holds : RNS.SpreadBounds.interval_spread_bound :=
-  RNS.SpreadBounds.interval_spread_bound_step RNS.Sawtooth.legendre_count_holds
-
-#print axioms RNS.SpreadBounds.interval_spread_bound_holds
 
 /-- `SurvivorCount` → `TwinShare`. -/
 theorem RNS.TwinShare.twin_share_eq_prod_holds : RNS.TwinShare.twin_share_eq_prod :=
@@ -259,12 +237,6 @@ theorem RNS.TwinShare.twin_share_eq_prod_holds : RNS.TwinShare.twin_share_eq_pro
 
 #print axioms RNS.TwinShare.twin_share_eq_prod_holds
 
-/-- `Sawtooth` → `SpreadBounds` (columns). -/
-theorem RNS.SpreadBounds.column_imbalance_bound_holds :
-    RNS.SpreadBounds.column_imbalance_bound :=
-  RNS.SpreadBounds.column_imbalance_bound_step RNS.Sawtooth.column_legendre_count_holds
-
-#print axioms RNS.SpreadBounds.column_imbalance_bound_holds
 
 /-- `Sawtooth` → `LehmerExcess`. -/
 theorem RNS.LehmerExcess.lehmer_excess_closed_form_holds :
