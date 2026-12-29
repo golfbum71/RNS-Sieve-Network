@@ -24,6 +24,17 @@ jobs:
       - name: Get prebuilt Mathlib
         run: lake exe cache get
 
+      # Our own finished build files from the last run (not Mathlib's). Lake checks
+      # each one against the text it was made from, so only changed files and the
+      # files that rest on them are built again.
+      - name: Restore our earlier build
+        uses: actions/cache/restore@v4
+        with:
+          path: .lake/build
+          key: rns-build-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            rns-build-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-
+
       - name: Build claims (lake build)
         run: |
           set -o pipefail
@@ -33,6 +44,14 @@ jobs:
         run: |
           set -o pipefail
           lake build RNSSolutions 2>&1 | tee solutions.log
+
+      # Kept even when a proof fails, so the next try only redoes what is left.
+      - name: Keep our build for the next run
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: .lake/build
+          key: rns-build-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Check axioms
         shell: python3 {0}
@@ -44,6 +63,17 @@ jobs:
           bad = [(n, a) for n, a in found
                  if not {x.strip() for x in a.split(",") if x.strip()} <= ok]
           print(f"Theorems checked: {len(found)}")
+          # Files kept from an earlier run have their messages repeated by Lake. Make
+          # sure of it: every `#print axioms` line in the proof files must have an answer.
+          import glob
+          asked = 0
+          for path in glob.glob("RNSSolutions/**/*.lean", recursive=True):
+              asked += sum(line.startswith("#print axioms ") for line in open(path, encoding="utf-8"))
+          none = len(re.findall(r"' does not depend on any axioms", text))
+          print(f"Axiom checks asked for: {asked}, answered: {len(found) + none}")
+          if len(found) + none < asked:
+              print("::error title=Axiom check incomplete::fewer answers than #print axioms lines")
+              sys.exit(1)
           for n, a in bad:
               print(f"::error title=Nonstandard axioms::{n}: [{' '.join(a.split())}]")
           if "declaration uses 'sorry'" in text:
