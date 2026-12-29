@@ -89,32 +89,19 @@ end RNS.UniformSubdivision
 
 namespace RNS.UniformSubdivision
 
-/-- **Routine.** The end of the `K`-th of the `p - 1` pieces of the new cycle is `K` old cycles plus
-the overhang `K M / (p - 1)` (with `M` the old cycle), and dividing that end by `p` gives the
-overhang: the shared `lehmer_floor` with `k = p - 1` and `t = 1`, since `p = (p - 1) × 1 + 1`. -/
-private theorem piece_end_pred (W : Finset Nat) (p K : Nat) (hp : p.Prime) :
-    K * (W.prod id * p) / (p - 1) = K * W.prod id + K * W.prod id / (p - 1) ∧
-      (K * W.prod id + K * W.prod id / (p - 1)) / p = K * W.prod id / (p - 1) := by
-  have h2 := hp.two_le
-  have hd : 0 < p - 1 := by omega
-  have hp1 : (p - 1) * 1 + 1 = p := by omega
-  obtain ⟨hE, hEp⟩ := RNS.SurvivorFacts.lehmer_floor (K * W.prod id) (p - 1) 1
-    (K * W.prod id / (p - 1)) (K * W.prod id % (p - 1)) (Nat.div_add_mod _ _) (Nat.mod_lt _ hd)
-  rw [hp1, mul_one] at hE hEp
-  exact ⟨by rw [← hE, Nat.mul_assoc], hEp⟩
-
 /-- **Uniform subdivision**, as a step from BuchstabIdentity's `legendre_phi_recurrence`
 (Meissel's identity). -/
 theorem uniform_subdivision_step (hL : RNS.BuchstabIdentity.legendre_phi_recurrence) :
     uniform_subdivision := by
   -- Take the wheels, the new prime p and the piece number K.
   intro W p K hp hW hpW
-  obtain ⟨hend, hNp⟩ := piece_end_pred W p K hp
-  -- Remove p's multiples (Meissel) at the end of the K-th piece, use the floor facts, and repeat
-  -- the old cycle K times; the overhang's survivors cancel exactly.
-  have hA := hL W p (K * (W.prod id * p) / (p - 1)) hW hp hpW
-  rw [hend, hNp, frozen_wheels_repeat_holds W K] at hA
-  rw [hend]
+  -- p = (p − 1) × 1 + 1: the shared count at the end of the K-th of the p − 1 pieces, with
+  -- Meissel's identity and the old cycle repeating; the overhang's survivors cancel exactly.
+  have h := RNS.SurvivorFacts.piece_count (fun N => (survivors_upto (insert p W) N).card)
+    (fun N => (survivors_upto W N).card) (fun N => (survivors_upto W N).card) (W.prod id) p
+    (p - 1) 1 K hp.one_lt (by have := hp.two_le; omega) (fun N => hL W p N hW hp hpW)
+    (frozen_wheels_repeat_holds W)
+  simp only [mul_one] at h
   omega
 
 end RNS.UniformSubdivision
@@ -191,25 +178,25 @@ theorem uniform_subdivision_plus_side_holds : uniform_subdivision_plus_side := b
   -- Take the wheels (with 2 and 3), the new prime p (one above a multiple of 6), the piece K and
   -- the column r.
   intro W p K r hp hW hpW h2 h3 hp6
-  obtain ⟨hend, hNp⟩ := piece_end_pred W p K hp
   -- Multiplying by a prime on the 6n+1 side keeps every column in place.
   have hr : ∀ j, p * j % 6 = r ↔ j % 6 = r := by
     intro j
     rw [Nat.mul_mod, hp6]
     omega
-  -- Meissel within the column at the end of the K-th piece,
-  have hA := column_one_wheel_removed_holds W p (K * (W.prod id * p) / (p - 1)) r r hp hW hpW hr
-  -- simplified with the floor facts and the column repeat.
-  rw [hend, hNp, column_frozen_repeat_holds W r K _ h2 h3] at hA
-  rw [hend]
+  -- The shared count at the end of the K-th piece, within the column (Meissel within the
+  -- column, and the column repeating with the cycle).
+  have h := RNS.SurvivorFacts.piece_count (fun N => (column_survivors_upto (insert p W) r N).card)
+    (fun N => (column_survivors_upto W r N).card) (fun N => (column_survivors_upto W r N).card)
+    (W.prod id) p (p - 1) 1 K hp.one_lt (by have := hp.two_le; omega)
+    (fun N => column_one_wheel_removed_holds W p N r r hp hW hpW hr)
+    (fun K N => column_frozen_repeat_holds W r K N h2 h3)
+  simp only [mul_one] at h
   omega
 
 /-- **Uniform subdivision, rotating wheel on the 6n-1 side**, proved. -/
 theorem uniform_subdivision_minus_side_holds : uniform_subdivision_minus_side := by
   -- Take the wheels, the new prime p (one below a multiple of 6), the piece K and the column r.
   intro W p K r hp hW hpW h2 h3 hp6
-  obtain ⟨hend, hNp⟩ := piece_end_pred W p K hp
-  rw [hend]
   -- Two cases on the column.
   by_cases hr15 : r = 1 ∨ r = 5
   · -- Multiplying by a prime on the 6n-1 side swaps the two columns.
@@ -217,16 +204,20 @@ theorem uniform_subdivision_minus_side_holds : uniform_subdivision_minus_side :=
       intro j
       rw [Nat.mul_mod, hp6]
       omega
-    -- Meissel within the column, with the columns swapped,
-    have hA := column_one_wheel_removed_holds W p (K * (W.prod id * p) / (p - 1)) r (6 - r)
-      hp hW hpW hr
-    -- simplified with the floor facts and the column repeat.
-    rw [hend, hNp, column_frozen_repeat_holds W r K _ h2 h3] at hA
-    omega
+    -- The shared count at the end of the K-th piece, with Meissel within the column taking the
+    -- old survivors from the other column.
+    have h := RNS.SurvivorFacts.piece_count
+      (fun N => (column_survivors_upto (insert p W) r N).card)
+      (fun N => (column_survivors_upto W r N).card)
+      (fun N => (column_survivors_upto W (6 - r) N).card)
+      (W.prod id) p (p - 1) 1 K hp.one_lt (by have := hp.two_le; omega)
+      (fun N => column_one_wheel_removed_holds W p N r (6 - r) hp hW hpW hr)
+      (fun K N => column_frozen_repeat_holds W r K N h2 h3)
+    simpa only [mul_one] using h
   · -- Every other column is empty, so both sides are zero.
     have h6r : ¬ (6 - r = 1 ∨ 6 - r = 5) := by omega
     -- Both sides are counts of empty columns.
-    have e1 := col_empty (insert p W) r (K * W.prod id + K * W.prod id / (p - 1))
+    have e1 := col_empty (insert p W) r (K * (W.prod id * p) / (p - 1))
       (Finset.mem_insert_of_mem h2) (Finset.mem_insert_of_mem h3) hr15
     have e2 := col_empty W (6 - r) (K * W.prod id / (p - 1)) h2 h3 h6r
     have e3 := col_empty W r (W.prod id) h2 h3 hr15
