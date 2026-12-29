@@ -96,24 +96,29 @@ private theorem column_survivors_upto_zero (W : Finset Nat) (r : Nat) :
   simp only [Finset.mem_filter, Finset.mem_Icc] at hk
   omega
 
+/-- **Routine.** For a prime `p` leaving remainder 1 on division by `k`, write `p = k t + 1`. The end
+of the `a`-th of `k` equal pieces of the cycle `M p` is `a t` old cycles plus the overhang `a M / k`,
+and dividing that end by `p` gives the overhang back. -/
+private theorem piece_end (p k a M : ℕ) (hp : p.Prime) (hpk : p % k = 1) :
+    ∃ t, 0 < k ∧ k * t + 1 = p ∧ a * (M * p) / k = a * t * M + a * M / k ∧
+      (a * t * M + a * M / k) / p = a * M / k := by
+  obtain ⟨hk, t, hpt⟩ := prime_eq_mul_add_one p k hp hpk
+  obtain ⟨hE, hEp⟩ := lehmer_floor (a * M) k t (a * M / k) (a * M % k) (Nat.div_add_mod _ _)
+    (Nat.mod_lt _ hk)
+  rw [hpt] at hE hEp
+  refine ⟨t, hk, hpt, ?_, ?_⟩
+  · rw [← Nat.mul_assoc, hE, Nat.mul_right_comm]
+  · rw [Nat.mul_right_comm] at hEp
+    exact hEp
+
 /-- **Lehmer's even split**, as a step from `frozen_wheels_repeat` and
 `one_wheel_removed`. -/
 theorem lehmer_even_split_step (h_rep : frozen_wheels_repeat) (h_rem : one_wheel_removed) :
     lehmer_even_split := by
   -- Take the wheels, the extra wheel p (remainder 1 on division by k) and the piece number a.
   intro W p k a hp hW hpW hpk
-  -- Write p = k t + 1 with k positive.
-  obtain ⟨hk, t, hpt⟩ := prime_eq_mul_add_one p k hp hpk
-  -- The floor arithmetic for the end of the a-th piece.
-  obtain ⟨hE, hEp⟩ := lehmer_floor (a * W.prod id) k t (a * W.prod id / k)
-    (a * W.prod id % k) (Nat.div_add_mod _ _) (Nat.mod_lt _ hk)
-  rw [hpt] at hE hEp
-  -- The end of the `a`-th interval is `a * t` frozen cycles plus an overhang.
-  have hend : a * (W.prod id * p) / k = a * t * W.prod id + a * W.prod id / k := by
-    rw [← Nat.mul_assoc, hE, Nat.mul_right_comm]
-  have hEp' : (a * t * W.prod id + a * W.prod id / k) / p = a * W.prod id / k := by
-    rw [Nat.mul_right_comm] at hEp
-    exact hEp
+  -- Write p = k t + 1; the end of the a-th piece is a t old cycles plus the overhang a M / k.
+  obtain ⟨t, -, hpt, hend, hEp'⟩ := piece_end p k a (W.prod id) hp hpk
   -- Survivors up to the end of the `a`-th interval.
   -- (UniformSubdivision: removing p and repeating the frozen cycle.)
   have hcount : (survivors_upto (insert p W) (a * (W.prod id * p) / k)).card
@@ -147,18 +152,8 @@ theorem lehmer_even_split_column_step (h_rep : column_frozen_repeat)
     (h_rem : column_one_wheel_removed) : lehmer_even_split_column := by
   -- Take the wheels, the extra wheel p, the piece number a and the column r.
   intro W p k a r hp hW hpW h2 h3 hpk hp6
-  -- Write p = k t + 1 with k positive.
-  obtain ⟨hk, t, hpt⟩ := prime_eq_mul_add_one p k hp hpk
-  -- The floor arithmetic for the end of the a-th piece.
-  obtain ⟨hE, hEp⟩ := lehmer_floor (a * W.prod id) k t (a * W.prod id / k)
-    (a * W.prod id % k) (Nat.div_add_mod _ _) (Nat.mod_lt _ hk)
-  rw [hpt] at hE hEp
-  -- The end of the a-th piece is a t old cycles plus the overhang.
-  have hend : a * (W.prod id * p) / k = a * t * W.prod id + a * W.prod id / k := by
-    rw [← Nat.mul_assoc, hE, Nat.mul_right_comm]
-  have hEp' : (a * t * W.prod id + a * W.prod id / k) / p = a * W.prod id / k := by
-    rw [Nat.mul_right_comm] at hEp
-    exact hEp
+  -- Write p = k t + 1; the end of the a-th piece is a t old cycles plus the overhang a M / k.
+  obtain ⟨t, -, hpt, hend, hEp'⟩ := piece_end p k a (W.prod id) hp hpk
   -- A wheel on the 6n+1 side keeps every column in place.
   have hr : ∀ j, p * j % 6 = r ↔ j % 6 = r := by
     intro j

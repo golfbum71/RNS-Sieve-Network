@@ -51,7 +51,8 @@ theorem ceiling_overshoot_step (hm : RNS.MertensThird.mertens_third_limit)
   -- Now show the claim's expression equals that product from 1 on, so the limits agree.
   refine h3.congr' ?_
   filter_upwards [Filter.eventually_gt_atTop (1 : ℝ)] with x hx
-  -- The product written out ...
+  -- The product written out. (`show` unfolds the composition with the square root from `hm.comp`
+  -- and the products from `Tendsto.mul`, into the shape the rewrites below act on.)
   show RNS.MertensThird.survivor_share (Real.sqrt x) * Real.log (Real.sqrt x) * 2 *
       ((Nat.primeCounting ⌊x⌋₊ : ℝ) * Real.log x / x)⁻¹ =
     -- ... should equal share × x / (prime count).
@@ -66,7 +67,8 @@ theorem ceiling_overshoot_step (hm : RNS.MertensThird.mertens_third_limit)
   · rw [hπ]
     simp
   -- ... otherwise clear denominators: the 2s and the logs cancel.
-  · first | (field_simp; ring) | field_simp
+  · field_simp
+    ring
 
 end RNS.CeilingOvershoot
 

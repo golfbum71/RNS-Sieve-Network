@@ -1003,7 +1003,7 @@ Nodes: [`GapConjectures`](docs/nodes/GapConjectures.md), [`GapTracks`](docs/node
 ```mermaid
 graph LR
   subgraph s1["<b>17. GapConjectures — Legendre, Brocard, Oppermann, Andrica</b>"]
-    c1["legendre_of_jacobsthal"]
+    c1["legendre_of_window_bound"]
     c2["brocard_of_four_survivors"]
     c3["oppermann_of_bound"]
     c4["andrica_of_oppermann"]
@@ -1197,9 +1197,9 @@ graph LR
   subgraph s37["150. BandSmoothCount (in Survivor shares and analytic inputs)"]
     c117["band_smooth_bound"]
   end
-  o1{{"<i>open conjecture</i><br/>jacobsthal_bound_holds"}}
-  o2{{"<i>open conjecture</i><br/>four_survivors_bound_holds"}}
-  o3{{"<i>open conjecture</i><br/>oppermann_bound_holds"}}
+  o1{{"<i>open conjecture</i><br/>legendre_window_bound"}}
+  o2{{"<i>open conjecture</i><br/>four_survivors_bound"}}
+  o3{{"<i>open conjecture</i><br/>oppermann_window_bound"}}
   o4{{"<i>open conjecture</i><br/>oppermann_conjecture"}}
   o1 -.-> c1
   o2 -.-> c2
@@ -1282,7 +1282,7 @@ graph LR
   class o1,o2,o3,o4 openconj;
   click c101 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/Wheel6.md#prime_gt_three_is_candidate" _blank
   click c102 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/CRT.md#crt_map_bijective" _blank
-  click c1 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/GapConjectures.md#legendre_of_jacobsthal" _blank
+  click c1 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/GapConjectures.md#legendre_of_window_bound" _blank
   click c2 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/GapConjectures.md#brocard_of_four_survivors" _blank
   click c3 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/GapConjectures.md#oppermann_of_bound" _blank
   click c4 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/GapConjectures.md#andrica_of_oppermann" _blank
@@ -2400,12 +2400,12 @@ The results nothing else builds on, each with everything beneath it.
 - [`LinearForms.sophieGermainSystem_admissible`](docs/nodes/LinearForms.md#sophiegermainsystem_admissible) — proved in Lean
 - [`LinearForms.sophie_germain_conjecture_of_dickson_conjecture`](docs/nodes/LinearForms.md#sophie_germain_conjecture_of_dickson_conjecture) — proved in Lean, assuming open conjecture(s)
   - `dickson_conjecture` — open conjecture, taken as a hypothesis
-- [`GapConjectures.legendre_of_jacobsthal`](docs/nodes/GapConjectures.md#legendre_of_jacobsthal) — proved in Lean, assuming open conjecture(s)
-  - `jacobsthal_bound_holds` — open conjecture, taken as a hypothesis
+- [`GapConjectures.legendre_of_window_bound`](docs/nodes/GapConjectures.md#legendre_of_window_bound) — proved in Lean, assuming open conjecture(s)
+  - `legendre_window_bound` — open conjecture, taken as a hypothesis
 - [`GapConjectures.brocard_of_four_survivors`](docs/nodes/GapConjectures.md#brocard_of_four_survivors) — proved in Lean, assuming open conjecture(s)
-  - `four_survivors_bound_holds` — open conjecture, taken as a hypothesis
+  - `four_survivors_bound` — open conjecture, taken as a hypothesis
 - [`GapConjectures.oppermann_of_bound`](docs/nodes/GapConjectures.md#oppermann_of_bound) — proved in Lean, assuming open conjecture(s)
-  - `oppermann_bound_holds` — open conjecture, taken as a hypothesis
+  - `oppermann_window_bound` — open conjecture, taken as a hypothesis
 - [`GapConjectures.andrica_of_oppermann`](docs/nodes/GapConjectures.md#andrica_of_oppermann) — proved in Lean, assuming open conjecture(s)
   - `oppermann_conjecture` — open conjecture, taken as a hypothesis
 - [`GapConjectures.legendre_of_oppermann`](docs/nodes/GapConjectures.md#legendre_of_oppermann) — proved in Lean, assuming open conjecture(s)
@@ -3070,9 +3070,9 @@ exactly the following, each recorded as such rather than claimed:
 - `prime_tuples_conjecture` — assumed by [`HensleyRichards.not_prime_tuples_and_second_hardy_littlewood`](docs/nodes/HensleyRichards.md#not_prime_tuples_and_second_hardy_littlewood)
 - `second_hardy_littlewood_conjecture` — assumed by [`HensleyRichards.not_prime_tuples_and_second_hardy_littlewood`](docs/nodes/HensleyRichards.md#not_prime_tuples_and_second_hardy_littlewood)
 - `dickson_conjecture` — assumed by [`LinearForms.sophie_germain_conjecture_of_dickson_conjecture`](docs/nodes/LinearForms.md#sophie_germain_conjecture_of_dickson_conjecture)
-- `jacobsthal_bound_holds` — assumed by [`GapConjectures.legendre_of_jacobsthal`](docs/nodes/GapConjectures.md#legendre_of_jacobsthal)
-- `four_survivors_bound_holds` — assumed by [`GapConjectures.brocard_of_four_survivors`](docs/nodes/GapConjectures.md#brocard_of_four_survivors)
-- `oppermann_bound_holds` — assumed by [`GapConjectures.oppermann_of_bound`](docs/nodes/GapConjectures.md#oppermann_of_bound)
+- `legendre_window_bound` — assumed by [`GapConjectures.legendre_of_window_bound`](docs/nodes/GapConjectures.md#legendre_of_window_bound)
+- `four_survivors_bound` — assumed by [`GapConjectures.brocard_of_four_survivors`](docs/nodes/GapConjectures.md#brocard_of_four_survivors)
+- `oppermann_window_bound` — assumed by [`GapConjectures.oppermann_of_bound`](docs/nodes/GapConjectures.md#oppermann_of_bound)
 - `oppermann_conjecture` — assumed by [`GapConjectures.andrica_of_oppermann`](docs/nodes/GapConjectures.md#andrica_of_oppermann), [`GapConjectures.legendre_of_oppermann`](docs/nodes/GapConjectures.md#legendre_of_oppermann), [`GapConjectures.brocard_of_oppermann`](docs/nodes/GapConjectures.md#brocard_of_oppermann)
 - `birdsey_schay_heuristic` — assumed by [`BirdseySchay.twin_count_at_squares`](docs/nodes/BirdseySchay.md#twin_count_at_squares), [`BirdseySchay.birdsey_schay_implies_twin_asymptotic`](docs/nodes/BirdseySchay.md#birdsey_schay_implies_twin_asymptotic), [`BirdseySchay.birdsey_schay_implies_infinite_twin_primes`](docs/nodes/BirdseySchay.md#birdsey_schay_implies_infinite_twin_primes)
 - `bateman_horn_sq_add_one` — assumed by [`PolynomialPatterns.landau_of_bateman_horn`](docs/nodes/PolynomialPatterns.md#landau_of_bateman_horn)
@@ -3190,7 +3190,7 @@ Nodes that apply the RNS to published work: proven results, cited theorems, or s
 - [`TwinShare`](docs/nodes/TwinShare.md)
   - [J. S. Birdsey and G. Schay, A Sieve for Twin Primes, arXiv:1906.09220](https://arxiv.org/abs/1906.09220) — the exact share their second method uses
 - [`InadmissibleOccurrences`](docs/nodes/InadmissibleOccurrences.md)
-  - [DeepMind formal-conjectures, OeisA1223.conjecture (statement; proof hosted by Epoch AI)](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/OEIS/1223.lean) — implies, mathematically, the negation of OeisA1223.conjecture (the link to its n-th-prime formulation is not formalized)
+  - [DeepMind formal-conjectures, OeisA1223.conjecture (statement; proof hosted by Epoch AI)](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/OEIS/1223.lean) — implies, mathematically, OeisA1223.conjecture, which states that the guess (every gap block from the third gap on recurs infinitely often) is false; the block 2, 4, 2, 4, 2 is the counterexample (the link to its n-th-prime formulation is not formalized)
 - [`GapCertificate`](docs/nodes/GapCertificate.md)
   - [M. Ziller, On differences between consecutive numbers coprime to primorials, arXiv:2007.01808 (2020)](https://arxiv.org/abs/2007.01808) — records de Polignac's guess and tabulates the missing gaps (Table 1); this node proves the wheels-up-to-13 row
   - [T. F. Bloom, Erdős Problem 854](https://www.erdosproblems.com/854) — Erdős's guess and the Lacampagne-Selfridge computation at 2·3·5·7·11·13
