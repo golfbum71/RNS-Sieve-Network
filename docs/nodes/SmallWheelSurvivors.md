@@ -88,7 +88,7 @@ def small_wheel_survivors : Prop :=
 - `survivors_upto` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The numbers from 1 to `N` that survive every wheel in `W`: none of the wheel sizes divides them.
 - `active_primes` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The wheels in use: every prime below `limit`.
 
-**Rests on:** [`SmallWheelSurvivors.legendre_error`](SmallWheelSurvivors.md#legendre_error), [`MertensThird.mertens_third`](MertensThird.md#mertens_third)
+**Rests on:** [`SmallWheelSurvivors.legendre_error`](SmallWheelSurvivors.md#legendre_error), [`MertensThird.mertens_third_limit`](MertensThird.md#mertens_third_limit)
 
 **Proof:** `RNS.SmallWheelSurvivors.small_wheel_survivors_step` in [`RNSSolutions/SmallWheelSurvivors.lean`](../../RNSSolutions/SmallWheelSurvivors.lean)
 
