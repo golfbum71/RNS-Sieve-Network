@@ -29,7 +29,9 @@ factor leaving remainder 1 on division by the number of intervals forces an
 even split. Here the number of intervals is the rotating prime minus one; the
 general form, any number of intervals `k` with the rotating prime leaving
 remainder 1 on division by `k`, is the node `LehmerSplit`, which rests on this
-one.
+one. The claims here stay at `p - 1` pieces on purpose: this node is the
+network's own framing (one wheel rotating, the rest frozen, read by column),
+and Lehmer's general theorem is kept as the separate node built on it.
 G. F. Grob and M. Schmitt, arXiv:1905.03117 (2019), Theorems 6-9, restate
 it. The 6n+1-side column form runs on the same mechanism; the 6n-1-side
 correction term was not found in the literature searched so far.
