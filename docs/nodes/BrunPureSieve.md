@@ -49,7 +49,9 @@ For even $`t`$:
 /-- In plain words: If you run inclusion-exclusion over the wheels but stop after sets of an even
 size, you get at least the true number of survivors.
 
-**Stopping at an even number of wheels overcounts** (Bonferroni). -/
+**Stopping at an even number of wheels overcounts** (Bonferroni). This is the
+classical inequality with floor counts `N / d`; it is `bonferroni_even_fn` at
+`g = id`, and is kept in the classical form, as Geoffrey Fischer decided. -/
 def bonferroni_even : Prop :=
   ∀ (W : Finset Nat) (N t : Nat), (∀ q ∈ W, q.Prime) → Even t →
     ((survivors_upto W N).card : ℤ) ≤ truncated_count W N t
@@ -84,7 +86,9 @@ For odd $`t`$:
 /-- In plain words: If you stop after sets of an odd size, you get at most the true number of
 survivors.
 
-**Stopping at an odd number of wheels undercounts** (Bonferroni). -/
+**Stopping at an odd number of wheels undercounts** (Bonferroni). The classical
+form with floor counts; it is `bonferroni_odd_fn` at `g = id`, kept in the
+classical form, as Geoffrey Fischer decided. -/
 def bonferroni_odd : Prop :=
   ∀ (W : Finset Nat) (N t : Nat), (∀ q ∈ W, q.Prime) → Odd t →
     truncated_count W N t ≤ ((survivors_upto W N).card : ℤ)
@@ -207,6 +211,7 @@ How this node was found and built, including changes of approach that the final 
 - 2026-12-29: Outside review: the plain Bonferroni bounds and the exact count are now the function version with g = id (one sum-swap argument instead of two), using the shared SurvivorFacts.prod_dvd_iff; twin_bonferroni_upper described as the first step towards Brun's bound
 - 2026-12-29: Outside review: the second route to Legendre's count renamed legendre_count_holds (in this namespace); the exact case of the pointwise sum now uses Mathlib's Finset.sum_powerset_neg_one_pow_card
 - 2026-12-29: Outside review, Geoffrey Fischer's rule on special implementations: twin_bonferroni_upper was bonferroni_even_fn at g(n) = n(n + 2) with nothing of its own, so the claim is removed; BrunTwinBound now takes bonferroni_even_fn
+- 2026-12-29: Outside review: bonferroni_even and bonferroni_odd noted as the any-function versions at g = id; kept in the classical floor-count form by Geoffrey Fischer's decision
 
 ## Used by
 

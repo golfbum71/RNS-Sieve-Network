@@ -37,7 +37,9 @@ def truncated_count (W : Finset Nat) (N t : Nat) : ℤ :=
 /-- In plain words: If you run inclusion-exclusion over the wheels but stop after sets of an even
 size, you get at least the true number of survivors.
 
-**Stopping at an even number of wheels overcounts** (Bonferroni). -/
+**Stopping at an even number of wheels overcounts** (Bonferroni). This is the
+classical inequality with floor counts `N / d`; it is `bonferroni_even_fn` at
+`g = id`, and is kept in the classical form, as Geoffrey Fischer decided. -/
 def bonferroni_even : Prop :=
   ∀ (W : Finset Nat) (N t : Nat), (∀ q ∈ W, q.Prime) → Even t →
     ((survivors_upto W N).card : ℤ) ≤ truncated_count W N t
@@ -45,7 +47,9 @@ def bonferroni_even : Prop :=
 /-- In plain words: If you stop after sets of an odd size, you get at most the true number of
 survivors.
 
-**Stopping at an odd number of wheels undercounts** (Bonferroni). -/
+**Stopping at an odd number of wheels undercounts** (Bonferroni). The classical
+form with floor counts; it is `bonferroni_odd_fn` at `g = id`, kept in the
+classical form, as Geoffrey Fischer decided. -/
 def bonferroni_odd : Prop :=
   ∀ (W : Finset Nat) (N t : Nat), (∀ q ∈ W, q.Prime) → Odd t →
     truncated_count W N t ≤ ((survivors_upto W N).card : ℤ)
