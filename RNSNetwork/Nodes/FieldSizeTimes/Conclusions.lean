@@ -3,7 +3,7 @@ Copyright (c) 2026 Geoffrey Fischer. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Geoffrey Fischer
 -/
-import RNSNetwork.Nodes.PileUpLock.Conclusions
+import RNSNetwork.Vocabulary
 import Mathlib.Order.Interval.Finset.Defs
 import Mathlib.Data.Int.Interval
 
@@ -32,7 +32,7 @@ Proof: `RNSSolutions/FieldSizeTimes.lean`. Metadata: `formalization.yaml`.
 
 namespace RNS.FieldSizeTimes
 
-open RNS.PileUpLock
+open RNS.LonelyRunner
 
 /-- In plain words: When the lap is cut into as many parts as there are runners, a point is far
 enough from the start exactly when it is not the start itself.

@@ -17,8 +17,7 @@ node:
     a number sharing a factor with the smaller cycle shares one with every multiple of it (gcd_ne_one_of_dvd),
     the fact behind the lemma''s other half. Together these are the lifting facts behind Lemma 7, not the
     lemma as stated. This is the same climb as rotating one more wheel into the combined cycle. Trakulthongchai
-    2026, Definition 6 and Lemma 7: the sieve on the modulus that took the record to nine and ten runners.
-    Uses only the vocabulary of PileUpLock.'
+    2026, Definition 6 and Lemma 7: the sieve on the modulus that took the record to nine and ten runners.'
   key_step: "far_scale_holds: multiplying both the number of parts and the position by the same positive number multiplies every distance by it, so \"far\" is unchanged; everything else is bookkeeping on top."
   notation: |
     $\|x\|$ is the distance from $x$ to the nearest whole number.

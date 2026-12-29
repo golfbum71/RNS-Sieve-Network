@@ -48,7 +48,7 @@ def team_shift : Prop :=
 
 **Terms used:**
 
-- `has_lonely_time` ([`PileUpLock`](PileUpLock.md)) — The runner standing still has some lonely moment at a time that is a fraction.
+- `has_lonely_time` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The runner standing still has some lonely moment at a time that is a fraction.
 
 **Rests on:** [`ModulusLift.far_scale`](ModulusLift.md#far_scale)
 
@@ -87,8 +87,8 @@ def team_shift_step : Prop :=
 
 **Terms used:**
 
-- `lonely_runner_upto` ([`PileUpLock`](PileUpLock.md)) — The Lonely Runner Conjecture for fields of up to `c + 1` runners, at times that are fractions: every set of at most `c` distinct nonzero speeds has a lonely moment for the runner standing still.
-- `has_lonely_time` ([`PileUpLock`](PileUpLock.md)) — The runner standing still has some lonely moment at a time that is a fraction.
+- `lonely_runner_upto` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The Lonely Runner Conjecture for fields of up to `c + 1` runners, at times that are fractions: every set of at most `c` distinct nonzero speeds has a lonely moment for the runner standing still.
+- `has_lonely_time` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The runner standing still has some lonely moment at a time that is a fraction.
 
 **Rests on:** [`TeamShift.team_shift`](TeamShift.md#team_shift)
 
@@ -98,7 +98,7 @@ def team_shift_step : Prop :=
 
 ## Explanation
 
-Normalize so the runner to be lonely stands still. Suppose all moving runners but one share a common factor, while all speeds together share none. Take a good time for the team (from the conjecture for one runner fewer) and step the clock forward by multiples of one over the shared factor: every team runner returns to the same place, and the last runner moves among evenly spaced spots, one of which is good. So the set is lonely. Rosenfeld 2025, Lemma 5. The working form of Geo's team (co-dependent) idea: the team need not be at the start, only already well spread. Conditional: the conjecture for one runner fewer is a named hypothesis. As proved, differs from the plan: stronger than Rosenfeld's Lemma 5, since the team's factor need only fail to divide the extra speed (the PileUpLock condition), not all speeds sharing no factor; the team must have at least two runners (Rosenfeld uses the lemma for at least three moving runners). The good spot is at least a quarter of a lap away, enough for the enlarged field of at least four runners. Uses only the vocabulary of PileUpLock (no claim of it), and the stretching rule of ModulusLift (far_scale).
+Normalize so the runner to be lonely stands still. Suppose all moving runners but one share a common factor, while all speeds together share none. Take a good time for the team (from the conjecture for one runner fewer) and step the clock forward by multiples of one over the shared factor: every team runner returns to the same place, and the last runner moves among evenly spaced spots, one of which is good. So the set is lonely. Rosenfeld 2025, Lemma 5. The working form of Geo's team (co-dependent) idea: the team need not be at the start, only already well spread. Conditional: the conjecture for one runner fewer is a named hypothesis. As proved, differs from the plan: stronger than Rosenfeld's Lemma 5, since the team's factor need only fail to divide the extra speed (the PileUpLock condition), not all speeds sharing no factor; the team must have at least two runners (Rosenfeld uses the lemma for at least three moving runners). The good spot is at least a quarter of a lap away, enough for the enlarged field of at least four runners. Uses the stretching rule of ModulusLift (far_scale).
 
 **Key step:** team_shift_holds_from: shifting the team's lonely time by whole multiples of 1/q (scaled) leaves every team runner in the same place, while the extra runner, whose speed q does not divide, steps through evenly spaced spots, one of which lies between a quarter and three quarters of the lap (spaced_quarter).
 

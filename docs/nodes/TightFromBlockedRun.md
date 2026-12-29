@@ -173,7 +173,7 @@ def single_acceleration_tight : Prop :=
 
 - `blocked_run` (this node) — A blocked run: every number from `lo` to `hi` shares a factor with `r` (is blocked by one of the wheels of `r`).
 - `accelerated` (this node) — The consecutive speeds `1, …, n - 1` with the speed `r` replaced by `m * r`.
-- `lonely_at` ([`PileUpLock`](PileUpLock.md)) — A lonely moment for the runner standing still.
+- `lonely_at` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — A lonely moment for the runner standing still.
 - `never_strictly_lonely` (this node) — Never strictly lonely: at every time that is a fraction, some speed in `V` is at most `1 / n` of a lap from the start.
 
 **Rests on:** [`TightFromBlockedRun.consecutive_covered`](TightFromBlockedRun.md#consecutive_covered), [`TightFromBlockedRun.one_step_replacement`](TightFromBlockedRun.md#one_step_replacement), [`TightFromBlockedRun.blocked_run_short`](TightFromBlockedRun.md#blocked_run_short), [`FieldSizeTimes.field_size_far_iff`](FieldSizeTimes.md#field_size_far_iff)
@@ -288,7 +288,7 @@ def several_acceleration_tight : Prop :=
 
 - `blocked_run` (this node) — A blocked run: every number from `lo` to `hi` shares a factor with `r` (is blocked by one of the wheels of `r`).
 - `multi_accelerated` (this node) — The consecutive speeds `1, …, n - 1` with each speed `j` multiplied by `mult j`.
-- `lonely_at` ([`PileUpLock`](PileUpLock.md)) — A lonely moment for the runner standing still.
+- `lonely_at` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — A lonely moment for the runner standing still.
 - `never_strictly_lonely` (this node) — Never strictly lonely: at every time that is a fraction, some speed in `V` is at most `1 / n` of a lap from the start.
 
 **Rests on:** [`TightFromBlockedRun.consecutive_covered`](TightFromBlockedRun.md#consecutive_covered), [`TightFromBlockedRun.one_step_replacement`](TightFromBlockedRun.md#one_step_replacement), [`TightFromBlockedRun.accelerated_large`](TightFromBlockedRun.md#accelerated_large), [`TightFromBlockedRun.accelerated_even`](TightFromBlockedRun.md#accelerated_even), [`FieldSizeTimes.field_size_far_iff`](FieldSizeTimes.md#field_size_far_iff)

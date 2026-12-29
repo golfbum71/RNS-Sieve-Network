@@ -26,10 +26,10 @@ least a third of a lap away, and this happens only for unlocked targets
 measure every speed relative to one whole-number speed. That is a corollary, not a
 separate claim (`shared_point_pile_up` in the proof file).
 
-This file also holds the shared vocabulary of the Lonely Runner family:
-`far`, `lonely_at`, `has_lonely_time`, `lonely_runner_upto`. These use times
-that are fractions; the usual statement with real times is equivalent (a
-classical fact, not proved here).
+Times are fractions; the usual statement with real times is equivalent (a
+classical fact, not proved here). The words shared by the Lonely Runner family
+(`far`, `lonely_at`, `has_lonely_time`, `lonely_runner_upto`) are in
+`RNSNetwork/Vocabulary.lean`.
 
 Original to this project (Geo's pile-up idea). Proof:
 `RNSSolutions/PileUpLock.lean`. Metadata: `formalization.yaml`.
@@ -37,30 +37,7 @@ Original to this project (Geo's pile-up idea). Proof:
 
 namespace RNS.PileUpLock
 
-/-- **At least one `n`-th of a lap from the start.** The point `y / m` of a lap
-(read as the remainder of `y` on division by `m`) is at least `1 / n` of a lap
-from the start, measured both ways round. -/
-def far (n m : ℕ) (y : ℤ) : Prop :=
-  (m : ℤ) ≤ (n : ℤ) * (y % (m : ℤ)) ∧ (m : ℤ) ≤ (n : ℤ) * ((m : ℤ) - y % (m : ℤ))
-
-/-- **A lonely moment for the runner standing still.** The runner to be lonely
-stands at the start (speed 0, after measuring all speeds relative to it); the
-moving runners have the speeds in `S`. At the time `k / m` (with `m` positive)
-every moving runner is at least `1 / (number of runners)` of a lap away. -/
-def lonely_at (S : Finset ℤ) (m : ℕ) (k : ℤ) : Prop :=
-  0 < m ∧ ∀ v ∈ S, far (S.card + 1) m (v * k)
-
-/-- The runner standing still has some lonely moment at a time that is a fraction. -/
-def has_lonely_time (S : Finset ℤ) : Prop :=
-  ∃ m : ℕ, ∃ k : ℤ, lonely_at S m k
-
-/-- **The Lonely Runner Conjecture for fields of up to `c + 1` runners**, at
-times that are fractions: every set of at most `c` distinct nonzero speeds has
-a lonely moment for the runner standing still. Open in general; proved in the
-literature for small fields, for example eight runners by Rosenfeld (arXiv 2509.14111). Used only as
-a named hypothesis. -/
-def lonely_runner_upto (c : ℕ) : Prop :=
-  ∀ S : Finset ℤ, 0 ∉ S → S.card ≤ c → has_lonely_time S
+open RNS.LonelyRunner
 
 /-- In plain words: A group of runners (the pack) are all at the start at a time with a given
 denominator exactly when that denominator divides the pack's greatest common factor of speeds

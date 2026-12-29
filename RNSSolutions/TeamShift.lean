@@ -22,7 +22,7 @@ quarter of a lap is also short of three quarters.
 
 namespace RNS.TeamShift
 
-open RNS.PileUpLock
+open RNS.LonelyRunner
 
 /-- **Step.**
 

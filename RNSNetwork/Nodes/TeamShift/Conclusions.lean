@@ -3,7 +3,7 @@ Copyright (c) 2026 Geoffrey Fischer. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Geoffrey Fischer
 -/
-import RNSNetwork.Nodes.PileUpLock.Conclusions
+import RNSNetwork.Vocabulary
 
 /-!
 # TeamShift — a team sharing a factor: shift the clock, the team stays put
@@ -29,7 +29,7 @@ Proof: `RNSSolutions/TeamShift.lean`. Metadata: `formalization.yaml`.
 
 namespace RNS.TeamShift
 
-open RNS.PileUpLock
+open RNS.LonelyRunner
 
 /-- In plain words: If a team of at least two runners has a lonely moment and all their speeds share
 a factor that does not divide one more runner's speed, then the team together with that extra

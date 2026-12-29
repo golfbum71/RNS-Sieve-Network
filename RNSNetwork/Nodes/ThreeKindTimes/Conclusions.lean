@@ -3,7 +3,7 @@ Copyright (c) 2026 Geoffrey Fischer. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Geoffrey Fischer
 -/
-import RNSNetwork.Nodes.PileUpLock.Conclusions
+import RNSNetwork.Vocabulary
 import Mathlib.Data.Nat.Prime.Defs
 
 /-!
@@ -36,7 +36,7 @@ Original to this project. Proof: `RNSSolutions/ThreeKindTimes.lean`.
 
 namespace RNS.ThreeKindTimes
 
-open RNS.PileUpLock
+open RNS.LonelyRunner
 
 /-- **A team is together** at the time `k / m`: every two members of `T` are at
 the same place, that is, `m` divides the difference of their speeds times `k`. -/

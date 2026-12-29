@@ -3,7 +3,7 @@ Copyright (c) 2026 Geoffrey Fischer. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Geoffrey Fischer
 -/
-import RNSNetwork.Nodes.PileUpLock.Conclusions
+import RNSNetwork.Vocabulary
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Order.Interval.Finset.Nat
 
@@ -22,14 +22,14 @@ common multiple divides the product of the speeds
 (`counterexample_lcm_dvd_product`).
 
 Rosenfeld 2025, Lemma 4 (arXiv 2509.14111). The general form of the even/odd
-pulse. Uses only the vocabulary of `PileUpLock` (no claim of it).
+pulse. Rests on no other node.
 
 Proof: `RNSSolutions/SmallDivisorPulse.lean`. Metadata: `formalization.yaml`.
 -/
 
 namespace RNS.SmallDivisorPulse
 
-open RNS.PileUpLock
+open RNS.LonelyRunner
 
 /-- In plain words: If some number from 2 up to the number of runners divides none of the speeds,
 then at the time one over that number every moving runner is far enough from the runner standing

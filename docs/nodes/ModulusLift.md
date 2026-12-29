@@ -50,7 +50,7 @@ def far_scale : Prop :=
 
 **Terms used:**
 
-- `far` ([`PileUpLock`](PileUpLock.md)) — At least one `n`-th of a lap from the start.
+- `far` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — At least one `n`-th of a lap from the start.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
@@ -189,7 +189,7 @@ def gcd_ne_one_of_dvd : Prop :=
 
 ## Explanation
 
-A list of speeds is good at a denominator when some time with that denominator is lonely. A good time with one denominator is also good with any multiple of it (stretch the numerator by the same factor), and whether a list is good depends only on the speeds' remainders. So a list whose remainders were good at a smaller cycle never needs checking at a larger cycle built on it (good_at_map_emod_of_dvd); a number sharing a factor with the smaller cycle shares one with every multiple of it (gcd_ne_one_of_dvd), the fact behind the lemma's other half. Together these are the lifting facts behind Lemma 7, not the lemma as stated. This is the same climb as rotating one more wheel into the combined cycle. Trakulthongchai 2026, Definition 6 and Lemma 7: the sieve on the modulus that took the record to nine and ten runners. Uses only the vocabulary of PileUpLock.
+A list of speeds is good at a denominator when some time with that denominator is lonely. A good time with one denominator is also good with any multiple of it (stretch the numerator by the same factor), and whether a list is good depends only on the speeds' remainders. So a list whose remainders were good at a smaller cycle never needs checking at a larger cycle built on it (good_at_map_emod_of_dvd); a number sharing a factor with the smaller cycle shares one with every multiple of it (gcd_ne_one_of_dvd), the fact behind the lemma's other half. Together these are the lifting facts behind Lemma 7, not the lemma as stated. This is the same climb as rotating one more wheel into the combined cycle. Trakulthongchai 2026, Definition 6 and Lemma 7: the sieve on the modulus that took the record to nine and ten runners.
 
 **Key step:** far_scale_holds: multiplying both the number of parts and the position by the same positive number multiplies every distance by it, so "far" is unchanged; everything else is bookkeeping on top.
 

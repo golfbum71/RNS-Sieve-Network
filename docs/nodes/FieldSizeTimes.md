@@ -43,7 +43,7 @@ def field_size_far_iff : Prop :=
 
 **Terms used:**
 
-- `far` ([`PileUpLock`](PileUpLock.md)) — At least one `n`-th of a lap from the start.
+- `far` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — At least one `n`-th of a lap from the start.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
@@ -80,7 +80,7 @@ def field_size_lonely_iff : Prop :=
 
 **Terms used:**
 
-- `lonely_at` ([`PileUpLock`](PileUpLock.md)) — A lonely moment for the runner standing still.
+- `lonely_at` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — A lonely moment for the runner standing still.
 
 **Rests on:** [`FieldSizeTimes.field_size_far_iff`](FieldSizeTimes.md#field_size_far_iff)
 
@@ -115,7 +115,7 @@ def consecutive_field : Prop :=
 
 **Terms used:**
 
-- `lonely_at` ([`PileUpLock`](PileUpLock.md)) — A lonely moment for the runner standing still.
+- `lonely_at` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — A lonely moment for the runner standing still.
 
 **Rests on:** [`FieldSizeTimes.field_size_lonely_iff`](FieldSizeTimes.md#field_size_lonely_iff)
 

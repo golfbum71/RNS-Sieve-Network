@@ -20,8 +20,8 @@ node:
     than Rosenfeld''s Lemma 5, since the team''s factor need only fail to divide the extra speed (the
     PileUpLock condition), not all speeds sharing no factor; the team must have at least two runners (Rosenfeld
     uses the lemma for at least three moving runners). The good spot is at least a quarter of a lap away,
-    enough for the enlarged field of at least four runners. Uses only the vocabulary of PileUpLock (no
-    claim of it), and the stretching rule of ModulusLift (far_scale).'
+    enough for the enlarged field of at least four runners. Uses the stretching rule
+    of ModulusLift (far_scale).'
   key_step: "team_shift_holds_from: shifting the team's lonely time by whole multiples of 1/q (scaled) leaves every team runner in the same place, while the extra runner, whose speed q does not divide, steps through evenly spaced spots, one of which lies between a quarter and three quarters of the lap (spaced_quarter)."
   notation: |
     $\|x\|$ is the distance from $x$ to the nearest whole number.

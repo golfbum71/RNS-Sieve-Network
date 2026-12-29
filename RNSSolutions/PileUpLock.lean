@@ -24,6 +24,8 @@ import Mathlib.Tactic
 
 namespace RNS.PileUpLock
 
+open RNS.LonelyRunner
+
 /-- The claim `pack_together_iff`. -/
 theorem pack_together_iff_holds : pack_together_iff := by
   intro ι P sp m k
