@@ -72,11 +72,10 @@ conclusions:
   summary: "The Brun-Hooley bound (Ford Thm 2.3): survivors at most X times the product over the ranges of (product of one minus the shares plus total share to the b+1 over (b+1)!), plus the absolute remainders of the choices."
   plain: "Splitting the wheels into ranges and stopping Brun's sieve at an even number of wheels in each range, the survivors are at most X times the product over the ranges of (the range's survival product plus a truncation error), plus the remainders of all the choices used (Ford, Theorem 2.3)."
   math: |
-    If the $q$ are prime, every $b_i$ is even and $0 \le g(q) \le 1$:
+    If every $b_i$ is even and $0 \le g(q) \le 1$:
 
     $$\mathcal{S} \le X \prod_{i \in I} \left(V_i + \frac{G_i^{\,b_i+1}}{(b_i+1)!}\right) + \mathcal{R}$$
   imports:
-  - BrunPureSieve.v1.bonferroni_even_fn
   - BrunTruncation.v1.truncation_error
   - BrunTruncation.v1.esymm_power_bound
   imports_status: identified
@@ -109,7 +108,7 @@ conclusions:
   summary: "The Brun-Hooley bound in exponential form: X times V times e to the sum of each range's error over its product, plus the remainders."
   plain: "The Brun-Hooley bound in exponential form: the survivors are at most X times the full survival product times e raised to the sum of each range's truncation error divided by its product, plus the remainders."
   math: |
-    If the $q$ are prime, every $b_i$ is even and $0 \le g(q) < 1$:
+    If every $b_i$ is even and $0 \le g(q) < 1$:
 
     $$\begin{aligned} \mathcal{S} \le\ & X \left(\prod_{i \in I} V_i\right) \exp\left(\sum_{i \in I} \frac{G_i^{\,b_i+1}}{(b_i+1)!\; V_i}\right) \\ & + \mathcal{R} \end{aligned}$$
   imports:
@@ -127,7 +126,7 @@ conclusions:
   summary: "With distinct even stopping points, each range's total share at most L and product at least v, the survivors are at most X V e^(e^L / v) plus the remainders."
   plain: "If the even stopping points are all different, each range's total share is at most L and each range's survival product is at least v, then the survivors are at most X times the survival product times e^(e^L / v), plus the remainders."
   math: |
-    Suppose the $q$ are prime, the $b_i$ are even and all different, and $0 \le g(q) < 1$. If $\ell \ge 0$ and $v > 0$ satisfy $G_i \le \ell$ and $V_i \ge v$ for every group:
+    Suppose the $b_i$ are even and all different, and $0 \le g(q) < 1$. If $\ell \ge 0$ and $v > 0$ satisfy $G_i \le \ell$ and $V_i \ge v$ for every group:
 
     $$\mathcal{S} \le X \left(\prod_{i \in I} V_i\right) \exp\left(\frac{e^{\ell}}{v}\right) + \mathcal{R}$$
   imports:
@@ -198,3 +197,5 @@ history:
     note: "BrunHooley: bounded ranges give a bounded factor; size of a choice (draft)"
   - date: "2026-11-09"
     note: "BrunHooley: metadata, node list, regenerated graph"
+  - date: "2026-12-29"
+    note: "Review fixes: the three bound claims no longer assume prime wheels (Bonferroni at one position is the shared SurvivorFacts lemma, so BrunPureSieve is no longer imported); the exponential and order claims take the shares as one condition 0 <= g < 1. Ford's Theorem 2.4 with his concrete ranges (brun_hooley_ford) is still planned."

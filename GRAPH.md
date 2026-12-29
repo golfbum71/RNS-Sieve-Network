@@ -8,7 +8,7 @@ For each claim the network records what it says, what other claims it rests
 on, and how it is justified. You can read off what any result depends on
 without opening a single proof.
 
-**Where things stand:** 132 of 147 nodes are built, holding 483 claims: 456 proved in Lean, 18 taken from outside sources proved in Lean in other projects and 9 cited from a published paper. They are joined by 254 arrows, each a Lean-checked step. Of the other 15 nodes, drawn dashed or purple, 6 are planned citations of published results; 6 are new work, stated or scoped but not yet proved; 3 are outside sources, proved in Lean in other projects and cited here.
+**Where things stand:** 132 of 147 nodes are built, holding 483 claims: 456 proved in Lean, 18 taken from outside sources proved in Lean in other projects and 9 cited from a published paper. They are joined by 253 arrows, each a Lean-checked step. Of the other 15 nodes, drawn dashed or purple, 6 are planned citations of published results; 6 are new work, stated or scoped but not yet proved; 3 are outside sources, proved in Lean in other projects and cited here.
 
 ## How to read the graph
 
@@ -2074,7 +2074,6 @@ graph LR
   c30 ==> c31
   c29 ==> c32
   c23 ==> c32
-  c9 ==> c35
   c18 ==> c35
   c19 ==> c35
   c35 ==> c37
@@ -2704,7 +2703,6 @@ The results nothing else builds on, each with everything beneath it.
 - [`BrunHooley.brun_hooley_order`](docs/nodes/BrunHooley.md#brun_hooley_order) — proved in Lean
   - [`BrunHooley.brun_hooley_bound_exp`](docs/nodes/BrunHooley.md#brun_hooley_bound_exp) — proved in Lean
     - [`BrunHooley.brun_hooley_bound`](docs/nodes/BrunHooley.md#brun_hooley_bound) — proved in Lean
-      - [`BrunPureSieve.bonferroni_even_fn`](docs/nodes/BrunPureSieve.md#bonferroni_even_fn) — proved in Lean
       - [`BrunTruncation.truncation_error`](docs/nodes/BrunTruncation.md#truncation_error) — proved in Lean
       - [`BrunTruncation.esymm_power_bound`](docs/nodes/BrunTruncation.md#esymm_power_bound) — proved in Lean
 - [`BrunHooley.choice_product_le`](docs/nodes/BrunHooley.md#choice_product_le) — proved in Lean

@@ -4,7 +4,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Geoffrey Fischer
 -/
 import RNSNetwork.Nodes.BrunHooley.Conclusions
-import RNSNetwork.Nodes.BrunPureSieve.Conclusions
 import RNSNetwork.Nodes.BrunTruncation.Conclusions
 import RNSSolutions.Shared.SurvivorFacts
 import Mathlib
@@ -12,7 +11,9 @@ import Mathlib
 /-!
 # Proofs for BrunHooley
 
-Imports claims only, never other nodes' proofs. Rests on no other node.
+Imports claims only, never other nodes' proofs. The bound rests on `BrunTruncation` (claims
+taken as hypotheses, joined in `Assemble`); Bonferroni at one position is the shared
+`SurvivorFacts.ite_card_le_sum_neg_one_pow_of_even`.
 
 Idea. The expansion is distributivity: a product of sums is the sum over one
 choice from each factor of the product of the choices (`Finset.prod_sum`).
@@ -35,16 +36,15 @@ theorem combined_eq_product_holds : combined_eq_product := by
   exact (Finset.prod_sum I (fun i => (P i).powerset)
     (fun i D => if (∀ q ∈ D, q ∣ n) then wt i D else 0)).symm
 
-/-- The claim `product_upper_sieve` (Ford, Lemma 2.1). -/
-theorem product_upper_sieve_holds : product_upper_sieve := by
-  intro I P wt hup n
-  -- Rewrite the combined sum as the product of the range sums.
-  rw [combined_eq_product_holds]
+/-- **Routine.** At a number, the indicator that no wheel of any range divides it is at most any
+product of nonnegative bounds on the ranges' indicators. -/
+private theorem indicator_le_prod {I : Finset ℕ} {P : ℕ → Finset ℕ} {n : ℕ} {F : ℕ → ℝ}
+    (hle : ∀ i ∈ I, (if ∀ q ∈ P i, ¬ q ∣ n then (1 : ℝ) else 0) ≤ F i) :
+    (if ∀ i ∈ I, ∀ q ∈ P i, ¬ q ∣ n then (1 : ℝ) else 0) ≤ ∏ i ∈ I, F i := by
   -- Each range's 1-or-0 is not negative.
   have hind : ∀ i ∈ I, (0 : ℝ) ≤ if ∀ q ∈ P i, ¬ q ∣ n then (1 : ℝ) else 0 := by
     intro i _
     split_ifs <;> norm_num
-  -- Chain:
   calc (if ∀ i ∈ I, ∀ q ∈ P i, ¬ q ∣ n then (1 : ℝ) else 0)
       -- the all-wheels indicator is at most the product of the range indicators (equal when every
       -- range passes, 0 otherwise);
@@ -54,19 +54,25 @@ theorem product_upper_sieve_holds : product_upper_sieve := by
           exact le_of_eq (Finset.prod_eq_one (fun i hi => if_pos (h i hi))).symm
         · rw [if_neg h]
           exact Finset.prod_nonneg hind
-    -- and each range indicator is at most its upper sieve, so the products compare.
-    _ ≤ ∏ i ∈ I, sieve_sum (P i) (wt i) n :=
-        Finset.prod_le_prod₀ hind (fun i hi => hup i hi n)
+    -- and each range indicator is at most its bound, so the products compare.
+    _ ≤ ∏ i ∈ I, F i := Finset.prod_le_prod₀ hind hle
+
+/-- The claim `product_upper_sieve` (Ford, Lemma 2.1). -/
+theorem product_upper_sieve_holds : product_upper_sieve := by
+  intro I P wt hup n
+  -- Rewrite the combined sum as the product of the range sums, each at least its indicator.
+  rw [combined_eq_product_holds]
+  exact indicator_le_prod fun i hi => hup i hi n
 
 #print axioms RNS.BrunHooley.combined_eq_product_holds
 #print axioms RNS.BrunHooley.product_upper_sieve_holds
 
 /-! ## The Brun–Hooley bound (Ford, Theorem 2.3)
 
-`brun_hooley_bound_step` takes three claims as named hypotheses: Bonferroni's
-inequality for an even stopping point (`BrunPureSieve.bonferroni_even_fn`) and
-the size of the truncation error (`BrunTruncation.truncation_error`,
-`BrunTruncation.esymm_power_bound`); joined in `Assemble`.
+`brun_hooley_bound_step` takes two claims as named hypotheses, the size of the
+truncation error (`BrunTruncation.truncation_error`,
+`BrunTruncation.esymm_power_bound`); joined in `Assemble`. Bonferroni at one
+position is the shared `SurvivorFacts.ite_card_le_sum_neg_one_pow_of_even`.
 
 Idea. At one number, Bonferroni with a single position says Brun's stopped
 sum over one range is at least the indicator that no wheel of the range
@@ -78,73 +84,58 @@ over the ranges, each at most one minus the shares plus the truncation error,
 and the remainder part is at most the sum of the absolute remainders.
 -/
 
-/-- A one-position count. -/
-private theorem card_Ioc_one (p : Prop) [Decidable p] :
-    ((Finset.Ioc 0 1).filter (fun _ : ℕ => p)).card = if p then 1 else 0 := by
-  split_ifs with h <;> simp [h]
-
 /-- **Step.**
 
 Brun's sieve stopped at an even number of wheels is an upper sieve on one
-range, at every number. -/
-private theorem one_range (hbon : RNS.BrunPureSieve.bonferroni_even_fn) (P : Finset ℕ)
-    (b m : ℕ) (hP : ∀ q ∈ P, q.Prime) (hb : Even b) :
+range, at every number: the sets of the range all of whose wheels divide `m`
+are the subsets of the wheels dividing `m`, and Bonferroni at one position
+(shared `SurvivorFacts`) bounds their signed count below by the indicator. -/
+private theorem one_range (P : Finset ℕ) (b m : ℕ) (hb : Even b) :
     (if ∀ q ∈ P, ¬ q ∣ m then (1 : ℝ) else 0) ≤
       ∑ D ∈ small_sets P b, if (∀ q ∈ D, q ∣ m) then (-1 : ℝ) ^ D.card else 0 := by
-  -- Bonferroni at a single position m, as whole numbers with signs.
-  have h : (((Finset.Ioc 0 1).filter (fun _ : ℕ => ∀ q ∈ P, ¬ q ∣ m)).card : ℤ) ≤
-      ∑ D ∈ P.powerset.filter (fun D => D.card ≤ b),
-        (-1 : ℤ) ^ D.card * (((Finset.Ioc 0 1).filter (fun _ : ℕ => D.prod id ∣ m)).card : ℤ) :=
-    hbon P (fun _ => m) 1 b hP hb
-  -- The one-position count is 1 or 0.
-  rw [card_Ioc_one] at h
-  -- Each term becomes (sign if every wheel of D divides m, else 0).
-  have hsum : ∀ D ∈ P.powerset.filter (fun D => D.card ≤ b),
-      (-1 : ℤ) ^ D.card * (((Finset.Ioc 0 1).filter (fun _ : ℕ => D.prod id ∣ m)).card : ℤ) =
-        if (∀ q ∈ D, q ∣ m) then (-1 : ℤ) ^ D.card else 0 := by
-    intro D hD
-    have hDP : D ⊆ P := Finset.mem_powerset.mp (Finset.mem_filter.mp hD).1
-    have hiff := RNS.SurvivorFacts.prod_dvd_iff (fun q hq => hP q (hDP hq)) m
-    rw [card_Ioc_one]
-    by_cases hd : ∀ q ∈ D, q ∣ m
-    · rw [if_pos (hiff.mpr hd), if_pos hd]
-      simp
-    · rw [if_neg (fun h' => hd (hiff.mp h')), if_neg hd]
-      simp
-  -- Substitute and move to real numbers.
-  rw [Finset.sum_congr rfl hsum] at h
-  unfold small_sets
-  exact_mod_cast h
+  -- The wheels of the range dividing m.
+  have h := RNS.SurvivorFacts.ite_card_le_sum_neg_one_pow_of_even (P.filter (· ∣ m)) b hb
+  -- No wheel divides m exactly when that set is empty,
+  have hL : (P.filter (· ∣ m)).card = 0 ↔ ∀ q ∈ P, ¬ q ∣ m := by
+    rw [Finset.card_eq_zero, Finset.filter_eq_empty_iff]
+  -- and the sets all of whose wheels divide m are its subsets.
+  have hR : ∑ D ∈ small_sets P b, (if (∀ q ∈ D, q ∣ m) then (-1 : ℝ) ^ D.card else 0) =
+      ((∑ D ∈ (P.filter (· ∣ m)).powerset.filter (fun D => D.card ≤ b), (-1 : ℤ) ^ D.card :
+        ℤ) : ℝ) := by
+    unfold small_sets
+    rw [← Finset.sum_filter, Int.cast_sum]
+    refine Finset.sum_congr ?_ (fun D _ => by simp)
+    ext D
+    simp only [Finset.mem_filter, Finset.mem_powerset]
+    constructor
+    · rintro ⟨⟨hDP, hc⟩, hd⟩
+      exact ⟨fun q hq => Finset.mem_filter.mpr ⟨hDP hq, hd q hq⟩, hc⟩
+    · rintro ⟨hDT, hc⟩
+      exact ⟨⟨fun q hq => (Finset.mem_filter.mp (hDT hq)).1, hc⟩,
+        fun q hq => (Finset.mem_filter.mp (hDT hq)).2⟩
+  rw [hR]
+  have h' := (Int.cast_le (R := ℝ)).mpr h
+  by_cases hc : ∀ q ∈ P, ¬ q ∣ m
+  · rw [if_pos hc]
+    rw [if_pos (hL.mpr hc), Int.cast_one] at h'
+    exact h'
+  · rw [if_neg hc]
+    rw [if_neg (fun h0 => hc (hL.mp h0)), Int.cast_zero] at h'
+    exact h'
 
 /-- **Step.** The pointwise upper sieve for all the ranges at once: at a number m, the
-indicator that no wheel of any range divides m is at most the product of the indicators for the
-ranges, at most the product of the stopped sums (Bonferroni, even stopping points), which
-multiplied out is a sum over choices of one small set per range. -/
-private theorem pointwise_upper_sieve (hbon : RNS.BrunPureSieve.bonferroni_even_fn)
-    {I : Finset ℕ} {P : ℕ → Finset ℕ} {b : ℕ → ℕ} (hb : ∀ i ∈ I, Even (b i))
-    (hP : ∀ i ∈ I, ∀ q ∈ P i, q.Prime) (m : ℕ) :
+indicator that no wheel of any range divides m is at most the product of the stopped sums
+(Bonferroni, even stopping points), which multiplied out is a sum over choices of one small set
+per range. -/
+private theorem pointwise_upper_sieve {I : Finset ℕ} {P : ℕ → Finset ℕ} {b : ℕ → ℕ}
+    (hb : ∀ i ∈ I, Even (b i)) (m : ℕ) :
     (if ∀ i ∈ I, ∀ q ∈ P i, ¬ q ∣ m then (1 : ℝ) else 0) ≤
       ∑ c ∈ I.pi (fun i => small_sets (P i) (b i)),
         ∏ x ∈ I.attach,
           (if ∀ q ∈ c x.1 x.2, q ∣ m then (-1 : ℝ) ^ (c x.1 x.2).card else 0) := by
-  have hind : ∀ i ∈ I, (0 : ℝ) ≤ if ∀ q ∈ P i, ¬ q ∣ m then (1 : ℝ) else 0 := by
-    intro i _
-    split_ifs <;> norm_num
-  calc (if ∀ i ∈ I, ∀ q ∈ P i, ¬ q ∣ m then (1 : ℝ) else 0)
-      ≤ ∏ i ∈ I, (if ∀ q ∈ P i, ¬ q ∣ m then (1 : ℝ) else 0) := by
-        by_cases h : ∀ i ∈ I, ∀ q ∈ P i, ¬ q ∣ m
-        · rw [if_pos h]
-          exact le_of_eq (Finset.prod_eq_one (fun i hi => if_pos (h i hi))).symm
-        · rw [if_neg h]
-          exact Finset.prod_nonneg hind
-    _ ≤ ∏ i ∈ I, ∑ D ∈ small_sets (P i) (b i),
-          (if (∀ q ∈ D, q ∣ m) then (-1 : ℝ) ^ D.card else 0) :=
-        Finset.prod_le_prod₀ hind (fun i hi => one_range hbon (P i) (b i) m (hP i hi) (hb i hi))
-    _ = ∑ c ∈ I.pi (fun i => small_sets (P i) (b i)),
-          ∏ x ∈ I.attach,
-            (if ∀ q ∈ c x.1 x.2, q ∣ m then (-1 : ℝ) ^ (c x.1 x.2).card else 0) :=
-        Finset.prod_sum I (fun i => small_sets (P i) (b i))
-          (fun i D => if (∀ q ∈ D, q ∣ m) then (-1 : ℝ) ^ D.card else 0)
+  rw [← Finset.prod_sum I (fun i => small_sets (P i) (b i))
+    (fun i D => if (∀ q ∈ D, q ∣ m) then (-1 : ℝ) ^ D.card else 0)]
+  exact indicator_le_prod fun i hi => one_range (P i) (b i) m (hb i hi)
 
 /-- **Routine.** For one choice c, summing the signed indicator over the positions gives the
 sign times the number of positions whose value every chosen wheel divides. -/
@@ -157,20 +148,20 @@ private theorem choice_sum_eq (I S : Finset ℕ) (val : ℕ → ℕ) (c : (i : �
       if (∀ x ∈ I.attach, ∀ q ∈ c x.1 x.2, q ∣ val n) then
         ∏ x ∈ I.attach, (-1 : ℝ) ^ (c x.1 x.2).card else 0 :=
     fun n _ => by
+      -- the two sides differ only in how the condition is decided
       rw [Finset.prod_ite_zero]
-      try (split_ifs <;> rfl)
+      split_ifs <;> rfl
   unfold choice_count
   rw [Finset.sum_congr rfl h1, ← Finset.sum_filter, Finset.sum_const, nsmul_eq_mul, mul_comm]
 
 /-- The claim `brun_hooley_bound`, from the even-stopping Bonferroni bound in `BrunPureSieve` and
 the truncation error and power bound of `BrunTruncation`. -/
-theorem brun_hooley_bound_step (hbon : RNS.BrunPureSieve.bonferroni_even_fn)
-    (htr : RNS.BrunTruncation.truncation_error) (hpow : RNS.BrunTruncation.esymm_power_bound) :
-    brun_hooley_bound := by
+theorem brun_hooley_bound_step (htr : RNS.BrunTruncation.truncation_error)
+    (hpow : RNS.BrunTruncation.esymm_power_bound) : brun_hooley_bound := by
   -- Take the ranges, stopping points, positions S, values, total X and shares g.
-  intro I P b S val X g hb hP hX hg
+  intro I P b S val X g hb hX hg
   -- the pointwise upper sieve for all the ranges, expanded over choices
-  have hpt := pointwise_upper_sieve hbon hb hP
+  have hpt := pointwise_upper_sieve (P := P) hb
   -- summing over the positions: sign times multiple count
   have hc := choice_sum_eq I S val
   -- the share part factors into the stopped sums of the ranges
@@ -287,19 +278,17 @@ theorem product_exp_bound_holds : product_exp_bound := by
     have h1 : 1 + E i / V i ≤ Real.exp (E i / V i) := by
       linarith [Real.add_one_le_exp (E i / V i)]
     calc V i + E i = V i * (1 + E i / V i) := by
-          first
-            | (field_simp; ring)
-            | field_simp
+          rw [mul_add, mul_one, mul_div_cancel₀ _ hv0]
       _ ≤ V i * Real.exp (E i / V i) := mul_le_mul_of_nonneg_left h1 hv.le
 
 /-- The claim `brun_hooley_bound_exp`, from `brun_hooley_bound`. -/
 theorem brun_hooley_bound_exp_step (hbound : brun_hooley_bound) : brun_hooley_bound_exp := by
-  intro I P b S val X g hb hP hX hg hg1
+  intro I P b S val X g hb hX hg
   -- The product form of the bound.
-  have h := hbound I P b S val X g hb hP hX hg
+  have h := hbound I P b S val X g hb hX fun i hi q hq => ⟨(hg i hi q hq).1, (hg i hi q hq).2.le⟩
   -- Each survival product is positive (all shares are below 1).
   have hV : ∀ i ∈ I, 0 < ∏ q ∈ P i, (1 - g q) :=
-    fun i hi => Finset.prod_pos (fun q hq => by linarith [hg1 i hi q hq])
+    fun i hi => Finset.prod_pos (fun q hq => by linarith [(hg i hi q hq).2])
   -- Each error term is not negative.
   have hE : ∀ i ∈ I, 0 ≤ (∑ q ∈ P i, g q) ^ (b i + 1) / ((b i + 1).factorial : ℝ) := by
     intro i hi
@@ -327,14 +316,35 @@ Idea. Each range's term in the exponent is at most `L ^ (b i + 1) / (b i + 1)!`
 divided by `v`. The stopping points are distinct, so these are distinct terms
 of the series for `e ^ L`, whose partial sums are at most `e ^ L`. -/
 
+/-- **Routine.** For `L ≥ 0` and distinct `b i`, the terms `L^(b i + 1)/(b i + 1)!` are distinct
+terms of the series for `e^L`, so their sum is at most `e^L`. -/
+private theorem sum_pow_div_factorial_le_exp {I : Finset ℕ} {b : ℕ → ℕ} {L : ℝ} (hL : 0 ≤ L)
+    (hinj : Set.InjOn b I) :
+    ∑ i ∈ I, L ^ (b i + 1) / ((b i + 1).factorial : ℝ) ≤ Real.exp L := by
+  -- Re-index by k = b + 1, using that the stopping points are different,
+  have himg : ∑ i ∈ I, L ^ (b i + 1) / ((b i + 1).factorial : ℝ) =
+      ∑ k ∈ I.image (fun i => b i + 1), L ^ k / (k.factorial : ℝ) := by
+    rw [Finset.sum_image]
+    intro i hi j hj hij
+    exact hinj hi hj (by simpa using hij)
+  rw [himg]
+  -- so the sum is at most a partial sum of the series,
+  have hM : I.image (fun i => b i + 1) ⊆
+      Finset.range ((I.image (fun i => b i + 1)).sup id + 1) :=
+    fun k hk => Finset.mem_range.mpr (Nat.lt_succ_of_le (Finset.le_sup (f := id) hk))
+  calc ∑ k ∈ I.image (fun i => b i + 1), L ^ k / (k.factorial : ℝ)
+      ≤ ∑ k ∈ Finset.range ((I.image (fun i => b i + 1)).sup id + 1),
+          L ^ k / (k.factorial : ℝ) :=
+        Finset.sum_le_sum_of_subset_of_nonneg hM
+          (fun k _ _ => div_nonneg (pow_nonneg hL _) (Nat.cast_nonneg _))
+    -- which is at most e^L.
+    _ ≤ Real.exp L := Real.sum_le_exp_of_nonneg hL _
+
 /-- The claim `brun_hooley_order`, from `brun_hooley_bound_exp`. -/
 theorem brun_hooley_order_step (hexp : brun_hooley_bound_exp) : brun_hooley_order := by
-  intro I P b S val X g L v hb hinj hP hX hg hL hLs hv hvV
-  -- The shares are between 0 and 1.
-  have hg' : ∀ i ∈ I, ∀ q ∈ P i, 0 ≤ g q ∧ g q ≤ 1 :=
-    fun i hi q hq => ⟨(hg i hi q hq).1, (hg i hi q hq).2.le⟩
+  intro I P b S val X g L v hb hinj hX hg hL hLs hv hvV
   -- The exponential form of the bound.
-  have h := hexp I P b S val X g hb hP hX hg' (fun i hi q hq => (hg i hi q hq).2)
+  have h := hexp I P b S val X g hb hX hg
   -- The full survival product is not negative.
   have hVpos : 0 ≤ ∏ i ∈ I, ∏ q ∈ P i, (1 - g q) :=
     Finset.prod_nonneg (fun i hi => Finset.prod_nonneg (fun q hq => by linarith [(hg i hi q hq).2]))
@@ -355,26 +365,8 @@ theorem brun_hooley_order_step (hexp : brun_hooley_bound_exp) : brun_hooley_orde
         ≤ ((∑ q ∈ P i, g q) ^ (b i + 1) / ((b i + 1).factorial : ℝ)) / v :=
           div_le_div_of_nonneg_left hE0 hv (hvV i hi)
       _ ≤ (L ^ (b i + 1) / ((b i + 1).factorial : ℝ)) / v := div_le_div_of_nonneg_right h1 hv.le
-  -- Different stopping points give different terms of the series for e^L,
-  have hsum : ∑ i ∈ I, L ^ (b i + 1) / ((b i + 1).factorial : ℝ) ≤ Real.exp L := by
-    -- (re-index by k = b + 1, using that the stopping points are different),
-    have himg : ∑ i ∈ I, L ^ (b i + 1) / ((b i + 1).factorial : ℝ) =
-        ∑ k ∈ I.image (fun i => b i + 1), L ^ k / (k.factorial : ℝ) := by
-      rw [Finset.sum_image]
-      intro i hi j hj hij
-      exact hinj hi hj (by simpa using hij)
-    rw [himg]
-    -- so their sum is at most a partial sum of that series,
-    have hM : I.image (fun i => b i + 1) ⊆
-        Finset.range ((I.image (fun i => b i + 1)).sup id + 1) :=
-      fun k hk => Finset.mem_range.mpr (Nat.lt_succ_of_le (Finset.le_sup (f := id) hk))
-    calc ∑ k ∈ I.image (fun i => b i + 1), L ^ k / (k.factorial : ℝ)
-        ≤ ∑ k ∈ Finset.range ((I.image (fun i => b i + 1)).sup id + 1),
-            L ^ k / (k.factorial : ℝ) :=
-          Finset.sum_le_sum_of_subset_of_nonneg hM
-            (fun k _ _ => div_nonneg (pow_nonneg hL _) (Nat.cast_nonneg _))
-      -- which is at most e^L.
-      _ ≤ Real.exp L := Real.sum_le_exp_of_nonneg hL _
+  -- Different stopping points give different terms of the series for e^L.
+  have hsum := sum_pow_div_factorial_le_exp hL hinj
   -- So the whole exponent is at most e^L / v,
   have hexpo : ∑ i ∈ I, ((∑ q ∈ P i, g q) ^ (b i + 1) / ((b i + 1).factorial : ℝ)) /
       ∏ q ∈ P i, (1 - g q) ≤ Real.exp L / v := by

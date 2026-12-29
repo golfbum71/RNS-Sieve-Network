@@ -216,7 +216,6 @@ How this node was found and built, including changes of approach that the final 
 ## Used by
 
 - [`BrunTwinBound`](BrunTwinBound.md)
-- [`BrunHooley`](BrunHooley.md)
 
 ## Files
 
