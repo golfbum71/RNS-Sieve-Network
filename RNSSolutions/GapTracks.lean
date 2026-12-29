@@ -19,48 +19,6 @@ Imports claims only. The twin, cousin and forbidden-gap claims are steps from
 
 namespace RNS.GapTracks
 
-/-- **Step:** `Wheel6` implies twin primes start in the 6n-1 column. -/
-theorem twin_prime_mod_six_step (h_w6 : RNS.Wheel6.prime_gt_three_is_candidate) :
-    twin_prime_mod_six := by
-  unfold twin_prime_mod_six
-  -- Take twin primes p and p + 2, with p above 3.
-  intro p hp_prime hq_prime hgt
-  -- By Wheel6, p leaves remainder 1 or 5 on division by 6.
-  rcases RNS.WheelFacts.mod_six_cases h_w6 hp_prime hgt with h1 | h5
-  -- Remainder 1 is impossible: then p + 2 is a multiple of 3, but it is prime and bigger than 3.
-  · have h3dvd : (3 : Nat) ∣ (p + 2) := by omega
-    rcases hq_prime.eq_one_or_self_of_dvd 3 h3dvd with hc | hc <;> omega
-  -- Remainder 5 is what we wanted.
-  · exact h5
-
-/-- **Step:** `Wheel6` implies cousin primes start in the 6n+1 column. -/
-theorem cousin_prime_mod_six_step (h_w6 : RNS.Wheel6.prime_gt_three_is_candidate) :
-    cousin_prime_mod_six := by
-  unfold cousin_prime_mod_six
-  -- Take primes p and p + 4, with p above 3.
-  intro p hp_prime hq_prime hgt
-  -- By Wheel6, p leaves remainder 1 or 5.
-  rcases RNS.WheelFacts.mod_six_cases h_w6 hp_prime hgt with h1 | h5
-  -- Remainder 1 is what we wanted.
-  · exact h1
-  -- Remainder 5 is impossible: then p + 4 is a multiple of 3, but it is prime and bigger than 3.
-  · have h3dvd : (3 : Nat) ∣ (p + 4) := by omega
-    rcases hq_prime.eq_one_or_self_of_dvd 3 h3dvd with hc | hc <;> omega
-
-/-- The claim `sexy_middle_not_always_blocked`: a single example refutes the guess. -/
-theorem sexy_middle_not_always_blocked_holds : sexy_middle_not_always_blocked := by
-  unfold sexy_middle_not_always_blocked
-  -- Suppose the middle number were always composite.
-  intro h
-  -- For the primes 5 and 11, the middle number is 7 ...
-  have heq : sexy_middle 5 = 7 := by decide
-  -- ... which is prime.
-  have hmid : (sexy_middle 5).Prime := by
-    rw [heq]
-    norm_num
-  -- So the guess fails at 5. Contradiction.
-  exact h 5 (by norm_num) (by norm_num) (by norm_num) hmid
-
 /-- **Step:** `Wheel6` implies a gap from the 6n-1 column to a prime never leaves
 remainder 4. -/
 theorem prime_gap_forbidden_four_from_six_minus_one_step
@@ -82,6 +40,48 @@ theorem prime_gap_forbidden_two_from_six_plus_one_step
   intro p q hq hp3 hpq hptrack
   -- By Wheel6, q leaves remainder 1 or 5; either way q − p leaves remainder 0 or 4, never 2.
   rcases RNS.WheelFacts.mod_six_cases h_w6 hq (by omega) with h1 | h5 <;> omega
+
+/-- **Step:** `Wheel6` implies twin primes start in the 6n-1 column. -/
+theorem twin_prime_mod_six_step (h_w6 : RNS.Wheel6.prime_gt_three_is_candidate) :
+    twin_prime_mod_six := by
+  unfold twin_prime_mod_six
+  -- Take twin primes p and p + 2, with p above 3.
+  intro p hp_prime hq_prime hgt
+  -- By Wheel6, p leaves remainder 1 or 5 on division by 6.
+  rcases RNS.WheelFacts.mod_six_cases h_w6 hp_prime hgt with h1 | h5
+  -- Remainder 1 is impossible: from the 6n+1 column no gap to a prime leaves remainder 2.
+  · have := prime_gap_forbidden_two_from_six_plus_one_step h_w6 p (p + 2) hq_prime hgt (by omega) h1
+    omega
+  -- Remainder 5 is what we wanted.
+  · exact h5
+
+/-- **Step:** `Wheel6` implies cousin primes start in the 6n+1 column. -/
+theorem cousin_prime_mod_six_step (h_w6 : RNS.Wheel6.prime_gt_three_is_candidate) :
+    cousin_prime_mod_six := by
+  unfold cousin_prime_mod_six
+  -- Take primes p and p + 4, with p above 3.
+  intro p hp_prime hq_prime hgt
+  -- By Wheel6, p leaves remainder 1 or 5.
+  rcases RNS.WheelFacts.mod_six_cases h_w6 hp_prime hgt with h1 | h5
+  -- Remainder 1 is what we wanted.
+  · exact h1
+  -- Remainder 5 is impossible: from the 6n-1 column no gap to a prime leaves remainder 4.
+  · have := prime_gap_forbidden_four_from_six_minus_one_step h_w6 p (p + 4) hq_prime (by omega) h5
+    omega
+
+/-- The claim `sexy_middle_not_always_blocked`: a single example refutes the guess. -/
+theorem sexy_middle_not_always_blocked_holds : sexy_middle_not_always_blocked := by
+  unfold sexy_middle_not_always_blocked
+  -- Suppose the middle number were always composite.
+  intro h
+  -- For the primes 5 and 11, the middle number is 7 ...
+  have heq : sexy_middle 5 = 7 := by decide
+  -- ... which is prime.
+  have hmid : (sexy_middle 5).Prime := by
+    rw [heq]
+    norm_num
+  -- So the guess fails at 5. Contradiction.
+  exact h 5 (by norm_num) (by norm_num) (by norm_num) hmid
 
 /-- The claim `mod_six_eq_of_six_dvd_sub`: a distance that is a multiple of 6 keeps the
 remainder. -/

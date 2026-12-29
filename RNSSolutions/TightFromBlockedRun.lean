@@ -196,6 +196,36 @@ private theorem near_of_pos_remainder {n M : ℕ} {Y : Finset ℤ} {r m k a e u 
   rw [mul_neg] at h
   exact ⟨x, hx, near_of_near_neg hM h⟩
 
+/-- **Step.** The case of `one_step_replacement` where a prime `p` divides both `a` and `r`: the
+speed `r / p` is near, since its signed remainder is the old one divided by `p`. -/
+private theorem near_of_prime_dvd {n M p : ℕ} {r k a e : ℤ} (hn : 2 ≤ n) (hM : 0 < M)
+    (hp : p.Prime) (hy : r * k = a * M + e) (he1 : (n : ℤ) * e ≤ M) (he2 : -(M : ℤ) ≤ (n : ℤ) * e)
+    (hpa : (p : ℤ) ∣ a) (hpr : (p : ℤ) ∣ r) : near n M (r / p * k) := by
+  have hn' : (2 : ℤ) ≤ n := by exact_mod_cast hn
+  have hM' : (0 : ℤ) < M := by exact_mod_cast hM
+  have hp2 : (2 : ℤ) ≤ p := by exact_mod_cast hp.two_le
+  obtain ⟨w, hw⟩ := hpr
+  obtain ⟨a', ha'⟩ := hpa
+  have hrw : r / (p : ℤ) = w := by rw [hw]; exact Int.mul_ediv_cancel_left w (by omega)
+  rw [hrw]
+  set e' : ℤ := w * k - a' * M with he'
+  have hee : e = (p : ℤ) * e' := by
+    rw [he']
+    have : (p : ℤ) * (w * k) = (p : ℤ) * a' * M + e := by rw [← mul_assoc, ← hw, ← ha']; exact hy
+    linear_combination -this
+  have hcong : (w * k) % (M : ℤ) = e' % (M : ℤ) := by
+    rw [show w * k = e' + M * a' by rw [he']; ring]
+    exact Int.add_mul_emod_self_left _ _ _
+  rw [near_congr n M _ _ hcong]
+  have hz : (n : ℤ) * e = (p : ℤ) * ((n : ℤ) * e') := by rw [hee]; ring
+  rcases le_or_gt 0 ((n : ℤ) * e') with hpos | hneg
+  · apply near_of_small n M _ hn hM
+    · nlinarith
+    · linarith
+  · apply near_of_small n M _ hn hM
+    · linarith
+    · nlinarith
+
 /-- The claim `one_step_replacement`. Roadmap: if some speed other than r is near, done; if m × r is
 near, done. Otherwise write r × k = aM + e with e small; m × e is not small. If a prime p of r
 divides a, the speed r / p is near. If a is coprime to r, an unchanged speed b with a × b ≡ ±1
@@ -241,32 +271,9 @@ theorem one_step_replacement_holds : one_step_replacement := by
   · -- a prime wheel of r divides a: the runner r / p is near
     obtain ⟨p, hp, hpd⟩ := Nat.exists_prime_and_dvd hg
     have hpd' : (p : ℤ) ∣ (Int.gcd a r : ℤ) := Int.natCast_dvd_natCast.mpr hpd
-    have hpa : (p : ℤ) ∣ a := dvd_trans hpd' (Int.gcd_dvd_left a r)
     have hpr' : (p : ℤ) ∣ r := dvd_trans hpd' (Int.gcd_dvd_right a r)
-    have hp2 : (2 : ℤ) ≤ p := by exact_mod_cast hp.two_le
-    obtain ⟨w, hw⟩ := hpr'
-    obtain ⟨a', ha'⟩ := hpa
-    have hwmem := hpr p hp ⟨w, hw⟩
-    have hrw : r / (p : ℤ) = w := by rw [hw]; exact Int.mul_ediv_cancel_left w (by omega)
-    rw [hrw] at hwmem
-    refine ⟨w, hwmem, ?_⟩
-    set e' : ℤ := w * k - a' * M with he'
-    have hee : e = (p : ℤ) * e' := by
-      rw [he']
-      have : (p : ℤ) * (w * k) = (p : ℤ) * a' * M + e := by rw [← mul_assoc, ← hw, ← ha']; exact hy
-      linear_combination -this
-    have hcong : (w * k) % (M : ℤ) = e' % (M : ℤ) := by
-      rw [show w * k = e' + M * a' by rw [he']; ring]
-      exact Int.add_mul_emod_self_left _ _ _
-    rw [near_congr n M _ _ hcong]
-    have hz : (n : ℤ) * e = (p : ℤ) * ((n : ℤ) * e') := by rw [hee]; ring
-    rcases le_or_gt 0 ((n : ℤ) * e') with hpos | hneg
-    · apply near_of_small n M _ hn hM
-      · nlinarith
-      · linarith
-    · apply near_of_small n M _ hn hM
-      · linarith
-      · nlinarith
+    exact ⟨r / p, hpr p hp hpr', near_of_prime_dvd hn hM hp hy he1 he2
+      (dvd_trans hpd' (Int.gcd_dvd_left a r)) hpr'⟩
   · -- a shares no factor with r: use the inverse of a for r
     obtain ⟨u, v, huv⟩ := Int.isCoprime_iff_gcd_eq_one.mpr hg
     have hrn' : (0 : ℤ) ≤ (n : ℤ) - r := by linarith
