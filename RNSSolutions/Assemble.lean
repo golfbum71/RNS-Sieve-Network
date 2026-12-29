@@ -22,15 +22,19 @@ import RNSSolutions.LinearForms
 import RNSSolutions.GapConjectures
 import RNSSolutions.SophieGermainWheel
 import RNSSolutions.GapTracks
+import RNSSolutions.UniformSubdivision
 import RNSSolutions.LehmerSplit
 import RNSSolutions.Sawtooth
 import RNSSolutions.SurvivorSymmetry
 import RNSSolutions.SpreadBounds
 import RNSSolutions.TwinShare
+import RNSSolutions.LehmerExcess
 import RNSSolutions.ShareBounds
+import RNSSolutions.BlockingRuns
 import RNSSolutions.SophieGermainPowers
 import RNSSolutions.SophieGermainTheorem
 import RNSSolutions.GermainAuxiliary
+import RNSSolutions.BonseCeiling
 import RNSSolutions.Schatunowsky
 import RNSSolutions.GermainCriterion
 import RNSSolutions.HurwitzZetaZero
@@ -262,6 +266,12 @@ theorem RNS.SpreadBounds.column_imbalance_bound_holds :
 
 #print axioms RNS.SpreadBounds.column_imbalance_bound_holds
 
+/-- `Sawtooth` → `LehmerExcess`. -/
+theorem RNS.LehmerExcess.lehmer_excess_closed_form_holds :
+    RNS.LehmerExcess.lehmer_excess_closed_form :=
+  RNS.LehmerExcess.lehmer_excess_closed_form_step RNS.Sawtooth.sawtooth_identity_holds
+
+#print axioms RNS.LehmerExcess.lehmer_excess_closed_form_holds
 
 /-- `SurvivorCount` → `ShareBounds` (plain share). -/
 theorem RNS.ShareBounds.survivor_share_le_inv_log_holds : RNS.ShareBounds.survivor_share_le_inv_log :=
@@ -276,6 +286,18 @@ theorem RNS.ShareBounds.twin_share_le_two_inv_log_sq_holds :
 #print axioms RNS.ShareBounds.survivor_share_le_inv_log_holds
 #print axioms RNS.ShareBounds.twin_share_le_two_inv_log_sq_holds
 
+/-- `CRT` → `BlockingRuns` (settings are shifts). -/
+theorem RNS.BlockingRuns.blocked_run_is_shift_holds : RNS.BlockingRuns.blocked_run_is_shift :=
+  RNS.BlockingRuns.blocked_run_is_shift_step RNS.CRT.crt_map_bijective_holds
+
+/-- `BlockingRuns`: the longest blocked run, from settings being shifts. -/
+theorem RNS.BlockingRuns.longest_blocked_run_eq_max_gap_sub_one_holds :
+    RNS.BlockingRuns.longest_blocked_run_eq_max_gap_sub_one :=
+  RNS.BlockingRuns.longest_blocked_run_eq_max_gap_sub_one_step
+    RNS.BlockingRuns.blocked_run_is_shift_holds
+
+#print axioms RNS.BlockingRuns.blocked_run_is_shift_holds
+#print axioms RNS.BlockingRuns.longest_blocked_run_eq_max_gap_sub_one_holds
 
 /-- `SophieGermainPowers` → `SophieGermainTheorem`. -/
 theorem RNS.SophieGermainTheorem.sophie_germain_theorem_holds :
