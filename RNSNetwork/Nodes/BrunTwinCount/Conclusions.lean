@@ -36,7 +36,11 @@ Metadata: `formalization.yaml`.
 namespace RNS.BrunTwinCount
 
 /-- The number of twin roots in one cycle of the product of `D`: one for the
-wheel at 2, two for every other wheel, multiplied together. -/
+wheel at 2, two for every other wheel, multiplied together. This is the
+classical way of writing the twin root count; for prime wheels it equals
+`shift_rho 2 D` (shared `BrunSieveFacts.twin_rho_eq_shift_rho`). It is kept in
+this textbook form, as Geoffrey Fischer decided, for the claims stated with it
+(`BrunTwinBound`, `BrunAnalytic`, `BrunSharp`). -/
 def twin_rho (D : Finset Nat) : Nat := ∏ p ∈ D, (if p = 2 then 1 else 2)
 
 /-- The number of roots of `x (x + c)` in one cycle of the product of `D`: one
