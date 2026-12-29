@@ -32,7 +32,7 @@ theorem share_eq_prod_gen (hgen : general_survivor_count) (T : Finset Nat) (limi
   rw [hgen T limit, primorial_modulus, Nat.cast_prod, Nat.cast_prod, ← Finset.prod_div_distrib]
   refine Finset.prod_congr rfl (fun q hq => ?_)
   -- The subtraction is honest: a pattern covers at most q positions.
-  rw [Nat.cast_sub (w_le T (prime_of_mem_active_primes hq).pos)]
+  rw [Nat.cast_sub (w_le T (prime_of_mem_active_primes hq).pos), id_eq]
 
 /-- **Routine.** The survivors of the single offset 0, as a share of the cycle, are the product over
 the wheels of the wheel size minus 1 over the wheel size. -/
