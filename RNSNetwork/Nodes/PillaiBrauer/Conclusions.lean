@@ -9,14 +9,16 @@ import RNSNetwork.Vocabulary
 # PillaiBrauer — runs where no member is coprime to all the others
 
 Pillai (1940) showed that among any 16 or fewer consecutive positive integers
-one is coprime to all the others; Pillai and Brauer (1941) showed that for
-every length from 17 on there are runs where none is.
+one is coprime to all the others, and that for lengths 17 to 430 there are
+runs where none is; Brauer (1941) showed such runs exist for every length from
+17 on.
 
-In RNS terms the two halves sit on the wheels up to 13. Two members of a run
-of 16 share a factor only through a wheel below 16, so only the wheels
-2, 3, 5, 7, 11, 13 matter; and a run of 17 where every member shares a wheel
-with another member is a setting of those six wheels, which repeats with
-their combined cycle 30030.
+In RNS terms the bound 16 and the run of 17 sit on the wheels up to 13. Two
+members of a run of 16 share a factor only through a wheel below 16, so only
+the wheels 2, 3, 5, 7, 11, 13 matter; and a run of 17 where every member
+shares a wheel with another member is a setting of those six wheels, which
+repeats with their combined cycle 30030. Brauer's every-length theorem needs
+larger wheels and is not stated here.
 
 Stated here:
 * `pillai_sixteen` — the "at most 16" half (Pillai), proved by a
@@ -34,13 +36,14 @@ namespace RNS.PillaiBrauer
 /-- The six wheels up to 13. -/
 def small_wheels : Finset Nat := {2, 3, 5, 7, 11, 13}
 
-/-- In plain words: In any run of 1 to 16 consecutive positive numbers, some member shares no factor
-with any other member (Pillai's theorem).
+/-- In plain words: In any run of 1 to 16 consecutive numbers, some member shares no factor with any
+other member (Pillai's theorem; here the run may also start at 0).
 
-**Pillai's theorem**. Any run of between 1 and 16 consecutive
-positive integers contains a member coprime to every other member. -/
+**Pillai's theorem**. Any run of between 1 and 16 consecutive natural
+numbers contains a member coprime to every other member. Pillai states it for
+positive integers; the run starting at 0 is included here as well. -/
 def pillai_sixteen : Prop :=
-  ∀ n k : Nat, 1 ≤ n → 1 ≤ k → k ≤ 16 →
+  ∀ n k : Nat, 1 ≤ k → k ≤ 16 →
     ∃ i < k, ∀ j < k, j ≠ i → Nat.Coprime (n + i) (n + j)
 
 /-- In plain words: In the run 2184, ..., 2200 of 17 numbers, every member shares one of the wheels

@@ -36,9 +36,11 @@ divided by the cycle length. -/
 noncomputable def cycle_root (W : Finset Nat) : ℂ :=
   Complex.exp (2 * Real.pi * Complex.I / ((W.prod id : Nat) : ℂ))
 
-/-- **Ramanujan's sum for the cycle of the wheels `W`, at frequency `n`**: the
+/-- **The wheel sum for the cycle of the wheels `W`, at frequency `n`**: the
 survivors of one cycle, each turned by the basic turn to the power of the
-survivor times the frequency, added up. -/
+survivor times the frequency, added up. When the wheels are distinct primes the
+survivors of one cycle are the residues coprime to the cycle length `M`, and
+this is Ramanujan's sum `c_M(n)`; for other sets of wheels it is not. -/
 noncomputable def ramanujan_sum (W : Finset Nat) (n : Nat) : ℂ :=
   ∑ k ∈ survivors_upto W (W.prod id), cycle_root W ^ (k * n)
 

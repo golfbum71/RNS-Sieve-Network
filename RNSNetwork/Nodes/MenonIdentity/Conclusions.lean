@@ -18,9 +18,11 @@ gcd(k - 1, n) over the k from 1 to n coprime to n equals the totient of n
 times the number of divisors of n. For the cycle of `k` prime wheels the
 number of divisors is two to the `k`.
 
-Proved in `RNSSolutions/MenonIdentity.lean` (elementary counting). Checked
-numerically first, on 2026-11-05, for every set
-of wheels drawn from the primes up to 13.
+This wheel form is weaker than Menon's theorem, which holds for every modulus;
+only the squarefree moduli that are cycles of prime wheels are covered, and
+the general form is not stated here.
+
+Proved in `RNSSolutions/MenonIdentity.lean` (elementary counting).
 
 Metadata: `formalization.yaml`.
 -/

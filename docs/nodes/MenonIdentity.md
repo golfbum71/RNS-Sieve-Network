@@ -55,7 +55,7 @@ def menon_wheel_sum : Prop :=
 
 ## Explanation
 
-For prime wheels, add up over the survivors of one cycle the greatest common divisor of (the survivor minus one) with the cycle length; the total is the number of survivors times two to the number of wheels. Menon's identity for a squarefree modulus, proved.
+For prime wheels, add up over the survivors of one cycle the greatest common divisor of (the survivor minus one) with the cycle length; the total is the number of survivors times two to the number of wheels. Menon's identity for a squarefree modulus, proved. This is weaker than Menon's theorem, which holds for every modulus; the general form is not stated here (kept weaker by Geoffrey Fischer's rule for our own versions of outside results, and to be revisited if a later node needs the general modulus).
 
 **Key step:** count_one_mod: for each divisor d of the cycle, the survivors leaving remainder 1 on division by d number φ(cycle/d); writing gcd(k − 1, cycle) as the sum of φ(d) over the divisors d of it and swapping the sums, every one of the 2^(number of wheels) divisors contributes the same total φ(cycle).
 
@@ -80,6 +80,7 @@ How this node was found and built, including changes of approach that the final 
 - 2026-11-05: Cite MenonIdentity and GallagherAverage; add LongGaps outside-source node
 - 2026-11-06: MenonIdentity: draft proof of Menon's identity for the wheel cycle
 - 2026-11-06: MenonIdentity: proved (standard axioms); docs and graph
+- 2026-12-29: Outside review: noted that this wheel form is weaker than Menon's identity for every modulus; kept, by Geoffrey Fischer's rule for our own versions of outside results, to be revisited if a later node needs the general modulus. Proofs now use Mathlib's divisor and squarefree facts and the shared SurvivorFacts.prod_squarefree_of_primes
 
 ## Files
 

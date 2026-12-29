@@ -10,6 +10,7 @@ import Mathlib.NumberTheory.ArithmeticFunction.Misc     -- `Nat.Coprime.card_div
 import Mathlib.Algebra.BigOperators.Associated          -- `Prime.exists_mem_finset_dvd`
 import Mathlib.Data.Nat.GCD.BigOperators                -- `Nat.coprime_prod_right_iff`
 import Mathlib.Algebra.BigOperators.Group.Finset.Sigma  -- `Finset.sum_comm`
+import RNSSolutions.Shared.SurvivorFacts
 
 /-!
 # Proofs for MenonIdentity
@@ -110,9 +111,8 @@ private theorem card_shift_coprime (d e : Nat) (he : 0 < e) (hde : Nat.Coprime d
     -- coprime to e is a property of the remainder.
     · rintro ⟨t, ⟨_, hc⟩, rfl⟩
       refine ⟨Nat.mod_lt _ he, ?_⟩
-      show Nat.gcd e ((1 + d * t) % e) = 1
-      rw [Nat.gcd_comm, ← Nat.gcd_rec, Nat.gcd_comm]
-      exact hc
+      rw [Nat.coprime_iff_gcd_eq_one, Nat.gcd_comm, ← Nat.gcd_rec, Nat.gcd_comm]
+      exact Nat.coprime_iff_gcd_eq_one.mp hc
     · rintro ⟨hs, hc⟩
       have hs' : s ∈ (Finset.range e).image (fun t => (1 + d * t) % e) := by
         rw [himg]
@@ -120,9 +120,8 @@ private theorem card_shift_coprime (d e : Nat) (he : 0 < e) (hde : Nat.Coprime d
       simp only [Finset.mem_image, Finset.mem_range] at hs'
       obtain ⟨t, ht, hts⟩ := hs'
       refine ⟨t, ⟨ht, ?_⟩, hts⟩
-      show Nat.gcd (1 + d * t) e = 1
-      rw [Nat.gcd_comm, Nat.gcd_rec, hts, Nat.gcd_comm]
-      exact hc
+      rw [Nat.coprime_iff_gcd_eq_one, Nat.gcd_comm, Nat.gcd_rec, hts, Nat.gcd_comm]
+      exact Nat.coprime_iff_gcd_eq_one.mp hc
   -- So their count is the number of remainders coprime to e, which is φ(e).
   have hsub : (((Finset.range e).filter (fun t => Nat.Coprime (1 + d * t) e) : Finset Nat) :
       Set Nat) ⊆ (Finset.range e : Set Nat) :=
@@ -171,38 +170,14 @@ private theorem survivors_eq (W : Finset Nat) (hW : ∀ q ∈ W, q.Prime) :
 
 /-- **Routine.**
 
-No prime's square divides the cycle length. -/
-private theorem sq_not_dvd (W : Finset Nat) (hW : ∀ q ∈ W, q.Prime) (q : Nat) (hq : q.Prime) :
-    ¬ q * q ∣ W.prod id := by
-  -- Suppose q² divided the cycle.
-  intro h
-  -- Then q divides it, so q is one of the wheels,
-  have hqN : q ∣ W.prod id := (dvd_mul_right q q).trans h
-  obtain ⟨p, hp, hqp⟩ := hq.prime.exists_mem_finset_dvd hqN
-  have hpq : q = p := (Nat.prime_dvd_prime_iff_eq hq (hW p hp)).mp hqp
-  subst hpq
-  -- and q² divides q × (product of the other wheels),
-  rw [← Finset.mul_prod_erase W id hp] at h
-  change q * q ∣ q * (W.erase q).prod id at h
-  -- so q divides the product of the others,
-  have h2 : q ∣ (W.erase q).prod id := Nat.dvd_of_mul_dvd_mul_left hq.pos h
-  -- so q is one of the others too, which it is not.
-  obtain ⟨r, hr, hqr⟩ := hq.prime.exists_mem_finset_dvd h2
-  have hqr' : q = r := (Nat.prime_dvd_prime_iff_eq hq (hW r (Finset.mem_of_mem_erase hr))).mp hqr
-  subst hqr'
-  exact Finset.notMem_erase q W hr
-
-/-- **Routine.**
-
 A divisor of the cycle length shares no factor with its cofactor. -/
 private theorem coprime_div (W : Finset Nat) (hW : ∀ q ∈ W, q.Prime) (d : Nat)
-    (hd : d ∣ W.prod id) : Nat.Coprime d (W.prod id / d) := by
-  -- A prime dividing both would make its square divide the cycle, which is impossible.
-  apply Nat.coprime_of_dvd
-  intro q hq hqd hqe
-  apply sq_not_dvd W hW q hq
-  have h := mul_dvd_mul hqd hqe
-  rwa [Nat.mul_div_cancel' hd] at h
+    (hd : d ∣ W.prod id) : Nat.Coprime d (W.prod id / d) :=
+  -- The cycle of distinct prime wheels is squarefree, and in a squarefree product the two factors
+  -- share nothing.
+  Nat.coprime_of_squarefree_mul (by
+    rw [Nat.mul_div_cancel' hd]
+    exact RNS.SurvivorFacts.prod_squarefree_of_primes W hW)
 
 /-- **Routine.**
 
@@ -224,23 +199,9 @@ private theorem card_divisors_prod (W : Finset Nat) (hW : ∀ q ∈ W, q.Prime) 
       exact (Nat.coprime_primes hp (hW' q hq)).mpr (fun h => hpW (by rw [h]; exact hq))
     -- so the divisors double: each old divisor d gives d and p d.
     rw [Finset.prod_insert hpW, Finset.card_insert_of_notMem hpW, pow_succ]
-    change (p * W.prod id).divisors.card = 2 ^ W.card * 2
+    rw [id_eq]
     rw [Nat.Coprime.card_divisors_mul hcop, Nat.Prime.divisors hp, ih hW',
       Finset.card_pair_eq_two_iff.mpr (Nat.ne_of_lt hp.one_lt), Nat.mul_comm]
-
-/-- **Routine.**
-
-The divisors of `gcd a N` are the divisors of `N` that divide `a`. -/
-private theorem divisors_gcd (a N : Nat) (hN : N ≠ 0) :
-    (Nat.gcd a N).divisors = N.divisors.filter (fun d => d ∣ a) := by
-  -- d divides gcd(a, N) exactly when it divides both.
-  ext d
-  simp only [Nat.mem_divisors, Finset.mem_filter, Nat.dvd_gcd_iff]
-  constructor
-  · rintro ⟨⟨h1, h2⟩, _⟩
-    exact ⟨⟨h2, hN⟩, h1⟩
-  · rintro ⟨⟨h2, _⟩, h1⟩
-    exact ⟨⟨h1, h2⟩, fun h0 => hN (Nat.eq_zero_of_gcd_eq_zero_right h0)⟩
 
 /-! ## Menon's identity -/
 
@@ -287,7 +248,14 @@ theorem menon_wheel_sum_holds : menon_wheel_sum := by
       = ∑ k ∈ (Finset.Icc 1 (W.prod id)).filter (fun k => Nat.Coprime k (W.prod id)),
           ∑ d ∈ (W.prod id).divisors, if d ∣ k - 1 then Nat.totient d else 0 := by
         refine Finset.sum_congr rfl fun k _ => ?_
-        rw [← Finset.sum_filter, ← divisors_gcd (k - 1) (W.prod id) hN0, Nat.sum_totient]
+        -- (the divisors of N dividing k − 1 are the divisors of gcd(k − 1, N), by Mathlib's
+        -- `Nat.divisors_filter_dvd_of_dvd`)
+        have hf : (W.prod id).divisors.filter (fun d => d ∣ k - 1)
+            = (Nat.gcd (k - 1) (W.prod id)).divisors := by
+          rw [← Nat.divisors_filter_dvd_of_dvd hN0 (Nat.gcd_dvd_right _ _)]
+          exact Finset.filter_congr fun d hd => by
+            rw [Nat.dvd_gcd_iff, and_iff_left (Nat.dvd_of_mem_divisors hd)]
+        rw [← Finset.sum_filter, hf, Nat.sum_totient]
     -- swap the sums,
     _ = ∑ d ∈ (W.prod id).divisors,
           ∑ k ∈ (Finset.Icc 1 (W.prod id)).filter (fun k => Nat.Coprime k (W.prod id)),

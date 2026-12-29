@@ -43,7 +43,7 @@ def ramanujan_wheel_product : Prop :=
 
 **Terms used:**
 
-- `ramanujan_sum` (this node) — Ramanujan's sum for the cycle of the wheels `W`, at frequency `n`: the survivors of one cycle, each turned by the basic turn to the power of the survivor times the frequency, added up.
+- `ramanujan_sum` (this node) — The wheel sum for the cycle of the wheels `W`, at frequency `n`: the survivors of one cycle, each turned by the basic turn to the power of the survivor times the frequency, added up.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
@@ -51,7 +51,7 @@ def ramanujan_wheel_product : Prop :=
 
 ## Explanation
 
-Ramanujan's sum for the combined cycle, the survivors of one cycle turned by a chosen frequency and added up, is a product over the wheels. A wheel contributes its size minus 1 if it divides the frequency, and minus 1 if not. So each wheel acts on the frequencies independently. Mathlib does not define Ramanujan sums; the sum is defined here.
+Ramanujan's sum for the combined cycle, the survivors of one cycle turned by a chosen frequency and added up, is a product over the wheels. A wheel contributes its size minus 1 if it divides the frequency, and minus 1 if not. So each wheel acts on the frequencies independently. Mathlib does not define Ramanujan sums; the sum is defined here, indexed by the wheels rather than by a modulus, so it is Ramanujan's sum only for the squarefree moduli that are cycles of prime wheels. That is weaker than Ramanujan's sum for every modulus, which is not defined here (kept by Geoffrey Fischer's rule for our own versions of outside results, and to be revisited if a later node needs a general modulus).
 
 **Key step:** multiples_root_sum: the multiples of d in one cycle, turned by a frequency, go round a smaller circle and add up to the circle's size if the frequency is a multiple of it and 0 otherwise; inclusion-exclusion over the wheels then gives the product.
 
@@ -75,6 +75,7 @@ How this node was found and built, including changes of approach that the final 
 - 2026-11-05: PrimeGapsBridge built clean; draft RamanujanSums
 - 2026-11-05: Fix RamanujanSums build errors; cite BrunTwinSum and GapMoments
 - 2026-11-05: Record RamanujanSums as built clean (2026-11-05)
+- 2026-12-29: Outside review: the wheel sum is Ramanujan's sum only for distinct prime wheels, now said so; noted as weaker than Ramanujan's sum for every modulus and kept, by Geoffrey Fischer's rule for our own versions of outside results
 
 ## Files
 

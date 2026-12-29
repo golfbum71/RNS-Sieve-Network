@@ -73,8 +73,8 @@ conclusions:
       its imports taken as named hypotheses. Recorded as noncompliant only because no Comparator
       receipt exists yet.
   designated: lean-proof
-- id: twin_count_at_squares
-  declaration: RNS.BirdseySchay.twin_count_at_squares
+- id: twin_count_at_squares_of_birdsey_schay_heuristic
+  declaration: RNS.BirdseySchay.twin_count_at_squares_of_birdsey_schay_heuristic
   summary: If the heuristic holds, the twin pairs below a prime's square are asymptotically the
     Hardy-Littlewood prediction there.
   plain: "If the Birdsey–Schay heuristic holds, then the number of twin pairs below the square of the n-th prime is asymptotically the Hardy–Littlewood prediction at that square (a conditional result; the heuristic is not proved)."
@@ -94,13 +94,13 @@ conclusions:
   - id: lean-proof
     kind: lean-noncompliant
     solution: RNSSolutions/BirdseySchay.lean
-    declaration: RNS.BirdseySchay.twin_count_at_squares_step
+    declaration: RNS.BirdseySchay.twin_count_at_squares_of_birdsey_schay_heuristic_step
     note: Lean step checked by `lake build RNSSolutions` (standard axioms only), from
       its imports taken as named hypotheses. Recorded as noncompliant only because no Comparator
       receipt exists yet.
   designated: lean-proof
-- id: birdsey_schay_implies_twin_asymptotic
-  declaration: RNS.BirdseySchay.birdsey_schay_implies_twin_asymptotic
+- id: hardy_littlewood_twin_of_birdsey_schay_heuristic
+  declaration: RNS.BirdseySchay.hardy_littlewood_twin_of_birdsey_schay_heuristic
   summary: If the heuristic holds, the Hardy-Littlewood conjecture holds for the twin pattern.
   plain: "If the Birdsey–Schay heuristic holds, then the Hardy–Littlewood twin-prime asymptotic holds at every bound, not only at prime squares (a conditional result)."
   math: |
@@ -108,7 +108,7 @@ conclusions:
 
     $$\pi_2(N) \ \sim \ \mathfrak{S}_2\, \frac{N}{(\log N)^2}$$
   imports:
-  - BirdseySchay.v1.twin_count_at_squares
+  - BirdseySchay.v1.twin_count_at_squares_of_birdsey_schay_heuristic
   - BirdseySchay.v1.next_prime_ratio
   - SingularSeries.v1.hardy_littlewood_constant_pos
   - Admissibility.v1.zero_two_admissible
@@ -118,19 +118,19 @@ conclusions:
   - id: lean-proof
     kind: lean-noncompliant
     solution: RNSSolutions/BirdseySchay.lean
-    declaration: RNS.BirdseySchay.birdsey_schay_implies_twin_asymptotic_step
+    declaration: RNS.BirdseySchay.hardy_littlewood_twin_of_birdsey_schay_heuristic_step
     note: Lean step checked by `lake build RNSSolutions` (standard axioms only), from
       its imports taken as named hypotheses. Recorded as noncompliant only because no Comparator
       receipt exists yet.
   designated: lean-proof
-- id: birdsey_schay_implies_infinite_twin_primes
-  declaration: RNS.BirdseySchay.birdsey_schay_implies_infinite_twin_primes
+- id: infinite_twin_primes_of_birdsey_schay_heuristic
+  declaration: RNS.BirdseySchay.infinite_twin_primes_of_birdsey_schay_heuristic
   summary: If the heuristic holds, there are infinitely many twin primes.
   plain: "If the Birdsey–Schay heuristic holds, then there are infinitely many twin primes (a conditional result; the heuristic is not proved)."
   math: |
     If the Birdsey–Schay heuristic holds, then there are infinitely many $n$ with $n$ and $n+2$ both prime.
   imports:
-  - BirdseySchay.v1.birdsey_schay_implies_twin_asymptotic
+  - BirdseySchay.v1.hardy_littlewood_twin_of_birdsey_schay_heuristic
   - HardyLittlewood.v1.infinite_twin_primes_of_hardy_littlewood_conjecture
   imports_status: identified
   open_inputs: ["birdsey_schay_heuristic"]  # open: hypothesis of the claim, never claimed
@@ -138,7 +138,7 @@ conclusions:
   - id: lean-proof
     kind: lean-noncompliant
     solution: RNSSolutions/BirdseySchay.lean
-    declaration: RNS.BirdseySchay.birdsey_schay_implies_infinite_twin_primes_step
+    declaration: RNS.BirdseySchay.infinite_twin_primes_of_birdsey_schay_heuristic_step
     note: Lean step checked by `lake build RNSSolutions` (standard axioms only), from
       its imports taken as named hypotheses. Recorded as noncompliant only because no Comparator
       receipt exists yet.
@@ -171,3 +171,5 @@ history:
     note: "BirdseySchay: built clean (standard axioms); node list and graph"
   - date: "2026-12-23"
     note: "BirdseySchay: joined to HardyLittlewood, the heuristic gives infinitely many twin primes"
+  - date: "2026-12-29"
+    note: "Outside review: the three conditional claims renamed to say they rest on the heuristic (twin_count_at_squares_of_birdsey_schay_heuristic, hardy_littlewood_twin_of_birdsey_schay_heuristic, infinite_twin_primes_of_birdsey_schay_heuristic); same statements"
