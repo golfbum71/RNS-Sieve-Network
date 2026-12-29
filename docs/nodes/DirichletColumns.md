@@ -70,67 +70,9 @@ def col_plus_primes_infinite : Prop :=
 
 **Proof:** `RNS.DirichletColumns.col_plus_primes_infinite_holds` in [`RNSSolutions/DirichletColumns.lean`](../../RNSSolutions/DirichletColumns.lean)
 
-<a id="col_minus_primes_unbounded"></a>
-### `col_minus_primes_unbounded`
-
-However far along the 6n−1 column you go, there is a prime further along.
-
-Past any position, a later 6n-1 entry is prime.
-
-**In mathematical notation:**
-
-```math
-\text{for every } N \text{ there is } n > N \text{ with } 6n+5 \text{ prime}
-```
-
-```lean
-/-- In plain words: However far along the 6n−1 column you go, there is a prime further along.
-
-**Past any position, a later 6n-1 entry is prime.** -/
-def col_minus_primes_unbounded : Prop :=
-  ∀ N : ℕ, ∃ n > N, (col_minus n).Prime
-```
-
-**Terms used:**
-
-- `col_minus` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The "6n-1" column, counted from position 0: 5, 11, 17, 23, ...
-
-**Rests on:** no other node (Mathlib and the Vocabulary only)
-
-**Proof:** `RNS.DirichletColumns.col_minus_primes_unbounded_holds` in [`RNSSolutions/DirichletColumns.lean`](../../RNSSolutions/DirichletColumns.lean)
-
-<a id="col_plus_primes_unbounded"></a>
-### `col_plus_primes_unbounded`
-
-However far along the 6n+1 column you go, there is a prime further along.
-
-Past any position, a later 6n+1 entry is prime.
-
-**In mathematical notation:**
-
-```math
-\text{for every } N \text{ there is } n > N \text{ with } 6n+1 \text{ prime}
-```
-
-```lean
-/-- In plain words: However far along the 6n+1 column you go, there is a prime further along.
-
-**Past any position, a later 6n+1 entry is prime.** -/
-def col_plus_primes_unbounded : Prop :=
-  ∀ N : ℕ, ∃ n > N, (col_plus n).Prime
-```
-
-**Terms used:**
-
-- `col_plus` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The "6n+1" column, counted from position 0: 1, 7, 13, 19, ...
-
-**Rests on:** no other node (Mathlib and the Vocabulary only)
-
-**Proof:** `RNS.DirichletColumns.col_plus_primes_unbounded_holds` in [`RNSSolutions/DirichletColumns.lean`](../../RNSSolutions/DirichletColumns.lean)
-
 ## Explanation
 
-Each of the two columns 6n-1 and 6n+1 holds infinitely many primes, and past any position there is a later prime in each column. This is Dirichlet's theorem on primes in arithmetic progressions, which Mathlib proves, applied to the two columns.
+Each of the two columns 6n-1 and 6n+1 holds infinitely many primes (so past any position there is a later prime in each column). This is Dirichlet's theorem on primes in arithmetic progressions, which Mathlib proves, applied to the two columns.
 
 **Key step:** Mathlib's Dirichlet theorem gives infinitely many primes with remainder 5 (and with remainder 1) on division by 6; each such prime is the column entry at position p/6.
 
@@ -154,6 +96,7 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 How this node was found and built, including changes of approach that the final proof does not show.
 
 - 2026-11-04: First batch of 20 nodes split out of rns_sieve_6.lean, Part I; claims, proofs and Assemble lines written together (commit: All 20 nodes, Assemble, regenerated graph)
+- 2026-12-29: Outside review: col_minus_primes_unbounded and col_plus_primes_unbounded say the same as the two infinitude claims (an infinite set of positions goes past any position, Mathlib's Set.infinite_iff_exists_gt), so they were downgraded to corollaries in the proof file
 
 ## Files
 

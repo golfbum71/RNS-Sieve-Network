@@ -54,21 +54,18 @@ theorem col_plus_primes_infinite_holds : col_plus_primes_infinite :=
     (Nat.infinite_setOfPred_prime_and_modEq (by norm_num) (by norm_num))
     (fun p hp => by unfold col_plus; omega)
 
-/-- The claim `col_minus_primes_unbounded`: an infinite set of positions goes past any position. -/
-theorem col_minus_primes_unbounded_holds : col_minus_primes_unbounded := by
-  intro N
-  obtain ⟨n, hn, hNn⟩ := col_minus_primes_infinite_holds.exists_gt N
-  exact ⟨n, hNn, hn⟩
+/-- Corollary: past any position, a later 6n-1 entry is prime (an infinite set of positions goes past
+any position). -/
+theorem col_minus_primes_unbounded (N : ℕ) : ∃ n > N, (col_minus n).Prime :=
+  (Set.infinite_iff_exists_gt.mp col_minus_primes_infinite_holds N).imp fun _ h => ⟨h.2, h.1⟩
 
-/-- The claim `col_plus_primes_unbounded`: the same with remainder 1. -/
-theorem col_plus_primes_unbounded_holds : col_plus_primes_unbounded := by
-  intro N
-  obtain ⟨n, hn, hNn⟩ := col_plus_primes_infinite_holds.exists_gt N
-  exact ⟨n, hNn, hn⟩
+/-- Corollary: past any position, a later 6n+1 entry is prime. -/
+theorem col_plus_primes_unbounded (N : ℕ) : ∃ n > N, (col_plus n).Prime :=
+  (Set.infinite_iff_exists_gt.mp col_plus_primes_infinite_holds N).imp fun _ h => ⟨h.2, h.1⟩
 
 end RNS.DirichletColumns
 
 #print axioms RNS.DirichletColumns.col_minus_primes_infinite_holds
 #print axioms RNS.DirichletColumns.col_plus_primes_infinite_holds
-#print axioms RNS.DirichletColumns.col_minus_primes_unbounded_holds
-#print axioms RNS.DirichletColumns.col_plus_primes_unbounded_holds
+#print axioms RNS.DirichletColumns.col_minus_primes_unbounded
+#print axioms RNS.DirichletColumns.col_plus_primes_unbounded
