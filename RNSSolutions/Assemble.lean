@@ -550,7 +550,7 @@ theorem RNS.GapConstant.goldbach_constant_holds : RNS.GapConstant.goldbach_const
 
 /-- `BrunPureSieve` → `SmallWheelSurvivors`: Legendre's error is at most 2 to the number of wheels. -/
 theorem RNS.SmallWheelSurvivors.legendre_error_holds : RNS.SmallWheelSurvivors.legendre_error :=
-  RNS.SmallWheelSurvivors.legendre_error_step RNS.BrunPureSieve.legendre_exact_holds
+  RNS.SmallWheelSurvivors.legendre_error_step RNS.Sawtooth.legendre_count_holds
 
 /-- `BrunPureSieve`, `MertensThird` → `SmallWheelSurvivors`: survivors of the wheels up to log x.
 The remaining hypothesis is the outside claim `MertensThird.mertens_third_remainder` (from PNT+). -/

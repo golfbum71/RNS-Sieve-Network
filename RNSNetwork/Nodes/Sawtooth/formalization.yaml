@@ -46,6 +46,11 @@ conclusions:
     note: Lean step checked by `lake build RNSSolutions` (standard axioms only), from its import
       taken as a named hypothesis. Recorded as noncompliant only because no Comparator receipt
       exists yet.
+  - id: second-route
+    kind: lean-noncompliant
+    solution: RNSSolutions/BrunPureSieve.lean
+    declaration: RNS.BrunPureSieve.legendre_count_pointwise
+    note: "A second, independent proof, by expanding the sign of each position (Brun's pure sieve taken all the way), sharing nothing with the designated proof. Checked by `lake build RNSSolutions` (standard axioms only); noncompliant only because no Comparator receipt exists yet."
   designated: lean-proof
 - id: sawtooth_identity
   declaration: RNS.Sawtooth.sawtooth_identity
@@ -117,7 +122,7 @@ conclusions:
   designated: lean-proof
 related:
 - node: BrunPureSieve
-  note: "Its legendre_exact is the same statement as legendre_count here, reached by a different route (a pointwise expansion of each number's sign, where this node takes BuchstabIdentity's weighted identity). Kept as a second route on purpose (Geoffrey Fischer's rule for results reached two ways)"
+  note: "Proves legendre_count a second way (legendre_count_pointwise, a pointwise expansion of each number's sign), recorded as the second-route justification; this node's designated proof takes BuchstabIdentity's weighted identity. Two routes kept on purpose (Geoffrey Fischer's rule for results reached two ways)"
 sources:
 - title: J. Germain, The distribution of totatives, Canad. Math. Bull. 48 (2005), 211-220
   url: https://doi.org/10.4153/CMB-2005-019-9

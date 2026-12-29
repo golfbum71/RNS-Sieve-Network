@@ -47,8 +47,8 @@ Kanold's 1967 argument for two to the number of wheels splits into cases by
 the size of the wheels and uses Rosser's explicit prime estimates for the
 large ones. Its wheel-native part is two claims, proved in
 `RNSSolutions/KanoldBound.lean`: evenly spaced runs behave like consecutive
-ones, and so one more prime wheel lengthens the longest survivor gap by a
-bounded amount. -/
+ones, and so with one more prime wheel r, a run length L that always holds a
+survivor grows to r·(L − 1) + 2. -/
 
 namespace RNS.KanoldBound
 

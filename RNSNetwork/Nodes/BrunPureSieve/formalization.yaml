@@ -64,23 +64,6 @@ conclusions:
     declaration: RNS.BrunPureSieve.bonferroni_odd_holds
     note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet.
   designated: lean-proof
-- id: legendre_exact
-  declaration: RNS.BrunPureSieve.legendre_exact
-  summary: Inclusion-exclusion over all sets of wheels gives the survivor count exactly (Legendre).
-  plain: "If you keep every set of wheels, inclusion-exclusion gives the number of survivors exactly (Legendre)."
-  math: |
-    For $t \ge |W|$:
-
-    $$\Phi_W(N) = \Sigma_W(N, t)$$
-  imports: []
-  imports_status: none
-  justifications:
-  - id: lean-proof
-    kind: lean-noncompliant
-    solution: RNSSolutions/BrunPureSieve.lean
-    declaration: RNS.BrunPureSieve.legendre_exact_holds
-    note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet.
-  designated: lean-proof
 - id: bonferroni_even_fn
   declaration: RNS.BrunPureSieve.bonferroni_even_fn
   summary: For any function of the position, inclusion-exclusion stopped at an even number of wheels is at
@@ -144,7 +127,7 @@ sources:
   relationship: the origin of the truncated inclusion-exclusion method
 related:
 - node: Sawtooth
-  note: "legendre_exact here is the same statement as Sawtooth.legendre_count, reached by a different route: here a pointwise expansion of the sign of each number, there BuchstabIdentity's weighted identity by adding wheels one at a time. Kept as a second route on purpose (Geoffrey Fischer's rule for results reached two ways)"
+  note: "Legendre's count (going all the way is exact) is stated once, as Sawtooth.legendre_count; this node proves it a second way (legendre_count_pointwise, by expanding the sign of each position), recorded as a second justification there. Sawtooth's own proof adds wheels one at a time through BuchstabIdentity"
 - node: SurvivorCount
   note: "the exact count that the truncations bracket"
 - node: TuranCycle

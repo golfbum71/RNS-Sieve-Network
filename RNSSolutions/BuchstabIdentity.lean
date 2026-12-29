@@ -50,8 +50,7 @@ each number `k`. -/
 theorem weighted_legendre_recurrence_holds : weighted_legendre_recurrence := by
   intro M _ w W q d N hW hq hqW
   have h := RNS.SurvivorFacts.sum_one_wheel_removed (fun k => w (d * k)) W q N hq hW hqW
-  simp only [← mul_assoc] at h
-  exact h
+  simpa only [weighted_survivors, ← mul_assoc] using h
 
 /-- The claim `weighted_legendre`. -/
 theorem weighted_legendre_holds : weighted_legendre := by
