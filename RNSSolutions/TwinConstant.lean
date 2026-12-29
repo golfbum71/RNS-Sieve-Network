@@ -82,7 +82,10 @@ that factor. -/
 private theorem hasProd_update_one (f : Nat.Primes → ℝ) (p₂ : Nat.Primes) (a : ℝ)
     (hf : HasProd f a) (hne : f p₂ ≠ 0) :
     HasProd (Function.update f p₂ 1) (a / f p₂) := by
-  -- Compare the finite products through the filter of finite sets.
+  -- Compare the finite products through the filter of finite sets. (Mathlib's `HasProd.update` and
+  -- `hasProd_ite_div_hasProd` would do this in one line, but they need multiplication to form a
+  -- group, and the real numbers under multiplication do not: 0 has no inverse. So the definition
+  -- of `HasProd`, the limit of the finite products, is used directly.)
   unfold HasProd SummationFilter.unconditional at hf ⊢
   -- Once a finite set contains the special prime, its product with the factor replaced is the
   -- original product divided by that factor:
@@ -158,7 +161,7 @@ theorem twin_prime_constant_eq_classical_step
       apply hqne2
       have hval : (g q : ℕ) = (p₂ : ℕ) := congrArg Subtype.val h
       simpa [hgdef, hp2def] using hval
-    show Function.update f p₂ 1 (g q) = f (g q)
+    simp only [Function.comp_apply]
     exact Function.update_of_ne hqnep2 1 f
   rw [heq_on_sub] at hHPsub
   -- So the product over the odd primes is (twin constant) / 2,
@@ -170,7 +173,7 @@ theorem twin_prime_constant_eq_classical_step
           (1 - 1 / (((q : Nat.Primes) : ℕ) - 1 : Real) ^ 2) := by
     apply tprod_congr
     intro q
-    show f q.1 = _
+    -- Here g q is the odd prime q itself.
     rw [hfdef]
     exact singular_series_factor_odd_eq_classical q.1 q.2
   rw [hterms_eq] at htprod_eq

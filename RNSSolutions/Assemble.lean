@@ -207,10 +207,6 @@ theorem RNS.GapTracks.prime_gap_forbidden_four_from_six_minus_one_holds : RNS.Ga
 theorem RNS.GapTracks.prime_gap_forbidden_two_from_six_plus_one_holds : RNS.GapTracks.prime_gap_forbidden_two_from_six_plus_one :=
   RNS.GapTracks.prime_gap_forbidden_two_from_six_plus_one_step RNS.Wheel6.prime_gt_three_is_candidate_holds
 
-/-- `Wheel6` → `GapTracks`. -/
-theorem RNS.GapTracks.prime_gap_same_track_of_six_dvd_holds : RNS.GapTracks.prime_gap_same_track_of_six_dvd :=
-  RNS.GapTracks.prime_gap_same_track_of_six_dvd_step RNS.Wheel6.prime_gt_three_is_candidate_holds
-
 #print axioms RNS.SurvivorCount.twin_survivor_count_holds
 #print axioms RNS.SurvivorCount.general_survivor_count_holds
 #print axioms RNS.SingularSeries.local_density_factorization_holds
@@ -234,7 +230,6 @@ theorem RNS.GapTracks.prime_gap_same_track_of_six_dvd_holds : RNS.GapTracks.prim
 #print axioms RNS.GapTracks.cousin_prime_mod_six_holds
 #print axioms RNS.GapTracks.prime_gap_forbidden_four_from_six_minus_one_holds
 #print axioms RNS.GapTracks.prime_gap_forbidden_two_from_six_plus_one_holds
-#print axioms RNS.GapTracks.prime_gap_same_track_of_six_dvd_holds
 
 /-- `UniformSubdivision` → `LehmerSplit` (whole count). -/
 theorem RNS.LehmerSplit.lehmer_even_split_holds : RNS.LehmerSplit.lehmer_even_split :=

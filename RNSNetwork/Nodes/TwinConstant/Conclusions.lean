@@ -24,8 +24,7 @@ namespace RNS.TwinConstant
 
 /-- The classical closed form of the twin-prime constant, about 1.3203:
 2 times the product over the odd primes of one minus one over (the prime
-minus one) squared. Defined here rather than in the Vocabulary because only
-this node uses it. -/
+minus one) squared. -/
 noncomputable def twin_prime_classical_constant : Real :=
   2 * ∏' p : {q : Nat.Primes // (q : ℕ) ≠ 2},
     (1 - 1 / (((p : Nat.Primes) : ℕ) - 1 : Real) ^ 2)

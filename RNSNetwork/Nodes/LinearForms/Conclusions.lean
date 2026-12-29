@@ -40,7 +40,7 @@ def is_admissible_lin (L : Finset (Nat × Nat)) : Prop :=
 /-- **Dickson's conjecture** (open, never claimed): an admissible finite
 system of linear forms with positive leading coefficients is simultaneously
 prime infinitely often. -/
-def LinearForms_conjecture : Prop :=
+def dickson_conjecture : Prop :=
   ∀ L : Finset (Nat × Nat), (∀ ℓ ∈ L, 0 < ℓ.1) → is_admissible_lin L →
     {n : Nat | ∀ ℓ ∈ L, (ℓ.1 * n + ℓ.2).Prime}.Infinite
 
@@ -64,7 +64,7 @@ primes.
 
 **Dickson's conjecture would give infinitely many Sophie Germain
 primes.** -/
-def sophie_germain_of_LinearForms_conjecture : Prop :=
-  LinearForms_conjecture → sophie_germain_conjecture
+def sophie_germain_conjecture_of_dickson_conjecture : Prop :=
+  dickson_conjecture → sophie_germain_conjecture
 
 end RNS.LinearForms

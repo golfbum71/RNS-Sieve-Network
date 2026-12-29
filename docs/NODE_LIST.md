@@ -101,10 +101,11 @@ size where the wheel divides the spacing, and the run length fewer elsewhere
 ### 9. `WheelOrder` — what each wheel adds when wheels arrive in order
 Bringing wheels in one at a time, the positions a wheel blocks for the
 first time equal the open positions left by every earlier wheel times the
-full size of every later wheel. Separately, from any 6n±1 position, the next
-number with a chosen last digit is reached in the raw digit distance or at
-most one further step of 10.
-- Lean: `wheel_marginal_new_formula` (Part F); `wheel_gap_floor` (Part G)
+full size of every later wheel. Separately, from any number, the next number
+with a chosen last digit that is also in a column is the raw digit distance
+away or 10 more.
+- Lean: `wheel_marginal_new_formula` (Part F);
+  `is_candidate_add_digit_gap_or_add_ten` (Part G's `wheel_gap_floor`)
 - Rests on: no other node (Part G uses the `is_candidate` definition, not
   the `Wheel6` claim)
 - Status: Clean
@@ -183,11 +184,12 @@ that holds for the twin pattern, there are infinitely many twin primes.
 
 ### 15. `HensleyRichards` — Hardy and Littlewood's two conjectures clash
 If an admissible pattern packs more offsets into a window than there are
-primes up to that length, Conjecture A (every admissible pattern
-repeats forever) and Conjecture B (prime counts are subadditive) cannot both
-hold.
-- Lean: `HL_A_and_B_incompatible` (Part J)
-- Rests on: no other node; `HL_conjecture_A`, `HL_conjecture_B` appear only
+primes up to that length, the prime k-tuples conjecture (every admissible
+pattern repeats forever) and the second Hardy–Littlewood conjecture (prime
+counts are subadditive) cannot both hold.
+- Lean: `not_prime_tuples_and_second_hardy_littlewood` (Part J)
+- Rests on: no other node; `prime_tuples_conjecture`,
+  `second_hardy_littlewood_conjecture` appear only
   inside the conclusion (not both true)
 - Status: Clean. Proved outright, given a dense admissible pattern; the
   pattern itself is not exhibited
@@ -197,8 +199,8 @@ The pair "a number and twice it plus one" passes the linear-forms version
 of admissibility; so Dickson's conjecture would give infinitely many Sophie
 Germain primes.
 - Lean: `sophieGermainSystem_admissible`,
-  `sophie_germain_conjecture_of_LinearForms_conjecture` (Part K)
-- Rests on: Vocabulary; open input `LinearForms_conjecture`
+  `sophie_germain_conjecture_of_dickson_conjecture` (Part K)
+- Rests on: Vocabulary; open input `dickson_conjecture`
 - Status: Conditional, Clean
 
 ### 17. `GapConjectures` — Legendre, Brocard, Oppermann, Andrica
@@ -242,11 +244,11 @@ multiple of 6 keeps both primes in the same column. One claim is refuted
 rather than proved: the wheel number between two primes six apart (the one
 in the other column) is not always composite (5, 7, 11 is a counterexample).
 - Lean (`twin_cousin_sexy_tracks.lean`, `prime_gap_track_constraint.lean`):
-  `twin_prime_mod_six`, `cousin_prime_mod_six`, `sexy_prime_same_track`,
+  `twin_prime_mod_six`, `cousin_prime_mod_six`,
   `sexy_middle_not_always_blocked`,
   `prime_gap_forbidden_four_from_six_minus_one`,
   `prime_gap_forbidden_two_from_six_plus_one`,
-  `prime_gap_same_track_of_six_dvd`
+  `mod_six_eq_of_six_dvd_sub`
 - Rests on: `Wheel6`
 - Status: Clean
 
