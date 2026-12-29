@@ -80,3 +80,5 @@ history:
     note: "Outside review: the truncation and power bounds are now stated for real shares on a finite set of any type (nothing used whole numbers); callers use it at whole numbers"
   - date: "2026-12-29"
     note: "Outside review, Geoffrey Fischer's rule for outside mechanisms: esymm_k (the elementary symmetric sum, a mechanism, not original work) removed; the claims are stated with Mathlib's Multiset.esymm, and the proofs use Mathlib's facts directly"
+  - date: "2026-12-29"
+    note: "Outside review: the binomial first-two-terms bound now comes from Mathlib's pow_add_mul_le_add_pow (Bernoulli); the local lemma pow_succ_add_mul_pow_le_add_pow removed"
