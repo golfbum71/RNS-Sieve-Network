@@ -108,7 +108,9 @@ theorem shift_roots_mul (m n c : ℕ) (h : m.Coprime n) :
   -- e respects the expression x(x + c), and it is 0 exactly when both parts are.
   have hx : e (x * (x + c)) = e x * (e x + c) := by
     rw [map_mul, map_add, map_natCast]
-  rw [RingEquiv.coe_toEquiv, ← e.injective.eq_iff, map_zero, hx, Prod.ext_iff]
+  -- (`e.toEquiv x` is `e x` by definition; `show` states the goal with `e x`, which `hx` uses.)
+  show x * (x + c) = 0 ↔ (e x).1 * ((e x).1 + c) = 0 ∧ (e x).2 * ((e x).2 + c) = 0
+  rw [← e.injective.eq_iff, map_zero, hx, Prod.ext_iff]
   simp
 
 /-- **Routine.** The cycle of length 1 has one root. -/
