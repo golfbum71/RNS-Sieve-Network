@@ -36,12 +36,15 @@ and, from it:
 * the twin count is asymptotically Hardy and Littlewood's prediction for
   every bound
   (`hardy_littlewood_twin_of_birdsey_schay_heuristic`): the heuristic implies the
-  Hardy–Littlewood conjecture for the twin pattern.
+  Hardy–Littlewood conjecture for the twin pattern;
+* there are infinitely many twin primes
+  (`infinite_twin_primes_of_birdsey_schay_heuristic`).
 
 So the one Mertens correction lands exactly on Hardy and Littlewood's constant.
 Numerically (pairs below the square of 9973): 438,192 against the heuristic's
 410,353 (ratio 1.068) and the plain Hardy–Littlewood term's 387,236 (ratio
-1.132); both ratios fall slowly toward 1.
+1.132). Both ratios are conjectured to tend to 1; a single bound cannot show
+that.
 
 Proof: `RNSSolutions/BirdseySchay.lean`. Metadata: `formalization.yaml`.
 -/
