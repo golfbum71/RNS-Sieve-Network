@@ -10,7 +10,7 @@
 
 A system is a finite set of forms $`an + b`$ with whole numbers $`a, b \ge 0`$. It is **admissible** when, for every prime $`p`$, some $`r`$ with $`0 \le r < p`$ has $`p \nmid ar + b`$ for every form.
 
-**The linear forms conjecture:** if every $`a > 0`$ and the system is admissible, infinitely many $`n`$ make every form $`an + b`$ prime.
+**Dickson's conjecture:** if every $`a > 0`$ and the system is admissible, infinitely many $`n`$ make every form $`an + b`$ prime.
 
 ## Claims
 

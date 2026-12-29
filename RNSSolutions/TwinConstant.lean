@@ -79,7 +79,7 @@ private theorem singular_series_factor_odd_eq_classical (p : Nat.Primes) (hp2 : 
 
 /-- **Routine.** In a convergent product, replacing one nonzero factor by 1 divides the product by
 that factor. -/
-private theorem hasProd_update_one (f : Nat.Primes → ℝ) (p₂ : Nat.Primes) (a : ℝ)
+private theorem hasProd_update_one {β : Type*} [DecidableEq β] (f : β → ℝ) (p₂ : β) (a : ℝ)
     (hf : HasProd f a) (hne : f p₂ ≠ 0) :
     HasProd (Function.update f p₂ 1) (a / f p₂) := by
   -- Compare the finite products through the filter of finite sets. (Mathlib's `HasProd.update` and
@@ -89,10 +89,10 @@ private theorem hasProd_update_one (f : Nat.Primes → ℝ) (p₂ : Nat.Primes) 
   unfold HasProd SummationFilter.unconditional at hf ⊢
   -- Once a finite set contains the special prime, its product with the factor replaced is the
   -- original product divided by that factor:
-  have heq : (fun s : Finset Nat.Primes => ∏ p ∈ s, Function.update f p₂ 1 p)
-      =ᶠ[Filter.atTop] (fun s : Finset Nat.Primes => (∏ p ∈ s, f p) / f p₂) := by
+  have heq : (fun s : Finset β => ∏ p ∈ s, Function.update f p₂ 1 p)
+      =ᶠ[Filter.atTop] (fun s : Finset β => (∏ p ∈ s, f p) / f p₂) := by
     rw [Filter.eventuallyEq_iff_exists_mem]
-    refine ⟨{s : Finset Nat.Primes | p₂ ∈ s}, ?_, ?_⟩
+    refine ⟨{s : Finset β | p₂ ∈ s}, ?_, ?_⟩
     · rw [Filter.mem_atTop_sets]
       exact ⟨{p₂}, fun s hs => hs (Finset.mem_singleton_self p₂)⟩
     · intro s hp2s
@@ -109,9 +109,31 @@ private theorem hasProd_update_one (f : Nat.Primes → ℝ) (p₂ : Nat.Primes) 
       field_simp
   -- The original finite products tend to the full product, so the divided ones tend to it divided
   -- by the factor.
-  have hlim : Filter.Tendsto (fun s : Finset Nat.Primes => (∏ p ∈ s, f p) / f p₂)
+  have hlim : Filter.Tendsto (fun s : Finset β => (∏ p ∈ s, f p) / f p₂)
       Filter.atTop (nhds (a / f p₂)) := hf.div_const (f p₂)
   exact hlim.congr' heq.symm
+
+/-- **Routine.** In a convergent product of real numbers, leaving out one nonzero factor divides the
+product by that factor. The factors left are indexed by `{x // P x}`, where `P` fails only at the
+left-out index `b`. -/
+private theorem hasProd_subtype_of_ne {β : Type*} [DecidableEq β] {f : β → ℝ} {a : ℝ} (b : β)
+    {P : β → Prop} (hP : ∀ x, ¬ P x ↔ x = b) (hf : HasProd f a) (hne : f b ≠ 0) :
+    HasProd (f ∘ (Subtype.val : {x // P x} → β)) (a / f b) := by
+  -- Replace the factor at b by 1: the product is divided by f b.
+  have hupd := hasProd_update_one f b a hf hne
+  -- Off the subtype the replaced factors are 1, so the product over the subtype is the same.
+  have hcond : ∀ x ∉ Set.range (Subtype.val : {x // P x} → β), Function.update f b 1 x = 1 := by
+    intro x hx
+    have hxb : x = b := (hP x).mp fun hPx => hx ⟨⟨x, hPx⟩, rfl⟩
+    rw [hxb]
+    exact Function.update_self b 1 f
+  have hsub := (Subtype.val_injective.hasProd_iff hcond).mpr hupd
+  -- On the subtype the replacement does nothing.
+  have heq : Function.update f b 1 ∘ (Subtype.val : {x // P x} → β) = f ∘ Subtype.val := by
+    funext q
+    simp only [Function.comp_apply]
+    exact Function.update_of_ne (fun h => (hP q.1).mpr h q.2) 1 f
+  rwa [heq] at hsub
 
 /-- **Step:** convergence of the correction product implies that the twin
 constant equals the classical one. -/
@@ -132,48 +154,20 @@ theorem twin_prime_constant_eq_classical_step
   have hf2ne : f p₂ ≠ 0 := by rw [hf2]; norm_num
   -- The full product of the factors converges to the twin constant (SingularSeries).
   have hHP : HasProd f (hardy_littlewood_constant T) := (h_mult T hk).hasProd
-  -- Replacing the factor at 2 by 1 gives (twin constant) / 2.
-  have hupd : HasProd (Function.update f p₂ 1) (hardy_littlewood_constant T / f p₂) :=
-    hasProd_update_one f p₂ (hardy_littlewood_constant T) hHP hf2ne
-  -- Look at the odd primes as their own index set g.
-  set g : {q : Nat.Primes // (q : ℕ) ≠ 2} → Nat.Primes := Subtype.val with hgdef
-  have hginj : Function.Injective g := Subtype.val_injective
-  -- The replaced product is 1 off the odd primes (only the prime 2 is missing),
-  have hcond : ∀ x ∉ Set.range g, Function.update f p₂ 1 x = 1 := by
-    intro x hx
-    have hx2 : (x : ℕ) = 2 := by
-      by_contra hne
-      exact hx ⟨⟨x, hne⟩, rfl⟩
-    have hxp2 : x = p₂ := Subtype.ext hx2
-    rw [hxp2]
-    exact Function.update_self p₂ 1 f
-  -- so it equals the product over the odd primes alone.
-  have hiff := hginj.hasProd_iff (f := Function.update f p₂ 1)
-      (a := hardy_littlewood_constant T / f p₂) hcond
-  have hHPsub : HasProd ((Function.update f p₂ 1) ∘ g) (hardy_littlewood_constant T / f p₂) :=
-    hiff.mpr hupd
-  -- Over the odd primes the replacement does nothing.
-  have heq_on_sub : ((Function.update f p₂ 1) ∘ g) = (f ∘ g) := by
-    funext q
-    have hqne2 : (q : ℕ) ≠ 2 := q.2
-    have hqnep2 : (g q) ≠ p₂ := by
-      intro h
-      apply hqne2
-      have hval : (g q : ℕ) = (p₂ : ℕ) := congrArg Subtype.val h
-      simpa [hgdef, hp2def] using hval
-    simp only [Function.comp_apply]
-    exact Function.update_of_ne hqnep2 1 f
-  rw [heq_on_sub] at hHPsub
-  -- So the product over the odd primes is (twin constant) / 2,
-  have htprod_eq : ∏' q : {q : Nat.Primes // (q : ℕ) ≠ 2}, f (g q)
+  -- Leaving out the factor at 2, the product over the odd primes is (twin constant) / 2.
+  have hHPsub : HasProd (f ∘ (Subtype.val : {q : Nat.Primes // (q : ℕ) ≠ 2} → Nat.Primes))
+      (hardy_littlewood_constant T / f p₂) :=
+    hasProd_subtype_of_ne p₂ (fun x => by
+      simp only [ne_eq, not_not]
+      exact ⟨fun h => Subtype.ext h, fun h => by subst h; rfl⟩) hHP hf2ne
+  have htprod_eq : ∏' q : {q : Nat.Primes // (q : ℕ) ≠ 2}, f q.1
       = hardy_littlewood_constant T / f p₂ := hHPsub.tprod_eq
   -- and each odd factor is the classical 1 − 1/(p − 1)².
-  have hterms_eq : ∏' q : {q : Nat.Primes // (q : ℕ) ≠ 2}, f (g q)
+  have hterms_eq : ∏' q : {q : Nat.Primes // (q : ℕ) ≠ 2}, f q.1
       = ∏' q : {q : Nat.Primes // (q : ℕ) ≠ 2},
           (1 - 1 / (((q : Nat.Primes) : ℕ) - 1 : Real) ^ 2) := by
     apply tprod_congr
     intro q
-    -- Here g q is the odd prime q itself.
     rw [hfdef]
     exact singular_series_factor_odd_eq_classical q.1 q.2
   rw [hterms_eq] at htprod_eq
