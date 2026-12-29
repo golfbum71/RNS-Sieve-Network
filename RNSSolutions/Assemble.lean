@@ -933,9 +933,10 @@ theorem RNS.GoldbachStacks.distance_rule_holds : RNS.GoldbachStacks.distance_rul
 #print axioms RNS.GoldbachStacks.rail_rule_holds
 #print axioms RNS.GoldbachStacks.distance_rule_holds
 
-/-- `UniformSubdivision`, `BuchstabIdentity` → `DiscrepancyBound`: adding one wheel at most doubles the
-largest gap, minus one over the new prime. -/
-theorem RNS.DiscrepancyBound.discrepancy_bound_insert_holds : RNS.DiscrepancyBound.discrepancy_bound_insert :=
+/-- `UniformSubdivision`, `BuchstabIdentity` → `DiscrepancyBound`: adding one wheel at most doubles
+the discrepancy bound, minus one over the new prime. -/
+theorem RNS.DiscrepancyBound.discrepancy_bound_insert_holds :
+    RNS.DiscrepancyBound.discrepancy_bound_insert :=
   RNS.DiscrepancyBound.discrepancy_bound_insert_step RNS.UniformSubdivision.frozen_wheels_repeat_holds
     RNS.BuchstabIdentity.legendre_phi_recurrence_holds
 

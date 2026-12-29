@@ -66,8 +66,6 @@ sources:
   url: https://doi.org/10.4153/CMB-1998-046-3
   relationship: Theorem 1(i); Theorem 3(i) for the mean square (read from the paper)
 related:
-- node: JacobsthalTightness
-  note: "Jacobsthal's problem decides which lonely-runner speed sets are tight"
 
 # How the node was found and built (seeded from the commit log, 2026-12-12;
 # add changes of approach and dead ends by hand).
