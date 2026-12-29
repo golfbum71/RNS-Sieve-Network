@@ -37,8 +37,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/BrunTruncation.lean
     declaration: RNS.BrunTruncation.truncation_error_holds
-    note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only,
-      2026-11-06). Recorded as noncompliant only because no Comparator receipt exists yet.
+    note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet.
   designated: lean-proof
 - id: esymm_power_bound
   declaration: RNS.BrunTruncation.esymm_power_bound
@@ -56,8 +55,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/BrunTruncation.lean
     declaration: RNS.BrunTruncation.esymm_power_bound_holds
-    note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only,
-      2026-11-06). Recorded as noncompliant only because no Comparator receipt exists yet.
+    note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet.
   designated: lean-proof
 related:
 - node: BrunSieveTauCeti

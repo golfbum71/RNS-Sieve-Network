@@ -36,7 +36,7 @@ conclusions:
     solution: RNSSolutions/PrimeGapsBridge.lean
     declaration: RNS.PrimeGapsBridge.admissible_iff_primegaps_holds
     note: Complete Lean proof checked by the GitHub Actions build (lake build RNSSolutions, standard
-      axioms only, 2026-11-05, run 42023640835). Recorded as noncompliant only because no Comparator
+      axioms only, run 42023640835). Recorded as noncompliant only because no Comparator
       receipt exists yet.
   designated: lean-proof
 sources:

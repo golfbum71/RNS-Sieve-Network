@@ -40,7 +40,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/TraversalOrder.lean
     declaration: RNS.TraversalOrder.traversal_stride_holds
-    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-08). Recorded as noncompliant only because no Comparator receipt exists yet."
+    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet."
   designated: lean-proof
 - id: traversal_monotone
   declaration: RNS.TraversalOrder.traversal_monotone
@@ -59,7 +59,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/TraversalOrder.lean
     declaration: RNS.TraversalOrder.traversal_monotone_holds
-    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-08). Recorded as noncompliant only because no Comparator receipt exists yet."
+    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet."
   designated: lean-proof
 - id: traversal_covers
   declaration: RNS.TraversalOrder.traversal_covers
@@ -80,7 +80,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/TraversalOrder.lean
     declaration: RNS.TraversalOrder.traversal_covers_holds
-    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-08). Recorded as noncompliant only because no Comparator receipt exists yet."
+    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet."
   designated: lean-proof
 - id: traversal_winding
   declaration: RNS.TraversalOrder.traversal_winding
@@ -99,7 +99,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/TraversalOrder.lean
     declaration: RNS.TraversalOrder.traversal_winding_holds
-    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-08). Recorded as noncompliant only because no Comparator receipt exists yet."
+    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet."
   designated: lean-proof
 related:
 - node: UniformSubdivision

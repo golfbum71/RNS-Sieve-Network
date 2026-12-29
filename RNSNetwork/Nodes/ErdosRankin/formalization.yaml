@@ -38,7 +38,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/ErdosRankin.lean
     declaration: RNS.ErdosRankin.best_position_holds
-    note: Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-26). Recorded as noncompliant only because no Comparator receipt exists yet.
+    note: Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet.
   designated: lean-proof
 - id: greedy_sieve
   declaration: RNS.ErdosRankin.greedy_sieve
@@ -54,7 +54,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/ErdosRankin.lean
     declaration: RNS.ErdosRankin.greedy_sieve_holds
-    note: Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-26). Recorded as noncompliant only because no Comparator receipt exists yet.
+    note: Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet.
   designated: lean-proof
 - id: survivor_structure
   declaration: RNS.ErdosRankin.survivor_structure
@@ -70,7 +70,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/ErdosRankin.lean
     declaration: RNS.ErdosRankin.survivor_structure_holds
-    note: Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-26). Recorded as noncompliant only because no Comparator receipt exists yet.
+    note: Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet.
   designated: lean-proof
 - id: cover_leftovers
   declaration: RNS.ErdosRankin.cover_leftovers
@@ -84,7 +84,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/ErdosRankin.lean
     declaration: RNS.ErdosRankin.cover_leftovers_holds
-    note: Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-26). Recorded as noncompliant only because no Comparator receipt exists yet.
+    note: Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet.
   designated: lean-proof
 - id: erdos_rankin_cover
   declaration: RNS.ErdosRankin.erdos_rankin_cover
@@ -100,7 +100,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/ErdosRankin.lean
     declaration: RNS.ErdosRankin.erdos_rankin_cover_holds
-    note: Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-26); uses the node's other four claims directly. Recorded as noncompliant only because no Comparator receipt exists yet.
+    note: Lean proof checked by `lake build RNSSolutions` (standard axioms only); uses the node's other four claims directly. Recorded as noncompliant only because no Comparator receipt exists yet.
   designated: lean-proof
 sources:
 - title: K. Ford, Sieve Methods Lecture Notes, Spring 2023

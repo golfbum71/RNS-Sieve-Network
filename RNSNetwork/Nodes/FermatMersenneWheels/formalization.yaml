@@ -44,7 +44,7 @@ conclusions:
         kind: lean-noncompliant
         solution: RNSSolutions/FermatMersenneWheels.lean
         declaration: RNS.FermatMersenneWheels.fermat_column_holds
-        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-09). Recorded as noncompliant only because no Comparator receipt exists yet."
+        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet."
     designated: lean-proof
   - id: fermat_index_step
     declaration: RNS.FermatMersenneWheels.fermat_index_step
@@ -61,7 +61,7 @@ conclusions:
         kind: lean-noncompliant
         solution: RNSSolutions/FermatMersenneWheels.lean
         declaration: RNS.FermatMersenneWheels.fermat_index_step_holds
-        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-09). Recorded as noncompliant only because no Comparator receipt exists yet."
+        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet."
     designated: lean-proof
   - id: mersenne_column
     declaration: RNS.FermatMersenneWheels.mersenne_column
@@ -78,7 +78,7 @@ conclusions:
         kind: lean-noncompliant
         solution: RNSSolutions/FermatMersenneWheels.lean
         declaration: RNS.FermatMersenneWheels.mersenne_column_holds
-        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-09). Recorded as noncompliant only because no Comparator receipt exists yet."
+        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet."
     designated: lean-proof
   - id: mersenne_index_step
     declaration: RNS.FermatMersenneWheels.mersenne_index_step
@@ -95,7 +95,7 @@ conclusions:
         kind: lean-noncompliant
         solution: RNSSolutions/FermatMersenneWheels.lean
         declaration: RNS.FermatMersenneWheels.mersenne_index_step_holds
-        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-09). Recorded as noncompliant only because no Comparator receipt exists yet."
+        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet."
     designated: lean-proof
   - id: fermat_one_wheel
     declaration: RNS.FermatMersenneWheels.fermat_one_wheel
@@ -112,7 +112,7 @@ conclusions:
         kind: lean-noncompliant
         solution: RNSSolutions/FermatMersenneWheels.lean
         declaration: RNS.FermatMersenneWheels.fermat_one_wheel_holds
-        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-09). Uses Mathlib's Nat.coprime_fermatNumber_fermatNumber. Recorded as noncompliant only because no Comparator receipt exists yet."
+        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Uses Mathlib's Nat.coprime_fermatNumber_fermatNumber. Recorded as noncompliant only because no Comparator receipt exists yet."
     designated: lean-proof
   - id: mersenne_one_wheel
     declaration: RNS.FermatMersenneWheels.mersenne_one_wheel
@@ -129,7 +129,7 @@ conclusions:
         kind: lean-noncompliant
         solution: RNSSolutions/FermatMersenneWheels.lean
         declaration: RNS.FermatMersenneWheels.mersenne_one_wheel_holds
-        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-09). Uses Mathlib's Nat.pow_sub_one_gcd_pow_sub_one. Recorded as noncompliant only because no Comparator receipt exists yet."
+        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Uses Mathlib's Nat.pow_sub_one_gcd_pow_sub_one. Recorded as noncompliant only because no Comparator receipt exists yet."
     designated: lean-proof
   - id: fermat_wheel_form
     declaration: RNS.FermatMersenneWheels.fermat_wheel_form
@@ -146,7 +146,7 @@ conclusions:
         kind: lean-noncompliant
         solution: RNSSolutions/FermatMersenneWheels.lean
         declaration: RNS.FermatMersenneWheels.fermat_wheel_form_holds
-        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-09); the statement is Mathlib's Nat.fermat_primeFactors_one_lt, restated in the network. Recorded as noncompliant only because no Comparator receipt exists yet."
+        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only); the statement is Mathlib's Nat.fermat_primeFactors_one_lt, restated in the network. Recorded as noncompliant only because no Comparator receipt exists yet."
     designated: lean-proof
   - id: mersenne_wheel_form
     declaration: RNS.FermatMersenneWheels.mersenne_wheel_form
@@ -163,7 +163,7 @@ conclusions:
         kind: lean-noncompliant
         solution: RNSSolutions/FermatMersenneWheels.lean
         declaration: RNS.FermatMersenneWheels.mersenne_wheel_form_holds
-        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-09). Recorded as noncompliant only because no Comparator receipt exists yet."
+        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet."
     designated: lean-proof
   - id: euler_lagrange_block
     declaration: RNS.FermatMersenneWheels.euler_lagrange_block
@@ -180,7 +180,7 @@ conclusions:
         kind: lean-noncompliant
         solution: RNSSolutions/FermatMersenneWheels.lean
         declaration: RNS.FermatMersenneWheels.euler_lagrange_block_holds
-        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-09). Recorded as noncompliant only because no Comparator receipt exists yet."
+        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet."
     designated: lean-proof
 
 sources:

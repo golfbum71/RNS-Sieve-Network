@@ -67,11 +67,11 @@ theorem isAdmissible_iff_is_admissible (H : Finset ℕ) :
   -- which that node already proves equal to the network's definition.
   (RNS.PrimeGapsBridge.admissible_iff_primegaps_holds H).symm
 
-/-- **Link.** `HensleyRichards.HL_conjecture_A` (Hardy and Littlewood's Conjecture A, for nonempty
+/-- **Link.** `HensleyRichards.prime_tuples_conjecture` (the prime k-tuples conjecture, for nonempty
 patterns) and Tau Ceti's prime `k`-tuples conjecture are the same open statement. The only
 difference is the empty pattern, which Tau Ceti allows; it holds there for every number. -/
-theorem HL_conjecture_A_iff_primeTuplesConjecture :
-    RNS.HensleyRichards.HL_conjecture_A ↔ RNS.AdmissibleTuplesTauCeti.PrimeTuplesConjecture := by
+theorem prime_tuples_conjecture_iff_primeTuplesConjecture :
+    RNS.HensleyRichards.prime_tuples_conjecture ↔ RNS.AdmissibleTuplesTauCeti.PrimeTuplesConjecture := by
   constructor
   · intro h H hH
     rcases H.eq_empty_or_nonempty with rfl | hne
