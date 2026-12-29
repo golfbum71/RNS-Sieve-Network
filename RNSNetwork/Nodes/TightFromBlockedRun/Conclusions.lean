@@ -119,17 +119,17 @@ def accelerated_even : Prop :=
   ∀ (n : ℕ) (r m : ℤ), 1 ≤ r → r ≤ (n : ℤ) - 1 → 2 ≤ m →
     blocked_run r ((n : ℤ) - r) (m * ((n : ℤ) - r) - 1) → 2 ∣ r
 
-/-- In plain words: Give every speed a multiplier of at least 1. If every sped-up speed r has its own
+/-- In plain words: Give every speed from 1 to n − 1 a multiplier of at least 1. If every sped-up speed r has its own
 blocked run (from n − r to its multiplier times n − r, minus one), then speeding up all of them at once still gives a tight set.
 
 **Several runners sped up from blocked runs give a tight set** (Goddyn and
-Wong, Theorem 3.1). Let every multiplier be at least 1. If every speed `r` that
+Wong, Theorem 3.1). Let the multiplier of every speed from 1 to `n - 1` be at least 1. If every speed `r` that
 is sped up (`mult r` at least 2) has
 the numbers from `n - r` to `mult r * (n - r) - 1` blocked by its wheels, then
 the speeds `mult j * j` are `n - 1` distinct speeds, lonely at the time `1 / n`,
 and never strictly lonely. -/
 def several_acceleration_tight : Prop :=
-  ∀ (n : ℕ) (mult : ℤ → ℤ), 2 ≤ n → (∀ j, 1 ≤ mult j) →
+  ∀ (n : ℕ) (mult : ℤ → ℤ), 2 ≤ n → (∀ j, 1 ≤ j → j ≤ (n : ℤ) - 1 → 1 ≤ mult j) →
     (∀ r, 1 ≤ r → r ≤ (n : ℤ) - 1 → 2 ≤ mult r →
       blocked_run r ((n : ℤ) - r) (mult r * ((n : ℤ) - r) - 1)) →
     (multi_accelerated n mult).card = n - 1 ∧ lonely_at (multi_accelerated n mult) n 1 ∧
