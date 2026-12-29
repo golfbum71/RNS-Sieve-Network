@@ -9,9 +9,10 @@ import RNSNetwork.Vocabulary
 /-!
 # HensleyRichards — Hardy and Littlewood's two conjectures clash
 
-Hardy and Littlewood (1923) proposed Conjecture A, that every admissible
-offset pattern is realized as simultaneous primes infinitely often, and
-Conjecture B, that the prime-counting function is subadditive. Hensley and
+Hardy and Littlewood (1923) proposed the prime k-tuples conjecture, that every
+admissible offset pattern is realized as simultaneous primes infinitely often,
+and the second Hardy–Littlewood conjecture, that the prime-counting function is
+subadditive. Hensley and
 Richards (1973/74) showed the two cannot both hold, given an admissible
 pattern that packs more offsets into a window than there are primes up to
 that length. (Such patterns exist; one later found by computer search, credited
@@ -30,17 +31,15 @@ Source of record: `rns_sieve_6_parts_J_K.lean`, Part J.
 
 namespace RNS.HensleyRichards
 
-/-- **Hardy–Littlewood Conjecture A** (open, never claimed): every nonempty
-admissible offset pattern is realized as simultaneous primes infinitely
-often. -/
-def HL_conjecture_A : Prop :=
+/-- **The prime k-tuples conjecture** (Hardy and Littlewood; open, never claimed): every nonempty
+admissible offset pattern is realized as simultaneous primes infinitely often. -/
+def prime_tuples_conjecture : Prop :=
   ∀ T : Finset Nat, T.Nonempty → is_admissible T →
     {n : Nat | ∀ t ∈ T, (n + t).Prime}.Infinite
 
-/-- **Hardy–Littlewood Conjecture B** (open, never claimed): the number of
-primes up to a sum of two numbers, each at least 2, is at most the sum of
-the counts up to each. -/
-def HL_conjecture_B : Prop :=
+/-- **The second Hardy–Littlewood conjecture** (open, never claimed): the number of primes up to a
+sum of two numbers, each at least 2, is at most the sum of the counts up to each. -/
+def second_hardy_littlewood_conjecture : Prop :=
   ∀ x y : Nat, 2 ≤ x → 2 ≤ y →
     Nat.primeCounting (x + y) ≤ Nat.primeCounting x + Nat.primeCounting y
 
@@ -48,12 +47,12 @@ def HL_conjecture_B : Prop :=
 and has more members than there are primes up to that length, then Hardy and Littlewood's two
 conjectures cannot both be true.
 
-**The two conjectures are incompatible.** If a nonempty admissible pattern
-fits in a window of a given length (at least 2) and has more offsets than
-there are primes up to that length, Conjectures A and B cannot both hold. -/
-def HL_A_and_B_incompatible : Prop :=
-  ∀ (T : Finset Nat) (y : Nat), T.Nonempty → is_admissible T →
+**The two conjectures are incompatible.** If an admissible pattern fits in a window of a given
+length (at least 2) and has more offsets than there are primes up to that length, the prime
+k-tuples conjecture and the second Hardy–Littlewood conjecture cannot both hold. -/
+def not_prime_tuples_and_second_hardy_littlewood : Prop :=
+  ∀ (T : Finset Nat) (y : Nat), is_admissible T →
     (∀ t ∈ T, t < y) → 2 ≤ y → Nat.primeCounting y < T.card →
-      ¬ (HL_conjecture_A ∧ HL_conjecture_B)
+      ¬ (prime_tuples_conjecture ∧ second_hardy_littlewood_conjecture)
 
 end RNS.HensleyRichards

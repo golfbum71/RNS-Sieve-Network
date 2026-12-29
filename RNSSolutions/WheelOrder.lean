@@ -28,6 +28,13 @@ private theorem card_filter_mod_mul (M A : Nat) (hM : 0 < M) (S : Finset Nat)
     (hS : ∀ r ∈ S, r < M) :
     ((Finset.range (M * A)).filter (fun k => k % M ∈ S)).card = S.card * A := by
   -- Pair each k with (its position r within M, which copy a it is in).
+  -- Writing M a + r with r below M: its position within M is r, and it is copy number a.
+  have hpos : ∀ a r, r < M → (M * a + r) % M = r ∧ (M * a + r) / M = a := by
+    intro a r hrM
+    have hcomm : M * a + r = r + a * M := by ring
+    rw [hcomm, Nat.add_mul_mod_self_right, Nat.mod_eq_of_lt hrM, Nat.add_mul_div_right r a hM,
+      Nat.div_eq_of_lt hrM, zero_add]
+    exact ⟨rfl, rfl⟩
   have hbij : ((Finset.range (M * A)).filter (fun k => k % M ∈ S)).card
       = (S ×ˢ Finset.range A).card := by
     apply Finset.card_bij' (fun k _ => (k % M, k / M)) (fun ra _ => M * ra.2 + ra.1)
@@ -57,11 +64,7 @@ private theorem card_filter_mod_mul (M A : Nat) (hM : 0 < M) (S : Finset Nat)
           omega
         omega
       -- and its position within M is r, which is in S.
-      · have hmod : (M * a + r) % M = r := by
-          have hcomm : M * a + r = r + a * M := by ring
-          rw [hcomm, Nat.add_mul_mod_self_right]
-          exact Nat.mod_eq_of_lt hrM
-        rw [hmod]
+      · rw [(hpos a r hrM).1]
         exact hrS
     -- Taking the pair and rebuilding gives back k,
     · intro k hk
@@ -74,15 +77,7 @@ private theorem card_filter_mod_mul (M A : Nat) (hM : 0 < M) (S : Finset Nat)
       simp only [Finset.mem_product, Finset.mem_range] at hra
       obtain ⟨hrS, haA⟩ := hra
       have hrM : r < M := hS r hrS
-      have hmod : (M * a + r) % M = r := by
-        have hcomm : M * a + r = r + a * M := by ring
-        rw [hcomm, Nat.add_mul_mod_self_right]
-        exact Nat.mod_eq_of_lt hrM
-      have hdiv : (M * a + r) / M = a := by
-        have hcomm : M * a + r = r + a * M := by ring
-        rw [hcomm, Nat.add_mul_div_right r a hM, Nat.div_eq_of_lt hrM]
-        omega
-      simp only [hmod, hdiv]
+      simp only [(hpos a r hrM).1, (hpos a r hrM).2]
   -- So the count is |S| × A.
   rw [hbij, Finset.card_product, Finset.card_range]
 
@@ -234,42 +229,24 @@ theorem prime_gt_five_digit_ok_holds : prime_gt_five_digit_ok := by
   -- The other last digits (0, 2, 4, 5, 6, 8) are even or multiples of 5.
   omega
 
-/-- **Routine.** The finite check behind the gap claim: for each column, target digit and odd last
-digit, one of the two candidate distances lands in a column. -/
-private theorem wheel_gap_core (r6 r10 b : Nat) (hr10 : r10 < 10)
-    (htrack : r6 = 1 ∨ r6 = 5) (hpar : r10 % 2 = 1)
-    (hdigit : b = 1 ∨ b = 3 ∨ b = 7 ∨ b = 9) :
-    (r6 + digit_gap r10 b) % 6 = 1 ∨ (r6 + digit_gap r10 b) % 6 = 5 ∨
-    (r6 + digit_gap r10 b + 10) % 6 = 1 ∨ (r6 + digit_gap r10 b + 10) % 6 = 5 := by
-  -- An odd last digit is 1, 3, 5, 7 or 9.
-  have hr10' : r10 = 1 ∨ r10 = 3 ∨ r10 = 5 ∨ r10 = 7 ∨ r10 = 9 := by omega
-  -- Check all 2 × 4 × 5 combinations directly.
-  rcases htrack with rfl | rfl <;>
-  rcases hdigit with rfl | rfl | rfl | rfl <;>
-  rcases hr10' with rfl | rfl | rfl | rfl | rfl <;>
-  decide
-
-/-- The claim `wheel_gap_floor`. -/
-theorem wheel_gap_floor_holds : wheel_gap_floor := by
-  unfold wheel_gap_floor
-  -- Take a column position n and a target digit b.
-  intro n b htrack hdigit
+/-- The claim `is_candidate_add_digit_gap_or_add_ten`. -/
+theorem is_candidate_add_digit_gap_or_add_ten_holds : is_candidate_add_digit_gap_or_add_ten := by
+  unfold is_candidate_add_digit_gap_or_add_ten
+  -- Take any number n and a target digit b.
+  intro n b hdigit
   -- Write "in a column" as remainder 1 or 5 on division by 6.
-  unfold is_candidate at htrack ⊢
-  simp only [Bool.or_eq_true, beq_iff_eq] at htrack ⊢
-  -- n's last digit is below 10,
-  have hr10 : n % 10 < 10 := Nat.mod_lt n (by norm_num)
-  -- n is odd (columns hold only odd numbers),
-  have hn2 : n % 2 = 1 := by omega
-  -- so its last digit is odd.
-  have hpar : n % 10 % 2 = 1 := by omega
-  -- The finite check applies to n's remainders on 6 and 10,
-  have hcore := wheel_gap_core (n % 6) (n % 10) b hr10 htrack hpar hdigit
-  -- and remainders of sums depend only on remainders of the parts.
+  unfold is_candidate
+  simp only [Bool.or_eq_true, beq_iff_eq]
+  -- The step lands on a number ending in b,
+  have hend : (n + digit_gap (n % 10) b) % 10 = b := by
+    unfold digit_gap
+    dsimp only
+    split_ifs <;> omega
+  -- which is odd: its remainder on division by 6 is 1, 3 or 5, and 10 more turns 3 into 1.
   omega
 
 end RNS.WheelOrder
 
 #print axioms RNS.WheelOrder.wheel_marginal_new_formula_holds
 #print axioms RNS.WheelOrder.prime_gt_five_digit_ok_holds
-#print axioms RNS.WheelOrder.wheel_gap_floor_holds
+#print axioms RNS.WheelOrder.is_candidate_add_digit_gap_or_add_ten_holds

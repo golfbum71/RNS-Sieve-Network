@@ -209,13 +209,13 @@ def accelerated_even : Prop :=
 <a id="several_acceleration_tight"></a>
 ### `several_acceleration_tight`
 
-Give every speed a multiplier of at least 1. If every sped-up speed r has its own blocked run (from n − r to its multiplier times n − r, minus one), then speeding up all of them at once still gives a tight set.
+Give every speed from 1 to n − 1 a multiplier of at least 1. If every sped-up speed r has its own blocked run (from n − r to its multiplier times n − r, minus one), then speeding up all of them at once still gives a tight set.
 
 If every sped-up speed r has the numbers from (number of runners minus r) to (its multiplier times that) minus one blocked by its wheels, the speeds are distinct, lonely at one over the number of runners and never strictly lonely (Goddyn and Wong, Theorem 3.1).
 
 **In mathematical notation:**
 
-Let $`n \ge 2`$ and choose a multiplier $`m_j \ge 1`$ for each $`j`$. If $`\mathrm{BR}(r, m_r)`$ holds for every $`1 \le r \le n-1`$ with $`m_r \ge 2`$, then the set $`\{\,m_j\, j : 1 \le j \le n-1\,\}`$
+Let $`n \ge 2`$ and choose a multiplier $`m_j \ge 1`$ for each $`1 \le j \le n-1`$. If $`\mathrm{BR}(r, m_r)`$ holds for every $`1 \le r \le n-1`$ with $`m_r \ge 2`$, then the set $`\{\,m_j\, j : 1 \le j \le n-1\,\}`$
 
 
 ```math
@@ -223,17 +223,17 @@ Let $`n \ge 2`$ and choose a multiplier $`m_j \ge 1`$ for each $`j`$. If $`\math
 ```
 
 ```lean
-/-- In plain words: Give every speed a multiplier of at least 1. If every sped-up speed r has its own
+/-- In plain words: Give every speed from 1 to n − 1 a multiplier of at least 1. If every sped-up speed r has its own
 blocked run (from n − r to its multiplier times n − r, minus one), then speeding up all of them at once still gives a tight set.
 
 **Several runners sped up from blocked runs give a tight set** (Goddyn and
-Wong, Theorem 3.1). Let every multiplier be at least 1. If every speed `r` that
+Wong, Theorem 3.1). Let the multiplier of every speed from 1 to `n - 1` be at least 1. If every speed `r` that
 is sped up (`mult r` at least 2) has
 the numbers from `n - r` to `mult r * (n - r) - 1` blocked by its wheels, then
 the speeds `mult j * j` are `n - 1` distinct speeds, lonely at the time `1 / n`,
 and never strictly lonely. -/
 def several_acceleration_tight : Prop :=
-  ∀ (n : ℕ) (mult : ℤ → ℤ), 2 ≤ n → (∀ j, 1 ≤ mult j) →
+  ∀ (n : ℕ) (mult : ℤ → ℤ), 2 ≤ n → (∀ j, 1 ≤ j → j ≤ (n : ℤ) - 1 → 1 ≤ mult j) →
     (∀ r, 1 ≤ r → r ≤ (n : ℤ) - 1 → 2 ≤ mult r →
       blocked_run r ((n : ℤ) - r) (mult r * ((n : ℤ) - r) - 1)) →
     (multi_accelerated n mult).card = n - 1 ∧ lonely_at (multi_accelerated n mult) n 1 ∧
@@ -283,6 +283,7 @@ How this node was found and built, including changes of approach that the final 
 - 2026-11-23: TightFromBlockedRun: several sped-up runners built clean (standard axioms); metadata, node list and graph
 - 2026-12-29: single_acceleration_tight downgraded from a claim to a corollary in the proof file: it is several_acceleration_tight with all other multipliers 1, and its separate proof repeated the general one (outside review; the old proof is in RNSSolutions/TightFromBlockedRun.lean up to commit f3e65c1)
 - 2026-12-29: consecutive_covered now follows from Mathlib's Dirichlet approximation theorem (outside review); the earlier proof by sorting the runners into boxes by hand is in RNSSolutions/TightFromBlockedRun.lean up to commit 7274a84
+- 2026-12-29: Outside review: several_acceleration_tight asks for multipliers of at least 1 only on the speeds 1 to n − 1, the only ones it uses; long proof steps split into named lemmas
 
 ## Used by
 
