@@ -162,8 +162,8 @@ has a prime factor from that same column.
 - Status: Clean
 
 ### 13. `DirichletColumns` — both columns hold infinitely many primes
-- Lean: `col_minus_primes_infinite`, `col_plus_primes_infinite`,
-  `col_minus_primes_unbounded`, `col_plus_primes_unbounded` (Part I)
+- Lean: `col_minus_primes_infinite`, `col_plus_primes_infinite` (Part I;
+  the unbounded forms are corollaries in the proof file)
 - Rests on: no other node; only Mathlib's Dirichlet theorem and the column
   definitions
 - Status: Clean
