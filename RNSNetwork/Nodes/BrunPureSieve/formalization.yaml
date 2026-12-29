@@ -100,24 +100,6 @@ conclusions:
     declaration: RNS.BrunPureSieve.bonferroni_odd_fn_holds
     note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet.
   designated: lean-proof
-- id: twin_bonferroni_upper
-  declaration: RNS.BrunPureSieve.twin_bonferroni_upper
-  summary: The truncation inequality behind Brun's upper bound, for the twin pattern - the positions n where no wheel divides n(n+2) are at
-    most inclusion-exclusion stopped at an even number of wheels.
-  plain: "For the twin pattern (no wheel dividing n × (n + 2)), stopping inclusion-exclusion at an even size gives an upper bound on the twin survivors (the first stage of Brun's upper bound)."
-  math: |
-    For the twin function $g(m) = m(m+2)$ and even $t$:
-
-    $$\Phi^{g}_W(N) \le \Sigma^{g}_W(N, t)$$
-  imports: []
-  imports_status: none
-  justifications:
-  - id: lean-proof
-    kind: lean-noncompliant
-    solution: RNSSolutions/BrunPureSieve.lean
-    declaration: RNS.BrunPureSieve.twin_bonferroni_upper_holds
-    note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet.
-  designated: lean-proof
 sources:
 - title: Brun sieve (Wikipedia)
   url: https://en.wikipedia.org/wiki/Brun_sieve
@@ -156,3 +138,5 @@ history:
     note: "Outside review: the plain Bonferroni bounds and the exact count are now the function version with g = id (one sum-swap argument instead of two), using the shared SurvivorFacts.prod_dvd_iff; twin_bonferroni_upper described as the first step towards Brun's bound"
   - date: "2026-12-29"
     note: "Outside review: the second route to Legendre's count renamed legendre_count_holds (in this namespace); the exact case of the pointwise sum now uses Mathlib's Finset.sum_powerset_neg_one_pow_card"
+  - date: "2026-12-29"
+    note: "Outside review, Geoffrey Fischer's rule on special implementations: twin_bonferroni_upper was bonferroni_even_fn at g(n) = n(n + 2) with nothing of its own, so the claim is removed; BrunTwinBound now takes bonferroni_even_fn"

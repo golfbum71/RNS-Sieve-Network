@@ -180,11 +180,6 @@ theorem bonferroni_odd_fn_holds : bonferroni_odd_fn := by
   rw [sifted_card_eq, truncated_fn_eq_sum W hW]
   exact Finset.sum_le_sum fun m _ => point_odd (wheels_dividing_value W g m) t ht
 
-/-- The claim `twin_bonferroni_upper`: the function version with g(n) = n(n + 2). -/
-theorem twin_bonferroni_upper_holds : twin_bonferroni_upper := by
-  intro W N t hW ht
-  exact bonferroni_even_fn_holds W (fun n => n * (n + 2)) N t hW ht
-
 /-! ## The positions themselves: the function `id` -/
 
 /-- **Routine.** The plain truncated count is the function version with `g = id`: the multiples of
@@ -240,4 +235,3 @@ end RNS.BrunPureSieve
 #print axioms RNS.BrunPureSieve.legendre_count_holds
 #print axioms RNS.BrunPureSieve.bonferroni_even_fn_holds
 #print axioms RNS.BrunPureSieve.bonferroni_odd_fn_holds
-#print axioms RNS.BrunPureSieve.twin_bonferroni_upper_holds
