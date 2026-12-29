@@ -68,7 +68,6 @@ theorem ceiling_overshoot_step (hm : RNS.MertensThird.mertens_third_limit)
     simp
   -- ... otherwise clear denominators: the 2s and the logs cancel.
   · field_simp
-    ring
 
 end RNS.CeilingOvershoot
 
