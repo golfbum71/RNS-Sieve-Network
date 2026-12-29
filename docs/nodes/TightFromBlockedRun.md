@@ -282,6 +282,7 @@ How this node was found and built, including changes of approach that the final 
 - 2026-11-23: TightFromBlockedRun: several sped-up runners (Goddyn-Wong Theorem 3.1), statements and proofs (draft)
 - 2026-11-23: TightFromBlockedRun: several sped-up runners built clean (standard axioms); metadata, node list and graph
 - 2026-12-29: single_acceleration_tight downgraded from a claim to a corollary in the proof file: it is several_acceleration_tight with all other multipliers 1, and its separate proof repeated the general one (outside review; the old proof is in RNSSolutions/TightFromBlockedRun.lean up to commit f3e65c1)
+- 2026-12-29: consecutive_covered now follows from Mathlib's Dirichlet approximation theorem (outside review); the earlier proof by sorting the runners into boxes by hand is in RNSSolutions/TightFromBlockedRun.lean up to commit 7274a84
 
 ## Used by
 

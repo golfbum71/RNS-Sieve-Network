@@ -32,7 +32,7 @@ conclusions:
     solution: RNSSolutions/SophieGermainPowers.lean
     declaration: RNS.SophieGermainPowers.pth_power_positions_holds
     note: Complete Lean proof checked by the GitHub Actions build (lake build RNSSolutions, standard
-      axioms only, 2026-11-05, run 42039707999). Recorded as noncompliant only because no Comparator
+      axioms only, run 42039707999). Recorded as noncompliant only because no Comparator
       receipt exists yet.
   designated: lean-proof
 - id: three_powers_blocked
@@ -51,7 +51,7 @@ conclusions:
     solution: RNSSolutions/SophieGermainPowers.lean
     declaration: RNS.SophieGermainPowers.three_powers_blocked_holds
     note: Complete Lean proof checked by the GitHub Actions build (lake build RNSSolutions, standard
-      axioms only, 2026-11-05, run 42039707999). Recorded as noncompliant only because no Comparator
+      axioms only, run 42039707999). Recorded as noncompliant only because no Comparator
       receipt exists yet.
   designated: lean-proof
 sources:

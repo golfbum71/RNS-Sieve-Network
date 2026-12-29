@@ -34,7 +34,7 @@ conclusions:
     declaration: RNS.SophieGermainTheorem.sophie_germain_theorem_step
     assembled: RNSSolutions/Assemble.lean (RNS.SophieGermainTheorem.sophie_germain_theorem_holds)
     note: Lean step, from its imports taken as named hypotheses, checked by the GitHub Actions build (lake build RNSSolutions, standard
-      axioms only, 2026-11-05, run 42039707999). Recorded as noncompliant only because no Comparator
+      axioms only, run 42039707999). Recorded as noncompliant only because no Comparator
       receipt exists yet.
   designated: lean-proof
 - id: fermat_first_case
@@ -56,7 +56,7 @@ conclusions:
     declaration: RNS.SophieGermainTheorem.fermat_first_case_step
     assembled: RNSSolutions/Assemble.lean (RNS.SophieGermainTheorem.fermat_first_case_holds)
     note: Lean step, from its imports taken as named hypotheses, checked by the GitHub Actions build (lake build RNSSolutions, standard
-      axioms only, 2026-11-05, run 42039707999). Recorded as noncompliant only because no Comparator
+      axioms only, run 42039707999). Recorded as noncompliant only because no Comparator
       receipt exists yet.
   designated: lean-proof
 sources:

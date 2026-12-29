@@ -40,7 +40,7 @@ conclusions:
     solution: RNSSolutions/GermainAuxiliary.lean
     declaration: RNS.GermainAuxiliary.auxiliary_prime_theorem_holds
     note: Complete Lean proof checked by the GitHub Actions build (lake build RNSSolutions, standard
-      axioms only, 2026-11-05, run 42046642073). Recorded as noncompliant only because no Comparator
+      axioms only, run 42046642073). Recorded as noncompliant only because no Comparator
       receipt exists yet.
   designated: lean-proof
 - id: sophie_germain_wheel_auxiliary
@@ -61,7 +61,7 @@ conclusions:
     declaration: RNS.GermainAuxiliary.sophie_germain_wheel_auxiliary_step
     assembled: RNSSolutions/Assemble.lean (RNS.GermainAuxiliary.sophie_germain_wheel_auxiliary_holds)
     note: Lean step, from its imports taken as named hypotheses, checked by the GitHub Actions build (lake build RNSSolutions, standard
-      axioms only, 2026-11-05, run 42046642073). Recorded as noncompliant only because no Comparator
+      axioms only, run 42046642073). Recorded as noncompliant only because no Comparator
       receipt exists yet.
   designated: lean-proof
 - id: auxiliary_seven
@@ -78,7 +78,7 @@ conclusions:
     solution: RNSSolutions/GermainAuxiliary.lean
     declaration: RNS.GermainAuxiliary.auxiliary_seven_holds
     note: Complete Lean proof checked by the GitHub Actions build (lake build RNSSolutions, standard
-      axioms only, 2026-11-05, run 42046642073). Recorded as noncompliant only because no Comparator
+      axioms only, run 42046642073). Recorded as noncompliant only because no Comparator
       receipt exists yet.
   designated: lean-proof
 - id: auxiliary_thirteen
@@ -95,7 +95,7 @@ conclusions:
     solution: RNSSolutions/GermainAuxiliary.lean
     declaration: RNS.GermainAuxiliary.auxiliary_thirteen_holds
     note: Complete Lean proof checked by the GitHub Actions build (lake build RNSSolutions, standard
-      axioms only, 2026-11-05, run 42046642073). Recorded as noncompliant only because no Comparator
+      axioms only, run 42046642073). Recorded as noncompliant only because no Comparator
       receipt exists yet.
   designated: lean-proof
 - id: fermat_first_case_seven
@@ -115,7 +115,7 @@ conclusions:
     declaration: RNS.GermainAuxiliary.fermat_first_case_seven_step
     assembled: RNSSolutions/Assemble.lean (RNS.GermainAuxiliary.fermat_first_case_seven_holds)
     note: Lean step, from its imports taken as named hypotheses, checked by the GitHub Actions build (lake build RNSSolutions, standard
-      axioms only, 2026-11-05, run 42046642073). Recorded as noncompliant only because no Comparator
+      axioms only, run 42046642073). Recorded as noncompliant only because no Comparator
       receipt exists yet.
   designated: lean-proof
 - id: fermat_first_case_thirteen
@@ -135,7 +135,7 @@ conclusions:
     declaration: RNS.GermainAuxiliary.fermat_first_case_thirteen_step
     assembled: RNSSolutions/Assemble.lean (RNS.GermainAuxiliary.fermat_first_case_thirteen_holds)
     note: Lean step, from its imports taken as named hypotheses, checked by the GitHub Actions build (lake build RNSSolutions, standard
-      axioms only, 2026-11-05, run 42046642073). Recorded as noncompliant only because no Comparator
+      axioms only, run 42046642073). Recorded as noncompliant only because no Comparator
       receipt exists yet.
   designated: lean-proof
 sources:
