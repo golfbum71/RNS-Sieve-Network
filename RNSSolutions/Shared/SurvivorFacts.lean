@@ -18,8 +18,9 @@ import Mathlib.Tactic.Ring
   is the count of the numbers passing a test that multiplying by the new prime carries to another
   test (with the column test it is the column form).
 * `prod_dvd_iff`, `prod_div_prod_eq_prod_sdiff`: products of distinct prime wheels.
-* `lehmer_floor`, `eq_mul_add_one_of_mod_eq_one`, `piece_end`: the floor arithmetic behind
-  splitting a cycle into `k` equal pieces when the new wheel leaves remainder 1 on division by `k`.
+* `lehmer_floor`, `eq_mul_add_one_of_mod_eq_one`: the floor arithmetic behind splitting a cycle
+  into `k` equal pieces when the new wheel leaves remainder 1 on division by `k`; `piece_count`:
+  the survivor count at the end of each piece, shared by UniformSubdivision and LehmerSplit.
 -/
 
 namespace RNS.SurvivorFacts
@@ -183,19 +184,33 @@ theorem eq_mul_add_one_of_mod_eq_one {p k : Nat} (hp : 1 < p) (hpk : p % k = 1) 
   · have := Nat.div_add_mod p k
     omega
 
-/-- **Routine.** For `p` above 1 leaving remainder 1 on division by `k`, write `p = k t + 1`. The end
-of the `a`-th of `k` equal pieces of the cycle `M p` is `a t` old cycles plus the overhang `a M / k`,
-and dividing that end by `p` gives the overhang back. -/
-theorem piece_end (p k a M : ℕ) (hp : 1 < p) (hpk : p % k = 1) :
-    ∃ t, 0 < k ∧ k * t + 1 = p ∧ a * (M * p) / k = a * t * M + a * M / k ∧
-      (a * t * M + a * M / k) / p = a * M / k := by
-  obtain ⟨hk, t, hpt⟩ := eq_mul_add_one_of_mod_eq_one hp hpk
+/-- **The count at the end of a piece.** Write the new wheel as `p = k t + 1` and split the new
+cycle `M p` into `k` equal pieces. Take a count of the new survivors (`new`), one of the old
+survivors that repeats with the old cycle `M` (`old`), and a third old count (`div`) that, with
+`new`, makes up `old` the way Meissel's identity does (`new N + div (N / p) = old N`). Then at the
+end of the `a`-th piece the new count plus `div` on the overhang `a M / k` is `a t` old cycles plus
+`old` on the overhang. With the whole count or one column for all three, the overhang terms cancel
+and the piece holds `a t` old cycles' worth. -/
+theorem piece_count (new old div : Nat → Nat) (M p k t a : Nat) (hp : 1 < p)
+    (hpt : k * t + 1 = p) (hrem : ∀ N, new N + div (N / p) = old N)
+    (hrep : ∀ K N, old (K * M + N) = K * old M + old N) :
+    new (a * (M * p) / k) + div (a * M / k) = a * t * old M + old (a * M / k) := by
+  -- k is positive, since p = k t + 1 is above 1.
+  have hk : 0 < k := Nat.pos_of_ne_zero (by rintro rfl; omega)
   obtain ⟨hE, hEp⟩ := lehmer_floor (a * M) k t (a * M / k) (a * M % k) (Nat.div_add_mod _ _)
     (Nat.mod_lt _ hk)
   rw [hpt] at hE hEp
-  refine ⟨t, hk, hpt, ?_, ?_⟩
-  · rw [← Nat.mul_assoc, hE, Nat.mul_right_comm]
-  · rw [Nat.mul_right_comm] at hEp
+  -- The end of the piece is a t old cycles plus the overhang,
+  have hend : a * (M * p) / k = a * t * M + a * M / k := by
+    rw [← Nat.mul_assoc, hE, Nat.mul_right_comm]
+  -- and dividing it by p gives the overhang.
+  have hdiv : (a * t * M + a * M / k) / p = a * M / k := by
+    rw [Nat.mul_right_comm]
     exact hEp
+  -- Meissel's identity at the end, then repeat the old cycle a t times.
+  have h := hrem (a * t * M + a * M / k)
+  rw [hdiv, hrep] at h
+  rw [hend]
+  exact h
 
 end RNS.SurvivorFacts
