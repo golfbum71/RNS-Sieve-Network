@@ -14,7 +14,7 @@ the share is the product, over the wheels, of the wheel size over the wheel
 size minus 1, and that product is at least the sum of one over each number
 up to one less than the bound (each such number is built from the wheels),
 which is at least the logarithm of the bound. The share surviving the twin pattern is at most twice
-the square of the same bound.
+the square of one over the logarithm of the bound.
 
 Proof: `RNSSolutions/ShareBounds.lean`, which assumes two claims of
 `SurvivorCount` and nothing else. Metadata: `formalization.yaml`.

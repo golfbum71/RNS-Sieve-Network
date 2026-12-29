@@ -15,7 +15,7 @@ node:
     converges, and for an admissible pattern the result is strictly positive.
     The exact surviving fraction equals the correction product times the naive
     independent-blocking guess.
-  key_step: "delta_bound_aux: once the wheel exceeds every offset the pattern covers exactly k positions, and the factor's distance from 1 is a polynomial gap ((p − 1)^k − p^(k−1)(p − k)) over (p − 1)^k, which is of size k²/p²; summable over primes, so the product converges, and with no factor 0 its value is positive."
+  key_step: "abs_singular_series_delta_le: once the wheel exceeds every offset the pattern covers exactly k positions, and the factor's distance from 1 is a polynomial gap ((p − 1)^k − p^(k−1)(p − k)) over (p − 1)^k, which is of size k²/p²; summable over primes, so the product converges, and with no factor 0 its value is positive."
   notation: |
     $L$ is the limit, and $q$ runs over the primes below $L$ (the wheels).
 
@@ -28,8 +28,8 @@ node:
     $$\mathfrak{S}_p(T) = \frac{p^{k-1}\,(p - w_T(p))}{(p-1)^k}, \qquad \mathfrak{S}(T) = \prod_{p \text{ prime}} \mathfrak{S}_p(T)$$
 
 conclusions:
-  - id: delta_bound
-    declaration: RNS.SingularSeries.delta_bound
+  - id: abs_singular_series_factor_sub_one_le
+    declaration: RNS.SingularSeries.abs_singular_series_factor_sub_one_le
     summary: "For a nonempty pattern, each correction factor at a wheel larger than every offset differs from 1 by at most a constant over the wheel size squared."
     plain: "For any pattern with at least one offset, once the wheel is bigger than every offset, its correction factor differs from 1 by at most a constant (chosen for that pattern) divided by the wheel size squared."
     math: |
@@ -42,7 +42,7 @@ conclusions:
       - id: lean-proof
         kind: lean-noncompliant
         solution: RNSSolutions/SingularSeries.lean
-        declaration: RNS.SingularSeries.delta_bound_holds
+        declaration: RNS.SingularSeries.abs_singular_series_factor_sub_one_le_holds
         note: >-
           Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-04). Recorded as noncompliant only because no Comparator
           receipt exists yet.
@@ -87,10 +87,10 @@ conclusions:
     designated: lean-proof
   - id: local_density_factorization
     declaration: RNS.SingularSeries.local_density_factorization
-    summary: "For a nonempty admissible pattern, the surviving fraction of the cycle equals the correction product times the naive independent-blocking guess."
-    plain: "For an admissible pattern with at least one offset, the share of the cycle where it survives equals the product of its correction factors times the naive guess (each wheel blocking independently, as if the offsets were random)."
+    summary: "For a nonempty pattern, the surviving fraction of the cycle equals the correction product times the naive independent-blocking guess."
+    plain: "For any pattern with at least one offset, the share of the cycle where it survives equals the product of its correction factors times the naive guess (each wheel blocking independently, as if the offsets were random). If the pattern covers a whole wheel, both are 0."
     math: |
-      For an admissible $T$ with at least one offset and every limit $L$, with $M = \prod_{q < L} q$:
+      For every pattern $T$ with at least one offset and every limit $L$, with $M = \prod_{q < L} q$:
 
       $$\begin{aligned} &\frac1M\,\#\{\,n \bmod M : q \nmid n+t \text{ for all } q < L,\ t \in T\,\} \\[4pt] &\qquad = \prod_{q < L} \mathfrak{S}_q(T) \cdot \prod_{q < L} \left(1 - \frac1q\right)^{k} \end{aligned}$$
     imports: 
@@ -126,3 +126,5 @@ history:
     note: "Counting layer: SurvivorCount, SingularSeries, TwinConstant, Assemble"
   - date: "2026-12-28"
     note: "hardy_littlewood_constant_pos proved as e to the sum of the logarithms of the factors; the earlier route, bounding the tail of the product below by one half, is in this file up to commit 21b4987"
+  - date: "2026-12-28"
+    note: "Exact local density no longer asks for an admissible pattern: a pattern that covers a whole wheel makes both sides 0. delta_bound renamed abs_singular_series_factor_sub_one_le"

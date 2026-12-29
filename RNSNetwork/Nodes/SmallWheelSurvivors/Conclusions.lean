@@ -26,7 +26,7 @@ same share overshoots the primes by a fixed factor, while with the wheels up
 to log x the asymptotic match holds.
 
 Proof: `RNSSolutions/SmallWheelSurvivors.lean`. Rests on `BrunPureSieve`
-(`legendre_exact`) and `MertensThird` (`mertens_third`).
+(`legendre_exact`) and `MertensThird` (`mertens_third_limit`).
 Metadata: `formalization.yaml`.
 -/
 

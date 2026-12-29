@@ -23,7 +23,7 @@ Numerically the ratio climbs slowly: 0.91 at a thousand, 1.01 at a hundred
 thousand, 1.05 at ten million.
 
 Proof: `RNSSolutions/CeilingOvershoot.lean`, a step from
-`MertensThird.mertens_third` and `PrimeNumberTheorem.prime_number_theorem`.
+`MertensThird.mertens_third_limit` and `PrimeNumberTheorem.prime_number_theorem`.
 Metadata: `formalization.yaml`.
 -/
 

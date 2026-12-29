@@ -73,7 +73,7 @@ like one over the wheel size squared, so the product over all wheels
 converges, and for an admissible pattern the result is strictly positive.
 The exact surviving fraction equals the correction product times the naive
 independent-blocking guess.
-- Lean: `delta_bound`, `factor_multipliable`, `hardy_littlewood_constant_pos`,
+- Lean: `abs_singular_series_factor_sub_one_le`, `factor_multipliable`, `hardy_littlewood_constant_pos`,
   `local_density_factorization`
 - Rests on: `SurvivorCount` (local density only; the other claims rest on
   nothing)
@@ -728,7 +728,7 @@ to x tends to 2e^(-γ), about 1.1229. Below the ceiling the survivors are
 exactly the primes, so the wheel product overshoots them by about 12%.
 Numerically 0.91 at a thousand, 1.05 at ten million.
 - Lean: `mertens_third_remainder` (outside, PNT+ word for word),
-  `product_identity`, `mertens_third`, `pnt_equivalent` (outside, PNT+ `pi_alt'`
+  `survivor_share_eq_exp_remainder`, `mertens_third_limit`, `pnt_equivalent` (outside, PNT+ `pi_alt'`
   word for word), `prime_number_theorem`, `ceiling_overshoot`
 - Rests on: PNT+ (two outside claims)
 - Status: the identity and the three steps are Clean (GitHub Actions build,
@@ -888,7 +888,7 @@ Check here before searching again. Links pinned to a commit were current on
 **Lean projects with proofs to cite (as purple outside-source nodes)**
 - [PrimeNumberTheoremAnd (PNT+)](https://github.com/AlexKontorovich/PrimeNumberTheoremAnd)
   — Mertens' three theorems (`PrimeNumberTheoremAnd/IEANTN/Mertens.lean`;
-  third theorem `E₃.bound''`), the prime number theorem (`pi_alt'`,
+  third theorem `E₃.abs_le`), the prime number theorem (`pi_alt'`,
   `chebyshev_asymptotic` in `Consequences.lean`), Dirichlet's theorem in
   prime-number-theorem form (`WeakPNT_AP` in `Wiener.lean`), the Selberg
   sieve (`Mathlib/NumberTheory/Sieve/`) and Brun-Titchmarsh
@@ -1091,16 +1091,16 @@ Check here before searching again. Links pinned to a commit were current on
 
 **From PrimeNumberTheoremAnd (PNT+)**
 - **Done (node `CeilingOvershoot`, 2026-11-06; standard axioms only): a step
-  from `MertensThird.mertens_third` and `PrimeNumberTheorem.prime_number_theorem`,
-  both stated in Lean and taken as named hypotheses pointing at PNT+.
-  `MertensThird` holds the error-term form as the outside claim and proves
-  the limit form from it.** **The overshoot at the ceiling** (Tier 2). With the wheels up to the
+  from `MertensThird.mertens_third_limit` and `PrimeNumberTheorem.prime_number_theorem`,
+  both stated in Lean and taken as named hypotheses. `MertensThird` holds the
+  bound on the remainder as the outside claim (PNT+ `E₃.abs_le`) and proves the
+  limit form from it (`mertens_third_limit_step`).** **The overshoot at the ceiling** (Tier 2). With the wheels up to the
   square root of a bound, the survivor share times the bound, divided by
   the number of primes up to the bound, tends to twice e to the minus
   Euler's constant (about 1.1229). A short step from two results PNT+
-  proves with no `sorry`: Mertens' third theorem (`E₃.bound''` in
-  `PrimeNumberTheoremAnd/IEANTN/Mertens.lean`, with error of order one
-  over the logarithm squared) and the prime number theorem
+  proves with no `sorry`: Mertens' third theorem (`E₃.abs_le` in
+  `PrimeNumberTheoremAnd/IEANTN/Mertens.lean`, the remainder at most a constant
+  over the logarithm) and the prime number theorem
   (`chebyshev_asymptotic` in `Consequences.lean`). PNT+ builds on Lean
   v4.35.0 and this repository on v4.33.1, so take the two results as
   cited hypotheses pointing at PNT+, following the network's pattern,

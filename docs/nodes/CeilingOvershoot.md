@@ -45,7 +45,7 @@ def ceiling_overshoot : Prop :=
 
 - `survivor_share` ([`MertensThird`](MertensThird.md)) — The survivor share after the wheels up to `y`: the product, over the primes up to `y`, of one minus one over the prime.
 
-**Rests on:** [`MertensThird.mertens_third`](MertensThird.md#mertens_third), [`PrimeNumberTheorem.prime_number_theorem`](PrimeNumberTheorem.md#prime_number_theorem)
+**Rests on:** [`MertensThird.mertens_third_limit`](MertensThird.md#mertens_third_limit), [`PrimeNumberTheorem.prime_number_theorem`](PrimeNumberTheorem.md#prime_number_theorem)
 
 **Proof:** `RNS.CeilingOvershoot.ceiling_overshoot_step` in [`RNSSolutions/CeilingOvershoot.lean`](../../RNSSolutions/CeilingOvershoot.lean)
 

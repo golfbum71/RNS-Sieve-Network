@@ -39,7 +39,7 @@ private theorem three_le_of_mem_erase {limit q : Nat} (hq : q ∈ (active_primes
 
 /-- The claim `twin_share_eq_prod`.
 
-**The twin share of the cycle**, as a step from the two survivor counts. -/
+**The twin share of the survivors**, as a step from the two survivor counts. -/
 theorem twin_share_eq_prod_step (htwin : twin_survivor_count) (hgen : general_survivor_count) :
     twin_share_eq_prod := by
   intro limit

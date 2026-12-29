@@ -31,7 +31,7 @@ conclusions:
   math: |
     $$\lim_{x \to \infty} \frac{x\, V(\sqrt{x})}{\pi(x)} = 2e^{-\gamma} = 1.1229\ldots$$
   imports:
-  - MertensThird.v1.mertens_third
+  - MertensThird.v1.mertens_third_limit
   - PrimeNumberTheorem.v1.prime_number_theorem
   imports_status: identified
   justifications:

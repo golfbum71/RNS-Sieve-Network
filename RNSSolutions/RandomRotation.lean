@@ -6,6 +6,7 @@ Authors: Geoffrey Fischer
 import RNSNetwork.Nodes.CRT.Conclusions
 import RNSNetwork.Nodes.SurvivorCount.Conclusions
 import RNSNetwork.Nodes.RandomRotation.Conclusions
+import RNSSolutions.Shared.WheelFacts
 import Mathlib
 
 /-!
@@ -30,21 +31,6 @@ one-for-one map hits every target exactly once. -/
 theorem rotation_is_shift_step (h : RNS.CRT.crt_map_bijective) : rotation_is_shift :=
   fun limit s => (h limit).existsUnique s
 
-/-- **Routine.**
-
-A pattern occupies at most `q` positions on the wheel of size `q`. -/
-private theorem w_le (T : Finset Nat) {q : Nat} (hq : 0 < q) : w T q ≤ q := by
-  unfold w
-  -- The covered positions are remainders, so they all lie in 0, 1, ..., q − 1 ...
-  calc (T.image (fun t => t % q)).card ≤ (Finset.range q).card := by
-        apply Finset.card_le_card
-        intro x hx
-        -- ... because each is a remainder of an offset, which is below q.
-        obtain ⟨t, _, rfl⟩ := Finset.mem_image.mp hx
-        exact Finset.mem_range.mpr (Nat.mod_lt t hq)
-    -- And that range has exactly q elements.
-    _ = q := Finset.card_range q
-
 /-- The claim `random_rotation_survival`, from the general survivor count
 (`SurvivorCount.general_survivor_count`). -/
 theorem random_rotation_survival_step (h : RNS.SurvivorCount.general_survivor_count) :
@@ -62,7 +48,7 @@ theorem random_rotation_survival_step (h : RNS.SurvivorCount.general_survivor_co
   have hqp : q.Prime := (Finset.mem_filter.mp hq).2
   have hq0 : (q : ℝ) ≠ 0 := by exact_mod_cast hqp.ne_zero
   -- (wheel − covered) is an honest subtraction, since covered is at most the wheel.
-  rw [Nat.cast_sub (w_le T hqp.pos)]
+  rw [Nat.cast_sub (WheelFacts.w_le T hqp.pos)]
   try simp only [id]
   -- (wheel − covered) / wheel = 1 − covered / wheel.
   rw [sub_div, div_self hq0]
