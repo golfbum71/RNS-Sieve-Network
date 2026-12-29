@@ -1,0 +1,130 @@
+# Node metadata, following the shape of IEANTN's formalization.yaml.
+# See docs/NODE_LIST.md for the plain-language list of all nodes.
+
+node:
+  id: Sawtooth.v1
+  family: Sawtooth
+  version: v1
+  order: 36
+  kind: paper
+  status: active
+  title: the survivor count minus its proportional share
+  description: The survivors up to any point are a signed count over choices of wheels (Legendre).
+    At a fraction of the cycle, the survivors minus their proportional share, times the fraction's
+    denominator, are minus a signed sum of remainders, one for each choice of wheels; so an even
+    split is exactly the vanishing of that sum. The identity behind Germain's criterion.
+  key_step: "legendre_count is BuchstabIdentity's weighted_legendre with every weight 1 and factor 1 (the column form with weight 1 on one column); the sawtooth identity then follows term by term from k times the floor of aM'/k being aM' minus its remainder on division by k."
+  notation: |
+    $W$ is a finite set of primes (the wheels), $|W|$ is how many there are, and $M = \prod_{q \in W} q$ is the cycle length.
+
+    $\Phi_W(x) = \#\{\,1 \le n \le x : q \nmid n \text{ for all } q \in W\,\}$ counts the survivors up to $x$.
+
+    $\Phi^{r}_W(x)$ counts only the survivors that leave remainder $r$ on division by $6$ (one column).
+
+    $\mu$ is the Möbius function: $\mu(d) = (-1)^j$ when $d$ is a product of $j$ different primes. The alternating sum of remainders is
+
+    $$R_{W,k}(a) = \sum_{d \mid M} \mu(d) \left(\frac{aM}{d} \bmod k\right)$$
+conclusions:
+- id: legendre_count
+  declaration: RNS.Sawtooth.legendre_count
+  summary: The survivors up to a bound are the signed sum, over choices of wheels, of the bound divided
+    by the product of the chosen wheels (rounded down).
+  plain: "The number of survivors up to any bound equals an alternating sum: take every choice of wheels, divide the bound by the product of the chosen wheels (rounding down), and add or subtract according to how many wheels were chosen."
+  math: |
+    For every $x \ge 0$:
+
+    $$\Phi_W(x) = \sum_{d \mid M} \mu(d) \left\lfloor \frac{x}{d} \right\rfloor$$
+  imports:
+  - BuchstabIdentity.v1.weighted_legendre
+  imports_status: identified
+  justifications:
+  - id: lean-proof
+    kind: lean-noncompliant
+    solution: RNSSolutions/Sawtooth.lean
+    declaration: RNS.Sawtooth.legendre_count_step
+    assembled: RNSSolutions/Assemble.lean (RNS.Sawtooth.legendre_count_holds)
+    note: Lean step checked by `lake build RNSSolutions` (standard axioms only), from its import
+      taken as a named hypothesis. Recorded as noncompliant only because no Comparator receipt
+      exists yet.
+  designated: lean-proof
+- id: sawtooth_identity
+  declaration: RNS.Sawtooth.sawtooth_identity
+  summary: At a fraction of the cycle, the survivors minus their proportional share, times the fraction's
+    denominator, are minus the signed sum of remainders of the numerator times the product of the
+    wheels not chosen.
+  plain: "At any fraction of the cycle, how far the survivor count is from its fair share, times the number of intervals, equals minus an alternating sum of remainders, one for each choice of wheels."
+  math: |
+    For $k \ge 0$ and $a \ge 0$ (at $k = 0$ it holds trivially, Lean's division by zero giving 0):
+
+    $$k\,\Phi_W\!\left(\left\lfloor \frac{aM}{k} \right\rfloor\right) - a\,\Phi_W(M) = -R_{W,k}(a)$$
+  imports:
+  - Sawtooth.v1.legendre_count
+  imports_status: identified
+  justifications:
+  - id: lean-proof
+    kind: lean-noncompliant
+    solution: RNSSolutions/Sawtooth.lean
+    declaration: RNS.Sawtooth.sawtooth_identity_step
+    assembled: RNSSolutions/Assemble.lean (RNS.Sawtooth.sawtooth_identity_holds)
+    note: Lean step checked by `lake build RNSSolutions` (standard axioms only), from its import
+      taken as a named hypothesis. Recorded as noncompliant only because no Comparator receipt
+      exists yet.
+  designated: lean-proof
+- id: even_split_iff_remainders_cancel
+  declaration: RNS.Sawtooth.even_split_iff_remainders_cancel
+  summary: The split at a given fraction of the cycle is even exactly when the signed sum of remainders
+    is zero.
+  plain: "The survivors split perfectly evenly at a given fraction of the cycle exactly when that alternating sum of remainders is zero."
+  math: |
+    For $k \ge 0$ and $a \ge 0$ (at $k = 0$ it holds trivially, Lean's division by zero giving 0):
+
+    $$\begin{aligned} & k\,\Phi_W\!\left(\left\lfloor \frac{aM}{k} \right\rfloor\right) = a\,\Phi_W(M) \\ &\quad \iff R_{W,k}(a) = 0 \end{aligned}$$
+  imports:
+  - Sawtooth.v1.sawtooth_identity
+  imports_status: identified
+  justifications:
+  - id: lean-proof
+    kind: lean-noncompliant
+    solution: RNSSolutions/Sawtooth.lean
+    declaration: RNS.Sawtooth.even_split_iff_remainders_cancel_step
+    assembled: RNSSolutions/Assemble.lean (RNS.Sawtooth.even_split_iff_remainders_cancel_holds)
+    note: Lean step checked by `lake build RNSSolutions` (standard axioms only), from its import
+      taken as a named hypothesis. Recorded as noncompliant only because no Comparator receipt
+      exists yet.
+  designated: lean-proof
+- id: column_legendre_count
+  declaration: RNS.Sawtooth.column_legendre_count
+  summary: With wheels 2 and 3 in use, a column's survivors up to a bound are the signed sum, over
+    choices of the other wheels, of the multipliers up to the bound over their product that put the
+    product's multiple in that column.
+  plain: "With the wheels 2 and 3 in use, the survivors in one column up to any bound are an alternating sum over choices of the other wheels, counting only the multiples that land in that column."
+  math: |
+    If $2, 3 \in W$, then for $r = 1$ or $5$ and every $x \ge 0$:
+
+    $$\begin{aligned} \Phi^{r}_W(x) = \sum_{d \mid M/6} \mu(d) \cdot \#\{\,& 1 \le m \le \lfloor x/d \rfloor : \\ & dm \equiv r \!\!\pmod 6\,\} \end{aligned}$$
+  imports:
+  - BuchstabIdentity.v1.weighted_legendre
+  imports_status: identified
+  justifications:
+  - id: lean-proof
+    kind: lean-noncompliant
+    solution: RNSSolutions/Sawtooth.lean
+    declaration: RNS.Sawtooth.column_legendre_count_step
+    assembled: RNSSolutions/Assemble.lean (RNS.Sawtooth.column_legendre_count_holds)
+    note: Lean step checked by `lake build RNSSolutions` (standard axioms only), from its import
+      taken as a named hypothesis. Recorded as noncompliant only because no Comparator receipt
+      exists yet.
+  designated: lean-proof
+sources:
+- title: J. Germain, The distribution of totatives, Canad. Math. Bull. 48 (2005), 211-220
+  url: https://doi.org/10.4153/CMB-2005-019-9
+  relationship: The identity behind Theorem 1.1, stated over choices of wheels rather than divisors
+    and remainders rather than fractional parts
+
+# How the node was found and built (seeded from the commit log, 2026-12-12;
+# add changes of approach and dead ends by hand).
+history:
+  - date: "2026-11-05"
+    note: "Add Sawtooth, SurvivorSymmetry, ColumnAction, SpreadBounds (interval), TwinShare"
+  - date: "2026-12-29"
+    note: "Outside review: legendre_count and column_legendre_count are now the case of BuchstabIdentity.weighted_legendre with weights 1 (or 1 on one column) and factor 1, instead of a second proof of Legendre's inclusion-exclusion"

@@ -1,0 +1,175 @@
+# Node metadata, following the shape of IEANTN's formalization.yaml.
+# See docs/NODE_LIST.md for the plain-language list of all nodes.
+
+node:
+  id: BuchstabIdentity.v1
+  family: BuchstabIdentity
+  version: v1
+  order: 83
+  kind: paper
+  status: active
+  improves: "SurvivorCount and BrunPureSieve count the survivors of a fixed set of wheels; this node says how the count changes when wheels are added, one at a time (Legendre) or several at once (Buchstab). The weighted claims carry a weight on every position and a fixed factor, which covers signed counts and logarithm sums, and the iterated claim opens Buchstab's identity as many times as wanted."
+  title: adding one wheel, counted by the first wheel that blocks
+  description: "The survivors of the wheels up to a larger prime equal the survivors of the wheels up to a smaller one, minus, for each wheel in between, the positions it is the first to block. With the plain pattern this is Legendre's recurrence for phi(x, a): bringing in the next wheel removes the survivors of the earlier wheels among the multiples of the new prime. Buchstab's identity, Ford Lemma 3.8. As proved: matches the plan (the first three claims, for any finite sets of prime wheels). Added 2026-12-27: the same identities with weights and a fixed factor d (each survivor n contributes the weight on d times n, in any commutative additive group), Legendre's identity in that form, and Buchstab's identity applied any number of times."
+  key_step: "SurvivorFacts.sum_one_wheel_removed (through weighted_legendre_recurrence_holds): the old survivors that q removes are exactly q times the old survivors up to N/q, because q shares no factor with the old wheels."
+  notation: |
+    $W$ is a finite set of primes (the wheels).
+
+    $\Phi_W(x) = \#\{\,1 \le n \le x : q \nmid n \text{ for all } q \in W\,\}$ counts the survivors up to $x$.
+conclusions:
+- id: legendre_phi_recurrence
+  declaration: RNS.BuchstabIdentity.legendre_phi_recurrence
+  summary: "Adding a prime wheel q removes the survivors of the earlier wheels up to N divided by q."
+  plain: "Adding one more prime wheel q to a set of wheels removes, from the survivors up to N, exactly as many numbers as there are survivors of the old wheels up to N divided by q."
+  math: |
+    For a prime $q \notin W$ and every $N \ge 0$:
+
+    $$\Phi_{W \cup \{q\}}(N) + \Phi_W\!\left(\left\lfloor \tfrac{N}{q} \right\rfloor\right) = \Phi_W(N)$$
+  imports: []
+  imports_status: none
+  justifications:
+  - id: lean-proof
+    kind: lean-noncompliant
+    solution: RNSSolutions/BuchstabIdentity.lean
+    declaration: RNS.BuchstabIdentity.legendre_phi_recurrence_holds
+    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet."
+  designated: lean-proof
+- id: buchstab_identity
+  declaration: RNS.BuchstabIdentity.buchstab_identity
+  summary: "Survivors of old and new wheels = survivors of the old wheels minus, per new wheel, the positions it is the first new wheel to block."
+  plain: "The survivors of old and new wheels together are the survivors of the old wheels, minus, for each new wheel, the positions where it is the first new wheel to block."
+  math: |
+    Let $E$ be a finite set of primes sharing none with $W$, and let $E_{<q}$ be its members below $q$. For every $N \ge 0$:
+
+    $$\begin{aligned} &\Phi_{W \cup E}(N) \\ &\quad = \Phi_W(N) - \sum_{q \in E} \Phi_{W \cup E_{<q}}\!\left(\left\lfloor \tfrac{N}{q} \right\rfloor\right) \end{aligned}$$
+  imports: []
+  imports_status: none
+  justifications:
+  - id: lean-proof
+    kind: lean-noncompliant
+    solution: RNSSolutions/BuchstabIdentity.lean
+    declaration: RNS.BuchstabIdentity.buchstab_identity_holds
+    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet."
+  designated: lean-proof
+- id: buchstab_product_identity
+  declaration: RNS.BuchstabIdentity.buchstab_product_identity
+  summary: "The product of one minus each share is one minus the sum of each share times the product for the smaller wheels."
+  plain: "The product of (1 − each share) equals 1 minus the sum, over each share, of that share times the product of (1 − share) for all the smaller ones."
+  math: |
+    For any finite set $E$ of ordered labels and values $x_q$ in any commutative ring:
+
+    $$\begin{aligned} &\prod_{q \in E} (1 - x_q) \\ &\quad = 1 - \sum_{q \in E} x_q \prod_{\substack{r \in E \\ r < q}} (1 - x_r) \end{aligned}$$
+  imports: []
+  imports_status: none
+  justifications:
+  - id: lean-proof
+    kind: lean-noncompliant
+    solution: RNSSolutions/BuchstabIdentity.lean
+    declaration: RNS.BuchstabIdentity.buchstab_product_identity_holds
+    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet."
+  designated: lean-proof
+- id: weighted_legendre_recurrence
+  declaration: RNS.BuchstabIdentity.weighted_legendre_recurrence
+  summary: "With weights and a fixed factor d: adding a prime wheel q removes the weighted survivors of the old wheels with factor d times q up to N divided by q."
+  plain: "Give every position a weight and fix a factor d. Adding one more prime wheel q removes, from the weighted survivors up to N, the weighted survivors of the old wheels up to N divided by q, now counted with factor d times q."
+  math: |
+    Write $S_W(w; d, N) = \sum_{1 \le n \le N,\ n \text{ survives } W} w(dn)$ for any weights $w$ in a commutative additive group. For a prime $q \notin W$:
+
+    $$S_{W \cup \{q\}}(w; d, N) + S_W\!\left(w; dq, \left\lfloor \tfrac{N}{q} \right\rfloor\right) = S_W(w; d, N)$$
+  imports: []
+  imports_status: none
+  justifications:
+  - id: lean-proof
+    kind: lean-noncompliant
+    solution: RNSSolutions/BuchstabIdentity.lean
+    declaration: RNS.BuchstabIdentity.weighted_legendre_recurrence_holds
+    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet."
+  designated: lean-proof
+- id: weighted_legendre
+  declaration: RNS.BuchstabIdentity.weighted_legendre
+  summary: "With weights and a fixed factor d: the weighted survivors are an alternating sum, over every choice of wheels, of the weights on the multiples of the chosen product."
+  plain: "The weighted survivors equal an alternating sum: for every choice of some of the wheels, add up the weights on d times the product of the chosen wheels times each m up to N over that product, with a plus sign for an even number chosen and a minus sign for an odd number."
+  math: |
+    For prime wheels $W$ and any weights $w$:
+
+    $$S_W(w; d, N) = \sum_{S \subseteq W} (-1)^{|S|} \sum_{m=1}^{\lfloor N / P_S \rfloor} w(d\, P_S\, m), \qquad P_S = \prod_{p \in S} p$$
+  imports: []
+  imports_status: none
+  justifications:
+  - id: lean-proof
+    kind: lean-noncompliant
+    solution: RNSSolutions/BuchstabIdentity.lean
+    declaration: RNS.BuchstabIdentity.weighted_legendre_holds
+    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet."
+  designated: lean-proof
+- id: weighted_buchstab
+  declaration: RNS.BuchstabIdentity.weighted_buchstab
+  summary: "With weights and a fixed factor d: weighted survivors of old and new wheels = weighted survivors of the old wheels minus, per new wheel q, the weighted survivors with factor d times q of the old wheels and the new wheels below q."
+  plain: "The weighted survivors of old and new wheels together are the weighted survivors of the old wheels, minus, for each new wheel q, the weighted survivors up to N over q, with factor d times q, of the old wheels together with the new wheels below q."
+  math: |
+    Let $E$ be a finite set of primes sharing none with $W$, and $E_{<q}$ its members below $q$. For any weights $w$:
+
+    $$\begin{aligned} &S_{W \cup E}(w; d, N) \\ &\quad = S_W(w; d, N) - \sum_{q \in E} S_{W \cup E_{<q}}\!\left(w; dq, \left\lfloor \tfrac{N}{q} \right\rfloor\right) \end{aligned}$$
+  imports: []
+  imports_status: none
+  justifications:
+  - id: lean-proof
+    kind: lean-noncompliant
+    solution: RNSSolutions/BuchstabIdentity.lean
+    declaration: RNS.BuchstabIdentity.weighted_buchstab_holds
+    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet."
+  designated: lean-proof
+- id: weighted_buchstab_iterate
+  declaration: RNS.BuchstabIdentity.weighted_buchstab_iterate
+  summary: "Buchstab's identity applied k times: alternating sums over sets of fewer than k new wheels sifted by the old wheels, plus a last alternating sum over sets of exactly k new wheels sifted also by the new wheels below all of them."
+  plain: "Apply Buchstab's identity again to every term it subtracts, k times over. The weighted survivors become an alternating sum over sets of fewer than k new wheels, each set's product moved into the factor and the bound and only the old wheels sifting, plus an alternating last sum over sets of exactly k new wheels, where the new wheels below all of the set's members also sift."
+  math: |
+    Let $W$ be prime wheels and $E$ a finite set of primes sharing none with $W$. Write $P_T = \prod_{t \in T} t$ and $E_{<T}$ for the members of $E$ below every member of $T$. For every $k \ge 0$:
+
+    $$\begin{aligned} S_{W \cup E}(w; d, N) &= \sum_{j < k} (-1)^j \sum_{\substack{T \subseteq E \\ |T| = j}} S_W\!\left(w; d P_T, \left\lfloor \tfrac{N}{P_T} \right\rfloor\right) \\ &\quad + (-1)^k \sum_{\substack{T \subseteq E \\ |T| = k}} S_{W \cup E_{<T}}\!\left(w; d P_T, \left\lfloor \tfrac{N}{P_T} \right\rfloor\right) \end{aligned}$$
+  imports: []
+  imports_status: none
+  justifications:
+  - id: lean-proof
+    kind: lean-noncompliant
+    solution: RNSSolutions/BuchstabIdentity.lean
+    declaration: RNS.BuchstabIdentity.weighted_buchstab_iterate_holds
+    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet."
+  designated: lean-proof
+sources:
+- title: K. Ford, Sieve Methods Lecture Notes, Spring 2023
+  url: https://mail.ford126.web.illinois.edu/sieve2023.pdf
+  relationship: Lemma 3.8
+- title: Prime-counting function (Legendre's and Meissel's phi)
+  url: https://en.wikipedia.org/wiki/Prime-counting_function
+  relationship: the recurrence for phi(x, a)
+- title: 'T. Tao, 254A Notes 4: Some sieve theory'
+  url: https://terrytao.wordpress.com/2015/01/21/254a-notes-4-some-sieve-theory/
+  relationship: Exercise 13, the product form
+- title: Tau Ceti roadmap PrimeDetectingSieves, sections 0.1-0.2
+  url: https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/PrimeDetectingSieves/README.md
+  relationship: "states the weighted Legendre and Buchstab identities and the iterated form for sifting by all primes below a level z; the four weighted claims here are those statements for any finite sets of prime wheels, with sums cut off at a bound N"
+- title: "Tau Ceti pull request #69635 (open), rough numbers, sifted sums, Legendre and Buchstab identities"
+  url: https://github.com/TauCetiProject/TauCeti/pull/69635
+  relationship: "an independent Lean proof of the same identities in Tau Ceti's form (weights in any additive monoid, sifting level a real number); not used here"
+related:
+- node: Sawtooth
+  note: legendre_count is weighted_legendre with every weight 1 and factor 1
+- node: WheelOrder
+  note: the same first-blocker count over one whole cycle
+- node: SurvivorCount
+  note: the cycle form of the survivor count
+
+# How the node was found and built (seeded from the commit log, 2026-12-12;
+# add changes of approach and dead ends by hand).
+history:
+  - date: "2026-11-08"
+    note: "Plan 19 nodes from Ford's sieve notes, Ch. 1-4"
+  - date: "2026-11-08"
+    note: "Plan 11 nodes from Ford Ch. 5-9 and other sieve lecture notes"
+  - date: "2026-11-08"
+    note: "BuchstabIdentity: Legendre recurrence, Buchstab identity, product form (draft)"
+  - date: "2026-12-27"
+    note: "Added weighted Legendre recurrence, weighted Legendre identity, weighted Buchstab identity and the iterated form, after comparing with Tau Ceti's PrimeDetectingSieves roadmap (its sections 0.1-0.2 are in open Tau Ceti pull request #69635)"
+  - date: "2026-12-29"
+    note: "Outside review: the weighted claims are proved first and the counting claims are their case with every weight 1 (one proof of each argument); weighted_legendre_recurrence needs only an additive monoid; the product form is stated for any ordered labels and commutative ring and is Mathlib's Finset.prod_one_sub_ordered; Sawtooth's two Legendre counts now rest on weighted_legendre"
