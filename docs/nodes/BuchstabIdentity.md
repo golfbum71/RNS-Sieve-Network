@@ -100,7 +100,7 @@ The product of one minus each share is one minus the sum of each share times the
 
 **In mathematical notation:**
 
-For any finite set $`E`$ of whole numbers and real numbers $`x_q`$:
+For any finite set $`E`$ of ordered labels and values $`x_q`$ in any commutative ring:
 
 
 ```math
@@ -113,9 +113,11 @@ share times the product of (1 − share) for all the smaller ones.
 
 **The product form.** For any shares `x` of the wheels in `E`, the
 product of one minus each share is one minus, over each wheel `q`, its share
-times the product of one minus the shares of the wheels smaller than `q`. -/
+times the product of one minus the shares of the wheels smaller than `q`. Stated
+for any ordered labels and shares in any commutative ring (Mathlib's
+`Finset.prod_one_sub_ordered`); the wheels and real shares are one case. -/
 def buchstab_product_identity : Prop :=
-  ∀ (E : Finset Nat) (x : Nat → ℝ),
+  ∀ (ι R : Type) [LinearOrder ι] [CommRing R] (E : Finset ι) (x : ι → R),
     ∏ q ∈ E, (1 - x q) = 1 - ∑ q ∈ E, x q * ∏ r ∈ E.filter (fun r => r < q), (1 - x r)
 ```
 
@@ -149,7 +151,7 @@ divided by q, now counted with factor d times q.
 survivors of `W` and `q`, plus the weighted survivors of `W` with factor
 `d q` up to `N / q`, are the weighted survivors of `W`. -/
 def weighted_legendre_recurrence : Prop :=
-  ∀ (M : Type) [AddCommGroup M] (w : Nat → M) (W : Finset Nat) (q d N : Nat),
+  ∀ (M : Type) [AddCommMonoid M] (w : Nat → M) (W : Finset Nat) (q d N : Nat),
     (∀ r ∈ W, r.Prime) → q.Prime → q ∉ W →
     weighted_survivors w (insert q W) d N + weighted_survivors w W (d * q) (N / q) =
       weighted_survivors w W d N
@@ -335,12 +337,14 @@ How this node was found and built, including changes of approach that the final 
 - 2026-11-08: Plan 11 nodes from Ford Ch. 5-9 and other sieve lecture notes
 - 2026-11-08: BuchstabIdentity: Legendre recurrence, Buchstab identity, product form (draft)
 - 2026-12-27: Added weighted Legendre recurrence, weighted Legendre identity, weighted Buchstab identity and the iterated form, after comparing with Tau Ceti's PrimeDetectingSieves roadmap (its sections 0.1-0.2 are in open Tau Ceti pull request #69635)
+- 2026-12-29: Outside review: the weighted claims are proved first and the counting claims are their case with every weight 1 (one proof of each argument); weighted_legendre_recurrence needs only an additive monoid; the product form is stated for any ordered labels and commutative ring and is Mathlib's Finset.prod_one_sub_ordered; Sawtooth's two Legendre counts now rest on weighted_legendre
 
 ## Used by
 
 - [`UniformSubdivision`](UniformSubdivision.md)
 - [`LehmerSplit`](LehmerSplit.md)
 - [`LargestGap`](LargestGap.md)
+- [`Sawtooth`](Sawtooth.md)
 - [`PetiteSieve`](PetiteSieve.md)
 
 ## Files

@@ -378,10 +378,10 @@ Hardy–Littlewood term's 387,236 (ratio 1.132).
 ### 33. `LargestGap` — the largest gap from the proportional share
 Adding one wheel at most doubles the largest gap between the survivor count and its proportional share, minus one over the new prime (Codecà and Nair 1998, Theorem 1(i)). The gap bound is stated at the whole numbers: at most the bound at the top of each jump, at least minus the bound just before the next whole number, which is the same as a bound at every real point. Proof: by Meissel's identity the new gap is the old gap at the point minus the old gap at the point divided by the new prime; comparing with the first survivor above (or the last one below) the point divided by the new prime gives two bounds, and one of them always reaches twice the bound minus one over the new prime. Checked numerically beforehand on 156 cases (wheels from 2 to 13, cycles up to 100,000). As proved, differs from the plan: the bound is proved in this discrete form directly, with no supremum over real fractions. Still planned: the exact mean-square formula.
 - Sources: [P. Codecà and M. Nair, Extremal values of Delta(x,N), Canad. Math. Bull. 41 (1998), 335-347](https://doi.org/10.4153/CMB-1998-046-3) — Theorem 1(i); Theorem 3(i) for the mean square
-- Lean: `largest_gap_add_wheel` (step, assembled) (with `share`, `gap_bound`) (`RNSSolutions/LargestGap.lean`); still planned: `mean_square_gap`
+- Lean: `discrepancy_bound_insert` (step, assembled) (with `share`, `discrepancy_bound`) (`RNSSolutions/LargestGap.lean`); still planned: `mean_square_gap`
 - Rests on: `UniformSubdivision` (`frozen_wheels_repeat`), `BuchstabIdentity` (`legendre_phi_recurrence`); planned also `Sawtooth`
 - Scope: mean_square_gap: Tier 3: its proof integrates the squared gap over the cycle (Theorem 4(v), via Franel's formula) and needs real integration.
-- Status: Partly built. `largest_gap_add_wheel` built on GitHub, standard axioms only. `mean_square_gap` planned.
+- Status: Partly built. `discrepancy_bound_insert` built on GitHub, standard axioms only. `mean_square_gap` planned.
 
 ### 34. `LehmerExcess` — the closed form for the 6n-1 type (Codecà–Nair)
 When every wheel leaves remainder one less than the number of intervals (for six intervals, every wheel on the 6n-1 side), the survivor count's excess over its proportional share at the end of each interval except the last (for a nonempty set of wheels) has an exact closed form, of size two to the number of wheels times the distance of the fraction from one half. The 6n-1 side of Lehmer's picture, and the natural partner to UniformSubdivision's 6n-1-side claim. Checked numerically beforehand on 1,479 cases.
@@ -410,9 +410,9 @@ the remainders cancel.
   function); the starting point of Germain, Canad. Math. Bull. 48 (2005),
   Theorem 1.1, which writes it over divisors with fractional parts.
 - Lean: `legendre_count`, `sawtooth_identity`,
-  `even_split_iff_remainders_cancel`, `column_legendre_count` (proved in `RNSSolutions/Sawtooth.lean`;
+  `even_split_iff_remainders_cancel`, `column_legendre_count` (steps in `RNSSolutions/Sawtooth.lean`, the counts from `BuchstabIdentity.weighted_legendre`;
   no source file)
-- Rests on: Vocabulary only
+- Rests on: `BuchstabIdentity` (`weighted_legendre`)
 - Status: Clean. All four claims proved; `#print axioms` shows only the
   standard three (Geoffrey Fischer, 2026-11-04). Checked numerically beforehand on
   16,065 cases (wheels from 2 to 13, up to 14 intervals, fractions past the

@@ -23,8 +23,8 @@ $`D`$ is a **gap bound** for $`W`$ when, for every $`n \ge 0`$,
 
 ## Claims
 
-<a id="largest_gap_add_wheel"></a>
-### `largest_gap_add_wheel`
+<a id="discrepancy_bound_insert"></a>
+### `discrepancy_bound_insert`
 
 If, for some set of prime wheels, the survivor count up to every point stays within D of its proportional share, then after adding one more prime wheel p it stays within 2D − 1/p.
 
@@ -47,24 +47,24 @@ within D of its proportional share, then after adding one more prime wheel p it 
 **Adding one wheel at most doubles the largest gap, minus one over the new
 prime.** For prime wheels `W` and a new prime `p`, if the gap for `W` stays
 within `D`, the gap for `W` with `p` added stays within `2 * D - 1 / p`. -/
-def largest_gap_add_wheel : Prop :=
+def discrepancy_bound_insert : Prop :=
   ∀ (W : Finset Nat) (p : Nat) (D : ℚ), p.Prime → (∀ q ∈ W, q.Prime) → p ∉ W →
-    gap_bound W D → gap_bound (insert p W) (2 * D - 1 / (p : ℚ))
+    discrepancy_bound W D → discrepancy_bound (insert p W) (2 * D - 1 / (p : ℚ))
 ```
 
 **Terms used:**
 
-- `gap_bound` (this node) — The gap between the survivor count and its share stays within `D`.
+- `discrepancy_bound` (this node) — The gap between the survivor count and its share stays within `D`.
 
 **Rests on:** [`UniformSubdivision.frozen_wheels_repeat`](UniformSubdivision.md#frozen_wheels_repeat), [`BuchstabIdentity.legendre_phi_recurrence`](BuchstabIdentity.md#legendre_phi_recurrence)
 
-**Proof:** `RNS.LargestGap.largest_gap_add_wheel_step` in [`RNSSolutions/LargestGap.lean`](../../RNSSolutions/LargestGap.lean)
+**Proof:** `RNS.LargestGap.discrepancy_bound_insert_step` in [`RNSSolutions/LargestGap.lean`](../../RNSSolutions/LargestGap.lean)
 
 ## Explanation
 
 For prime wheels, the survivors up to a point and their proportional share (the point times the share of survivors in one cycle) drift apart and back: between whole numbers the gap falls at the share's rate, and at a survivor it jumps up by one. Adding one new prime wheel at most doubles the largest gap, minus one over the new prime (Codecà and Nair 1998, Theorem 1(i)). The gap bound is stated at the whole numbers, at the top of each jump and just before the next whole number, which is the same as a bound at every real point (not formalized; immediate, since the count is flat between whole numbers while the share line rises). Proof: by Meissel's identity the new gap at a point is the old gap there minus the old gap at the point divided by the new prime; comparing with the first survivor above, or the last one below, that point divided by the new prime gives two bounds, and one of them always reaches the claimed one. As proved, differs from the plan: the bound is proved in this discrete form directly, with no supremum over real fractions; the exact mean-square formula (mean_square_gap, their Theorem 3(i)) needs integration of sawtooth products and stays planned.
 
-**What it adds:** Turns UniformSubdivision's one-wheel-removed count into a bound on how far the survivor count can stray from its share as wheels are added.
+**What it adds:** Turns Meissel's identity (BuchstabIdentity's legendre_phi_recurrence) into a bound on how far the survivor count can stray from its share as wheels are added.
 
 **Key step:** Meissel's identity (the new count is the old count minus the old count at n/p) turns the new gap at n into the old gap at n minus the old gap near n/p; comparing with the first old survivor past n/p (or the last one before it) bounds each side by 2D − 1/p.
 
@@ -90,6 +90,7 @@ How this node was found and built, including changes of approach that the final 
 - 2026-12-08: LargestGap: adding a wheel at most doubles the largest gap, minus one over the new prime, built clean (standard axioms)
 - 2026-12-08: LargestGap: node list, graph and wheel site regenerated
 - 2026-12-29: Meissel's identity now taken from BuchstabIdentity.legendre_phi_recurrence (UniformSubdivision.one_wheel_removed said the same and was dropped)
+- 2026-12-29: Outside review: gap_bound renamed discrepancy_bound and largest_gap_add_wheel renamed discrepancy_bound_insert (here gap means the distance between consecutive survivors; the bound is on the survivor count minus its share, Codecà and Nair's Delta). Same statements
 
 ## Files
 
