@@ -82,3 +82,5 @@ history:
     note: "ShareBounds: spell out ArithmeticFunction.sigma; normalise the logarithm cast"
   - date: "2026-11-05"
     note: "ShareBounds: use Finset.prod_le_prod₀ (renamed in Mathlib, 2026-09)"
+  - date: "2026-12-28"
+    note: "harmonic_le_prod now uses Mathlib's Euler product for smooth numbers, suggested by an outside review; the earlier route by hand, through the divisor sum of a product of prime powers, is in RNSSolutions/ShareBounds.lean up to commit f164d9a"

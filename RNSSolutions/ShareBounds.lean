@@ -3,8 +3,7 @@ Copyright (c) 2026 Geoffrey Fischer. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Geoffrey Fischer
 -/
-import Mathlib.Algebra.Field.GeomSum           -- `geom_sum_eq`
-import Mathlib.NumberTheory.ArithmeticFunction.Misc -- `ArithmeticFunction.sigma`
+import Mathlib.NumberTheory.EulerProduct.Basic  -- the sum over smooth numbers as a product
 import Mathlib.NumberTheory.Harmonic.Bounds     -- `log_add_one_le_harmonic`
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
@@ -22,38 +21,24 @@ steps from `SurvivorCount`'s `general_survivor_count` and
 `twin_survivor_count`, taken as named hypotheses; `RNSSolutions/Assemble.lean`
 plugs in the finished proofs.
 
-The harmonic step: every number from 1 to `N` divides the product, over the
-primes up to `N`, of each prime to the power `N`. So the sum of their
-reciprocals is at most the sum of reciprocals of that product's divisors,
-which is the sum of its divisors divided by it. That ratio is a product over
-the primes (the divisor sum is multiplicative), and each prime's factor is a
-finite geometric sum, at most the prime over the prime minus 1.
+The harmonic step: every number from 1 to `N` has only primes up to `N` in it,
+so the harmonic sum up to `N` is part of the sum of the reciprocals of all such
+numbers. Mathlib's Euler product gives that whole sum: it is the product, over
+the primes up to `N`, of the prime over the prime minus 1.
 -/
 
 namespace RNS.ShareBounds
 
 open RNS.SurvivorCount RNS.WheelFacts RNS.ShareFacts
 
-/-- **Routine.**
+/-- **Routine.** One over a whole number, as a function that turns products into products. -/
+private noncomputable def recip : ℕ →* ℝ where
+  toFun n := (n : ℝ)⁻¹
+  map_one' := by simp only [Nat.cast_one, inv_one]
+  map_mul' a b := by simp only [Nat.cast_mul, mul_inv]
 
-A finite geometric sum in a prime, divided by its top power, is at most
-the prime over the prime minus 1. -/
-private theorem geom_factor_le (q N : Nat) (hq : 2 ≤ q) :
-    (∑ i ∈ Finset.range (N + 1), (q : Real) ^ i) / (q : Real) ^ N ≤ (q : Real) / ((q : Real) - 1) := by
-  -- q is at least 2, so q ≠ 1 and q − 1 > 0,
-  have hq' : (2 : Real) ≤ q := by exact_mod_cast hq
-  have hq1 : (q : Real) ≠ 1 := by linarith
-  have hpos : (0 : Real) < (q : Real) - 1 := by linarith
-  -- and q^N is positive.
-  have hqN : (0 : Real) < (q : Real) ^ N := by positivity
-  -- Sum the geometric series, (q^(N+1) − 1)/(q − 1), and clear denominators.
-  rw [geom_sum_eq hq1, div_div, div_le_div_iff₀ (by positivity) hpos]
-  -- q × (q − 1) × q^N = q^(N+1) × (q − 1).
-  have e : (q : Real) * (((q : Real) - 1) * (q : Real) ^ N) = (q : Real) ^ (N + 1) * ((q : Real) - 1) := by
-    ring
-  -- Then (q^(N+1) − 1) × (q − 1) ≤ q^(N+1) × (q − 1).
-  rw [e]
-  exact mul_le_mul_of_nonneg_right (by linarith) hpos.le
+/-- **Routine.** What `recip` does to a number. -/
+private theorem recip_apply (n : ℕ) : recip n = (n : ℝ)⁻¹ := rfl
 
 /-- **Key.**
 
@@ -62,73 +47,39 @@ private theorem geom_factor_le (q N : Nat) (hq : 2 ≤ q) :
 private theorem harmonic_le_prod (N : Nat) :
     ∑ n ∈ Finset.Icc 1 N, (1 / (n : Real))
       ≤ ∏ q ∈ active_primes (N + 1), ((q : Real) / ((q : Real) - 1)) := by
-  -- The active wheels are primes.
-  have hS : ∀ q ∈ active_primes (N + 1), q.Prime := fun _ hq => prime_of_mem_active_primes hq
-  -- The product of the prime powers q^N is not zero.
-  have hM0 : (∏ q ∈ active_primes (N + 1), q ^ N) ≠ 0 :=
-    Finset.prod_ne_zero_iff.mpr fun q hq => pow_ne_zero _ (hS q hq).ne_zero
-  -- every number from 1 to `N` divides the product of the prime powers
-  have hsub : Finset.Icc 1 N ⊆ (∏ q ∈ active_primes (N + 1), q ^ N).divisors := by
-    -- Take n from 1 to N; it is nonzero.
-    intro n hn
-    obtain ⟨hn1, hnN⟩ := Finset.mem_Icc.mp hn
-    have hn0 : n ≠ 0 := by omega
-    -- It divides the product: write n as the product of its prime powers,
-    refine Nat.mem_divisors.mpr ⟨?_, hM0⟩
-    rw [Nat.prod_primeFactors_pow_factorization hn0]
-    refine (Finset.prod_dvd_prod_of_dvd _ (fun p => p ^ N) fun p hp => ?_).trans
-      (Finset.prod_dvd_prod_of_subset _ _ _ fun p hp => ?_)
-    -- each exponent is below N, so each prime power divides q^N,
-    · have := Nat.factorization_lt p hn0
-      exact pow_dvd_pow p (by omega)
-    -- and each prime factor of n is at most N, so it is an active wheel.
-    · obtain ⟨hpp, hpn, _⟩ := Nat.mem_primeFactors.mp hp
-      have := Nat.le_of_dvd (by omega) hpn
-      exact mem_active_primes.mpr ⟨by omega, hpp⟩
-  -- the reciprocal sum over the divisors is the divisor sum over the number
-  have hrecip : ∑ d ∈ (∏ q ∈ active_primes (N + 1), q ^ N).divisors, (1 / (d : Real))
-      = ((ArithmeticFunction.sigma 1 (∏ q ∈ active_primes (N + 1), q ^ N) : Nat) : Real)
-          / ((∏ q ∈ active_primes (N + 1), q ^ N : Nat) : Real) := by
-    -- Rewrite 1/d as (product / d) / product, and sum: (sum of divisors) / product.
-    rw [← Nat.sum_div_divisors, ArithmeticFunction.sigma_one_apply, Nat.cast_sum, Finset.sum_div]
-    refine Finset.sum_congr rfl (fun d hd => ?_)
-    -- d divides the product and is not zero,
-    have hdM := Nat.dvd_of_mem_divisors hd
-    have hd0 : (d : Real) ≠ 0 := by
-      exact_mod_cast (Nat.pos_of_mem_divisors hd).ne'
-    have hM0' : ((∏ q ∈ active_primes (N + 1), q ^ N : Nat) : Real) ≠ 0 := by exact_mod_cast hM0
-    -- so (product / d) is an honest division.
-    rw [Nat.cast_div hdM hd0]
-    field_simp
-  -- the divisor sum is multiplicative over the prime powers
-  have hsigma : ArithmeticFunction.sigma 1 (∏ q ∈ active_primes (N + 1), q ^ N)
-      = ∏ q ∈ active_primes (N + 1), ∑ i ∈ Finset.range (N + 1), q ^ i := by
-    -- The divisor-sum function multiplies over powers of different primes,
-    rw [ArithmeticFunction.IsMultiplicative.map_prod (fun q => q ^ N)
-      ArithmeticFunction.isMultiplicative_sigma _
-      (fun x hx y hy hxy => ((Nat.coprime_primes (hS x hx) (hS y hy)).mpr hxy).pow N N)]
-    refine Finset.prod_congr rfl (fun q hq => ?_)
-    -- and for one prime power it is the geometric sum 1 + q + ... + q^N.
-    rw [ArithmeticFunction.sigma_one_apply, Nat.sum_divisors_prime_pow (hS q hq)]
-  -- Chain the steps:
+  -- One over a prime is below 1,
+  have hnorm : ∀ {p : ℕ}, p.Prime → ‖recip p‖ < 1 := fun {p} hp => by
+    rw [recip_apply, norm_inv, Real.norm_natCast]
+    exact inv_lt_one_of_one_lt₀ (by exact_mod_cast hp.one_lt)
+  -- so the reciprocals of all numbers built from the primes up to N add up to the product, over
+  -- those primes, of 1/(1 − 1/p) (Mathlib's Euler product).
+  have hsum : HasSum ((Nat.smoothNumbers (N + 1)).indicator recip)
+      (∏ p ∈ Nat.primesBelow (N + 1), (1 - recip p)⁻¹) :=
+    hasSum_subtype_iff_indicator.1
+      (EulerProduct.summable_and_hasSum_smoothNumbers_prod_primesBelow_geometric hnorm (N + 1)).2
   calc ∑ n ∈ Finset.Icc 1 N, (1 / (n : Real))
-      -- the harmonic sum is at most the sum of 1/d over all divisors (more terms, all positive);
-      ≤ ∑ d ∈ (∏ q ∈ active_primes (N + 1), q ^ N).divisors, (1 / (d : Real)) :=
-        Finset.sum_le_sum_of_subset_of_nonneg hsub (fun d _ _ => by positivity)
-    -- that sum is the product over the wheels of (geometric sum / q^N);
-    _ = ∏ q ∈ active_primes (N + 1),
-          ((∑ i ∈ Finset.range (N + 1), (q : Real) ^ i) / (q : Real) ^ N) := by
-        rw [hrecip, hsigma, Nat.cast_prod, Nat.cast_prod, ← Finset.prod_div_distrib]
-        refine Finset.prod_congr rfl (fun q _ => ?_)
-        -- (only the passage from whole to real numbers is left, term by term)
-        have hsum : ((∑ i ∈ Finset.range (N + 1), q ^ i : Nat) : Real)
-            = ∑ i ∈ Finset.range (N + 1), (q : Real) ^ i :=
-          (Nat.cast_sum _ _).trans (Finset.sum_congr rfl fun i _ => Nat.cast_pow q i)
-        rw [hsum, Nat.cast_pow]
-    -- and each factor is at most q/(q − 1) (lemma above).
-    _ ≤ ∏ q ∈ active_primes (N + 1), ((q : Real) / ((q : Real) - 1)) := by
-        refine Finset.prod_le_prod₀ (fun q _ => by positivity) (fun q hq => ?_)
-        exact geom_factor_le q N (hS q hq).two_le
+      -- Each number from 1 to N is built from those primes,
+      = ∑ n ∈ Finset.Icc 1 N, (Nat.smoothNumbers (N + 1)).indicator recip n := by
+        refine Finset.sum_congr rfl (fun n hn => ?_)
+        obtain ⟨h1, h2⟩ := Finset.mem_Icc.mp hn
+        rw [Set.indicator_of_mem (Nat.mem_smoothNumbers_of_lt (by omega) (by omega)), recip_apply,
+          one_div]
+    -- so the harmonic sum is part of that whole sum, whose terms are not negative.
+    _ ≤ ∏ p ∈ Nat.primesBelow (N + 1), (1 - recip p)⁻¹ := by
+        refine sum_le_hasSum _ (fun n _ => Set.indicator_nonneg (fun m _ => ?_) n) hsum
+        rw [recip_apply]
+        positivity
+    -- And 1/(1 − 1/q) = q/(q − 1).
+    _ = ∏ q ∈ active_primes (N + 1), ((q : Real) / ((q : Real) - 1)) := by
+        have hset : Nat.primesBelow (N + 1) = active_primes (N + 1) := by
+          ext p
+          rw [Nat.mem_primesBelow, mem_active_primes]
+        rw [hset]
+        refine Finset.prod_congr rfl (fun q hq => ?_)
+        have hq0 : (q : Real) ≠ 0 := by
+          exact_mod_cast (prime_of_mem_active_primes hq).ne_zero
+        have hq1 : 1 - (q : Real)⁻¹ = ((q : Real) - 1) / q := by field_simp
+        rw [recip_apply, hq1, inv_div]
 
 /-- **Step.**
 
