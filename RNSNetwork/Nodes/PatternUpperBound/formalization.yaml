@@ -134,3 +134,5 @@ history:
     note: "PatternUpperBound: empty case, explicit sum in the fiber bound, renamed power bound, real product lemma, more heartbeats for the count, fixes from the second build"
   - date: "2026-11-15"
     note: "PatternUpperBound, GermainReciprocals, GapPairs (Ford's first-power form): built clean (standard axioms); node list and graph"
+  - date: "2026-12-29"
+    note: "Outside review: the periodic-count lemmas moved to the shared PeriodicCount module (same proofs, shared with BrunTwinCount)"
