@@ -87,7 +87,7 @@ Published work this node rests on or relates to; each entry says how.
 
 Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
 
-- [`MertensThird`](MertensThird.md) — the same theorem from PNT+: there the limit and a remainder within a constant over log x in the exponent; Tau Ceti's error is stated on the product itself, within a constant over log squared x
+- [`MertensThird`](MertensThird.md) — the same theorem by another route, from PNT+ (the two limits are proved equivalent in DefinitionLinks; here Tau Ceti specializes its Mertens theorem for number fields. One other result in the same Tau Ceti file, the signed product error, is adapted from a version of PNT+, as that file says; the limit is not proved from it): there the limit and a remainder within a constant over log x in the exponent; Tau Ceti's error is stated on the product itself, within a constant over log squared x
 - [`SmallWheelSurvivors`](SmallWheelSurvivors.md) — its e^(-gamma) claim about the numbers escaping the wheels up to log x rests on Mertens' third theorem, which Tau Ceti proves
 
 ## History

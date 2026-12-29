@@ -198,6 +198,7 @@ Published work this node rests on or relates to; each entry says how.
 How this node was found and built, including changes of approach that the final proof does not show.
 
 - 2026-11-03: Counting layer: SurvivorCount, SingularSeries, TwinConstant, Assemble
+- 2026-12-28: hardy_littlewood_constant_pos proved as e to the sum of the logarithms of the factors; the earlier route, bounding the tail of the product below by one half, is in this file up to commit 21b4987
 
 ## Used by
 

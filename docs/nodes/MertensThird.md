@@ -146,7 +146,7 @@ Published work this node rests on or relates to; each entry says how.
 Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
 
 - [`ShareBounds`](ShareBounds.md) — the elementary bound on the same share (at most one over the logarithm), proved here
-- [`MertensTauCeti`](MertensTauCeti.md) — a second, independent source for the same limit (mertens_third_limit; the two are proved equivalent in DefinitionLinks), and an error on the product itself within a constant over log squared x (mertens_third_uniform)
+- [`MertensTauCeti`](MertensTauCeti.md) — the same limit reached by another route (mertens_third_limit, from Tau Ceti's Mertens theorem for number fields; the two statements are proved equivalent in DefinitionLinks), and an error on the product itself within a constant over log squared x (mertens_third_uniform)
 
 ## History
 
@@ -156,6 +156,7 @@ How this node was found and built, including changes of approach that the final 
 - 2026-11-06: MertensThird, CeilingOvershoot: built clean; docs and graph
 - 2026-11-06: MertensThird: outside claim is PNT+ E₃.abs_le word for word; identity proved here
 - 2026-11-06: MertensThird, PrimeNumberTheorem: built clean; docs and graph
+- 2026-12-28: Outside review asked to delete mertens_third as a repeat of MertensTauCeti.mertens_third_limit; both are kept as two routes to one theorem, and the texts say so
 
 ## Used by
 

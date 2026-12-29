@@ -293,7 +293,8 @@ private theorem constant_pos_aux (T : Finset Nat) (hT : is_admissible T)
       fun p => by rw [factor_eq_one_add]
   -- so the product of the factors, all positive, is e to that sum, which is positive.
   rw [hardy_littlewood_constant,
-    ← Real.rexp_tsum_eq_tprod (fun p => singular_series_factor_pos T hT p p.2) hlog]
+    ← Real.rexp_tsum_eq_tprod
+      (fun p : Nat.Primes => singular_series_factor_pos T hT p p.2) hlog]
   exact Real.exp_pos _
 
 /-! ## The conclusions that rest on no other node -/
