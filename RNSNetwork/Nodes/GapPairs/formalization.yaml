@@ -36,7 +36,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/GapPairs.lean
     declaration: RNS.GapPairs.pair_factor_le_correction_holds
-    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-14). Recorded as noncompliant only because no Comparator receipt exists yet."
+    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet."
   designated: lean-proof
 - id: correction_le_totient_ratio_sq
   declaration: RNS.GapPairs.correction_le_totient_ratio_sq
@@ -53,7 +53,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/GapPairs.lean
     declaration: RNS.GapPairs.correction_le_totient_ratio_sq_holds
-    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-14). Recorded as noncompliant only because no Comparator receipt exists yet."
+    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet."
   designated: lean-proof
 - id: gap_pair_bound
   declaration: RNS.GapPairs.gap_pair_bound
@@ -72,7 +72,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/GapPairs.lean
     declaration: RNS.GapPairs.gap_pair_bound_step
-    note: "Complete Lean step checked by `lake build RNSSolutions` (standard axioms only, 2026-11-14). Recorded as noncompliant only because no Comparator receipt exists yet."
+    note: "Complete Lean step checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet."
   designated: lean-proof
 - id: goldbach_pair_bound
   declaration: RNS.GapPairs.goldbach_pair_bound
@@ -91,7 +91,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/GapPairs.lean
     declaration: RNS.GapPairs.goldbach_pair_bound_step
-    note: "Complete Lean step checked by `lake build RNSSolutions` (standard axioms only, 2026-11-14). Recorded as noncompliant only because no Comparator receipt exists yet."
+    note: "Complete Lean step checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet."
   designated: lean-proof
 - id: gap_pair_bound_totient
   declaration: RNS.GapPairs.gap_pair_bound_totient
@@ -111,7 +111,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/GapPairs.lean
     declaration: RNS.GapPairs.gap_pair_bound_totient_step
-    note: "Complete Lean step checked by `lake build RNSSolutions` (standard axioms only, 2026-11-14). Recorded as noncompliant only because no Comparator receipt exists yet."
+    note: "Complete Lean step checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet."
   designated: lean-proof
 - id: goldbach_pair_bound_totient
   declaration: RNS.GapPairs.goldbach_pair_bound_totient
@@ -131,7 +131,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/GapPairs.lean
     declaration: RNS.GapPairs.goldbach_pair_bound_totient_step
-    note: "Complete Lean step checked by `lake build RNSSolutions` (standard axioms only, 2026-11-14). Recorded as noncompliant only because no Comparator receipt exists yet."
+    note: "Complete Lean step checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet."
   designated: lean-proof
 - id: gap_pair_bound_ford
   declaration: RNS.GapPairs.gap_pair_bound_ford
@@ -151,7 +151,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/GapPairs.lean
     declaration: RNS.GapPairs.gap_pair_bound_ford_step
-    note: "Complete Lean step checked by `lake build RNSSolutions` (standard axioms only, 2026-11-15). Recorded as noncompliant only because no Comparator receipt exists yet."
+    note: "Complete Lean step checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet."
   designated: lean-proof
 - id: correction_le_two_totient_ratio
   declaration: RNS.GapPairs.correction_le_two_totient_ratio
@@ -168,7 +168,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/GapPairs.lean
     declaration: RNS.GapPairs.correction_le_two_totient_ratio_holds
-    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-15). Recorded as noncompliant only because no Comparator receipt exists yet."
+    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet."
   designated: lean-proof
 - id: gap_pair_bound_ford_totient
   declaration: RNS.GapPairs.gap_pair_bound_ford_totient
@@ -187,7 +187,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/GapPairs.lean
     declaration: RNS.GapPairs.gap_pair_bound_ford_totient_step
-    note: "Complete Lean step checked by `lake build RNSSolutions` (standard axioms only, 2026-11-15). Recorded as noncompliant only because no Comparator receipt exists yet."
+    note: "Complete Lean step checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet."
   designated: lean-proof
 sources:
 - title: K. Ford, Sieve Methods Lecture Notes, Spring 2023

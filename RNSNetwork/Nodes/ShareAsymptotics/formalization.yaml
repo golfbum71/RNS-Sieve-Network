@@ -50,7 +50,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/ShareAsymptotics.lean
     declaration: RNS.ShareAsymptotics.survivor_share_asymptotic_step
-    note: Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-06); steps
+    note: Lean proof checked by `lake build RNSSolutions` (standard axioms only); steps
       take their imports as named hypotheses. Recorded as noncompliant only because no Comparator
       receipt exists yet.
   designated: lean-proof
@@ -72,7 +72,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/ShareAsymptotics.lean
     declaration: RNS.ShareAsymptotics.twin_share_asymptotic_step
-    note: Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-06); steps
+    note: Lean proof checked by `lake build RNSSolutions` (standard axioms only); steps
       take their imports as named hypotheses. Recorded as noncompliant only because no Comparator
       receipt exists yet.
   designated: lean-proof
@@ -93,7 +93,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/ShareAsymptotics.lean
     declaration: RNS.ShareAsymptotics.odd_twin_product_eq_classical_holds
-    note: Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-06); steps
+    note: Lean proof checked by `lake build RNSSolutions` (standard axioms only); steps
       take their imports as named hypotheses. Recorded as noncompliant only because no Comparator
       receipt exists yet.
   designated: lean-proof
@@ -117,7 +117,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/ShareAsymptotics.lean
     declaration: RNS.ShareAsymptotics.twin_share_asymptotic_classical_step
-    note: Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-06); steps
+    note: Lean proof checked by `lake build RNSSolutions` (standard axioms only); steps
       take their imports as named hypotheses. Recorded as noncompliant only because no Comparator
       receipt exists yet.
   designated: lean-proof
@@ -141,7 +141,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/ShareAsymptotics.lean
     declaration: RNS.ShareAsymptotics.pattern_share_asymptotic_step
-    note: Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-06); steps
+    note: Lean proof checked by `lake build RNSSolutions` (standard axioms only); steps
       take their imports as named hypotheses. Recorded as noncompliant only because no Comparator
       receipt exists yet.
   designated: lean-proof

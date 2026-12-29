@@ -35,7 +35,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/HasseCurve.lean
     declaration: RNS.HasseCurve.three_consecutive_sum_zero_holds
-    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-22). Recorded as noncompliant only because no Comparator receipt exists yet."
+    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet."
   designated: lean-proof
 - id: three_consecutive_point_count
   declaration: RNS.HasseCurve.three_consecutive_point_count
@@ -53,7 +53,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/HasseCurve.lean
     declaration: RNS.HasseCurve.three_consecutive_point_count_step
-    note: "Lean step checked by `lake build RNSSolutions` (standard axioms only, 2026-11-22), from its imports taken as named hypotheses. Recorded as noncompliant only because no Comparator receipt exists yet."
+    note: "Lean step checked by `lake build RNSSolutions` (standard axioms only), from its imports taken as named hypotheses. Recorded as noncompliant only because no Comparator receipt exists yet."
   designated: lean-proof
 - id: jacobsthal_twist
   declaration: RNS.HasseCurve.jacobsthal_twist
@@ -70,7 +70,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/HasseCurve.lean
     declaration: RNS.HasseCurve.jacobsthal_twist_holds
-    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-22). Recorded as noncompliant only because no Comparator receipt exists yet."
+    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet."
   designated: lean-proof
 - id: jacobsthal_second_moment
   declaration: RNS.HasseCurve.jacobsthal_second_moment
@@ -89,7 +89,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/HasseCurve.lean
     declaration: RNS.HasseCurve.jacobsthal_second_moment_step
-    note: "Complete Lean step checked by `lake build RNSSolutions` (standard axioms only, 2026-11-22); the step takes its imports as named hypotheses. Recorded as noncompliant only because no Comparator receipt exists yet. Summing over the twist first turns each pair of positions into a two-offset sum of QuadraticCharSum."
+    note: "Complete Lean step checked by `lake build RNSSolutions` (standard axioms only); the step takes its imports as named hypotheses. Recorded as noncompliant only because no Comparator receipt exists yet. Summing over the twist first turns each pair of positions into a two-offset sum of QuadraticCharSum."
   designated: lean-proof
 - id: hasse_bound
   declaration: RNS.HasseCurve.hasse_bound
@@ -108,7 +108,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/HasseCurve.lean
     declaration: RNS.HasseCurve.hasse_bound_of_moment_step
-    note: "Complete Lean step checked by `lake build RNSSolutions` (standard axioms only, 2026-11-22); the step takes its imports as named hypotheses. Recorded as noncompliant only because no Comparator receipt exists yet. Jacobsthal's argument: the twists by nonzero squares all have the same square as the untwisted sum, and they carry at most twice the second moment."
+    note: "Complete Lean step checked by `lake build RNSSolutions` (standard axioms only); the step takes its imports as named hypotheses. Recorded as noncompliant only because no Comparator receipt exists yet. Jacobsthal's argument: the twists by nonzero squares all have the same square as the untwisted sum, and they carry at most twice the second moment."
   - id: weil-step
     kind: lean-noncompliant
     solution: RNSSolutions/HasseCurve.lean

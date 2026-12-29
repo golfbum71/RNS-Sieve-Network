@@ -47,7 +47,7 @@ conclusions:
         solution: RNSSolutions/PigeonholeWheel.lean
         declaration: RNS.PigeonholeWheel.one_closed_copy_holds
         note: >-
-          Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-10). Recorded as noncompliant only because no Comparator
+          Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator
           receipt exists yet.
     designated: lean-proof
   - id: open_copies
@@ -66,7 +66,7 @@ conclusions:
         solution: RNSSolutions/PigeonholeWheel.lean
         declaration: RNS.PigeonholeWheel.open_copies_holds
         note: >-
-          Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-10). Recorded as noncompliant only because no Comparator
+          Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator
           receipt exists yet.
     designated: lean-proof
   - id: two_survivors_persist
@@ -85,7 +85,7 @@ conclusions:
         solution: RNSSolutions/PigeonholeWheel.lean
         declaration: RNS.PigeonholeWheel.two_survivors_persist_holds
         note: >-
-          Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-10). Recorded as noncompliant only because no Comparator
+          Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator
           receipt exists yet.
     designated: lean-proof
   - id: pigeonhole_primes_unbounded
@@ -102,7 +102,7 @@ conclusions:
         solution: RNSSolutions/PigeonholeWheel.lean
         declaration: RNS.PigeonholeWheel.pigeonhole_primes_unbounded_holds
         note: >-
-          Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-10).
+          Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only).
           Comparator Live receipt (2026-11-09, Lean v4.36.0-rc2, latest Mathlib): the pigeonhole proof
           solves the built-in trusted challenge `InfinitudeOfPrimes` (∀ n, ∃ p > n, IsPrime p), which is
           equivalent to this claim (a strict bound, and the challenge's own `IsPrime` in place of

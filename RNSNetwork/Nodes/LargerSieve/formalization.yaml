@@ -33,7 +33,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/LargerSieve.lean
     declaration: RNS.LargerSieve.larger_sieve_holds
-    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-08). Recorded as noncompliant only because no Comparator receipt exists yet."
+    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet."
   designated: lean-proof
 - id: larger_sieve_few
   declaration: RNS.LargerSieve.larger_sieve_few
@@ -50,7 +50,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/LargerSieve.lean
     declaration: RNS.LargerSieve.larger_sieve_few_holds
-    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-08). Recorded as noncompliant only because no Comparator receipt exists yet."
+    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet."
   designated: lean-proof
 sources:
 - title: A. M. Odlyzko, Sieve Methods, senior thesis, Caltech (1971)

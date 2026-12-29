@@ -72,7 +72,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/BrocardPhases.lean
     declaration: RNS.BrocardPhases.hit_rule_holds
-    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-02). Recorded as noncompliant only because no Comparator receipt exists yet."
+    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet."
   designated: lean-proof
 - id: residue_condition
   declaration: RNS.BrocardPhases.residue_condition
@@ -89,7 +89,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/BrocardPhases.lean
     declaration: RNS.BrocardPhases.residue_condition_holds
-    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-02). Recorded as noncompliant only because no Comparator receipt exists yet."
+    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet."
   designated: lean-proof
 - id: residue_legendre
   declaration: RNS.BrocardPhases.residue_legendre
@@ -106,7 +106,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/BrocardPhases.lean
     declaration: RNS.BrocardPhases.residue_legendre_holds
-    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-02). Recorded as noncompliant only because no Comparator receipt exists yet."
+    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet."
   designated: lean-proof
 - id: two_square_slots
   declaration: RNS.BrocardPhases.two_square_slots
@@ -123,7 +123,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/BrocardPhases.lean
     declaration: RNS.BrocardPhases.two_square_slots_holds
-    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-02). Recorded as noncompliant only because no Comparator receipt exists yet."
+    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet."
   designated: lean-proof
 - id: slot_classes
   declaration: RNS.BrocardPhases.slot_classes
@@ -141,7 +141,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/BrocardPhases.lean
     declaration: RNS.BrocardPhases.slot_classes_step
-    note: "Lean step checked by `lake build RNSSolutions` (standard axioms only, 2026-12-02), from its imports taken as named hypotheses. Recorded as noncompliant only because no Comparator receipt exists yet."
+    note: "Lean step checked by `lake build RNSSolutions` (standard axioms only), from its imports taken as named hypotheses. Recorded as noncompliant only because no Comparator receipt exists yet."
   designated: lean-proof
 - id: slot_mod_24
   declaration: RNS.BrocardPhases.slot_mod_24
@@ -159,7 +159,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/BrocardPhases.lean
     declaration: RNS.BrocardPhases.slot_mod_24_step
-    note: "Lean step checked by `lake build RNSSolutions` (standard axioms only, 2026-12-02), from its imports taken as named hypotheses. Recorded as noncompliant only because no Comparator receipt exists yet."
+    note: "Lean step checked by `lake build RNSSolutions` (standard axioms only), from its imports taken as named hypotheses. Recorded as noncompliant only because no Comparator receipt exists yet."
   designated: lean-proof
 - id: collision_floor
   declaration: RNS.BrocardPhases.collision_floor
@@ -176,7 +176,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/BrocardPhases.lean
     declaration: RNS.BrocardPhases.collision_floor_holds
-    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-02). Recorded as noncompliant only because no Comparator receipt exists yet."
+    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet."
   designated: lean-proof
 - id: step_c_identity
   declaration: RNS.BrocardPhases.step_c_identity
@@ -194,7 +194,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/BrocardPhases.lean
     declaration: RNS.BrocardPhases.step_c_identity_step
-    note: "Lean step checked by `lake build RNSSolutions` (standard axioms only, 2026-12-02), from its imports taken as named hypotheses. Recorded as noncompliant only because no Comparator receipt exists yet."
+    note: "Lean step checked by `lake build RNSSolutions` (standard axioms only), from its imports taken as named hypotheses. Recorded as noncompliant only because no Comparator receipt exists yet."
   designated: lean-proof
 - id: brocard_at_iff
   declaration: RNS.BrocardPhases.brocard_at_iff
@@ -212,7 +212,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/BrocardPhases.lean
     declaration: RNS.BrocardPhases.brocard_at_iff_step
-    note: "Lean step checked by `lake build RNSSolutions` (standard axioms only, 2026-12-02), from its imports taken as named hypotheses. Recorded as noncompliant only because no Comparator receipt exists yet."
+    note: "Lean step checked by `lake build RNSSolutions` (standard axioms only), from its imports taken as named hypotheses. Recorded as noncompliant only because no Comparator receipt exists yet."
   designated: lean-proof
 - id: large_gap_windows
   declaration: RNS.BrocardPhases.large_gap_windows
@@ -231,7 +231,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/BrocardPhases.lean
     declaration: RNS.BrocardPhases.large_gap_windows_step
-    note: "Lean step, from its imports taken as named hypotheses, checked by `lake build RNSSolutions` (standard axioms only, 2026-12-02). Conditional: both inputs (the cited bound and the outside proof of the Riemann hypothesis) stay named hypotheses. Recorded as noncompliant only because no Comparator receipt exists yet."
+    note: "Lean step, from its imports taken as named hypotheses, checked by `lake build RNSSolutions` (standard axioms only). Conditional: both inputs (the cited bound and the outside proof of the Riemann hypothesis) stay named hypotheses. Recorded as noncompliant only because no Comparator receipt exists yet."
   designated: lean-proof
 - id: column_slot_count
   declaration: RNS.BrocardPhases.column_slot_count
@@ -249,7 +249,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/BrocardPhases.lean
     declaration: RNS.BrocardPhases.column_slot_count_step
-    note: "Lean step checked by `lake build RNSSolutions` (standard axioms only, 2026-12-02), from its imports taken as named hypotheses. Recorded as noncompliant only because no Comparator receipt exists yet."
+    note: "Lean step checked by `lake build RNSSolutions` (standard axioms only), from its imports taken as named hypotheses. Recorded as noncompliant only because no Comparator receipt exists yet."
   designated: lean-proof
 - id: empty_set_hits
   declaration: RNS.BrocardPhases.empty_set_hits
@@ -266,7 +266,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/BrocardPhases.lean
     declaration: RNS.BrocardPhases.empty_set_hits_holds
-    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-02). Recorded as noncompliant only because no Comparator receipt exists yet."
+    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet."
   designated: lean-proof
 - id: window_two_columns
   declaration: RNS.BrocardPhases.window_two_columns
@@ -281,7 +281,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/BrocardPhases.lean
     declaration: RNS.BrocardPhases.window_two_columns_holds
-    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-02). Recorded as noncompliant only because no Comparator receipt exists yet."
+    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet."
   designated: lean-proof
 - id: column_step_c
   declaration: RNS.BrocardPhases.column_step_c
@@ -299,7 +299,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/BrocardPhases.lean
     declaration: RNS.BrocardPhases.column_step_c_step
-    note: "Lean step checked by `lake build RNSSolutions` (standard axioms only, 2026-12-02), from its imports taken as named hypotheses. Recorded as noncompliant only because no Comparator receipt exists yet."
+    note: "Lean step checked by `lake build RNSSolutions` (standard axioms only), from its imports taken as named hypotheses. Recorded as noncompliant only because no Comparator receipt exists yet."
   designated: lean-proof
 - id: brocard_at_iff_columns
   declaration: RNS.BrocardPhases.brocard_at_iff_columns
@@ -317,7 +317,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/BrocardPhases.lean
     declaration: RNS.BrocardPhases.brocard_at_iff_columns_step
-    note: "Lean step checked by `lake build RNSSolutions` (standard axioms only, 2026-12-02), from its imports taken as named hypotheses. Recorded as noncompliant only because no Comparator receipt exists yet."
+    note: "Lean step checked by `lake build RNSSolutions` (standard axioms only), from its imports taken as named hypotheses. Recorded as noncompliant only because no Comparator receipt exists yet."
   designated: lean-proof
 sources:
 - title: "Brocard's conjecture (Wikipedia)"

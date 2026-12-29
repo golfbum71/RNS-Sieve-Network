@@ -54,7 +54,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/PileUpLock.lean
     declaration: RNS.PileUpLock.pack_together_iff_holds
-    note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-28).
+    note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only).
       Recorded as noncompliant only because no Comparator receipt exists yet.
   designated: lean-proof
 - id: locked_never_separated
@@ -73,7 +73,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/PileUpLock.lean
     declaration: RNS.PileUpLock.locked_never_separated_holds
-    note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-28).
+    note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only).
       Recorded as noncompliant only because no Comparator receipt exists yet.
   designated: lean-proof
 - id: pile_up_frees_iff
@@ -92,7 +92,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/PileUpLock.lean
     declaration: RNS.PileUpLock.pile_up_frees_iff_holds
-    note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-28).
+    note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only).
       Recorded as noncompliant only because no Comparator receipt exists yet.
   designated: lean-proof
 sources:

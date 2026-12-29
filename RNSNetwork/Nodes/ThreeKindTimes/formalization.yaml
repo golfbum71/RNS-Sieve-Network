@@ -52,7 +52,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/ThreeKindTimes.lean
     declaration: RNS.ThreeKindTimes.team_together_iff_reference_holds
-    note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-28).
+    note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only).
       Recorded as noncompliant only because no Comparator receipt exists yet.
   designated: lean-proof
 - id: common_factor_reduction
@@ -70,7 +70,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/ThreeKindTimes.lean
     declaration: RNS.ThreeKindTimes.common_factor_reduction_step
-    note: Lean step checked by `lake build RNSSolutions` (standard axioms only, 2026-12-28), from its
+    note: Lean step checked by `lake build RNSSolutions` (standard axioms only), from its
       imports taken as named hypotheses. Recorded as noncompliant only because no Comparator receipt exists
       yet.
   designated: lean-proof
@@ -91,7 +91,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/ThreeKindTimes.lean
     declaration: RNS.ThreeKindTimes.three_kinds_cover_step_holds_from
-    note: Lean step checked by `lake build RNSSolutions` (standard axioms only, 2026-12-28), from its
+    note: Lean step checked by `lake build RNSSolutions` (standard axioms only), from its
       imports taken as named hypotheses. Recorded as noncompliant only because no Comparator receipt exists
       yet.
   designated: lean-proof
@@ -112,7 +112,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/ThreeKindTimes.lean
     declaration: RNS.ThreeKindTimes.prime_times_step_holds_from
-    note: Lean step checked by `lake build RNSSolutions` (standard axioms only, 2026-12-28), from its
+    note: Lean step checked by `lake build RNSSolutions` (standard axioms only), from its
       imports taken as named hypotheses. Recorded as noncompliant only because no Comparator receipt exists
       yet.
   designated: lean-proof

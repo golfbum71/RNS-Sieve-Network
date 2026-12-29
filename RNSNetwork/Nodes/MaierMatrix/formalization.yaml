@@ -34,7 +34,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/MaierMatrix.lean
     declaration: RNS.MaierMatrix.maier_column_identity_holds
-    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-09). Recorded as noncompliant only because no Comparator receipt exists yet."
+    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet."
   designated: lean-proof
 - id: maier_row_count
   declaration: RNS.MaierMatrix.maier_row_count
@@ -51,7 +51,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/MaierMatrix.lean
     declaration: RNS.MaierMatrix.maier_row_count_holds
-    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-09). Recorded as noncompliant only because no Comparator receipt exists yet."
+    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet."
   designated: lean-proof
 - id: maier_irregularity
   declaration: RNS.MaierMatrix.maier_irregularity

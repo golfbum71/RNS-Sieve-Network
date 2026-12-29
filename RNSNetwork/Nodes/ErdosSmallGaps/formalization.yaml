@@ -45,7 +45,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/ErdosSmallGaps.lean
     declaration: RNS.ErdosSmallGaps.erdos_small_gaps_step
-    note: Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-26). The step takes its imports as
+    note: Lean proof checked by `lake build RNSSolutions` (standard axioms only). The step takes its imports as
       named hypotheses; in RNSSolutions/Assemble.lean every arrow inside the network is joined
       (`erdos_small_gaps_of_pnt`), leaving only the outside claim PrimeNumberTheorem.pnt_equivalent.
       Recorded as noncompliant only because no Comparator receipt exists yet.
