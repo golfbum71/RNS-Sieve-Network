@@ -10,7 +10,7 @@ import Mathlib.RingTheory.Coprime.Basic
 # TightFromBlockedRun — a run of blocked numbers makes a tight lonely runner
 
 Take the consecutive speeds 1 up to one less than the number of runners. They
-are tight: some time gives every runner exactly one part (one over the number
+are tight: some time gives every runner at least one part (one over the number
 of runners) of a lap of room, and no time gives more (Dirichlet's pigeonhole,
 `consecutive_covered`). Now speed up one of them, the runner of speed `r`, to
 `m` times its speed. If every number from (number of runners − r) up to
@@ -18,8 +18,8 @@ m × (number of runners − r) − 1 shares a factor with `r` (a run of position
 blocked by the wheels of `r`, `blocked_run`), the new set is still tight. The
 proof replaces one runner at a time
 (`one_step_replacement`, Goddyn and Wong's Lemma 3.2): at a time when only the
-sped-up runner could have been close, either a smaller wheel of `r` takes its
-place, or an unchanged runner whose speed is the inverse remainder for `r`
+sped-up runner could have been close, either the speed `r / p`, for a prime
+wheel `p` of `r`, takes its place, or an unchanged runner whose speed is the inverse remainder for `r`
 does, and the run of blocked numbers is exactly what keeps such a runner
 unchanged. A blocked run is shorter than the speed that blocks it
 (`blocked_run_short`), which keeps the sped-up runner off the fence post at the

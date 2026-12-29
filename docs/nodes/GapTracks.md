@@ -207,7 +207,7 @@ Published work this node rests on or relates to; each entry says how.
 How this node was found and built, including changes of approach that the final proof does not show.
 
 - 2026-11-04: First batch of 20 nodes split out of twin_cousin_sexy_tracks.lean and prime_gap_track_constraint.lean; claims, proofs and Assemble lines written together (commit: All 20 nodes, Assemble, regenerated graph)
-- 2026-12-29: Outside review: unused conditions dropped (primality of the start in the forbidden-gap claims; primality altogether in the same-column claim, renamed mod_six_eq_of_six_dvd_sub, which now needs no Wheel6). sexy_prime_same_track is the case q = p + 6 of that claim, so it became the corollary add_six_mod_six in the proof file
+- 2026-12-29: Outside review: unused conditions dropped (primality of the start in the forbidden-gap claims; primality altogether in the same-column claim, renamed mod_six_eq_of_six_dvd_sub, which now needs no Wheel6). sexy_prime_same_track (adding 6 keeps the column) is the case q = p + 6 of that claim and is Mathlib's Nat.add_mod_right, so it was dropped
 
 ## Files
 
