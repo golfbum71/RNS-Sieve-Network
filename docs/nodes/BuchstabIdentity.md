@@ -343,7 +343,7 @@ How this node was found and built, including changes of approach that the final 
 
 - [`UniformSubdivision`](UniformSubdivision.md)
 - [`LehmerSplit`](LehmerSplit.md)
-- [`LargestGap`](LargestGap.md)
+- [`DiscrepancyBound`](DiscrepancyBound.md)
 - [`Sawtooth`](Sawtooth.md)
 - [`PetiteSieve`](PetiteSieve.md)
 

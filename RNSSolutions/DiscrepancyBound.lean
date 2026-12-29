@@ -4,12 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Geoffrey Fischer
 -/
 import Mathlib
-import RNSNetwork.Nodes.LargestGap.Conclusions
+import RNSNetwork.Nodes.DiscrepancyBound.Conclusions
 import RNSNetwork.Nodes.UniformSubdivision.Conclusions
 import RNSNetwork.Nodes.BuchstabIdentity.Conclusions
 
 /-!
-# Proofs for LargestGap
+# Proofs for DiscrepancyBound
 
 Imports claims only, never other nodes' proofs. `discrepancy_bound_insert` is a
 step taking two claims as named hypotheses: UniformSubdivision's
@@ -31,7 +31,7 @@ Lower side, just before `n + 1`: the same with the last survivor at or below
 one half).
 -/
 
-namespace RNS.LargestGap
+namespace RNS.DiscrepancyBound
 
 open RNS
 
@@ -451,6 +451,6 @@ theorem discrepancy_bound_insert_step
     lower_side W p D hp hW hD hM n (n / p) (n % p) rfl (Nat.div_add_mod n p)
       (Nat.mod_lt n hp.pos)⟩
 
-end RNS.LargestGap
+end RNS.DiscrepancyBound
 
-#print axioms RNS.LargestGap.discrepancy_bound_insert_step
+#print axioms RNS.DiscrepancyBound.discrepancy_bound_insert_step

@@ -375,10 +375,10 @@ Hardy–Littlewood term's 387,236 (ratio 1.132).
 - Open inputs: `birdsey_schay_heuristic`
 - Status: Built clean (standard axioms only); conditional on the heuristic for the last three claims (the third added 2026-12-23)
 
-### 33. `LargestGap` — the largest discrepancy from the proportional share
+### 33. `DiscrepancyBound` — how far the survivor count strays from its share
 Adding one wheel at most doubles the largest discrepancy between the survivor count and its proportional share, minus one over the new prime (Codecà and Nair 1998, Theorem 1(i)). The discrepancy bound is stated at the whole numbers: at most the bound at the top of each jump, at least minus the bound just before the next whole number, which is the same as a bound at every real point. Proof: by Meissel's identity the new discrepancy is the old discrepancy at the point minus the old discrepancy at the point divided by the new prime; comparing with the first survivor above (or the last one below) the point divided by the new prime gives two bounds, and one of them always reaches twice the bound minus one over the new prime. Checked numerically beforehand on 156 cases (wheels from 2 to 13, cycles up to 100,000). As proved, differs from the plan: the bound is proved in this discrete form directly, with no supremum over real fractions. Still planned: the exact mean-square formula.
 - Sources: [P. Codecà and M. Nair, Extremal values of Delta(x,N), Canad. Math. Bull. 41 (1998), 335-347](https://doi.org/10.4153/CMB-1998-046-3) — Theorem 1(i); Theorem 3(i) for the mean square
-- Lean: `discrepancy_bound_insert` (step, assembled) (with `share`, `discrepancy_bound`) (`RNSSolutions/LargestGap.lean`); still planned: `mean_square_gap`
+- Lean: `discrepancy_bound_insert` (step, assembled) (with `share`, `discrepancy_bound`) (`RNSSolutions/DiscrepancyBound.lean`); still planned: `mean_square_gap`
 - Rests on: `UniformSubdivision` (`frozen_wheels_repeat`), `BuchstabIdentity` (`legendre_phi_recurrence`); planned also `Sawtooth`
 - Scope: mean_square_gap: Tier 3: its proof integrates the squared discrepancy over the cycle (Theorem 4(v), via Franel's formula) and needs real integration.
 - Status: Partly built. `discrepancy_bound_insert` built on GitHub, standard axioms only. `mean_square_gap` planned.
@@ -956,8 +956,9 @@ Check here before searching again. Links pinned to a commit were current on
 - Germain, *The distribution of totatives*, Canad. Math. Bull. 48 (2005) —
   exact criterion via odd characters. For: GermainCriterion.
 - Codecà and Nair, *Extremal values of Δ(x, N)*, Canad. Math. Bull. 41
-  (1998) — largest gap from the proportional share; cites Vijayaraghavan
-  (1951), Erdős (1958, 1960), Suryanarayana. For: LargestGap and the
+  (1998) — the largest discrepancy from the proportional share; cites
+  Vijayaraghavan (1951), Erdős (1958, 1960), Suryanarayana. For:
+  DiscrepancyBound and the
   column-imbalance question. Its primorial conjecture must be read from
   the original.
 - Grob and Schmitt, arXiv:1905.03117 (2019); Grob, arXiv:2107.06950 (2021)
@@ -1006,7 +1007,7 @@ Check here before searching again. Links pinned to a commit were current on
   1998, Thm 1(i), read from the paper): for a squarefree cycle length above
   1 and a new prime not dividing it, the largest gap between the survivor
   count and its proportional share, after adding the prime, is at most twice
-  the old one minus one over the new prime. Done (node `LargestGap`,
+  the old one minus one over the new prime. Done (node `DiscrepancyBound`,
   2026-12-08), in the discrete form described in the node, with no supremum
   over real fractions and neither the squarefree nor the above-1 hypothesis.
   The original plan was three sessions: (1) the largest gap as a maximum
@@ -1554,10 +1555,10 @@ Equivalent forms: Wills' Diophantine approximation (with Kronecker's reduction f
 - Status: Planned (cited)
 
 ### 126. `JacobsthalTightness` — tight lonely runners wait on Jacobsthal's problem (cited)
-Tight speed sets (best loneliness exactly one over the number of runners) can be built by speeding up consecutive runners when every number in a stretch shares a factor with a given number: Jacobsthal's problem, the longest run of blocked positions in one wheel cycle. Erdős' long blocked runs give tight sets; Pomerance showed a range of speeds gives no tight set; the survey says closing the gap, and Tao's question about speeds up to twice the field size, need better Jacobsthal bounds. Links the Lonely Runner family to `BlockingRuns`, `LargestGap`, `KanoldBound` and `JacobsthalQuadratic`.
+Tight speed sets (best loneliness exactly one over the number of runners) can be built by speeding up consecutive runners when every number in a stretch shares a factor with a given number: Jacobsthal's problem, the longest run of blocked positions in one wheel cycle. Erdős' long blocked runs give tight sets; Pomerance showed a range of speeds gives no tight set; the survey says closing the gap, and Tao's question about speeds up to twice the field size, need better Jacobsthal bounds. Links the Lonely Runner family to `BlockingRuns`, `KanoldBound` and `JacobsthalQuadratic`.
 - Sources: [Perarnau and Serra, survey, Sections 4 and 8.2, arXiv 2409.20160](https://arxiv.org/abs/2409.20160); [Goddyn and Wong 2006](https://www.sfu.ca/~goddyn/Papers/063tight_lonely_runner.tex.txt); [arXiv 2608.13599](https://arxiv.org/abs/2608.13599)
 - Lean (planned): `pomerance_not_tight`, `bohman_peng_small_speeds`; the one- and several-runner constructions are proved in `TightFromBlockedRun` (127)
-- Rests on: nothing (related: `BlockingRuns`, `LargestGap`, `KanoldBound`, `JacobsthalQuadratic`, `FieldSizeTimes`)
+- Rests on: nothing (related: `BlockingRuns`, `KanoldBound`, `JacobsthalQuadratic`, `FieldSizeTimes`)
 - Status: Planned (cited); the tight-set constructions are proved in `TightFromBlockedRun`
 
 ### 127. `TightFromBlockedRun` — a run of blocked numbers makes a tight lonely runner

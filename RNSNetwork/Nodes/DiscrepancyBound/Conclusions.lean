@@ -7,7 +7,7 @@ import RNSNetwork.Vocabulary
 import Mathlib.Data.Rat.Defs
 
 /-!
-# LargestGap — the largest discrepancy from the proportional share
+# DiscrepancyBound — how far the survivor count strays from its share
 
 For prime wheels `W`, the survivors up to a point and their proportional share
 (the point times the share of survivors in one cycle) drift apart and back.
@@ -28,10 +28,10 @@ discrepancy at the point divided by `p`. Going the other way from the point (to 
 point divided by `p`, or the last one below it) gives two bounds, and one of
 them always reaches `2 * D - 1 / p`.
 
-Proof: `RNSSolutions/LargestGap.lean`. Metadata: `formalization.yaml`.
+Proof: `RNSSolutions/DiscrepancyBound.lean`. Metadata: `formalization.yaml`.
 -/
 
-namespace RNS.LargestGap
+namespace RNS.DiscrepancyBound
 
 open RNS
 
@@ -60,4 +60,4 @@ def discrepancy_bound_insert : Prop :=
   ∀ (W : Finset Nat) (p : Nat) (D : ℚ), p.Prime → (∀ q ∈ W, q.Prime) → p ∉ W →
     discrepancy_bound W D → discrepancy_bound (insert p W) (2 * D - 1 / (p : ℚ))
 
-end RNS.LargestGap
+end RNS.DiscrepancyBound
