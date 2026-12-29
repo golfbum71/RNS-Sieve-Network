@@ -9,13 +9,15 @@ import RNSNetwork.Vocabulary
 # LehmerExcess — the closed form when every wheel is one short
 
 Suppose there is at least one wheel and every wheel leaves remainder one less
-than the number of equal intervals (for six intervals: every wheel on the 6n-1 side). Then at the end
-of each interval the survivor count's excess over its proportional share is
-known exactly: minus (minus one, to the number of wheels) times two to the
-number of wheels, times the count of intervals over the number of intervals
-minus one half. Stated multiplied through by twice the number of intervals,
-so everything stays a whole number. The excess is zero only at the midpoint: its
-size at the first interval's end is two to the number of wheels, times one
+than the number of equal intervals (for six intervals: every wheel on the 6n-1
+side). Then at the end of each interval except the last (the a-th, for
+0 < a < k) the survivor count's excess over its proportional share is known
+exactly: minus (minus one, to the number of wheels) times two to the number of
+wheels, times the count of intervals over the number of intervals minus one
+half. Stated multiplied through by twice the number of intervals, so everything
+stays a whole number. Among those interval ends the excess is zero only at the
+midpoint (at the last end, a full cycle, it is zero too, outside the formula);
+its size at the first interval's end is two to the number of wheels, times one
 half minus one over the number of intervals.
 
 Proof: `RNSSolutions/LehmerExcess.lean`, which assumes `Sawtooth`'s
