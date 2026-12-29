@@ -242,6 +242,7 @@ How this node was found and built, including changes of approach that the final 
 - 2026-11-15: PatternUpperBound: cast the wheel product from the naturals, fix from the first build
 - 2026-11-15: PatternUpperBound: empty case, explicit sum in the fiber bound, renamed power bound, real product lemma, more heartbeats for the count, fixes from the second build
 - 2026-11-15: PatternUpperBound, GermainReciprocals, GapPairs (Ford's first-power form): built clean (standard axioms); node list and graph
+- 2026-12-29: Outside review: the periodic-count lemmas moved to the shared PeriodicCount module (same proofs, shared with BrunTwinCount)
 
 ## Used by
 

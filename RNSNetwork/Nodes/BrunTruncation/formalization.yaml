@@ -9,8 +9,8 @@ node:
   kind: paper
   status: active
   improves: BrunPureSieve stops inclusion-exclusion early for counts; this node does the same for the
-    product of one minus each wheel's share, with the size of the error, stage 3 of Brun's theorem.
-  title: stopping inclusion-exclusion early for a product of shares (Brun stage 3)
+    product of one minus each wheel's share, with the size of the error, used in BrunTwinBound.
+  title: stopping inclusion-exclusion early for a product of shares
   description: With shares between zero and one, inclusion-exclusion for the product of one minus each
     share, stopped after the sets of at most some number of wheels, overestimates at an even stopping
     point and underestimates at an odd one, by at most the sum over sets of one more wheel of the
@@ -72,3 +72,5 @@ history:
     note: "BrunTruncation: stopping early for a product of shares, Brun stage 3 (draft)"
   - date: "2026-11-06"
     note: "BrunTruncation built clean (Brun stage 3); docs and graph"
+  - date: "2026-12-29"
+    note: "Outside review: Brun stage numbers dropped from the text; the empty-set facts come from Mathlib's Finset.powersetCard_zero; esymm_k noted as equal to Mathlib's Multiset.esymm, kept for its one-wheel recurrence; pow_add_ge renamed pow_succ_add_mul_pow_le_add_pow"

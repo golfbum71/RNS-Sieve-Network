@@ -47,20 +47,23 @@ theorem twin_g_prod (D : Finset ℕ) :
   have e1 : ∏ x ∈ D, (((if x = 2 then 1 else 2 : ℕ)) : ℝ)
       = ∏ x ∈ D, (if x = 2 then (1 : ℝ) else 2) :=
     Finset.prod_congr rfl (fun p _ => by split_ifs <;> simp)
+  -- What is left differs only by `id` on the wheels.
   rw [e1]
-  all_goals rfl
+  simp only [id_eq]
 
-/-- **Routine.** Each twin share is between 0 and 1 (it is 1/2 at the wheel 2 and 2/p elsewhere). -/
-theorem twin_g_mem (p : ℕ) (hp : p.Prime) : 0 ≤ twin_g p ∧ twin_g p ≤ 1 := by
+/-- **Routine.** Each twin share is not negative (it is 1/2 at the wheel 2 and 2/p elsewhere). -/
+theorem twin_g_nonneg (p : ℕ) : 0 ≤ twin_g p := by
+  unfold twin_g
+  split_ifs <;> positivity
+
+/-- **Routine.** Each twin share of a prime wheel is at most 1: 1 ≤ 2 at p = 2, and 2 ≤ p
+otherwise. -/
+theorem twin_g_le_one (p : ℕ) (hp : p.Prime) : twin_g p ≤ 1 := by
   -- p is at least 2.
   have h2 : (2 : ℝ) ≤ (p : ℝ) := by exact_mod_cast hp.two_le
   unfold twin_g
-  -- Not negative.
-  constructor
-  · split_ifs <;> positivity
-  -- At most 1: 1 ≤ 2 at p = 2, and 2 ≤ p otherwise.
-  · rw [div_le_one (show (0 : ℝ) < (p : ℝ) by linarith)]
-    split_ifs <;> linarith
+  rw [div_le_one (show (0 : ℝ) < (p : ℝ) by linarith)]
+  split_ifs <;> linarith
 
 /-- The claim `twin_sifted_bound`, from Brun's Bonferroni bound for twins, the twin multiples count
 and the truncation error. -/
@@ -69,7 +72,7 @@ theorem twin_sifted_bound_step (hbon : twin_bonferroni_upper) (hcount : twin_mul
   -- Take the wheels, N and an even cut-off t.
   intro W N t hW ht
   -- Every twin share is between 0 and 1.
-  have hg : ∀ p ∈ W, 0 ≤ twin_g p ∧ twin_g p ≤ 1 := fun p hp => twin_g_mem p (hW p hp)
+  have hg : ∀ p ∈ W, 0 ≤ twin_g p ∧ twin_g p ≤ 1 := fun p hp => ⟨twin_g_nonneg p, twin_g_le_one p (hW p hp)⟩
   -- Bonferroni: stopping at an even number of wheels overcounts, so the survivors are at most the
   -- truncated count.
   have h1 := hbon W N t hW ht

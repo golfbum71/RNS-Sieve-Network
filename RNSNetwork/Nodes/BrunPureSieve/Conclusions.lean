@@ -87,7 +87,8 @@ def bonferroni_odd_fn : Prop :=
 exclusion at an even size gives an upper bound on the twin survivors (the first stage of Brun's
 upper bound).
 
-**Brun's upper bound for the twin pattern.** The positions `n` from 1 to `N`
+**The even-depth truncation inequality for the twin pattern** (the first step towards Brun's
+upper bound). The positions `n` from 1 to `N`
 at which no wheel divides `n (n + 2)` are at most inclusion–exclusion stopped
 at an even number of wheels. -/
 def twin_bonferroni_upper : Prop :=

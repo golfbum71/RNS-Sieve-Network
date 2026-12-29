@@ -8,12 +8,13 @@ import Mathlib.Data.Nat.Prime.Basic
 import Mathlib.Basic.Real.Basic
 
 /-!
-# BrunTwinCount — counting the twin multiples of a set of wheels exactly
+# BrunTwinCount — counting the twin multiples of a set of wheels, up to an error of `twin_rho`
 
-Brun's sieve, stage 2. `BrunPureSieve` bounds the twin survivors by
+`BrunPureSieve` bounds the twin survivors by
 inclusion–exclusion over sets of wheels; each term counts the positions `m`
 from 1 to `N` where the product of a set of wheels divides `m` times `m + 2`.
-This node counts those positions.
+This node counts those positions, to within the number of twin roots; the
+count is used in `BrunTwinBound`.
 
 Take a set of distinct prime wheels and their product. In one full cycle of
 the product, the positions where the product divides `m` times `m + 2` number

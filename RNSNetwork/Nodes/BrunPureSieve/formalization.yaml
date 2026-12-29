@@ -152,3 +152,5 @@ history:
     note: "BrunPureSieve: drop redundant case split"
   - date: "2026-11-06"
     note: "BrunPureSieve stage 1 built clean; docs and graph"
+  - date: "2026-12-29"
+    note: "Outside review: the plain Bonferroni bounds and the exact count are now the function version with g = id (one sum-swap argument instead of two), using the shared SurvivorFacts.prod_dvd_iff; twin_bonferroni_upper described as the first step towards Brun's bound"
