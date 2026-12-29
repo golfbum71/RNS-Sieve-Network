@@ -51,8 +51,9 @@ private theorem geom_factor_le (q N : Nat) (hq : 2 ≤ q) :
   -- q × (q − 1) × q^N = q^(N+1) × (q − 1).
   have e : (q : Real) * (((q : Real) - 1) * (q : Real) ^ N) = (q : Real) ^ (N + 1) * ((q : Real) - 1) := by
     ring
-  -- Then (q^(N+1) − 1) × q ≤ q^(N+1) × q follows.
-  nlinarith
+  -- Then (q^(N+1) − 1) × (q − 1) ≤ q^(N+1) × (q − 1).
+  rw [e]
+  exact mul_le_mul_of_nonneg_right (by linarith) hpos.le
 
 /-- **Key.**
 

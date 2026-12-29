@@ -34,11 +34,9 @@ theorem prime_number_theorem_step (h : pnt_equivalent) : prime_number_theorem :=
   -- The claim's expression equals that ratio from 1 on, so it has the same limit.
   refine ht.congr' ?_
   filter_upwards [Filter.eventually_gt_atTop (1 : ℝ)] with x hx
-  -- The ratio is the prime count divided by (x over log x) ...
-  show (Nat.primeCounting ⌊x⌋₊ : ℝ) / (x / Real.log x) =
-    (Nat.primeCounting ⌊x⌋₊ : ℝ) * Real.log x / x
-  -- ... which is the prime count times log x over x.
-  rw [div_div_eq_mul_div]
+  -- The ratio is the prime count divided by (x over log x), which is the prime count times log x
+  -- over x.
+  simp only [Pi.div_apply, div_div_eq_mul_div]
 
 end RNS.PrimeNumberTheorem
 
