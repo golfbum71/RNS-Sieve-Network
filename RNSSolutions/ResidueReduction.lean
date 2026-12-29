@@ -32,6 +32,51 @@ theorem far_emod_holds : far_emod := by
   unfold far
   rw [Int.emod_emod]
 
+/-- **Step** (the TeamShift reduction). Take a never-lonely set `S` of `k` speeds, `k` at least 3,
+with no zero speed and no common factor, and assume the conjecture for one runner fewer. Leaving out
+one speed `u`, the remainders of the other speeds for any modulus `M` share no factor with `M`. A
+common factor `q` would divide those speeds; if it divided `u` too it would divide all of them, so
+it is 1; otherwise `TeamShift` would make `S` lonely. -/
+private theorem gcd_erase_emod_eq_one (hTS : RNS.TeamShift.team_shift) {k : ℕ} (hk : 3 ≤ k)
+    (hLR : lonely_runner_upto (k - 1)) {S : Finset ℤ} (hcard : S.card = k) (h0 : 0 ∉ S)
+    (hgcd : S.gcd id = 1) (hS : ¬ has_lonely_time S) (M : ℤ) {u : ℤ} (hu : u ∈ S) :
+    Int.gcd ((S.erase u).val.map (· % M)).gcd M = 1 := by
+  -- Let q be the common factor of the other remainders with M.
+  set q : ℤ := (Int.gcd ((S.erase u).val.map (· % M)).gcd M : ℤ) with hq
+  have hqA : q ∣ ((S.erase u).val.map (· % M)).gcd := Int.gcd_dvd_left _ _
+  have hqM : q ∣ M := Int.gcd_dvd_right _ _
+  -- q divides every other speed (a remainder plus a multiple of M).
+  have hqT : ∀ v ∈ S.erase u, q ∣ v := by
+    intro v hv
+    have hmem : v % M ∈ (S.erase u).val.map (· % M) :=
+      Multiset.mem_map_of_mem (· % M) (Finset.mem_val.mpr hv)
+    exact (EuclideanDomain.dvd_mod_iff hqM).1 (dvd_trans hqA (Multiset.gcd_dvd hmem))
+  -- Two cases on whether q also divides u.
+  by_cases hqu : q ∣ u
+  -- If it does, q divides every speed, so q divides their gcd 1, and q = 1.
+  · have hall : ∀ v ∈ S, q ∣ id v := by
+      intro v hv
+      by_cases hvu : v = u
+      · rw [hvu]; exact hqu
+      · exact hqT v (Finset.mem_erase.mpr ⟨hvu, hv⟩)
+    have h1 : q ∣ 1 := by
+      rw [← hgcd]
+      exact Finset.dvd_gcd hall
+    have hq1 : q = 1 := Int.eq_one_of_dvd_one (by rw [hq]; positivity) h1
+    rw [hq] at hq1
+    exact_mod_cast hq1
+  -- If not, the k − 1 other speeds have a lonely time (the conjecture for one runner fewer),
+  · exfalso
+    apply hS
+    have hTcard : (S.erase u).card = k - 1 := by
+      rw [Finset.card_erase_of_mem hu, hcard]
+    have hT0 : 0 ∉ S.erase u := fun h => h0 (Finset.mem_of_mem_erase h)
+    have hTlonely : has_lonely_time (S.erase u) := hLR (S.erase u) hT0 (by omega)
+    -- and TeamShift adds u back while keeping a lonely time (q divides the others but not u).
+    -- That contradicts S never being lonely.
+    have := hTS (S.erase u) u q (by omega) hqT hqu hTlonely
+    rwa [Finset.insert_erase hu] at this
+
 /-- The claim `residue_check_forces_divisor`, from TeamShift and ModulusLift. Roadmap: suppose no speed is divisible
 by p; reduce every speed modulo M = (k + 1)p; the remainders pass the two conditions of the
 residue check; the check gives a time at which every remainder is far, and so every speed is
@@ -66,51 +111,11 @@ theorem residue_check_forces_divisor_step (hTS : RNS.TeamShift.team_shift)
     exact hnd v (Finset.mem_val.mp hv) ((EuclideanDomain.dvd_mod_iff hpM).1 hpr)
   -- leaving out one speed, the rest share no factor with the modulus
   have hRgcd : ∀ r ∈ R, Int.gcd (R.erase r).gcd (Mn : ℤ) = 1 := by
-    -- Fix the speed u left out.
     intro r hr
     obtain ⟨u, hu', rfl⟩ := Multiset.mem_map.mp hr
-    have hu : u ∈ S := Finset.mem_val.mp hu'
     -- The other remainders are the remainders of S without u.
-    have herase : R.erase (f u) = (S.erase u).val.map f := by
-      rw [hR, Finset.erase_val, Multiset.map_erase_of_mem f S.val hu']
-    -- Let q be the common factor of those remainders with M.
-    set q : ℤ := (Int.gcd (R.erase (f u)).gcd (Mn : ℤ) : ℤ) with hq
-    have hqA : q ∣ (R.erase (f u)).gcd := Int.gcd_dvd_left _ _
-    have hqM : q ∣ (Mn : ℤ) := Int.gcd_dvd_right _ _
-    -- q divides every other speed (a remainder plus a multiple of M).
-    have hqT : ∀ v ∈ S.erase u, q ∣ v := by
-      intro v hv
-      have hmem : f v ∈ R.erase (f u) := by
-        rw [herase]
-        exact Multiset.mem_map_of_mem f (Finset.mem_val.mpr hv)
-      have hqv := dvd_trans hqA (Multiset.gcd_dvd hmem)
-      simp only [hf] at hqv
-      exact (EuclideanDomain.dvd_mod_iff hqM).1 hqv
-    -- Two cases on whether q also divides u.
-    by_cases hqu : q ∣ u
-    -- If it does, q divides every speed, so q divides their gcd 1, and q = 1.
-    · have hall : ∀ v ∈ S, q ∣ id v := by
-        intro v hv
-        by_cases hvu : v = u
-        · rw [hvu]; exact hqu
-        · exact hqT v (Finset.mem_erase.mpr ⟨hvu, hv⟩)
-      have h1 : q ∣ 1 := by
-        rw [← hgcd]
-        exact Finset.dvd_gcd hall
-      have hq1 : q = 1 := Int.eq_one_of_dvd_one (by rw [hq]; positivity) h1
-      rw [hq] at hq1
-      exact_mod_cast hq1
-    -- If not, the k − 1 other speeds have a lonely time (the conjecture for one runner fewer),
-    · exfalso
-      apply hS
-      have hTcard : (S.erase u).card = k - 1 := by
-        rw [Finset.card_erase_of_mem hu, hcard]
-      have hT0 : 0 ∉ S.erase u := fun h => h0 (Finset.mem_of_mem_erase h)
-      have hTlonely : has_lonely_time (S.erase u) := hLR (S.erase u) hT0 (by omega)
-      -- and TeamShift adds u back while keeping a lonely time (q divides the others but not u).
-      -- That contradicts S never being lonely.
-      have := hTS (S.erase u) u q (by omega) hqT hqu hTlonely
-      rwa [Finset.insert_erase hu] at this
+    rw [hR, ← Multiset.map_erase_of_mem f S.val hu', ← Finset.erase_val]
+    exact gcd_erase_emod_eq_one hTS hk hLR hcard h0 hgcd hS (Mn : ℤ) (Finset.mem_val.mp hu')
   -- The check gives a time that is good for the remainders, so it is good for the speeds,
   -- since only remainders matter. That contradicts S never being lonely.
   obtain ⟨t, ht⟩ := (hGR (k + 1) Mn S.val).mp (hcheck R hRcard hRent hRgcd)
