@@ -7,6 +7,7 @@ import Mathlib.Topology.Algebra.InfiniteSum.Basic -- `tprod_congr`, `HasProd.tpr
 import Mathlib.Tactic.FinCases
 import RNSNetwork.Nodes.SingularSeries.Conclusions
 import RNSNetwork.Nodes.TwinConstant.Conclusions
+import RNSSolutions.Shared.WheelFacts
 
 /-!
 # Proof for TwinConstant
@@ -26,32 +27,7 @@ splitting the product at 2 gives the classical form.
 
 namespace RNS.TwinConstant
 
-/-- **Routine.** If every offset is below the wheel, the offsets are their own remainders, so the
-pattern covers as many positions as it has offsets. -/
-private theorem w_eq_card_of_lt (T : Finset Nat) (p : Nat) (hT : ∀ t ∈ T, t < p) :
-    w T p = T.card := by
-  unfold w
-  -- Each offset is its own remainder.
-  have himg : T.image (fun t => t % p) = T := by
-    ext x
-    simp only [Finset.mem_image]
-    constructor
-    · rintro ⟨t, htT, rfl⟩
-      rwa [Nat.mod_eq_of_lt (hT t htT)]
-    · intro hx
-      exact ⟨x, hx, Nat.mod_eq_of_lt (hT x hx)⟩
-  -- So the covered positions are the offsets themselves.
-  rw [himg]
-
-/-- The wheel's factor minus 1, the part that differs from a wheel that blocks nothing. -/
-private noncomputable def singular_series_delta (T : Finset Nat) (p : Nat) : Real :=
-  singular_series_factor T p - 1
-
-/-- **Routine.** The factor is 1 plus that difference. -/
-private theorem factor_eq_one_add (T : Finset Nat) (p : Nat) :
-    singular_series_factor T p = 1 + singular_series_delta T p := by
-  unfold singular_series_delta
-  ring
+open RNS.WheelFacts
 
 /-- **Routine.** On a wheel above 2, the twin pattern covers 2 positions (0 and 2 are both below
 it). -/
@@ -98,7 +74,7 @@ private theorem singular_series_factor_odd_eq_classical (p : Nat.Primes) (hp2 : 
       = 1 - 1 / (((p : ℕ) : Real) - 1) ^ 2 := by
   -- An odd prime is above 2.
   have hgt : 2 < (p : ℕ) := lt_of_le_of_ne p.2.two_le (Ne.symm hp2)
-  rw [factor_eq_one_add, delta_eq_twin (p : ℕ) hgt]
+  rw [singular_series_factor_eq_one_add, delta_eq_twin (p : ℕ) hgt]
   ring
 
 /-- **Routine.** In a convergent product, replacing one nonzero factor by 1 divides the product by

@@ -17,7 +17,7 @@ import Mathlib.Tactic.Linarith
 Built clean by `lake build RNSSolutions` on 2026-11-06; `#print axioms` shows only
 the standard three.
 
-Imports claims only. A step from `MertensThird.mertens_third` and
+Imports claims only. A step from `MertensThird.mertens_third_limit` and
 `PrimeNumberTheorem.prime_number_theorem`, both taken as named hypotheses.
 
 Idea. The logarithm of the square root of `x` is half the logarithm of `x`.
@@ -32,13 +32,14 @@ namespace RNS.CeilingOvershoot
 
 open Filter Topology
 
-/-- The claim `ceiling_overshoot`, from Mertens' third theorem (`MertensThird.mertens_third`) and
-the prime number theorem (`PrimeNumberTheorem.prime_number_theorem`) as named hypotheses. -/
-theorem ceiling_overshoot_step (hm : RNS.MertensThird.mertens_third)
+/-- The claim `ceiling_overshoot`, from Mertens' third theorem
+(`MertensThird.mertens_third_limit`) and the prime number theorem
+(`PrimeNumberTheorem.prime_number_theorem`) as named hypotheses. -/
+theorem ceiling_overshoot_step (hm : RNS.MertensThird.mertens_third_limit)
     (hp : RNS.PrimeNumberTheorem.prime_number_theorem) : ceiling_overshoot := by
   -- Write out the claim and both hypotheses as limits.
   unfold ceiling_overshoot
-  unfold RNS.MertensThird.mertens_third at hm
+  unfold RNS.MertensThird.mertens_third_limit at hm
   unfold RNS.PrimeNumberTheorem.prime_number_theorem at hp
   -- Mertens at the square root of x: survivor share × log √x tends to e^(−γ).
   have h1 := hm.comp Real.tendsto_sqrt_atTop

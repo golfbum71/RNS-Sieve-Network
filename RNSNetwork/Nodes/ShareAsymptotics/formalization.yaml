@@ -43,7 +43,7 @@ conclusions:
     $$\lim_{n \to \infty} \rho_{\{0\}}(n) \log n = e^{-\gamma}$$
   imports:
   - SurvivorCount.v1.general_survivor_count
-  - MertensThird.v1.mertens_third
+  - MertensThird.v1.mertens_third_limit
   imports_status: identified
   justifications:
   - id: lean-proof
@@ -65,7 +65,7 @@ conclusions:
   - SurvivorCount.v1.general_survivor_count
   - TwinShare.v1.twin_share_eq_prod
   - TwinShare.v1.twin_share_split
-  - MertensThird.v1.mertens_third
+  - MertensThird.v1.mertens_third_limit
   imports_status: identified
   justifications:
   - id: lean-proof
@@ -110,7 +110,7 @@ conclusions:
   - SurvivorCount.v1.general_survivor_count
   - TwinShare.v1.twin_share_eq_prod
   - TwinShare.v1.twin_share_split
-  - MertensThird.v1.mertens_third
+  - MertensThird.v1.mertens_third_limit
   imports_status: identified
   justifications:
   - id: lean-proof
@@ -134,7 +134,7 @@ conclusions:
   imports:
   - SingularSeries.v1.local_density_factorization
   - SingularSeries.v1.factor_multipliable
-  - MertensThird.v1.mertens_third
+  - MertensThird.v1.mertens_third_limit
   imports_status: identified
   justifications:
   - id: lean-proof

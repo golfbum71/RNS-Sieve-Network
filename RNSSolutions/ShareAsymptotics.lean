@@ -7,6 +7,7 @@ import RNSNetwork.Nodes.ShareAsymptotics.Conclusions
 import RNSNetwork.Nodes.SurvivorCount.Conclusions
 import RNSNetwork.Nodes.TwinShare.Conclusions
 import RNSNetwork.Nodes.SingularSeries.Conclusions
+import RNSSolutions.Shared.ShareFacts
 import Mathlib.Topology.Algebra.InfiniteSum.Basic       -- `Function.Injective.tprod_eq`
 import Mathlib.Analysis.SpecialFunctions.Log.Summable  -- `Real.multipliable_one_add_of_summable`
 import Mathlib.Analysis.PSeries                        -- `summable_one_div_nat_pow`
@@ -21,12 +22,9 @@ import Mathlib.Tactic.NormNum
 /-!
 # Proofs for ShareAsymptotics
 
-Built clean by `lake build RNSSolutions` on 2026-11-06; `#print axioms` shows only
-the standard three.
-
 Imports claims only. Five claims; four are steps, taking as named hypotheses
 `SurvivorCount`'s `general_survivor_count`, `TwinShare`'s two twin-share claims,
-`MertensThird.mertens_third` and (for the pattern claim) `SingularSeries`'
+`MertensThird.mertens_third_limit` and (for the pattern claim) `SingularSeries`'
 `local_density_factorization` and `factor_multipliable`. The classical-constant
 link is proved outright. The odd twin product's convergence (`twin_multipliable`)
 is proved here directly; it is also the twin case of `SingularSeries`'
@@ -46,30 +44,7 @@ four over the prime squared), and Mertens gives the rest.
 namespace RNS.ShareAsymptotics
 
 open Filter Topology RNS.SurvivorCount RNS.TwinShare RNS.MertensThird RNS.SingularSeries
-
-/-- **Routine.** An active wheel is a prime below the limit. -/
-private theorem mem_active {limit q : Nat} (hq : q ∈ active_primes limit) :
-    q.Prime ∧ q < limit := by
-  have h := Finset.mem_filter.mp hq
-  exact ⟨h.2, Finset.mem_range.mp h.1⟩
-
-/-- **Routine.**
-
-The plain share is the product over the wheels of the wheel size minus 1
-over the wheel size (as in `ShareBounds`). -/
-private theorem share_eq_prod (hgen : general_survivor_count) (limit : Nat) :
-    ((wheel_survivors_gen {0} limit).card : Real) / (primorial_modulus limit : Real)
-      = ∏ q ∈ active_primes limit, (((q : Real) - 1) / q) := by
-  -- The single pattern covers one position per wheel.
-  have hw : ∀ q, w ({0} : Finset Nat) q = 1 := by intro q; simp [w]
-  -- Survivors: product of (q − 1); cycle: product of q.
-  rw [hgen {0} limit, primorial_modulus]
-  simp only [hw]
-  -- Divide factor by factor.
-  rw [Nat.cast_prod, Nat.cast_prod, ← Finset.prod_div_distrib]
-  refine Finset.prod_congr rfl (fun q hq => ?_)
-  rw [Nat.cast_sub (mem_active hq).1.one_le]
-  simp
+open RNS.WheelFacts RNS.ShareFacts
 
 /-- **Routine.**
 
@@ -81,14 +56,14 @@ private theorem prod_eq_survivor_share (n : ℕ) :
   rw [Nat.floor_natCast]
   -- Match factor by factor: (q − 1)/q = 1 − 1/q.
   refine Finset.prod_congr rfl fun q hq => ?_
-  have hq0 : (q : ℝ) ≠ 0 := by exact_mod_cast (mem_active hq).1.ne_zero
+  have hq0 : (q : ℝ) ≠ 0 := by exact_mod_cast (prime_of_mem_active_primes hq).ne_zero
   rw [sub_div, div_self hq0]
 
 /-- The claim `survivor_share_asymptotic`, from the survivor count and Mertens' third theorem. -/
 theorem survivor_share_asymptotic_step (hgen : general_survivor_count)
-    (hm : mertens_third) : survivor_share_asymptotic := by
+    (hm : mertens_third_limit) : survivor_share_asymptotic := by
   unfold survivor_share_asymptotic
-  unfold mertens_third at hm
+  unfold mertens_third_limit at hm
   -- Mertens along the whole numbers: share × log n tends to e^(−γ).
   have h := hm.comp tendsto_natCast_atTop_atTop
   -- The claim's expression equals Mertens' at each n.
@@ -147,11 +122,11 @@ private theorem partial_eq (n : ℕ) :
 /-- The claim `twin_share_asymptotic`, from the survivor counts, the twin share identities
 (`TwinShare`) and Mertens' third theorem. -/
 theorem twin_share_asymptotic_step (hgen : general_survivor_count)
-    (heq : twin_share_eq_prod) (hsplit : twin_share_split) (hm : mertens_third) :
+    (heq : twin_share_eq_prod) (hsplit : twin_share_split) (hm : mertens_third_limit) :
     twin_share_asymptotic := by
   unfold twin_share_asymptotic
   -- Mertens as a limit.
-  unfold mertens_third at hm
+  unfold mertens_third_limit at hm
   -- The partial odd twin products tend to the full product.
   have ht := (twin_multipliable.hasProd.tendsto_prod_nat).comp (tendsto_add_atTop_nat 1)
   -- Mertens along the whole numbers.
@@ -165,19 +140,17 @@ theorem twin_share_asymptotic_step (hgen : general_survivor_count)
       (survivor_share (n : ℝ) * Real.log (n : ℝ)) ^ 2 =
     ((wheel_survivors (n + 1)).card : ℝ) / (primorial_modulus (n + 1) : ℝ) *
       Real.log (n : ℝ) ^ 2
-  -- The single pattern covers one position per wheel.
-  have hw : ∀ q, w ({0} : Finset Nat) q = 1 := by intro q; simp [w]
   -- The single-pattern survivor count is not zero.
   have hplain : ((wheel_survivors_gen {0} (n + 1)).card : ℝ) ≠ 0 := by
     rw [hgen {0} (n + 1)]
-    simp only [hw]
+    simp only [w_singleton_zero]
     exact_mod_cast (Finset.prod_ne_zero_iff.mpr fun q hq => by
-      have := (mem_active hq).1.two_le
+      have := (prime_of_mem_active_primes hq).two_le
       omega)
   -- The cycle is not zero.
   have hcycle : (primorial_modulus (n + 1) : ℝ) ≠ 0 := by
     unfold primorial_modulus
-    exact_mod_cast (Finset.prod_ne_zero_iff.mpr fun q hq => (mem_active hq).1.ne_zero)
+    exact_mod_cast (Finset.prod_ne_zero_iff.mpr fun q hq => (prime_of_mem_active_primes hq).ne_zero)
   -- Twin share = (twin survivors / single survivors) × (single share).
   have hT : ((wheel_survivors (n + 1)).card : ℝ) / (primorial_modulus (n + 1) : ℝ) =
       ((wheel_survivors (n + 1)).card : ℝ) / ((wheel_survivors_gen {0} (n + 1)).card : ℝ) *
@@ -233,7 +206,7 @@ theorem odd_twin_product_eq_classical_holds : odd_twin_product_eq_classical := b
 
 /-- The claim `twin_share_asymptotic_classical`, from the claim above. -/
 theorem twin_share_asymptotic_classical_step (hgen : general_survivor_count)
-    (heq : twin_share_eq_prod) (hsplit : twin_share_split) (hm : mertens_third) :
+    (heq : twin_share_eq_prod) (hsplit : twin_share_split) (hm : mertens_third_limit) :
     twin_share_asymptotic_classical := by
   -- The twin limit with the odd twin product,
   have h := twin_share_asymptotic_step hgen heq hsplit hm
@@ -261,10 +234,10 @@ private theorem prod_one_sub_eq (n : ℕ) :
 /-- The claim `pattern_share_asymptotic`, from `SingularSeries.local_density_factorization`,
 `factor_multipliable` and Mertens' third theorem. -/
 theorem pattern_share_asymptotic_step (hld : local_density_factorization)
-    (hmul : factor_multipliable) (hm : mertens_third) : pattern_share_asymptotic := by
+    (hmul : factor_multipliable) (hm : mertens_third_limit) : pattern_share_asymptotic := by
   -- Take an admissible pattern with at least one offset.
-  intro T hT hk
-  unfold mertens_third at hm
+  intro T _ hk
+  unfold mertens_third_limit at hm
   -- The primes sit inside the whole numbers.
   have hg : Function.Injective (fun p : Nat.Primes => (p : ℕ)) := Subtype.val_injective
   -- The extended factor is 1 off the primes.
@@ -314,7 +287,7 @@ theorem pattern_share_asymptotic_step (hld : local_density_factorization)
     ((wheel_survivors_gen T (n + 1)).card : ℝ) / (primorial_modulus (n + 1) : ℝ) *
       Real.log (n : ℝ) ^ T.card
   -- the pattern share is (partial correction product) × (plain share)^(number of offsets).
-  rw [hld T (n + 1) hT hk, Finset.prod_pow, prod_one_sub_eq n, hpart n]
+  rw [hld T (n + 1) hk, Finset.prod_pow, prod_one_sub_eq n, hpart n]
   ring
 
 end RNS.ShareAsymptotics

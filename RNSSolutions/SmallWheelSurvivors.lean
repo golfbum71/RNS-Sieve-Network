@@ -13,7 +13,7 @@ import Mathlib
 
 Imports claims only, never other nodes' proofs. Both claims are steps:
 `legendre_error` takes `BrunPureSieve.legendre_exact`, and
-`small_wheel_survivors` takes `legendre_error` and `MertensThird.mertens_third`,
+`small_wheel_survivors` takes `legendre_error` and `MertensThird.mertens_third_limit`,
 joined in `RNSSolutions/Assemble.lean`.
 
 Idea. Expand the share as a sum over sets of wheels (`Finset.prod_add`): the
@@ -139,12 +139,13 @@ private theorem two_pow_card_le {x : ℝ} (hx : 1 ≤ x) :
           Real.rpow_def_of_pos (by linarith : (0 : ℝ) < x), mul_comm (Real.log 2)]
 
 /-- The claim `small_wheel_survivors`, from `legendre_error` and Mertens' third theorem
-(`MertensThird.mertens_third`). -/
-theorem small_wheel_survivors_step (hle : legendre_error) (hm : RNS.MertensThird.mertens_third) :
+(`MertensThird.mertens_third_limit`). -/
+theorem small_wheel_survivors_step (hle : legendre_error)
+    (hm : RNS.MertensThird.mertens_third_limit) :
     small_wheel_survivors := by
   -- Write the claim and Mertens' theorem as limits.
   unfold small_wheel_survivors
-  unfold RNS.MertensThird.mertens_third at hm
+  unfold RNS.MertensThird.mertens_third_limit at hm
   -- log x grows without bound,
   have hy : Tendsto (fun x : ℕ => Real.log (x : ℝ)) atTop atTop :=
     Real.tendsto_log_atTop.comp tendsto_natCast_atTop_atTop
