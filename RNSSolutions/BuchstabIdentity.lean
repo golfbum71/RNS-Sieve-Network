@@ -18,8 +18,7 @@ divides are exactly the new prime times the old survivors up to the bound
 divided by it. Legendre's identity follows by adding the wheels one at a time,
 and Buchstab's identity by adding the new wheels largest last; the iterated
 form applies Buchstab's identity round after round. The counting claims are
-the case with every weight 1 and factor 1, and the product form is Mathlib's
-`Finset.prod_one_sub_ordered`.
+the case with every weight 1 and factor 1.
 -/
 
 namespace RNS.BuchstabIdentity
@@ -231,13 +230,8 @@ theorem buchstab_identity_holds : buchstab_identity := by
   have h := weighted_buchstab_holds ℤ (fun _ => 1) W E 1 N hW hE hWE
   simpa only [weighted_survivors_one] using h
 
-/-- The claim `buchstab_product_identity`: Mathlib's `Finset.prod_one_sub_ordered`. -/
-theorem buchstab_product_identity_holds : buchstab_product_identity :=
-  fun _ _ _ _ E x => Finset.prod_one_sub_ordered E x
-
 #print axioms RNS.BuchstabIdentity.legendre_phi_recurrence_holds
 #print axioms RNS.BuchstabIdentity.buchstab_identity_holds
-#print axioms RNS.BuchstabIdentity.buchstab_product_identity_holds
 #print axioms RNS.BuchstabIdentity.weighted_legendre_recurrence_holds
 #print axioms RNS.BuchstabIdentity.weighted_legendre_holds
 #print axioms RNS.BuchstabIdentity.weighted_buchstab_holds

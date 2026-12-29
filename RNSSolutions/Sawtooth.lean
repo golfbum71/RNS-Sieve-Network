@@ -106,12 +106,12 @@ end RNS.Sawtooth
 namespace RNS.Sawtooth
 
 /-- The claim `column_legendre_count`, as a step from BuchstabIdentity's `weighted_legendre`: the
-other wheels, with weight 1 on column `r` and 0 elsewhere. In a column, the wheels 2 and 3 never
-divide, so only the other wheels need choosing. -/
+wheels other than 2 and 3, with weight 1 on column `r` and 0 elsewhere. In a column, the wheels 2
+and 3 never divide, so only the other wheels need choosing. -/
 theorem column_legendre_count_step (hL : RNS.BuchstabIdentity.weighted_legendre) :
     column_legendre_count := by
-  -- Take the wheels (including 2 and 3), a column r (1 or 5) and a bound x.
-  intro W r x hW h2 h3 hr
+  -- Take the wheels, a column r (1 or 5) and a bound x.
+  intro W r x hW hr
   -- The other wheels are prime.
   have hW' : ∀ q ∈ (W.erase 2).erase 3, q.Prime :=
     fun q hq => hW q (Finset.mem_of_mem_erase (Finset.mem_of_mem_erase hq))
@@ -147,8 +147,8 @@ theorem column_legendre_count_step (hL : RNS.BuchstabIdentity.weighted_legendre)
   rw [hset, Finset.natCast_card_filter, h]
   refine Finset.sum_congr rfl (fun S _ => ?_)
   rw [Finset.sum_boole]
-  push_cast
-  rfl
+  -- The sign is an integer already: its cast to the integers is itself.
+  simp only [Int.cast_id]
 
 end RNS.Sawtooth
 

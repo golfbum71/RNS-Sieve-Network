@@ -202,7 +202,7 @@ theorem column_imbalance_bound_step (hC : column_legendre_count) : column_imbala
   have hdiff : ((column_survivors_upto W 5 x).card : Int) - (column_survivors_upto W 1 x).card
       = ∑ S ∈ ((W.erase 2).erase 3).powerset,
           (-1 : Int) ^ S.card * columnDiff (S.prod id) (x / S.prod id) := by
-    rw [hC W 5 x hW h2 h3 (Or.inr rfl), hC W 1 x hW h2 h3 (Or.inl rfl)]
+    rw [hC W 5 x hW (Or.inr rfl), hC W 1 x hW (Or.inl rfl)]
     simp only [← Finset.sum_sub_distrib]
     refine Finset.sum_congr rfl (fun S _ => ?_)
     unfold columnDiff

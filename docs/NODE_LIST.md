@@ -1206,8 +1206,8 @@ Each column, 6n-1 or 6n+1, holds at most about the window's length over the loga
 - Status: Clean. Proved; `#print axioms` shows only the standard three. The sharper column bound still planned.
 
 ### 83. `BuchstabIdentity` — adding one wheel, counted by the first wheel that blocks
-The survivors of the wheels up to a larger prime equal the survivors of the wheels up to a smaller one, minus, for each wheel in between, the positions it is the first to block. With the plain pattern this is Legendre's recurrence for phi(x, a): bringing in the next wheel removes the survivors of the earlier wheels among the multiples of the new prime. Buchstab's identity, Ford Lemma 3.8. As proved: matches the plan (all three claims, for any finite sets of prime wheels). Added 2026-12-27: the same identities with a weight on every position and a fixed factor d (each survivor n contributes the weight on d times n), Legendre's identity in that form, and Buchstab's identity applied any number of times.
-- Lean: `legendre_phi_recurrence`, `buchstab_identity`, `buchstab_product_identity`; weighted (added 2026-12-27): `weighted_legendre_recurrence`, `weighted_legendre`, `weighted_buchstab`, `weighted_buchstab_iterate` (with `weighted_survivors`)
+The survivors of the wheels up to a larger prime equal the survivors of the wheels up to a smaller one, minus, for each wheel in between, the positions it is the first to block. With the plain pattern this is Legendre's recurrence for phi(x, a): bringing in the next wheel removes the survivors of the earlier wheels among the multiples of the new prime. Buchstab's identity, Ford Lemma 3.8. As proved: matches the plan (for any finite sets of prime wheels). Also: the same identities with a weight on every position and a fixed factor d (each survivor n contributes the weight on d times n), Legendre's identity in that form, and Buchstab's identity applied any number of times.
+- Lean: `legendre_phi_recurrence`, `buchstab_identity` (the product form is Mathlib's `Finset.prod_one_sub_ordered`); weighted: `weighted_legendre_recurrence`, `weighted_legendre`, `weighted_buchstab`, `weighted_buchstab_iterate` (with `weighted_survivors`)
 - Rests on: Mathlib only
 - Status: Clean. Proved; `#print axioms` shows only the standard three.
 - Related outside work: Tau Ceti's PrimeDetectingSieves roadmap §§0.1–0.2 states the weighted identities for sifting by all primes below a level; an independent Lean proof is in open Tau Ceti pull request #69635. The weighted claims here hold for any finite sets of prime wheels.
@@ -1425,7 +1425,7 @@ Von Koch (1901): on the Riemann hypothesis, the prime count is within a constant
 
 ### Added to nodes 71-89
 - `BadWheels` gains `divisors_pairwise_coprime` (Ford Lemma 7.7).
-- `BuchstabIdentity` gains `buchstab_product_identity` (Tao, Notes 4, Exercise 13).
+- `BuchstabIdentity` gains `buchstab_product_identity` (Tao, Notes 4, Exercise 13); dropped 2026-12-29 as Mathlib's `Finset.prod_one_sub_ordered`.
 - `GapConstant` gains `goldbach_constant` (Tao, Supplement 4, Exercise 12).
 - `SelbergTwinRails` gains `selberg_gap_bound`, `selberg_goldbach_bound` (Ford Thm 4.5; Heath-Brown Thms 3.1-3.2) and `survivor_reciprocal_lower` (Odlyzko Lemma 3.3).
 - `BrunHooley` cites Tao, Notes 4 (Remark 12, Proposition 14).
