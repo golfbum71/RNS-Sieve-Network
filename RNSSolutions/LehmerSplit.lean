@@ -40,18 +40,20 @@ theorem lehmer_even_split_step (h_rep : frozen_wheels_repeat)
     (hL : RNS.BuchstabIdentity.legendre_phi_recurrence) : lehmer_even_split := by
   -- Take the wheels, the extra wheel p (remainder 1 on division by k) and the piece number a.
   intro W p k a hp hW hpW hpk
-  -- Write p = k t + 1; the end of the a-th piece is a t old cycles plus the overhang a M / k.
-  obtain ⟨t, -, hpt, hend, hEp'⟩ := RNS.SurvivorFacts.piece_end p k a (W.prod id) hp.one_lt hpk
+  -- Write p = k t + 1.
+  obtain ⟨-, t, hpt⟩ := RNS.SurvivorFacts.eq_mul_add_one_of_mod_eq_one hp.one_lt hpk
   -- Meissel's identity, as a subtraction.
   have h_rem : ∀ N, (survivors_upto (insert p W) N).card
       = (survivors_upto W N).card - (survivors_upto W (N / p)).card := fun N => by
     have := hL W p N hW hp hpW
     omega
-  -- Survivors up to the end of the `a`-th interval.
-  -- (UniformSubdivision: removing p and repeating the frozen cycle.)
+  -- Survivors up to the end of the `a`-th interval: the shared count, with Meissel's identity and
+  -- the frozen cycle repeating; the overhang's survivors cancel.
   have hcount : (survivors_upto (insert p W) (a * (W.prod id * p) / k)).card
       = a * t * (survivors_upto W (W.prod id)).card := by
-    rw [hend, h_rem _, hEp', h_rep W (a * t) _]
+    have h := RNS.SurvivorFacts.piece_count (fun N => (survivors_upto (insert p W) N).card)
+      (fun N => (survivors_upto W N).card) (fun N => (survivors_upto W N).card) (W.prod id) p k t a
+      hp.one_lt hpt (fun N => hL W p N hW hp hpW) (h_rep W)
     omega
   -- Survivors of the whole cycle.
   -- (The whole cycle is p copies of the smaller cycle, minus what p removes.)
@@ -80,8 +82,8 @@ theorem lehmer_even_split_column_step (h_rep : column_frozen_repeat)
     (h_rem : column_one_wheel_removed) : lehmer_even_split_column := by
   -- Take the wheels, the extra wheel p, the piece number a and the column r.
   intro W p k a r hp hW hpW h2 h3 hpk hp6
-  -- Write p = k t + 1; the end of the a-th piece is a t old cycles plus the overhang a M / k.
-  obtain ⟨t, -, hpt, hend, hEp'⟩ := RNS.SurvivorFacts.piece_end p k a (W.prod id) hp.one_lt hpk
+  -- Write p = k t + 1.
+  obtain ⟨-, t, hpt⟩ := RNS.SurvivorFacts.eq_mul_add_one_of_mod_eq_one hp.one_lt hpk
   -- A wheel on the 6n+1 side keeps every column in place.
   have hr : ∀ j, p * j % 6 = r ↔ j % 6 = r := by
     intro j
@@ -91,9 +93,11 @@ theorem lehmer_even_split_column_step (h_rep : column_frozen_repeat)
   -- count.
   have hcount : (column_survivors_upto (insert p W) r (a * (W.prod id * p) / k)).card
       = a * t * (column_survivors_upto W r (W.prod id)).card := by
-    have hA := h_rem W p (a * (W.prod id * p) / k) r r hp hW hpW hr
-    rw [hend, hEp', h_rep W r (a * t) _ h2 h3] at hA
-    rw [hend]
+    have h := RNS.SurvivorFacts.piece_count
+      (fun N => (column_survivors_upto (insert p W) r N).card)
+      (fun N => (column_survivors_upto W r N).card) (fun N => (column_survivors_upto W r N).card)
+      (W.prod id) p k t a hp.one_lt hpt (fun N => h_rem W p N r r hp hW hpW hr)
+      (fun K N => h_rep W r K N h2 h3)
     omega
   -- Count the column's survivors in the whole cycle: k t copies of the old column count.
   have htotal : (column_survivors_upto (insert p W) r (W.prod id * p)).card
