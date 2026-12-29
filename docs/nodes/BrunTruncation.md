@@ -119,6 +119,7 @@ How this node was found and built, including changes of approach that the final 
 - 2026-12-29: Outside review: the one-wheel steps now come from Mathlib's Multiset.esymm_cons (through Finset.esymm_map_val) and from the shared BrunSieveFacts.bounded_sets_insert; an earlier note wrongly said Mathlib had no such recurrence, corrected. Lemmas renamed esymm_k_zero, esymm_k_insert, esymm_k_empty_succ
 - 2026-12-29: Outside review: the truncation and power bounds are now stated for real shares on a finite set of any type (nothing used whole numbers); callers use it at whole numbers
 - 2026-12-29: Outside review, Geoffrey Fischer's rule for outside mechanisms: esymm_k (the elementary symmetric sum, a mechanism, not original work) removed; the claims are stated with Mathlib's Multiset.esymm, and the proofs use Mathlib's facts directly
+- 2026-12-29: Outside review: the binomial first-two-terms bound now comes from Mathlib's pow_add_mul_le_add_pow (Bernoulli); the local lemma pow_succ_add_mul_pow_le_add_pow removed
 
 ## Used by
 

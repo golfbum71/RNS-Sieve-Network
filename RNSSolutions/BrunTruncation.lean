@@ -133,28 +133,6 @@ theorem truncation_error_holds : truncation_error := by
 
 /-! ### The power bound -/
 
-/-- **Routine.**
-
-The first two terms of the binomial expansion. -/
-theorem pow_succ_add_mul_pow_le_add_pow (S y : ℝ) (hS : 0 ≤ S) (hy : 0 ≤ y) (k : ℕ) :
-    S ^ (k + 1) + ((k : ℝ) + 1) * y * S ^ k ≤ (S + y) ^ (k + 1) := by
-  -- Build up k.
-  induction k with
-  -- k = 0: S + y ≤ S + y.
-  | zero => norm_num
-  | succ k ih =>
-    -- From k to k + 1: multiply the bound for k by (S + y) and drop non-negative terms.
-    have hSk : 0 ≤ S ^ k := pow_nonneg hS k
-    have h := mul_le_mul_of_nonneg_right ih (add_nonneg hS hy)
-    have e1 : S ^ (k + 1 + 1) = S ^ k * S * S := by ring
-    have e2 : S ^ (k + 1) = S ^ k * S := by ring
-    have e3 : (S + y) ^ (k + 1 + 1) = (S + y) ^ (k + 1) * (S + y) := by ring
-    rw [e1, e2, e3]
-    rw [e2] at h
-    push_cast
-    have hk : (0 : ℝ) ≤ (k : ℝ) + 1 := by positivity
-    nlinarith [mul_nonneg hk (mul_nonneg (mul_nonneg hy hy) hSk)]
-
 /-- The claim `esymm_power_bound`. -/
 theorem esymm_power_bound_holds : esymm_power_bound := by
   intro ι W x
@@ -200,9 +178,11 @@ theorem esymm_power_bound_holds : esymm_power_bound := by
       rw [le_div_iff₀ hF2]
       have ih1' := (le_div_iff₀ hF2).mp ih1
       have ih2' := (le_div_iff₀ hF).mp ih2
-      -- The first two binomial terms of (S + share of a)^(k + 1) are at least what is needed (lemma
-      -- above).
-      have hpow := pow_succ_add_mul_pow_le_add_pow (∑ p ∈ s, x p) (x a) hS hxa k
+      -- The first two binomial terms of (S + share of a)^(k + 1) are at least what is needed
+      -- (Bernoulli's inequality, Mathlib's `pow_add_mul_le_add_pow`).
+      have hpow := pow_add_mul_le_add_pow hS (by linarith : 0 ≤ 2 * ∑ p ∈ s, x p + x a) (k + 1)
+      simp only [Nat.add_sub_cancel] at hpow
+      push_cast at hpow
       have hk : (0 : ℝ) ≤ ((k : ℝ) + 1) * x a := by positivity
       have h3 := mul_le_mul_of_nonneg_left ih2' hk
       -- Combine.
