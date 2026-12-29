@@ -52,6 +52,25 @@ theorem twin_g_bounds (p : ℕ) (hp : p.Prime) : 0 ≤ twin_g p ∧ twin_g p ≤
     · linarith
     · exact le_of_eq (mul_one_div (2 : ℝ) (p : ℝ)).symm
 
+/-- **Routine.** Each twin share of a prime wheel is at most 1: 1 ≤ 2 at p = 2, and 2 ≤ p
+otherwise. -/
+theorem twin_g_le_one (p : ℕ) (hp : p.Prime) : twin_g p ≤ 1 := by
+  -- p is at least 2.
+  have h2 : (2 : ℝ) ≤ (p : ℝ) := by exact_mod_cast hp.two_le
+  unfold twin_g
+  rw [div_le_one (show (0 : ℝ) < (p : ℝ) by linarith)]
+  split_ifs <;> linarith
+
+/-- **Routine.** The twin roots of a set, as a real number: 1 at the wheel 2, 2 at every other
+wheel. -/
+theorem twin_rho_cast (D : Finset ℕ) :
+    ((twin_rho D : ℕ) : ℝ) = ∏ p ∈ D, (if p = 2 then (1 : ℝ) else 2) := by
+  unfold twin_rho
+  rw [Nat.cast_prod]
+  apply Finset.prod_congr rfl
+  intro p _
+  split_ifs <;> simp
+
 /-! ### Sums over the sets of at most `t` wheels -/
 
 /-- **Routine.** A sum over the sets of size at most t, written with an if. -/
@@ -210,15 +229,7 @@ theorem twin_rho_bounded_sets_le (L t : ℕ) (hL1 : (1 : ℝ) ≤ L) :
         _ = L := Finset.card_range L
     exact_mod_cast this
   -- The twin roots of a set: 1 at the wheel 2, 2 at every other wheel.
-  have hrho : ∀ D : Finset ℕ,
-      ((twin_rho D : ℕ) : ℝ) = ∏ p ∈ D, (if p = 2 then (1 : ℝ) else 2) := by
-    intro D
-    unfold twin_rho
-    rw [Nat.cast_prod]
-    apply Finset.prod_congr rfl
-    intro p _
-    split_ifs <;> simp
-  simp only [hrho]
+  simp only [twin_rho_cast]
   have hy : ∀ p ∈ active_primes L, (0 : ℝ) ≤ (if p = 2 then (1 : ℝ) else 2) := by
     intro p _
     split_ifs <;> norm_num
