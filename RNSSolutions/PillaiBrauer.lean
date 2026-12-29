@@ -13,12 +13,12 @@ import Mathlib.Tactic.IntervalCases
 
 Imports claims only, never other nodes' proofs. Rests on no other node.
 
-The two `decide` calls are
-finite checks (17 × 17 × 6 divisibility tests, and six divisibility tests);
-the witness was checked numerically beforehand.
-
-`pillai_sixteen` was first cited; its proof (by a kernel-checked pass over the
-cycle 30030) is appended at the end of this file.
+* `pillai_witness_17` and `pillai_witness_17_repeats` are finite checks by
+  `decide` on the run 2184, ..., 2200 and the six wheels.
+* `pillai_sixteen` reduces, through `coprime_of_good`, to a check that depends
+  only on the start's position on the cycle 30030. That check is a Boolean
+  program run by Lean's kernel (`decide +kernel`), split into 30 blocks of 1001
+  starts each so that no single kernel check is too large for the build.
 -/
 
 namespace RNS.PillaiBrauer
@@ -159,10 +159,9 @@ private theorem allIn_spec {lo : Nat} :
       subst hrl
       exact h.1
 
-/-- The cycle 30030 in 30 blocks of 1001 starts, each checked by the kernel
-separately (one check over the whole cycle is too large for the build). -/
--- (Each block is computed by Lean's kernel; one block per theorem keeps each check small enough for
--- the build.)
+/-! The cycle 30030 in 30 blocks of 1001 starts, each checked by the kernel separately: one check
+over the whole cycle is too large for the build. -/
+
 private theorem block_0 : allIn 0 1001 = true := by decide +kernel
 private theorem block_1 : allIn 1001 1001 = true := by decide +kernel
 private theorem block_2 : allIn 2002 1001 = true := by decide +kernel
@@ -305,7 +304,7 @@ private theorem coprime_of_good (n k i j : Nat) (hik : i < k) (hjk : j < k) (hji
 `coprime_of_good`. -/
 theorem pillai_sixteen_holds : pillai_sixteen := by
   -- Take a start n and a length k from 1 to 16.
-  intro n k _ hk1 hk16
+  intro n k hk1 hk16
   -- The start's position on the cycle passed the check for all lengths up to 16,
   have hall := cycle_checked (n % 30030) (Nat.mod_lt _ (by norm_num))
   -- so some position i passes for length k,

@@ -44,10 +44,10 @@ Idea.
   the prime number theorem makes (n + 1)·log(p)/p tend to 1 along the primes.
   Dividing the values at n and n + 1 makes ratio × log p / log p' tend to 1.
   Since log p' is at most log p plus (ratio − 1), the ratio is squeezed to 1.
-* `twin_count_at_squares`: at x = p², the heuristic's prediction over Hardy and
+* `twin_count_at_squares_of_birdsey_schay_heuristic`: at x = p², the heuristic's prediction over Hardy and
   Littlewood's is (corrected share × log p) × (π(x) log x / x) × (2 / constant),
   since log x = 2 log p; the factors tend to (constant/2) × 1 × (2/constant) = 1.
-* `birdsey_schay_implies_twin_asymptotic`: every bound N lies between two
+* `hardy_littlewood_twin_of_birdsey_schay_heuristic`: every bound N lies between two
   neighbouring prime squares a ≤ N < b. The twin count only grows, so the
   count over the prediction at N lies between its value at a times a/b and its
   value at b times b/a; both tend to 1 because b/a = (p'/p)² tends to 1.
@@ -58,16 +58,6 @@ namespace RNS.BirdseySchay
 open Filter Topology
 
 /-! ## Small facts -/
-
-/-- The number of primes up to the `n`-th prime (counting 2 as the 0-th) is
-`n + 1`. -/
-private theorem prime_count_nth (n : ℕ) :
-    Nat.primeCounting (Nat.nth Nat.Prime n) = n + 1 := by
-  have h1 : Nat.count Nat.Prime (Nat.nth Nat.Prime n) = n :=
-    Nat.count_nth_of_infinite Nat.infinite_setOfPred_prime n
-  show Nat.count Nat.Prime (Nat.nth Nat.Prime n + 1) = n + 1
-  rw [Nat.count_succ, h1]
-  simp [Nat.prime_nth_prime n]
 
 /-- **Routine.** Every prime is at least 2. -/
 private theorem nth_prime_two_le (n : ℕ) : 2 ≤ Nat.nth Nat.Prime n :=
@@ -124,14 +114,35 @@ theorem corrected_share_limit_step
   have hq1 : (1 : ℝ) < q := by exact_mod_cast (show 1 < q by omega)
   have hL : Real.log q ≠ 0 := (Real.log_pos hq1).ne'
   -- TwinShare: the twin share is twin survivors over single survivors.
-  rw [show twin_share q = ((RNS.wheel_survivors (q + 1)).card : ℝ) /
-      ((RNS.wheel_survivors_gen {0} (q + 1)).card : ℝ) from (h_ts (q + 1)).symm]
+  rw [twin_share, ← h_ts (q + 1)]
   -- Two cases on whether the denominator is 0; otherwise clear fractions.
   rcases eq_or_ne ((RNS.wheel_survivors_gen {0} (q + 1)).card : ℝ) 0 with hB | hB
   · simp [hB]
   · field_simp
 
 /-! ## Neighbouring primes -/
+
+/-- **Routine.** The inequality about real numbers behind the upper squeeze: for `r, L, L' > 0`
+with `L' ≤ L + (r − 1)` and `L − r L / L' > 0`, the ratio `r` is at most
+`(r L / L') (1 + (r L / L' − 1) / (L − r L / L'))`. -/
+private theorem ratio_le_upper {r L L' : ℝ} (hr : 0 < r) (hl : 0 < L) (hl' : 0 < L')
+    (hL' : L' ≤ L + (r - 1)) (hn : 0 < L - r * L / L') :
+    r ≤ r * L / L' * (1 + (r * L / L' - 1) / (L - r * L / L')) := by
+  -- b = r L / L'
+  have hb0 : 0 ≤ r * L / L' := by positivity
+  have hbL : r * L / L' * L' = r * L := by field_simp
+  -- Rearranged, the key inequality,
+  have hkey : r * (L - r * L / L') ≤ r * L / L' * (L - 1) := by
+    have h3 := mul_le_mul_of_nonneg_left hL' hb0
+    nlinarith [h3, hbL]
+  -- and the upper bound written as one fraction.
+  have hform : r * L / L' * (1 + (r * L / L' - 1) / (L - r * L / L')) =
+      r * L / L' * (L - 1) / (L - r * L / L') := by
+    rw [one_add_div hn.ne', ← mul_div_assoc]
+    congr 1
+    ring
+  rw [hform, le_div_iff₀ hn]
+  exact hkey
 
 /-- **Step:** the prime number theorem gives the ratio of neighbouring primes
 tending to 1. -/
@@ -152,8 +163,9 @@ theorem next_prime_ratio_step (h_pnt : RNS.PrimeNumberTheorem.prime_number_theor
   have ha : Tendsto (fun n : ℕ => ((n : ℝ) + 1) * Real.log (Nat.nth Nat.Prime n) /
       (Nat.nth Nat.Prime n : ℝ)) atTop (𝓝 1) := by
     refine (h_pnt.comp htend).congr (fun n => ?_)
-    simp only [Function.comp_apply, Nat.floor_natCast, prime_count_nth, Nat.cast_add,
-      Nat.cast_one]
+    -- The primes up to the n-th prime number n + 1 (Mathlib's count along `Nat.nth`).
+    simp only [Function.comp_apply, Nat.floor_natCast, Nat.primeCounting, Nat.primeCounting',
+      Nat.count_nth_succ_of_infinite Nat.infinite_setOfPred_prime, Nat.cast_add, Nat.cast_one]
   -- The same at n + 1.
   have ha1 : Tendsto (fun n : ℕ => ((n : ℝ) + 2) * Real.log (Nat.nth Nat.Prime (n + 1)) /
       (Nat.nth Nat.Prime (n + 1) : ℝ)) atTop (𝓝 1) := by
@@ -229,36 +241,21 @@ theorem next_prime_ratio_step (h_pnt : RNS.PrimeNumberTheorem.prime_number_theor
       rw [heq, Real.log_mul hr.ne' hpos.ne', hLn]
       linarith [Real.log_le_sub_one_of_pos hr]
     generalize hLn' : Real.log (Nat.nth Nat.Prime (n + 1)) = L' at hl' hL' hn ⊢
-    -- b = r L / L'
-    have hb0 : 0 ≤ r * L / L' := by positivity
-    have hbL : r * L / L' * L' = r * L := by field_simp
-    -- Rearranged, the key inequality,
-    have hkey : r * (L - r * L / L') ≤ r * L / L' * (L - 1) := by
-      have h3 := mul_le_mul_of_nonneg_left hL' hb0
-      nlinarith [h3, hbL]
-    -- and the upper bound written as one fraction.
-    have hform : r * L / L' * (1 + (r * L / L' - 1) / (L - r * L / L')) =
-        r * L / L' * (L - 1) / (L - r * L / L') := by
-      have hD : L - r * L / L' ≠ 0 := hn.ne'
-      rw [one_add_div hD, ← mul_div_assoc]
-      congr 1
-      ring
-    rw [hform, le_div_iff₀ hn]
-    exact hkey
+    exact ratio_le_upper hr hl hl' hL' hn
 
 /-! ## At the prime squares -/
 
 /-- **Step:** the corrected share, the prime number theorem, `TwinConstant`,
 `SingularSeries` and `Admissibility` turn the heuristic into Hardy and
 Littlewood's count at the prime squares. -/
-theorem twin_count_at_squares_step
+theorem twin_count_at_squares_of_birdsey_schay_heuristic_step
     (h_cs : corrected_share_limit)
     (h_pnt : RNS.PrimeNumberTheorem.prime_number_theorem)
     (h_eq : RNS.TwinConstant.twin_prime_constant_eq_classical)
     (h_pos : RNS.SingularSeries.hardy_littlewood_constant_pos)
     (h_adm : RNS.Admissibility.zero_two_admissible) :
-    twin_count_at_squares := by
-  unfold twin_count_at_squares
+    twin_count_at_squares_of_birdsey_schay_heuristic := by
+  unfold twin_count_at_squares_of_birdsey_schay_heuristic
   -- Assume the heuristic; it remains to show its prediction over Hardy–Littlewood's tends to 1.
   intro hBS
   refine hBS.trans (Asymptotics.isEquivalent_of_tendsto_one ?_)
@@ -321,6 +318,51 @@ private def last_index (s : ℕ → ℕ) (N : ℕ) : ℕ := Nat.findGreatest (fu
 private noncomputable def nratio (K : ℝ) (c : ℕ → ℝ) (x : ℕ) : ℝ :=
   c x * Real.log x ^ 2 / (K * x)
 
+/-- **Routine.** Between two bounds `a ≤ N ≤ b` with `a ≥ 3`, the ratio at `N` is at least the ratio
+at `a` scaled by `a / b`, and at most the ratio at `b` scaled by `b / a`: the count and the log grow
+with the bound. -/
+private theorem nratio_mono_bound (K : ℝ) (hK : 0 < K) (c : ℕ → ℝ) (hc : Monotone c)
+    (hc0 : ∀ x, 0 ≤ c x) {a N b : ℕ} (ha3 : 3 ≤ a) (haN : a ≤ N) (hNb : N ≤ b) :
+    nratio K c a * ((a : ℝ) / b) ≤ nratio K c N ∧ nratio K c N ≤ nratio K c b * ((b : ℝ) / a) := by
+  have haR : (a : ℝ) ≤ N := by exact_mod_cast haN
+  have hbR : (N : ℝ) ≤ b := by exact_mod_cast hNb
+  have ha3R : (3 : ℝ) ≤ a := by exact_mod_cast ha3
+  have hapos : (0 : ℝ) < a := by linarith
+  have hNpos : (0 : ℝ) < N := by linarith
+  have hbpos : (0 : ℝ) < b := by linarith
+  constructor
+  -- Lower: the scaled ratio at a as one fraction, then compare numerators and denominators
+  -- (c grows, log grows, b ≥ N).
+  · have hform : nratio K c a * ((a : ℝ) / b) = c a * Real.log a ^ 2 / (K * b) := by
+      unfold nratio
+      have := hapos.ne'
+      have := hbpos.ne'
+      have := hK.ne'
+      field_simp
+    rw [hform]
+    unfold nratio
+    apply div_le_div₀ (mul_nonneg (hc0 N) (sq_nonneg _))
+    · exact mul_le_mul (hc haN)
+        (pow_le_pow_left₀ (Real.log_nonneg (by linarith)) (Real.log_le_log hapos haR) 2)
+        (sq_nonneg _) (hc0 N)
+    · exact mul_pos hK hNpos
+    · exact mul_le_mul_of_nonneg_left hbR hK.le
+  -- Upper: the same with the roles swapped.
+  · have hform : nratio K c b * ((b : ℝ) / a) = c b * Real.log b ^ 2 / (K * a) := by
+      unfold nratio
+      have := hapos.ne'
+      have := hbpos.ne'
+      have := hK.ne'
+      field_simp
+    rw [hform]
+    unfold nratio
+    apply div_le_div₀ (mul_nonneg (hc0 b) (sq_nonneg _))
+    · exact mul_le_mul (hc hNb)
+        (pow_le_pow_left₀ (Real.log_nonneg (by linarith)) (Real.log_le_log hNpos hbR) 2)
+        (sq_nonneg _) (hc0 b)
+    · exact mul_pos hK hapos
+    · exact mul_le_mul_of_nonneg_left haR hK.le
+
 /-- **The squeeze.** A growing count whose ratio to K·x/(log x)² tends to 1
 along a strictly increasing sequence with neighbouring ratio tending to 1 has
 that ratio tending to 1 along every bound. -/
@@ -347,10 +389,6 @@ private theorem sandwich (K : ℝ) (hK : 0 < K) (c : ℕ → ℝ) (hc : Monotone
     intro k
     exact ⟨s k, fun N hN =>
       Nat.le_findGreatest (P := fun j => s j ≤ N) (le_trans (hsk k) hN) hN⟩
-  -- Every term is at least 3.
-  have hspos : ∀ k, (3 : ℝ) ≤ s k := fun k => by
-    have : s 0 ≤ s k := hs.monotone (Nat.zero_le k)
-    exact_mod_cast le_trans hs0 this
   -- the lower and upper sequences
   have hL : Tendsto (fun n => nratio K c (s n) * ((s n : ℝ) / s (n + 1))) atTop (𝓝 1) := by
     have h := hsq.mul (hratio.inv₀ one_ne_zero)
@@ -363,75 +401,24 @@ private theorem sandwich (K : ℝ) (hK : 0 < K) (c : ℕ → ℝ) (hc : Monotone
     exact h
   -- Squeeze the ratio at N between the lower and upper sequences.
   refine tendsto_of_tendsto_of_tendsto_of_le_of_le' (hL.comp hmt) (hU.comp hmt) ?_ ?_
-  -- Lower bound for large N:
+  -- Each N lies between the term at its last index and the next term (both at least 3).
   · filter_upwards [eventually_ge_atTop (s 0)] with N hN
-    simp only [Function.comp_apply]
-    have ha := hlow N hN
-    have hb := hup N
-    have haR : (s (last_index s N) : ℝ) ≤ N := by exact_mod_cast ha
-    have hbR : (N : ℝ) ≤ s (last_index s N + 1) := by exact_mod_cast hb.le
-    have ha3 := hspos (last_index s N)
-    have hb3 := hspos (last_index s N + 1)
-    have hapos : (0 : ℝ) < s (last_index s N) := by linarith
-    have hNpos : (0 : ℝ) < N := by linarith
-    have hlogA : 0 ≤ Real.log (s (last_index s N)) := Real.log_nonneg (by linarith)
-    have hlogAN : Real.log (s (last_index s N)) ≤ Real.log N := Real.log_le_log hapos haR
-    -- (rewrite the lower sequence as one fraction),
-    have hform : nratio K c (s (last_index s N)) *
-        ((s (last_index s N) : ℝ) / s (last_index s N + 1)) =
-        c (s (last_index s N)) * Real.log (s (last_index s N)) ^ 2 /
-          (K * s (last_index s N + 1)) := by
-      unfold nratio
-      have := hapos.ne'
-      have : (s (last_index s N + 1) : ℝ) ≠ 0 := by linarith
-      have := hK.ne'
-      field_simp
-    rw [hform]
-    unfold nratio
-    -- then compare numerators and denominators: c grows, log grows, s(next) ≥ N.
-    apply div_le_div₀ (mul_nonneg (hc0 N) (sq_nonneg _))
-    · exact mul_le_mul (hc ha) (pow_le_pow_left₀ hlogA hlogAN 2) (sq_nonneg _) (hc0 N)
-    · positivity
-    · exact mul_le_mul_of_nonneg_left hbR hK.le
-  -- Upper bound for large N, the same way with the roles swapped.
+    exact (nratio_mono_bound K hK c hc hc0 (le_trans hs0 (hs.monotone (Nat.zero_le _)))
+      (hlow N hN) (hup N).le).1
   · filter_upwards [eventually_ge_atTop (s 0)] with N hN
-    simp only [Function.comp_apply]
-    have ha := hlow N hN
-    have hb := hup N
-    have haR : (s (last_index s N) : ℝ) ≤ N := by exact_mod_cast ha
-    have hbR : (N : ℝ) ≤ s (last_index s N + 1) := by exact_mod_cast hb.le
-    have ha3 := hspos (last_index s N)
-    have hapos : (0 : ℝ) < s (last_index s N) := by linarith
-    have hNpos : (0 : ℝ) < N := by linarith
-    have hbpos : (0 : ℝ) < s (last_index s N + 1) := by linarith
-    have hlogN : 0 ≤ Real.log N := Real.log_nonneg (by linarith)
-    have hlogNB : Real.log N ≤ Real.log (s (last_index s N + 1)) := Real.log_le_log hNpos hbR
-    have hform : nratio K c (s (last_index s N + 1)) *
-        ((s (last_index s N + 1) : ℝ) / s (last_index s N)) =
-        c (s (last_index s N + 1)) * Real.log (s (last_index s N + 1)) ^ 2 /
-          (K * s (last_index s N)) := by
-      unfold nratio
-      have := hapos.ne'
-      have := hbpos.ne'
-      have := hK.ne'
-      field_simp
-    rw [hform]
-    unfold nratio
-    apply div_le_div₀ (mul_nonneg (hc0 _) (sq_nonneg _))
-    · exact mul_le_mul (hc hb.le) (pow_le_pow_left₀ hlogN hlogNB 2) (sq_nonneg _) (hc0 _)
-    · exact mul_pos hK hapos
-    · exact mul_le_mul_of_nonneg_left haR hK.le
+    exact (nratio_mono_bound K hK c hc hc0 (le_trans hs0 (hs.monotone (Nat.zero_le _)))
+      (hlow N hN) (hup N).le).2
 
 /-- **Step:** the count at the squares and the ratio of neighbouring primes give
 the Hardy–Littlewood conjecture for twins from the heuristic. -/
-theorem birdsey_schay_implies_twin_asymptotic_step
-    (h_sq : twin_count_at_squares)
+theorem hardy_littlewood_twin_of_birdsey_schay_heuristic_step
+    (h_sq : twin_count_at_squares_of_birdsey_schay_heuristic)
     (h_r : next_prime_ratio)
     (h_pos : RNS.SingularSeries.hardy_littlewood_constant_pos)
     (h_adm : RNS.Admissibility.zero_two_admissible) :
-    birdsey_schay_implies_twin_asymptotic := by
+    hardy_littlewood_twin_of_birdsey_schay_heuristic := by
   -- Assume the heuristic; get the count at the squares.
-  unfold birdsey_schay_implies_twin_asymptotic
+  unfold hardy_littlewood_twin_of_birdsey_schay_heuristic
   intro hBS
   have hsqe := h_sq hBS
   unfold next_prime_ratio at h_r
@@ -500,16 +487,16 @@ theorem birdsey_schay_implies_twin_asymptotic_step
 
 /-- **Step:** the heuristic gives the Hardy–Littlewood count for twins, and that
 count gives infinitely many twin primes. -/
-theorem birdsey_schay_implies_infinite_twin_primes_step
-    (h_hl : birdsey_schay_implies_twin_asymptotic)
+theorem infinite_twin_primes_of_birdsey_schay_heuristic_step
+    (h_hl : hardy_littlewood_twin_of_birdsey_schay_heuristic)
     (h_inf : RNS.HardyLittlewood.infinite_twin_primes_of_hardy_littlewood_conjecture) :
-    birdsey_schay_implies_infinite_twin_primes :=
+    infinite_twin_primes_of_birdsey_schay_heuristic :=
   fun hBS => h_inf (h_hl hBS)
 
 end RNS.BirdseySchay
 
 #print axioms RNS.BirdseySchay.corrected_share_limit_step
 #print axioms RNS.BirdseySchay.next_prime_ratio_step
-#print axioms RNS.BirdseySchay.twin_count_at_squares_step
-#print axioms RNS.BirdseySchay.birdsey_schay_implies_twin_asymptotic_step
-#print axioms RNS.BirdseySchay.birdsey_schay_implies_infinite_twin_primes_step
+#print axioms RNS.BirdseySchay.twin_count_at_squares_of_birdsey_schay_heuristic_step
+#print axioms RNS.BirdseySchay.hardy_littlewood_twin_of_birdsey_schay_heuristic_step
+#print axioms RNS.BirdseySchay.infinite_twin_primes_of_birdsey_schay_heuristic_step

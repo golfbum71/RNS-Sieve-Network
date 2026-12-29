@@ -8,6 +8,8 @@ import Mathlib.Data.Finset.Card
 import Mathlib.Algebra.BigOperators.Associated
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Tactic.Ring
+import Mathlib.Data.Nat.Squarefree       -- `Nat.coprime_iff_isRelPrime`
+import Mathlib.Algebra.Squarefree.Basic  -- `Finset.squarefree_prod_of_pairwise_isCoprime`
 
 /-!
 # Routine facts about survivors, shared by several proofs
@@ -17,7 +19,7 @@ import Mathlib.Tactic.Ring
 * `sum_one_wheel_removed`: Meissel's identity with a value on every number; `filter_one_wheel_removed`
   is the count of the numbers passing a test that multiplying by the new prime carries to another
   test (with the column test it is the column form).
-* `prod_dvd_iff`, `prod_div_prod_eq_prod_sdiff`: products of wheels.
+* `prod_dvd_iff`, `prod_div_prod_eq_prod_sdiff`, `prod_squarefree_of_primes`: products of wheels.
 * `lehmer_floor`, `eq_mul_add_one_of_mod_eq_one`: the floor arithmetic behind splitting a cycle
   into `k` equal pieces when the new wheel leaves remainder 1 on division by `k`; `piece_count`:
   the survivor count at the end of each piece, shared by UniformSubdivision and LehmerSplit.
@@ -123,6 +125,15 @@ theorem prod_dvd_iff {S : Finset Nat} (hS : ∀ q ∈ S, q.Prime) (n : Nat) :
     S.prod id ∣ n ↔ ∀ q ∈ S, q ∣ n :=
   ⟨fun h q hq => (Finset.dvd_prod_of_mem id hq).trans h,
    fun h => Finset.prod_primes_dvd n (fun a ha => (hS a ha).prime) h⟩
+
+/-- **Routine.** The cycle of distinct prime wheels has no square factor. -/
+theorem prod_squarefree_of_primes (S : Finset Nat) (hS : ∀ p ∈ S, p.Prime) :
+    Squarefree (S.prod id) := by
+  refine Finset.squarefree_prod_of_pairwise_isCoprime (fun a ha b hb hab => ?_)
+    (fun p hp => (hS p hp).prime.squarefree)
+  -- Two distinct prime wheels share no factor.
+  exact Nat.coprime_iff_isRelPrime.mp
+    ((Nat.coprime_primes (hS a (Finset.mem_coe.mp ha)) (hS b (Finset.mem_coe.mp hb))).mpr hab)
 
 /-- **Routine.** Dividing the cycle by the product of some of its wheels leaves the product of the
 others (the chosen wheels need only be nonzero). -/

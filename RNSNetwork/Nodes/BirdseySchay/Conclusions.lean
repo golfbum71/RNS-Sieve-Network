@@ -32,10 +32,10 @@ node proves, without it:
 and, from it:
 
 * at the prime squares the twin count is asymptotically Hardy and
-  Littlewood's prediction (`twin_count_at_squares`);
+  Littlewood's prediction (`twin_count_at_squares_of_birdsey_schay_heuristic`);
 * the twin count is asymptotically Hardy and Littlewood's prediction for
   every bound
-  (`birdsey_schay_implies_twin_asymptotic`): the heuristic implies the
+  (`hardy_littlewood_twin_of_birdsey_schay_heuristic`): the heuristic implies the
   Hardy–Littlewood conjecture for the twin pattern.
 
 So the one Mertens correction lands exactly on Hardy and Littlewood's constant.
@@ -93,7 +93,7 @@ conditional result; the heuristic is not proved).
 **At the prime squares, the heuristic gives Hardy and Littlewood's count.**
 If the heuristic holds, the twin pairs below a prime's square are
 asymptotically the Hardy–Littlewood prediction there. -/
-def twin_count_at_squares : Prop :=
+def twin_count_at_squares_of_birdsey_schay_heuristic : Prop :=
   birdsey_schay_heuristic →
     Asymptotics.IsEquivalent Filter.atTop
       (fun n => twin_pairs_below (Nat.nth Nat.Prime n ^ 2))
@@ -104,7 +104,7 @@ asymptotic holds at every bound, not only at prime squares (a conditional result
 
 **The heuristic implies Hardy–Littlewood for twins.** If the heuristic
 holds, the Hardy–Littlewood conjecture holds for the twin pattern {0, 2}. -/
-def birdsey_schay_implies_twin_asymptotic : Prop :=
+def hardy_littlewood_twin_of_birdsey_schay_heuristic : Prop :=
   birdsey_schay_heuristic → RNS.HardyLittlewood.hardy_littlewood_conjecture {0, 2}
 
 /-- In plain words: If the Birdsey–Schay heuristic holds, then there are infinitely many twin
@@ -112,9 +112,9 @@ primes (a conditional result; the heuristic is not proved).
 
 **The heuristic would give infinitely many twin primes.** If the heuristic
 holds, infinitely many primes have their successor-but-one also prime. This
-joins `birdsey_schay_implies_twin_asymptotic` to Hardy and Littlewood's
+joins `hardy_littlewood_twin_of_birdsey_schay_heuristic` to Hardy and Littlewood's
 `infinite_twin_primes_of_hardy_littlewood_conjecture`. -/
-def birdsey_schay_implies_infinite_twin_primes : Prop :=
+def infinite_twin_primes_of_birdsey_schay_heuristic : Prop :=
   birdsey_schay_heuristic → {n : ℕ | n.Prime ∧ (n + 2).Prime}.Infinite
 
 end RNS.BirdseySchay

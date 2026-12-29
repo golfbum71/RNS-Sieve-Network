@@ -12,7 +12,11 @@ node:
   description: Ramanujan's sum for the combined cycle, the survivors of one cycle turned by a chosen
     frequency and added up, is a product over the wheels. A wheel contributes its size minus 1 if it
     divides the frequency, and minus 1 if not. So each wheel acts on the frequencies independently.
-    Mathlib does not define Ramanujan sums; the sum is defined here.
+    Mathlib does not define Ramanujan sums; the sum is defined here, indexed by the wheels rather
+    than by a modulus, so it is Ramanujan's sum only for the squarefree moduli that are cycles of
+    prime wheels. That is weaker than Ramanujan's sum for every modulus, which is not defined here
+    (kept by Geoffrey Fischer's rule for our own versions of outside results, and to be revisited
+    if a later node needs a general modulus).
   key_step: "multiples_root_sum: the multiples of d in one cycle, turned by a frequency, go round a smaller circle and add up to the circle's size if the frequency is a multiple of it and 0 otherwise; inclusion-exclusion over the wheels then gives the product."
   notation: |
     $W$ is a finite set of primes (the wheels), $|W|$ is how many there are, and $M = \prod_{q \in W} q$ is the cycle length.
@@ -58,3 +62,5 @@ history:
     note: "Fix RamanujanSums build errors; cite BrunTwinSum and GapMoments"
   - date: "2026-11-05"
     note: "Record RamanujanSums as built clean (2026-11-05)"
+  - date: "2026-12-29"
+    note: "Outside review: the wheel sum is Ramanujan's sum only for distinct prime wheels, now said so; noted as weaker than Ramanujan's sum for every modulus and kept, by Geoffrey Fischer's rule for our own versions of outside results"

@@ -88,8 +88,8 @@ def next_prime_ratio : Prop :=
 
 **Proof:** `RNS.BirdseySchay.next_prime_ratio_step` in [`RNSSolutions/BirdseySchay.lean`](../../RNSSolutions/BirdseySchay.lean)
 
-<a id="twin_count_at_squares"></a>
-### `twin_count_at_squares`
+<a id="twin_count_at_squares_of_birdsey_schay_heuristic"></a>
+### `twin_count_at_squares_of_birdsey_schay_heuristic`
 
 If the Birdsey–Schay heuristic holds, then the number of twin pairs below the square of the n-th prime is asymptotically the Hardy–Littlewood prediction at that square (a conditional result; the heuristic is not proved).
 
@@ -112,7 +112,7 @@ conditional result; the heuristic is not proved).
 **At the prime squares, the heuristic gives Hardy and Littlewood's count.**
 If the heuristic holds, the twin pairs below a prime's square are
 asymptotically the Hardy–Littlewood prediction there. -/
-def twin_count_at_squares : Prop :=
+def twin_count_at_squares_of_birdsey_schay_heuristic : Prop :=
   birdsey_schay_heuristic →
     Asymptotics.IsEquivalent Filter.atTop
       (fun n => twin_pairs_below (Nat.nth Nat.Prime n ^ 2))
@@ -129,10 +129,10 @@ def twin_count_at_squares : Prop :=
 
 **Open conjectures in its hypotheses (assumed, never claimed):** `birdsey_schay_heuristic`
 
-**Proof:** `RNS.BirdseySchay.twin_count_at_squares_step` in [`RNSSolutions/BirdseySchay.lean`](../../RNSSolutions/BirdseySchay.lean)
+**Proof:** `RNS.BirdseySchay.twin_count_at_squares_of_birdsey_schay_heuristic_step` in [`RNSSolutions/BirdseySchay.lean`](../../RNSSolutions/BirdseySchay.lean)
 
-<a id="birdsey_schay_implies_twin_asymptotic"></a>
-### `birdsey_schay_implies_twin_asymptotic`
+<a id="hardy_littlewood_twin_of_birdsey_schay_heuristic"></a>
+### `hardy_littlewood_twin_of_birdsey_schay_heuristic`
 
 If the Birdsey–Schay heuristic holds, then the Hardy–Littlewood twin-prime asymptotic holds at every bound, not only at prime squares (a conditional result).
 
@@ -153,7 +153,7 @@ asymptotic holds at every bound, not only at prime squares (a conditional result
 
 **The heuristic implies Hardy–Littlewood for twins.** If the heuristic
 holds, the Hardy–Littlewood conjecture holds for the twin pattern {0, 2}. -/
-def birdsey_schay_implies_twin_asymptotic : Prop :=
+def hardy_littlewood_twin_of_birdsey_schay_heuristic : Prop :=
   birdsey_schay_heuristic → RNS.HardyLittlewood.hardy_littlewood_conjecture {0, 2}
 ```
 
@@ -162,14 +162,14 @@ def birdsey_schay_implies_twin_asymptotic : Prop :=
 - `birdsey_schay_heuristic` (this node) — Birdsey and Schay's heuristic (open, never claimed): along the primes, the twin pairs below a prime's square are asymptotically e^γ/2 times the twin share for the wheels up to that prime times the number of primes up to the square.
 - `hardy_littlewood_conjecture` ([`HardyLittlewood`](HardyLittlewood.md)) — The Hardy–Littlewood conjecture for an offset pattern (open, never claimed): the actual count of prime patterns below the bound is asymptotically equivalent to the predicted main term.
 
-**Rests on:** [`BirdseySchay.twin_count_at_squares`](BirdseySchay.md#twin_count_at_squares), [`BirdseySchay.next_prime_ratio`](BirdseySchay.md#next_prime_ratio), [`SingularSeries.hardy_littlewood_constant_pos`](SingularSeries.md#hardy_littlewood_constant_pos), [`Admissibility.zero_two_admissible`](Admissibility.md#zero_two_admissible)
+**Rests on:** [`BirdseySchay.twin_count_at_squares_of_birdsey_schay_heuristic`](BirdseySchay.md#twin_count_at_squares_of_birdsey_schay_heuristic), [`BirdseySchay.next_prime_ratio`](BirdseySchay.md#next_prime_ratio), [`SingularSeries.hardy_littlewood_constant_pos`](SingularSeries.md#hardy_littlewood_constant_pos), [`Admissibility.zero_two_admissible`](Admissibility.md#zero_two_admissible)
 
 **Open conjectures in its hypotheses (assumed, never claimed):** `birdsey_schay_heuristic`
 
-**Proof:** `RNS.BirdseySchay.birdsey_schay_implies_twin_asymptotic_step` in [`RNSSolutions/BirdseySchay.lean`](../../RNSSolutions/BirdseySchay.lean)
+**Proof:** `RNS.BirdseySchay.hardy_littlewood_twin_of_birdsey_schay_heuristic_step` in [`RNSSolutions/BirdseySchay.lean`](../../RNSSolutions/BirdseySchay.lean)
 
-<a id="birdsey_schay_implies_infinite_twin_primes"></a>
-### `birdsey_schay_implies_infinite_twin_primes`
+<a id="infinite_twin_primes_of_birdsey_schay_heuristic"></a>
+### `infinite_twin_primes_of_birdsey_schay_heuristic`
 
 If the Birdsey–Schay heuristic holds, then there are infinitely many twin primes (a conditional result; the heuristic is not proved).
 
@@ -185,9 +185,9 @@ primes (a conditional result; the heuristic is not proved).
 
 **The heuristic would give infinitely many twin primes.** If the heuristic
 holds, infinitely many primes have their successor-but-one also prime. This
-joins `birdsey_schay_implies_twin_asymptotic` to Hardy and Littlewood's
+joins `hardy_littlewood_twin_of_birdsey_schay_heuristic` to Hardy and Littlewood's
 `infinite_twin_primes_of_hardy_littlewood_conjecture`. -/
-def birdsey_schay_implies_infinite_twin_primes : Prop :=
+def infinite_twin_primes_of_birdsey_schay_heuristic : Prop :=
   birdsey_schay_heuristic → {n : ℕ | n.Prime ∧ (n + 2).Prime}.Infinite
 ```
 
@@ -195,11 +195,11 @@ def birdsey_schay_implies_infinite_twin_primes : Prop :=
 
 - `birdsey_schay_heuristic` (this node) — Birdsey and Schay's heuristic (open, never claimed): along the primes, the twin pairs below a prime's square are asymptotically e^γ/2 times the twin share for the wheels up to that prime times the number of primes up to the square.
 
-**Rests on:** [`BirdseySchay.birdsey_schay_implies_twin_asymptotic`](BirdseySchay.md#birdsey_schay_implies_twin_asymptotic), [`HardyLittlewood.infinite_twin_primes_of_hardy_littlewood_conjecture`](HardyLittlewood.md#infinite_twin_primes_of_hardy_littlewood_conjecture)
+**Rests on:** [`BirdseySchay.hardy_littlewood_twin_of_birdsey_schay_heuristic`](BirdseySchay.md#hardy_littlewood_twin_of_birdsey_schay_heuristic), [`HardyLittlewood.infinite_twin_primes_of_hardy_littlewood_conjecture`](HardyLittlewood.md#infinite_twin_primes_of_hardy_littlewood_conjecture)
 
 **Open conjectures in its hypotheses (assumed, never claimed):** `birdsey_schay_heuristic`
 
-**Proof:** `RNS.BirdseySchay.birdsey_schay_implies_infinite_twin_primes_step` in [`RNSSolutions/BirdseySchay.lean`](../../RNSSolutions/BirdseySchay.lean)
+**Proof:** `RNS.BirdseySchay.infinite_twin_primes_of_birdsey_schay_heuristic_step` in [`RNSSolutions/BirdseySchay.lean`](../../RNSSolutions/BirdseySchay.lean)
 
 ## Explanation
 
@@ -233,6 +233,7 @@ How this node was found and built, including changes of approach that the final 
 - 2026-11-09: BirdseySchay: restore ring in hfrac; drop unused ring
 - 2026-11-09: BirdseySchay: built clean (standard axioms); node list and graph
 - 2026-12-23: BirdseySchay: joined to HardyLittlewood, the heuristic gives infinitely many twin primes
+- 2026-12-29: Outside review: the three conditional claims renamed to say they rest on the heuristic (twin_count_at_squares_of_birdsey_schay_heuristic, hardy_littlewood_twin_of_birdsey_schay_heuristic, infinite_twin_primes_of_birdsey_schay_heuristic); same statements
 
 ## Used by
 

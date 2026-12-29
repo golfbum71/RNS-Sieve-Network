@@ -194,7 +194,7 @@ theorem ramanujan_wheel_product_holds : ramanujan_wheel_product := by
   -- the term is the product of the others if all of them divide n, and 0 otherwise.
   by_cases h : ∀ q ∈ W \ S, q ∣ n
   · rw [if_pos h, if_pos ((RNS.SurvivorFacts.prod_dvd_iff hS' n).mpr h), Nat.cast_prod]
-    rfl
+    simp only [id_eq]
   · rw [if_neg h, if_neg (fun h' => h ((RNS.SurvivorFacts.prod_dvd_iff hS' n).mp h'))]
 
 end RNS.RamanujanSums

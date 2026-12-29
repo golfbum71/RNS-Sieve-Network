@@ -11,13 +11,13 @@
 <a id="pillai_sixteen"></a>
 ### `pillai_sixteen`
 
-In any run of 1 to 16 consecutive positive numbers, some member shares no factor with any other member (Pillai's theorem).
+In any run of 1 to 16 consecutive numbers, some member shares no factor with any other member (Pillai's theorem; here the run may also start at 0).
 
-Any run of 1 to 16 consecutive positive integers has a member coprime to every other member (Pillai's theorem).
+Any run of 1 to 16 consecutive integers has a member coprime to every other member (Pillai's theorem, here also for the run starting at 0).
 
 **In mathematical notation:**
 
-Among any $`k \le 16`$ consecutive numbers $`n, n+1, \dots, n+k-1`$ (with $`n, k \ge 1`$), one is coprime to all the others: for some $`i < k`$,
+Among any $`k \le 16`$ consecutive numbers $`n, n+1, \dots, n+k-1`$ (with $`n \ge 0`$, $`k \ge 1`$), one is coprime to all the others: for some $`i < k`$,
 
 
 ```math
@@ -25,13 +25,14 @@ Among any $`k \le 16`$ consecutive numbers $`n, n+1, \dots, n+k-1`$ (with $`n, k
 ```
 
 ```lean
-/-- In plain words: In any run of 1 to 16 consecutive positive numbers, some member shares no factor
-with any other member (Pillai's theorem).
+/-- In plain words: In any run of 1 to 16 consecutive numbers, some member shares no factor with any
+other member (Pillai's theorem; here the run may also start at 0).
 
-**Pillai's theorem**. Any run of between 1 and 16 consecutive
-positive integers contains a member coprime to every other member. -/
+**Pillai's theorem**. Any run of between 1 and 16 consecutive natural
+numbers contains a member coprime to every other member. Pillai states it for
+positive integers; the run starting at 0 is included here as well. -/
 def pillai_sixteen : Prop :=
-  ∀ n k : Nat, 1 ≤ n → 1 ≤ k → k ≤ 16 →
+  ∀ n k : Nat, 1 ≤ k → k ≤ 16 →
     ∃ i < k, ∀ j < k, j ≠ i → Nat.Coprime (n + i) (n + j)
 ```
 
@@ -107,7 +108,7 @@ def pillai_witness_17_repeats : Prop :=
 
 ## Explanation
 
-Among any 16 or fewer consecutive positive integers one is coprime to all the others (Pillai). For length 17 this fails; the run 2184 to 2200 has every member sharing one of the wheels 2, 3, 5, 7, 11, 13 with another member, and shifting it by any multiple of their combined cycle 30030 keeps that, so there are infinitely many such runs. (That it fails for every length from 17 on is Brauer's 1941 theorem, not formalized here.)
+Among any 16 or fewer consecutive integers one is coprime to all the others (Pillai, for positive integers; here the run may start at 0 as well). For length 17 this fails; the run 2184 to 2200 has every member sharing one of the wheels 2, 3, 5, 7, 11, 13 with another member, and shifting it by any multiple of their combined cycle 30030 keeps that, so there are infinitely many such runs. (Pillai showed it fails for lengths 17 to 430, and Brauer (1941) for every length from 17 on, which needs larger wheels and is not formalized here.)
 
 **Key step:** coprime_of_good: two members of a run of at most 16 differ by at most 15, so any common prime is one of the wheels up to 13; a member is therefore free of the others when each of those wheels dividing it has no other multiple in the run, and that depends only on the start modulo 30030, which the kernel checks block by block.
 
@@ -115,6 +116,8 @@ Among any 16 or fewer consecutive positive integers one is coprime to all the ot
 
 Published work this node rests on or relates to; each entry says how.
 
+- [S. S. Pillai, On m consecutive integers I, Proc. Indian Acad. Sci. Sect. A 11 (1940), 6-12](https://doi.org/10.1007/BF03050543) — the bound 16, and runs of every length from 17 to 430 with no member coprime to the others
+- [A. Brauer, On a property of k consecutive integers, Bull. Amer. Math. Soc. 47 (1941), 328-331](https://doi.org/10.1090/S0002-9904-1941-07455-0) — such runs for every length from 17 on (not formalized here)
 - [M. Waldschmidt, S. S. Pillai's work on consecutive integers (lecture notes, 2006)](https://webusers.imj-prg.fr/%7Emichel.waldschmidt/articles/pdf/Kumbakonam21122006.pdf) — states both halves and the run from 2184 with shifts by multiples of 30030
 - [Arithmetic Progressions in a Unique Factorization Domain (arXiv:1108.1267)](https://ar5iv.labs.arxiv.org/html/1108.1267) — history of Pillai's and Brauer's results and the arithmetic-progression form
 
@@ -134,6 +137,7 @@ How this node was found and built, including changes of approach that the final 
 - 2026-11-06: PillaiBrauer: draft proof of pillai_sixteen by a kernel-checked cycle pass
 - 2026-11-06: PillaiBrauer: split the cycle check into 30 kernel checks
 - 2026-11-06: PillaiBrauer: pillai_sixteen proved (standard axioms); docs and graph
+- 2026-12-29: Outside review: pillai_sixteen no longer assumes the run starts at 1 or above (the condition was unneeded; the claim now also covers the run from 0). Attribution fixed: Pillai (1940) for the bound 16 and lengths 17 to 430, Brauer (1941) for every length from 17, with both papers cited
 
 ## Files
 
