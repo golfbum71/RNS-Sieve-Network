@@ -189,7 +189,7 @@ def column_legendre_count : Prop :=
 
 The survivors up to any point are a signed count over choices of wheels (Legendre). At a fraction of the cycle, the survivors minus their proportional share, times the fraction's denominator, are minus a signed sum of remainders, one for each choice of wheels; so an even split is exactly the vanishing of that sum. The identity behind Germain's criterion.
 
-**Key step:** survives_expand: "survives every wheel" as 1 or 0 is the product over the wheels of (1 − divides), and multiplying that product out gives the alternating sum over choices of wheels (inclusion-exclusion).
+**Key step:** legendre_count is BuchstabIdentity's weighted_legendre with every weight 1 and factor 1 (the column form with weight 1 on one column); the sawtooth identity then follows term by term from k times the floor of aM'/k being aM' minus its remainder on division by k.
 
 ## Published sources
 

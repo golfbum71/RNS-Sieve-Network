@@ -19,11 +19,11 @@ less the old count at the point divided by the new prime).
 
 Upper side, at a whole number `n`: let `b` be the first survivor of the old
 wheels above `n / p`, and `r` how far `n` sits below `p * b`.
-* Bound A: the old gap at `n / p` is at least `-D` plus `r` times the share
-  over `p` (the gap only falls between survivors), so the new gap is at most
+* Bound A: the old discrepancy at `n / p` is at least `-D` plus `r` times the share
+  over `p` (the discrepancy only falls between survivors), so the new discrepancy is at most
   `2 * D - r * share / p`.
 * Bound B: the new count only grows up to `p * b`, where the subtracted old
-  count has just jumped up by one at the survivor `b`; so the new gap is at most
+  count has just jumped up by one at the survivor `b`; so the new discrepancy is at most
   `2 * D - 1 + r * share * (p - 1) / p`.
 If `r * share` is at least 1, A gives `2 * D - 1 / p`; otherwise B does.
 Lower side, just before `n + 1`: the same with the last survivor at or below
@@ -44,10 +44,8 @@ private theorem count_upto_def (W : Finset ℕ) (n : ℕ) :
 
 /-- **Routine.** Survivors up to a smaller point are among the survivors up to a larger one. -/
 private theorem survivors_upto_mono (W : Finset ℕ) {m n : ℕ} (h : m ≤ n) :
-    survivors_upto W m ⊆ survivors_upto W n := by
-  intro k hk
-  simp only [survivors_upto, Finset.mem_filter, Finset.mem_Icc] at hk ⊢
-  exact ⟨⟨hk.1.1, le_trans hk.1.2 h⟩, hk.2⟩
+    survivors_upto W m ⊆ survivors_upto W n :=
+  Finset.filter_subset_filter _ (Finset.Icc_subset_Icc_right h)
 
 /-- **Routine.** The count only grows. -/
 private theorem count_upto_mono (W : Finset ℕ) {m n : ℕ} (h : m ≤ n) :
@@ -116,11 +114,11 @@ private theorem share_nonneg (W : Finset ℕ) : 0 ≤ share W := by
   unfold share
   exact div_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _)
 
-/-- **Step (upper side).** With `q = n / p` and the old gap bound `D`, the new
-gap at `n` is at most `2 * D - 1 / p`.
+/-- **Step (upper side).** With `q = n / p` and the old discrepancy bound `D`, the new
+discrepancy at `n` is at most `2 * D - 1 / p`.
 
 Roadmap: take the first old survivor `b0 + 1` above `q` and let `r` be how far
-`n` sits below `p * (b0 + 1)`. Bound A uses the old gap at `n` and at `b0`;
+`n` sits below `p * (b0 + 1)`. Bound A uses the old discrepancy at `n` and at `b0`;
 Bound B uses that the new count only grows up to `p * (b0 + 1)`. One of the two
 gives the result, according to whether `r` times the share is at least 1. -/
 private theorem upper_side (W : Finset ℕ) (p : ℕ) (D : ℚ) (hp : p.Prime)
@@ -150,7 +148,7 @@ private theorem upper_side (W : Finset ℕ) (p : ℕ) (D : ℚ) (hp : p.Prime)
   have hnle : n ≤ p * (b0 + 1) := by nlinarith
   obtain ⟨r, hr⟩ : ∃ r, p * (b0 + 1) = n + r := Nat.exists_eq_add_of_le hnle
   have hrq : (p : ℚ) * ((b0 : ℚ) + 1) = n + r := by exact_mod_cast hr
-  -- the old gap bounds used: at `n` (upper), at `b0` (lower), at `p * (b0 + 1)` (upper)
+  -- the old discrepancy bounds used: at `n` (upper), at `b0` (lower), at `p * (b0 + 1)` (upper)
   have h1 := (hD n).1
   have h3 := (hD b0).2
   have h4 := (hD (p * (b0 + 1))).1
@@ -160,7 +158,7 @@ private theorem upper_side (W : Finset ℕ) (p : ℕ) (D : ℚ) (hp : p.Prime)
     count_upto_mono _ hnle
   rw [hM n, hM (p * (b0 + 1)), Nat.mul_div_cancel_left _ hp.pos, hjump, hqd] at h6
   rw [hq_eq]
-  -- **Routine.** The new gap at `n`, rewritten through the old gaps at `n` and `b0`.
+  -- **Routine.** The new discrepancy at `n`, through the old discrepancies at `n` and `b0`.
   have idA : count_upto W n - count_upto W b0 - (n : ℚ) * (share W * ((p : ℚ) - 1) / p)
       = (count_upto W n - (n : ℚ) * share W) - (count_upto W b0 - ((b0 : ℚ) + 1) * share W)
         - (r : ℚ) * share W / p := by
@@ -168,7 +166,7 @@ private theorem upper_side (W : Finset ℕ) (p : ℕ) (D : ℚ) (hp : p.Prime)
     rw [en]
     field_simp
     ring
-  -- **Routine.** The same at `p * (b0 + 1)`, through the old gaps there and at `b0`.
+  -- **Routine.** The same at `p * (b0 + 1)`, through the old discrepancies there and at `b0`.
   have idB : count_upto W (p * (b0 + 1)) - (count_upto W b0 + 1)
         - (n : ℚ) * (share W * ((p : ℚ) - 1) / p)
       = (count_upto W (p * (b0 + 1)) - (p : ℚ) * ((b0 : ℚ) + 1) * share W)
@@ -269,7 +267,7 @@ private theorem lower_side_pos (W : Finset ℕ) (p : ℕ) (D : ℚ) (hp : p.Prim
   have hle1 : p * (a0 + 1) ≤ n + 1 := by nlinarith
   obtain ⟨r, hr⟩ : ∃ r, n + 1 = p * (a0 + 1) + r := Nat.exists_eq_add_of_le hle1
   have hrq : (p : ℚ) * ((a0 : ℚ) + 1) + r = n + 1 := by exact_mod_cast hr.symm
-  -- the old gap bounds used: at `n` (lower), at `a0 + 1` (upper), at the point (lower)
+  -- the old discrepancy bounds used: at `n` (lower), at `a0 + 1` (upper), at the point (lower)
   have g1 := (hD n).2
   have g3 := (hD (a0 + 1)).1
   push_cast at g3
@@ -283,7 +281,7 @@ private theorem lower_side_pos (W : Finset ℕ) (p : ℕ) (D : ℚ) (hp : p.Prim
     count_upto_mono _ hm_le_n
   rw [hM (p * a0 + (p - 1)), hM n, hm_div, hqd, hq_eq] at g6
   rw [hq_eq]
-  -- **Routine.** The new gap, rewritten through the old gaps at `n` and `a0 + 1`.
+  -- **Routine.** The new discrepancy, rewritten through the old discrepancies at `n` and `a0 + 1`.
   have idA : count_upto W n - count_upto W (a0 + 1)
         - ((n : ℚ) + 1) * (share W * ((p : ℚ) - 1) / p)
       = (count_upto W n - ((n : ℚ) + 1) * share W)
@@ -293,7 +291,7 @@ private theorem lower_side_pos (W : Finset ℕ) (p : ℕ) (D : ℚ) (hp : p.Prim
     rw [en]
     field_simp
     ring
-  -- **Routine.** The same at the point, through the old gaps there and at `a0`.
+  -- **Routine.** The same at the point, through the old discrepancies there and at `a0`.
   have idB : count_upto W (p * a0 + (p - 1)) - count_upto W a0
         - ((n : ℚ) + 1) * (share W * ((p : ℚ) - 1) / p)
       = (count_upto W (p * a0 + (p - 1)) - (p : ℚ) * ((a0 : ℚ) + 1) * share W)
@@ -335,8 +333,8 @@ private theorem lower_side_pos (W : Finset ℕ) (p : ℕ) (D : ℚ) (hp : p.Prim
       ring
     linarith
 
-/-- **Step (lower side).** With `q = n / p` and the old gap bound `D`, the new
-gap just before `n + 1` is at least `-(2 * D - 1 / p)`.
+/-- **Step (lower side).** With `q = n / p` and the old discrepancy bound `D`, the new
+discrepancy just before `n + 1` is at least `-(2 * D - 1 / p)`.
 
 Roadmap: if `q = 0` the old bound at `n` gives it directly. Otherwise take the
 last old survivor `a0 + 1` at or below `q` and let `r` be how far `n + 1` sits
@@ -406,7 +404,7 @@ private theorem share_insert (hF : RNS.UniformSubdivision.frozen_wheels_repeat) 
   field_simp
 
 /-- The claim `discrepancy_bound_insert`: **adding one wheel at most doubles the
-largest gap, minus one over the new prime**, as a step from
+largest discrepancy, minus one over the new prime**, as a step from
 `UniformSubdivision.frozen_wheels_repeat` and
 `BuchstabIdentity.legendre_phi_recurrence` (Meissel's identity).
 

@@ -12,20 +12,14 @@ import Mathlib
 
 Imports claims only, never other nodes' proofs. Rests on no other node.
 
-Idea. Legendre's recurrence: split the survivors of the old wheels by whether
-the new prime divides them. Those it does not divide are the survivors of all
-the wheels. Those it divides are the new prime times a number up to the bound
-divided by the prime; that number survives the old wheels, because a prime
-wheel dividing the product divides one of the two factors and is not the new
-prime. Dividing by the new prime and multiplying back is the bijection.
-
-Buchstab's identity and the product form: add the new wheels one at a time,
-largest last, using the recurrence (or the product rule) at each step.
-
-The weighted claims carry a weight on every position and a fixed factor; the
-iterated form applies Buchstab's identity round after round. The weighted
-claims are proved first, and the counting claims are their case with every
-weight 1 and factor 1. The product form is Mathlib's.
+Idea. The weighted Legendre recurrence is the shared Meissel identity
+`SurvivorFacts.sum_one_wheel_removed`: the old survivors that the new prime
+divides are exactly the new prime times the old survivors up to the bound
+divided by it. Legendre's identity follows by adding the wheels one at a time,
+and Buchstab's identity by adding the new wheels largest last; the iterated
+form applies Buchstab's identity round after round. The counting claims are
+the case with every weight 1 and factor 1, and the product form is Mathlib's
+`Finset.prod_one_sub_ordered`.
 -/
 
 namespace RNS.BuchstabIdentity
@@ -59,7 +53,7 @@ private theorem filter_insert_lt {E : Finset Nat} {a q : Nat} (hlt : ∀ x ∈ E
 The weighted recurrence is the shared Meissel identity, with each survivor
 carrying its weight. Legendre's
 identity follows by adding the wheels one at a time. Buchstab's identity
-follows as before, adding the new wheels largest last. The iterated form
+follows by adding the new wheels largest last. The iterated form
 applies Buchstab's identity to every term of the last round, and regroups the
 results: a set of `k` new wheels together with a further new wheel below all
 of them is the same thing as a set of `k + 1` new wheels, listed by its

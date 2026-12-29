@@ -836,7 +836,7 @@ graph LR
     c15["interval_spread_bound"]
     c16["column_imbalance_bound"]
   end
-  subgraph s6["<b>33. LargestGap — the largest gap from the proportional share</b>"]
+  subgraph s6["<b>33. LargestGap — the largest discrepancy from the proportional share</b>"]
     c17["discrepancy_bound_insert"]
   end
   subgraph s7["<b>34. LehmerExcess — the closed form for the 6n-1 type (Codecà–Nair)</b>"]
@@ -3697,7 +3697,7 @@ Nodes that apply the RNS to published work: proven results, cited theorems, or s
 | 30 | [`BlockingRuns`](docs/nodes/BlockingRuns.md) | blocking runs and the largest survivor gap | proved in Lean |
 | 31 | [`CeilingOvershoot`](docs/nodes/CeilingOvershoot.md) | the wheel product overshoots the primes by about 12% | proved in Lean |
 | 32 | [`BirdseySchay`](docs/nodes/BirdseySchay.md) | the twin share carried below the ceiling | proved in Lean; rests on open conjectures as hypotheses |
-| 33 | [`LargestGap`](docs/nodes/LargestGap.md) | the largest gap from the proportional share | proved in Lean |
+| 33 | [`LargestGap`](docs/nodes/LargestGap.md) | the largest discrepancy from the proportional share | proved in Lean |
 | 34 | [`LehmerExcess`](docs/nodes/LehmerExcess.md) | the closed form for the 6n-1 type (Codecà–Nair) | proved in Lean |
 | 35 | [`GermainCriterion`](docs/nodes/GermainCriterion.md) | Germain's exact criterion for an even split | proved in Lean |
 | 36 | [`Sawtooth`](docs/nodes/Sawtooth.md) | the survivor count minus its proportional share | proved in Lean |
