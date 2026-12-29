@@ -42,8 +42,7 @@ def trunc_prod (W : Finset Nat) (x : Nat → ℝ) (t : Nat) : ℝ :=
 
 /-- The sum, over the sets of exactly `k` wheels, of the product of their shares: the `k`-th
 elementary symmetric sum of the shares. It equals Mathlib's `Multiset.esymm` of the shares
-(`Finset.esymm_map_val`); it is kept in this form because the proofs here add one wheel at a time,
-and Mathlib has no such recurrence for `Multiset.esymm`. -/
+(`Finset.esymm_map_val`); the proofs use Mathlib's facts about it. -/
 def esymm_k (W : Finset Nat) (x : Nat → ℝ) (k : Nat) : ℝ :=
   ∑ D ∈ W.powerset.filter (fun D => D.card = k), ∏ p ∈ D, x p
 

@@ -4,6 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Geoffrey Fischer
 -/
 import RNSNetwork.Nodes.BrunTruncation.Conclusions
+import RNSSolutions.Shared.BrunSieveFacts
+import Mathlib.RingTheory.MvPolynomial.Symmetric.Defs   -- `Multiset.esymm_cons`
 import Mathlib.Algebra.BigOperators.Group.Finset.Powerset -- `Finset.sum_powerset_insert`
 import Mathlib.Algebra.BigOperators.Ring.Finset            -- `Finset.mul_sum`
 import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset -- `Finset.prod_le_one₀`
@@ -16,7 +18,8 @@ import Mathlib.Tactic.NormNum
 /-!
 # Proofs for BrunTruncation
 
-Imports claims only, never other nodes' proofs. Rests on no other node.
+Imports claims only, never other nodes' proofs. Rests on no other node; the sums over sets of
+wheels use the shared `BrunSieveFacts` and Mathlib's `Multiset.esymm`.
 
 Idea. Add one wheel at a time. Adding a wheel with share `a` multiplies the
 product by one minus `a`. In the stopped sum, the sets that leave the new
@@ -40,81 +43,54 @@ open Finset
 
 /-! ### Adding one wheel -/
 
-/-- **Routine.** The truncated sum written over all sets, with the long ones counted as 0. -/
-theorem trunc_prod_ite (W : Finset ℕ) (x : ℕ → ℝ) (t : ℕ) :
-    trunc_prod W x t =
-      ∑ D ∈ W.powerset, if D.card ≤ t then (-1 : ℝ) ^ D.card * ∏ p ∈ D, x p else 0 := by
+/-- **Routine.** The truncated sum is the shared sum over sets of at most `t` wheels, with each
+share negated: `(−1)^|D| ∏ x = ∏ (−x)`. -/
+theorem trunc_prod_eq_bounded_sets (W : Finset ℕ) (x : ℕ → ℝ) (t : ℕ) :
+    trunc_prod W x t = ∑ D ∈ W.powerset.filter (fun D => D.card ≤ t), ∏ p ∈ D, -x p := by
   unfold trunc_prod
-  rw [Finset.sum_filter]
-
-/-- **Routine.** The k-th elementary symmetric sum written over all sets, with the wrong-sized ones
-counted as 0. -/
-theorem esymm_ite (W : Finset ℕ) (x : ℕ → ℝ) (k : ℕ) :
-    esymm_k W x k = ∑ D ∈ W.powerset, if D.card = k then ∏ p ∈ D, x p else 0 := by
-  unfold esymm_k
-  rw [Finset.sum_filter]
+  exact Finset.sum_congr rfl fun D _ => (Finset.prod_neg x).symm
 
 /-- **Routine.** Truncating at 0 wheels leaves just the empty set's term, 1. -/
 theorem trunc_prod_zero (W : Finset ℕ) (x : ℕ → ℝ) : trunc_prod W x 0 = 1 := by
-  unfold trunc_prod
-  have h : W.powerset.filter (fun D => D.card ≤ 0) = W.powerset.filter (fun D => D.card = 0) :=
-    Finset.filter_congr (fun D _ => Nat.le_zero)
-  -- (the sets with no members: only the empty set, Mathlib's `Finset.powersetCard_zero`)
-  rw [h, ← Finset.powersetCard_eq_filter, Finset.powersetCard_zero, Finset.sum_singleton]
-  simp
-
-/-- **Routine.** The 0-th elementary symmetric sum is 1. -/
-theorem esymm_zero (W : Finset ℕ) (x : ℕ → ℝ) : esymm_k W x 0 = 1 := by
-  unfold esymm_k
-  rw [← Finset.powersetCard_eq_filter, Finset.powersetCard_zero, Finset.sum_singleton]
-  simp
+  rw [trunc_prod_eq_bounded_sets, RNS.BrunSieveFacts.bounded_sets_zero]
 
 /-- **Key.** Adding one wheel a: the new truncated sum at t + 1 is the old one at t + 1 minus (share
-of a) × the old one at t. -/
+of a) × the old one at t (the shared `BrunSieveFacts.bounded_sets_insert` with the shares
+negated). -/
 theorem trunc_prod_insert (s : Finset ℕ) (a : ℕ) (ha : a ∉ s) (x : ℕ → ℝ) (t : ℕ) :
     trunc_prod (insert a s) x (t + 1) = trunc_prod s x (t + 1) - x a * trunc_prod s x t := by
-  -- Split the sets into those without a and those with a.
-  rw [trunc_prod_ite, trunc_prod_ite, trunc_prod_ite, Finset.sum_powerset_insert ha,
-    Finset.mul_sum, sub_eq_add_neg, ← Finset.sum_neg_distrib]
-  congr 1
-  apply Finset.sum_congr rfl
-  -- For a set D without a, compare D ∪ {a}:
-  intro D hD
-  have haD : a ∉ D := fun h => ha (Finset.mem_powerset.mp hD h)
-  -- it has one more member, and its product has one more factor (share of a).
-  rw [Finset.card_insert_of_notMem haD, Finset.prod_insert haD]
-  -- It is counted at t + 1 exactly when D is counted at t.
-  by_cases h : D.card ≤ t
-  · rw [if_pos (show D.card + 1 ≤ t + 1 by omega), if_pos h]
-    ring
-  · rw [if_neg (show ¬ (D.card + 1 ≤ t + 1) by omega), if_neg h]
-    ring
-
-/-- **Key.** Adding one wheel a: the (k + 1)-th symmetric sum gains (share of a) × the k-th. -/
-theorem esymm_insert (s : Finset ℕ) (a : ℕ) (ha : a ∉ s) (x : ℕ → ℝ) (k : ℕ) :
-    esymm_k (insert a s) x (k + 1) = esymm_k s x (k + 1) + x a * esymm_k s x k := by
-  -- Split the sets into those without a and those with a.
-  rw [esymm_ite, esymm_ite, esymm_ite, Finset.sum_powerset_insert ha, Finset.mul_sum]
-  congr 1
-  apply Finset.sum_congr rfl
-  -- For a set D without a, D ∪ {a} has one more member and one more factor.
-  intro D hD
-  have haD : a ∉ D := fun h => ha (Finset.mem_powerset.mp hD h)
-  rw [Finset.card_insert_of_notMem haD, Finset.prod_insert haD]
-  by_cases h : D.card = k
-  · rw [if_pos (show D.card + 1 = k + 1 by omega), if_pos h]
-  · rw [if_neg (show ¬ (D.card + 1 = k + 1) by omega), if_neg h]
-    ring
+  rw [trunc_prod_eq_bounded_sets, trunc_prod_eq_bounded_sets, trunc_prod_eq_bounded_sets,
+    RNS.BrunSieveFacts.bounded_sets_insert s a ha (fun p => -x p) t]
+  ring
 
 /-- **Routine.** With no wheels, the truncated sum is 1. -/
 theorem trunc_prod_empty (x : ℕ → ℝ) (t : ℕ) : trunc_prod ∅ x t = 1 := by
-  rw [trunc_prod_ite, Finset.powerset_empty, Finset.sum_singleton]
-  simp
+  rw [trunc_prod_eq_bounded_sets, Finset.powerset_empty, Finset.filter_singleton,
+    if_pos (by simp), Finset.sum_singleton, Finset.prod_empty]
 
-/-- **Routine.** With no wheels, the symmetric sums past 0 are 0. -/
-theorem esymm_empty_succ (x : ℕ → ℝ) (k : ℕ) : esymm_k ∅ x (k + 1) = 0 := by
-  rw [esymm_ite, Finset.powerset_empty, Finset.sum_singleton, Finset.card_empty,
-    if_neg (show ¬ (0 = k + 1) by omega)]
+/-- **Routine.** `esymm_k` is Mathlib's elementary symmetric sum of the shares
+(`Finset.esymm_map_val`). -/
+theorem esymm_k_eq_esymm (W : Finset ℕ) (x : ℕ → ℝ) (k : ℕ) :
+    esymm_k W x k = (W.val.map x).esymm k := by
+  unfold esymm_k
+  rw [Finset.esymm_map_val, Finset.powersetCard_eq_filter]
+
+/-- **Routine.** The 0-th elementary symmetric sum is 1 (Mathlib's `Multiset.esymm_zero`). -/
+theorem esymm_k_zero (W : Finset ℕ) (x : ℕ → ℝ) : esymm_k W x 0 = 1 := by
+  rw [esymm_k_eq_esymm, Multiset.esymm_zero]
+
+/-- **Key.** Adding one wheel a: the (k + 1)-th symmetric sum gains (share of a) × the k-th
+(Mathlib's `Multiset.esymm_cons`). -/
+theorem esymm_k_insert (s : Finset ℕ) (a : ℕ) (ha : a ∉ s) (x : ℕ → ℝ) (k : ℕ) :
+    esymm_k (insert a s) x (k + 1) = esymm_k s x (k + 1) + x a * esymm_k s x k := by
+  rw [esymm_k_eq_esymm, esymm_k_eq_esymm, esymm_k_eq_esymm, Finset.insert_val_of_notMem ha,
+    Multiset.map_cons, Multiset.esymm_cons]
+
+/-- **Routine.** With no wheels, the symmetric sums past 0 are 0 (Mathlib's
+`Multiset.esymm_of_card_lt`). -/
+theorem esymm_k_empty_succ (x : ℕ → ℝ) (k : ℕ) : esymm_k ∅ x (k + 1) = 0 := by
+  rw [esymm_k_eq_esymm]
+  exact Multiset.esymm_of_card_lt (by simp)
 
 /-! ### Stopping early -/
 
@@ -126,7 +102,7 @@ theorem truncation_error_holds : truncation_error := by
   -- No wheels: the error is 0, and so is the next term.
   | empty =>
     intro t _
-    rw [trunc_prod_empty, Finset.prod_empty, sub_self, mul_zero, esymm_empty_succ]
+    rw [trunc_prod_empty, Finset.prod_empty, sub_self, mul_zero, esymm_k_empty_succ]
     exact ⟨le_refl 0, le_refl 0⟩
   -- Adding a wheel a with share between 0 and 1.
   | insert a s ha ih =>
@@ -148,7 +124,7 @@ theorem truncation_error_holds : truncation_error := by
     cases t with
     -- t = 0: the truncated sum is 1, and the next term is (old sum of shares) + share of a.
     | zero =>
-      rw [trunc_prod_zero, pow_zero, one_mul, esymm_insert s a ha x 0, esymm_zero]
+      rw [trunc_prod_zero, pow_zero, one_mul, esymm_k_insert s a ha x 0, esymm_k_zero]
       obtain ⟨h1, h2⟩ := ih 0 hxs
       rw [trunc_prod_zero, pow_zero, one_mul] at h1 h2
       constructor
@@ -157,7 +133,7 @@ theorem truncation_error_holds : truncation_error := by
       · nlinarith [mul_nonneg hxa0 (sub_nonneg.mpr hP1)]
     -- t + 1: use the one-wheel step for both the truncated sum and the symmetric sum.
     | succ t =>
-      rw [trunc_prod_insert s a ha x t, esymm_insert s a ha x (t + 1)]
+      rw [trunc_prod_insert s a ha x t, esymm_k_insert s a ha x (t + 1)]
       -- Old bounds at t + 1 and at t.
       obtain ⟨h1, h2⟩ := ih (t + 1) hxs
       obtain ⟨h3, h4⟩ := ih t hxs
@@ -207,8 +183,8 @@ theorem esymm_power_bound_holds : esymm_power_bound := by
   | empty =>
     intro k _
     cases k with
-    | zero => rw [esymm_zero]; simp
-    | succ k => rw [esymm_empty_succ]; simp
+    | zero => rw [esymm_k_zero]; simp
+    | succ k => rw [esymm_k_empty_succ]; simp
   -- Adding a wheel a with share at least 0.
   | insert a s ha ih =>
     intro k hx
@@ -220,10 +196,10 @@ theorem esymm_power_bound_holds : esymm_power_bound := by
     -- Two cases on k.
     cases k with
     -- k = 0: 1 ≤ 1.
-    | zero => rw [esymm_zero]; simp
+    | zero => rw [esymm_k_zero]; simp
     -- k + 1: the new sum is the old (k + 1)-th sum plus (share of a) × the old k-th sum.
     | succ k =>
-      rw [esymm_insert s a ha x k, Finset.sum_insert ha]
+      rw [esymm_k_insert s a ha x k, Finset.sum_insert ha]
       -- Bounds for the old sums at k + 1 and at k.
       have ih1 := ih (k + 1) hxs
       have ih2 := ih k hxs

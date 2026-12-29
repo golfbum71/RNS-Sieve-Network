@@ -135,4 +135,6 @@ history:
   - date: "2026-11-15"
     note: "PatternUpperBound, GermainReciprocals, GapPairs (Ford's first-power form): built clean (standard axioms); node list and graph"
   - date: "2026-12-29"
-    note: "Outside review: the periodic-count lemmas moved to the shared PeriodicCount module (same proofs, shared with BrunTwinCount)"
+    note: "Outside review: the periodic-count lemmas moved to the shared PeriodicCount module (same proofs)"
+  - date: "2026-12-29"
+    note: "BrunTwinCount now proves its counts for m (m + c) from pattern_multiples_count, at the forms m and m + c"

@@ -200,7 +200,7 @@ Published work this node rests on or relates to; each entry says how.
 
 Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
 
-- [`BrunPureSieve`](BrunPureSieve.md) — Proves legendre_count a second way (legendre_count_pointwise, a pointwise expansion of each number's sign), recorded as the second-route justification; this node's designated proof takes BuchstabIdentity's weighted identity. Two routes kept on purpose (Geoffrey Fischer's rule for results reached two ways)
+- [`BrunPureSieve`](BrunPureSieve.md) — Proves legendre_count a second way (legendre_count_holds, a pointwise expansion of each number's sign), recorded as the second-route justification; this node's designated proof takes BuchstabIdentity's weighted identity. Two routes kept on purpose (Geoffrey Fischer's rule for results reached two ways)
 
 ## History
 
