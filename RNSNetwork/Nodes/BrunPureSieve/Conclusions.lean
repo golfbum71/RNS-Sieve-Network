@@ -83,17 +83,4 @@ def bonferroni_odd_fn : Prop :=
   ∀ (W : Finset Nat) (g : Nat → Nat) (N t : Nat), (∀ q ∈ W, q.Prime) → Odd t →
     truncated_count_fn W g N t ≤ ((sifted W g N).card : ℤ)
 
-/-- In plain words: For the twin pattern (no wheel dividing n × (n + 2)), stopping inclusion-
-exclusion at an even size gives an upper bound on the twin survivors (the first stage of Brun's
-upper bound).
-
-**The even-depth truncation inequality for the twin pattern** (the first step towards Brun's
-upper bound). The positions `n` from 1 to `N`
-at which no wheel divides `n (n + 2)` are at most inclusion–exclusion stopped
-at an even number of wheels. -/
-def twin_bonferroni_upper : Prop :=
-  ∀ (W : Finset Nat) (N t : Nat), (∀ q ∈ W, q.Prime) → Even t →
-    ((sifted W (fun n => n * (n + 2)) N).card : ℤ) ≤
-      truncated_count_fn W (fun n => n * (n + 2)) N t
-
 end RNS.BrunPureSieve

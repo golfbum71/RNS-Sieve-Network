@@ -17,7 +17,7 @@ import Mathlib.Tactic.NormNum
 # Proofs for BrunTwinBound
 
 Imports claims only, never other nodes' proofs. The bound is a step from
-`BrunPureSieve.twin_bonferroni_upper`, `BrunTwinCount.twin_multiples_count`
+`BrunPureSieve.bonferroni_even_fn` (at g(n) = n(n + 2)), `BrunTwinCount.twin_multiples_count`
 and `BrunTruncation.truncation_error`, taken as named hypotheses; the arrows
 are joined in `RNSSolutions/Assemble.lean`. The link to twin primes rests on
 no other node.
@@ -39,7 +39,7 @@ open RNS.BrunPureSieve RNS.BrunTwinCount RNS.BrunTruncation
 /-- **Routine.**
 
 The twin roots over the product is the product of the twin shares. -/
-theorem twin_g_prod (D : Finset ℕ) :
+theorem twin_rho_div_prod (D : Finset ℕ) :
     ((twin_rho D : ℕ) : ℝ) / ((D.prod id : ℕ) : ℝ) = ∏ p ∈ D, twin_g p := by
   -- Write both sides as products over the set (the twin roots as reals: shared `twin_rho_cast`).
   rw [RNS.BrunSieveFacts.twin_rho_cast]
@@ -50,7 +50,7 @@ theorem twin_g_prod (D : Finset ℕ) :
 
 /-- The claim `twin_sifted_bound`, from Brun's Bonferroni bound for twins, the twin multiples count
 and the truncation error. -/
-theorem twin_sifted_bound_step (hbon : twin_bonferroni_upper) (hcount : twin_multiples_count)
+theorem twin_sifted_bound_step (hbon : bonferroni_even_fn) (hcount : twin_multiples_count)
     (htr : truncation_error) : twin_sifted_bound := by
   -- Take the wheels, N and an even cut-off t.
   intro W N t hW ht
@@ -59,7 +59,7 @@ theorem twin_sifted_bound_step (hbon : twin_bonferroni_upper) (hcount : twin_mul
     ⟨(RNS.BrunSieveFacts.twin_g_bounds p (hW p hp)).1, RNS.BrunSieveFacts.twin_g_le_one p (hW p hp)⟩
   -- Bonferroni: stopping at an even number of wheels overcounts, so the survivors are at most the
   -- truncated count.
-  have h1 := hbon W N t hW ht
+  have h1 := hbon W (fun n => n * (n + 2)) N t hW ht
   have h1' : ((sifted W (fun n => n * (n + 2)) N).card : ℝ)
       ≤ ((truncated_count_fn W (fun n => n * (n + 2)) N t : ℤ) : ℝ) := by
     exact_mod_cast h1
@@ -79,7 +79,7 @@ theorem twin_sifted_bound_step (hbon : twin_bonferroni_upper) (hcount : twin_mul
     have hDp : ∀ p ∈ D, p.Prime := fun p hp => hW p (hDW hp)
     -- and its multiple count is N × (its twin share) up to an error of its twin roots;
     have hc := hcount D N hDp
-    rw [← twin_g_prod D]
+    rw [← twin_rho_div_prod D]
     rw [abs_le, mul_div_assoc] at hc
     -- whichever the sign, the term is within the bound.
     rcases neg_one_pow_eq_or ℝ D.card with h | h <;> rw [h] <;> nlinarith [hc.1, hc.2]

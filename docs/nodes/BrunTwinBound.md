@@ -58,7 +58,7 @@ def twin_sifted_bound : Prop :=
 - `esymm_k` ([`BrunTruncation`](BrunTruncation.md)) — The sum, over the sets of exactly `k` wheels, of the product of their shares: the `k`-th elementary symmetric sum of the shares.
 - `twin_rho` ([`BrunTwinCount`](BrunTwinCount.md)) — The number of twin roots in one cycle of the product of `D`: one for the wheel at 2, two for every other wheel, multiplied together.
 
-**Rests on:** [`BrunPureSieve.twin_bonferroni_upper`](BrunPureSieve.md#twin_bonferroni_upper), [`BrunTwinCount.twin_multiples_count`](BrunTwinCount.md#twin_multiples_count), [`BrunTruncation.truncation_error`](BrunTruncation.md#truncation_error)
+**Rests on:** [`BrunPureSieve.bonferroni_even_fn`](BrunPureSieve.md#bonferroni_even_fn), [`BrunTwinCount.twin_multiples_count`](BrunTwinCount.md#twin_multiples_count), [`BrunTruncation.truncation_error`](BrunTruncation.md#truncation_error)
 
 **Proof:** `RNS.BrunTwinBound.twin_sifted_bound_step` in [`RNSSolutions/BrunTwinBound.lean`](../../RNSSolutions/BrunTwinBound.lean)
 

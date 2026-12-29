@@ -709,7 +709,7 @@ hit set by size, and Mathlib's partial alternating binomial sum
 sieve, the starting point of his sieve and of the fundamental lemma.
 - Prior work: Brun (1915, 1919); Bonferroni inequalities; Legendre.
 - Lean: `bonferroni_even`, `bonferroni_odd`, `bonferroni_even_fn`,
-  `bonferroni_odd_fn`, `twin_bonferroni_upper`
+  `bonferroni_odd_fn` (the twin case is `bonferroni_even_fn` at n(n + 2))
 - Rests on: Vocabulary only
 - Status: Clean. Proved; `#print axioms` shows only the standard three (GitHub
   Actions build, 2026-11-06).
@@ -826,7 +826,7 @@ smaller member is at least L survives every wheel below L, so the twin prime
 pairs up to N are at most L plus the twin survivors of the wheels below L.
 - Prior work: Brun (1919).
 - Lean: `twin_sifted_bound` (step), `twin_count_le_sifted`
-- Rests on: `BrunPureSieve.twin_bonferroni_upper`, `BrunTwinCount.twin_multiples_count`,
+- Rests on: `BrunPureSieve.bonferroni_even_fn`, `BrunTwinCount.twin_multiples_count`,
   `BrunTruncation.truncation_error` (arrows in `RNSSolutions/Assemble.lean`)
 - Status: Clean. Proved; `#print axioms` shows only the standard three (GitHub
   Actions build, 2026-11-06).
