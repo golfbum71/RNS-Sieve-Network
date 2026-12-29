@@ -14,7 +14,7 @@ node:
     one over the number of runners gives every runner one part of a lap of room, and no time gives more
     (Dirichlet''s pigeonhole). Speed up the runner of speed r to m times its speed. If every number from
     the number of runners minus r up to m times that, minus one, shares a factor with r (a run of positions
-    blocked by the wheels of r), the new set is still tight. The proof replaces one runner at a time (Goddyn
+    blocked by the wheels of r), the new set is still tight (a corollary of the case of several runners, single_acceleration_tight in the proof file). The proof replaces one runner at a time (Goddyn
     and Wong''s Lemma 3.2): at a time when only the sped-up runner could have been close, either a smaller
     wheel of r takes its place, or an unchanged runner whose speed is the inverse remainder for r does,
     and the blocked run is exactly what keeps that runner unchanged. A blocked run is shorter than the
@@ -37,8 +37,6 @@ node:
     A set $V$ of integer speeds is **never strictly lonely** (for $n$) when at every time $t = k/M$ some $v \in V$ has $\|vt\| \le \frac1n$.
 
     **Blocked run** $\mathrm{BR}(r, m)$: no $b$ with $n - r \le b \le m(n-r) - 1$ is coprime to $r$.
-
-    $A(r, m)$ is the set $\{1, 2, \dots, n-1\}$ with $r$ replaced by $mr$.
 conclusions:
 - id: consecutive_covered
   declaration: RNS.TightFromBlockedRun.consecutive_covered
@@ -103,31 +101,6 @@ conclusions:
     note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-23).
       Recorded as noncompliant only because no Comparator receipt exists yet.
   designated: lean-proof
-- id: single_acceleration_tight
-  declaration: RNS.TightFromBlockedRun.single_acceleration_tight
-  summary: 'If the numbers from (number of runners minus r) to m times that, minus one, are all blocked
-    by the wheels of r, the consecutive speeds with r sped up to m times r are tight: lonely at one over
-    the number of runners and never strictly lonely.'
-  plain: "If every number from n − r up to m(n − r) − 1 shares a factor with r, then speeding up r to m × r in the consecutive speeds gives a tight set: n − 1 speeds, lonely at time 1/n, but never strictly lonely."
-  math: |
-    For $n \ge 2$, $1 \le r \le n-1$ and $m \ge 2$, if $\mathrm{BR}(r, m)$ holds then $A(r, m)$
-
-    $$\begin{aligned} & \text{has } n - 1 \text{ members,} \\ & \text{has the lonely time } t = \tfrac1n, \\ & \text{and is never strictly lonely} \end{aligned}$$
-  imports:
-  - TightFromBlockedRun.v1.consecutive_covered
-  - TightFromBlockedRun.v1.one_step_replacement
-  - TightFromBlockedRun.v1.blocked_run_short
-  - FieldSizeTimes.v1.field_size_far_iff
-  imports_status: identified
-  justifications:
-  - id: lean-proof
-    kind: lean-noncompliant
-    solution: RNSSolutions/TightFromBlockedRun.lean
-    declaration: RNS.TightFromBlockedRun.single_acceleration_tight_step
-    note: Lean step checked by `lake build RNSSolutions` (standard axioms only, 2026-11-23), from its
-      imports taken as named hypotheses. Recorded as noncompliant only because no Comparator receipt exists
-      yet.
-  designated: lean-proof
 - id: accelerated_large
   declaration: RNS.TightFromBlockedRun.accelerated_large
   summary: 'A sped-up runner is more than half the field: twice its speed is at least the number of runners
@@ -172,7 +145,7 @@ conclusions:
   summary: If every sped-up speed r has the numbers from (number of runners minus r) to (its multiplier
     times that) minus one blocked by its wheels, the speeds are distinct, lonely at one over the number
     of runners and never strictly lonely (Goddyn and Wong, Theorem 3.1).
-  plain: "If every sped-up speed r has its own blocked run (from n − r to its multiplier times n − r, minus one), then speeding up all of them at once still gives a tight set."
+  plain: "Give every speed a multiplier of at least 1. If every sped-up speed r has its own blocked run (from n − r to its multiplier times n − r, minus one), then speeding up all of them at once still gives a tight set."
   math: |
     Let $n \ge 2$ and choose a multiplier $m_j \ge 1$ for each $j$. If $\mathrm{BR}(r, m_r)$ holds for every $1 \le r \le n-1$ with $m_r \ge 2$, then the set $\{\,m_j\, j : 1 \le j \le n-1\,\}$
 
@@ -222,3 +195,5 @@ history:
     note: "TightFromBlockedRun: several sped-up runners (Goddyn-Wong Theorem 3.1), statements and proofs (draft)"
   - date: "2026-11-23"
     note: "TightFromBlockedRun: several sped-up runners built clean (standard axioms); metadata, node list and graph"
+  - date: "2026-12-29"
+    note: "single_acceleration_tight downgraded from a claim to a corollary in the proof file: it is several_acceleration_tight with all other multipliers 1, and its separate proof repeated the general one (outside review; the old proof is in RNSSolutions/TightFromBlockedRun.lean up to commit f3e65c1)"

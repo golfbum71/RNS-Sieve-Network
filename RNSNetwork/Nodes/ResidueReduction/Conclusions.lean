@@ -3,6 +3,7 @@ Copyright (c) 2026 Geoffrey Fischer. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Geoffrey Fischer
 -/
+import RNSNetwork.Nodes.ModulusLift.Conclusions
 import RNSNetwork.Nodes.TeamShift.Conclusions
 import Mathlib.Algebra.GCDMonoid.Multiset
 
@@ -12,7 +13,7 @@ import Mathlib.Algebra.GCDMonoid.Multiset
 The runner to be lonely stands still; the others have the speeds in `S`. Pick a
 wheel `p` and the modulus `(number of runners) * p`. At a time with that modulus
 as denominator, a runner's place depends only on its speed's remainder for the
-modulus (`far_mod`). So a finite check over lists of remainders decides every
+modulus (`far_emod`). So a finite check over lists of remainders decides every
 set of speeds at once.
 
 The residue check (`residue_check`): every list of remainders, as many as the
@@ -40,18 +41,19 @@ the remainder of its position for the denominator m.
 
 **Only the remainder matters.** Being at least `1 / n` of a lap from the
 start at the point `y / m` depends only on the remainder of `y` for `m`. -/
-def far_mod : Prop :=
+def far_emod : Prop :=
   ∀ (n m : ℕ) (y : ℤ), far n m (y % (m : ℤ)) ↔ far n m y
 
 /-- **The residue check for `k` moving runners and the wheel `p`.** Every list
 (multiset) of `k` remainders for the modulus `(k + 1) * p`, none a multiple of
 `p`, such that leaving out any one entry the rest share no factor with the
-modulus, has a lonely time with denominator `(k + 1) * p`. A finite condition. -/
+modulus, has a lonely time with denominator `(k + 1) * p` (is good at it, in the words of
+`ModulusLift`). A finite condition. -/
 def residue_check (k p : ℕ) : Prop :=
   ∀ R : Multiset ℤ, Multiset.card R = k →
     (∀ r ∈ R, 0 ≤ r ∧ r < (((k + 1) * p : ℕ) : ℤ) ∧ ¬ (p : ℤ) ∣ r) →
     (∀ r ∈ R, Int.gcd (R.erase r).gcd (((k + 1) * p : ℕ) : ℤ) = 1) →
-    ∃ t : ℤ, ∀ r ∈ R, far (k + 1) ((k + 1) * p) (r * t)
+    RNS.ModulusLift.good_at (k + 1) ((k + 1) * p) R
 
 /-- In plain words: For at least three moving runners: if the lonely runner conjecture holds for one
 runner fewer and the residue check passes for the wheel p, then every set of exactly that many
@@ -67,10 +69,6 @@ def residue_check_forces_divisor : Prop :=
   ∀ (k p : ℕ), 3 ≤ k → 0 < p → lonely_runner_upto (k - 1) → residue_check k p →
     ∀ S : Finset ℤ, S.card = k → 0 ∉ S → S.gcd id = 1 → ¬ has_lonely_time S →
       ∃ v ∈ S, (p : ℤ) ∣ v
-
-end RNS.ResidueReduction
-
-namespace RNS.ResidueReduction
 
 /-- In plain words: The residue check passes for four runners (three speeds) with the wheels 2, 3,
 7, 11 and 13, and for five runners (four speeds) with the wheel 5; checked by a finite

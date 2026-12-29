@@ -763,22 +763,15 @@ theorem RNS.TeamShift.team_shift_step_holds : RNS.TeamShift.team_shift_step :=
 #print axioms RNS.TeamShift.team_shift_holds
 #print axioms RNS.TeamShift.team_shift_step_holds
 
-/-- `TeamShift` → `ResidueReduction`: a passing residue check forces the wheel into every
+/-- `TeamShift`, `ModulusLift` → `ResidueReduction`: a passing residue check forces the wheel into every
 counterexample. Conditional only through the hypotheses inside the claim (the conjecture for
 one runner fewer, and the residue check itself). -/
 theorem RNS.ResidueReduction.residue_check_forces_divisor_holds :
     RNS.ResidueReduction.residue_check_forces_divisor :=
   RNS.ResidueReduction.residue_check_forces_divisor_step RNS.TeamShift.team_shift_holds
+    RNS.ModulusLift.good_residues_holds
 
 #print axioms RNS.ResidueReduction.residue_check_forces_divisor_holds
-
-/-- `FieldSizeTimes` → `TightFromBlockedRun`: a run of numbers blocked by the wheels of `r` makes
-the consecutive speeds with `r` sped up a tight lonely-runner set. -/
-theorem RNS.TightFromBlockedRun.single_acceleration_tight_holds :
-    RNS.TightFromBlockedRun.single_acceleration_tight :=
-  RNS.TightFromBlockedRun.single_acceleration_tight_step RNS.FieldSizeTimes.field_size_far_iff_holds
-
-#print axioms RNS.TightFromBlockedRun.single_acceleration_tight_holds
 
 /-- `FieldSizeTimes` → `TightFromBlockedRun`: several runners sped up from blocked runs give a
 tight lonely-runner set (Goddyn and Wong, Theorem 3.1). -/

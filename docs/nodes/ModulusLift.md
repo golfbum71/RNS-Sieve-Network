@@ -217,6 +217,7 @@ How this node was found and built, including changes of approach that the final 
 ## Used by
 
 - [`TeamShift`](TeamShift.md)
+- [`ResidueReduction`](ResidueReduction.md)
 - [`ModulusLift`](ModulusLift.md)
 - [`ThreeKindTimes`](ThreeKindTimes.md)
 
