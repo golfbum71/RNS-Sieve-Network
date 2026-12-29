@@ -23,7 +23,8 @@ Every node in the network states its claims using the words defined here,
 so a reader who has read this one short file can read every node's claims.
 Each definition is copied unchanged from `rns_sieve_6.lean` (the source of
 record) or `rns_open_conjectures.lean`, keeping the original names so the
-two can be compared line by line.
+two can be compared line by line. The Lonely Runner section at the end is newer
+and was written for this repository.
 -/
 
 namespace RNS
@@ -169,5 +170,41 @@ def survivors_upto (W : Finset Nat) (N : Nat) : Finset Nat :=
 division by 6 (5 for the 6n-1 column, 1 for the 6n+1 column). -/
 def column_survivors_upto (W : Finset Nat) (r N : Nat) : Finset Nat :=
   (survivors_upto W N).filter (fun k => k % 6 = r)
+
+/-! ## The Lonely Runner
+
+Runners go round a track of length one, each at its own whole-number speed
+(laps per unit of time). Times are fractions: at the time `k / m` the runner of
+speed `v` stands at the remainder of `v * k` on division by `m`, counted in
+`m`-ths of a lap. -/
+
+namespace LonelyRunner
+
+/-- **At least one `n`-th of a lap from the start.** The point `y / m` of a lap
+(read as the remainder of `y` on division by `m`) is at least `1 / n` of a lap
+from the start, measured both ways round. -/
+def far (n m : ℕ) (y : ℤ) : Prop :=
+  (m : ℤ) ≤ (n : ℤ) * (y % (m : ℤ)) ∧ (m : ℤ) ≤ (n : ℤ) * ((m : ℤ) - y % (m : ℤ))
+
+/-- **A lonely moment for the runner standing still.** The runner to be lonely
+stands at the start (speed 0, after measuring all speeds relative to it); the
+moving runners have the speeds in `S`. At the time `k / m` (with `m` positive)
+every moving runner is at least `1 / (number of runners)` of a lap away. -/
+def lonely_at (S : Finset ℤ) (m : ℕ) (k : ℤ) : Prop :=
+  0 < m ∧ ∀ v ∈ S, far (S.card + 1) m (v * k)
+
+/-- The runner standing still has some lonely moment at a time that is a fraction. -/
+def has_lonely_time (S : Finset ℤ) : Prop :=
+  ∃ m : ℕ, ∃ k : ℤ, lonely_at S m k
+
+/-- **The Lonely Runner Conjecture for fields of up to `c + 1` runners**, at
+times that are fractions: every set of at most `c` distinct nonzero speeds has
+a lonely moment for the runner standing still. Open in general; proved in the
+literature for small fields, for example eight runners by Rosenfeld (arXiv 2509.14111). Used only as
+a named hypothesis. -/
+def lonely_runner_upto (c : ℕ) : Prop :=
+  ∀ S : Finset ℤ, 0 ∉ S → S.card ≤ c → has_lonely_time S
+
+end LonelyRunner
 
 end RNS

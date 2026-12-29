@@ -20,7 +20,7 @@ prime shares a factor with a number exactly when it divides it.
 
 namespace RNS.FieldSizeTimes
 
-open RNS.PileUpLock
+open RNS.LonelyRunner
 
 /-- The claim `field_size_far_iff`. -/
 theorem field_size_far_iff_holds : field_size_far_iff := by

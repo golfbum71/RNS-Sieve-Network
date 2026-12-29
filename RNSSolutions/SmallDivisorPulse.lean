@@ -22,7 +22,7 @@ lonely time by the first claim.
 
 namespace RNS.SmallDivisorPulse
 
-open RNS.PileUpLock
+open RNS.LonelyRunner
 
 /-- The claim `small_divisor_time_works`: when `j` (from 2 up to the number of runners) divides no
 speed, time 1/`j` is lonely. -/

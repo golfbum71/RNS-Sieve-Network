@@ -81,8 +81,8 @@ def common_factor_reduction : Prop :=
 **Terms used:**
 
 - `no_common_factor` (this node) — No common factor: the only numbers dividing every speed in `S` are `1` and `-1`.
-- `has_lonely_time` ([`PileUpLock`](PileUpLock.md)) — The runner standing still has some lonely moment at a time that is a fraction.
-- `lonely_runner_upto` ([`PileUpLock`](PileUpLock.md)) — The Lonely Runner Conjecture for fields of up to `c + 1` runners, at times that are fractions: every set of at most `c` distinct nonzero speeds has a lonely moment for the runner standing still.
+- `has_lonely_time` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The runner standing still has some lonely moment at a time that is a fraction.
+- `lonely_runner_upto` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The Lonely Runner Conjecture for fields of up to `c + 1` runners, at times that are fractions: every set of at most `c` distinct nonzero speeds has a lonely moment for the runner standing still.
 
 **Rests on:** [`ModulusLift.far_scale`](ModulusLift.md#far_scale)
 
@@ -113,7 +113,7 @@ def three_kinds_cover_step : Prop :=
 **Terms used:**
 
 - `three_kinds_cover` (this node) — The three kinds cover fields of up to `c + 1` runners: every set of at most `c` distinct nonzero speeds with no common factor has a lonely time of one of the three kinds.
-- `lonely_runner_upto` ([`PileUpLock`](PileUpLock.md)) — The Lonely Runner Conjecture for fields of up to `c + 1` runners, at times that are fractions: every set of at most `c` distinct nonzero speeds has a lonely moment for the runner standing still.
+- `lonely_runner_upto` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The Lonely Runner Conjecture for fields of up to `c + 1` runners, at times that are fractions: every set of at most `c` distinct nonzero speeds has a lonely moment for the runner standing still.
 
 **Rests on:** [`ModulusLift.far_scale`](ModulusLift.md#far_scale)
 
@@ -146,7 +146,7 @@ def prime_times_step : Prop :=
 **Terms used:**
 
 - `prime_field_prime_times` (this node) — Prime fields use prime times: when the number of runners is prime, every set of at most `c` distinct nonzero speeds with no common factor has a lonely time whose denominator is a prime.
-- `has_lonely_time` ([`PileUpLock`](PileUpLock.md)) — The runner standing still has some lonely moment at a time that is a fraction.
+- `has_lonely_time` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The runner standing still has some lonely moment at a time that is a fraction.
 
 **Rests on:** [`ModulusLift.far_scale`](ModulusLift.md#far_scale)
 

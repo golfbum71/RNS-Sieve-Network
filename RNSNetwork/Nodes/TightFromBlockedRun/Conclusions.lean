@@ -36,7 +36,7 @@ Proof: `RNSSolutions/TightFromBlockedRun.lean`. Metadata: `formalization.yaml`.
 
 namespace RNS.TightFromBlockedRun
 
-open RNS.PileUpLock
+open RNS.LonelyRunner
 
 /-- The point `y / M` of a lap is **at most `1 / n` of a lap from the start**. -/
 def near (n M : ℕ) (y : ℤ) : Prop :=

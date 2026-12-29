@@ -33,7 +33,7 @@ Proof: `RNSSolutions/ResidueReduction.lean`. Metadata: `formalization.yaml`.
 
 namespace RNS.ResidueReduction
 
-open RNS.PileUpLock
+open RNS.LonelyRunner
 
 /-- In plain words: Whether a runner is at least one n-th of a lap from the start depends only on
 the remainder of its position for the denominator m.

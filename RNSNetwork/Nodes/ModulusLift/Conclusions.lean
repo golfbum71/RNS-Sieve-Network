@@ -3,7 +3,7 @@ Copyright (c) 2026 Geoffrey Fischer. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Geoffrey Fischer
 -/
-import RNSNetwork.Nodes.PileUpLock.Conclusions
+import RNSNetwork.Vocabulary
 
 /-!
 # ModulusLift — a check passed at one cycle carries up to every multiple of it
@@ -22,15 +22,14 @@ speeds plus 1 in the application). This is the
 same climb as rotating one more wheel into the combined cycle.
 
 Trakulthongchai 2026, Definition 6 and Lemma 7 (arXiv 2511.22427), the sieve
-that took the record to nine and ten runners. Uses only the vocabulary of
-`PileUpLock`.
+that took the record to nine and ten runners.
 
 Proof: `RNSSolutions/ModulusLift.lean`. Metadata: `formalization.yaml`.
 -/
 
 namespace RNS.ModulusLift
 
-open RNS.PileUpLock
+open RNS.LonelyRunner
 
 /-- A list (multiset) of speeds is **good at the denominator `d`** for a field
 of `n` runners when some time with denominator `d` puts every speed at least

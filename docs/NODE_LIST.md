@@ -1490,9 +1490,9 @@ With the widths restricted to cycles built from small wheels (divisors of the pr
 Planned nodes scoped in a discussion of whether the RNS helps with the Lonely Runner Conjecture. Each is on [`GRAPH.md`](../GRAPH.md) and the wheel as a dashed node in the new family "The Lonely Runner". Not yet in Lean. The record proofs (8 to 15 runners) all run on a residue sieve over remainders of the speeds, which is RNS ground; none of them is formalized anywhere. Settled limit, recorded so it is not re-argued: a pile-up of the whole pack cannot free a locked runner, locked runners are the usual case, and the prime-power shift, the product grid and three-gap arguments do not break locks.
 
 ### 118. `PileUpLock` — the pile-up: when one runner can be freed while the rest are together
-The pack is together at the start exactly at multiples of its combined cycle of lap times; the target is freed if and only if its lap time does not divide that cycle, and then sits at least a third of a lap away; a locked target is never separated by a pile-up. Shared-point form with the pack's speed differences. Original to this project (Geo's pile-up idea). Frees only some runners (about 70 percent of small three-runner cases, about 2 percent of six-runner cases, none of the consecutive-speed sets from four runners on).
+The pack is together at the start exactly at multiples of its combined cycle of lap times; the target is freed if and only if its lap time does not divide that cycle, and then sits at least a third of a lap away; a locked target is never separated by a pile-up. Shared-point form with the pack's speed differences. Original to this project (Geo's pile-up idea). Frees only some runners (about 25 percent of targets with three runners and speeds up to 30, about 1 percent with six runners and speeds up to 20, none of the consecutive-speed sets from four runners on).
 - Sources: [formal-conjectures LonelyRunnerConjecture](https://google-deepmind.github.io/formal-conjectures/doc/FormalConjectures/Wikipedia/LonelyRunnerConjecture.html) (statement matched); [Rosenfeld, arXiv 2509.14111](https://arxiv.org/abs/2509.14111) (related Lemmas 4 and 5)
-As proved, differs from the plan: times are fractions (equivalent to real times, a classical fact not proved here); the count of the target's spots is not stated, and the third-of-a-lap bound is part of `pile_up_frees_iff`. The node also holds the family's shared vocabulary (`far`, `lonely_at`, `has_lonely_time`, and `lonely_runner_upto` as a named hypothesis).
+As proved, differs from the plan: times are fractions (equivalent to real times, a classical fact not proved here); the count of the target's spots is not stated, and the third-of-a-lap bound is part of `pile_up_frees_iff`. The family's shared words (`far`, `lonely_at`, `has_lonely_time`, and `lonely_runner_upto`, used only as a named hypothesis) are in `RNSNetwork/Vocabulary.lean`.
 - Lean: `pack_together_iff`, `locked_never_separated`, `pile_up_frees_iff`; corollary in the proof file: `shared_point_pile_up`
 - Rests on: nothing (related: `CRT`, `SmallDivisorPulse`, `TeamShift`)
 - Status: Clean. Proved; `#print axioms` shows only the standard three (GitHub Actions build, 2026-11-23).
@@ -1500,7 +1500,7 @@ As proved, differs from the plan: times are fractions (equivalent to real times,
 ### 119. `SmallDivisorPulse` — every small number divides a speed of any counterexample
 If no speed is divisible by a number from 2 up to the field size, the time one over that number works; so the least common multiple of 2 up to the field size divides the product of a counterexample's speeds. Rosenfeld 2025, Lemma 4; the general form of the even/odd pulse.
 - Sources: [Rosenfeld, The lonely runner conjecture holds for eight runners, Math. Comp. (2026), arXiv 2509.14111](https://arxiv.org/abs/2509.14111)
-- Lean: `small_divisor_time_works`, `counterexample_lcm_dvd_product` (vocabulary from `PileUpLock`)
+- Lean: `small_divisor_time_works`, `counterexample_lcm_dvd_product`
 - Rests on: nothing (related: `PileUpLock`)
 - Status: Clean. Proved; `#print axioms` shows only the standard three (GitHub Actions build, 2026-11-23).
 
@@ -1530,7 +1530,7 @@ The conjecture (Wills 1967, Cusick 1973) as an open hypothesis in formal-conject
 ### 123. `ModulusLift` — a check passed at one cycle carries up to every multiple of it
 A list of speeds good at a denominator is good at every multiple of it; being good depends only on the remainders; so lists whose remainders were good at a smaller cycle never need checking at a larger cycle built on it, and a shared factor with the smaller cycle carries up. Trakulthongchai 2026, Definition 6 and Lemma 7: the modulus sieve behind nine and ten runners. The same climb as rotating one more wheel into the combined cycle.
 - Sources: [Trakulthongchai, Nine and ten lonely runners, Electron. J. Combin. 33(2) P2.46, arXiv 2511.22427](https://arxiv.org/abs/2511.22427)
-- Lean: `far_scale`, `good_lifts`, `good_residues`, `good_at_map_emod_of_dvd`, `gcd_ne_one_of_dvd` (with `good_at`; vocabulary from `PileUpLock`)
+- Lean: `far_scale`, `good_lifts`, `good_residues`, `good_at_map_emod_of_dvd`, `gcd_ne_one_of_dvd` (with `good_at`)
 - Rests on: nothing (related: `ResidueReduction`, `CRT`)
 - Status: Clean. Proved; `#print axioms` shows only the standard three (GitHub Actions build, 2026-11-23).
 

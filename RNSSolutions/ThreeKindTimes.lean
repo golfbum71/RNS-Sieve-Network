@@ -5,6 +5,7 @@ Authors: Geoffrey Fischer
 -/
 import RNSNetwork.Nodes.ThreeKindTimes.Conclusions
 import RNSNetwork.Nodes.ModulusLift.Conclusions
+import RNSNetwork.Nodes.PileUpLock.Conclusions
 import Mathlib.Tactic
 
 /-!
@@ -19,7 +20,7 @@ the lonely moment back). The two steps then forget which kind of time was found.
 
 namespace RNS.ThreeKindTimes
 
-open RNS.PileUpLock
+open RNS.LonelyRunner
 
 /-- The claim `team_together_iff_reference`. -/
 theorem team_together_iff_reference_holds : team_together_iff_reference := by
