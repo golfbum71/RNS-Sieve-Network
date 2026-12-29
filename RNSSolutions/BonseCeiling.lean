@@ -43,7 +43,7 @@ private theorem cycle_step {q p : Nat} (hq : q.Prime) (hqp : q < p) :
     q * primorial_modulus q ≤ primorial_modulus p := by
   -- `q` is not a wheel below itself.
   have hnot : q ∉ active_primes q := fun h =>
-    (lt_irrefl q) (Finset.mem_range.mp (Finset.mem_filter.mp h).1)
+    (lt_irrefl q) (WheelFacts.mem_active_primes.mp h).1
   -- `q` together with the wheels below it are all wheels below `p`.
   have hsub : insert q (active_primes q) ⊆ active_primes p := by
     intro x hx
@@ -54,6 +54,39 @@ private theorem cycle_step {q p : Nat} (hq : q.Prime) (hqp : q < p) :
   -- So q × (product below q) is at most the product below p.
   have hle := prod_le_primorial hsub
   rwa [Finset.prod_insert hnot] at hle
+
+/-- **Routine.** The product of an explicit set of primes, each below `p`, is at most the cycle for
+`p`. -/
+private theorem prod_le_primorial_of_lt {s : Finset Nat} {p : Nat} (hs : ∀ x ∈ s, x < p ∧ x.Prime) :
+    s.prod id ≤ primorial_modulus p :=
+  prod_le_primorial fun x hx => WheelFacts.mem_active_primes.mpr (hs x hx)
+
+/-- **Step.** The primes 11, 13, 17 and 19, by counting the small wheels: below 11 and 13 the wheels
+2, 3, 5, 7 give a cycle of at least 210 > 13²; below 17 and 19 the wheels up to 13 give at least
+30030 > 19². -/
+private theorem small_case {p : Nat} (hp : p.Prime) (h11 : 11 ≤ p) (h19 : p ≤ 19) :
+    p ^ 2 < primorial_modulus p := by
+  by_cases hp13 : p ≤ 13
+  · have hle : ({2, 3, 5, 7} : Finset Nat).prod id ≤ primorial_modulus p :=
+      prod_le_primorial_of_lt (by
+        intro x hx
+        simp only [Finset.mem_insert, Finset.mem_singleton] at hx
+        rcases hx with rfl | rfl | rfl | rfl <;> exact ⟨by omega, by norm_num⟩)
+    have hsq : p ^ 2 ≤ 13 ^ 2 := Nat.pow_le_pow_left hp13 2
+    have h210 : ({2, 3, 5, 7} : Finset Nat).prod id = 210 := by decide
+    rw [h210] at hle
+    norm_num at hsq
+    omega
+  · have hle : ({2, 3, 5, 7, 11, 13} : Finset Nat).prod id ≤ primorial_modulus p :=
+      prod_le_primorial_of_lt (by
+        intro x hx
+        simp only [Finset.mem_insert, Finset.mem_singleton] at hx
+        rcases hx with rfl | rfl | rfl | rfl | rfl | rfl <;> exact ⟨by omega, by norm_num⟩)
+    have hsq : p ^ 2 ≤ 19 ^ 2 := Nat.pow_le_pow_left h19 2
+    have h30030 : ({2, 3, 5, 7, 11, 13} : Finset Nat).prod id = 30030 := by decide
+    rw [h30030] at hle
+    norm_num at hsq
+    omega
 
 /-- **The ceiling lies inside one combined cycle**, proved. -/
 theorem ceiling_inside_cycle_holds : ceiling_inside_cycle := by
@@ -87,42 +120,8 @@ theorem ceiling_inside_cycle_holds : ceiling_inside_cycle := by
       have c : q * q ^ 2 < q * primorial_modulus q := by nlinarith [hih, hq0]
       -- Chain: p² < product below q × q ≤ product below p.
       linarith
-    · -- `q` is below 11, so `p` is at most 19: count the small wheels directly.
-      -- p is at most 19 (it is below 2q ≤ 20).
-      have hp19 : p ≤ 19 := by omega
-      -- Two cases.
-      by_cases hp13 : p ≤ 13
-      -- p is at most 13: the wheels 2, 3, 5, 7 are below p,
-      · have hsub : ({2, 3, 5, 7} : Finset Nat) ⊆ active_primes p := by
-          intro x hx
-          simp only [Finset.mem_insert, Finset.mem_singleton] at hx
-          rcases hx with rfl | rfl | rfl | rfl <;> exact WheelFacts.mem_active_primes.mpr ⟨by omega, by norm_num⟩
-        -- their product is 210,
-        have h210 : ({2, 3, 5, 7} : Finset Nat).prod id = 210 := by decide
-        -- so the product below p is at least 210,
-        have hle210 : 210 ≤ primorial_modulus p := by
-          rw [← h210]
-          exact prod_le_primorial hsub
-        -- and p² is at most 169.
-        have hsq : p ^ 2 ≤ 13 ^ 2 := Nat.pow_le_pow_left hp13 2
-        norm_num at hsq
-        linarith
-      -- p is 17 or 19: the wheels 2, 3, 5, 7, 11, 13 are below p,
-      · have hsub : ({2, 3, 5, 7, 11, 13} : Finset Nat) ⊆ active_primes p := by
-          intro x hx
-          simp only [Finset.mem_insert, Finset.mem_singleton] at hx
-          rcases hx with rfl | rfl | rfl | rfl | rfl | rfl <;>
-            exact WheelFacts.mem_active_primes.mpr ⟨by omega, by norm_num⟩
-        -- their product is 30030,
-        have h30030 : ({2, 3, 5, 7, 11, 13} : Finset Nat).prod id = 30030 := by decide
-        -- so the product below p is at least 30030,
-        have hle : 30030 ≤ primorial_modulus p := by
-          rw [← h30030]
-          exact prod_le_primorial hsub
-        -- and p² is at most 361.
-        have hsq : p ^ 2 ≤ 19 ^ 2 := Nat.pow_le_pow_left hp19 2
-        norm_num at hsq
-        linarith
+    · -- `q` is below 11, so `p` is at most 19 (it is below 2q ≤ 20).
+      exact small_case hp h11 (by omega)
 
 end RNS.BonseCeiling
 
