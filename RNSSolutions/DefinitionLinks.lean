@@ -16,6 +16,7 @@ import RNSNetwork.Nodes.BrocardPrediction.Conclusions
 import RNSNetwork.Nodes.TwinSquareWindow.Conclusions
 import RNSNetwork.Nodes.TwinIndexForms.Conclusions
 import RNSNetwork.Nodes.GallagherLocal.Conclusions
+import RNSNetwork.Nodes.HensleyRichards.Conclusions
 import RNSNetwork.Nodes.CollatzLaws.Conclusions
 import RNSSolutions.PrimeGapsBridge
 import RNSSolutions.Shared.WheelFacts
@@ -65,6 +66,22 @@ theorem isAdmissible_iff_is_admissible (H : Finset ℕ) :
   -- Tau Ceti's definition is word for word PrimeGapsBridge's `primegaps_admissible`,
   -- which that node already proves equal to the network's definition.
   (RNS.PrimeGapsBridge.admissible_iff_primegaps_holds H).symm
+
+/-- **Link.** `HensleyRichards.HL_conjecture_A` (Hardy and Littlewood's Conjecture A, for nonempty
+patterns) and Tau Ceti's prime `k`-tuples conjecture are the same open statement. The only
+difference is the empty pattern, which Tau Ceti allows; it holds there for every number. -/
+theorem HL_conjecture_A_iff_primeTuplesConjecture :
+    RNS.HensleyRichards.HL_conjecture_A ↔ RNS.AdmissibleTuplesTauCeti.PrimeTuplesConjecture := by
+  constructor
+  · intro h H hH
+    rcases H.eq_empty_or_nonempty with rfl | hne
+    · have huniv : RNS.AdmissibleTuplesTauCeti.primeTranslates ∅ = Set.univ :=
+        Set.eq_univ_of_forall fun n t ht => absurd ht (Finset.notMem_empty t)
+      rw [huniv]
+      exact Set.infinite_univ
+    · exact h H hne ((isAdmissible_iff_is_admissible H).mp hH)
+  · intro h T _ hT
+    exact h T ((isAdmissible_iff_is_admissible T).mpr hT)
 
 /-- **Link.** Mathlib's primorial of `m` (the primes up to and including `m`)
 is the network's combined cycle for the wheels below `m + 1`. -/

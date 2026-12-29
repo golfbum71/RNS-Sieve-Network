@@ -26,10 +26,8 @@ private theorem primeCounting_add_ge_of_primes_in_window
     (hS : ∀ p ∈ S, p.Prime ∧ x < p ∧ p ≤ x + y) :
     Nat.primeCounting x + S.card ≤ Nat.primeCounting (x + y) := by
   -- The primes up to x are among the primes up to x + y.
-  have hmono : Nat.primesLE x ⊆ Nat.primesLE (x + y) := by
-    intro p hp
-    rw [Nat.mem_primesLE] at hp ⊢
-    exact ⟨hp.1.trans (Nat.le_add_right x y), hp.2⟩
+  have hmono : Nat.primesLE x ⊆ Nat.primesLE (x + y) :=
+    Nat.primesLE_mono (Nat.le_add_right x y)
   -- The given primes are among the primes up to x + y but not up to x.
   have hSsub : S ⊆ Nat.primesLE (x + y) \ Nat.primesLE x := by
     intro p hp
@@ -41,19 +39,9 @@ private theorem primeCounting_add_ge_of_primes_in_window
   -- So their number is at most (primes up to x + y) minus (primes up to x).
   have hcard_le : S.card ≤ (Nat.primesLE (x + y) \ Nat.primesLE x).card :=
     Finset.card_le_card hSsub
-  rw [Finset.card_sdiff] at hcard_le
-  -- (The overlap of the two prime lists is just the primes up to x.)
-  have hinter : Nat.primesLE x ∩ Nat.primesLE (x + y) = Nat.primesLE x := by
-    apply Finset.ext
-    intro p
-    simp only [Finset.mem_inter]
-    exact ⟨fun h => h.1, fun h => ⟨h, hmono h⟩⟩
-  rw [hinter] at hcard_le
-  -- The prime count can only go up.
-  have hmono_pc : Nat.primeCounting x ≤ Nat.primeCounting (x + y) :=
-    Nat.monotone_primeCounting (Nat.le_add_right x y)
-  -- Rewrite the list sizes as prime counts and rearrange.
-  rw [Nat.primesLE_card_eq_primeCounting, Nat.primesLE_card_eq_primeCounting] at hcard_le
+  -- The two lists of primes: (up to x + y but not up to x) and (up to x) make up all of them.
+  have hcard := Finset.card_sdiff_add_card_eq_card hmono
+  rw [Nat.primesLE_card_eq_primeCounting, Nat.primesLE_card_eq_primeCounting] at hcard
   omega
 
 /-- The claim `HL_A_and_B_incompatible` (Hensley and Richards): a dense enough admissible pattern
