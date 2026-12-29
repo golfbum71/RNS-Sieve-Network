@@ -91,9 +91,12 @@ import RNSSolutions.VonKochBound
 import RNSSolutions.BirchTateRational
 import RNSSolutions.KanoldBound
 import RNSSolutions.PileUpLock
+import RNSSolutions.SmallDivisorPulse
 import RNSSolutions.TeamShift
+import RNSSolutions.ResidueReduction
 import RNSSolutions.ModulusLift
 import RNSSolutions.FieldSizeTimes
+import RNSSolutions.TightFromBlockedRun
 import RNSSolutions.GoldbachStacks
 import RNSSolutions.CollatzHub
 import RNSSolutions.TerrasStoppingTime
@@ -117,6 +120,7 @@ import RNSSolutions.ErdosRankinBound
 import RNSSolutions.DefinitionLinks
 import RNSSolutions.Shared.GrowthFacts
 import RNSSolutions.Shared.GcdFacts
+import RNSSolutions.Shared.LonelyFacts
 import RNSSolutions.Shared.WheelFacts
 import RNSSolutions.Shared.ShareFacts
 import RNSSolutions.Shared.BrunSieveFacts

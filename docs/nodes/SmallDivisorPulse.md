@@ -47,9 +47,9 @@ def small_divisor_time_works : Prop :=
 
 - `lonely_at` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — A lonely moment for the runner standing still.
 
-**Rests on:** no other node (Mathlib and the Vocabulary only)
+**Rests on:** [`FieldSizeTimes.field_size_far_iff`](FieldSizeTimes.md#field_size_far_iff)
 
-**Proof:** `RNS.SmallDivisorPulse.small_divisor_time_works_holds` in [`RNSSolutions/SmallDivisorPulse.lean`](../../RNSSolutions/SmallDivisorPulse.lean)
+**Proof:** `RNS.SmallDivisorPulse.small_divisor_time_works_step` in [`RNSSolutions/SmallDivisorPulse.lean`](../../RNSSolutions/SmallDivisorPulse.lean)
 
 <a id="counterexample_lcm_dvd_product"></a>
 ### `counterexample_lcm_dvd_product`
@@ -92,7 +92,7 @@ def counterexample_lcm_dvd_product : Prop :=
 
 Normalize so the runner to be lonely stands still and the others have whole-number speeds. If no speed is divisible by some number from 2 up to the field size, then at the time one over that number every moving runner is at least one over that number from the start, which is enough. So, by the first claim, in any set of speeds that is never lonely every number from 2 up to the field size divides some speed (not stated as a claim), and their least common multiple divides the product of the speeds. Rosenfeld 2025, Lemma 4. The general form of the even/odd pulse. Times are fractions, as in PileUpLock.
 
-**Key step:** small_divisor_time_works_holds: at time 1/j a runner whose speed is not a multiple of j sits at a nonzero fraction r/j of the track, which is at least 1/j from the start in both directions.
+**Key step:** small_divisor_time_works_step: at time 1/j a runner whose speed is not a multiple of j sits at a nonzero fraction r/j of the track, which is at least 1/j from the start in both directions.
 
 ## Published sources
 
@@ -113,6 +113,7 @@ How this node was found and built, including changes of approach that the final 
 - 2026-11-23: Lonely Runner family: five planned nodes (PileUpLock, SmallDivisorPulse, TeamShift, ResidueReduction, LonelyRecords) with sources; node list and graph
 - 2026-11-23: PileUpLock, SmallDivisorPulse, TeamShift: statements and proofs (draft)
 - 2026-11-23: PileUpLock, SmallDivisorPulse, TeamShift: built clean (standard axioms); metadata, node list and graph
+- 2026-12-29: small_divisor_time_works now rests on FieldSizeTimes' field_size_far_iff instead of a second proof of it (outside review)
 
 ## Used by
 
