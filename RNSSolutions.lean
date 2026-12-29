@@ -62,11 +62,13 @@ import RNSSolutions.BadWheels
 import RNSSolutions.RandomRotation
 import RNSSolutions.PolyaCutoff
 import RNSSolutions.GapConstant
+import RNSSolutions.LargerSieve
 import RNSSolutions.SmallWheelSurvivors
 import RNSSolutions.GallagherLocal
 import RNSSolutions.SieveDataLimits
 import RNSSolutions.PolynomialPatterns
 import RNSSolutions.RailBrunTitchmarsh
+import RNSSolutions.BrunHooley
 import RNSSolutions.MaierMatrix
 import RNSSolutions.BirdseySchay
 import RNSSolutions.SelbergBound

@@ -66,12 +66,14 @@ import RNSNetwork.Nodes.BadWheels.Conclusions
 import RNSNetwork.Nodes.RandomRotation.Conclusions
 import RNSNetwork.Nodes.PolyaCutoff.Conclusions
 import RNSNetwork.Nodes.GapConstant.Conclusions
+import RNSNetwork.Nodes.LargerSieve.Conclusions
 import RNSNetwork.Nodes.SmallWheelSurvivors.Conclusions
 import RNSNetwork.Nodes.GallagherLocal.Conclusions
 import RNSNetwork.Nodes.SieveDataLimits.Conclusions
 import RNSNetwork.Nodes.PolynomialPatterns.Conclusions
 import RNSNetwork.Nodes.BrunTitchmarshPNT.Conclusions
 import RNSNetwork.Nodes.RailBrunTitchmarsh.Conclusions
+import RNSNetwork.Nodes.BrunHooley.Conclusions
 import RNSNetwork.Nodes.MaierMatrix.Conclusions
 import RNSNetwork.Nodes.BirdseySchay.Conclusions
 import RNSNetwork.Nodes.SelbergBound.Conclusions

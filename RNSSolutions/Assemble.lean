@@ -54,6 +54,7 @@ import RNSSolutions.ShareAsymptotics
 import RNSSolutions.GapConstant
 import RNSSolutions.SmallWheelSurvivors
 import RNSSolutions.RailBrunTitchmarsh
+import RNSSolutions.BrunHooley
 import RNSSolutions.SelbergBound
 import RNSSolutions.SelbergTwinRails
 import RNSSolutions.GapPairs
@@ -576,8 +577,24 @@ theorem RNS.RailBrunTitchmarsh.column_window_weak_of_pnt_plus
 
 #print axioms RNS.RailBrunTitchmarsh.column_window_weak_of_pnt_plus
 
+/-- `BrunPureSieve`, `BrunTruncation` → `BrunHooley`: the Brun–Hooley bound (Ford, Theorem 2.3). -/
+theorem RNS.BrunHooley.brun_hooley_bound_holds : RNS.BrunHooley.brun_hooley_bound :=
+  RNS.BrunHooley.brun_hooley_bound_step RNS.BrunPureSieve.bonferroni_even_fn_holds
+    RNS.BrunTruncation.truncation_error_holds RNS.BrunTruncation.esymm_power_bound_holds
 
+#print axioms RNS.BrunHooley.brun_hooley_bound_holds
 
+/-- `BrunHooley.brun_hooley_bound` → `brun_hooley_bound_exp`: the Brun–Hooley bound, exponential form. -/
+theorem RNS.BrunHooley.brun_hooley_bound_exp_holds : RNS.BrunHooley.brun_hooley_bound_exp :=
+  RNS.BrunHooley.brun_hooley_bound_exp_step RNS.BrunHooley.brun_hooley_bound_holds
+
+#print axioms RNS.BrunHooley.brun_hooley_bound_exp_holds
+
+/-- `BrunHooley.brun_hooley_bound_exp` → `brun_hooley_order`: bounded ranges give a bounded factor. -/
+theorem RNS.BrunHooley.brun_hooley_order_holds : RNS.BrunHooley.brun_hooley_order :=
+  RNS.BrunHooley.brun_hooley_order_step RNS.BrunHooley.brun_hooley_bound_exp_holds
+
+#print axioms RNS.BrunHooley.brun_hooley_order_holds
 
 /-- `SelbergBound`, `BrunTwinCount` → `SelbergTwinRails`: Selberg's bound for the twin columns. -/
 theorem RNS.SelbergTwinRails.selberg_twin_columns_bound_holds :
