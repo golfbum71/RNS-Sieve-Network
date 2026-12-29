@@ -51,9 +51,9 @@ def twin_multiples_count : Prop :=
 
 - `twin_rho` (this node) — The number of twin roots in one cycle of the product of `D`: one for the wheel at 2, two for every other wheel, multiplied together.
 
-**Rests on:** no other node (Mathlib and the Vocabulary only)
+**Rests on:** [`BrunTwinCount.shift_multiples_count`](BrunTwinCount.md#shift_multiples_count)
 
-**Proof:** `RNS.BrunTwinCount.twin_multiples_count_holds` in [`RNSSolutions/BrunTwinCount.lean`](../../RNSSolutions/BrunTwinCount.lean)
+**Proof:** `RNS.BrunTwinCount.twin_multiples_count_step` in [`RNSSolutions/BrunTwinCount.lean`](../../RNSSolutions/BrunTwinCount.lean)
 
 <a id="shift_multiples_count"></a>
 ### `shift_multiples_count`
@@ -90,17 +90,17 @@ def shift_multiples_count : Prop :=
 
 - `shift_rho` (this node) — The number of roots of `x (x + c)` in one cycle of the product of `D`: one for a wheel dividing `c`, two for every other wheel, multiplied together.
 
-**Rests on:** no other node (Mathlib and the Vocabulary only)
+**Rests on:** [`PatternUpperBound.pattern_multiples_count`](PatternUpperBound.md#pattern_multiples_count)
 
-**Proof:** `RNS.BrunTwinCount.shift_multiples_count_holds` in [`RNSSolutions/BrunTwinCount.lean`](../../RNSSolutions/BrunTwinCount.lean)
+**Proof:** `RNS.BrunTwinCount.shift_multiples_count_step` in [`RNSSolutions/BrunTwinCount.lean`](../../RNSSolutions/BrunTwinCount.lean)
 
 ## Explanation
 
-For distinct prime wheels with product d, the positions m from 1 to N where d divides m times m plus 2 number N times twin_rho divided by d, off by at most twin_rho, where twin_rho is one for the wheel at 2 and two for each other wheel, multiplied together. One cycle at a time, with the Chinese Remainder Theorem splitting a cycle into the wheels.
+For distinct prime wheels with product d, the positions m from 1 to N where d divides m times m plus 2 number N times twin_rho divided by d, off by at most twin_rho, where twin_rho is one for the wheel at 2 and two for each other wheel, multiplied together. Both counts are special cases of PatternUpperBound's multiples count for any set of linear forms (here m and m + c), and are proved from it; they are kept as claims because BrunTwinBound and SelbergTwinRails use them with the explicit root count rather than the blocked counts of a set of forms.
 
 **What it adds:** BrunPureSieve bounds the twin survivors by inclusion-exclusion whose terms count twin multiples of products of wheels; this node counts those multiples, used in BrunTwinBound.
 
-**Key step:** count_bound_real: a condition that repeats with the cycle d holds N/d full cycles' worth of times plus at most one partial cycle; one cycle's count is the number of roots of x(x + 2) on the cycle, which multiplies over the prime wheels by the Chinese Remainder Theorem (1 at 2, 2 elsewhere).
+**Key step:** PatternUpperBound's multiples count for the forms m and m + c: a prime wheel blocks one position when it divides c and two otherwise (shift_rho); the twin count is the shift 2, since a prime divides 2 exactly when it is 2.
 
 ## Published sources
 
@@ -119,9 +119,11 @@ How this node was found and built, including changes of approach that the final 
 - 2026-11-09: SelbergTwinRails: prime pairs at any gap and Goldbach pairs (draft); BrunTwinCount: multiples count at any shift
 - 2026-11-09: SelbergTwinRails: prime pairs at any gap and Goldbach pairs, built clean (standard axioms); BrunTwinCount: multiples count at any shift
 - 2026-12-29: Outside review: the twin count is now the shift count at c = 2 (six twin lemmas removed); the periodic-count lemmas moved to the shared PeriodicCount module; title says the count is up to an error of the number of twin roots
+- 2026-12-29: Outside review, Geoffrey Fischer's rule on special implementations: the counts are the general multiples count of PatternUpperBound at the forms m and m + c, with no method of their own, so they are now proved from it (BrunTwinCount rests on PatternUpperBound); the claims stay, since BrunTwinBound and SelbergTwinRails use the explicit root counts
 
 ## Used by
 
+- [`BrunTwinCount`](BrunTwinCount.md)
 - [`BrunTwinBound`](BrunTwinBound.md)
 - [`SelbergTwinRails`](SelbergTwinRails.md)
 

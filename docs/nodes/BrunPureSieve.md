@@ -228,7 +228,7 @@ Published work this node rests on or relates to; each entry says how.
 
 Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
 
-- [`Sawtooth`](Sawtooth.md) — Legendre's count (going all the way is exact) is stated once, as Sawtooth.legendre_count; this node proves it a second way (legendre_count_pointwise, by expanding the sign of each position), recorded as a second justification there. Sawtooth's own proof adds wheels one at a time through BuchstabIdentity
+- [`Sawtooth`](Sawtooth.md) — Legendre's count (going all the way is exact) is stated once, as Sawtooth.legendre_count; this node proves it a second way (legendre_count_holds, by expanding the sign of each position), recorded as a second justification there. Sawtooth's own proof adds wheels one at a time through BuchstabIdentity
 - [`SurvivorCount`](SurvivorCount.md) — the exact count that the truncations bracket
 - [`TuranCycle`](TuranCycle.md) — the other elementary sieve bound on the same positions
 - [`BrunTheorem`](BrunTheorem.md) — Brun's theorem, the first application of his sieve
@@ -245,6 +245,7 @@ How this node was found and built, including changes of approach that the final 
 - 2026-11-06: BrunPureSieve: drop redundant case split
 - 2026-11-06: BrunPureSieve stage 1 built clean; docs and graph
 - 2026-12-29: Outside review: the plain Bonferroni bounds and the exact count are now the function version with g = id (one sum-swap argument instead of two), using the shared SurvivorFacts.prod_dvd_iff; twin_bonferroni_upper described as the first step towards Brun's bound
+- 2026-12-29: Outside review: the second route to Legendre's count renamed legendre_count_holds (in this namespace); the exact case of the pointwise sum now uses Mathlib's Finset.sum_powerset_neg_one_pow_card
 
 ## Used by
 

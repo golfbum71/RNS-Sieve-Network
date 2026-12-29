@@ -8,7 +8,7 @@ For each claim the network records what it says, what other claims it rests
 on, and how it is justified. You can read off what any result depends on
 without opening a single proof.
 
-**Where things stand:** 132 of 147 nodes are built, holding 485 claims: 458 proved in Lean, 18 taken from outside sources proved in Lean in other projects and 9 cited from a published paper. They are joined by 253 arrows, each a Lean-checked step. Of the other 15 nodes, drawn dashed or purple, 6 are planned citations of published results; 6 are new work, stated or scoped but not yet proved; 3 are outside sources, proved in Lean in other projects and cited here.
+**Where things stand:** 132 of 147 nodes are built, holding 485 claims: 458 proved in Lean, 18 taken from outside sources proved in Lean in other projects and 9 cited from a published paper. They are joined by 255 arrows, each a Lean-checked step. Of the other 15 nodes, drawn dashed or purple, 6 are planned citations of published results; 6 are new work, stated or scoped but not yet proved; 3 are outside sources, proved in Lean in other projects and cited here.
 
 ## How to read the graph
 
@@ -1180,15 +1180,15 @@ graph LR
   subgraph s27["41. PrimeNumberTheorem (in Survivor shares and analytic inputs)"]
     c105["prime_number_theorem"]
   end
-  subgraph s28["68. MertensSecond (in Survivor shares and analytic inputs)"]
-    c106["prime_reciprocal_upper"]
+  subgraph s28["73. BadWheels (in Patterns, admissibility and the Hardy-Littlewood constants)"]
+    c106["blocked_le_card"]
+    c107["blocked_eq_card_iff"]
   end
-  subgraph s29["73. BadWheels (in Patterns, admissibility and the Hardy-Littlewood constants)"]
-    c107["blocked_le_card"]
-    c108["blocked_eq_card_iff"]
+  subgraph s29["75. PatternUpperBound (in Sieve methods)"]
+    c108["pattern_count_le"]
   end
-  subgraph s30["75. PatternUpperBound (in Sieve methods)"]
-    c109["pattern_count_le"]
+  subgraph s30["68. MertensSecond (in Survivor shares and analytic inputs)"]
+    c109["prime_reciprocal_upper"]
   end
   subgraph s31["87. SelbergTwinRails (in Sieve methods)"]
     c110["selberg_gap_bound"]
@@ -1240,9 +1240,9 @@ graph LR
   c111 ==> c35
   c30 ==> c35
   c31 ==> c35
-  c109 ==> c36
-  c107 ==> c36
   c108 ==> c36
+  c106 ==> c36
+  c107 ==> c36
   c36 ==> c38
   c37 ==> c38
   c34 ==> c112
@@ -1275,7 +1275,7 @@ graph LR
   c117 ==> c100
   c105 ==> c100
   c116 ==> c100
-  c106 ==> c100
+  c109 ==> c100
   classDef verified fill:#dafbe1,stroke:#1a7f37,color:#1f2328;
   classDef conditional_built fill:#dafbe1,stroke:#9a6700,color:#1f2328,stroke-width:2px;
   classDef cited_built fill:#ddf4ff,stroke:#0969da,color:#1f2328;
@@ -1332,10 +1332,10 @@ graph LR
   click c27 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/AlmostPrimeWindow.md#window_almost_prime" _blank
   click c28 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/AlmostPrimeWindow.md#window_composite_iff" _blank
   click c29 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/AlmostPrimeWindow.md#window_prime_iff_odd_factors" _blank
-  click c106 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/MertensSecond.md#prime_reciprocal_upper" _blank
-  click c107 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/BadWheels.md#blocked_le_card" _blank
-  click c108 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/BadWheels.md#blocked_eq_card_iff" _blank
-  click c109 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/PatternUpperBound.md#pattern_count_le" _blank
+  click c106 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/BadWheels.md#blocked_le_card" _blank
+  click c107 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/BadWheels.md#blocked_eq_card_iff" _blank
+  click c108 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/PatternUpperBound.md#pattern_count_le" _blank
+  click c109 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/MertensSecond.md#prime_reciprocal_upper" _blank
   click c110 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/SelbergTwinRails.md#selberg_gap_bound" _blank
   click c111 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/SelbergTwinRails.md#selberg_goldbach_bound" _blank
   click c30 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/GapPairs.md#pair_factor_le_correction" _blank
@@ -1876,31 +1876,31 @@ graph LR
     c10["bonferroni_odd_fn"]
     c11["twin_bonferroni_upper"]
   end
-  subgraph s3["<b>65. BrunTwinCount — counting the twin multiples of a set of wheels, up to an error of the number of twin roots</b>"]
-    c12["twin_multiples_count"]
-    c13["shift_multiples_count"]
+  subgraph s3["<b>101. SelbergBound — Selberg's upper bound sieve</b>"]
+    c12["bounding_sum_pos"]
+    c13["selberg_bound"]
   end
-  subgraph s4["<b>66. BrunTruncation — stopping inclusion-exclusion early for a product of shares</b>"]
-    c14["truncation_error"]
-    c15["esymm_power_bound"]
+  subgraph s4["<b>75. PatternUpperBound — every pattern of linear forms is at most its conjectured order</b>"]
+    c14["pattern_multiples_count"]
+    c15["pattern_sieve_bound"]
+    c16["pattern_selberg_sum_lower"]
+    c17["pattern_count_le"]
   end
-  subgraph s5["<b>67. BrunTwinBound — Brun's upper bound for the twin survivors, with every error term</b>"]
-    c16["twin_sifted_bound"]
-    c17["twin_count_le_sifted"]
+  subgraph s5["<b>65. BrunTwinCount — counting the twin multiples of a set of wheels, up to an error of the number of twin roots</b>"]
+    c18["twin_multiples_count"]
+    c19["shift_multiples_count"]
   end
-  subgraph s6["<b>69. BrunAnalytic — how few twin primes there are</b>"]
-    c18["twin_product_bound"]
-    c19["twin_prime_count_bound"]
+  subgraph s6["<b>66. BrunTruncation — stopping inclusion-exclusion early for a product of shares</b>"]
+    c20["truncation_error"]
+    c21["esymm_power_bound"]
   end
-  subgraph s7["<b>101. SelbergBound — Selberg's upper bound sieve</b>"]
-    c20["bounding_sum_pos"]
-    c21["selberg_bound"]
+  subgraph s7["<b>67. BrunTwinBound — Brun's upper bound for the twin survivors, with every error term</b>"]
+    c22["twin_sifted_bound"]
+    c23["twin_count_le_sifted"]
   end
-  subgraph s8["<b>75. PatternUpperBound — every pattern of linear forms is at most its conjectured order</b>"]
-    c22["pattern_multiples_count"]
-    c23["pattern_sieve_bound"]
-    c24["pattern_selberg_sum_lower"]
-    c25["pattern_count_le"]
+  subgraph s8["<b>69. BrunAnalytic — how few twin primes there are</b>"]
+    c24["twin_product_bound"]
+    c25["twin_prime_count_bound"]
   end
   subgraph s9["<b>87. SelbergTwinRails — Selberg's bounds for the twin columns and prime pairs</b>"]
     c26["selberg_twin_columns_bound"]
@@ -2006,12 +2006,12 @@ graph LR
   subgraph s36["33. DiscrepancyBound (in How survivors spread across the cycle)"]
     c64["discrepancy_bound_insert"]
   end
-  subgraph s37["68. MertensSecond (in Survivor shares and analytic inputs)"]
-    c65["prime_reciprocal_upper"]
+  subgraph s37["73. BadWheels (in Patterns, admissibility and the Hardy-Littlewood constants)"]
+    c65["blocked_le_card"]
+    c66["blocked_eq_card_iff"]
   end
-  subgraph s38["73. BadWheels (in Patterns, admissibility and the Hardy-Littlewood constants)"]
-    c66["blocked_le_card"]
-    c67["blocked_eq_card_iff"]
+  subgraph s38["68. MertensSecond (in Survivor shares and analytic inputs)"]
+    c67["prime_reciprocal_upper"]
   end
   subgraph s39["76. GapPairs (in Gaps between survivors and between primes)"]
     c68["gap_pair_bound"]
@@ -2035,33 +2035,35 @@ graph LR
   c4 ==> c61
   c4 ==> c62
   c1 ==> c64
-  c11 ==> c16
-  c12 ==> c16
-  c14 ==> c16
-  c58 ==> c18
-  c63 ==> c18
-  c16 ==> c19
-  c17 ==> c19
-  c15 ==> c19
-  c18 ==> c19
-  c65 ==> c19
-  c21 ==> c23
-  c22 ==> c23
-  c66 ==> c23
-  c66 ==> c24
-  c67 ==> c24
+  c13 ==> c15
+  c14 ==> c15
+  c65 ==> c15
+  c65 ==> c16
+  c66 ==> c16
+  c15 ==> c17
+  c16 ==> c17
+  c65 ==> c17
+  c19 ==> c18
+  c14 ==> c19
+  c11 ==> c22
+  c18 ==> c22
+  c20 ==> c22
+  c58 ==> c24
+  c63 ==> c24
+  c22 ==> c25
   c23 ==> c25
+  c21 ==> c25
   c24 ==> c25
-  c66 ==> c25
-  c21 ==> c26
-  c12 ==> c26
+  c67 ==> c25
+  c13 ==> c26
+  c18 ==> c26
   c26 ==> c28
   c27 ==> c28
-  c21 ==> c29
   c13 ==> c29
+  c19 ==> c29
   c27 ==> c29
-  c21 ==> c30
   c13 ==> c30
+  c19 ==> c30
   c27 ==> c30
   s29 -.-> s9
   s35 -.-> s9
@@ -2069,25 +2071,25 @@ graph LR
   c30 ==> c69
   c29 ==> c70
   c30 ==> c71
-  c25 ==> c72
+  c17 ==> c72
   c70 ==> c32
   c31 ==> c33
   c32 ==> c33
   c31 ==> c34
-  c19 ==> c34
+  c25 ==> c34
   c9 ==> c37
-  c14 ==> c37
-  c15 ==> c37
+  c20 ==> c37
+  c21 ==> c37
   c37 ==> c39
   c39 ==> c40
-  s37 -.-> s12
-  c25 ==> c73
+  s38 -.-> s12
+  c17 ==> c73
   c31 ==> c74
-  c16 ==> c42
-  c17 ==> c42
-  c15 ==> c42
-  c18 ==> c42
-  c65 ==> c42
+  c22 ==> c42
+  c23 ==> c42
+  c21 ==> c42
+  c24 ==> c42
+  c67 ==> c42
   c43 ==> c45
   s27 -.-> s15
   s12 -.-> s16
@@ -2135,23 +2137,23 @@ graph LR
   click c9 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/BrunPureSieve.md#bonferroni_even_fn" _blank
   click c10 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/BrunPureSieve.md#bonferroni_odd_fn" _blank
   click c11 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/BrunPureSieve.md#twin_bonferroni_upper" _blank
-  click c12 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/BrunTwinCount.md#twin_multiples_count" _blank
-  click c13 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/BrunTwinCount.md#shift_multiples_count" _blank
-  click c14 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/BrunTruncation.md#truncation_error" _blank
-  click c15 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/BrunTruncation.md#esymm_power_bound" _blank
-  click c16 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/BrunTwinBound.md#twin_sifted_bound" _blank
-  click c17 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/BrunTwinBound.md#twin_count_le_sifted" _blank
-  click c65 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/MertensSecond.md#prime_reciprocal_upper" _blank
-  click c18 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/BrunAnalytic.md#twin_product_bound" _blank
-  click c19 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/BrunAnalytic.md#twin_prime_count_bound" _blank
-  click c66 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/BadWheels.md#blocked_le_card" _blank
-  click c67 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/BadWheels.md#blocked_eq_card_iff" _blank
-  click c20 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/SelbergBound.md#bounding_sum_pos" _blank
-  click c21 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/SelbergBound.md#selberg_bound" _blank
-  click c22 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/PatternUpperBound.md#pattern_multiples_count" _blank
-  click c23 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/PatternUpperBound.md#pattern_sieve_bound" _blank
-  click c24 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/PatternUpperBound.md#pattern_selberg_sum_lower" _blank
-  click c25 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/PatternUpperBound.md#pattern_count_le" _blank
+  click c65 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/BadWheels.md#blocked_le_card" _blank
+  click c66 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/BadWheels.md#blocked_eq_card_iff" _blank
+  click c12 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/SelbergBound.md#bounding_sum_pos" _blank
+  click c13 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/SelbergBound.md#selberg_bound" _blank
+  click c14 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/PatternUpperBound.md#pattern_multiples_count" _blank
+  click c15 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/PatternUpperBound.md#pattern_sieve_bound" _blank
+  click c16 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/PatternUpperBound.md#pattern_selberg_sum_lower" _blank
+  click c17 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/PatternUpperBound.md#pattern_count_le" _blank
+  click c18 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/BrunTwinCount.md#twin_multiples_count" _blank
+  click c19 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/BrunTwinCount.md#shift_multiples_count" _blank
+  click c20 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/BrunTruncation.md#truncation_error" _blank
+  click c21 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/BrunTruncation.md#esymm_power_bound" _blank
+  click c22 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/BrunTwinBound.md#twin_sifted_bound" _blank
+  click c23 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/BrunTwinBound.md#twin_count_le_sifted" _blank
+  click c67 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/MertensSecond.md#prime_reciprocal_upper" _blank
+  click c24 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/BrunAnalytic.md#twin_product_bound" _blank
+  click c25 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/BrunAnalytic.md#twin_prime_count_bound" _blank
   click c26 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/SelbergTwinRails.md#selberg_twin_columns_bound" _blank
   click c27 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/SelbergTwinRails.md#twin_selberg_sum_lower" _blank
   click c28 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/SelbergTwinRails.md#selberg_twin_bound" _blank
@@ -2666,6 +2668,8 @@ The results nothing else builds on, each with everything beneath it.
     - [`BrunTwinBound.twin_sifted_bound`](docs/nodes/BrunTwinBound.md#twin_sifted_bound) — proved in Lean
       - [`BrunPureSieve.twin_bonferroni_upper`](docs/nodes/BrunPureSieve.md#twin_bonferroni_upper) — proved in Lean
       - [`BrunTwinCount.twin_multiples_count`](docs/nodes/BrunTwinCount.md#twin_multiples_count) — proved in Lean
+        - [`BrunTwinCount.shift_multiples_count`](docs/nodes/BrunTwinCount.md#shift_multiples_count) — proved in Lean
+          - [`PatternUpperBound.pattern_multiples_count`](docs/nodes/PatternUpperBound.md#pattern_multiples_count) — proved in Lean
       - [`BrunTruncation.truncation_error`](docs/nodes/BrunTruncation.md#truncation_error) — proved in Lean
     - [`BrunTwinBound.twin_count_le_sifted`](docs/nodes/BrunTwinBound.md#twin_count_le_sifted) — proved in Lean
     - [`BrunTruncation.esymm_power_bound`](docs/nodes/BrunTruncation.md#esymm_power_bound) — proved in Lean
@@ -2714,18 +2718,21 @@ The results nothing else builds on, each with everything beneath it.
   - [`SelbergTwinRails.selberg_gap_bound`](docs/nodes/SelbergTwinRails.md#selberg_gap_bound) — proved in Lean
     - [`SelbergBound.selberg_bound`](docs/nodes/SelbergBound.md#selberg_bound) — proved in Lean
     - [`BrunTwinCount.shift_multiples_count`](docs/nodes/BrunTwinCount.md#shift_multiples_count) — proved in Lean
+      - [`PatternUpperBound.pattern_multiples_count`](docs/nodes/PatternUpperBound.md#pattern_multiples_count) — proved in Lean
     - [`SelbergTwinRails.twin_selberg_sum_lower`](docs/nodes/SelbergTwinRails.md#twin_selberg_sum_lower) — proved in Lean
   - [`GapPairs.pair_factor_le_correction`](docs/nodes/GapPairs.md#pair_factor_le_correction) — proved in Lean
 - [`GapPairs.goldbach_pair_bound`](docs/nodes/GapPairs.md#goldbach_pair_bound) — proved in Lean
   - [`SelbergTwinRails.selberg_goldbach_bound`](docs/nodes/SelbergTwinRails.md#selberg_goldbach_bound) — proved in Lean
     - [`SelbergBound.selberg_bound`](docs/nodes/SelbergBound.md#selberg_bound) — proved in Lean
     - [`BrunTwinCount.shift_multiples_count`](docs/nodes/BrunTwinCount.md#shift_multiples_count) — proved in Lean
+      - [`PatternUpperBound.pattern_multiples_count`](docs/nodes/PatternUpperBound.md#pattern_multiples_count) — proved in Lean
     - [`SelbergTwinRails.twin_selberg_sum_lower`](docs/nodes/SelbergTwinRails.md#twin_selberg_sum_lower) — proved in Lean
   - [`GapPairs.pair_factor_le_correction`](docs/nodes/GapPairs.md#pair_factor_le_correction) — proved in Lean
 - [`GapPairs.goldbach_pair_bound_totient`](docs/nodes/GapPairs.md#goldbach_pair_bound_totient) — proved in Lean
   - [`SelbergTwinRails.selberg_goldbach_bound`](docs/nodes/SelbergTwinRails.md#selberg_goldbach_bound) — proved in Lean
     - [`SelbergBound.selberg_bound`](docs/nodes/SelbergBound.md#selberg_bound) — proved in Lean
     - [`BrunTwinCount.shift_multiples_count`](docs/nodes/BrunTwinCount.md#shift_multiples_count) — proved in Lean
+      - [`PatternUpperBound.pattern_multiples_count`](docs/nodes/PatternUpperBound.md#pattern_multiples_count) — proved in Lean
     - [`SelbergTwinRails.twin_selberg_sum_lower`](docs/nodes/SelbergTwinRails.md#twin_selberg_sum_lower) — proved in Lean
   - [`GapPairs.pair_factor_le_correction`](docs/nodes/GapPairs.md#pair_factor_le_correction) — proved in Lean
   - [`GapPairs.correction_le_totient_ratio_sq`](docs/nodes/GapPairs.md#correction_le_totient_ratio_sq) — proved in Lean
@@ -2750,6 +2757,7 @@ The results nothing else builds on, each with everything beneath it.
       - [`SelbergTwinRails.selberg_gap_bound`](docs/nodes/SelbergTwinRails.md#selberg_gap_bound) — proved in Lean
         - [`SelbergBound.selberg_bound`](docs/nodes/SelbergBound.md#selberg_bound) — proved in Lean
         - [`BrunTwinCount.shift_multiples_count`](docs/nodes/BrunTwinCount.md#shift_multiples_count) — proved in Lean
+          - [`PatternUpperBound.pattern_multiples_count`](docs/nodes/PatternUpperBound.md#pattern_multiples_count) — proved in Lean
         - [`SelbergTwinRails.twin_selberg_sum_lower`](docs/nodes/SelbergTwinRails.md#twin_selberg_sum_lower) — proved in Lean
       - [`GapPairs.pair_factor_le_correction`](docs/nodes/GapPairs.md#pair_factor_le_correction) — proved in Lean
       - [`GapPairs.correction_le_totient_ratio_sq`](docs/nodes/GapPairs.md#correction_le_totient_ratio_sq) — proved in Lean
@@ -2771,6 +2779,8 @@ The results nothing else builds on, each with everything beneath it.
   - [`BrunTwinBound.twin_sifted_bound`](docs/nodes/BrunTwinBound.md#twin_sifted_bound) — proved in Lean
     - [`BrunPureSieve.twin_bonferroni_upper`](docs/nodes/BrunPureSieve.md#twin_bonferroni_upper) — proved in Lean
     - [`BrunTwinCount.twin_multiples_count`](docs/nodes/BrunTwinCount.md#twin_multiples_count) — proved in Lean
+      - [`BrunTwinCount.shift_multiples_count`](docs/nodes/BrunTwinCount.md#shift_multiples_count) — proved in Lean
+        - [`PatternUpperBound.pattern_multiples_count`](docs/nodes/PatternUpperBound.md#pattern_multiples_count) — proved in Lean
     - [`BrunTruncation.truncation_error`](docs/nodes/BrunTruncation.md#truncation_error) — proved in Lean
   - [`BrunTwinBound.twin_count_le_sifted`](docs/nodes/BrunTwinBound.md#twin_count_le_sifted) — proved in Lean
   - [`BrunTruncation.esymm_power_bound`](docs/nodes/BrunTruncation.md#esymm_power_bound) — proved in Lean
@@ -2795,6 +2805,8 @@ The results nothing else builds on, each with everything beneath it.
   - [`SelbergTwinRails.selberg_twin_columns_bound`](docs/nodes/SelbergTwinRails.md#selberg_twin_columns_bound) — proved in Lean
     - [`SelbergBound.selberg_bound`](docs/nodes/SelbergBound.md#selberg_bound) — proved in Lean
     - [`BrunTwinCount.twin_multiples_count`](docs/nodes/BrunTwinCount.md#twin_multiples_count) — proved in Lean
+      - [`BrunTwinCount.shift_multiples_count`](docs/nodes/BrunTwinCount.md#shift_multiples_count) — proved in Lean
+        - [`PatternUpperBound.pattern_multiples_count`](docs/nodes/PatternUpperBound.md#pattern_multiples_count) — proved in Lean
   - [`SelbergTwinRails.twin_selberg_sum_lower`](docs/nodes/SelbergTwinRails.md#twin_selberg_sum_lower) — proved in Lean
 - [`PolynomialPatterns.poly_admissible_iff`](docs/nodes/PolynomialPatterns.md#poly_admissible_iff) — proved in Lean
 - [`PolynomialPatterns.sq_add_one_admissible`](docs/nodes/PolynomialPatterns.md#sq_add_one_admissible) — proved in Lean
@@ -2813,6 +2825,7 @@ The results nothing else builds on, each with everything beneath it.
   - [`SelbergTwinRails.selberg_gap_bound`](docs/nodes/SelbergTwinRails.md#selberg_gap_bound) — proved in Lean
     - [`SelbergBound.selberg_bound`](docs/nodes/SelbergBound.md#selberg_bound) — proved in Lean
     - [`BrunTwinCount.shift_multiples_count`](docs/nodes/BrunTwinCount.md#shift_multiples_count) — proved in Lean
+      - [`PatternUpperBound.pattern_multiples_count`](docs/nodes/PatternUpperBound.md#pattern_multiples_count) — proved in Lean
     - [`SelbergTwinRails.twin_selberg_sum_lower`](docs/nodes/SelbergTwinRails.md#twin_selberg_sum_lower) — proved in Lean
   - [`Schnirelmann.pair_factor_second_moment`](docs/nodes/Schnirelmann.md#pair_factor_second_moment) — proved in Lean
 - [`TraversalOrder.traversal_stride`](docs/nodes/TraversalOrder.md#traversal_stride) — proved in Lean
@@ -2839,6 +2852,7 @@ The results nothing else builds on, each with everything beneath it.
       - [`SelbergTwinRails.selberg_goldbach_bound`](docs/nodes/SelbergTwinRails.md#selberg_goldbach_bound) — proved in Lean
         - [`SelbergBound.selberg_bound`](docs/nodes/SelbergBound.md#selberg_bound) — proved in Lean
         - [`BrunTwinCount.shift_multiples_count`](docs/nodes/BrunTwinCount.md#shift_multiples_count) — proved in Lean
+          - [`PatternUpperBound.pattern_multiples_count`](docs/nodes/PatternUpperBound.md#pattern_multiples_count) — proved in Lean
         - [`SelbergTwinRails.twin_selberg_sum_lower`](docs/nodes/SelbergTwinRails.md#twin_selberg_sum_lower) — proved in Lean
       - [`Schnirelmann.pair_factor_second_moment`](docs/nodes/Schnirelmann.md#pair_factor_second_moment) — proved in Lean
   - [`Schnirelmann.schnirelmann_basis`](docs/nodes/Schnirelmann.md#schnirelmann_basis) — proved in Lean
