@@ -49,15 +49,65 @@ namespace RNS.BrunSharp
 open RNS.BrunPureSieve RNS.BrunTwinCount RNS.BrunTruncation RNS.BrunTwinBound
 open RNS.BrunAnalytic RNS.MertensSecond RNS.BrunSieveFacts
 
+/-! ### The parts -/
+
+/-- **Step (part 2).** The twin product over the wheels below `L` is at most `512 λ² / ℓ²` when
+`log L ≥ a = ℓ / (16 λ)`. -/
+private theorem sharp_product_le (hpb : twin_product_bound) {L : ℕ} (hL2n : 2 ≤ L)
+    {a lam ell : ℝ} (ha0 : 0 < a) (hlogL1 : a ≤ Real.log L) (ha : a = ell / (16 * lam)) :
+    ∏ p ∈ active_primes L, (1 - twin_g p) ≤ 512 * (lam ^ 2 / ell ^ 2) := by
+  have hlogLpos : 0 < Real.log L := by linarith
+  -- The product is at most 2 / (log L)², and 1 / log L ≤ 1 / a = 16 λ / ℓ.
+  have h1 := hpb L hL2n
+  have h2 : 1 / Real.log L ≤ 1 / a := one_div_le_one_div_of_le ha0 hlogL1
+  have h3 : (1 / Real.log L) ^ 2 ≤ (1 / a) ^ 2 :=
+    pow_le_pow_left₀ (div_pos one_pos hlogLpos).le h2 2
+  have h4 : (1 / a) ^ 2 = 256 * (lam ^ 2 / ell ^ 2) := by
+    rw [ha, one_div_div]; ring
+  linarith
+
+/-- **Step (part 3).** The twin roots over the sets of at most `2m` wheels below `L` are at most
+`N / ℓ²`, when `log L ≤ a + 1`, `2m ≤ 8λ + 2K + 2`, `(8λ + 2K + 2)(a + 3) + 2λ ≤ ℓ`, `ℓ = e^λ` and
+`N = e^ℓ`. -/
+private theorem sharp_roots_le {L m K N : ℕ} {a lam ell : ℝ} (hL1' : (1 : ℝ) ≤ L)
+    (hlogL2 : Real.log L ≤ a + 1) (htle : ((2 * m : ℕ) : ℝ) ≤ 8 * lam + (2 * K + 2))
+    (hpoly : (8 * lam + (2 * K + 2)) * (a + 3) + 2 * lam ≤ ell)
+    (hell : Real.exp lam = ell) (hN : Real.exp ell = N) :
+    ∑ D ∈ (active_primes L).powerset.filter (fun D => D.card ≤ 2 * m),
+      ((twin_rho D : ℕ) : ℝ) ≤ (N : ℝ) * (1 / ell ^ 2) := by
+  have hell0 : 0 < ell := by rw [← hell]; exact Real.exp_pos _
+  have hell2pos : (0 : ℝ) < ell ^ 2 := by positivity
+  have hNpos : (0 : ℝ) < N := by rw [← hN]; exact Real.exp_pos _
+  -- log ℓ² = 2λ and log N = ℓ, so the budget is the inequality `hpoly`.
+  have hlogX : Real.log (ell ^ 2) = 2 * lam := by
+    rw [Real.log_pow, ← hell, Real.log_exp]; norm_num
+  have hlogN : Real.log N = ell := by rw [← hN, Real.log_exp]
+  exact twin_rho_bounded_sets_le_div hL1' hlogL2 htle hell2pos hNpos
+    (by rw [hlogX, hlogN]; exact hpoly)
+
+/-- **Step (part 4).** The positions below `L` are at most `N / ℓ²`, when `L ≤ e^(a + 1)`,
+`a + 1 + 2λ ≤ ℓ`, `ℓ = e^λ` and `N = e^ℓ`. -/
+private theorem sharp_small_le {L N : ℕ} {a lam ell : ℝ} (hLexp : (L : ℝ) ≤ Real.exp (a + 1))
+    (hsmall : a + 1 + 2 * lam ≤ ell) (hell : Real.exp lam = ell) (hN : Real.exp ell = N) :
+    (L : ℝ) ≤ (N : ℝ) * (1 / ell ^ 2) := by
+  have hell0 : 0 < ell := by rw [← hell]; exact Real.exp_pos _
+  have hell2pos : (0 : ℝ) < ell ^ 2 := by positivity
+  -- ℓ² = e^(2λ).
+  have hell2 : ell ^ 2 = Real.exp (2 * lam) := by
+    rw [← hell, ← Real.exp_nat_mul]; norm_num
+  rw [mul_one_div, le_div_iff₀ hell2pos]
+  calc (L : ℝ) * ell ^ 2 ≤ Real.exp (a + 1) * ell ^ 2 :=
+        mul_le_mul_of_nonneg_right hLexp hell2pos.le
+    _ = Real.exp (a + 1 + 2 * lam) := by rw [hell2, ← Real.exp_add]
+    _ ≤ Real.exp ell := Real.exp_le_exp.mpr hsmall
+    _ = N := hN
+
 /-! ### The count -/
 
--- Long proof with logarithms and exponentials; the default heartbeat limit runs out.
-set_option maxHeartbeats 1000000 in
-/-- **Key.** With ℓ = log N and λ = log ℓ, once λ ≥ 22 + 2K, the twin count up to N is at most
-515 N λ² / ℓ². Roadmap: wheels below L ≈ e^(ℓ/(16λ)), stopping point 2m with m ≈ 4λ + K. Part 1:
-the truncation error is at most 1/ℓ². Part 2: the product is at most 512 λ²/ℓ². Part 3: the
-sieve's error term is at most N/ℓ². Part 4: the positions below L are at most N/ℓ². -/
-theorem sharp_core (B : ℝ) (hB0 : 0 ≤ B)
+/-- **Key.** Given Mertens' bound on the prime reciprocals with constant `B ≥ 0`, Brun's sieve
+inputs, `K ≥ 3B`, and `λ = log ℓ ≥ 22 + 2K` with `ℓ = log N`, the twin primes up to `N` number at
+most `515 N λ² / ℓ²`. -/
+theorem twin_prime_count_le_515_mul_sq_div_sq (B : ℝ) (hB0 : 0 ≤ B)
     (hB : ∀ x : ℝ, 2 ≤ x →
       (∑ p ∈ Finset.Ioc 0 ⌊x⌋₊ with p.Prime, (1 : ℝ) / p) ≤ Real.log (Real.log x) + B)
     (hsb : twin_sifted_bound) (hcl : twin_count_le_sifted) (hes : esymm_power_bound)
@@ -71,8 +121,6 @@ theorem sharp_core (B : ℝ) (hB0 : 0 ≤ B)
   have hlam0 : 0 < lam := by linarith
   have hlam1 : 1 ≤ lam := by linarith
   have hell0 : 0 < ell := by rw [← hell]; exact Real.exp_pos _
-  have hlamne : lam ≠ 0 := hlam0.ne'
-  have hellne : ell ≠ 0 := hell0.ne'
   -- λ³/3! ≤ e^λ (Mathlib's `Real.pow_div_factorial_le_exp`), and 3! = 6.
   have hcube : lam ^ 3 / 6 ≤ ell := by
     rw [← hell]
@@ -88,10 +136,7 @@ theorem sharp_core (B : ℝ) (hB0 : 0 ≤ B)
     linarith
   have hNpos : (0 : ℝ) < N := by rw [← hN]; exact Real.exp_pos _
   have hell2pos : (0 : ℝ) < ell ^ 2 := by positivity
-  -- ℓ² = e^(2λ).
-  have hell2 : ell ^ 2 = Real.exp (2 * lam) := by
-    rw [← hell, ← Real.exp_nat_mul]; norm_num
-  -- a = ℓ / (16 λ).
+  -- a = ℓ / (16 λ), the logarithm of the largest wheel.
   obtain ⟨a, ha⟩ : ∃ a : ℝ, a = ell / (16 * lam) := ⟨_, rfl⟩
   have h16 : 16 * lam * a = ell := by rw [ha]; field_simp
   have ha0 : 0 < a := by rw [ha]; positivity
@@ -107,17 +152,14 @@ theorem sharp_core (B : ℝ) (hB0 : 0 ≤ B)
   -- The largest wheel: L is the first whole number at least e^a.
   obtain ⟨L, hL2n, hlogL1, hLexp, hlogL2⟩ := exists_wheel_bound ha1
   have hL2' : (2 : ℝ) ≤ (L : ℝ) := by exact_mod_cast hL2n
-  have hLpos : (0 : ℝ) < (L : ℝ) := by linarith
   have hlogLpos : 0 < Real.log L := by linarith
-  have hWp : ∀ q ∈ active_primes L, q.Prime := fun q hq => (Finset.mem_filter.mp hq).2
-  -- The total twin share is at most 2λ + 2B.
-  have hSle := twin_g_sum_le_two_mul_prime_reciprocals L
-  -- log log L ≤ log ℓ = λ, since log L ≤ a + 1 ≤ ℓ.
+  -- The total twin share is at most 2λ + 2B: log log L ≤ log ℓ = λ, since log L ≤ a + 1 ≤ ℓ.
   have hloglog : Real.log (Real.log L) ≤ lam := by
     have h1 : Real.log L ≤ ell := by linarith
     have h2 : Real.log (Real.log L) ≤ Real.log ell := Real.log_le_log hlogLpos h1
     rw [← hell, Real.log_exp] at h2
     exact h2
+  have hSle := twin_g_sum_le_two_mul_prime_reciprocals L
   have hSB : ∑ p ∈ active_primes L, twin_g p ≤ 2 * lam + 2 * B := by
     have := hB (L : ℝ) hL2'
     linarith
@@ -126,78 +168,39 @@ theorem sharp_core (B : ℝ) (hB0 : 0 ≤ B)
   have hc1 : 4 * lam ≤ (⌈4 * lam⌉₊ : ℝ) := Nat.le_ceil _
   have hc2 : (⌈4 * lam⌉₊ : ℝ) < 4 * lam + 1 := Nat.ceil_lt_add_one (by linarith)
   have hmR : (m : ℝ) = (⌈4 * lam⌉₊ : ℝ) + K := by rw [hmdef]; push_cast; ring
-  have ht : Even (2 * m) := even_two_mul m
   have htR : ((2 * m : ℕ) : ℝ) = 2 * (m : ℝ) := by push_cast; ring
   have ht1R : ((2 * m + 1 : ℕ) : ℝ) = 2 * (m : ℝ) + 1 := by push_cast; ring
-  -- Part 1: the truncation error is at most 1/ℓ².
+  -- Part 1: the truncation error is at most e^(−2λ) = 1/ℓ² (shared truncation step).
   have hE : ((active_primes L).val.map twin_g).esymm (2 * m + 1) ≤ 1 / ell ^ 2 := by
-    have he : Real.exp 1 ≤ 11 / 4 := (Real.exp_one_lt_d9.trans (by norm_num)).le
-    have h3 : Real.exp 1 * ∑ p ∈ active_primes L, twin_g p ≤ 11 / 4 * (2 * lam + 2 * B) := by
-      calc Real.exp 1 * ∑ p ∈ active_primes L, twin_g p
-          ≤ Real.exp 1 * (2 * lam + 2 * B) :=
-            mul_le_mul_of_nonneg_left hSB (Real.exp_pos 1).le
-        _ ≤ 11 / 4 * (2 * lam + 2 * B) := mul_le_mul_of_nonneg_right he (by linarith)
-    have h4 : Real.exp 1 * ∑ p ∈ active_primes L, twin_g p - ((2 * m + 1 : ℕ) : ℝ)
-        ≤ -(2 * lam) := by
-      rw [ht1R, hmR]; linarith
-    have h5 := esymm_twin_le_exp_neg hes hWp (2 * m + 1) h4
+    have h5 := esymm_twin_le_exp_of_share_le hes L (2 * m + 1) (c := 2 * lam) (by linarith)
+      hSB (by rw [ht1R, hmR]; linarith)
     have h6 : Real.exp (-(2 * lam)) = 1 / ell ^ 2 := by
-      rw [Real.exp_neg, hell2, one_div]
-    rw [h6] at h5
-    exact h5
+      rw [Real.exp_neg, ← hell, ← Real.exp_nat_mul, one_div]; norm_num
+    rwa [h6] at h5
   -- Part 2: the product is at most 512 λ² / ℓ².
-  have hP : ∏ p ∈ active_primes L, (1 - twin_g p) ≤ 512 * (lam ^ 2 / ell ^ 2) := by
-    have h1 := hpb L hL2n
-    have h2 : 1 / Real.log L ≤ 1 / a := one_div_le_one_div_of_le ha0 hlogL1
-    have h3 : (1 / Real.log L) ^ 2 ≤ (1 / a) ^ 2 :=
-      pow_le_pow_left₀ (div_pos one_pos hlogLpos).le h2 2
-    have h4 : (1 / a) ^ 2 = 256 * (lam ^ 2 / ell ^ 2) := by
-      rw [ha, one_div_div]; ring
+  have hP := sharp_product_le hpb hL2n ha0 hlogL1 ha
+  -- Part 3: the twin roots over the sets used are at most N / ℓ²
+  -- (2m ≤ 8λ + 2K + 2 and (8λ + 2K + 2)(a + 3) + 2λ ≤ ℓ).
+  have htle : ((2 * m : ℕ) : ℝ) ≤ 8 * lam + (2 * K + 2) := by
+    rw [htR, hmR]; linarith
+  have hKa : (2 * (K : ℝ) + 2) * a ≤ lam * a :=
+    mul_le_mul_of_nonneg_right (by linarith) ha0.le
+  have hpoly : (8 * lam + (2 * K + 2)) * (a + 3) + 2 * lam ≤ ell := by
+    have e : (8 * lam + (2 * K + 2)) * (a + 3)
+        = 8 * (lam * a) + (2 * (K : ℝ) + 2) * a + 3 * (8 * lam + (2 * K + 2)) := by ring
+    rw [e]
     linarith
-  -- Part 3: the twin roots over the sets used are at most N / ℓ².
-  have hR : ∑ D ∈ (active_primes L).powerset.filter (fun D => D.card ≤ 2 * m),
-      ((twin_rho D : ℕ) : ℝ) ≤ (N : ℝ) * (1 / ell ^ 2) := by
-    have hL1' : (1 : ℝ) ≤ L := by linarith
-    -- 2m ≤ 8λ + 2K + 2,
-    have htle : ((2 * m : ℕ) : ℝ) ≤ 8 * lam + (2 * K + 2) := by
-      rw [htR, hmR]; linarith
-    -- (8λ + 2K + 2)(a + 3) + 2λ ≤ ℓ:
-    have hKa : (2 * (K : ℝ) + 2) * a ≤ lam * a :=
-      mul_le_mul_of_nonneg_right (by linarith) ha0.le
-    have hpoly : (8 * lam + (2 * K + 2)) * (a + 3) + 2 * lam ≤ ell := by
-      have e : (8 * lam + (2 * K + 2)) * (a + 3)
-          = 8 * (lam * a) + (2 * (K : ℝ) + 2) * a + 3 * (8 * lam + (2 * K + 2)) := by ring
-      rw [e]
-      linarith
-    -- log ℓ² = 2λ and log N = ℓ, so the budget is the inequality above.
-    have hlogX : Real.log (ell ^ 2) = 2 * lam := by
-      rw [Real.log_pow, ← hell, Real.log_exp]; norm_num
-    have hlogN : Real.log N = ell := by rw [← hN, Real.log_exp]
-    exact twin_rho_bounded_sets_le_div hL1' hlogL2 htle hell2pos hNpos
-      (by rw [hlogX, hlogN]; exact hpoly)
+  have hR := sharp_roots_le (m := m) (by linarith) hlogL2 htle hpoly hell hN
   -- Part 4: the positions below L are at most N / ℓ².
-  have hLN : (L : ℝ) ≤ (N : ℝ) * (1 / ell ^ 2) := by
-    rw [mul_one_div, le_div_iff₀ hell2pos]
-    have hsmall : a + 1 + 2 * lam ≤ ell := by linarith
-    calc (L : ℝ) * ell ^ 2 ≤ Real.exp (a + 1) * ell ^ 2 :=
-          mul_le_mul_of_nonneg_right hLexp hell2pos.le
-      _ = Real.exp (a + 1 + 2 * lam) := by rw [hell2, ← Real.exp_add]
-      _ ≤ Real.exp ell := Real.exp_le_exp.mpr hsmall
-      _ = N := hN
-  -- Adding up.
-  have hmain := hsb (active_primes L) N (2 * m) hWp ht
-  have hlink := hcl L N
-  have hlink' : (twin_prime_count N : ℝ)
-      ≤ (L : ℝ) + ((sifted (active_primes L) (fun n => n * (n + 2)) N).card : ℝ) := by
-    exact_mod_cast hlink
-  have hN0 : (0 : ℝ) ≤ (N : ℝ) := hNpos.le
-  -- 1/ℓ² ≤ λ²/ℓ², since λ ≥ 1.
+  have hLN := sharp_small_le hLexp (by linarith) hell hN
+  -- Adding up (shared `twin_prime_count_le_of_parts`), with 1/ℓ² ≤ λ²/ℓ² since λ ≥ 1.
   have hone : 1 / ell ^ 2 ≤ lam ^ 2 / ell ^ 2 :=
     div_le_div_of_nonneg_right (by nlinarith [hlamsq]) hell2pos.le
-  have hPE : ∏ p ∈ active_primes L, (1 - twin_g p) + ((active_primes L).val.map twin_g).esymm (2 * m + 1)
-      ≤ 513 * (lam ^ 2 / ell ^ 2) := by linarith
-  have hmul := mul_le_mul_of_nonneg_left hPE hN0
-  have hmul2 := mul_le_mul_of_nonneg_left hone hN0
+  have hPE : ∏ p ∈ active_primes L, (1 - twin_g p) +
+      ((active_primes L).val.map twin_g).esymm (2 * m + 1) ≤ 513 * (lam ^ 2 / ell ^ 2) := by
+    linarith
+  have hsum := twin_prime_count_le_of_parts hsb hcl hPE hR hLN
+  have hmul2 := mul_le_mul_of_nonneg_left hone hNpos.le
   have e3 : (N : ℝ) * (513 * (lam ^ 2 / ell ^ 2)) = 513 * ((N : ℝ) * (lam ^ 2 / ell ^ 2)) := by
     ring
   linarith
@@ -223,7 +226,8 @@ theorem twin_count_loglog_step (hsb : twin_sifted_bound) (hcl : twin_count_le_si
   have hlam : 22 + 2 * (K : ℝ) ≤ Real.log (Real.log N) := by
     rw [← Real.log_exp (22 + 2 * (K : ℝ))]
     exact Real.log_le_log (Real.exp_pos _) hell
-  have h := sharp_core B hB0 hB hsb hcl hes hpb K hK (Real.log (Real.log N)) (Real.log N) hlam
+  have h := twin_prime_count_le_515_mul_sq_div_sq B hB0 hB hsb hcl hes hpb K hK
+    (Real.log (Real.log N)) (Real.log N) hlam
     (Real.exp_log hell0) N (Real.exp_log hNpos)
   calc (twin_prime_count N : ℝ)
       ≤ 515 * ((N : ℝ) * (Real.log (Real.log N) ^ 2 / Real.log N ^ 2)) := h

@@ -310,4 +310,40 @@ theorem twin_rho_bounded_sets_le_div {L t N : ℕ} {a T X : ℝ} (hL1 : (1 : ℝ
     exact h5
   linarith
 
+/-- **Step.** The truncation error from a bound on the total twin share: if the twin shares of the
+wheels below `L` add up to at most `S ≥ 0`, and `11/4 · S − k ≤ −c`, then the sum over the sets of
+`k` wheels of the products of their twin shares is at most `e^(−c)` (using `e ≤ 11/4`). -/
+theorem esymm_twin_le_exp_of_share_le (hes : RNS.BrunTruncation.esymm_power_bound) (L k : ℕ)
+    {S c : ℝ} (hS0 : 0 ≤ S) (hSB : ∑ p ∈ active_primes L, twin_g p ≤ S)
+    (h : 11 / 4 * S - (k : ℝ) ≤ -c) :
+    ((active_primes L).val.map twin_g).esymm k ≤ Real.exp (-c) := by
+  have hWp : ∀ q ∈ active_primes L, q.Prime := fun q hq => (Finset.mem_filter.mp hq).2
+  -- With e ≤ 11/4, e × (total twin share) is at most 11/4 × S.
+  have he : Real.exp 1 ≤ 11 / 4 := (Real.exp_one_lt_d9.trans (by norm_num)).le
+  have h3 : Real.exp 1 * ∑ p ∈ active_primes L, twin_g p ≤ 11 / 4 * S :=
+    calc Real.exp 1 * ∑ p ∈ active_primes L, twin_g p
+        ≤ Real.exp 1 * S := mul_le_mul_of_nonneg_left hSB (Real.exp_pos 1).le
+      _ ≤ 11 / 4 * S := mul_le_mul_of_nonneg_right he hS0
+  exact esymm_twin_le_exp_neg hes hWp k (by linarith)
+
+/-- **Step.** Adding up Brun's bound: with the wheels below `L` and an even stopping point `2m`, if
+the product plus the truncation error is at most `α`, the twin roots over the sets used are at most
+`N β`, and `L ≤ N γ`, then the twin primes up to `N` number at most `N α + N β + N γ`. -/
+theorem twin_prime_count_le_of_parts (hsb : twin_sifted_bound) (hcl : twin_count_le_sifted)
+    {L m N : ℕ} {α β γ : ℝ}
+    (hPE : ∏ p ∈ active_primes L, (1 - twin_g p) +
+      ((active_primes L).val.map twin_g).esymm (2 * m + 1) ≤ α)
+    (hR : ∑ D ∈ (active_primes L).powerset.filter (fun D => D.card ≤ 2 * m),
+      ((twin_rho D : ℕ) : ℝ) ≤ (N : ℝ) * β)
+    (hLN : (L : ℝ) ≤ (N : ℝ) * γ) :
+    (twin_prime_count N : ℝ) ≤ (N : ℝ) * α + (N : ℝ) * β + (N : ℝ) * γ := by
+  have hWp : ∀ q ∈ active_primes L, q.Prime := fun q hq => (Finset.mem_filter.mp hq).2
+  -- The sieve inequality and the link from twin primes to sifted numbers (BrunTwinBound).
+  have hmain := hsb (active_primes L) N (2 * m) hWp (even_two_mul m)
+  have hlink : (twin_prime_count N : ℝ) ≤
+      (L : ℝ) + ((RNS.BrunPureSieve.sifted (active_primes L) (fun n => n * (n + 2)) N).card : ℝ) := by
+    exact_mod_cast hcl L N
+  have hmul := mul_le_mul_of_nonneg_left hPE (Nat.cast_nonneg (α := ℝ) N)
+  linarith
+
 end RNS.BrunSieveFacts

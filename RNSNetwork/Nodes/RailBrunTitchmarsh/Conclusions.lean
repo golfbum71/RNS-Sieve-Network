@@ -17,7 +17,7 @@ of a given length, wherever the window sits?
 * **The first bound.** So PNT+'s window bound for all primes (twice the
   length over the logarithm of the sieve level, plus an error) bounds each
   column too. This is the weaker form; the sharper one, about the length over
-  the logarithm of five sixths of the length (Brun–Titchmarsh for the modulus
+  the logarithm of one sixth of the length, y / log(y / 6) (Brun–Titchmarsh for the modulus
   6), needs a Selberg sieve on one column and is not proved here.
 
 Proof: `RNSSolutions/RailBrunTitchmarsh.lean`. The first bound rests on

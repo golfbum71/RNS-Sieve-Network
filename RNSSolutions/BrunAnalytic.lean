@@ -148,26 +148,12 @@ private theorem truncation_error_le (hes : esymm_power_bound) {L m K : ℕ} {u B
     (hK3 : 3 * (2 + 2 * B) ≤ (K : ℝ)) (hm : 23 * u + K ≤ (m : ℝ))
     (hSB : ∑ p ∈ active_primes L, twin_g p ≤ 12 * Real.log u + (2 + 2 * B)) :
     ((active_primes L).val.map twin_g).esymm (2 * m + 1) ≤ 1 / u ^ 12 := by
-  have hWp : ∀ q ∈ active_primes L, q.Prime := fun q hq => (Finset.mem_filter.mp hq).2
   have ht1R : ((2 * m + 1 : ℕ) : ℝ) = 2 * (m : ℝ) + 1 := by push_cast; ring
-  -- With e ≤ 11/4, e × (total twin share) is at most 11/4 × (12 log u + 2 + 2B).
-  have he : Real.exp 1 ≤ 11 / 4 := (Real.exp_one_lt_d9.trans (by norm_num)).le
-  have h3 : Real.exp 1 * ∑ p ∈ active_primes L, twin_g p
-      ≤ 11 / 4 * (12 * Real.log u + (2 + 2 * B)) := by
-    calc Real.exp 1 * ∑ p ∈ active_primes L, twin_g p
-        ≤ Real.exp 1 * (12 * Real.log u + (2 + 2 * B)) :=
-          mul_le_mul_of_nonneg_left hSB (Real.exp_pos 1).le
-      _ ≤ 11 / 4 * (12 * Real.log u + (2 + 2 * B)) :=
-          mul_le_mul_of_nonneg_right he (by linarith)
-  -- The exponent is at most −12 log u,
-  have h4 : Real.exp 1 * ∑ p ∈ active_primes L, twin_g p - ((2 * m + 1 : ℕ) : ℝ)
-      ≤ -(12 * Real.log u) := by
-    rw [ht1R]
-    linarith
-  -- so the error is at most e^(−12 log u) = 1/u¹².
-  have h5 := esymm_twin_le_exp_neg hes hWp (2 * m + 1) h4
-  rw [exp_neg_twelve_log u hu0] at h5
-  exact h5
+  -- The shared truncation step with S = 12 log u + 2 + 2B and c = 12 log u,
+  have h := esymm_twin_le_exp_of_share_le hes L (2 * m + 1) (c := 12 * Real.log u) (by linarith)
+    hSB (by rw [ht1R]; linarith)
+  -- and e^(−12 log u) = 1/u¹².
+  rwa [exp_neg_twelve_log u hu0] at h
 
 /-- **Step (part 3).** The sieve's error term: the twin roots added over the sets of at most
 2m wheels below L come to at most (3L)^(2m), and the polynomial inequality makes that at most
@@ -286,7 +272,6 @@ theorem twin_prime_count_le_five_mul_div_pow_twelve (B : ℝ) (hB0 : 0 ≤ B)
   obtain ⟨L, hL2n, hlogL1, hLexp, hlogL2⟩ := exists_wheel_bound (one_le_pow₀ hu1 : 1 ≤ u ^ 6)
   have hL2' : (2 : ℝ) ≤ (L : ℝ) := by exact_mod_cast hL2n
   have hLpos : (0 : ℝ) < (L : ℝ) := by linarith
-  have hWp : ∀ q ∈ active_primes L, q.Prime := fun q hq => (Finset.mem_filter.mp hq).2
   -- The total twin share, by Mertens.
   have hSB := twin_share_sum_le hB hL2' hu1 hlogL1 hlogL2
   -- The stopping point m = ⌈23u⌉ + K.
@@ -296,7 +281,6 @@ theorem twin_prime_count_le_five_mul_div_pow_twelve (B : ℝ) (hB0 : 0 ≤ B)
   have hc1 : 23 * u ≤ (⌈23 * u⌉₊ : ℝ) := Nat.le_ceil _
   have hc2 : (⌈23 * u⌉₊ : ℝ) < 23 * u + 1 := Nat.ceil_lt_add_one (by linarith)
   have hmR : (m : ℝ) = (⌈23 * u⌉₊ : ℝ) + K := by rw [hmdef]; push_cast; ring
-  have ht : Even (2 * m) := even_two_mul m
   have htR : ((2 * m : ℕ) : ℝ) = 2 * (m : ℝ) := by push_cast; ring
   -- Part 1: the truncation error.
   have hE1 := truncation_error_le (L := L) (m := m) hes hu0 hlogu0 hlogu hB0 hK3
@@ -311,18 +295,10 @@ theorem twin_prime_count_le_five_mul_div_pow_twelve (B : ℝ) (hB0 : 0 ≤ B)
     hpoly hlogu hNexp
   -- Part 4: the positions below L.
   have hLN := wheel_le_div_pow_twelve hu hLexp hNexp
-  -- Adding up: the sieve inequality and the link from twin primes to sifted numbers
-  -- (BrunTwinBound),
-  have hmain := hsb (active_primes L) N (2 * m) hWp ht
-  have hlink := hcl L N
-  have hlink' : (twin_prime_count N : ℝ)
-      ≤ (L : ℝ) + ((sifted (active_primes L) (fun n => n * (n + 2)) N).card : ℝ) := by
-    exact_mod_cast hlink
-  have hN0 : (0 : ℝ) ≤ (N : ℝ) := hNpos.le
-  -- product plus truncation error ≤ 3/u¹²,
-  have hPE : ∏ p ∈ active_primes L, (1 - twin_g p) + ((active_primes L).val.map twin_g).esymm (2 * m + 1)
-      ≤ 3 * (1 / u ^ 12) := by linarith
-  have hmul := mul_le_mul_of_nonneg_left hPE hN0
+  -- Adding up (shared `twin_prime_count_le_of_parts`): product plus truncation error ≤ 3/u¹².
+  have hPE : ∏ p ∈ active_primes L, (1 - twin_g p) +
+      ((active_primes L).val.map twin_g).esymm (2 * m + 1) ≤ 3 * (1 / u ^ 12) := by linarith
+  have hsum := twin_prime_count_le_of_parts hsb hcl hPE hR hLN
   have e3 : (N : ℝ) * (3 * (1 / u ^ 12)) = 3 * ((N : ℝ) * (1 / u ^ 12)) := by ring
   linarith
 

@@ -85,3 +85,5 @@ history:
     note: "BrunAnalytic: explicit argument, smaller arithmetic steps"
   - date: "2026-11-06"
     note: "MertensSecond and BrunAnalytic built clean (Brun stage 5); docs and graph"
+  - date: "2026-12-29"
+    note: "Outside review: the truncation step and the adding up now come from the shared BrunSieveFacts lemmas (also used by BrunSharp)"
