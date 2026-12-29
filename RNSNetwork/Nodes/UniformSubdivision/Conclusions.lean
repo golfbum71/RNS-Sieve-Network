@@ -26,7 +26,10 @@ Proof: `RNSSolutions/UniformSubdivision.lean`. All six claims are proved;
 Prior work: the whole-count form is a case of D. H. Lehmer, "The
 distribution of totatives", Canad. J. Math. 7 (1955), Theorem 4: a prime
 factor leaving remainder 1 on division by the number of intervals forces an
-even split. Here the number of intervals is the rotating prime minus one.
+even split. Here the number of intervals is the rotating prime minus one; the
+general form, any number of intervals `k` with the rotating prime leaving
+remainder 1 on division by `k`, is the node `LehmerSplit`, which rests on this
+one.
 G. F. Grob and M. Schmitt, arXiv:1905.03117 (2019), Theorems 6-9, restate
 it. The 6n+1-side column form runs on the same mechanism; the 6n-1-side
 correction term was not found in the literature searched so far.

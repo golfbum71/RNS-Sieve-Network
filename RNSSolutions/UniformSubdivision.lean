@@ -89,53 +89,19 @@ end RNS.UniformSubdivision
 
 namespace RNS.UniformSubdivision
 
-/-- **Routine.**
-
-The arithmetic behind the subdivision. If `M` is `d` times a quotient
-plus a remainder below `d`, then `M` times `d + 1`, divided by `d`, rounds
-down to `M` plus the quotient, and that, divided by `d + 1`, rounds down to
-the quotient. -/
-private theorem floor_facts (M d a b : Nat) (hab : d * a + b = M) (hb : b < d) :
-    M * (d + 1) / d = M + a ∧ (M + a) / (d + 1) = a := by
-  -- Write M = d a + b.
-  subst hab
-  -- Two divisions to check.
-  constructor
-  -- M (d + 1) / d = M + a: check it is between the neighbouring multiples of d.
-  · apply Nat.div_eq_of_lt_le
-    · have e1 : (d * a + b + a) * d = d * (d * a) + b * d + a * d := by ring
-      have e2 : (d * a + b) * (d + 1) = d * (d * a) + b * d + a * d + b := by ring
-      rw [e1, e2]
-      omega
-    · have e2 : (d * a + b) * (d + 1) = d * (d * a) + b * d + a * d + b := by ring
-      have e3 : (d * a + b + a + 1) * d = d * (d * a) + b * d + a * d + d := by ring
-      rw [e2, e3]
-      omega
-  -- (M + a) / (d + 1) = a: the same kind of check.
-  · apply Nat.div_eq_of_lt_le
-    · have e4 : a * (d + 1) = d * a + a := by ring
-      rw [e4]
-      omega
-    · have e5 : (a + 1) * (d + 1) = d * a + a + d + 1 := by ring
-      rw [e5]
-      omega
-
 /-- **Routine.** The end of the `K`-th of the `p - 1` pieces of the new cycle is `K` old cycles plus
 the overhang `K M / (p - 1)` (with `M` the old cycle), and dividing that end by `p` gives the
-overhang. -/
-private theorem piece_end (W : Finset Nat) (p K : Nat) (hp : p.Prime) :
+overhang: the shared `lehmer_floor` with `k = p - 1` and `t = 1`, since `p = (p - 1) × 1 + 1`. -/
+private theorem piece_end_pred (W : Finset Nat) (p K : Nat) (hp : p.Prime) :
     K * (W.prod id * p) / (p - 1) = K * W.prod id + K * W.prod id / (p - 1) ∧
       (K * W.prod id + K * W.prod id / (p - 1)) / p = K * W.prod id / (p - 1) := by
-  have hd : 0 < p - 1 := by
-    have := hp.two_le
-    omega
-  have hp1 : p - 1 + 1 = p := by
-    have := hp.two_le
-    omega
-  obtain ⟨hN, hNp⟩ := floor_facts (K * W.prod id) (p - 1) (K * W.prod id / (p - 1))
-    (K * W.prod id % (p - 1)) (Nat.div_add_mod _ _) (Nat.mod_lt _ hd)
-  rw [hp1] at hN hNp
-  exact ⟨by rw [← hN, Nat.mul_assoc], hNp⟩
+  have h2 := hp.two_le
+  have hd : 0 < p - 1 := by omega
+  have hp1 : (p - 1) * 1 + 1 = p := by omega
+  obtain ⟨hE, hEp⟩ := RNS.SurvivorFacts.lehmer_floor (K * W.prod id) (p - 1) 1
+    (K * W.prod id / (p - 1)) (K * W.prod id % (p - 1)) (Nat.div_add_mod _ _) (Nat.mod_lt _ hd)
+  rw [hp1, mul_one] at hE hEp
+  exact ⟨by rw [← hE, Nat.mul_assoc], hEp⟩
 
 /-- **Uniform subdivision**, as a step from BuchstabIdentity's `legendre_phi_recurrence`
 (Meissel's identity). -/
@@ -143,7 +109,7 @@ theorem uniform_subdivision_step (hL : RNS.BuchstabIdentity.legendre_phi_recurre
     uniform_subdivision := by
   -- Take the wheels, the new prime p and the piece number K.
   intro W p K hp hW hpW
-  obtain ⟨hend, hNp⟩ := piece_end W p K hp
+  obtain ⟨hend, hNp⟩ := piece_end_pred W p K hp
   -- Remove p's multiples (Meissel) at the end of the K-th piece, use the floor facts, and repeat
   -- the old cycle K times; the overhang's survivors cancel exactly.
   have hA := hL W p (K * (W.prod id * p) / (p - 1)) hW hp hpW
@@ -225,7 +191,7 @@ theorem uniform_subdivision_plus_side_holds : uniform_subdivision_plus_side := b
   -- Take the wheels (with 2 and 3), the new prime p (one above a multiple of 6), the piece K and
   -- the column r.
   intro W p K r hp hW hpW h2 h3 hp6
-  obtain ⟨hend, hNp⟩ := piece_end W p K hp
+  obtain ⟨hend, hNp⟩ := piece_end_pred W p K hp
   -- Multiplying by a prime on the 6n+1 side keeps every column in place.
   have hr : ∀ j, p * j % 6 = r ↔ j % 6 = r := by
     intro j
@@ -242,7 +208,7 @@ theorem uniform_subdivision_plus_side_holds : uniform_subdivision_plus_side := b
 theorem uniform_subdivision_minus_side_holds : uniform_subdivision_minus_side := by
   -- Take the wheels, the new prime p (one below a multiple of 6), the piece K and the column r.
   intro W p K r hp hW hpW h2 h3 hp6
-  obtain ⟨hend, hNp⟩ := piece_end W p K hp
+  obtain ⟨hend, hNp⟩ := piece_end_pred W p K hp
   rw [hend]
   -- Two cases on the column.
   by_cases hr15 : r = 1 ∨ r = 5
