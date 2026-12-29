@@ -67,6 +67,7 @@ import RNSSolutions.SmallWheelSurvivors
 import RNSSolutions.GallagherLocal
 import RNSSolutions.SieveDataLimits
 import RNSSolutions.PolynomialPatterns
+import RNSSolutions.RailBrunTitchmarsh
 import RNSSolutions.BrunHooley
 import RNSSolutions.MaierMatrix
 import RNSSolutions.BirdseySchay
@@ -111,6 +112,7 @@ import RNSSolutions.FermatMersenneWheels
 import RNSSolutions.TwinSquareWindow
 import RNSSolutions.RationalPyramid
 import RNSSolutions.VocabularyChecks
+import RNSSolutions.BrunSharp
 import RNSSolutions.ErdosSmallGaps
 import RNSSolutions.ErdosRankin
 import RNSSolutions.BandSmoothCount

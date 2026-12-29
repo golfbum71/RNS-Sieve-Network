@@ -53,6 +53,7 @@ import RNSSolutions.MertensThird
 import RNSSolutions.ShareAsymptotics
 import RNSSolutions.GapConstant
 import RNSSolutions.SmallWheelSurvivors
+import RNSSolutions.RailBrunTitchmarsh
 import RNSSolutions.BrunHooley
 import RNSSolutions.SelbergBound
 import RNSSolutions.SelbergTwinRails
@@ -81,6 +82,7 @@ import RNSSolutions.CollatzLaws
 import RNSSolutions.BrocardPhases
 import RNSSolutions.DiscrepancyBound
 import RNSSolutions.TwinSquareWindow
+import RNSSolutions.BrunSharp
 import RNSSolutions.ErdosSmallGaps
 import RNSSolutions.PrimeNumberTheorem
 import RNSSolutions.BandSmoothCount
@@ -566,6 +568,14 @@ theorem RNS.SmallWheelSurvivors.small_wheel_survivors_of_mertens_third
 #print axioms RNS.SmallWheelSurvivors.legendre_error_holds
 #print axioms RNS.SmallWheelSurvivors.small_wheel_survivors_of_mertens_third
 
+/-- `BrunTitchmarshPNT` → `RailBrunTitchmarsh`: the first bound for the primes of one column in
+a short window. The remaining hypothesis is the outside claim
+`BrunTitchmarshPNT.primes_between_le` (from PNT+). -/
+theorem RNS.RailBrunTitchmarsh.column_window_weak_of_pnt_plus
+    (h : RNS.BrunTitchmarshPNT.primes_between_le) : RNS.RailBrunTitchmarsh.column_window_weak :=
+  RNS.RailBrunTitchmarsh.column_window_weak_step h
+
+#print axioms RNS.RailBrunTitchmarsh.column_window_weak_of_pnt_plus
 
 /-- `BrunPureSieve`, `BrunTruncation` → `BrunHooley`: the Brun–Hooley bound (Ford, Theorem 2.3). -/
 theorem RNS.BrunHooley.brun_hooley_bound_holds : RNS.BrunHooley.brun_hooley_bound :=
@@ -949,6 +959,16 @@ theorem RNS.TwinSquareWindow.twin_window_iff_holds : RNS.TwinSquareWindow.twin_w
 #print axioms RNS.TwinSquareWindow.open_below_next_square_holds
 #print axioms RNS.TwinSquareWindow.twin_window_iff_holds
 
+/-- `BrunTwinBound`, `BrunTruncation`, `BrunAnalytic`, `MertensSecond` → `BrunSharp`: Brun's twin
+bound with log log squared, with every arrow inside the network joined. The one remaining hypothesis
+is the outside claim `MertensSecond.mertens_second_remainder` (from PNT+). -/
+theorem RNS.BrunSharp.twin_count_loglog_of_mertens_second
+    (h : RNS.MertensSecond.mertens_second_remainder) : RNS.BrunSharp.twin_count_loglog :=
+  RNS.BrunSharp.twin_count_loglog_step RNS.BrunTwinBound.twin_sifted_bound_holds
+    RNS.BrunTwinBound.twin_count_le_sifted_holds RNS.BrunTruncation.esymm_power_bound_holds
+    RNS.BrunAnalytic.twin_product_bound_holds (RNS.MertensSecond.prime_reciprocal_upper_step h)
+
+#print axioms RNS.BrunSharp.twin_count_loglog_of_mertens_second
 
 /-- `PrimeNumberTheorem`, `SelbergTwinRails`, `Schnirelmann` → `ErdosSmallGaps`: gaps below the
 average infinitely often, with every arrow inside the network joined. The one remaining hypothesis is

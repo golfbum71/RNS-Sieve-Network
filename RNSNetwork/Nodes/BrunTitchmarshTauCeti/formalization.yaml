@@ -1,0 +1,69 @@
+# Node metadata, following the shape of IEANTN's formalization.yaml.
+# See docs/NODE_LIST.md for the plain-language list of all nodes.
+
+node:
+  id: BrunTitchmarshTauCeti.v1
+  family: BrunTitchmarshTauCeti
+  version: v1
+  order: 146
+  kind: external
+  status: active
+  title: Brun-Titchmarsh in progressions (Tau Ceti)
+  description: 'Tau Ceti proves the Brun-Titchmarsh bound for primes in arithmetic progressions: there
+    is one constant C such that for every cycle length k, every position a on that cycle and every x above
+    k, the primes up to x at position a number at most C x divided by the totient of k times log(x/k).
+    The position need not be coprime to k. With k = 6 it bounds each column 6n - 1 and 6n + 1 up to x. The
+    statement only asserts a constant exists; Tau Ceti''s proof takes 906. The definition and statement are copied here word for word as a named hypothesis.'
+  key_step: 'Outside source: word for word Tau Ceti''s exists_primeCountAP_le_mul_div_totient_mul_log
+    (SelbergSieve/BrunTitchmarsh.lean); nothing is proved here.'
+  notation: '$\pi(x; k, a)$ is the number of primes $p \le x$ with $p \equiv a \pmod k$ (Tau Ceti''s `Chebyshev.primeCountAP`);
+    $\varphi$ is Euler''s totient.
+
+    '
+conclusions:
+- id: prime_count_ap_le
+  declaration: RNS.BrunTitchmarshTauCeti.prime_count_ap_le
+  summary: One constant bounds, for every cycle length k, every position a and every x above k, the primes
+    up to x at position a by C x / (totient(k) log(x/k)) (outside source; word for word Tau Ceti exists_primeCountAP_le_mul_div_totient_mul_log).
+  plain: there is one constant such that, for any cycle length k, any position a on it and any x above
+    k you pick, the primes up to x at position a number at most that constant times x over the totient
+    of k times log of x over k.
+  math: 'There is $C > 0$ such that for every $k \ge 1$, every $a$ modulo $k$ and every real $x > k$:
+
+
+    $$\pi(x; k, a) \le \frac{C\,x}{\varphi(k)\,\log(x/k)}$$
+
+    '
+  imports: []
+  imports_status: none
+  justifications:
+  - id: outside-lean
+    kind: external
+    source: Tau Ceti, TauCeti.exists_primeCountAP_le_mul_div_totient_mul_log in TauCeti/NumberTheory/SelbergSieve/BrunTitchmarsh.lean,
+      tag main-2026-12-25 (commit f4d86a5ada6bf2f8ccef9ea25041e6aafa12a58b), Lean v4.38.0-rc2
+    locator: TauCeti.exists_primeCountAP_le_mul_div_totient_mul_log
+    note: 'Statement and the definition primeCountAP copied word for word (the Chebyshev namespace dropped).
+      A text search of the file at that tag found no sorry, axiom or native_decide (2026-12-26); Tau Ceti''s
+      CI forbids sorry and any axiom beyond the standard three, and the tag is security-audited. Not rebuilt
+      here, so #print axioms has not been run on it from this repository.'
+  designated: outside-lean
+related:
+- node: BrunTitchmarshPNT
+  note: the window form (primes in an interval) from PNT+; Tau Ceti's is the progression form, any cycle
+    length k and position a
+- node: RailBrunTitchmarsh
+  note: "this gives its column count up to x (k = 6); its planned window form, primes in a short interval anywhere, is a different statement that does not follow from this one"
+sources:
+- title: Tau Ceti, SelbergSieve/BrunTitchmarsh.lean (exists_primeCountAP_le_mul_div_totient_mul_log)
+  url: https://github.com/TauCetiProject/TauCeti/blob/main-2026-12-25/TauCeti/NumberTheory/SelbergSieve/BrunTitchmarsh.lean
+  relationship: the Lean proof
+- title: Tau Ceti, Chebyshev/ResidueClass.lean (primeCountAP)
+  url: https://github.com/TauCetiProject/TauCeti/blob/main-2026-12-25/TauCeti/NumberTheory/Chebyshev/ResidueClass.lean
+  relationship: the definition copied here
+- title: Brun-Titchmarsh theorem (Wikipedia)
+  url: https://en.wikipedia.org/wiki/Brun%E2%80%93Titchmarsh_theorem
+  relationship: the classical statement
+history:
+- date: '2026-12-26'
+  note: Part of citing Tau Ceti's results as outside-source nodes linked into the wheel, after the AdmissibleTuplesTauCeti
+    pilot.
