@@ -1101,7 +1101,7 @@ Check here before searching again. Links pinned to a commit were current on
   proves with no `sorry`: Mertens' third theorem (`E₃.abs_le` in
   `PrimeNumberTheoremAnd/IEANTN/Mertens.lean`, the remainder at most a constant
   over the logarithm) and the prime number theorem
-  (`chebyshev_asymptotic` in `Consequences.lean`). PNT+ builds on Lean
+  (`pi_alt'` in `Consequences.lean`). PNT+ builds on Lean
   v4.35.0 and this repository on v4.33.1, so take the two results as
   cited hypotheses pointing at PNT+, following the network's pattern,
   rather than adding PNT+ as a dependency.

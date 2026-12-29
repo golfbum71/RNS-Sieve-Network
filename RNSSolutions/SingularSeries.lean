@@ -5,12 +5,13 @@ Authors: Geoffrey Fischer
 -/
 import Mathlib.NumberTheory.SumPrimeReciprocals    -- `Nat.Primes.summable_rpow`
 import Mathlib.Analysis.SpecialFunctions.Log.Summable  -- `multipliable_one_add_of_summable`
-import Mathlib.Analysis.SpecialFunctions.Pow.Real      -- `Real.rpow_neg`, `Real.rpow_natCast`
+import Mathlib.Analysis.SpecialFunctions.Pow.Real      -- `Real.rpow_neg`, `Real.rpow_ofNat`
 import Mathlib.Analysis.Normed.Group.InfiniteSum       -- `Summable.of_norm_bounded_eventually`
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Push                             -- `push Not`
 import RNSNetwork.Nodes.SurvivorCount.Conclusions
 import RNSNetwork.Nodes.SingularSeries.Conclusions
+import RNSSolutions.Shared.ShareFacts
 import RNSSolutions.Shared.WheelFacts
 
 /-!
@@ -90,14 +91,14 @@ private lemma poly_gap_bound (p : ℝ) (hp1 : 1 ≤ p) :
     have hmulR := mul_le_mul_of_nonneg_left hipbR hpm1
     have hmulL := mul_le_mul_of_nonneg_left hipbL hpm1
     -- p − 1 ≤ p,
-    have hp1p : p - 1 ≤ p := by linarith
     have hbound_nonneg : (0:ℝ) ≤ ((n:ℝ)+1)*((n:ℝ)+2)/2 * p^n := by positivity
+    have hp1p := mul_le_mul_of_nonneg_right (by linarith : p - 1 ≤ p) hbound_nonneg
     have hAnonneg : (0:ℝ) ≤ ((n:ℝ)+2) * p^(n+1) := by positivity
     -- and the new bound is (m + 2) p^(m+1) + p × (old bound).
     have htarget_eq : ((n:ℝ)+1+1)*((n:ℝ)+1+2)/2 * p^(n+1)
         = ((n:ℝ)+2)*p^(n+1) + p * (((n:ℝ)+1)*((n:ℝ)+2)/2*p^n) := by ring
     rw [abs_le]
-    constructor <;> nlinarith [hmulR, hmulL, hp1p, hbound_nonneg, hAnonneg, htarget_eq]
+    constructor <;> linarith [hmulR, hmulL, hp1p, hAnonneg, htarget_eq]
 
 /-- **Step.**
 
@@ -175,6 +176,21 @@ private theorem abs_singular_series_delta_le (T : Finset Nat) (hk : 1 ≤ T.card
   · rw [hδ_eq, abs_div, abs_neg, abs_of_pos hden_pos]
     exact abs_poly_gap_div_le p hpR2 k (by omega)
 
+/-- **Routine.** Only finitely many primes fail to exceed every offset: they are at most the largest
+offset. -/
+private theorem finite_primes_not_above (T : Finset Nat) :
+    {p : Nat.Primes | ¬ ∀ t ∈ T, t < (p:ℕ)}.Finite := by
+  have hinj : Function.Injective (fun p : Nat.Primes => (p:ℕ)) := Subtype.val_injective
+  refine ((Set.finite_Iic (T.sup id)).preimage hinj.injOn).subset ?_
+  intro p hp
+  simp only [Set.mem_ofPred_eq] at hp
+  push Not at hp
+  -- Some offset t is at least p, and t is at most the largest offset.
+  obtain ⟨t, htT, hnlt⟩ := hp
+  have ht_le : t ≤ T.sup id := by simpa using Finset.le_sup (f := id) htT
+  simp only [Set.mem_preimage, Set.mem_Iic]
+  omega
+
 /-- **Step.**
 
 `∑ ‖δ(p)‖` over all primes converges. Requires `T` nonempty (`hk`),
@@ -190,40 +206,16 @@ private theorem delta_summable (T : Finset Nat) (hk : 1 ≤ T.card) :
   have hconv : ∀ p : Nat.Primes, (p:ℝ) ^ (-2:ℝ) = 1 / (p:ℝ) ^ 2 := by
     intro p
     have hp_pos : (0:ℝ) < (p:ℝ) := by exact_mod_cast p.2.pos
-    have step1 : (p:ℝ) ^ (-2:ℝ) = ((p:ℝ) ^ (2:ℝ))⁻¹ := by
-      rw [show (-2:ℝ) = -(2:ℝ) by ring, Real.rpow_neg hp_pos.le]
-    have step2 : (p:ℝ) ^ (2:ℝ) = (p:ℝ) ^ 2 := by
-      rw [show (2:ℝ) = ((2:ℕ):ℝ) by norm_num, Real.rpow_natCast]
-    rw [step1, step2, inv_eq_one_div]
+    rw [Real.rpow_neg hp_pos.le, Real.rpow_ofNat, inv_eq_one_div]
   -- So the sum of C/p² over primes converges.
-  have hg : Summable (fun p : Nat.Primes => C / (p:ℝ) ^ 2) := by
-    have hmul : Summable (fun p : Nat.Primes => C * (p:ℝ) ^ (-2:ℝ)) := hrpow.mul_left C
-    have heq : (fun p : Nat.Primes => C * (p:ℝ) ^ (-2:ℝ))
-        = (fun p : Nat.Primes => C / (p:ℝ) ^ 2) := by
-      funext p
-      rw [hconv p, mul_one_div]
-    rwa [heq] at hmul
-  -- Only finitely many primes fail to exceed every offset (they are at most the largest offset).
-  have hfin : {p : Nat.Primes | ¬ ∀ t ∈ T, t < (p:ℕ)}.Finite := by
-    have hinj : Function.Injective (fun p : Nat.Primes => (p:ℕ)) := by
-      intro p q h
-      exact Subtype.ext h
-    have hpre : ((fun p : Nat.Primes => (p:ℕ)) ⁻¹' (Set.Iic (T.sup id))).Finite :=
-      (Set.finite_Iic (T.sup id)).preimage hinj.injOn
-    refine hpre.subset ?_
-    intro p hp
-    simp only [Set.mem_ofPred_eq] at hp
-    have hp' := hp
-    push Not at hp'
-    obtain ⟨t, htT, hnlt⟩ := hp'
-    have ht_le : t ≤ T.sup id := by simpa using Finset.le_sup (f := id) htT
-    simp only [Set.mem_preimage, Set.mem_Iic]
-    omega
+  have hg : Summable (fun p : Nat.Primes => C / (p:ℝ) ^ 2) :=
+    (hrpow.mul_left C).congr fun p => by rw [hconv, mul_one_div]
   -- So the sizes of the differences are eventually bounded by a convergent series, and converge
   -- too.
   apply Summable.of_norm_bounded_eventually hg
   rw [Filter.eventually_cofinite]
-  apply hfin.subset
+  -- (only finitely many primes fail to exceed every offset)
+  apply (finite_primes_not_above T).subset
   intro p hp
   simp only [Set.mem_ofPred_eq] at hp ⊢
   intro hp_gt
@@ -315,26 +307,10 @@ theorem local_density_factorization_step
   unfold local_density_factorization
   -- Take a pattern and a limit.
   intro T limit hk
-  -- The survivor count is the product of (q − covered).
-  rw [h_gen T limit]
-  -- Its cast to real numbers is the product of the real differences (covered ≤ q
-  -- on every wheel).
-  have hcast_num : ((∏ q ∈ active_primes limit, (q - w T q) : ℕ) : Real)
-      = ∏ q ∈ active_primes limit, ((q : Real) - w T q) := by
-    rw [Nat.cast_prod]
-    apply Finset.prod_congr rfl
-    intro q hq
-    exact Nat.cast_sub (w_le T (prime_of_mem_active_primes hq).pos)
-  -- The cycle is the product of the wheels.
-  have hcast_den : (primorial_modulus limit : Real) = ∏ q ∈ active_primes limit, (q : Real) := by
-    unfold primorial_modulus
-    rw [Nat.cast_prod]
-    simp
-  -- Divide wheel by wheel and split each ratio as factor × (1 − 1/q)^k (lemma above).
-  rw [hcast_num, hcast_den, ← Finset.prod_div_distrib, ← Finset.prod_mul_distrib]
-  apply Finset.prod_congr rfl
-  intro q hq
-  exact local_density_factor_eq T hk q (prime_of_mem_active_primes hq)
+  -- The share is the product of (q − covered)/q; split each ratio as factor × (1 − 1/q)^k.
+  rw [ShareFacts.share_eq_prod_gen h_gen T limit, ← Finset.prod_mul_distrib]
+  exact Finset.prod_congr rfl fun q hq =>
+    local_density_factor_eq T hk q (prime_of_mem_active_primes hq)
 
 end RNS.SingularSeries
 
