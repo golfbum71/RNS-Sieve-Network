@@ -51,7 +51,7 @@ def far_mod : Prop :=
 
 **Terms used:**
 
-- `far` ([`PileUpLock`](PileUpLock.md)) — At least one `n`-th of a lap from the start.
+- `far` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — At least one `n`-th of a lap from the start.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
@@ -92,9 +92,9 @@ def residue_check_forces_divisor : Prop :=
 
 **Terms used:**
 
-- `lonely_runner_upto` ([`PileUpLock`](PileUpLock.md)) — The Lonely Runner Conjecture for fields of up to `c + 1` runners, at times that are fractions: every set of at most `c` distinct nonzero speeds has a lonely moment for the runner standing still.
+- `lonely_runner_upto` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The Lonely Runner Conjecture for fields of up to `c + 1` runners, at times that are fractions: every set of at most `c` distinct nonzero speeds has a lonely moment for the runner standing still.
 - `residue_check` (this node) — The residue check for `k` moving runners and the wheel `p`.
-- `has_lonely_time` ([`PileUpLock`](PileUpLock.md)) — The runner standing still has some lonely moment at a time that is a fraction.
+- `has_lonely_time` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The runner standing still has some lonely moment at a time that is a fraction.
 
 **Rests on:** [`TeamShift.team_shift`](TeamShift.md#team_shift)
 
