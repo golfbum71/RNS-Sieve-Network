@@ -220,7 +220,7 @@ How this node was found and built, including changes of approach that the final 
 - 2026-12-28: ThreeKindTimes: open statements, team rule and steps (draft)
 - 2026-12-28: Independent review (correctness) found both open statements false as first written: a single runner of speed 2 is lonely only at times like 1/4, none of the three kinds. The computer checks had only used speeds with no common factor. Fixed by stating both open statements for speeds with no common factor and adding common_factor_reduction (from ModulusLift's far_scale), so the steps still reach the full statement.
 - 2026-12-28: ThreeKindTimes: built clean (standard axioms); first builds needed the checks to unfold the definitions before deciding, and Assemble to import the proofs of PileUpLock and ModulusLift
-- 2026-12-28: Checked on 4,656 hard fields of 21 runners (one more than the largest claimed record, 20 runners), denominators up to 1,500: none left unsolved by the three kinds; prime times solved all but the tight field 1 to 21, which only the field-size time 1/21 solves. Scripts and data in scripts/lonely/.
+- 2026-12-28: Checked on 4,656 hard fields of 21 runners (beyond the proved records cited in LonelyRecords, which stop at fifteen runners), denominators up to 1,500: none left unsolved by the three kinds; prime times solved all but the tight field 1 to 21, which only the field-size time 1/21 solves. Scripts and data in scripts/lonely/.
 - 2026-12-28: kind_time renamed lonely_kind_time (outside review). The team rule with the greatest common factor is covered by team_together_iff_reference and PileUpLock's pack_together_iff, so it is downgraded from a claim to a corollary in the proof file, team_together_iff_dvd_gcd_mul
 
 ## Files
