@@ -113,6 +113,7 @@ How this node was found and built, including changes of approach that the final 
 - 2026-11-05: Fix casts and a deprecated name; add column imbalance, LehmerExcess, InadmissibleOccurrences, ShareBounds
 - 2026-11-05: ShareBounds: spell out ArithmeticFunction.sigma; normalise the logarithm cast
 - 2026-11-05: ShareBounds: use Finset.prod_le_prod₀ (renamed in Mathlib, 2026-09)
+- 2026-12-28: harmonic_le_prod now uses Mathlib's Euler product for smooth numbers, suggested by an outside review; the earlier route by hand, through the divisor sum of a product of prime powers, is in RNSSolutions/ShareBounds.lean up to commit f164d9a
 
 ## Used by
 

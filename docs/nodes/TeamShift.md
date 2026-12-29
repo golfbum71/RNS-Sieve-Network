@@ -25,7 +25,7 @@ A lonely team of at least two runners whose speeds share a factor that does not 
 
 **In mathematical notation:**
 
-Let $`T`$ be a set of at least two integer speeds, all multiples of $`q`$, and $`u \notin T`$ with $`q \nmid u`$. Then
+Let $`T`$ be a set of at least two integer speeds, all multiples of $`q`$, and $`u`$ an integer with $`q \nmid u`$. Then
 
 
 ```math
@@ -42,7 +42,7 @@ moment, every team speed is a multiple of `q`, and `q` does not divide the speed
 `u` of one more runner, then the team together with that runner has a lonely
 moment. -/
 def team_shift : Prop :=
-  ∀ (T : Finset ℤ) (u q : ℤ), 2 ≤ T.card → u ∉ T → (∀ v ∈ T, q ∣ v) → ¬ q ∣ u →
+  ∀ (T : Finset ℤ) (u q : ℤ), 2 ≤ T.card → (∀ v ∈ T, q ∣ v) → ¬ q ∣ u →
     has_lonely_time T → has_lonely_time (insert u T)
 ```
 
@@ -50,9 +50,9 @@ def team_shift : Prop :=
 
 - `has_lonely_time` ([`PileUpLock`](PileUpLock.md)) — The runner standing still has some lonely moment at a time that is a fraction.
 
-**Rests on:** no other node (Mathlib and the Vocabulary only)
+**Rests on:** [`ModulusLift.far_scale`](ModulusLift.md#far_scale)
 
-**Proof:** `RNS.TeamShift.team_shift_holds` in [`RNSSolutions/TeamShift.lean`](../../RNSSolutions/TeamShift.lean)
+**Proof:** `RNS.TeamShift.team_shift_holds_from` in [`RNSSolutions/TeamShift.lean`](../../RNSSolutions/TeamShift.lean)
 
 <a id="team_shift_step"></a>
 ### `team_shift_step`
@@ -63,7 +63,7 @@ If the Lonely Runner Conjecture holds for one runner fewer, a team of at least t
 
 **In mathematical notation:**
 
-Suppose $`\mathrm{LR}(c)`$ holds. Let $`T`$ be a set of nonzero integer speeds, all multiples of $`q`$, with $`2 \le |T| \le c`$, and $`u \notin T`$ with $`q \nmid u`$. Then
+Suppose $`\mathrm{LR}(c)`$ holds. Let $`T`$ be a set of nonzero integer speeds, all multiples of $`q`$, with $`2 \le |T| \le c`$, and $`u`$ an integer with $`q \nmid u`$. Then
 
 
 ```math
@@ -81,7 +81,7 @@ sharing a factor, plus one speed that factor does not divide, has a lonely
 moment. -/
 def team_shift_step : Prop :=
   ∀ c : ℕ, lonely_runner_upto c →
-    ∀ (T : Finset ℤ) (u q : ℤ), 0 ∉ T → 2 ≤ T.card → T.card ≤ c → u ∉ T →
+    ∀ (T : Finset ℤ) (u q : ℤ), 0 ∉ T → 2 ≤ T.card → T.card ≤ c →
       (∀ v ∈ T, q ∣ v) → ¬ q ∣ u → has_lonely_time (insert u T)
 ```
 
@@ -98,9 +98,9 @@ def team_shift_step : Prop :=
 
 ## Explanation
 
-Normalize so the runner to be lonely stands still. Suppose all moving runners but one share a common factor, while all speeds together share none. Take a good time for the team (from the conjecture for one runner fewer) and step the clock forward by multiples of one over the shared factor: every team runner returns to the same place, and the last runner moves among evenly spaced spots, one of which is good. So the set is lonely. Rosenfeld 2025, Lemma 5. The working form of Geo's team (co-dependent) idea: the team need not be at the start, only already well spread. Conditional: the conjecture for one runner fewer is a named hypothesis. As proved, differs from the plan: stronger than Rosenfeld's Lemma 5, since the team's factor need only fail to divide the extra speed (the PileUpLock condition), not all speeds sharing no factor; the team must have at least two runners (Rosenfeld uses the lemma for at least three moving runners). The good spot is at least a quarter of a lap away, enough for the enlarged field of at least four runners. Uses only the vocabulary of PileUpLock (no claim of it).
+Normalize so the runner to be lonely stands still. Suppose all moving runners but one share a common factor, while all speeds together share none. Take a good time for the team (from the conjecture for one runner fewer) and step the clock forward by multiples of one over the shared factor: every team runner returns to the same place, and the last runner moves among evenly spaced spots, one of which is good. So the set is lonely. Rosenfeld 2025, Lemma 5. The working form of Geo's team (co-dependent) idea: the team need not be at the start, only already well spread. Conditional: the conjecture for one runner fewer is a named hypothesis. As proved, differs from the plan: stronger than Rosenfeld's Lemma 5, since the team's factor need only fail to divide the extra speed (the PileUpLock condition), not all speeds sharing no factor; the team must have at least two runners (Rosenfeld uses the lemma for at least three moving runners). The good spot is at least a quarter of a lap away, enough for the enlarged field of at least four runners. Uses only the vocabulary of PileUpLock (no claim of it), and the stretching rule of ModulusLift (far_scale).
 
-**Key step:** team_shift_holds: shifting the team's lonely time by whole multiples of 1/q (scaled) leaves every team runner in the same place, while the extra runner, whose speed q does not divide, steps through evenly spaced spots, one of which lies between a quarter and three quarters of the lap (spaced_quarter).
+**Key step:** team_shift_holds_from: shifting the team's lonely time by whole multiples of 1/q (scaled) leaves every team runner in the same place, while the extra runner, whose speed q does not divide, steps through evenly spaced spots, one of which lies between a quarter and three quarters of the lap (spaced_quarter).
 
 ## Published sources
 
@@ -123,6 +123,7 @@ How this node was found and built, including changes of approach that the final 
 - 2026-11-23: PileUpLock, SmallDivisorPulse, TeamShift: statements and proofs (draft)
 - 2026-11-23: PileUpLock, TeamShift: absolute-value cast and explicit inequality steps, fixes from the first build
 - 2026-11-23: PileUpLock, SmallDivisorPulse, TeamShift: built clean (standard axioms); metadata, node list and graph
+- 2026-12-28: The team runners' distance now comes from ModulusLift's stretching rule (far_scale) instead of a second proof of it; the condition that the extra speed is not on the team is dropped, since it follows from the others (outside review)
 
 ## Used by
 
