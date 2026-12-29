@@ -421,6 +421,7 @@ theorem discrepancy_bound_insert_step
   -- the old bound, in terms of `count_upto`
   have hD : ∀ n : ℕ, count_upto W n - (n : ℚ) * share W ≤ D ∧
       -D ≤ count_upto W n - ((n : ℚ) + 1) * share W := by
+    unfold discrepancy_bound at hD0
     simpa only [count_upto_def] using hD0
   have hPpos : 0 < W.prod id := Finset.prod_pos (fun q hq => (hW q hq).pos)
   -- Meissel's identity, as rational numbers
