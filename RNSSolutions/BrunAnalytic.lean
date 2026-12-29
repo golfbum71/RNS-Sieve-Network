@@ -147,7 +147,7 @@ private theorem truncation_error_le (hes : esymm_power_bound) {L m K : ℕ} {u B
     (hu0 : 0 < u) (hlogu0 : 0 ≤ Real.log u) (hlogu : Real.log u ≤ u) (hB0 : 0 ≤ B)
     (hK3 : 3 * (2 + 2 * B) ≤ (K : ℝ)) (hm : 23 * u + K ≤ (m : ℝ))
     (hSB : ∑ p ∈ active_primes L, twin_g p ≤ 12 * Real.log u + (2 + 2 * B)) :
-    esymm_k (active_primes L) twin_g (2 * m + 1) ≤ 1 / u ^ 12 := by
+    ((active_primes L).val.map twin_g).esymm (2 * m + 1) ≤ 1 / u ^ 12 := by
   have hWp : ∀ q ∈ active_primes L, q.Prime := fun q hq => (Finset.mem_filter.mp hq).2
   have ht1R : ((2 * m + 1 : ℕ) : ℝ) = 2 * (m : ℝ) + 1 := by push_cast; ring
   -- With e ≤ 11/4, e × (total twin share) is at most 11/4 × (12 log u + 2 + 2B).
@@ -320,7 +320,7 @@ theorem twin_prime_count_le_five_mul_div_pow_twelve (B : ℝ) (hB0 : 0 ≤ B)
     exact_mod_cast hlink
   have hN0 : (0 : ℝ) ≤ (N : ℝ) := hNpos.le
   -- product plus truncation error ≤ 3/u¹²,
-  have hPE : ∏ p ∈ active_primes L, (1 - twin_g p) + esymm_k (active_primes L) twin_g (2 * m + 1)
+  have hPE : ∏ p ∈ active_primes L, (1 - twin_g p) + ((active_primes L).val.map twin_g).esymm (2 * m + 1)
       ≤ 3 * (1 / u ^ 12) := by linarith
   have hmul := mul_le_mul_of_nonneg_left hPE hN0
   have e3 : (N : ℝ) * (3 * (1 / u ^ 12)) = 3 * ((N : ℝ) * (1 / u ^ 12)) := by ring

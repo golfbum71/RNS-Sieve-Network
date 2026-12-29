@@ -6,6 +6,7 @@ Authors: Geoffrey Fischer
 import RNSNetwork.Vocabulary
 import Mathlib.Data.Finset.Powerset
 import Mathlib.Data.Nat.Factorial.Basic
+import Mathlib.RingTheory.MvPolynomial.Symmetric.Defs   -- `Multiset.esymm`
 import Mathlib.Basic.Real.Basic
 
 /-!
@@ -35,16 +36,14 @@ Metadata: `formalization.yaml`.
 
 namespace RNS.BrunTruncation
 
+/-! The sum over the sets of exactly `k` wheels of the product of their shares, the `k`-th
+elementary symmetric sum of the shares, is Mathlib's `(W.val.map x).esymm k`
+(`Finset.esymm_map_val` writes it as that sum over `W.powersetCard k`). -/
+
 /-- Inclusion–exclusion for the product of one minus each share, stopped after
 the sets of at most `t` wheels. -/
 def trunc_prod {ι : Type*} (W : Finset ι) (x : ι → ℝ) (t : Nat) : ℝ :=
   ∑ D ∈ W.powerset.filter (fun D => D.card ≤ t), (-1 : ℝ) ^ D.card * ∏ p ∈ D, x p
-
-/-- The sum, over the sets of exactly `k` wheels, of the product of their shares: the `k`-th
-elementary symmetric sum of the shares. It equals Mathlib's `Multiset.esymm` of the shares
-(`Finset.esymm_map_val`); the proofs use Mathlib's facts about it. -/
-def esymm_k {ι : Type*} (W : Finset ι) (x : ι → ℝ) (k : Nat) : ℝ :=
-  ∑ D ∈ W.powerset.filter (fun D => D.card = k), ∏ p ∈ D, x p
 
 /-- In plain words: When every share is between zero and one, stopping the expansion of the product of
 (1 − share) after a fixed number of wheels gives a sum that is too high when stopping after an even
@@ -58,7 +57,7 @@ more wheel. -/
 def truncation_error : Prop :=
   ∀ {ι : Type} (W : Finset ι) (x : ι → ℝ) (t : Nat), (∀ p ∈ W, 0 ≤ x p ∧ x p ≤ 1) →
     0 ≤ (-1 : ℝ) ^ t * (trunc_prod W x t - ∏ p ∈ W, (1 - x p)) ∧
-    (-1 : ℝ) ^ t * (trunc_prod W x t - ∏ p ∈ W, (1 - x p)) ≤ esymm_k W x (t + 1)
+    (-1 : ℝ) ^ t * (trunc_prod W x t - ∏ p ∈ W, (1 - x p)) ≤ (W.val.map x).esymm (t + 1)
 
 /-- In plain words: When no share is negative, the sum over all sets of k wheels of the product of their
 shares is at most the total share raised to the k-th power, divided by k factorial.
@@ -68,6 +67,6 @@ wheels of the product of their shares is at most the total share to the `k`,
 divided by `k` factorial. -/
 def esymm_power_bound : Prop :=
   ∀ {ι : Type} (W : Finset ι) (x : ι → ℝ) (k : Nat), (∀ p ∈ W, 0 ≤ x p) →
-    esymm_k W x k ≤ (∑ p ∈ W, x p) ^ k / (k.factorial : ℝ)
+    (W.val.map x).esymm k ≤ (∑ p ∈ W, x p) ^ k / (k.factorial : ℝ)
 
 end RNS.BrunTruncation
