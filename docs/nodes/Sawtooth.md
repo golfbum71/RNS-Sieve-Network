@@ -113,7 +113,7 @@ The split at a given fraction of the cycle is even exactly when the signed sum o
 
 **In mathematical notation:**
 
-For $`k \ge 0`$ and $`a \ge 0`$ (at $`k = 0`$, where Lean's remainder on division by 0 is the number itself, both sides are $`-a\,\Phi_W(M)`$ by Legendre's count):
+For $`k \ge 0`$ and $`a \ge 0`$ (at $`k = 0`$, where Lean's remainder on division by 0 is the number itself, the sum of remainders is $`a\,\Phi_W(M)`$ by Legendre's count, so the statement reads $`0 = a\,\Phi_W(M) \iff a\,\Phi_W(M) = 0`$):
 
 
 ```math
@@ -152,11 +152,11 @@ A column's survivors up to a bound are the signed sum, over choices of the wheel
 
 **In mathematical notation:**
 
-For $`r = 1`$ or $`5`$ and every $`x \ge 0`$ (with $`M`$ the product of the wheels other than 2 and 3):
+For $`r = 1`$ or $`5`$ and every $`x \ge 0`$, with $`M'`$ the product of the wheels other than 2 and 3:
 
 
 ```math
-\begin{aligned} \Phi^{r}_W(x) = \sum_{d \mid M/6} \mu(d) \cdot \#\{\,& 1 \le m \le \lfloor x/d \rfloor : \\ & dm \equiv r \!\!\pmod 6\,\} \end{aligned}
+\begin{aligned} \Phi^{r}_W(x) = \sum_{d \mid M'} \mu(d) \cdot \#\{\,& 1 \le m \le \lfloor x/d \rfloor : \\ & dm \equiv r \!\!\pmod 6\,\} \end{aligned}
 ```
 
 ```lean
@@ -195,6 +195,12 @@ The survivors up to any point are a signed count over choices of wheels (Legendr
 Published work this node rests on or relates to; each entry says how.
 
 - [J. Germain, The distribution of totatives, Canad. Math. Bull. 48 (2005), 211-220](https://doi.org/10.4153/CMB-2005-019-9) — The identity behind Theorem 1.1, stated over choices of wheels rather than divisors and remainders rather than fractional parts
+
+## Related nodes
+
+Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
+
+- [`BrunPureSieve`](BrunPureSieve.md) — Its legendre_exact is the same statement as legendre_count here, reached by a different route (a pointwise expansion of each number's sign, where this node takes BuchstabIdentity's weighted identity). Kept as a second route on purpose (Geoffrey Fischer's rule for results reached two ways)
 
 ## History
 

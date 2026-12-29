@@ -262,7 +262,7 @@ Published work this node rests on or relates to; each entry says how.
 
 Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
 
-- [`Sawtooth`](Sawtooth.md) — legendre_exact here is the same statement as Sawtooth.legendre_count, proved again independently (the overlap is recorded, not yet replaced by an arrow)
+- [`Sawtooth`](Sawtooth.md) — legendre_exact here is the same statement as Sawtooth.legendre_count, reached by a different route: here a pointwise expansion of the sign of each number, there BuchstabIdentity's weighted identity by adding wheels one at a time. Kept as a second route on purpose (Geoffrey Fischer's rule for results reached two ways)
 - [`SurvivorCount`](SurvivorCount.md) — the exact count that the truncations bracket
 - [`TuranCycle`](TuranCycle.md) — the other elementary sieve bound on the same positions
 - [`BrunTheorem`](BrunTheorem.md) — Brun's theorem, the first application of his sieve
