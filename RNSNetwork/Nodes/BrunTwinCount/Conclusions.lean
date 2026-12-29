@@ -20,21 +20,15 @@ Take a set of distinct prime wheels and their product. In one full cycle of
 the product, the positions where the product divides `m` times `m + 2` number
 one for the wheel at 2 and two for every odd wheel, multiplied together
 (`twin_rho`). The cycle repeats, so up to `N` the count is `N` times that
-number divided by the product, off by at most that number.
+number divided by the product, off by at most that number. The same holds
+for `m (m + c)` at any shift `c` (`shift_multiples_count`): one root for a
+wheel dividing `c`, two otherwise. Used by `SelbergTwinRails` for prime pairs
+at any gap and Goldbach pairs.
 
-The proof works one cycle at a time. A full cycle contributes the same
-number every time; the leftover piece of a cycle contributes between zero and
-that number. Inside one cycle, the positions are the residues of the product,
-and the Chinese Remainder Theorem splits the residues of the product into
-residues of each wheel. For one wheel, a residue times the residue two
-further on is zero only at zero and at minus two, which are the same residue
-for the wheel at 2.
+Both counts are `PatternUpperBound.pattern_multiples_count` for the forms `m`
+and `m + c`; the twin count is the shift 2.
 
-Also built: the same count for `m (m + c)` at any shift `c`
-(`shift_multiples_count`): one root for a wheel dividing `c`, two otherwise.
-Used by `SelbergTwinRails` for prime pairs at any gap and Goldbach pairs.
-
-Proof: `RNSSolutions/BrunTwinCount.lean`. Rests on no other node.
+Proof: `RNSSolutions/BrunTwinCount.lean`. Rests on `PatternUpperBound`.
 Metadata: `formalization.yaml`.
 -/
 

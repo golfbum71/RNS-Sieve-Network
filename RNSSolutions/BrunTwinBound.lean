@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Geoffrey Fischer
 -/
 import RNSNetwork.Nodes.BrunTwinBound.Conclusions
+import RNSSolutions.Shared.BrunSieveFacts
 import Mathlib.Algebra.BigOperators.Ring.Finset            -- `Finset.mul_sum`, `Nat.cast_prod`
 import Mathlib.Algebra.Order.BigOperators.Group.Finset     -- `Finset.sum_le_sum`
 import Mathlib.Algebra.Ring.Parity                         -- `Even.neg_one_pow`
@@ -40,30 +41,12 @@ open RNS.BrunPureSieve RNS.BrunTwinCount RNS.BrunTruncation
 The twin roots over the product is the product of the twin shares. -/
 theorem twin_g_prod (D : Finset ℕ) :
     ((twin_rho D : ℕ) : ℝ) / ((D.prod id : ℕ) : ℝ) = ∏ p ∈ D, twin_g p := by
-  -- Write both sides as products over the set.
-  unfold twin_rho twin_g
-  rw [Finset.prod_div_distrib, Nat.cast_prod, Nat.cast_prod]
-  -- The cast of the twin root counts (1 at 2, else 2) matches the real numbers.
-  have e1 : ∏ x ∈ D, (((if x = 2 then 1 else 2 : ℕ)) : ℝ)
-      = ∏ x ∈ D, (if x = 2 then (1 : ℝ) else 2) :=
-    Finset.prod_congr rfl (fun p _ => by split_ifs <;> simp)
+  -- Write both sides as products over the set (the twin roots as reals: shared `twin_rho_cast`).
+  rw [RNS.BrunSieveFacts.twin_rho_cast]
+  unfold twin_g
+  rw [Finset.prod_div_distrib, Nat.cast_prod]
   -- What is left differs only by `id` on the wheels.
-  rw [e1]
   simp only [id_eq]
-
-/-- **Routine.** Each twin share is not negative (it is 1/2 at the wheel 2 and 2/p elsewhere). -/
-theorem twin_g_nonneg (p : ℕ) : 0 ≤ twin_g p := by
-  unfold twin_g
-  split_ifs <;> positivity
-
-/-- **Routine.** Each twin share of a prime wheel is at most 1: 1 ≤ 2 at p = 2, and 2 ≤ p
-otherwise. -/
-theorem twin_g_le_one (p : ℕ) (hp : p.Prime) : twin_g p ≤ 1 := by
-  -- p is at least 2.
-  have h2 : (2 : ℝ) ≤ (p : ℝ) := by exact_mod_cast hp.two_le
-  unfold twin_g
-  rw [div_le_one (show (0 : ℝ) < (p : ℝ) by linarith)]
-  split_ifs <;> linarith
 
 /-- The claim `twin_sifted_bound`, from Brun's Bonferroni bound for twins, the twin multiples count
 and the truncation error. -/
@@ -72,7 +55,8 @@ theorem twin_sifted_bound_step (hbon : twin_bonferroni_upper) (hcount : twin_mul
   -- Take the wheels, N and an even cut-off t.
   intro W N t hW ht
   -- Every twin share is between 0 and 1.
-  have hg : ∀ p ∈ W, 0 ≤ twin_g p ∧ twin_g p ≤ 1 := fun p hp => ⟨twin_g_nonneg p, twin_g_le_one p (hW p hp)⟩
+  have hg : ∀ p ∈ W, 0 ≤ twin_g p ∧ twin_g p ≤ 1 := fun p hp =>
+    ⟨(RNS.BrunSieveFacts.twin_g_bounds p (hW p hp)).1, RNS.BrunSieveFacts.twin_g_le_one p (hW p hp)⟩
   -- Bonferroni: stopping at an even number of wheels overcounts, so the survivors are at most the
   -- truncated count.
   have h1 := hbon W N t hW ht
