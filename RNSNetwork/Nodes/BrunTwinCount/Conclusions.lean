@@ -38,18 +38,16 @@ namespace RNS.BrunTwinCount
 /-- The number of twin roots in one cycle of the product of `D`: one for the
 wheel at 2, two for every other wheel, multiplied together. This is the
 classical way of writing the twin root count; for prime wheels it equals
-`shift_rho 2 D` (shared `BrunSieveFacts.twin_rho_eq_shift_rho`). It is kept in
-this textbook form, as Geoffrey Fischer decided, for the claims stated with it
-(`BrunTwinBound`, `BrunAnalytic`, `BrunSharp`). -/
+`shift_rho 2 D` (shared `BrunSieveFacts.twin_rho_eq_shift_rho`). -/
 def twin_rho (D : Finset Nat) : Nat := ∏ p ∈ D, (if p = 2 then 1 else 2)
 
 /-- The number of roots of `x (x + c)` in one cycle of the product of `D`: one
 for a wheel dividing `c`, two for every other wheel, multiplied together. -/
 def shift_rho (c : Nat) (D : Finset Nat) : Nat := ∏ p ∈ D, (if p ∣ c then 1 else 2)
 
-/-- In plain words: The same for m × (m + c) with any shift c: the count is N times (the number of
-roots) over the product, off by at most the number of roots (one root for a wheel dividing c,
-two otherwise).
+/-- In plain words: For different prime wheels with product d and any shift c, the positions m from 1
+to N where d divides m × (m + c) number N times the root count over d, off by at most the root
+count (one root for a wheel dividing c, two otherwise).
 
 **The multiples count at any shift.** For a set of distinct prime wheels
 with product `d` and any shift `c`, the positions `m` from 1 to `N` where `d`

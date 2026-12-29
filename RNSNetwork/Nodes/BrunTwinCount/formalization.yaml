@@ -31,7 +31,7 @@ conclusions:
   summary: Up to N, the positions m where a product of distinct prime wheels divides m (m + c) number
     N times shift_rho over the product, off by at most shift_rho (one root for a wheel dividing c, two
     otherwise).
-  plain: "The same for m × (m + c) with any shift c: the count is N times (the number of roots) over the product, off by at most the number of roots (one root for a wheel dividing c, two otherwise)."
+  plain: "For different prime wheels with product d and any shift c, the positions m from 1 to N where d divides m × (m + c) number N times the root count over d, off by at most the root count (one root for a wheel dividing c, two otherwise)."
   math: |
     For all $c, N \ge 0$:
 
@@ -74,3 +74,5 @@ history:
     note: "Outside review, Geoffrey Fischer's rule on special implementations: twin_multiples_count was shift_multiples_count at c = 2 with the root count rewritten, so the claim is removed; BrunTwinBound and SelbergTwinRails take shift_multiples_count at c = 2, with twin_rho = shift_rho 2 for prime wheels in the shared BrunSieveFacts"
   - date: "2026-12-29"
     note: "Outside review: twin_rho noted as equal to shift_rho 2 for prime wheels; kept in the classical 1-at-2 form by Geoffrey Fischer's decision"
+  - date: "2026-12-29"
+    note: "Outside review: the forms m and m + c facts moved to the shared PatternFacts module, also used by GapPairs"

@@ -19,7 +19,7 @@ $`\rho_c(d) = \prod_{p \mid d} \rho_c(p)`$ with $`\rho_c(p) = 1`$ if $`p \mid c`
 <a id="shift_multiples_count"></a>
 ### `shift_multiples_count`
 
-The same for m × (m + c) with any shift c: the count is N times (the number of roots) over the product, off by at most the number of roots (one root for a wheel dividing c, two otherwise).
+For different prime wheels with product d and any shift c, the positions m from 1 to N where d divides m × (m + c) number N times the root count over d, off by at most the root count (one root for a wheel dividing c, two otherwise).
 
 Up to N, the positions m where a product of distinct prime wheels divides m (m + c) number N times shift_rho over the product, off by at most shift_rho (one root for a wheel dividing c, two otherwise).
 
@@ -33,9 +33,9 @@ For all $`c, N \ge 0`$:
 ```
 
 ```lean
-/-- In plain words: The same for m × (m + c) with any shift c: the count is N times (the number of
-roots) over the product, off by at most the number of roots (one root for a wheel dividing c,
-two otherwise).
+/-- In plain words: For different prime wheels with product d and any shift c, the positions m from 1
+to N where d divides m × (m + c) number N times the root count over d, off by at most the root
+count (one root for a wheel dividing c, two otherwise).
 
 **The multiples count at any shift.** For a set of distinct prime wheels
 with product `d` and any shift `c`, the positions `m` from 1 to `N` where `d`
@@ -83,6 +83,7 @@ How this node was found and built, including changes of approach that the final 
 - 2026-12-29: Outside review, Geoffrey Fischer's rule on special implementations: the counts are the general multiples count of PatternUpperBound at the forms m and m + c, with no method of their own, so they are now proved from it (BrunTwinCount rests on PatternUpperBound); the claims stay, since BrunTwinBound and SelbergTwinRails use the explicit root counts
 - 2026-12-29: Outside review, Geoffrey Fischer's rule on special implementations: twin_multiples_count was shift_multiples_count at c = 2 with the root count rewritten, so the claim is removed; BrunTwinBound and SelbergTwinRails take shift_multiples_count at c = 2, with twin_rho = shift_rho 2 for prime wheels in the shared BrunSieveFacts
 - 2026-12-29: Outside review: twin_rho noted as equal to shift_rho 2 for prime wheels; kept in the classical 1-at-2 form by Geoffrey Fischer's decision
+- 2026-12-29: Outside review: the forms m and m + c facts moved to the shared PatternFacts module, also used by GapPairs
 
 ## Used by
 

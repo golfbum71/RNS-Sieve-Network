@@ -386,6 +386,7 @@ How this node was found and built, including changes of approach that the final 
 - 2026-11-14: GapPairs: pairs at any gap and Goldbach pairs by the gap's own constant and by the totient (draft); Assemble: join the SelbergTwinRails arrows
 - 2026-11-14: GapPairs: pairs at any gap and Goldbach pairs by the gap's own constant and by the totient, built clean (standard axioms)
 - 2026-11-15: PatternUpperBound, GermainReciprocals, GapPairs (Ford's first-power form): built clean (standard axioms); node list and graph
+- 2026-12-29: Outside review: the bad-wheel root count now comes from the shared PatternFacts.blocked_count_shift (the second blocked position built by hand removed)
 
 ## Used by
 

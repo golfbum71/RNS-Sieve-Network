@@ -214,3 +214,5 @@ history:
     note: "GapPairs: pairs at any gap and Goldbach pairs by the gap's own constant and by the totient, built clean (standard axioms)"
   - date: "2026-11-15"
     note: "PatternUpperBound, GermainReciprocals, GapPairs (Ford's first-power form): built clean (standard axioms); node list and graph"
+  - date: "2026-12-29"
+    note: "Outside review: the bad-wheel root count now comes from the shared PatternFacts.blocked_count_shift (the second blocked position built by hand removed)"
