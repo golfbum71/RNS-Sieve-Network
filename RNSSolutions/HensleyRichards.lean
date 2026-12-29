@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Geoffrey Fischer
 -/
 import RNSNetwork.Nodes.HensleyRichards.Conclusions
+import RNSSolutions.Shared.WheelFacts
 
 /-!
 # Proof for HensleyRichards
@@ -25,23 +26,15 @@ private theorem primeCounting_add_ge_of_primes_in_window
     (x y : Nat) (S : Finset Nat)
     (hS : ∀ p ∈ S, p.Prime ∧ x < p ∧ p ≤ x + y) :
     Nat.primeCounting x + S.card ≤ Nat.primeCounting (x + y) := by
-  -- The primes up to x are among the primes up to x + y.
-  have hmono : Nat.primesLE x ⊆ Nat.primesLE (x + y) :=
-    Nat.primesLE_mono (Nat.le_add_right x y)
-  -- The given primes are among the primes up to x + y but not up to x.
-  have hSsub : S ⊆ Nat.primesLE (x + y) \ Nat.primesLE x := by
+  -- The given primes are among the primes in the window above x up to x + y,
+  have hSsub : S ⊆ (Finset.Ioc x (x + y)).filter Nat.Prime := by
     intro p hp
     have h := hS p hp
-    rw [Finset.mem_sdiff, Nat.mem_primesLE, Nat.mem_primesLE]
-    refine ⟨⟨h.2.2, h.1⟩, ?_⟩
-    rintro ⟨hle, -⟩
-    omega
-  -- So their number is at most (primes up to x + y) minus (primes up to x).
-  have hcard_le : S.card ≤ (Nat.primesLE (x + y) \ Nat.primesLE x).card :=
-    Finset.card_le_card hSsub
-  -- The two lists of primes: (up to x + y but not up to x) and (up to x) make up all of them.
-  have hcard := Finset.card_sdiff_add_card_eq_card hmono
-  rw [Nat.primesLE_card_eq_primeCounting, Nat.primesLE_card_eq_primeCounting] at hcard
+    rw [Finset.mem_filter, Finset.mem_Ioc]
+    exact ⟨⟨h.2.1, h.2.2⟩, h.1⟩
+  -- and those, with the primes up to x, are the primes up to x + y.
+  have hcard := RNS.WheelFacts.card_primes_Ioc_add_primeCounting (Nat.le_add_right x y)
+  have := Finset.card_le_card hSsub
   omega
 
 /-- The claim `not_prime_tuples_and_second_hardy_littlewood` (Hensley and Richards): a dense enough

@@ -32,7 +32,10 @@ Source of record: `rns_sieve_6_parts_J_K.lean`, Part J.
 namespace RNS.HensleyRichards
 
 /-- **The prime k-tuples conjecture** (Hardy and Littlewood; open, never claimed): every nonempty
-admissible offset pattern is realized as simultaneous primes infinitely often. -/
+admissible offset pattern is realized as simultaneous primes infinitely often. Stated in the
+network's own words (`is_admissible`); `DefinitionLinks.prime_tuples_conjecture_iff_primeTuplesConjecture`
+proves it is the same open statement as Tau Ceti's `PrimeTuplesConjecture`, which the network keeps
+as the outside-source node `AdmissibleTuplesTauCeti`. -/
 def prime_tuples_conjecture : Prop :=
   ∀ T : Finset Nat, T.Nonempty → is_admissible T →
     {n : Nat | ∀ t ∈ T, (n + t).Prime}.Infinite

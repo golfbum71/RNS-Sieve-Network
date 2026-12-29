@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Geoffrey Fischer
 -/
 import RNSNetwork.Nodes.ErdosRankinBound.Conclusions
+import RNSSolutions.Shared.WheelFacts
 import RNSNetwork.Nodes.ErdosRankin.Conclusions
 import RNSNetwork.Nodes.BandSmoothCount.Conclusions
 import RNSNetwork.Nodes.PrimeNumberTheorem.Conclusions
@@ -62,22 +63,9 @@ theorem mem_primes_in {lo hi p : ℕ} : p ∈ primes_in lo hi ↔ lo < p ∧ p �
 /-- **Routine.** The primes above `lo` up to `hi` are `π(hi) − π(lo)` in number. -/
 theorem primes_in_card {lo hi : ℕ} (h : lo ≤ hi) :
     ((primes_in lo hi).card : ℝ) = (Nat.primeCounting hi : ℝ) - Nat.primeCounting lo := by
-  have hsub : Nat.primesLE lo ⊆ Nat.primesLE hi := by
-    intro p hp
-    rw [Nat.mem_primesLE] at hp ⊢
-    exact ⟨le_trans hp.1 h, hp.2⟩
-  have heq : Nat.primesLE hi \ Nat.primesLE lo = primes_in lo hi := by
-    ext p
-    unfold primes_in
-    simp only [Finset.mem_sdiff, Nat.mem_primesLE, Finset.mem_filter, Finset.mem_Ioc]
-    constructor
-    · rintro ⟨⟨h1, h2⟩, h3⟩
-      exact ⟨⟨by by_contra hc; exact h3 ⟨by omega, h2⟩, h1⟩, h2⟩
-    · rintro ⟨⟨h1, h2⟩, h3⟩
-      exact ⟨⟨h2, h3⟩, fun h' => absurd h'.1 (by omega)⟩
-  have h' := Finset.card_sdiff_add_card_eq_card hsub
-  rw [heq, Nat.primesLE_card_eq_primeCounting, Nat.primesLE_card_eq_primeCounting] at h'
+  have h' := RNS.WheelFacts.card_primes_Ioc_add_primeCounting h
   have h'' : ((primes_in lo hi).card : ℝ) + Nat.primeCounting lo = Nat.primeCounting hi := by
+    unfold primes_in
     exact_mod_cast h'
   linarith
 

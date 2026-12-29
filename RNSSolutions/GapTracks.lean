@@ -83,13 +83,6 @@ theorem sexy_middle_not_always_blocked_holds : sexy_middle_not_always_blocked :=
   -- So the guess fails at 5. Contradiction.
   exact h 5 (by norm_num) (by norm_num) (by norm_num) hmid
 
-/-- The claim `mod_six_eq_of_six_dvd_sub`: a distance that is a multiple of 6 keeps the
-remainder. -/
-theorem mod_six_eq_of_six_dvd_sub_holds : mod_six_eq_of_six_dvd_sub := by
-  unfold mod_six_eq_of_six_dvd_sub
-  intro p q hpq hgap
-  omega
-
 end RNS.GapTracks
 
 #print axioms RNS.GapTracks.twin_prime_mod_six_step
@@ -97,4 +90,3 @@ end RNS.GapTracks
 #print axioms RNS.GapTracks.sexy_middle_not_always_blocked_holds
 #print axioms RNS.GapTracks.prime_gap_forbidden_four_from_six_minus_one_step
 #print axioms RNS.GapTracks.prime_gap_forbidden_two_from_six_plus_one_step
-#print axioms RNS.GapTracks.mod_six_eq_of_six_dvd_sub_holds

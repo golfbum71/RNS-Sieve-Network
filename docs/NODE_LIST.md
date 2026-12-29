@@ -240,15 +240,15 @@ The smaller of two twin primes above 3 always lies in the 6n-1 column, and
 the smaller of two cousin primes in the 6n+1 column. In general, a gap
 starting from the 6n-1 column never leaves remainder 4 on division by 6, and
 a gap starting from the 6n+1 column never leaves remainder 2; a gap that is a
-multiple of 6 keeps both primes in the same column. One claim is refuted
+multiple of 6 keeps both primes in the same column (Mathlib's
+`Nat.modEq_iff_dvd'`, not a claim here). One claim is refuted
 rather than proved: the wheel number between two primes six apart (the one
 in the other column) is not always composite (5, 7, 11 is a counterexample).
 - Lean (`twin_cousin_sexy_tracks.lean`, `prime_gap_track_constraint.lean`):
   `twin_prime_mod_six`, `cousin_prime_mod_six`,
   `sexy_middle_not_always_blocked`,
   `prime_gap_forbidden_four_from_six_minus_one`,
-  `prime_gap_forbidden_two_from_six_plus_one`,
-  `mod_six_eq_of_six_dvd_sub`
+  `prime_gap_forbidden_two_from_six_plus_one`
 - Rests on: `Wheel6`
 - Status: Clean
 
