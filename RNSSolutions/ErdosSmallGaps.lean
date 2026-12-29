@@ -25,9 +25,6 @@ import Mathlib.Tactic.Push
 /-!
 # Proofs for ErdosSmallGaps
 
-Built clean by `lake build RNSSolutions` on 2026-12-26; `#print axioms` shows only
-the standard three.
-
 Imports claims only, never other nodes' proofs. The step takes the prime
 number theorem, Selberg's pair bound at every gap and the second moment of the
 pair factor as named hypotheses; the arrows are joined in

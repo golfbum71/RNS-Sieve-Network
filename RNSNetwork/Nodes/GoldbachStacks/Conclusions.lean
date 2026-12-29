@@ -96,7 +96,7 @@ def frontier_ahead_iff_goldbach : Prop := frontier_ahead ↔ goldbach
 
 end RNS.GoldbachStacks
 
-/-! ## The wheels never force a gap (added 2026-11-23)
+/-! ## The wheels never force a gap
 
 A stack survives the wheel of size `q` when `q` does not divide its prime
 `2h + 1`. At the wheel of size 3 the stacks above height 1 have heights that
@@ -128,7 +128,7 @@ def wheel_no_gap : Prop :=
 
 end RNS.GoldbachStacks
 
-/-! ## All the wheels of a cycle at once (added 2026-11-23)
+/-! ## All the wheels of a cycle at once
 
 The combined cycle of the wheels below a bound (its length is the
 primorial) reads each position as one position on every wheel. Choosing a
@@ -155,7 +155,7 @@ def wheels_no_gap : Prop :=
 
 end RNS.GoldbachStacks
 
-/-! ## The open part, stated exactly (added 2026-11-23)
+/-! ## The open part, stated exactly
 
 A stack is an actual prime exactly when it survives every wheel up to the
 square root of its prime. So a target `T` is built when some pair of heights
@@ -193,7 +193,7 @@ def window_no_gap_iff_goldbach : Prop := window_no_gap ↔ goldbach
 
 end RNS.GoldbachStacks
 
-/-! ## Layers: the stacks so far, slid over by each new stack (added 2026-12-04)
+/-! ## Layers: the stacks so far, slid over by each new stack
 
 Geo's layer picture. The stacks arrive in order of height. When the stack of
 height `h` arrives, it is put together with every stack no taller than itself
@@ -270,7 +270,7 @@ def layers_cover_iff_goldbach : Prop := layers_cover ↔ goldbach
 
 end RNS.GoldbachStacks
 
-/-! ## Rails, reach and combs (added 2026-12-06)
+/-! ## Rails, reach and combs
 
 Three facts from the layer notes (docs/GOLDBACH_NOTES.md) that follow exactly
 from the 6n±1 scaffold. The rail rule: which 6n±1 rails can pair to reach a

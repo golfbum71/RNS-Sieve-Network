@@ -48,7 +48,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/BirchTateRational.lean
     declaration: RNS.BirchTateRational.w2_times_zeta_step
-    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-22). Recorded as noncompliant only because no Comparator receipt exists yet."
+    note: "Lean step checked by `lake build RNSSolutions` (standard axioms only, 2026-11-22), from its imports taken as named hypotheses. Recorded as noncompliant only because no Comparator receipt exists yet."
   designated: lean-proof
 sources:
 - title: "J. Hurrelbrink, Birch–Tate conjecture, Encyclopedia of Mathematics"

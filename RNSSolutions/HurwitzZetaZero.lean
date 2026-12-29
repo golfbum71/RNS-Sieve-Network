@@ -31,9 +31,6 @@ bounded, so `∑ wⁿ/n` converges (Dirichlet's test). Inside the disc,
 `∑ (rw)ⁿ/n = -log(1 - rw)`; letting `r` rise to 1, Abel's limit theorem makes
 the sum `-log(1 - w)`. Writing `1 - w = 2 sin(πx) e^(i(πx - π/2))` gives its
 argument `πx - π/2`, so the imaginary part of the sum is `π/2 - πx`.
-
-Built clean by `lake build RNSSolutions` on 2026-11-05; `#print axioms` shows only
-the standard three.
 -/
 
 namespace RNS.HurwitzZetaZero

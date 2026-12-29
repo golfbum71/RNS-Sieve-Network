@@ -9,8 +9,7 @@ import RNSNetwork.Nodes.BrocardPrediction.Conclusions
 /-!
 # Proofs for BrocardPrediction
 
-Rests on no other node (Mathlib only). Built clean on GitHub (standard axioms
-only, 2026-11-14).
+Rests on no other node (Mathlib only).
 
 * `window_exact_count`: for one slot, the alternating sum over the sets of
   smaller wheels whose product divides it is 1 when no smaller wheel divides

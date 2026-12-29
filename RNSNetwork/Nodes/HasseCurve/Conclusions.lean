@@ -63,7 +63,7 @@ def hasse_bound : Prop :=
 
 end RNS.HasseCurve
 
-/-! ## Hasse's bound without Weil: Jacobsthal's sums (added 2026-11-22)
+/-! ## Hasse's bound without Weil: Jacobsthal's sums
 
 Jacobsthal (1907) twisted the curve: for each position `n` of the wheel, add up
 the character of the cube of a position minus `n` times the position. Turning

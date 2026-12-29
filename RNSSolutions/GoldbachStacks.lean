@@ -17,8 +17,6 @@ import RNSNetwork.Nodes.Wheel6.Conclusions -- `prime_gt_three_is_candidate`, tak
 /-!
 # Proofs for GoldbachStacks
 
-Status: built clean on GitHub, standard axioms only (2026-11-23; layers 2026-12-04; rails, reach and combs 2026-12-06).
-
 Proves the four equivalences of `RNS.GoldbachStacks`. None rests on another
 node. The frontier form uses the infinitude of primes (a stack at least as
 tall as any target) and the tallest stack below it (`Nat.findGreatest`).
@@ -169,7 +167,7 @@ end RNS.GoldbachStacks
 #print axioms RNS.GoldbachStacks.frontier_ahead_iff_no_gap_holds
 #print axioms RNS.GoldbachStacks.frontier_ahead_iff_goldbach_holds
 
-/-! ## The wheels never force a gap (added 2026-11-23, built clean, standard axioms) -/
+/-! ## The wheels never force a gap -/
 
 namespace RNS.GoldbachStacks
 
@@ -241,7 +239,7 @@ end RNS.GoldbachStacks
 #print axioms RNS.GoldbachStacks.stack_mod_three_holds
 #print axioms RNS.GoldbachStacks.wheel_no_gap_holds
 
-/-! ## All the wheels of a cycle at once (added 2026-11-23, built clean, standard axioms)
+/-! ## All the wheels of a cycle at once
 
 Rests on `CRT`: its claim that the combined cycle matches the individual
 wheels exactly is taken as the hypothesis `hcrt`. -/
@@ -284,7 +282,7 @@ end RNS.GoldbachStacks
 
 #print axioms RNS.GoldbachStacks.wheels_no_gap_step
 
-/-! ## The open part, stated exactly (added 2026-11-23, built clean, standard axioms)
+/-! ## The open part, stated exactly
 
 Only the equivalences are proved; `window_no_gap` itself is open. -/
 
@@ -347,7 +345,7 @@ end RNS.GoldbachStacks
 #print axioms RNS.GoldbachStacks.window_no_gap_iff_no_gap_holds
 #print axioms RNS.GoldbachStacks.window_no_gap_iff_goldbach_holds
 
-/-! ## Layers (added 2026-12-04, built clean, standard axioms)
+/-! ## Layers
 
 None of these rests on another node. `window_has_stack` uses Bertrand's
 postulate from Mathlib (`Nat.exists_prime_lt_and_le_two_mul`). Only the
@@ -440,7 +438,7 @@ end RNS.GoldbachStacks
 #print axioms RNS.GoldbachStacks.layers_cover_iff_no_gap_holds
 #print axioms RNS.GoldbachStacks.layers_cover_iff_goldbach_holds
 
-/-! ## Rails, reach and combs (added 2026-12-06, built clean, standard axioms)
+/-! ## Rails, reach and combs
 
 `rail_rule` and `distance_rule` rest on `Wheel6.prime_gt_three_is_candidate`
 (every prime above 3 is on the 6n±1 rails), taken as a named hypothesis and

@@ -11,9 +11,6 @@ import Mathlib.Data.Int.Interval
 /-!
 # Proofs for TightFromBlockedRun
 
-Built clean by `lake build RNSSolutions` on 2026-11-23; `#print axioms` shows only
-`propext`, `Classical.choice`, `Quot.sound`.
-
 * `near_of_small`: a signed distance of at most one part is near.
 * Dirichlet: the remainders of `j * k` for `j = 0, …, n - 1`, sorted into `n`
   equal boxes of the lap, together with the end of the lap put in the last box:
@@ -446,7 +443,7 @@ theorem single_acceleration_tight_step (hF : RNS.FieldSizeTimes.field_size_far_i
 
 /-! ## Several sped-up runners
 
-Built clean by `lake build RNSSolutions` on 2026-11-23 (standard axioms only). Runners are sped
+Runners are sped
 up one at a time in increasing order (`stage_value`); each step is `one_step_replacement`. -/
 
 /-- **Routine.** A larger set of speeds is never strictly lonely if a smaller one is. -/

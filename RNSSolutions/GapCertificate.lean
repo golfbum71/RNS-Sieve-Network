@@ -12,9 +12,6 @@ import Mathlib.Tactic.IntervalCases    -- the fourteen cases below 14
 
 Imports claims only, never other nodes' proofs. Rests on no other node.
 
-Built clean by `lake build RNSSolutions` on 2026-11-05; `#print axioms` shows only
-the standard three.
-
 Idea. Survivorship repeats with the cycle, so a gap occurring anywhere also
 occurs starting inside the first cycle (`gap_occurs_iff_exists_lt`). The first cycle
 is then checked by a Boolean program that the Lean kernel evaluates
