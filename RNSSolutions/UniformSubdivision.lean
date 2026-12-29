@@ -91,21 +91,17 @@ namespace RNS.UniformSubdivision
 
 /-- **Routine.** The end of the `K`-th of the `p - 1` pieces of the new cycle is `K` old cycles plus
 the overhang `K M / (p - 1)` (with `M` the old cycle), and dividing that end by `p` gives the
-overhang: the shared `piece_end` with `k = p - 1`, where `p = (p - 1) × 1 + 1`. -/
+overhang: the shared `lehmer_floor` with `k = p - 1` and `t = 1`, since `p = (p - 1) × 1 + 1`. -/
 private theorem piece_end_pred (W : Finset Nat) (p K : Nat) (hp : p.Prime) :
     K * (W.prod id * p) / (p - 1) = K * W.prod id + K * W.prod id / (p - 1) ∧
       (K * W.prod id + K * W.prod id / (p - 1)) / p = K * W.prod id / (p - 1) := by
   have h2 := hp.two_le
-  obtain ⟨t, hk, hpt, hE, hEp⟩ :=
-    RNS.SurvivorFacts.piece_end p (p - 1) K (W.prod id) hp.one_lt (by
-      have : p = (p - 1) * 1 + 1 := by omega
-      conv_lhs => rw [this]
-      rw [Nat.mul_add_mod]
-      exact Nat.mod_eq_of_lt (by omega))
-  -- Here t is 1.
-  have ht : t = 1 := Nat.eq_of_mul_eq_mul_left hk (by omega)
-  subst ht
-  rw [mul_one] at hE hEp
+  have hd : 0 < p - 1 := by omega
+  have hp1 : (p - 1) * 1 + 1 = p := by omega
+  obtain ⟨hE, hEp⟩ := RNS.SurvivorFacts.lehmer_floor (K * W.prod id) (p - 1) 1
+    (K * W.prod id / (p - 1)) (K * W.prod id % (p - 1)) (Nat.div_add_mod _ _) (Nat.mod_lt _ hd)
+  rw [hp1, mul_one] at hE hEp
+  exact ⟨by rw [← hE, Nat.mul_assoc], hEp⟩
   exact ⟨hE, hEp⟩
 
 /-- **Uniform subdivision**, as a step from BuchstabIdentity's `legendre_phi_recurrence`
