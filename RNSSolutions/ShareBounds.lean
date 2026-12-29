@@ -12,6 +12,7 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import RNSNetwork.Nodes.SurvivorCount.Conclusions
 import RNSNetwork.Nodes.ShareBounds.Conclusions
+import RNSSolutions.Shared.ShareFacts
 
 /-!
 # Proofs for ShareBounds
@@ -31,15 +32,7 @@ finite geometric sum, at most the prime over the prime minus 1.
 
 namespace RNS.ShareBounds
 
-open RNS.SurvivorCount
-
-/-- **Routine.**
-
-The active wheels below `limit` are primes below `limit`. -/
-private theorem mem_active {limit q : Nat} (hq : q ∈ active_primes limit) :
-    q.Prime ∧ q < limit := by
-  have h := Finset.mem_filter.mp hq
-  exact ⟨h.2, Finset.mem_range.mp h.1⟩
+open RNS.SurvivorCount RNS.WheelFacts RNS.ShareFacts
 
 /-- **Routine.**
 
@@ -69,7 +62,7 @@ private theorem harmonic_le_prod (N : Nat) :
     ∑ n ∈ Finset.Icc 1 N, (1 / (n : Real))
       ≤ ∏ q ∈ active_primes (N + 1), ((q : Real) / ((q : Real) - 1)) := by
   -- The active wheels are primes.
-  have hS : ∀ q ∈ active_primes (N + 1), q.Prime := fun q hq => (mem_active hq).1
+  have hS : ∀ q ∈ active_primes (N + 1), q.Prime := fun _ hq => prime_of_mem_active_primes hq
   -- The product of the prime powers q^N is not zero.
   have hM0 : (∏ q ∈ active_primes (N + 1), q ^ N) ≠ 0 :=
     Finset.prod_ne_zero_iff.mpr fun q hq => pow_ne_zero _ (hS q hq).ne_zero
@@ -90,7 +83,7 @@ private theorem harmonic_le_prod (N : Nat) :
     -- and each prime factor of n is at most N, so it is an active wheel.
     · obtain ⟨hpp, hpn, _⟩ := Nat.mem_primeFactors.mp hp
       have := Nat.le_of_dvd (by omega) hpn
-      exact Finset.mem_filter.mpr ⟨Finset.mem_range.mpr (by omega), hpp⟩
+      exact mem_active_primes.mpr ⟨by omega, hpp⟩
   -- the reciprocal sum over the divisors is the divisor sum over the number
   have hrecip : ∑ d ∈ (∏ q ∈ active_primes (N + 1), q ^ N).divisors, (1 / (d : Real))
       = ((ArithmeticFunction.sigma 1 (∏ q ∈ active_primes (N + 1), q ^ N) : Nat) : Real)
@@ -132,25 +125,6 @@ private theorem harmonic_le_prod (N : Nat) :
         refine Finset.prod_le_prod₀ (fun q _ => by positivity) (fun q hq => ?_)
         exact geom_factor_le q N (hS q hq).two_le
 
-/-- **Routine.**
-
-The plain share is the product over the wheels of the wheel size minus 1
-over the wheel size. -/
-private theorem share_eq_prod (hgen : general_survivor_count) (limit : Nat) :
-    ((wheel_survivors_gen {0} limit).card : Real) / (primorial_modulus limit : Real)
-      = ∏ q ∈ active_primes limit, (((q : Real) - 1) / q) := by
-  -- The single pattern covers one position on each wheel.
-  have hw : ∀ q, w ({0} : Finset Nat) q = 1 := by intro q; simp [w]
-  -- The survivor count is the product of (q − 1), the cycle is the product of q.
-  rw [hgen {0} limit, primorial_modulus]
-  simp only [hw]
-  -- Divide the products factor by factor.
-  rw [Nat.cast_prod, Nat.cast_prod, ← Finset.prod_div_distrib]
-  refine Finset.prod_congr rfl (fun q hq => ?_)
-  -- (q − 1) is an honest subtraction since q ≥ 1.
-  rw [Nat.cast_sub (mem_active hq).1.one_le]
-  simp
-
 /-- **Step.**
 
 The logarithm of the bound is at most the product of the wheel size over
@@ -186,7 +160,7 @@ theorem survivor_share_le_inv_log_step (hgen : general_survivor_count) :
     rw [← Finset.prod_mul_distrib]
     refine Finset.prod_eq_one (fun q hq => ?_)
     -- each wheel is at least 2, so neither q nor q − 1 is zero.
-    have h2 : (2 : Real) ≤ q := by exact_mod_cast (mem_active hq).1.two_le
+    have h2 : (2 : Real) ≤ q := by exact_mod_cast (prime_of_mem_active_primes hq).two_le
     have h0 : (q : Real) ≠ 0 := by linarith
     have h1 : (q : Real) - 1 ≠ 0 := by linarith
     field_simp
@@ -216,7 +190,7 @@ theorem twin_share_le_two_inv_log_sq_step (htwin : twin_survivor_count)
   -- which is not negative.
   have hplain0 : 0 ≤ ∏ q ∈ active_primes limit, (((q : Real) - 1) / q) := by
     refine Finset.prod_nonneg (fun q hq => ?_)
-    have h2 : (2 : Real) ≤ q := by exact_mod_cast (mem_active hq).1.two_le
+    have h2 : (2 : Real) ≤ q := by exact_mod_cast (prime_of_mem_active_primes hq).two_le
     exact div_nonneg (by linarith) (by linarith)
   -- the twin share, factor by factor
   -- The twin share as a product, factor by factor:
@@ -228,7 +202,7 @@ theorem twin_share_le_two_inv_log_sq_step (htwin : twin_survivor_count)
     by_cases h : q = 2
     · simp [h]
     -- (q − 2)/q for the others.
-    · have h3 : 2 ≤ q := (mem_active hq).1.two_le
+    · have h3 : 2 ≤ q := (prime_of_mem_active_primes hq).two_le
       rw [if_neg h, if_neg h, Nat.cast_sub h3]
       simp
   -- Each factor is at most (2 for the wheel of size 2, else 1) times ((q − 1)/q)²:
@@ -242,7 +216,7 @@ theorem twin_share_le_two_inv_log_sq_step (htwin : twin_survivor_count)
       norm_num
     -- for q ≥ 3, (q − 2)/q ≤ (q − 1)²/q², since q(q − 2) ≤ (q − 1)².
     · have h3 : (3 : Real) ≤ q := by
-        have := (mem_active hq).1.two_le
+        have := (prime_of_mem_active_primes hq).two_le
         exact_mod_cast (show 3 ≤ q by omega)
       rw [if_neg h, if_neg h, one_mul, div_pow, div_le_div_iff₀ (by linarith) (by positivity)]
       nlinarith
@@ -252,7 +226,7 @@ theorem twin_share_le_two_inv_log_sq_step (htwin : twin_survivor_count)
       · subst h
         norm_num
       · have h3 : (3 : Real) ≤ q := by
-          have := (mem_active hq).1.two_le
+          have := (prime_of_mem_active_primes hq).two_le
           exact_mod_cast (show 3 ≤ q by omega)
         rw [if_neg h]
         exact div_nonneg (by linarith) (by linarith)) hfac

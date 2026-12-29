@@ -8,6 +8,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import RNSNetwork.Nodes.SurvivorCount.Conclusions
 import RNSNetwork.Nodes.TwinShare.Conclusions
+import RNSSolutions.Shared.WheelFacts
 
 /-!
 # Proofs for TwinShare
@@ -30,17 +31,11 @@ private theorem three_le_of_mem_erase {limit q : Nat} (hq : q ∈ (active_primes
   -- It is not 2 (it was removed),
   have hq2 : q ≠ 2 := Finset.ne_of_mem_erase hq
   -- it is prime (an active wheel),
-  have hqp : q.Prime := (Finset.mem_filter.mp (Finset.mem_of_mem_erase hq)).2
+  have hqp : q.Prime :=
+    WheelFacts.prime_of_mem_active_primes (Finset.mem_of_mem_erase hq)
   -- and primes are at least 2, so it is at least 3.
   have := hqp.two_le
   exact ⟨hqp, by omega⟩
-
-/-- **Routine.**
-
-The pattern `{0}` occupies one position on every wheel. -/
-private theorem w_zero (q : Nat) : w ({0} : Finset Nat) q = 1 := by
-  -- Every number has remainder 0 on the pattern {0}, so exactly one position is covered.
-  simp [w]
 
 /-- The claim `twin_share_eq_prod`.
 
@@ -51,7 +46,7 @@ theorem twin_share_eq_prod_step (htwin : twin_survivor_count) (hgen : general_su
   -- Write both survivor counts as products over the wheels.
   rw [htwin limit, hgen {0} limit]
   -- The single pattern covers one position on each wheel.
-  simp only [w_zero]
+  simp only [WheelFacts.w_singleton_zero]
   push_cast
   -- Divide the two products wheel by wheel.
   rw [← Finset.prod_div_distrib]

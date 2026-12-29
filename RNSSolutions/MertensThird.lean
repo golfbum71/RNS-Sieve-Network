@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Geoffrey Fischer
 -/
 import RNSNetwork.Nodes.MertensThird.Conclusions
+import RNSSolutions.Shared.WheelFacts
 import Mathlib.Topology.Algebra.Order.Field            -- `Filter.Tendsto.div_atTop`
 import Mathlib.Analysis.Normed.Group.Continuity        -- `squeeze_zero_norm'`
 import Mathlib.Analysis.SpecialFunctions.Exp
@@ -13,9 +14,6 @@ import Mathlib.Tactic.Linarith
 
 /-!
 # Proofs for MertensThird
-
-Built clean by `lake build RNSSolutions` on 2026-11-06; `#print axioms` shows only
-the standard three.
 
 Imports claims only. `mertens_third_remainder` is an outside source (PNT+
 `Mertens.E₃.abs_le`, copied word for word) and is not proved here.
@@ -39,19 +37,9 @@ open Filter Topology
 theorem product_identity_holds : product_identity := by
   -- Take a point above 1.
   intro x hx
-  -- The wheels below (whole part of x) + 1 are the primes from 1 to x, which is how PNT+ writes
-  -- them.
-  have hset : active_primes (⌊x⌋₊ + 1) = (Finset.Ioc 0 ⌊x⌋₊).filter Nat.Prime := by
-    ext p
-    simp only [active_primes, Finset.mem_filter, Finset.mem_range, Finset.mem_Ioc]
-    constructor
-    · rintro ⟨h1, h2⟩
-      exact ⟨⟨h2.pos, by omega⟩, h2⟩
-    · rintro ⟨⟨_, h2⟩, h3⟩
-      exact ⟨by omega, h3⟩
-  -- Write the share as the product over those primes.
+  -- Write the share as the product over the primes from 1 to x, which is how PNT+ writes it.
   unfold survivor_share
-  rw [hset]
+  rw [← WheelFacts.primesLE_eq_active_primes, Nat.primesLE_eq_filter_Ioc_zero]
   -- From here on, the PNT+ proof of `Mertens.prod_one_minus_div_prime_eq`.
   -- log x is positive.
   have hlog : 0 < Real.log x := Real.log_pos hx
@@ -93,7 +81,7 @@ theorem mertens_third_step (h : mertens_third_remainder) : mertens_third := by
   -- log x is not zero there.
   have hl : Real.log x ≠ 0 := (Real.log_pos hx).ne'
   rw [product_identity_holds x hx]
-  first | (field_simp; ring) | field_simp | rw [div_mul_cancel₀ _ hl]
+  rw [div_mul_cancel₀ _ hl]
 
 end RNS.MertensThird
 

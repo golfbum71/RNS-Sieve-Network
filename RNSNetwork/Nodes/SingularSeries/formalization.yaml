@@ -124,3 +124,5 @@ sources:
 history:
   - date: "2026-11-03"
     note: "Counting layer: SurvivorCount, SingularSeries, TwinConstant, Assemble"
+  - date: "2026-12-28"
+    note: "hardy_littlewood_constant_pos proved as e to the sum of the logarithms of the factors; the earlier route, bounding the tail of the product below by one half, is in this file up to commit 21b4987"
