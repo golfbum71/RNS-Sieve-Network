@@ -29,9 +29,6 @@ import Mathlib.Tactic.Positivity
 /-!
 # Proofs for BirdseySchay
 
-Built clean by `lake build RNSSolutions` on 2026-11-09; `#print axioms` shows only
-the standard three.
-
 Imports claims only. Every claim is a step from other nodes' claims, taken as
 named hypotheses. The heuristic itself is never assumed outside the two claims
 that state it as their hypothesis.

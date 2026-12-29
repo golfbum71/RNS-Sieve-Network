@@ -323,7 +323,7 @@ conclusions:
         solution: RNSSolutions/GoldbachStacks.lean
         declaration: RNS.GoldbachStacks.rail_rule_step
         assembled: RNSSolutions/Assemble.lean (RNS.GoldbachStacks.rail_rule_holds)
-        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-06). Recorded as noncompliant only because no Comparator receipt exists yet."
+        note: "Lean step checked by `lake build RNSSolutions` (standard axioms only, 2026-12-06), from its imports taken as named hypotheses. Recorded as noncompliant only because no Comparator receipt exists yet."
     designated: lean-proof
   - id: distance_rule
     declaration: RNS.GoldbachStacks.distance_rule
@@ -342,7 +342,7 @@ conclusions:
         solution: RNSSolutions/GoldbachStacks.lean
         declaration: RNS.GoldbachStacks.distance_rule_step
         assembled: RNSSolutions/Assemble.lean (RNS.GoldbachStacks.distance_rule_holds)
-        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-06). Recorded as noncompliant only because no Comparator receipt exists yet."
+        note: "Lean step checked by `lake build RNSSolutions` (standard axioms only, 2026-12-06), from its imports taken as named hypotheses. Recorded as noncompliant only because no Comparator receipt exists yet."
     designated: lean-proof
   - id: reach_is_gap_sum
     declaration: RNS.GoldbachStacks.reach_is_gap_sum

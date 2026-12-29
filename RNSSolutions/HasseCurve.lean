@@ -11,9 +11,6 @@ import Mathlib.Tactic
 /-!
 # Proofs for HasseCurve
 
-Built clean by `lake build RNSSolutions` on 2026-11-22; `#print axioms` shows only
-`propext`, `Classical.choice`, `Quot.sound`.
-
 Shifted by one, the product of three consecutive positions is
 (y − 1) · y · (y + 1), an odd function of y. When the wheel size leaves
 remainder 3 on dividing by 4, −1 is not a square, so the character sum of an
@@ -122,7 +119,7 @@ end RNS.HasseCurve
 #print axioms RNS.HasseCurve.three_consecutive_point_count_step
 #print axioms RNS.HasseCurve.hasse_bound_step
 
-/-! ## Hasse's bound from Jacobsthal's sums (added 2026-11-22, built clean, standard axioms only)
+/-! ## Hasse's bound from Jacobsthal's sums
 
 The twist by a square comes from turning the wheel by the nonzero factor. For
 the second moment, the square of a twisted sum is a double sum over two

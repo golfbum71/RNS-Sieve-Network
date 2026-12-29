@@ -271,6 +271,8 @@ def lint_node(name, data, ctx, rep):
                 rep.add(name, "warn", f"proof file imports {other}'s claims but {other} is neither an imports: entry nor related:")
         if "native_decide" in re.sub(r"--.*|/-.*?-/", "", sol, flags=re.S):
             rep.add(name, "error", "native_decide used (rns-github skill, rule 2)")
+        if re.search(r"built\s+clean", sol, re.I):
+            rep.add(name, "warn", "proof file carries a build date ('built clean ...'); build status belongs in formalization.yaml")
         lines = sol.splitlines()
         for i, line in enumerate(lines):
             if "maxHeartbeats" in line and "--" not in line and not (i and lines[i - 1].lstrip().startswith("--")):

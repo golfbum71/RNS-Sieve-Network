@@ -23,8 +23,7 @@ largest last, using the recurrence (or the product rule) at each step.
 
 The weighted claims (added 2026-12-27) repeat these steps with a weight on
 every position and a fixed factor; the iterated form applies Buchstab's
-identity round after round. All seven claims built clean on GitHub
-(standard axioms only).
+identity round after round.
 -/
 
 namespace RNS.BuchstabIdentity
@@ -183,7 +182,7 @@ theorem buchstab_product_identity_holds : buchstab_product_identity := by
 #print axioms RNS.BuchstabIdentity.buchstab_identity_holds
 #print axioms RNS.BuchstabIdentity.buchstab_product_identity_holds
 
-/-! ## Weights, a fixed factor, and the iterated form (added 2026-12-27)
+/-! ## Weights, a fixed factor, and the iterated form
 
 The weighted recurrence is the same split as `legendre_phi_recurrence_holds`,
 with each survivor carrying its weight instead of counting 1. Legendre's

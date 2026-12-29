@@ -53,7 +53,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/HasseCurve.lean
     declaration: RNS.HasseCurve.three_consecutive_point_count_step
-    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-22). Recorded as noncompliant only because no Comparator receipt exists yet."
+    note: "Lean step checked by `lake build RNSSolutions` (standard axioms only, 2026-11-22), from its imports taken as named hypotheses. Recorded as noncompliant only because no Comparator receipt exists yet."
   designated: lean-proof
 - id: jacobsthal_twist
   declaration: RNS.HasseCurve.jacobsthal_twist

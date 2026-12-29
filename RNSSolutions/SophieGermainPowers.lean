@@ -11,7 +11,7 @@ import Mathlib.Tactic.LinearCombination
 # Proofs for SophieGermainPowers
 
 Imports claims only, never other nodes' proofs. Rests on no other node.
-Built clean by the GitHub Actions build on 2026-11-05.
+
 `three_powers_blocked` uses `pth_power_positions` from this same node.
 -/
 

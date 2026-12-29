@@ -67,7 +67,7 @@ def buchstab_product_identity : Prop :=
   ∀ (E : Finset Nat) (x : Nat → ℝ),
     ∏ q ∈ E, (1 - x q) = 1 - ∑ q ∈ E, x q * ∏ r ∈ E.filter (fun r => r < q), (1 - x r)
 
-/-! ## Weights, a fixed factor, and the iterated form (added 2026-12-27)
+/-! ## Weights, a fixed factor, and the iterated form
 
 The same identities with each survivor carrying a weight. A survivor `n` of
 the wheels from 1 to `N` contributes the weight placed on `d` times `n`, where
