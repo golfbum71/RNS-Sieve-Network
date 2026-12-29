@@ -96,6 +96,7 @@ How this node was found and built, including changes of approach that the final 
 
 - 2026-11-04: First batch of 20 nodes split out of rns_sieve_6_parts_J_K.lean, Part J; claims, proofs and Assemble lines written together (commit: All 20 nodes, Assemble, regenerated graph)
 - 2026-12-29: Outside review: renamed to the standard names (prime k-tuples conjecture, second Hardy-Littlewood conjecture; the 1923 paper's letters A and B are other conjectures); the unused nonempty-pattern condition dropped from the claim
+- 2026-12-29: Kept in the network's own words (Geoffrey Fischer's decision): prime_tuples_conjecture is not replaced by Tau Ceti's PrimeTuplesConjecture, so this native node does not rest on an outside node's definitions; DefinitionLinks proves the two are the same statement
 
 ## Files
 
