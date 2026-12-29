@@ -22,7 +22,7 @@ common multiple divides the product of the speeds
 (`counterexample_lcm_dvd_product`).
 
 Rosenfeld 2025, Lemma 4 (arXiv 2509.14111). The general form of the even/odd
-pulse. Rests on no other node.
+pulse. Rests on `FieldSizeTimes` (`field_size_far_iff`).
 
 Proof: `RNSSolutions/SmallDivisorPulse.lean`. Metadata: `formalization.yaml`.
 -/
