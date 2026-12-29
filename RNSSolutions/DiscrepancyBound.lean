@@ -119,7 +119,7 @@ private theorem upper_combine {X D t p : ℚ} (hp2 : 2 ≤ p) (ht : 0 ≤ t) (hA
 private theorem lower_combine {X D t p : ℚ} (hp2 : 2 ≤ p) (ht : 0 ≤ t)
     (hA : -2 * D + t / p ≤ X) (hB : -2 * D + 1 - t * (p - 1) / p ≤ X) :
     -(2 * D - 1 / p) ≤ X := by
-  have h := upper_combine (X := -X) hp2 ht (by linarith) (by linarith)
+  have h := upper_combine (X := -X) (D := D) hp2 ht (by linarith) (by linarith)
   linarith
 
 /-- **Step (upper side).** With `q = n / p` and the old discrepancy bound `D`, the new
@@ -198,7 +198,7 @@ private theorem upper_side (W : Finset ℕ) (p : ℕ) (D : ℚ) (hp : p.Prime)
     rw [idB] at this
     linarith
   -- choose the bound by whether `r` times the share is at least 1
-  exact upper_combine hp2 (mul_nonneg (by positivity) hs0) hA hB
+  exact upper_combine hp2 (mul_nonneg (by positivity) (share_nonneg W)) hA hB
 
 /-- **Routine.** A bound `D` that holds at 0 and at 1 is at least one half: 1 survives every wheel,
 so the count jumps by 1 between them while the share moves by one share in between, so the
@@ -315,7 +315,7 @@ private theorem lower_side_pos (W : Finset ℕ) (p : ℕ) (D : ℚ) (hp : p.Prim
     rw [idB] at this
     linarith
   -- choose the bound by whether `r` times the share is at least 1
-  exact lower_combine hp2 (mul_nonneg (by positivity) hs0) hA hB
+  exact lower_combine hp2 (mul_nonneg (by positivity) (share_nonneg W)) hA hB
 
 /-- **Step (lower side).** With `q = n / p` and the old discrepancy bound `D`, the new
 discrepancy just before `n + 1` is at least `-(2 * D - 1 / p)`.
