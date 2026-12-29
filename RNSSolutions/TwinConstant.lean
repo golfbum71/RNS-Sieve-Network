@@ -78,40 +78,19 @@ private theorem singular_series_factor_odd_eq_classical (p : Nat.Primes) (hp2 : 
   ring
 
 /-- **Routine.** In a convergent product, replacing one nonzero factor by 1 divides the product by
-that factor. -/
+that factor: multiply by the one-point product that is the inverse of that factor at its place and
+1 elsewhere. -/
 private theorem hasProd_update_one {β : Type*} [DecidableEq β] (f : β → ℝ) (p₂ : β) (a : ℝ)
     (hf : HasProd f a) (hne : f p₂ ≠ 0) :
     HasProd (Function.update f p₂ 1) (a / f p₂) := by
-  -- Compare the finite products through the filter of finite sets. (Mathlib's `HasProd.update` and
-  -- `hasProd_ite_div_hasProd` would do this in one line, but they need multiplication to form a
-  -- group, and the real numbers under multiplication do not: 0 has no inverse. So the definition
-  -- of `HasProd`, the limit of the finite products, is used directly.)
-  unfold HasProd SummationFilter.unconditional at hf ⊢
-  -- Once a finite set contains the special prime, its product with the factor replaced is the
-  -- original product divided by that factor:
-  have heq : (fun s : Finset β => ∏ p ∈ s, Function.update f p₂ 1 p)
-      =ᶠ[Filter.atTop] (fun s : Finset β => (∏ p ∈ s, f p) / f p₂) := by
-    rw [Filter.eventuallyEq_iff_exists_mem]
-    refine ⟨{s : Finset β | p₂ ∈ s}, ?_, ?_⟩
-    · rw [Filter.mem_atTop_sets]
-      exact ⟨{p₂}, fun s hs => hs (Finset.mem_singleton_self p₂)⟩
-    · intro s hp2s
-      dsimp only
-      simp only [Set.mem_ofPred_eq] at hp2s
-      -- split off the special prime's factor from both products,
-      rw [← Finset.prod_erase_mul s (Function.update f p₂ 1) hp2s,
-          ← Finset.prod_erase_mul s f hp2s, Function.update_self]
-      -- the other factors agree,
-      have herase : ∀ p ∈ s.erase p₂, Function.update f p₂ 1 p = f p := fun p hp =>
-        Function.update_of_ne (Finset.ne_of_mem_erase hp) 1 f
-      rw [Finset.prod_congr rfl herase, mul_one]
-      -- and dividing by the nonzero factor matches.
-      field_simp
-  -- The original finite products tend to the full product, so the divided ones tend to it divided
-  -- by the factor.
-  have hlim : Filter.Tendsto (fun s : Finset β => (∏ p ∈ s, f p) / f p₂)
-      Filter.atTop (nhds (a / f p₂)) := hf.div_const (f p₂)
-  exact hlim.congr' heq.symm
+  have h := hf.mul (hasProd_ite_eq p₂ (f p₂)⁻¹)
+  -- Factor by factor, the product is the updated one.
+  have hfun : (fun b => f b * (if b = p₂ then (f p₂)⁻¹ else 1)) = Function.update f p₂ 1 := by
+    funext b
+    by_cases hb : b = p₂
+    · rw [hb, if_pos rfl, Function.update_self, mul_inv_cancel₀ hne]
+    · rw [if_neg hb, mul_one, Function.update_of_ne hb]
+  rwa [hfun, ← div_eq_mul_inv] at h
 
 /-- **Routine.** In a convergent product of real numbers, leaving out one nonzero factor divides the
 product by that factor. The factors left are indexed by `{x // P x}`, where `P` fails only at the
