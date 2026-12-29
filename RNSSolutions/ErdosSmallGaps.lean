@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Geoffrey Fischer
 -/
 import RNSNetwork.Nodes.ErdosSmallGaps.Conclusions
+import RNSSolutions.Shared.WheelFacts
 import RNSNetwork.Nodes.PrimeNumberTheorem.Conclusions
 import RNSNetwork.Nodes.SelbergTwinRails.Conclusions
 import RNSNetwork.Nodes.Schnirelmann.Conclusions
@@ -113,20 +114,7 @@ theorem band_sum_le {C : ℝ} (hC : ∀ N : ℕ, ∑ n ∈ Finset.Ioc 0 N, pair_
 theorem window_card (X : ℕ) :
     (((Finset.Ioc X (2 * X)).filter Nat.Prime).card : ℝ)
       = (Nat.primeCounting (2 * X) : ℝ) - Nat.primeCounting X := by
-  have hsub : Nat.primesLE X ⊆ Nat.primesLE (2 * X) := by
-    intro p hp
-    rw [Nat.mem_primesLE] at hp ⊢
-    exact ⟨by omega, hp.2⟩
-  have heq : Nat.primesLE (2 * X) \ Nat.primesLE X = (Finset.Ioc X (2 * X)).filter Nat.Prime := by
-    ext p
-    simp only [Finset.mem_sdiff, Nat.mem_primesLE, Finset.mem_filter, Finset.mem_Ioc]
-    constructor
-    · rintro ⟨⟨h1, h2⟩, h3⟩
-      exact ⟨⟨by by_contra hc; exact h3 ⟨by omega, h2⟩, h1⟩, h2⟩
-    · rintro ⟨⟨h1, h2⟩, h3⟩
-      exact ⟨⟨h2, h3⟩, fun h => absurd h.1 (by omega)⟩
-  have h := Finset.card_sdiff_add_card_eq_card hsub
-  rw [heq, Nat.primesLE_card_eq_primeCounting, Nat.primesLE_card_eq_primeCounting] at h
+  have h := RNS.WheelFacts.card_primes_Ioc_add_primeCounting (show X ≤ 2 * X by omega)
   have h' : (((Finset.Ioc X (2 * X)).filter Nat.Prime).card : ℝ) + Nat.primeCounting X
       = Nat.primeCounting (2 * X) := by exact_mod_cast h
   linarith

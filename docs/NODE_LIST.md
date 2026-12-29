@@ -240,15 +240,15 @@ The smaller of two twin primes above 3 always lies in the 6n-1 column, and
 the smaller of two cousin primes in the 6n+1 column. In general, a gap
 starting from the 6n-1 column never leaves remainder 4 on division by 6, and
 a gap starting from the 6n+1 column never leaves remainder 2; a gap that is a
-multiple of 6 keeps both primes in the same column. One claim is refuted
+multiple of 6 keeps both primes in the same column (Mathlib's
+`Nat.modEq_iff_dvd'`, not a claim here). One claim is refuted
 rather than proved: the wheel number between two primes six apart (the one
 in the other column) is not always composite (5, 7, 11 is a counterexample).
 - Lean (`twin_cousin_sexy_tracks.lean`, `prime_gap_track_constraint.lean`):
   `twin_prime_mod_six`, `cousin_prime_mod_six`,
   `sexy_middle_not_always_blocked`,
   `prime_gap_forbidden_four_from_six_minus_one`,
-  `prime_gap_forbidden_two_from_six_plus_one`,
-  `mod_six_eq_of_six_dvd_sub`
+  `prime_gap_forbidden_two_from_six_plus_one`
 - Rests on: `Wheel6`
 - Status: Clean
 
@@ -1558,7 +1558,7 @@ Tight speed sets (best loneliness exactly one over the number of runners) can be
 - Status: Planned (cited); the tight-set constructions are proved in `TightFromBlockedRun`
 
 ### 127. `TightFromBlockedRun` — a run of blocked numbers makes a tight lonely runner
-The consecutive speeds are tight (Dirichlet's pigeonhole: every fractional time has one of them within one part of the start). Speed up the runner of speed r to m times its speed: if every number from (number of runners − r) up to m times that, minus one, shares a factor with r — a run of positions blocked by the wheels of r — the set stays tight. Proof by Goddyn and Wong's one-step replacement: at a time when only the sped-up runner could have been close, either a smaller wheel of r is close instead, or an unchanged runner whose speed is the inverse remainder for r is, and the blocked run keeps that runner unchanged. A blocked run is shorter than the speed blocking it, which keeps the sped-up runner off the fence post at one over the number of runners. As proved, differs from the source: times are fractions ("never strictly lonely" means every fractional time has a runner within one part); only the sufficiency direction. Several runners (Theorem 3.1; one runner is the special case): speed them up one at a time; every sped-up speed is even (its blocked run holds a power of 2) and more than half the field, so the replacement never needs a runner already sped up, and the sped-up speeds never collide. Goddyn and Wong's Bertrand-postulate run bound is not needed. Not proved: the necessity direction, real times.
+The consecutive speeds are tight (Dirichlet's pigeonhole: every fractional time has one of them within one part of the start). Speed up the runner of speed r to m times its speed: if every number from (number of runners − r) up to m times that, minus one, shares a factor with r — a run of positions blocked by the wheels of r — the set stays tight. Proof by Goddyn and Wong's one-step replacement: at a time when only the sped-up runner could have been close, either the speed r / p, for a prime wheel p of r, is close instead, or an unchanged runner whose speed is the inverse remainder for r is, and the blocked run keeps that runner unchanged. A blocked run is shorter than the speed blocking it, which keeps the sped-up runner off the fence post at one over the number of runners. As proved, differs from the source: times are fractions ("never strictly lonely" means every fractional time has a runner within one part); only the sufficiency direction. Several runners (Theorem 3.1; one runner is the special case): speed them up one at a time; every sped-up speed is even (its blocked run holds a power of 2) and more than half the field, so the replacement never needs a runner already sped up, and the sped-up speeds never collide. Goddyn and Wong's Bertrand-postulate run bound is not needed. Not proved: the necessity direction, real times.
 - Sources: [Goddyn and Wong, Tight instances of the lonely runner, Integers 6 (2006) A38](https://www.sfu.ca/~goddyn/Papers/063tight_lonely_runner.tex.txt) (Theorems 2.1 and 3.1, Lemma 3.2); [arXiv 2608.13599](https://arxiv.org/abs/2608.13599) (Theorem 1.1)
 - Lean: `consecutive_covered`, `one_step_replacement`, `blocked_run_short`, `accelerated_large`, `accelerated_even`, `several_acceleration_tight` (with `near`, `never_strictly_lonely`, `blocked_run`, `multi_accelerated`); corollary in the proof file: `single_acceleration_tight`
 - Rests on: `FieldSizeTimes` (related: `JacobsthalTightness`, `BlockingRuns`)
