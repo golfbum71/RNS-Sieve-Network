@@ -34,15 +34,18 @@ conclusions:
     For every $x \ge 0$:
 
     $$\Phi_W(x) = \sum_{d \mid M} \mu(d) \left\lfloor \frac{x}{d} \right\rfloor$$
-  imports: []
-  imports_status: none
+  imports:
+  - BuchstabIdentity.v1.weighted_legendre
+  imports_status: identified
   justifications:
   - id: lean-proof
     kind: lean-noncompliant
     solution: RNSSolutions/Sawtooth.lean
-    declaration: RNS.Sawtooth.legendre_count_holds
-    note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only
-      because no Comparator receipt exists yet.
+    declaration: RNS.Sawtooth.legendre_count_step
+    assembled: RNSSolutions/Assemble.lean (RNS.Sawtooth.legendre_count_holds)
+    note: Lean step checked by `lake build RNSSolutions` (standard axioms only), from its import
+      taken as a named hypothesis. Recorded as noncompliant only because no Comparator receipt
+      exists yet.
   designated: lean-proof
 - id: sawtooth_identity
   declaration: RNS.Sawtooth.sawtooth_identity
@@ -54,15 +57,18 @@ conclusions:
     For $k \ge 0$ and $a \ge 0$ (at $k = 0$ it holds trivially, Lean's division by zero giving 0):
 
     $$k\,\Phi_W\!\left(\left\lfloor \frac{aM}{k} \right\rfloor\right) - a\,\Phi_W(M) = -R_{W,k}(a)$$
-  imports: []
-  imports_status: none
+  imports:
+  - Sawtooth.v1.legendre_count
+  imports_status: identified
   justifications:
   - id: lean-proof
     kind: lean-noncompliant
     solution: RNSSolutions/Sawtooth.lean
-    declaration: RNS.Sawtooth.sawtooth_identity_holds
-    note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only
-      because no Comparator receipt exists yet.
+    declaration: RNS.Sawtooth.sawtooth_identity_step
+    assembled: RNSSolutions/Assemble.lean (RNS.Sawtooth.sawtooth_identity_holds)
+    note: Lean step checked by `lake build RNSSolutions` (standard axioms only), from its import
+      taken as a named hypothesis. Recorded as noncompliant only because no Comparator receipt
+      exists yet.
   designated: lean-proof
 - id: even_split_iff_remainders_cancel
   declaration: RNS.Sawtooth.even_split_iff_remainders_cancel
@@ -73,15 +79,18 @@ conclusions:
     For $k \ge 0$ and $a \ge 0$ (at $k = 0$ it holds trivially, Lean's division by zero giving 0):
 
     $$\begin{aligned} & k\,\Phi_W\!\left(\left\lfloor \frac{aM}{k} \right\rfloor\right) = a\,\Phi_W(M) \\ &\quad \iff R_{W,k}(a) = 0 \end{aligned}$$
-  imports: []
-  imports_status: none
+  imports:
+  - Sawtooth.v1.sawtooth_identity
+  imports_status: identified
   justifications:
   - id: lean-proof
     kind: lean-noncompliant
     solution: RNSSolutions/Sawtooth.lean
-    declaration: RNS.Sawtooth.even_split_iff_remainders_cancel_holds
-    note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only
-      because no Comparator receipt exists yet.
+    declaration: RNS.Sawtooth.even_split_iff_remainders_cancel_step
+    assembled: RNSSolutions/Assemble.lean (RNS.Sawtooth.even_split_iff_remainders_cancel_holds)
+    note: Lean step checked by `lake build RNSSolutions` (standard axioms only), from its import
+      taken as a named hypothesis. Recorded as noncompliant only because no Comparator receipt
+      exists yet.
   designated: lean-proof
 - id: column_legendre_count
   declaration: RNS.Sawtooth.column_legendre_count
@@ -93,15 +102,18 @@ conclusions:
     If $2, 3 \in W$, then for $r = 1$ or $5$ and every $x \ge 0$:
 
     $$\begin{aligned} \Phi^{r}_W(x) = \sum_{d \mid M/6} \mu(d) \cdot \#\{\,& 1 \le m \le \lfloor x/d \rfloor : \\ & dm \equiv r \!\!\pmod 6\,\} \end{aligned}$$
-  imports: []
-  imports_status: none
+  imports:
+  - BuchstabIdentity.v1.weighted_legendre
+  imports_status: identified
   justifications:
   - id: lean-proof
     kind: lean-noncompliant
     solution: RNSSolutions/Sawtooth.lean
-    declaration: RNS.Sawtooth.column_legendre_count_holds
-    note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only
-      because no Comparator receipt exists yet.
+    declaration: RNS.Sawtooth.column_legendre_count_step
+    assembled: RNSSolutions/Assemble.lean (RNS.Sawtooth.column_legendre_count_holds)
+    note: Lean step checked by `lake build RNSSolutions` (standard axioms only), from its import
+      taken as a named hypothesis. Recorded as noncompliant only because no Comparator receipt
+      exists yet.
   designated: lean-proof
 sources:
 - title: J. Germain, The distribution of totatives, Canad. Math. Bull. 48 (2005), 211-220
@@ -114,3 +126,5 @@ sources:
 history:
   - date: "2026-11-05"
     note: "Add Sawtooth, SurvivorSymmetry, ColumnAction, SpreadBounds (interval), TwinShare"
+  - date: "2026-12-29"
+    note: "Outside review: legendre_count and column_legendre_count are now the case of BuchstabIdentity.weighted_legendre with weights 1 (or 1 on one column) and factor 1, instead of a second proof of Legendre's inclusion-exclusion"

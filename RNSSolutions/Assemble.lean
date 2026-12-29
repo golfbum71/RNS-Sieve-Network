@@ -232,6 +232,7 @@ theorem RNS.GapTracks.prime_gap_forbidden_two_from_six_plus_one_holds : RNS.GapT
 #print axioms RNS.GapTracks.prime_gap_forbidden_four_from_six_minus_one_holds
 #print axioms RNS.GapTracks.prime_gap_forbidden_two_from_six_plus_one_holds
 
+
 /-- `BuchstabIdentity` → `UniformSubdivision`: Meissel's identity gives the uniform subdivision. -/
 theorem RNS.UniformSubdivision.uniform_subdivision_holds :
     RNS.UniformSubdivision.uniform_subdivision :=
@@ -253,6 +254,28 @@ theorem RNS.LehmerSplit.lehmer_even_split_column_holds :
 
 #print axioms RNS.LehmerSplit.lehmer_even_split_holds
 #print axioms RNS.LehmerSplit.lehmer_even_split_column_holds
+
+/-- `BuchstabIdentity` → `Sawtooth`: Legendre's count is the weighted identity with weights 1. -/
+theorem RNS.Sawtooth.legendre_count_holds : RNS.Sawtooth.legendre_count :=
+  RNS.Sawtooth.legendre_count_step RNS.BuchstabIdentity.weighted_legendre_holds
+
+/-- `Sawtooth`: the sawtooth identity from Legendre's count. -/
+theorem RNS.Sawtooth.sawtooth_identity_holds : RNS.Sawtooth.sawtooth_identity :=
+  RNS.Sawtooth.sawtooth_identity_step RNS.Sawtooth.legendre_count_holds
+
+/-- `Sawtooth`: the even split read off the remainders. -/
+theorem RNS.Sawtooth.even_split_iff_remainders_cancel_holds :
+    RNS.Sawtooth.even_split_iff_remainders_cancel :=
+  RNS.Sawtooth.even_split_iff_remainders_cancel_step RNS.Sawtooth.sawtooth_identity_holds
+
+/-- `BuchstabIdentity` → `Sawtooth`: the column count, weight 1 on one column. -/
+theorem RNS.Sawtooth.column_legendre_count_holds : RNS.Sawtooth.column_legendre_count :=
+  RNS.Sawtooth.column_legendre_count_step RNS.BuchstabIdentity.weighted_legendre_holds
+
+#print axioms RNS.Sawtooth.legendre_count_holds
+#print axioms RNS.Sawtooth.sawtooth_identity_holds
+#print axioms RNS.Sawtooth.even_split_iff_remainders_cancel_holds
+#print axioms RNS.Sawtooth.column_legendre_count_holds
 
 /-- `Sawtooth` → `SpreadBounds`. -/
 theorem RNS.SpreadBounds.interval_spread_bound_holds : RNS.SpreadBounds.interval_spread_bound :=
@@ -912,11 +935,11 @@ theorem RNS.GoldbachStacks.distance_rule_holds : RNS.GoldbachStacks.distance_rul
 
 /-- `UniformSubdivision`, `BuchstabIdentity` → `LargestGap`: adding one wheel at most doubles the
 largest gap, minus one over the new prime. -/
-theorem RNS.LargestGap.largest_gap_add_wheel_holds : RNS.LargestGap.largest_gap_add_wheel :=
-  RNS.LargestGap.largest_gap_add_wheel_step RNS.UniformSubdivision.frozen_wheels_repeat_holds
+theorem RNS.LargestGap.discrepancy_bound_insert_holds : RNS.LargestGap.discrepancy_bound_insert :=
+  RNS.LargestGap.discrepancy_bound_insert_step RNS.UniformSubdivision.frozen_wheels_repeat_holds
     RNS.BuchstabIdentity.legendre_phi_recurrence_holds
 
-#print axioms RNS.LargestGap.largest_gap_add_wheel_holds
+#print axioms RNS.LargestGap.discrepancy_bound_insert_holds
 
 /-- `SquareRootShield` → `TwinSquareWindow`. -/
 theorem RNS.TwinSquareWindow.open_below_next_square_holds : RNS.TwinSquareWindow.open_below_next_square :=

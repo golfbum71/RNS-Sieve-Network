@@ -56,7 +56,7 @@ conclusions:
   summary: "The product of one minus each share is one minus the sum of each share times the product for the smaller wheels."
   plain: "The product of (1 − each share) equals 1 minus the sum, over each share, of that share times the product of (1 − share) for all the smaller ones."
   math: |
-    For any finite set $E$ of whole numbers and real numbers $x_q$:
+    For any finite set $E$ of ordered labels and values $x_q$ in any commutative ring:
 
     $$\begin{aligned} &\prod_{q \in E} (1 - x_q) \\ &\quad = 1 - \sum_{q \in E} x_q \prod_{\substack{r \in E \\ r < q}} (1 - x_r) \end{aligned}$$
   imports: []
@@ -171,3 +171,5 @@ history:
     note: "BuchstabIdentity: Legendre recurrence, Buchstab identity, product form (draft)"
   - date: "2026-12-27"
     note: "Added weighted Legendre recurrence, weighted Legendre identity, weighted Buchstab identity and the iterated form, after comparing with Tau Ceti's PrimeDetectingSieves roadmap (its sections 0.1-0.2 are in open Tau Ceti pull request #69635)"
+  - date: "2026-12-29"
+    note: "Outside review: the weighted claims are proved first and the counting claims are their case with every weight 1 (one proof of each argument); weighted_legendre_recurrence needs only an additive monoid; the product form is stated for any ordered labels and commutative ring and is Mathlib's Finset.prod_one_sub_ordered; Sawtooth's two Legendre counts now rest on weighted_legendre"

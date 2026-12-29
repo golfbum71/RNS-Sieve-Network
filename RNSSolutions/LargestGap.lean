@@ -11,11 +11,11 @@ import RNSNetwork.Nodes.BuchstabIdentity.Conclusions
 /-!
 # Proofs for LargestGap
 
-Imports claims only, never other nodes' proofs. `largest_gap_add_wheel` is a
-step taking two claims of `UniformSubdivision` as named hypotheses: frozen
-wheels repeat (to get the new share) and one wheel removed (Meissel's
-identity: the new count is the old count less the old count at the point
-divided by the new prime).
+Imports claims only, never other nodes' proofs. `discrepancy_bound_insert` is a
+step taking two claims as named hypotheses: UniformSubdivision's
+`frozen_wheels_repeat` (to get the new share) and BuchstabIdentity's
+`legendre_phi_recurrence` (Meissel's identity: the new count is the old count
+less the old count at the point divided by the new prime).
 
 Upper side, at a whole number `n`: let `b` be the first survivor of the old
 wheels above `n / p`, and `r` how far `n` sits below `p * b`.
@@ -37,6 +37,10 @@ open RNS
 
 /-- The survivors up to `n`, as a rational number. -/
 private def count_upto (W : Finset ℕ) (n : ℕ) : ℚ := ((survivors_upto W n).card : ℚ)
+
+/-- **Routine.** Unfolding `count_upto`. -/
+private theorem count_upto_def (W : Finset ℕ) (n : ℕ) :
+    ((survivors_upto W n).card : ℚ) = count_upto W n := rfl
 
 /-- **Routine.** Survivors up to a smaller point are among the survivors up to a larger one. -/
 private theorem survivors_upto_mono (W : Finset ℕ) {m n : ℕ} (h : m ≤ n) :
@@ -202,6 +206,22 @@ private theorem upper_side (W : Finset ℕ) (p : ℕ) (D : ℚ) (hp : p.Prime)
       ring
     linarith
 
+/-- **Routine.** A bound `D` that holds at 0 and at 1 is at least one half: 1 survives every wheel,
+so the count jumps by 1 between them while the share moves by one share in between, so the
+two sides of the bound together give `1 ≤ 2 D`. -/
+private theorem two_D_ge_one (W : Finset ℕ) (D : ℚ) (hW : ∀ q ∈ W, q.Prime)
+    (hD : ∀ n : ℕ, count_upto W n - (n : ℚ) * share W ≤ D ∧
+      -D ≤ count_upto W n - ((n : ℚ) + 1) * share W) : 1 ≤ 2 * D := by
+  have one_surv : ∀ w ∈ W, ¬ w ∣ 0 + 1 := fun w hw h => (hW w hw).not_dvd_one h
+  have a1 := (hD 1).1
+  have a0 := (hD 0).2
+  have c1 : count_upto W (0 + 1) = count_upto W 0 + 1 := count_upto_succ_of_surv W 0 one_surv
+  rw [count_upto_zero] at c1 a0
+  simp only [zero_add] at c1
+  rw [c1] at a1
+  push_cast at a1 a0
+  linarith
+
 /-- **Step (lower side, `q` at least 1).** Take the last old survivor `a0 + 1` at or below `q`
 and let `r` be how far `n + 1` sits above `p * (a0 + 1)`; Bounds A and B mirror the upper
 side. -/
@@ -222,17 +242,6 @@ private theorem lower_side_pos (W : Finset ℕ) (p : ℕ) (D : ℚ) (hp : p.Prim
   have one_surv : ∀ w ∈ W, ¬ w ∣ 0 + 1 := by
     intro w hw h
     exact (hW w hw).one_lt.ne' (Nat.dvd_one.mp h)
-  -- the bound `D` is at least one half (compare the gaps at 0 and at 1)
-  have hhalf : 1 ≤ 2 * D := by
-    have a1 := (hD 1).1
-    have a0 := (hD 0).2
-    have c1 : count_upto W (0 + 1) = count_upto W 0 + 1 := count_upto_succ_of_surv W 0 one_surv
-    rw [count_upto_zero] at c1 a0
-    simp only [zero_add] at c1
-    rw [c1] at a1
-    push_cast at a1 a0
-    linarith
-  have hpinv : 1 / (p : ℚ) ≤ 1 / 2 := one_div_le_one_div_of_le (by norm_num) hp2
   -- the last old survivor `a` at or below `q`, with no survivor strictly between
   obtain ⟨a, ⟨ha1, ha2⟩, ha_le, hamax⟩ : ∃ a, (1 ≤ a ∧ ∀ w ∈ W, ¬ w ∣ a) ∧ a ≤ q ∧
       ∀ k, a < k → k ≤ q → ¬ (1 ≤ k ∧ ∀ w ∈ W, ¬ w ∣ k) :=
@@ -349,16 +358,8 @@ private theorem lower_side (W : Finset ℕ) (p : ℕ) (D : ℚ) (hp : p.Prime)
   have one_surv : ∀ w ∈ W, ¬ w ∣ 0 + 1 := by
     intro w hw h
     exact (hW w hw).one_lt.ne' (Nat.dvd_one.mp h)
-  -- the bound `D` is at least one half (compare the gaps at 0 and at 1)
-  have hhalf : 1 ≤ 2 * D := by
-    have a1 := (hD 1).1
-    have a0 := (hD 0).2
-    have c1 : count_upto W (0 + 1) = count_upto W 0 + 1 := count_upto_succ_of_surv W 0 one_surv
-    rw [count_upto_zero] at c1 a0
-    simp only [zero_add] at c1
-    rw [c1] at a1
-    push_cast at a1 a0
-    linarith
+  -- the bound `D` is at least one half
+  have hhalf : 1 ≤ 2 * D := two_D_ge_one W D hW hD
   have hpinv : 1 / (p : ℚ) ≤ 1 / 2 := one_div_le_one_div_of_le (by norm_num) hp2
   by_cases hq0 : q = 0
   · -- `n` below `p`: nothing is subtracted, and the old bound at `n` is enough
@@ -375,7 +376,36 @@ private theorem lower_side (W : Finset ℕ) (p : ℕ) (D : ℚ) (hp : p.Prime)
   · exact lower_side_pos W p D hp hW hD hM n q j hqd hdiv hmod (by omega)
 
 
-/-- The claim `largest_gap_add_wheel`: **adding one wheel at most doubles the
+/-- **Step.** The new share is the old share times `(p − 1) / p`: over one new cycle, Meissel's
+identity subtracts one old cycle's count from `p` old cycles' count. -/
+private theorem share_insert (hF : RNS.UniformSubdivision.frozen_wheels_repeat) (W : Finset ℕ)
+    (p : ℕ) (hp : p.Prime) (hpW : p ∉ W)
+    (hM : ∀ n : ℕ, count_upto (insert p W) n = count_upto W n - count_upto W (n / p)) :
+    share (insert p W) = share W * ((p : ℚ) - 1) / p := by
+  have hprod : (insert p W).prod id = p * W.prod id := Finset.prod_insert hpW
+  -- over one new cycle, Meissel's identity subtracts the count over one old cycle
+  have h1 : ((survivors_upto (insert p W) (p * W.prod id)).card : ℚ)
+      = count_upto W (p * W.prod id) - count_upto W (W.prod id) := by
+    have := hM (p * W.prod id)
+    rw [Nat.mul_div_cancel_left _ hp.pos] at this
+    exact this
+  -- the old wheels repeat `p` times over the new cycle
+  have h2 : count_upto W (p * W.prod id) = p * count_upto W (W.prod id) := by
+    have := hF W p 0
+    rw [Nat.add_zero] at this
+    have hz := count_upto_zero W
+    unfold count_upto at hz ⊢
+    rw [this]
+    push_cast
+    rw [hz]
+    ring
+  unfold share
+  rw [hprod, h1, h2]
+  unfold count_upto
+  push_cast
+  field_simp
+
+/-- The claim `discrepancy_bound_insert`: **adding one wheel at most doubles the
 largest gap, minus one over the new prime**, as a step from
 `UniformSubdivision.frozen_wheels_repeat` and
 `BuchstabIdentity.legendre_phi_recurrence` (Meissel's identity).
@@ -383,14 +413,15 @@ largest gap, minus one over the new prime**, as a step from
 Roadmap: Meissel's identity writes the new count through the old one; frozen
 wheels give the new share (the old share times (p − 1)/p); then the upper and
 lower sides above finish the two halves of the bound. -/
-theorem largest_gap_add_wheel_step
+theorem discrepancy_bound_insert_step
     (hF : RNS.UniformSubdivision.frozen_wheels_repeat)
-    (hL : RNS.BuchstabIdentity.legendre_phi_recurrence) : largest_gap_add_wheel := by
+    (hL : RNS.BuchstabIdentity.legendre_phi_recurrence) : discrepancy_bound_insert := by
   intro W p D hp hW hpW hD0
   classical
-  -- the old gap bound, spelled out
+  -- the old bound, in terms of `count_upto`
   have hD : ∀ n : ℕ, count_upto W n - (n : ℚ) * share W ≤ D ∧
-      -D ≤ count_upto W n - ((n : ℚ) + 1) * share W := hD0
+      -D ≤ count_upto W n - ((n : ℚ) + 1) * share W := by
+    simpa only [count_upto_def] using hD0
   have hPpos : 0 < W.prod id := Finset.prod_pos (fun q hq => (hW q hq).pos)
   -- Meissel's identity, as rational numbers
   have hM : ∀ n : ℕ, count_upto (insert p W) n = count_upto W n - count_upto W (n / p) := by
@@ -401,29 +432,7 @@ theorem largest_gap_add_wheel_step
         = (survivors_upto W n).card - (survivors_upto W (n / p)).card by omega,
       Nat.cast_sub (Finset.card_le_card (survivors_upto_mono W (Nat.div_le_self n p)))]
   -- the new share: the old share times (p − 1)/p
-  have hshare : share (insert p W) = share W * ((p : ℚ) - 1) / p := by
-    have hprod : (insert p W).prod id = p * W.prod id := Finset.prod_insert hpW
-    -- over one new cycle, Meissel's identity subtracts the count over one old cycle
-    have h1 : ((survivors_upto (insert p W) (p * W.prod id)).card : ℚ)
-        = count_upto W (p * W.prod id) - count_upto W (W.prod id) := by
-      have := hM (p * W.prod id)
-      rw [Nat.mul_div_cancel_left _ hp.pos] at this
-      exact this
-    -- the old wheels repeat `p` times over the new cycle
-    have h2 : count_upto W (p * W.prod id) = p * count_upto W (W.prod id) := by
-      have := hF W p 0
-      rw [Nat.add_zero] at this
-      have hz := count_upto_zero W
-      unfold count_upto at hz ⊢
-      rw [this]
-      push_cast
-      rw [hz]
-      ring
-    unfold share
-    rw [hprod, h1, h2]
-    unfold count_upto
-    push_cast
-    field_simp
+  have hshare := share_insert hF W p hp hpW hM
   -- above any point there is an old survivor (one more than a multiple of the cycle)
   have hex : ∀ q : ℕ, ∃ b, q + 1 ≤ b ∧ ∀ w ∈ W, ¬ w ∣ b := by
     intro q
@@ -434,11 +443,9 @@ theorem largest_gap_add_wheel_step
     have h1 : w ∣ 1 := (Nat.dvd_add_right hwP).mp hdvd
     exact (hW w hw).one_lt.ne' (Nat.dvd_one.mp h1)
   -- now check the bound at every whole number `n`
-  unfold gap_bound
+  unfold discrepancy_bound
   intro n
-  show count_upto (insert p W) n - (n : ℚ) * share (insert p W) ≤ 2 * D - 1 / (p : ℚ) ∧
-    -(2 * D - 1 / (p : ℚ)) ≤ count_upto (insert p W) n - ((n : ℚ) + 1) * share (insert p W)
-  rw [hM n, hshare]
+  rw [count_upto_def, hM n, hshare]
   -- write `n = p * q + j` with `j < p`
   exact ⟨upper_side W p D hp hD hM hex n (n / p) (n % p) rfl (Nat.div_add_mod n p)
       (Nat.mod_lt n hp.pos),
@@ -447,4 +454,4 @@ theorem largest_gap_add_wheel_step
 
 end RNS.LargestGap
 
-#print axioms RNS.LargestGap.largest_gap_add_wheel_step
+#print axioms RNS.LargestGap.discrepancy_bound_insert_step

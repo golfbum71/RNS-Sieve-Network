@@ -32,19 +32,13 @@ theorem progression_holds_survivor_holds : progression_holds_survivor := by
   intro W hW L hL a d hd
   -- The cycle (product of the wheels) is not zero.
   have hP0 : (∏ q ∈ W, q) ≠ 0 := Finset.prod_ne_zero_iff.mpr fun q hq => (hW q hq).ne_zero
-  haveI : NeZero (∏ q ∈ W, q) := ⟨hP0⟩
   -- The spacing shares no factor with the cycle, since no wheel divides it.
   have hc : Nat.Coprime d (∏ q ∈ W, q) := by
     rw [Nat.coprime_prod_right_iff]
     intro q hq
     exact Nat.coprime_comm.mp ((Nat.Prime.coprime_iff_not_dvd (hW q hq)).mpr (hd q hq))
-  -- So the spacing has an inverse on the cycle; let `u` be that inverse as a whole number.
-  obtain ⟨u, hu⟩ : ∃ u : ℕ, u = (((ZMod.unitOfCoprime d hc)⁻¹ : (ZMod (∏ q ∈ W, q))ˣ) :
-      ZMod (∏ q ∈ W, q)).val := ⟨_, rfl⟩
-  -- That is, d × u leaves remainder 1 on the cycle.
-  have hdu : (d * u) % (∏ q ∈ W, q) = 1 % (∏ q ∈ W, q) := by
-    rw [← ZMod.natCast_eq_natCast_iff', Nat.cast_mul, hu, ZMod.natCast_zmod_val, Nat.cast_one,
-      ← ZMod.coe_unitOfCoprime d hc, ← Units.val_mul, mul_inv_cancel, Units.val_one]
+  -- So the spacing has an inverse on the cycle: some u with d × u leaving remainder 1 (Mathlib).
+  obtain ⟨u, -, hdu⟩ := Nat.exists_mul_mod_eq_of_coprime 1 hc hP0
   -- Apply the hypothesis to the consecutive run starting at u × a: some term u × a + i is a
   -- survivor.
   obtain ⟨i, hi, hsurv⟩ := hL (u * a)
