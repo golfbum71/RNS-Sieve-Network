@@ -15,7 +15,8 @@ each wheel, add back the multiples of each pair, and so on. Brun's pure sieve
 stops this early. Stopping after the sets of at most an even number of wheels
 gives at least the true survivor count; stopping after an odd number gives at
 most the true count (the Bonferroni inequalities). Going all the way gives the
-count exactly (Legendre's identity).
+count exactly (Legendre's identity); that last fact is stated once, as
+`Sawtooth.legendre_count`, and proved here a second way.
 
 Brun's pure sieve is where modern sieve theory starts, and the even/odd
 alternation is the basic upper- and lower-bound pair behind the fundamental
@@ -48,14 +49,6 @@ survivors.
 def bonferroni_odd : Prop :=
   ∀ (W : Finset Nat) (N t : Nat), (∀ q ∈ W, q.Prime) → Odd t →
     truncated_count W N t ≤ ((survivors_upto W N).card : ℤ)
-
-/-- In plain words: If you keep every set of wheels, inclusion-exclusion gives the number of
-survivors exactly (Legendre).
-
-**Going all the way is exact** (Legendre's identity). -/
-def legendre_exact : Prop :=
-  ∀ (W : Finset Nat) (N t : Nat), (∀ q ∈ W, q.Prime) → W.card ≤ t →
-    ((survivors_upto W N).card : ℤ) = truncated_count W N t
 
 /-! ## The same for any function of the position
 

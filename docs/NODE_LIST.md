@@ -706,7 +706,7 @@ hit set by size, and Mathlib's partial alternating binomial sum
 (`Int.alternating_sum_range_choose_eq_choose`) does the rest. Brun's pure
 sieve, the starting point of his sieve and of the fundamental lemma.
 - Prior work: Brun (1915, 1919); Bonferroni inequalities; Legendre.
-- Lean: `bonferroni_even`, `bonferroni_odd`, `legendre_exact`, `bonferroni_even_fn`,
+- Lean: `bonferroni_even`, `bonferroni_odd`, `bonferroni_even_fn`,
   `bonferroni_odd_fn`, `twin_bonferroni_upper`
 - Rests on: Vocabulary only
 - Status: Clean. Proved; `#print axioms` shows only the standard three (GitHub
