@@ -15,8 +15,8 @@ node:
     (Dirichlet''s pigeonhole). Speed up the runner of speed r to m times its speed. If every number from
     the number of runners minus r up to m times that, minus one, shares a factor with r (a run of positions
     blocked by the wheels of r), the new set is still tight (a corollary of the case of several runners, single_acceleration_tight in the proof file). The proof replaces one runner at a time (Goddyn
-    and Wong''s Lemma 3.2): at a time when only the sped-up runner could have been close, either a smaller
-    wheel of r takes its place, or an unchanged runner whose speed is the inverse remainder for r does,
+    and Wong''s Lemma 3.2): at a time when only the sped-up runner could have been close, either the speed
+    r / p, for a prime wheel p of r, takes its place, or an unchanged runner whose speed is the inverse remainder for r does,
     and the blocked run is exactly what keeps that runner unchanged. A blocked run is shorter than the
     speed that blocks it, which keeps the sped-up runner off the fence post at the time one over the number
     of runners. This is the wheel-native part of the link between tight lonely runners and Jacobsthal''s
