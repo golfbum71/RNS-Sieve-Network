@@ -52,7 +52,7 @@ Twin prime pairs up to N number at most a constant times N times (log log N over
 
 **What it adds:** BrunAnalytic proves N over log N to the 3/2; this reaches Brun's own bound, within log log N squared of the conjectured count.
 
-**Key step:** sharp_core: with l the logarithm of N and lam the logarithm of l, take the wheels below about e to the l/(16 lam) and stop after about 8 lam wheels; then the product term is at most 512 (lam/l) squared and the truncation error, the sieve's error term and the small positions are each at most N over l squared.
+**Key step:** twin_prime_count_le_515_mul_sq_div_sq: with l the logarithm of N and lam the logarithm of l, take the wheels below about e to the l/(16 lam) and stop after about 8 lam wheels; then the product term is at most 512 (lam/l) squared and the truncation error, the sieve's error term and the small positions are each at most N over l squared.
 
 ## Published sources
 
@@ -76,6 +76,7 @@ How this node was found and built, including changes of approach that the final 
 - 2026-12-26: BrunSharp: draft. As proved, differs from the plan: rests on BrunAnalytic's twin product bound and MertensSecond instead of ShareAsymptotics; the stopping point is about 8 log log N rather than 4 log(1/V(z)), which is the same size.
 - 2026-12-26: BrunSharp built clean on the first GitHub build (standard axioms); constant 515.
 - 2026-12-29: Pre-review pass: the wrapper cube_div_six_le_exp removed; Mathlib's Real.pow_div_factorial_le_exp used at its one use
+- 2026-12-29: Outside review: the main proof split into parts (product, twin roots, small positions), the truncation step and the adding up shared with BrunAnalytic through BrunSieveFacts; the heartbeat override removed; sharp_core renamed twin_prime_count_le_515_mul_sq_div_sq
 
 ## Files
 
