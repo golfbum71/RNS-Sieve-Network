@@ -102,7 +102,6 @@ private theorem piece_end_pred (W : Finset Nat) (p K : Nat) (hp : p.Prime) :
     (K * W.prod id / (p - 1)) (K * W.prod id % (p - 1)) (Nat.div_add_mod _ _) (Nat.mod_lt _ hd)
   rw [hp1, mul_one] at hE hEp
   exact ⟨by rw [← hE, Nat.mul_assoc], hEp⟩
-  exact ⟨hE, hEp⟩
 
 /-- **Uniform subdivision**, as a step from BuchstabIdentity's `legendre_phi_recurrence`
 (Meissel's identity). -/
