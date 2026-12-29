@@ -220,10 +220,8 @@ theorem survivor_gaps_even_holds : survivor_gaps_even := by
   unfold survivor_gap at hgap
   obtain ⟨x, hx, hxg, -⟩ := hgap
   -- 2 divides the cycle (2 is one of the wheels).
-  have h2 : 2 ∣ primorial_modulus limit := by
-    unfold primorial_modulus
-    exact Finset.dvd_prod_of_mem id
-      (WheelFacts.mem_active_primes.mpr ⟨by omega, Nat.prime_two⟩)
+  have h2 : 2 ∣ primorial_modulus limit :=
+    WheelFacts.dvd_primorial_modulus (WheelFacts.mem_active_primes.mpr ⟨by omega, Nat.prime_two⟩)
   -- So every survivor is odd (otherwise 2 would divide its common factor with the cycle).
   have hodd : ∀ y : Nat, Nat.gcd y (primorial_modulus limit) = 1 → ¬ 2 ∣ y := by
     intro y hy h2y

@@ -32,7 +32,7 @@ private theorem exists_survivor_ge (limit n : Nat) :
     ∃ m, n ≤ m ∧ ∀ q ∈ active_primes limit, ¬ q ∣ m := by
   have hP := WheelFacts.primorial_modulus_pos limit
   refine ⟨1 + primorial_modulus limit * n, ?_, by
-    rw [Nat.mul_comm]
+    rw [Nat.mul_comm, WheelFacts.primorial_modulus_eq]
     exact (RNS.SurvivorFacts.survives_add_mul_prod _ 1 _).mpr (one_survives limit)⟩
   have : n ≤ primorial_modulus limit * n := Nat.le_mul_of_pos_left _ hP
   omega
@@ -115,7 +115,7 @@ theorem blocked_run_is_shift_step (hC : crt_map_bijective) : blocked_run_is_shif
   rw [← ZMod.natCast_eq_zero_iff]
   -- the cycle is 0 on q,
   have hPq : ((primorial_modulus limit : Nat) : ZMod (q : Nat)) = 0 :=
-    (ZMod.natCast_eq_zero_iff _ _).mpr (Finset.dvd_prod_of_mem id q.2)
+    (ZMod.natCast_eq_zero_iff _ _).mpr (WheelFacts.dvd_primorial_modulus q.2)
   -- and (s + i) + x + cycle sits at b(q) − b(q) + 0 = 0 on q.
   have e : s + x.val + primorial_modulus limit + i = (s + i) + x.val + primorial_modulus limit := by
     omega

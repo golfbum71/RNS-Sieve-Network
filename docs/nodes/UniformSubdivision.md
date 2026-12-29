@@ -260,7 +260,7 @@ def column_one_wheel_removed : Prop :=
 
 With one wheel rotating and the rest frozen, the full cycle splits into as many equal intervals as the rotating wheel's size minus one, each holding one frozen cycle's worth of survivors. By column, a rotating wheel on the 6n+1 side keeps every column's share exact; one on the 6n-1 side swaps columns, so the count up to the end of each interval is off by the two columns' difference in the overhang.
 
-**Key step:** floor_facts: with the new wheel p = (p − 1) + 1, the end of the K-th piece is exactly K old cycles plus an overhang whose survivors, after removing p's multiples (Meissel), come out to exactly 0 extra, so each piece holds one old cycle's survivors.
+**Key step:** SurvivorFacts.piece_count, taken with p − 1 pieces (p = (p − 1) × 1 + 1): the end of the K-th piece is exactly K old cycles plus an overhang, and after removing p's multiples (Meissel) the overhang's survivors cancel, so each piece holds one old cycle's survivors.
 
 ## Published sources
 
