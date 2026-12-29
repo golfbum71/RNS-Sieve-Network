@@ -24,7 +24,9 @@ factor, one of these kinds always gives a lonely time; `prime_field_prime_times`
 number of runners is prime. Both are stated for speeds with no common factor and were checked by
 computer on many such sets (see `formalization.yaml`), which is evidence, not
 proof; here they are stated, never claimed. Proved: when a team is together
-(`team_together_iff_reference`, `team_together_iff`), that sets with no common
+(`team_together_iff_reference`; with PileUpLock's pack rule this becomes a test
+with one greatest common factor, the corollary `team_together_iff_dvd_gcd_mul` in
+the proof file), that sets with no common
 factor are enough (`common_factor_reduction`), and that each open statement
 gives the lonely-runner statement it is meant to (`three_kinds_cover_step`,
 `prime_times_step`).
@@ -44,7 +46,7 @@ def team_together (T : Finset ℤ) (m : ℕ) (k : ℤ) : Prop :=
 /-- **A lonely time of one of the three kinds** for the speeds `S`: lonely, and
 either a team of at least two runners from `S` is together, or the denominator
 is prime, or the denominator is the number of runners. -/
-def kind_time (S : Finset ℤ) (m : ℕ) (k : ℤ) : Prop :=
+def lonely_kind_time (S : Finset ℤ) (m : ℕ) (k : ℤ) : Prop :=
   lonely_at S m k ∧
     ((∃ T ⊆ S, 2 ≤ T.card ∧ team_together T m k) ∨ m.Prime ∨ m = S.card + 1)
 
@@ -57,7 +59,7 @@ most `c` distinct nonzero speeds with no common factor has a lonely time of one
 of the three kinds. Open; checked by computer on many sets, never claimed. -/
 def three_kinds_cover (c : ℕ) : Prop :=
   ∀ S : Finset ℤ, 0 ∉ S → S.card ≤ c → no_common_factor S →
-    ∃ m : ℕ, ∃ k : ℤ, kind_time S m k
+    ∃ m : ℕ, ∃ k : ℤ, lonely_kind_time S m k
 
 /-- **Prime fields use prime times**: when the number of runners is prime, every
 set of at most `c` distinct nonzero speeds with no common factor has a lonely
@@ -77,18 +79,6 @@ team is together at `k / m` exactly when every member's speed difference from
 def team_together_iff_reference : Prop :=
   ∀ (T : Finset ℤ) (a : ℤ) (m : ℕ) (k : ℤ), a ∈ T →
     (team_together T m k ↔ ∀ b ∈ T, (m : ℤ) ∣ (b - a) * k)
-
-/-- In plain words: Every member of a team is at the same place as one chosen runner exactly when
-the denominator divides the numerator times the greatest common factor of the members' speed
-differences from that runner, so whether a team frees the target is a finite check over that
-many numerators.
-
-**The team rule.** Measured from a speed `a`, all members of `T` are at the same
-place as `a` at `k / m` exactly when `m` divides the greatest common factor of
-their differences from `a`, times `k`. -/
-def team_together_iff : Prop :=
-  ∀ (T : Finset ℤ) (a : ℤ) (m : ℕ) (k : ℤ),
-    (∀ b ∈ T, (m : ℤ) ∣ (b - a) * k) ↔ (m : ℤ) ∣ T.gcd (fun b => b - a) * k
 
 /-- In plain words: If every set of speeds with no common factor, up to a given size, has a lonely
 moment, then every set of speeds up to that size has one: divide out the common factor, find the

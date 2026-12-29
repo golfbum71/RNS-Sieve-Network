@@ -20,7 +20,7 @@ node:
     it stands at least a third of a lap from the pack, enough for any field of three or more runners.
     When the lap time does divide the cycle (the target is locked), no moment with the whole pack at the
     start separates it. The same holds with the pack together at any shared point, using the greatest
-    common factor of the pack''s speed differences. Original to this project (Geo''s pile-up idea, 2026).
+    common factor of the pack''s speed differences (a corollary in the proof file, shared_point_pile_up). Original to this project (Geo''s pile-up idea, 2026).
     Settled limit, recorded so it is not re-argued: locked targets are the usual case (about 70 percent
     of small sets with three runners, about 99 percent with six, and every runner of the consecutive-speed
     sets from four runners on), so this node frees only some runners and is not a route to the whole conjecture
@@ -63,9 +63,9 @@ conclusions:
     the start whenever the whole pack is.
   plain: "If a target runner's speed is a multiple of the pack's greatest common factor of speeds, the target is at the start whenever the whole pack is."
   math: |
-    If $m \ge 1$, $m \mid s_i k$ for all $i \in P$, and $g \mid u$:
+    If $m \mid s_i k$ for all $i \in P$, and $g \mid u$:
 
-    $$uk \equiv 0 \pmod m$$
+    $$m \mid uk$$
   imports: []
   imports_status: none
   justifications:
@@ -95,28 +95,6 @@ conclusions:
     note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-23).
       Recorded as noncompliant only because no Comparator receipt exists yet.
   designated: lean-proof
-- id: shared_point_pile_up
-  declaration: RNS.PileUpLock.shared_point_pile_up
-  summary: 'The same with the pack together at any shared point: speeds measured relative to one speed,
-    the target is freed exactly when its relative speed is not a multiple of the greatest common factor
-    of the pack''s relative speeds.'
-  plain: "The same holds with the pack together at any shared point instead of the start: measure all speeds relative to one speed, and the target is freed exactly when its relative speed is not a multiple of the pack's relative greatest common factor."
-  math: |
-    Let $a$ be an integer, and $g_a$ the greatest common divisor of the differences $s_i - a$. Then
-
-    $$\begin{aligned} & \text{some } k/m \text{ has } \ m \mid (s_i - a)k \ \text{ for all } i \in P \\ & \text{and } \left\| \frac{(u-a)k}{m} \right\| \ge \frac13 \\ &\quad \iff g_a \nmid u - a \end{aligned}$$
-  imports:
-  - PileUpLock.v1.pile_up_frees_iff
-  imports_status: identified
-  justifications:
-  - id: lean-proof
-    kind: lean-noncompliant
-    solution: RNSSolutions/PileUpLock.lean
-    declaration: RNS.PileUpLock.shared_point_pile_up_step
-    note: Lean step checked by `lake build RNSSolutions` (standard axioms only, 2026-11-23), from its
-      imports taken as named hypotheses. Recorded as noncompliant only because no Comparator receipt exists
-      yet.
-  designated: lean-proof
 sources:
 - title: Google DeepMind formal-conjectures, LonelyRunnerConjecture (Lean statement of the conjecture)
   url: https://google-deepmind.github.io/formal-conjectures/doc/FormalConjectures/Wikipedia/LonelyRunnerConjecture.html
@@ -145,3 +123,7 @@ history:
     note: "PileUpLock, TeamShift: absolute-value cast and explicit inequality steps, fixes from the first build"
   - date: "2026-11-23"
     note: "PileUpLock, SmallDivisorPulse, TeamShift: built clean (standard axioms); metadata, node list and graph"
+  - date: "2026-12-28"
+    note: "locked_never_separated no longer asks for a positive denominator, and concludes that the denominator divides the target's speed times the numerator (outside review)"
+  - date: "2026-12-28"
+    note: "shared_point_pile_up downgraded from a claim to a corollary in the proof file: it is pile_up_frees_iff with the speeds measured from another speed, and covers no case the claim does not (Geo's rule: a statement stays a claim when it closes an edge case, and is downgraded when another covers it)"

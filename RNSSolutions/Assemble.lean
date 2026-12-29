@@ -88,7 +88,6 @@ import RNSSolutions.SmoothNumbers
 import RNSSolutions.ErdosRankin
 import RNSSolutions.ErdosRankinBound
 import RNSSolutions.ThreeKindTimes
-import RNSSolutions.PileUpLock
 import RNSSolutions.ModulusLift
 
 /-!
@@ -753,6 +752,17 @@ theorem RNS.HasseCurve.hasse_bound_holds : RNS.HasseCurve.hasse_bound :=
 #print axioms RNS.HasseCurve.jacobsthal_second_moment_holds
 #print axioms RNS.HasseCurve.hasse_bound_holds
 
+/-- `ModulusLift` → `TeamShift`: the team stays in place because stretching the lap moves nobody. -/
+theorem RNS.TeamShift.team_shift_holds : RNS.TeamShift.team_shift :=
+  RNS.TeamShift.team_shift_holds_from RNS.ModulusLift.far_scale_holds
+
+/-- Rosenfeld's reduction, with `team_shift` plugged in. -/
+theorem RNS.TeamShift.team_shift_step_holds : RNS.TeamShift.team_shift_step :=
+  RNS.TeamShift.team_shift_step_holds_from RNS.TeamShift.team_shift_holds
+
+#print axioms RNS.TeamShift.team_shift_holds
+#print axioms RNS.TeamShift.team_shift_step_holds
+
 /-- `TeamShift` → `ResidueReduction`: a passing residue check forces the wheel into every
 counterexample. Conditional only through the hypotheses inside the claim (the conjecture for
 one runner fewer, and the residue check itself). -/
@@ -953,13 +963,6 @@ theorem RNS.ErdosRankinBound.erdos_rankin_bound_of_outside
     (RNS.MertensSecond.prime_reciprocal_upper_step hms)
 
 #print axioms RNS.ErdosRankinBound.erdos_rankin_bound_of_outside
-
-/-- `PileUpLock` → `ThreeKindTimes`: the team rule is the pack rule with speeds measured from one
-member. -/
-theorem RNS.ThreeKindTimes.team_together_iff_holds : RNS.ThreeKindTimes.team_together_iff :=
-  RNS.ThreeKindTimes.team_together_iff_step RNS.PileUpLock.pack_together_iff_holds
-
-#print axioms RNS.ThreeKindTimes.team_together_iff_holds
 
 /-- `ModulusLift` → `ThreeKindTimes`: dividing out a common factor, the lonely moment carried back
 by stretching the lap. -/

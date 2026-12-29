@@ -10,13 +10,12 @@ import Mathlib.Data.Nat.Prime.Int
 /-!
 # Proofs for FieldSizeTimes
 
-Built clean by `lake build RNSSolutions` on 2026-11-23; `#print axioms` shows only
-`propext`, `Classical.choice`, `Quot.sound`.
-
 With `N` parts and the bound one part, being far means the remainder is from 1
-to `N - 1`, i.e. not 0. For consecutive speeds and a prime number of runners, a
-prime dividing a product divides a factor, and no speed from 1 to one less than
-the prime is a multiple of it.
+to `N - 1`, i.e. not 0. For the consecutive speeds: if the numerator shares a
+factor with the number of runners, the speed (number of runners) / (that factor)
+is at the start; if it shares none, a runner could only be at the start if its
+speed were a multiple of the number of runners, and every speed is smaller. A
+prime shares a factor with a number exactly when it divides it.
 -/
 
 namespace RNS.FieldSizeTimes
@@ -65,54 +64,74 @@ theorem field_size_lonely_iff_step (h : field_size_far_iff) : field_size_lonely_
 theorem field_size_lonely_iff_holds : field_size_lonely_iff :=
   field_size_lonely_iff_step field_size_far_iff_holds
 
-/-- The claim `consecutive_prime_field`, from `field_size_lonely_iff`. -/
-theorem consecutive_prime_field_step (h : field_size_lonely_iff) : consecutive_prime_field := by
-  -- Take k with k + 1 prime, and a numerator s.
-  intro k hk s
+/-- The claim `consecutive_field`, from `field_size_lonely_iff`. -/
+theorem consecutive_field_step (h : field_size_lonely_iff) : consecutive_field := by
+  intro k s
   -- There are k speeds, 1 to k.
   have hcard : (Finset.Icc (1 : ℤ) k).card = k := by
     rw [Int.card_Icc]
     simp
-  -- k is at least 1.
-  have hk1 : 1 ≤ k := by
-    have := hk.two_le
-    omega
-  -- k + 1 is prime as a whole number with signs too.
-  have hp : Prime ((k + 1 : ℕ) : ℤ) := Nat.prime_iff_prime_int.mp hk
   -- Lonely means: no speed v from 1 to k has v × s a multiple of k + 1.
   have key := h (Finset.Icc (1 : ℤ) k) s
   rw [hcard] at key
   rw [key]
-  -- Two directions.
   constructor
-  -- If lonely and k + 1 divided s, then speed 1 times s would be a multiple. Contradiction.
-  · intro hall hs
-    have h1 : (1 : ℤ) ∈ Finset.Icc (1 : ℤ) k := by
-      rw [Finset.mem_Icc]
-      constructor
-      · exact le_refl _
-      · exact_mod_cast hk1
-    apply hall 1 h1
-    rw [one_mul]
-    exact hs
-  -- If k + 1 does not divide s, and divided v × s for some speed v,
-  · intro hs v hv hdiv
-    rw [Finset.mem_Icc] at hv
-    -- then (being prime) it divides v or s;
-    rcases hp.dvd_or_dvd hdiv with h1 | h1
-    -- it cannot divide v (v is between 1 and k),
-    · have hle := Int.le_of_dvd (by omega) h1
-      push_cast at hle
+  -- Suppose the numerator shares a factor d other than 1 with k + 1.
+  · intro hall
+    by_contra hd
+    obtain ⟨d, hdef⟩ : ∃ d : ℕ, d = Int.gcd s ((k + 1 : ℕ) : ℤ) := ⟨_, rfl⟩
+    have hds : (d : ℤ) ∣ s := by
+      rw [hdef]
+      exact Int.gcd_dvd_left s _
+    have hdN : (d : ℤ) ∣ ((k + 1 : ℕ) : ℤ) := by
+      rw [hdef]
+      exact Int.gcd_dvd_right s _
+    rw [← hdef] at hd
+    obtain ⟨t, ht⟩ := hds
+    obtain ⟨e, he⟩ := hdN
+    -- d is not 0, since it divides k + 1; so it is at least 2,
+    have hd0 : d ≠ 0 := by
+      intro h0
+      rw [h0, Nat.cast_zero, zero_mul] at he
       omega
-    -- and it does not divide s.
-    · exact hs h1
+    have hd2 : (2 : ℤ) ≤ d := by omega
+    -- and the speed e = (k + 1)/d is between 1 and k.
+    have he0 : 0 < e := by
+      by_contra hle
+      have h1 : (d : ℤ) * e ≤ 0 :=
+        mul_nonpos_of_nonneg_of_nonpos (by omega) (not_lt.mp hle)
+      rw [← he] at h1
+      omega
+    have hek : 2 * e ≤ (d : ℤ) * e := mul_le_mul_of_nonneg_right hd2 he0.le
+    rw [← he] at hek
+    -- That runner is at the start: e × s = (k + 1) × t. Contradiction.
+    refine hall e (Finset.mem_Icc.mpr ⟨by omega, by omega⟩) ⟨t, ?_⟩
+    rw [he, ht]
+    ring
+  -- If they share no factor and k + 1 divided v × s for a speed v, it would divide v;
+  · intro hgcd v hv hdiv
+    have hco : IsCoprime ((k + 1 : ℕ) : ℤ) s := (Int.isCoprime_iff_gcd_eq_one.mpr hgcd).symm
+    have h1 : ((k + 1 : ℕ) : ℤ) ∣ v := hco.dvd_of_dvd_mul_right hdiv
+    -- but v is between 1 and k.
+    rw [Finset.mem_Icc] at hv
+    have hle := Int.le_of_dvd (by omega) h1
+    omega
 
-/-- The claim `consecutive_prime_field`, proved outright by plugging in the claim above. -/
-theorem consecutive_prime_field_holds : consecutive_prime_field :=
-  consecutive_prime_field_step field_size_lonely_iff_holds
+/-- The claim `consecutive_field`, proved outright by plugging in the claim above. -/
+theorem consecutive_field_holds : consecutive_field :=
+  consecutive_field_step field_size_lonely_iff_holds
+
+/-- **Corollary: a prime number of runners.** If `k + 1` is prime, the speeds `1, …, k` are lonely at
+the time `s / (k + 1)` exactly when `s` is not a multiple of `k + 1`. This is `consecutive_field`: a
+prime shares no factor with a number exactly when it does not divide it. -/
+theorem consecutive_prime_field {k : ℕ} (hk : (k + 1).Prime) (s : ℤ) :
+    lonely_at (Finset.Icc (1 : ℤ) k) (k + 1) s ↔ ¬ ((k + 1 : ℕ) : ℤ) ∣ s := by
+  rw [consecutive_field_holds k s, ← Int.isCoprime_iff_gcd_eq_one, isCoprime_comm]
+  exact (Nat.prime_iff_prime_int.mp hk).coprime_iff_not_dvd
 
 end RNS.FieldSizeTimes
 
 #print axioms RNS.FieldSizeTimes.field_size_far_iff_holds
 #print axioms RNS.FieldSizeTimes.field_size_lonely_iff_holds
-#print axioms RNS.FieldSizeTimes.consecutive_prime_field_holds
+#print axioms RNS.FieldSizeTimes.consecutive_field_holds
+#print axioms RNS.FieldSizeTimes.consecutive_prime_field

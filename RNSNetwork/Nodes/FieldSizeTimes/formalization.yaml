@@ -14,10 +14,11 @@ node:
     and one part is exactly the loneliness distance. So at such a time a runner is far enough exactly
     when it is not at the start (field_size_far_iff), and the runner standing still is lonely exactly
     when no speed times the numerator is a multiple of the number of runners (field_size_lonely_iff).
-    When the number of runners is prime, the consecutive speeds 1 up to one less than it are lonely at
-    such a time exactly when the numerator is not a multiple of the number of runners (consecutive_prime_field):
-    the tight cases, one runner per fence post. The prime case of the easy half of Sungkawichai and Trakulthongchai''s Remark
-    3.2 (their remark needs no prime; the prime condition comes from their Proposition 4.1). Not proved here: that these are the
+    The consecutive speeds 1 up to one less than the number of runners are lonely at such a time exactly
+    when the numerator shares no factor with the number of runners (consecutive_field): the tight cases,
+    one runner per fence post. When the number of runners is prime, that says the numerator is not a
+    multiple of it (a corollary in the proof file, consecutive_prime_field). The easy half of Sungkawichai and Trakulthongchai''s Remark
+    3.2. Not proved here: that these are the
     only lonely times of the consecutive speeds, and their polynomial method over the remainders for a
     prime (Proposition 4.1).'
   key_step: "field_size_far_iff_holds: with N parts, \"far\" means at least one part away on both sides, and any point other than the start is at least one whole part away from it."
@@ -66,15 +67,15 @@ conclusions:
       imports taken as named hypotheses. Recorded as noncompliant only because no Comparator receipt exists
       yet.
   designated: lean-proof
-- id: consecutive_prime_field
-  declaration: RNS.FieldSizeTimes.consecutive_prime_field
-  summary: If the number of runners is prime, the consecutive speeds are lonely at a numerator over the
-    number of runners exactly when the numerator is not a multiple of it.
-  plain: "When the number of runners is prime and the speeds are 1, 2, ..., k, the runner standing still is lonely at a numerator over that prime exactly when the numerator is not a multiple of the prime."
+- id: consecutive_field
+  declaration: RNS.FieldSizeTimes.consecutive_field
+  summary: The consecutive speeds 1 to k are lonely at a numerator over the number of runners exactly when
+    the numerator shares no factor with the number of runners.
+  plain: "When the speeds are 1, 2, ..., k, the runner standing still is lonely at a numerator over the number of runners, k + 1, exactly when the numerator shares no factor with it."
   math: |
-    Let $k+1$ be prime. For every integer $s$:
+    For every whole number $k \ge 0$ and every integer $s$:
 
-    $$\begin{aligned} & \frac{s}{k+1} \text{ is a lonely time for } \{1, 2, \dots, k\} \\ &\quad \iff k + 1 \nmid s \end{aligned}$$
+    $$\begin{aligned} & \frac{s}{k+1} \text{ is a lonely time for } \{1, 2, \dots, k\} \\ &\quad \iff \gcd(s, k+1) = 1 \end{aligned}$$
   imports:
   - FieldSizeTimes.v1.field_size_lonely_iff
   imports_status: identified
@@ -82,15 +83,15 @@ conclusions:
   - id: lean-proof
     kind: lean-noncompliant
     solution: RNSSolutions/FieldSizeTimes.lean
-    declaration: RNS.FieldSizeTimes.consecutive_prime_field_step
-    note: Lean step checked by `lake build RNSSolutions` (standard axioms only, 2026-11-23), from its
+    declaration: RNS.FieldSizeTimes.consecutive_field_step
+    note: Lean step checked by `lake build RNSSolutions` (standard axioms only, 2026-12-29), from its
       imports taken as named hypotheses. Recorded as noncompliant only because no Comparator receipt exists
       yet.
   designated: lean-proof
 sources:
 - title: T. Sungkawichai and T. Trakulthongchai, Eleven, twelve, and thirteen lonely runners, arXiv 2604.23906
   url: https://arxiv.org/abs/2604.23906
-  relationship: Remark 3.2 (the prime case of its easy half proved here; the remark itself needs no prime); Proposition 4.1 not proved
+  relationship: Remark 3.2 (its easy half proved here); Proposition 4.1 not proved
 - title: L. Goddyn and E. B. Wong, Tight instances of the lonely runner, Integers 6 (2006) A38
   url: https://www.sfu.ca/~goddyn/Papers/063tight_lonely_runner.tex.txt
   relationship: the consecutive speeds are the basic tight instance
@@ -107,3 +108,5 @@ history:
     note: "ModulusLift, FieldSizeTimes: statements and proofs (draft); LonelyConnections, JacobsthalTightness planned (cited) with links to the Jacobsthal nodes"
   - date: "2026-11-23"
     note: "ModulusLift, FieldSizeTimes: built clean (standard axioms); node list and graph with LonelyConnections, JacobsthalTightness"
+  - date: "2026-12-28"
+    note: "consecutive_field added: the statement for any number of runners, not only a prime one (outside review); the prime case, consecutive_prime_field, is covered by it and is downgraded from a claim to a corollary in the proof file"
