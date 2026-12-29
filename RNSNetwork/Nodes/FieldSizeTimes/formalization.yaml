@@ -1,0 +1,109 @@
+# Node metadata, following the shape of IEANTN's formalization.yaml.
+# Lonely Runner family, added 2026-11-23. See docs/NODE_LIST.md.
+
+node:
+  id: FieldSizeTimes.v1
+  family: FieldSizeTimes
+  version: v1
+  order: 124
+  kind: paper
+  status: active
+  group: lonely
+  title: times with the number of runners as denominator
+  description: 'With the number of runners as the denominator, the track is cut into that many equal parts,
+    and one part is exactly the loneliness distance. So at such a time a runner is far enough exactly
+    when it is not at the start (field_size_far_iff), and the runner standing still is lonely exactly
+    when no speed times the numerator is a multiple of the number of runners (field_size_lonely_iff).
+    When the number of runners is prime, the consecutive speeds 1 up to one less than it are lonely at
+    such a time exactly when the numerator is not a multiple of the number of runners (consecutive_prime_field):
+    the tight cases, one runner per fence post. The prime case of the easy half of Sungkawichai and Trakulthongchai''s Remark
+    3.2 (their remark needs no prime; the prime condition comes from their Proposition 4.1). Not proved here: that these are the
+    only lonely times of the consecutive speeds, and their polynomial method over the remainders for a
+    prime (Proposition 4.1).'
+  key_step: "field_size_far_iff_holds: with N parts, \"far\" means at least one part away on both sides, and any point other than the start is at least one whole part away from it."
+  notation: |
+    $\|x\|$ is the distance from $x$ to the nearest whole number.
+
+    $S$ is a finite set of integer speeds. A time $t = k/m$ is **lonely** for $S$ when $\|vt\| \ge \dfrac{1}{|S|+1}$ for every $v \in S$.
+conclusions:
+- id: field_size_far_iff
+  declaration: RNS.FieldSizeTimes.field_size_far_iff
+  summary: With as many parts to the lap as runners, a point is far enough from the start exactly when
+    it is not at the start.
+  plain: "When the lap is cut into as many parts as there are runners, a point is far enough from the start exactly when it is not the start itself."
+  math: |
+    For $N \ge 1$ and every integer $y$:
+
+    $$\left\| \frac{y}{N} \right\| \ge \frac1N \iff N \nmid y$$
+  imports: []
+  imports_status: none
+  justifications:
+  - id: lean-proof
+    kind: lean-noncompliant
+    solution: RNSSolutions/FieldSizeTimes.lean
+    declaration: RNS.FieldSizeTimes.field_size_far_iff_holds
+    note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-23).
+      Recorded as noncompliant only because no Comparator receipt exists yet.
+  designated: lean-proof
+- id: field_size_lonely_iff
+  declaration: RNS.FieldSizeTimes.field_size_lonely_iff
+  summary: The runner standing still is lonely at a time with the number of runners as denominator exactly
+    when no speed times the numerator is a multiple of the number of runners.
+  plain: "At a time whose denominator is the number of runners (counting the one standing still), the runner standing still is lonely exactly when no speed times the numerator is a multiple of that number."
+  math: |
+    For every integer $s$, with $N = |S| + 1$:
+
+    $$\begin{aligned} & \frac{s}{N} \text{ is a lonely time for } S \\ &\quad \iff N \nmid vs \ \text{ for every } v \in S \end{aligned}$$
+  imports:
+  - FieldSizeTimes.v1.field_size_far_iff
+  imports_status: identified
+  justifications:
+  - id: lean-proof
+    kind: lean-noncompliant
+    solution: RNSSolutions/FieldSizeTimes.lean
+    declaration: RNS.FieldSizeTimes.field_size_lonely_iff_step
+    note: Lean step checked by `lake build RNSSolutions` (standard axioms only, 2026-11-23), from its
+      imports taken as named hypotheses. Recorded as noncompliant only because no Comparator receipt exists
+      yet.
+  designated: lean-proof
+- id: consecutive_prime_field
+  declaration: RNS.FieldSizeTimes.consecutive_prime_field
+  summary: If the number of runners is prime, the consecutive speeds are lonely at a numerator over the
+    number of runners exactly when the numerator is not a multiple of it.
+  plain: "When the number of runners is prime and the speeds are 1, 2, ..., k, the runner standing still is lonely at a numerator over that prime exactly when the numerator is not a multiple of the prime."
+  math: |
+    Let $k+1$ be prime. For every integer $s$:
+
+    $$\begin{aligned} & \frac{s}{k+1} \text{ is a lonely time for } \{1, 2, \dots, k\} \\ &\quad \iff k + 1 \nmid s \end{aligned}$$
+  imports:
+  - FieldSizeTimes.v1.field_size_lonely_iff
+  imports_status: identified
+  justifications:
+  - id: lean-proof
+    kind: lean-noncompliant
+    solution: RNSSolutions/FieldSizeTimes.lean
+    declaration: RNS.FieldSizeTimes.consecutive_prime_field_step
+    note: Lean step checked by `lake build RNSSolutions` (standard axioms only, 2026-11-23), from its
+      imports taken as named hypotheses. Recorded as noncompliant only because no Comparator receipt exists
+      yet.
+  designated: lean-proof
+sources:
+- title: T. Sungkawichai and T. Trakulthongchai, Eleven, twelve, and thirteen lonely runners, arXiv 2604.23906
+  url: https://arxiv.org/abs/2604.23906
+  relationship: Remark 3.2 (the prime case of its easy half proved here; the remark itself needs no prime); Proposition 4.1 not proved
+- title: L. Goddyn and E. B. Wong, Tight instances of the lonely runner, Integers 6 (2006) A38
+  url: https://www.sfu.ca/~goddyn/Papers/063tight_lonely_runner.tex.txt
+  relationship: the consecutive speeds are the basic tight instance
+related:
+- node: SmallDivisorPulse
+  note: the same kind of time, one over a number; here the number is the number of runners
+- node: JacobsthalTightness
+  note: which speed sets are tight, and why that waits on Jacobsthal's problem
+
+# How the node was found and built (seeded from the commit log, 2026-12-12;
+# add changes of approach and dead ends by hand).
+history:
+  - date: "2026-11-23"
+    note: "ModulusLift, FieldSizeTimes: statements and proofs (draft); LonelyConnections, JacobsthalTightness planned (cited) with links to the Jacobsthal nodes"
+  - date: "2026-11-23"
+    note: "ModulusLift, FieldSizeTimes: built clean (standard axioms); node list and graph with LonelyConnections, JacobsthalTightness"
