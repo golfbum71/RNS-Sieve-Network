@@ -54,7 +54,6 @@ theorem lehmer_even_split_step (h_rep : frozen_wheels_repeat)
     have h := RNS.SurvivorFacts.piece_count (fun N => (survivors_upto (insert p W) N).card)
       (fun N => (survivors_upto W N).card) (fun N => (survivors_upto W N).card) (W.prod id) p k t a
       hp.one_lt hpt (fun N => hL W p N hW hp hpW) (h_rep W)
-    dsimp only at h
     omega
   -- Survivors of the whole cycle.
   -- (The whole cycle is p copies of the smaller cycle, minus what p removes.)
@@ -99,7 +98,6 @@ theorem lehmer_even_split_column_step (h_rep : column_frozen_repeat)
       (fun N => (column_survivors_upto W r N).card) (fun N => (column_survivors_upto W r N).card)
       (W.prod id) p k t a hp.one_lt hpt (fun N => h_rem W p N r r hp hW hpW hr)
       (fun K N => h_rep W r K N h2 h3)
-    dsimp only at h
     omega
   -- Count the column's survivors in the whole cycle: k t copies of the old column count.
   have htotal : (column_survivors_upto (insert p W) r (W.prod id * p)).card
