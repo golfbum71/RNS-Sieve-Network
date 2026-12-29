@@ -16,7 +16,6 @@ import RNSNetwork.Nodes.BrocardPrediction.Conclusions
 import RNSNetwork.Nodes.TwinSquareWindow.Conclusions
 import RNSNetwork.Nodes.TwinIndexForms.Conclusions
 import RNSNetwork.Nodes.GallagherLocal.Conclusions
-import RNSNetwork.Nodes.PileUpLock.Conclusions
 import RNSNetwork.Nodes.CollatzLaws.Conclusions
 import RNSSolutions.PrimeGapsBridge
 import RNSSolutions.Shared.WheelFacts
@@ -195,11 +194,11 @@ theorem one_wheel_factor_eq (p : ℕ) (hp : p.Prime) (T : Finset ℕ) (hT : T.No
 
 /-! ## Worked cases for definitions no claim exercised -/
 
-/-- **Check.** `PileUpLock.lonely_runner_upto` holds for fields of up to two
+/-- **Check.** `LonelyRunner.lonely_runner_upto` holds for fields of up to two
 runners (at most one moving speed): with no moving runner any time works, and a
 single speed `v` is exactly half a lap out at the time `1 / (2|v|)`. A version of
 the definition that could never hold would fail here. -/
-theorem lonely_runner_upto_one : RNS.PileUpLock.lonely_runner_upto 1 := by
+theorem lonely_runner_upto_one : RNS.LonelyRunner.lonely_runner_upto 1 := by
   intro S h0 hc
   rcases Nat.lt_or_ge S.card 1 with h | h
   · have hS : S = ∅ := Finset.card_eq_zero.mp (by omega)
@@ -224,7 +223,7 @@ theorem lonely_runner_upto_one : RNS.PileUpLock.lonely_runner_upto 1 := by
         ring
       · rw [abs_of_pos hposu]
         exact Int.emod_eq_of_lt (by linarith) (by linarith)
-    unfold RNS.PileUpLock.far
+    unfold RNS.LonelyRunner.far
     rw [hm, key, Finset.card_singleton]
     push_cast
     constructor <;> linarith

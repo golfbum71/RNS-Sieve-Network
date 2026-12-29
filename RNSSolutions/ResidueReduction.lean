@@ -24,7 +24,7 @@ conditions, the check gives a time, and since only remainders matter
 
 namespace RNS.ResidueReduction
 
-open RNS.PileUpLock
+open RNS.LonelyRunner
 
 /-- **Routine.** Two positions with the same remainder are equally far from the start. -/
 theorem far_congr (n m : ℕ) (y y' : ℤ) (h : y % (m : ℤ) = y' % (m : ℤ)) :
@@ -118,7 +118,7 @@ theorem residue_check_forces_divisor_step (hTS : RNS.TeamShift.team_shift) :
       have hTlonely : has_lonely_time (S.erase u) := hLR (S.erase u) hT0 (by omega)
       -- and TeamShift adds u back while keeping a lonely time (q divides the others but not u).
       -- That contradicts S never being lonely.
-      have := hTS (S.erase u) u q (by omega) (Finset.notMem_erase u S) hqT hqu hTlonely
+      have := hTS (S.erase u) u q (by omega) hqT hqu hTlonely
       rwa [Finset.insert_erase hu] at this
   -- the check gives a time, and only remainders matter
   -- The residue check gives a time t at which every remainder is far,
@@ -157,7 +157,7 @@ modulus is visited.
 
 namespace RNS.ResidueReduction
 
-open RNS.PileUpLock
+open RNS.LonelyRunner
 
 instance instDecidableFar (n m : ℕ) (y : ℤ) : Decidable (far n m y) :=
   inferInstanceAs (Decidable ((m : ℤ) ≤ (n : ℤ) * (y % (m : ℤ)) ∧

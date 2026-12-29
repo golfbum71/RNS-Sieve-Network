@@ -29,7 +29,7 @@ Built clean by `lake build RNSSolutions` on 2026-11-23; `#print axioms` shows on
 
 namespace RNS.TightFromBlockedRun
 
-open RNS.PileUpLock
+open RNS.LonelyRunner
 
 /-- **Routine.** Being near depends only on the remainder. -/
 theorem near_congr (n M : ℕ) (y y' : ℤ) (h : y % (M : ℤ) = y' % (M : ℤ)) :

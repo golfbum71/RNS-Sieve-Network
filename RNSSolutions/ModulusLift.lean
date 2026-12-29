@@ -18,7 +18,7 @@ remainder for `d`. A common factor of a number and `d` divides every multiple of
 
 namespace RNS.ModulusLift
 
-open RNS.PileUpLock
+open RNS.LonelyRunner
 
 /-- The claim `far_scale`: scaling the lap and the position together does not change whether the
 position is far from the start. -/
