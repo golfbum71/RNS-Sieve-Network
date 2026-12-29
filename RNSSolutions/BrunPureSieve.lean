@@ -35,73 +35,6 @@ stopping point reaches the number of hits.
 
 namespace RNS.BrunPureSieve
 
-/-- **Routine.**
-
-Grouping the subsets by size gives the alternating binomial sum. -/
-private theorem partial_signed (H : Finset Nat) (t : Nat) :
-    ∑ D ∈ H.powerset.filter (fun D => D.card ≤ t), (-1 : ℤ) ^ D.card =
-      ∑ j ∈ Finset.range (t + 1), (-1 : ℤ) ^ j * (H.card.choose j : ℤ) := by
-  -- Group the subsets by their size j (shared `SurvivorFacts.sum_filter_card_le_eq`).
-  rw [RNS.SurvivorFacts.sum_filter_card_le_eq]
-  exact Finset.sum_congr rfl fun j _ => by rw [nsmul_eq_mul, mul_comm]
-
-/-- **Routine.** With no wheels hitting, the alternating sum is 1. -/
-private theorem value_zero (t : Nat) :
-    ∑ j ∈ Finset.range (t + 1), (-1 : ℤ) ^ j * ((0 : Nat).choose j : ℤ) = 1 := by
-  rw [Finset.sum_range_succ']
-  simp
-
-/-- **Routine.** With k + 1 wheels hitting, the alternating sum up to t is (−1)^t × (k choose t)
-(Mathlib). -/
-private theorem value_succ (n t : Nat) :
-    ∑ j ∈ Finset.range (t + 1), (-1 : ℤ) ^ j * ((n + 1).choose j : ℤ) =
-      (-1 : ℤ) ^ t * (n.choose t : ℤ) :=
-  Int.alternating_sum_range_choose_eq_choose
-
-/-- **Step.** Stopping at an even size overcounts each position: the sum is at least 1 if no wheel
-hits, and at least 0 otherwise. -/
-private theorem point_even (H : Finset Nat) (t : Nat) (ht : Even t) :
-    (if H.card = 0 then (1 : ℤ) else 0) ≤
-      ∑ D ∈ H.powerset.filter (fun D => D.card ≤ t), (-1 : ℤ) ^ D.card := by
-  rw [partial_signed]
-  -- Only the number k of wheels hitting matters.
-  generalize H.card = k
-  cases k with
-  -- k = 0: the sum is 1.
-  | zero =>
-    rw [value_zero]
-    simp
-  -- k ≥ 1: the sum is +(k − 1 choose t), not negative.
-  | succ n =>
-    rw [value_succ, ht.neg_one_pow, one_mul, if_neg (Nat.add_one_ne_zero n)]
-    exact Nat.cast_nonneg _
-
-/-- **Step.** Stopping at an odd size undercounts each position. -/
-private theorem point_odd (H : Finset Nat) (t : Nat) (ht : Odd t) :
-    ∑ D ∈ H.powerset.filter (fun D => D.card ≤ t), (-1 : ℤ) ^ D.card ≤
-      (if H.card = 0 then (1 : ℤ) else 0) := by
-  rw [partial_signed]
-  generalize H.card = k
-  cases k with
-  -- k = 0: the sum is 1.
-  | zero =>
-    rw [value_zero]
-    simp
-  -- k ≥ 1: the sum is −(k − 1 choose t), not positive.
-  | succ n =>
-    rw [value_succ, ht.neg_one_pow, neg_one_mul, if_neg (Nat.add_one_ne_zero n)]
-    exact neg_nonpos.mpr (Nat.cast_nonneg _)
-
-/-- **Step.** Keeping all sizes up to the number of wheels hitting gives exactly 1 or 0: then every
-subset is kept, and the full alternating sum is Mathlib's `Finset.sum_powerset_neg_one_pow_card`. -/
-private theorem point_exact (H : Finset Nat) (t : Nat) (hk : H.card ≤ t) :
-    (if H.card = 0 then (1 : ℤ) else 0) =
-      ∑ D ∈ H.powerset.filter (fun D => D.card ≤ t), (-1 : ℤ) ^ D.card := by
-  rw [Finset.filter_true_of_mem fun D hD =>
-      (Finset.card_le_card (Finset.mem_powerset.mp hD)).trans hk,
-    Finset.sum_powerset_neg_one_pow_card]
-  simp only [Finset.card_eq_zero]
-
 /-! ## Any function of the position -/
 
 /-- **Routine.**
@@ -157,13 +90,13 @@ private theorem sifted_card_eq (W : Finset Nat) (g : Nat → Nat) (N : Nat) :
 theorem bonferroni_even_fn_holds : bonferroni_even_fn := by
   intro W g N t hW ht
   rw [sifted_card_eq, truncated_fn_eq_sum W hW]
-  exact Finset.sum_le_sum fun m _ => point_even (wheels_dividing_value W g m) t ht
+  exact Finset.sum_le_sum fun m _ => RNS.SurvivorFacts.ite_card_le_sum_neg_one_pow_of_even (wheels_dividing_value W g m) t ht
 
 /-- The claim `bonferroni_odd_fn`: compare position by position. -/
 theorem bonferroni_odd_fn_holds : bonferroni_odd_fn := by
   intro W g N t hW ht
   rw [sifted_card_eq, truncated_fn_eq_sum W hW]
-  exact Finset.sum_le_sum fun m _ => point_odd (wheels_dividing_value W g m) t ht
+  exact Finset.sum_le_sum fun m _ => RNS.SurvivorFacts.sum_neg_one_pow_le_ite_card_of_odd (wheels_dividing_value W g m) t ht
 
 /-! ## The positions themselves: the function `id` -/
 
@@ -201,7 +134,7 @@ private theorem truncated_exact (W : Finset Nat) (hW : ∀ q ∈ W, q.Prime) (N 
   -- Write both sides as sums over positions; each position is hit by at most all the wheels.
   rw [survivors_upto_eq_sifted, truncated_count_eq_fn, sifted_card_eq, truncated_fn_eq_sum W hW]
   exact Finset.sum_congr rfl fun m _ =>
-    point_exact (wheels_dividing_value W id m) t ((Finset.card_filter_le _ _).trans hWt)
+    RNS.SurvivorFacts.ite_card_eq_sum_neg_one_pow_of_le (wheels_dividing_value W id m) t ((Finset.card_filter_le _ _).trans hWt)
 
 /-- **A second route to `Sawtooth.legendre_count`** (Legendre's count), by expanding the sign
 of each position. Sawtooth's own proof adds the wheels one at a time

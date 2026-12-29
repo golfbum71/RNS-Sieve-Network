@@ -8,6 +8,8 @@ import Mathlib.Data.Finset.Card
 import Mathlib.Algebra.BigOperators.Associated
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Data.Finset.Powerset
+import Mathlib.Data.Nat.Choose.Sum                    -- `Int.alternating_sum_range_choose_eq_choose`
+import Mathlib.Algebra.Ring.Parity                    -- `Even.neg_one_pow`, `Odd.neg_one_pow`
 import Mathlib.Tactic.Ring
 import Mathlib.Data.Nat.Squarefree       -- `Nat.coprime_iff_isRelPrime`
 import Mathlib.Algebra.Squarefree.Basic  -- `Finset.squarefree_prod_of_pairwise_isCoprime`
@@ -22,6 +24,8 @@ import Mathlib.Algebra.Squarefree.Basic  -- `Finset.squarefree_prod_of_pairwise_
   test (with the column test it is the column form).
 * `prod_dvd_iff`, `prod_div_prod_eq_prod_sdiff`, `prod_squarefree_of_primes`: products of wheels.
 * `sum_filter_card_le_eq`: a sum over the sets of at most `t` wheels, grouped by size.
+* `ite_card_le_sum_neg_one_pow_of_even`, `sum_neg_one_pow_le_ite_card_of_odd`,
+  `ite_card_eq_sum_neg_one_pow_of_le`: Bonferroni's inequalities at one position.
 * `lehmer_floor`, `eq_mul_add_one_of_mod_eq_one`: the floor arithmetic behind splitting a cycle
   into `k` equal pieces when the new wheel leaves remainder 1 on division by `k`; `piece_count`:
   the survivor count at the end of each piece, shared by UniformSubdivision and LehmerSplit.
@@ -243,4 +247,81 @@ theorem sum_filter_card_le_eq {α M : Type*} [AddCommMonoid M] (s : Finset α) (
     exact Finset.filter_congr fun D _ => ⟨And.right, fun h => ⟨by omega, h⟩⟩
   rw [hfib, Finset.sum_const, Finset.card_powersetCard]
 
+/-! ### Inclusion–exclusion at one position
+
+For a set `H` (the wheels hitting a position), the signed count of its subsets of size at most `t`
+is at least 1 or 0 (the indicator that `H` is empty) when `t` is even, at most it when `t` is odd,
+and equal to it once `t` reaches the size of `H` (Bonferroni, pointwise). -/
+
+/-- **Routine.**
+
+Grouping the subsets by size gives the alternating binomial sum. -/
+theorem sum_neg_one_pow_card_le_eq {α : Type*} (H : Finset α) (t : Nat) :
+    ∑ D ∈ H.powerset.filter (fun D => D.card ≤ t), (-1 : ℤ) ^ D.card =
+      ∑ j ∈ Finset.range (t + 1), (-1 : ℤ) ^ j * (H.card.choose j : ℤ) := by
+  -- Group the subsets by their size j (shared `SurvivorFacts.sum_filter_card_le_eq`).
+  rw [sum_filter_card_le_eq]
+  exact Finset.sum_congr rfl fun j _ => by rw [nsmul_eq_mul, mul_comm]
+
+/-- **Routine.** With no wheels hitting, the alternating sum is 1. -/
+private theorem value_zero (t : Nat) :
+    ∑ j ∈ Finset.range (t + 1), (-1 : ℤ) ^ j * ((0 : Nat).choose j : ℤ) = 1 := by
+  rw [Finset.sum_range_succ']
+  simp
+
+/-- **Routine.** With k + 1 wheels hitting, the alternating sum up to t is (−1)^t × (k choose t)
+(Mathlib). -/
+private theorem value_succ (n t : Nat) :
+    ∑ j ∈ Finset.range (t + 1), (-1 : ℤ) ^ j * ((n + 1).choose j : ℤ) =
+      (-1 : ℤ) ^ t * (n.choose t : ℤ) :=
+  Int.alternating_sum_range_choose_eq_choose
+
+/-- **Step.** Stopping at an even size overcounts each position: the sum is at least 1 if no wheel
+hits, and at least 0 otherwise. -/
+theorem ite_card_le_sum_neg_one_pow_of_even {α : Type*} (H : Finset α) (t : Nat)
+    (ht : Even t) :
+    (if H.card = 0 then (1 : ℤ) else 0) ≤
+      ∑ D ∈ H.powerset.filter (fun D => D.card ≤ t), (-1 : ℤ) ^ D.card := by
+  rw [sum_neg_one_pow_card_le_eq]
+  -- Only the number k of wheels hitting matters.
+  generalize H.card = k
+  cases k with
+  -- k = 0: the sum is 1.
+  | zero =>
+    rw [value_zero]
+    simp
+  -- k ≥ 1: the sum is +(k − 1 choose t), not negative.
+  | succ n =>
+    rw [value_succ, ht.neg_one_pow, one_mul, if_neg (Nat.add_one_ne_zero n)]
+    exact Nat.cast_nonneg _
+
+/-- **Step.** Stopping at an odd size undercounts each position. -/
+theorem sum_neg_one_pow_le_ite_card_of_odd {α : Type*} (H : Finset α) (t : Nat)
+    (ht : Odd t) :
+    ∑ D ∈ H.powerset.filter (fun D => D.card ≤ t), (-1 : ℤ) ^ D.card ≤
+      (if H.card = 0 then (1 : ℤ) else 0) := by
+  rw [sum_neg_one_pow_card_le_eq]
+  generalize H.card = k
+  cases k with
+  -- k = 0: the sum is 1.
+  | zero =>
+    rw [value_zero]
+    simp
+  -- k ≥ 1: the sum is −(k − 1 choose t), not positive.
+  | succ n =>
+    rw [value_succ, ht.neg_one_pow, neg_one_mul, if_neg (Nat.add_one_ne_zero n)]
+    exact neg_nonpos.mpr (Nat.cast_nonneg _)
+
+/-- **Step.** Keeping all sizes up to the number of wheels hitting gives exactly 1 or 0: then every
+subset is kept, and the full alternating sum is Mathlib's `Finset.sum_powerset_neg_one_pow_card`. -/
+theorem ite_card_eq_sum_neg_one_pow_of_le {α : Type*} [DecidableEq α] (H : Finset α) (t : Nat)
+    (hk : H.card ≤ t) :
+    (if H.card = 0 then (1 : ℤ) else 0) =
+      ∑ D ∈ H.powerset.filter (fun D => D.card ≤ t), (-1 : ℤ) ^ D.card := by
+  rw [Finset.filter_true_of_mem fun D hD =>
+      (Finset.card_le_card (Finset.mem_powerset.mp hD)).trans hk,
+    Finset.sum_powerset_neg_one_pow_card]
+  simp only [Finset.card_eq_zero]
+
 end RNS.SurvivorFacts
+
