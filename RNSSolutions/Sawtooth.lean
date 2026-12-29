@@ -3,10 +3,8 @@ Copyright (c) 2026 Geoffrey Fischer. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Geoffrey Fischer
 -/
-import Mathlib.Algebra.BigOperators.Associated -- `Finset.prod_primes_dvd`
-import Mathlib.Algebra.BigOperators.Ring.Finset -- `Finset.prod_add`, `Finset.prod_neg`
-import Mathlib.Data.Nat.Factorization.Basic     -- `Nat.Ioc_filter_dvd_card_eq_div`
-import Mathlib.Data.Nat.Prime.Basic             -- `Nat.Prime.prime`
+import Mathlib.Algebra.BigOperators.Ring.Finset -- `Finset.sum_boole`, `Finset.mul_sum`
+import Mathlib.Data.Nat.Prime.Basic
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
 import RNSNetwork.Nodes.Sawtooth.Conclusions
@@ -44,14 +42,6 @@ private theorem floor_step (W S : Finset Nat) (hW : ∀ q ∈ W, q.Prime) (hS : 
   rw [Nat.div_div_eq_div_mul, ← Finset.prod_sdiff hS, ← mul_assoc]
   exact Nat.mul_div_mul_right _ _ hpos
 
-/-- **Routine.** The multipliers from 1 to `x / d` whose multiple of `d` passes a test, as a count:
-the shape `weighted_legendre` gives with weights 1 or 0. -/
-private theorem sum_ite_eq_card {d x : Nat} (C : Nat → Prop) [DecidablePred C] :
-    ∑ m ∈ Finset.Icc 1 x, (if C (d * m) then (1 : ℤ) else 0)
-      = (((Finset.Icc 1 x).filter (fun m => C (d * m))).card : ℤ) := by
-  rw [Finset.card_filter, Nat.cast_sum]
-  simp only [Nat.cast_ite, Nat.cast_one, Nat.cast_zero]
-
 /-- **Legendre's count**, as a step from BuchstabIdentity's `weighted_legendre` with every weight 1
 and factor 1. -/
 theorem legendre_count_step (hL : RNS.BuchstabIdentity.weighted_legendre) : legendre_count := by
@@ -73,7 +63,7 @@ theorem sawtooth_identity_step (hL : legendre_count) : sawtooth_identity := by
   have hSW := Finset.mem_powerset.mp hS
   -- For each choice: (a k-ths of the cycle) / (chosen product) = a × (other product) / k, and the
   -- cycle / (chosen product) = (other product).
-  rw [floor_step W S hW hSW, RNS.SurvivorFacts.complement_prod W S hW hSW]
+  rw [floor_step W S hW hSW, RNS.SurvivorFacts.prod_div_prod_eq_prod_sdiff W S hW hSW]
   -- a × (other product) = k × (quotient) + (remainder).
   have h := Nat.div_add_mod (a * (W \ S).prod id) k
   have h2 : (k : Int) * ((a * (W \ S).prod id / k : Nat) : Int)
@@ -153,13 +143,9 @@ theorem column_legendre_count_step (hL : RNS.BuchstabIdentity.weighted_legendre)
   -- counted by Legendre's identity with weight 1 on column r and 0 elsewhere.
   have h := hL ℤ (fun n => if n % 6 = r then 1 else 0) ((W.erase 2).erase 3) 1 x hW'
   simp only [RNS.BuchstabIdentity.weighted_survivors, one_mul, zsmul_eq_mul] at h
-  rw [hset, Finset.card_filter, Nat.cast_sum]
-  simp only [Nat.cast_ite, Nat.cast_one, Nat.cast_zero]
-  rw [h]
+  rw [hset, Finset.natCast_card_filter, h]
   refine Finset.sum_congr rfl (fun S _ => ?_)
-  rw [sum_ite_eq_card (fun n => n % 6 = r)]
-  push_cast
-  ring
+  rw [Finset.sum_boole]
 
 end RNS.Sawtooth
 

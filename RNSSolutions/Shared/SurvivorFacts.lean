@@ -17,7 +17,7 @@ import Mathlib.Tactic.Ring
 * `sum_one_wheel_removed`: Meissel's identity with a value on every number; `filter_one_wheel_removed`
   is the count of the numbers passing a test that multiplying by the new prime carries to another
   test (with the column test it is the column form).
-* `prod_dvd_iff`, `complement_prod`: products of distinct prime wheels.
+* `prod_dvd_iff`, `prod_div_prod_eq_prod_sdiff`: products of distinct prime wheels.
 * `lehmer_floor`, `eq_mul_add_one_of_mod_eq_one`, `piece_end`: the floor arithmetic behind
   splitting a cycle into `k` equal pieces when the new wheel leaves remainder 1 on division by `k`.
 -/
@@ -121,7 +121,7 @@ theorem prod_dvd_iff {S : Finset Nat} (hS : ∀ q ∈ S, q.Prime) (n : Nat) :
 
 /-- **Routine.** Dividing the cycle by the product of some of its wheels leaves the product of the
 others. -/
-theorem complement_prod (W S : Finset Nat) (hW : ∀ q ∈ W, q.Prime) (hS : S ⊆ W) :
+theorem prod_div_prod_eq_prod_sdiff (W S : Finset Nat) (hW : ∀ q ∈ W, q.Prime) (hS : S ⊆ W) :
     W.prod id / S.prod id = (W \ S).prod id := by
   have hpos : 0 < S.prod id :=
     Nat.pos_of_ne_zero (Finset.prod_ne_zero_iff.mpr fun q hq => (hW q (hS hq)).ne_zero)

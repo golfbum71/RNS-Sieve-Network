@@ -309,7 +309,7 @@ The survivors of the wheels up to a larger prime equal the survivors of the whee
 
 **What it adds:** SurvivorCount and BrunPureSieve count the survivors of a fixed set of wheels; this node says how the count changes when wheels are added, one at a time (Legendre) or several at once (Buchstab). The weighted claims carry a weight on every position and a fixed factor, which covers signed counts and logarithm sums, and the iterated claim opens Buchstab's identity as many times as wanted.
 
-**Key step:** legendre_phi_recurrence_holds: the old survivors that q removes are exactly q times the old survivors up to N/q, because q shares no factor with the old wheels.
+**Key step:** SurvivorFacts.sum_one_wheel_removed (through weighted_legendre_recurrence_holds): the old survivors that q removes are exactly q times the old survivors up to N/q, because q shares no factor with the old wheels.
 
 ## Published sources
 
