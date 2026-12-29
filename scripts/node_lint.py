@@ -173,6 +173,8 @@ def lint_node(name, data, ctx, rep):
 
         # Justification: the proof exists where the metadata says.
         for j in c.get("justifications") or []:
+            if re.search(r"axioms\s+only,\s+\d{4}-\d\d-\d\d", str(j.get("note", ""))):
+                rep.add(name, "warn", f"{where}: proof note carries a build date; every push is built and axiom-checked, and the date goes stale")
             sol, decl = j.get("solution"), j.get("declaration")
             if not sol or not decl:
                 continue

@@ -38,7 +38,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/SmallDivisorPulse.lean
     declaration: RNS.SmallDivisorPulse.small_divisor_time_works_holds
-    note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-23).
+    note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only).
       Recorded as noncompliant only because no Comparator receipt exists yet.
   designated: lean-proof
 - id: counterexample_lcm_dvd_product
@@ -58,7 +58,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/SmallDivisorPulse.lean
     declaration: RNS.SmallDivisorPulse.counterexample_lcm_dvd_product_step
-    note: Lean step checked by `lake build RNSSolutions` (standard axioms only, 2026-11-23), from its
+    note: Lean step checked by `lake build RNSSolutions` (standard axioms only), from its
       imports taken as named hypotheses. Recorded as noncompliant only because no Comparator receipt exists
       yet.
   designated: lean-proof

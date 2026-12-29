@@ -47,7 +47,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/TeamShift.lean
     declaration: RNS.TeamShift.team_shift_holds_from
-    note: Lean step checked by `lake build RNSSolutions` (standard axioms only, 2026-12-28), from its
+    note: Lean step checked by `lake build RNSSolutions` (standard axioms only), from its
       imports taken as named hypotheses. Recorded as noncompliant only because no Comparator receipt exists
       yet.
   designated: lean-proof
@@ -71,7 +71,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/TeamShift.lean
     declaration: RNS.TeamShift.team_shift_step_holds_from
-    note: Lean step checked by `lake build RNSSolutions` (standard axioms only, 2026-11-23), from its
+    note: Lean step checked by `lake build RNSSolutions` (standard axioms only), from its
       imports taken as named hypotheses. Recorded as noncompliant only because no Comparator receipt exists
       yet.
   designated: lean-proof

@@ -43,7 +43,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/FieldSizeTimes.lean
     declaration: RNS.FieldSizeTimes.field_size_far_iff_holds
-    note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-23).
+    note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only).
       Recorded as noncompliant only because no Comparator receipt exists yet.
   designated: lean-proof
 - id: field_size_lonely_iff
@@ -63,7 +63,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/FieldSizeTimes.lean
     declaration: RNS.FieldSizeTimes.field_size_lonely_iff_step
-    note: Lean step checked by `lake build RNSSolutions` (standard axioms only, 2026-11-23), from its
+    note: Lean step checked by `lake build RNSSolutions` (standard axioms only), from its
       imports taken as named hypotheses. Recorded as noncompliant only because no Comparator receipt exists
       yet.
   designated: lean-proof
@@ -84,7 +84,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/FieldSizeTimes.lean
     declaration: RNS.FieldSizeTimes.consecutive_field_step
-    note: Lean step checked by `lake build RNSSolutions` (standard axioms only, 2026-12-28), from its
+    note: Lean step checked by `lake build RNSSolutions` (standard axioms only), from its
       imports taken as named hypotheses. Recorded as noncompliant only because no Comparator receipt exists
       yet.
   designated: lean-proof

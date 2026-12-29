@@ -51,7 +51,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/ResidueReduction.lean
     declaration: RNS.ResidueReduction.far_emod_holds
-    note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-23).
+    note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only).
       Recorded as noncompliant only because no Comparator receipt exists yet.
   designated: lean-proof
 - id: residue_check_forces_divisor
@@ -75,7 +75,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/ResidueReduction.lean
     declaration: RNS.ResidueReduction.residue_check_forces_divisor_step
-    note: Lean step checked by `lake build RNSSolutions` (standard axioms only, 2026-11-23), from its
+    note: Lean step checked by `lake build RNSSolutions` (standard axioms only), from its
       imports taken as named hypotheses. Recorded as noncompliant only because no Comparator receipt exists
       yet.
   designated: lean-proof
@@ -95,7 +95,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/ResidueReduction.lean
     declaration: RNS.ResidueReduction.small_field_checks_holds
-    note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-08), by
+    note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only), by
       a kernel pass over the increasing lists of remainders (decide +kernel, split into blocks by the smallest
       remainder; about 70 seconds of build time). Recorded as noncompliant only because no Comparator receipt
       exists yet.

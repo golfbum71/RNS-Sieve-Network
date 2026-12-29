@@ -56,7 +56,7 @@ conclusions:
         solution: RNSSolutions/BrocardWindow.lean
         declaration: RNS.BrocardWindow.mark_formula_holds
         note: >-
-          Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-14). Recorded as noncompliant only because no Comparator
+          Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator
           receipt exists yet.
     designated: lean-proof
   - id: mark_in_window_iff
@@ -75,7 +75,7 @@ conclusions:
         solution: RNSSolutions/BrocardWindow.lean
         declaration: RNS.BrocardWindow.mark_in_window_iff_holds
         note: >-
-          Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-14). Recorded as noncompliant only because no Comparator
+          Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator
           receipt exists yet.
     designated: lean-proof
   - id: collision_product
@@ -94,7 +94,7 @@ conclusions:
         solution: RNSSolutions/BrocardWindow.lean
         declaration: RNS.BrocardWindow.collision_product_holds
         note: >-
-          Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-14). Recorded as noncompliant only because no Comparator
+          Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator
           receipt exists yet.
     designated: lean-proof
   - id: collision_cofactor
@@ -113,7 +113,7 @@ conclusions:
         solution: RNSSolutions/BrocardWindow.lean
         declaration: RNS.BrocardWindow.collision_cofactor_holds
         note: >-
-          Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-14). Recorded as noncompliant only because no Comparator
+          Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator
           receipt exists yet.
     designated: lean-proof
   - id: no_collision_large_product
@@ -132,7 +132,7 @@ conclusions:
         solution: RNSSolutions/BrocardWindow.lean
         declaration: RNS.BrocardWindow.no_collision_large_product_holds
         note: >-
-          Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-14). Recorded as noncompliant only because no Comparator
+          Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator
           receipt exists yet.
     designated: lean-proof
   - id: large_wheel_row
@@ -149,7 +149,7 @@ conclusions:
         solution: RNSSolutions/BrocardWindow.lean
         declaration: RNS.BrocardWindow.large_wheel_row_holds
         note: >-
-          Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-14). Recorded as noncompliant only because no Comparator
+          Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator
           receipt exists yet.
     designated: lean-proof
   - id: middle_wheel_row
@@ -166,7 +166,7 @@ conclusions:
         solution: RNSSolutions/BrocardWindow.lean
         declaration: RNS.BrocardWindow.middle_wheel_row_holds
         note: >-
-          Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-14). Recorded as noncompliant only because no Comparator
+          Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator
           receipt exists yet.
     designated: lean-proof
 

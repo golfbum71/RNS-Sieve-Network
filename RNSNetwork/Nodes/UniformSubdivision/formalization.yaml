@@ -41,8 +41,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/UniformSubdivision.lean
     declaration: RNS.UniformSubdivision.frozen_wheels_repeat_holds
-    note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only,
-      2026-11-04). Recorded as noncompliant only because no Comparator receipt exists yet.
+    note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet.
   designated: lean-proof
 - id: one_wheel_removed
   declaration: RNS.UniformSubdivision.one_wheel_removed
@@ -60,8 +59,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/UniformSubdivision.lean
     declaration: RNS.UniformSubdivision.one_wheel_removed_holds
-    note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only,
-      2026-11-04). Recorded as noncompliant only because no Comparator receipt exists yet.
+    note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet.
   designated: lean-proof
 - id: uniform_subdivision
   declaration: RNS.UniformSubdivision.uniform_subdivision
@@ -80,8 +78,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/UniformSubdivision.lean
     declaration: RNS.UniformSubdivision.uniform_subdivision_holds
-    note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only,
-      2026-11-04). Recorded as noncompliant only because no Comparator receipt exists yet.
+    note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet.
   designated: lean-proof
 - id: uniform_subdivision_plus_side
   declaration: RNS.UniformSubdivision.uniform_subdivision_plus_side
@@ -99,8 +96,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/UniformSubdivision.lean
     declaration: RNS.UniformSubdivision.uniform_subdivision_plus_side_holds
-    note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only,
-      2026-11-04). Recorded as noncompliant only because no Comparator receipt exists yet.
+    note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet.
   designated: lean-proof
 - id: uniform_subdivision_minus_side
   declaration: RNS.UniformSubdivision.uniform_subdivision_minus_side
@@ -118,8 +114,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/UniformSubdivision.lean
     declaration: RNS.UniformSubdivision.uniform_subdivision_minus_side_holds
-    note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only,
-      2026-11-04). Recorded as noncompliant only because no Comparator receipt exists yet.
+    note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet.
   designated: lean-proof
 - id: column_frozen_repeat
   declaration: RNS.UniformSubdivision.column_frozen_repeat
@@ -136,7 +131,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/UniformSubdivision.lean
     declaration: RNS.UniformSubdivision.column_frozen_repeat_holds
-    note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-04). Recorded as noncompliant
+    note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant
       only because no Comparator receipt exists yet.
   designated: lean-proof
 - id: column_one_wheel_removed
@@ -155,7 +150,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/UniformSubdivision.lean
     declaration: RNS.UniformSubdivision.column_one_wheel_removed_holds
-    note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-04). Recorded as noncompliant
+    note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant
       only because no Comparator receipt exists yet.
   designated: lean-proof
 sources:

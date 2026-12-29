@@ -50,7 +50,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/PrimeNumberTheorem.lean
     declaration: RNS.PrimeNumberTheorem.prime_number_theorem_step
-    note: Lean step checked by `lake build RNSSolutions` (standard axioms only, 2026-11-06),
+    note: Lean step checked by `lake build RNSSolutions` (standard axioms only),
       from its imports taken as named hypotheses.
   designated: lean-proof
 sources:

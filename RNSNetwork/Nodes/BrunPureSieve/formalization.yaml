@@ -45,8 +45,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/BrunPureSieve.lean
     declaration: RNS.BrunPureSieve.bonferroni_even_holds
-    note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only,
-      2026-11-06). Recorded as noncompliant only because no Comparator receipt exists yet.
+    note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet.
   designated: lean-proof
 - id: bonferroni_odd
   declaration: RNS.BrunPureSieve.bonferroni_odd
@@ -63,8 +62,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/BrunPureSieve.lean
     declaration: RNS.BrunPureSieve.bonferroni_odd_holds
-    note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only,
-      2026-11-06). Recorded as noncompliant only because no Comparator receipt exists yet.
+    note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet.
   designated: lean-proof
 - id: legendre_exact
   declaration: RNS.BrunPureSieve.legendre_exact
@@ -81,8 +79,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/BrunPureSieve.lean
     declaration: RNS.BrunPureSieve.legendre_exact_holds
-    note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only,
-      2026-11-06). Recorded as noncompliant only because no Comparator receipt exists yet.
+    note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet.
   designated: lean-proof
 - id: bonferroni_even_fn
   declaration: RNS.BrunPureSieve.bonferroni_even_fn
@@ -100,8 +97,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/BrunPureSieve.lean
     declaration: RNS.BrunPureSieve.bonferroni_even_fn_holds
-    note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only,
-      2026-11-06). Recorded as noncompliant only because no Comparator receipt exists yet.
+    note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet.
   designated: lean-proof
 - id: bonferroni_odd_fn
   declaration: RNS.BrunPureSieve.bonferroni_odd_fn
@@ -119,8 +115,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/BrunPureSieve.lean
     declaration: RNS.BrunPureSieve.bonferroni_odd_fn_holds
-    note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only,
-      2026-11-06). Recorded as noncompliant only because no Comparator receipt exists yet.
+    note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet.
   designated: lean-proof
 - id: twin_bonferroni_upper
   declaration: RNS.BrunPureSieve.twin_bonferroni_upper
@@ -138,8 +133,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/BrunPureSieve.lean
     declaration: RNS.BrunPureSieve.twin_bonferroni_upper_holds
-    note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only,
-      2026-11-06). Recorded as noncompliant only because no Comparator receipt exists yet.
+    note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet.
   designated: lean-proof
 sources:
 - title: Brun sieve (Wikipedia)

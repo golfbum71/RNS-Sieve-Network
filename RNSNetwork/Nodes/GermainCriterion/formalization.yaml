@@ -64,7 +64,7 @@ conclusions:
     declaration: RNS.GermainCriterion.two_wheel_split_of_remainders_step
     assembled: RNSSolutions/Assemble.lean (RNS.GermainCriterion.two_wheel_split_of_remainders_holds)
     note: Lean proof of the step from the imported claim, taken as a named hypothesis; the proof
-      file imports claims only, never proofs. Built clean 2026-11-05 (standard axioms only). Recorded
+      file imports claims only, never proofs. Built clean (standard axioms only). Recorded
       as noncompliant only because no Comparator receipt exists yet.
   designated: lean-proof
 - id: odd_primitive_LFunction_zero_ne_zero
@@ -84,7 +84,7 @@ conclusions:
     solution: RNSSolutions/GermainCriterion.lean
     declaration: RNS.GermainCriterion.odd_primitive_LFunction_zero_ne_zero_holds
     note: Complete Lean proof from Mathlib alone, checked by `lake build RNSSolutions` (standard axioms
-      only, 2026-11-05). Recorded as noncompliant only because no Comparator receipt exists yet.
+      only). Recorded as noncompliant only because no Comparator receipt exists yet.
   designated: lean-proof
 - id: odd_primitive_weighted_sum_ne_zero
   declaration: RNS.GermainCriterion.odd_primitive_weighted_sum_ne_zero
@@ -105,7 +105,7 @@ conclusions:
     declaration: RNS.GermainCriterion.odd_primitive_weighted_sum_ne_zero_step
     assembled: RNSSolutions/Assemble.lean (RNS.GermainCriterion.odd_primitive_weighted_sum_ne_zero_holds)
     note: Lean proof of the step from the cited Hurwitz zeta value, taken as a named hypothesis, and
-      the previous claim. Built clean 2026-11-05 (standard axioms only); assembled with HurwitzZetaZero's
+      the previous claim. Built clean (standard axioms only); assembled with HurwitzZetaZero's
       Lean proof, so it rests on Mathlib alone.
   designated: lean-proof
 - id: character_transform
@@ -125,7 +125,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/GermainCriterion.lean
     declaration: RNS.GermainCriterion.character_transform_holds
-    note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-05),
+    note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only),
       after a numerical check for every character of 7, 8, 9, 12, 15, 16, 20 and 21 parts. Recorded
       as noncompliant only because no Comparator receipt exists yet.
   designated: lean-proof

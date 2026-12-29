@@ -46,7 +46,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/VonKochBound.lean
     declaration: RNS.VonKochBound.error_exceeds_window_holds
-    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-22). Recorded as noncompliant only because no Comparator receipt exists yet."
+    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet."
   designated: lean-proof
 sources:
 - title: Riemann hypothesis (Wikipedia), section on the distribution of prime numbers

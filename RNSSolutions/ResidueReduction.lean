@@ -4,6 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Geoffrey Fischer
 -/
 import RNSNetwork.Nodes.ResidueReduction.Conclusions
+import Mathlib.Algebra.EuclideanDomain.Basic
+import Mathlib.Algebra.EuclideanDomain.Int
 import Mathlib.Tactic
 
 /-!
@@ -29,13 +31,6 @@ theorem far_emod_holds : far_emod := by
   intro n m y
   unfold far
   rw [Int.emod_emod]
-
-/-- A number is its remainder plus a multiple of the modulus, so anything
-dividing the modulus and the remainder divides the number. -/
-theorem dvd_of_dvd_emod {d y m : ℤ} (hm : d ∣ m) (hr : d ∣ y % m) : d ∣ y := by
-  have h := Int.emod_add_ediv_mul y m
-  rw [← h]
-  exact dvd_add hr (dvd_mul_of_dvd_right hm _)
 
 /-- The claim `residue_check_forces_divisor`, from TeamShift and ModulusLift. Roadmap: suppose no speed is divisible
 by p; reduce every speed modulo M = (k + 1)p; the remainders pass the two conditions of the
@@ -68,7 +63,7 @@ theorem residue_check_forces_divisor_step (hTS : RNS.TeamShift.team_shift)
     refine ⟨Int.emod_nonneg v (ne_of_gt hM), Int.emod_lt_of_pos v hM, ?_⟩
     intro hpr
     simp only [hf] at hpr
-    exact hnd v (Finset.mem_val.mp hv) (dvd_of_dvd_emod hpM hpr)
+    exact hnd v (Finset.mem_val.mp hv) ((EuclideanDomain.dvd_mod_iff hpM).1 hpr)
   -- leaving out one speed, the rest share no factor with the modulus
   have hRgcd : ∀ r ∈ R, Int.gcd (R.erase r).gcd (Mn : ℤ) = 1 := by
     -- Fix the speed u left out.
@@ -90,7 +85,7 @@ theorem residue_check_forces_divisor_step (hTS : RNS.TeamShift.team_shift)
         exact Multiset.mem_map_of_mem f (Finset.mem_val.mpr hv)
       have hqv := dvd_trans hqA (Multiset.gcd_dvd hmem)
       simp only [hf] at hqv
-      exact dvd_of_dvd_emod hqM hqv
+      exact (EuclideanDomain.dvd_mod_iff hqM).1 hqv
     -- Two cases on whether q also divides u.
     by_cases hqu : q ∣ u
     -- If it does, q divides every speed, so q divides their gcd 1, and q = 1.

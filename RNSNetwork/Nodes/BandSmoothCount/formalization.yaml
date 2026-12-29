@@ -42,7 +42,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/BandSmoothCount.lean
     declaration: RNS.BandSmoothCount.band_smooth_bound_step
-    note: Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-27). The step takes its imports as named
+    note: Lean proof checked by `lake build RNSSolutions` (standard axioms only). The step takes its imports as named
       hypotheses; in RNSSolutions/Assemble.lean the arrow from SmoothNumbers is joined
       (`band_smooth_bound_of_mertens_first`), leaving only the outside claim
       MertensFirstTauCeti.mertens_first_upper. Recorded as noncompliant only because no Comparator

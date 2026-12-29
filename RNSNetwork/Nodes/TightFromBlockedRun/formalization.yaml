@@ -54,7 +54,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/TightFromBlockedRun.lean
     declaration: RNS.TightFromBlockedRun.consecutive_covered_holds
-    note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-23).
+    note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only).
       Recorded as noncompliant only because no Comparator receipt exists yet.
   designated: lean-proof
 - id: one_step_replacement
@@ -80,7 +80,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/TightFromBlockedRun.lean
     declaration: RNS.TightFromBlockedRun.one_step_replacement_holds
-    note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-23).
+    note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only).
       Recorded as noncompliant only because no Comparator receipt exists yet.
   designated: lean-proof
 - id: blocked_run_short
@@ -98,7 +98,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/TightFromBlockedRun.lean
     declaration: RNS.TightFromBlockedRun.blocked_run_short_holds
-    note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-23).
+    note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only).
       Recorded as noncompliant only because no Comparator receipt exists yet.
   designated: lean-proof
 - id: accelerated_large
@@ -118,7 +118,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/TightFromBlockedRun.lean
     declaration: RNS.TightFromBlockedRun.accelerated_large_step
-    note: Lean step checked by `lake build RNSSolutions` (standard axioms only, 2026-11-23), from its
+    note: Lean step checked by `lake build RNSSolutions` (standard axioms only), from its
       imports taken as named hypotheses. Recorded as noncompliant only because no Comparator receipt exists
       yet.
   designated: lean-proof
@@ -137,7 +137,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/TightFromBlockedRun.lean
     declaration: RNS.TightFromBlockedRun.accelerated_even_holds
-    note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-23).
+    note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only).
       Recorded as noncompliant only because no Comparator receipt exists yet.
   designated: lean-proof
 - id: several_acceleration_tight
@@ -162,7 +162,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/TightFromBlockedRun.lean
     declaration: RNS.TightFromBlockedRun.several_acceleration_tight_step
-    note: Lean step checked by `lake build RNSSolutions` (standard axioms only, 2026-11-23), from its
+    note: Lean step checked by `lake build RNSSolutions` (standard axioms only), from its
       imports taken as named hypotheses. Recorded as noncompliant only because no Comparator receipt exists
       yet.
   designated: lean-proof

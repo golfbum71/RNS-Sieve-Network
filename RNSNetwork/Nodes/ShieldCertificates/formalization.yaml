@@ -71,7 +71,7 @@ conclusions:
         solution: RNSSolutions/ShieldCertificates.lean
         declaration: RNS.ShieldCertificates.active_primes_cover_holds
         note: >-
-          Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-04). Recorded as noncompliant only because no Comparator
+          Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator
           receipt exists yet.
     designated: lean-proof
   - id: family_prime_of_shield_cover
@@ -178,7 +178,7 @@ conclusions:
         solution: RNSSolutions/ShieldCertificates.lean
         declaration: RNS.ShieldCertificates.ap_hits_wheel_holds
         note: >-
-          Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-04). Recorded as noncompliant only because no Comparator
+          Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator
           receipt exists yet.
     designated: lean-proof
   - id: ap_prime_run_length_lt_of_lt_start
@@ -197,7 +197,7 @@ conclusions:
         solution: RNSSolutions/ShieldCertificates.lean
         declaration: RNS.ShieldCertificates.ap_prime_run_length_lt_of_lt_start_holds
         note: >-
-          Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-04). Recorded as noncompliant only because no Comparator
+          Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator
           receipt exists yet.
     designated: lean-proof
   - id: ap_prime_run_forces_divisibility
@@ -284,7 +284,7 @@ conclusions:
         solution: RNSSolutions/ShieldCertificates.lean
         declaration: RNS.ShieldCertificates.backward_ap_hits_wheel_holds
         note: >-
-          Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-04). Recorded as noncompliant only because no Comparator
+          Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator
           receipt exists yet.
     designated: lean-proof
   - id: backward_ap_prime_run_length_lt_of_lt_bottom
@@ -303,7 +303,7 @@ conclusions:
         solution: RNSSolutions/ShieldCertificates.lean
         declaration: RNS.ShieldCertificates.backward_ap_prime_run_length_lt_of_lt_bottom_holds
         note: >-
-          Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-04). Recorded as noncompliant only because no Comparator
+          Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator
           receipt exists yet.
     designated: lean-proof
   - id: backward_ap_prime_run_forces_divisibility

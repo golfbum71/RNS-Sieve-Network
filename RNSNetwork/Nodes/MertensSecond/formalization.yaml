@@ -57,7 +57,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/MertensSecond.lean
     declaration: RNS.MertensSecond.prime_reciprocal_upper_step
-    note: Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-06); the step
+    note: Lean proof checked by `lake build RNSSolutions` (standard axioms only); the step
       takes its imports as named hypotheses. Recorded as noncompliant only because no Comparator
       receipt exists yet.
   designated: lean-proof
