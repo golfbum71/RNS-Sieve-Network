@@ -1487,7 +1487,7 @@ With the widths restricted to cycles built from small wheels (divisors of the pr
 
 ## Lonely Runner family: pile-ups, shifts and residue sieves (added 2026-11-23)
 
-Planned nodes scoped in a discussion of whether the RNS helps with the Lonely Runner Conjecture. Each is on [`GRAPH.md`](../GRAPH.md) and the wheel as a dashed node in the new family "The Lonely Runner". Not yet in Lean. The record proofs (8 to 15 runners) all run on a residue sieve over remainders of the speeds, which is RNS ground; none of them is formalized anywhere. Settled limit, recorded so it is not re-argued: a pile-up of the whole pack cannot free a locked runner, locked runners are the usual case, and the prime-power shift, the product grid and three-gap arguments do not break locks.
+Nodes scoped in a discussion of whether the RNS helps with the Lonely Runner Conjecture, in the family "The Lonely Runner" on [`GRAPH.md`](../GRAPH.md) and the wheel. Most are proved in Lean; `LonelyRecords`, `LonelyConnections` and `JacobsthalTightness` are cited only, and are drawn as dashed nodes. The record proofs (8 to 15 runners) all run on a residue sieve over remainders of the speeds, which is RNS ground; none of them is formalized anywhere. Settled limit, recorded so it is not re-argued: a pile-up of the whole pack cannot free a locked runner, locked runners are the usual case, and the prime-power shift, the product grid and three-gap arguments do not break locks.
 
 ### 118. `PileUpLock` — the pile-up: when one runner can be freed while the rest are together
 The pack is together at the start exactly at multiples of its combined cycle of lap times; the target is freed if and only if its lap time does not divide that cycle, and then sits at least a third of a lap away; a locked target is never separated by a pile-up. Shared-point form with the pack's speed differences. Original to this project (Geo's pile-up idea). Frees only some runners (about 25 percent of targets with three runners and speeds up to 30, about 1 percent with six runners and speeds up to 20, none of the consecutive-speed sets from four runners on).
@@ -1495,7 +1495,7 @@ The pack is together at the start exactly at multiples of its combined cycle of 
 As proved, differs from the plan: times are fractions (equivalent to real times, a classical fact not proved here); the count of the target's spots is not stated, and the third-of-a-lap bound is part of `pile_up_frees_iff`. The family's shared words (`far`, `lonely_at`, `has_lonely_time`, and `lonely_runner_upto`, used only as a named hypothesis) are in `RNSNetwork/Vocabulary.lean`.
 - Lean: `pack_together_iff`, `locked_never_separated`, `pile_up_frees_iff`; corollary in the proof file: `shared_point_pile_up`
 - Rests on: nothing (related: `CRT`, `SmallDivisorPulse`, `TeamShift`)
-- Status: Clean. Proved; `#print axioms` shows only the standard three (GitHub Actions build, 2026-11-23).
+- Status: Clean. Proved; `#print axioms` shows only the standard three (GitHub Actions build, 2026-12-28).
 
 ### 119. `SmallDivisorPulse` — every small number divides a speed of any counterexample
 If no speed is divisible by a number from 2 up to the field size, the time one over that number works; so the least common multiple of 2 up to the field size divides the product of a counterexample's speeds. Rosenfeld 2025, Lemma 4; the general form of the even/odd pulse.
@@ -1510,7 +1510,7 @@ All moving runners but one share a factor: take a good time for the team and ste
 As proved, differs from the plan: stronger than Rosenfeld's lemma, since the team's factor need only fail to divide the extra speed (the PileUpLock condition) rather than all speeds sharing no factor; the team must have at least two runners. `team_shift` is unconditional given the team's lonely moment; `team_shift_step` takes the conjecture for one runner fewer (`lonely_runner_upto`) as a named hypothesis.
 - Lean: `team_shift`, `team_shift_step` (hypothesis `lonely_runner_upto`)
 - Rests on: `ModulusLift` (related: `PileUpLock`)
-- Status: Clean. Proved; `#print axioms` shows only the standard three (GitHub Actions build, 2026-11-23). `team_shift_step` is conditional on the conjecture for one runner fewer.
+- Status: Clean. Proved; `#print axioms` shows only the standard three (GitHub Actions build, 2026-12-28). `team_shift_step` is conditional on the conjecture for one runner fewer.
 
 ### 121. `ResidueReduction` — only the remainders matter: a residue sieve for the lonely runner
 At times that are fractions of the field size times a wheel, only the speeds' remainders matter; if every admissible list of remainders has a good time, every counterexample has a speed divisible by that wheel. Rosenfeld 2025, Lemma 6, with the Corollary 3 size bound (via Malikiosis-Santos-Schymura, as cited there) cited. The four- and five-runner checks are proved by a kernel pass (`small_field_checks`).
@@ -1539,7 +1539,7 @@ With the number of runners as denominator, one part of the lap is exactly the lo
 - Sources: [Sungkawichai and Trakulthongchai, arXiv 2604.23906](https://arxiv.org/abs/2604.23906); [Goddyn and Wong, Tight instances of the lonely runner, Integers 6 (2006) A38](https://www.sfu.ca/~goddyn/Papers/063tight_lonely_runner.tex.txt)
 - Lean: `field_size_far_iff`, `field_size_lonely_iff`, `consecutive_field`; corollary in the proof file: `consecutive_prime_field`; still planned: Proposition 4.1
 - Rests on: nothing (related: `SmallDivisorPulse`, `JacobsthalTightness`)
-- Status: Clean. Proved; `#print axioms` shows only the standard three (GitHub Actions build, 2026-11-23).
+- Status: Clean. Proved; `#print axioms` shows only the standard three (GitHub Actions build, 2026-12-28).
 
 ### 125. `LonelyConnections` — the Lonely Runner under other names (cited)
 Equivalent forms: Wills' Diophantine approximation (with Kronecker's reduction from real to whole-number speeds), Cusick's view-obstruction problem and billiard trajectories, the covering radius of lattice zonotopes (Henze-Malikiosis), the Lonely Runner polyhedra (Beck-Hoşten-Schymura). One-way: the conjecture implies a nowhere-zero flow statement (Bienia et al.) and colouring bounds for distance graphs; coprime mappings give the conjecture for small speeds. The shifted version is false from five moving runners (Blanco-Criado-Santos 2026).
