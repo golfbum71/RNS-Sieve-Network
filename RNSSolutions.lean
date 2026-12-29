@@ -126,4 +126,5 @@ import RNSSolutions.Shared.ShareFacts
 import RNSSolutions.Shared.BrunSieveFacts
 import RNSSolutions.Shared.SurvivorFacts
 import RNSSolutions.Shared.PeriodicCount
+import RNSSolutions.Shared.PatternFacts
 import RNSSolutions.ThreeKindTimes

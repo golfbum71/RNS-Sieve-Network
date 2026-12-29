@@ -5,6 +5,7 @@ Authors: Geoffrey Fischer
 -/
 import RNSNetwork.Nodes.GapPairs.Conclusions
 import RNSNetwork.Nodes.PatternUpperBound.Conclusions   -- `pattern_count_le`, `bad_factor`
+import RNSSolutions.Shared.PatternFacts
 import Mathlib.Algebra.BigOperators.Intervals              -- `Finset.prod_Icc_succ_top`
 import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset   -- `Finset.prod_le_prod_of_subset_of_one_le₀`
 import Mathlib.Algebra.BigOperators.Ring.Finset                  -- `Nat.cast_prod`
@@ -282,25 +283,6 @@ theorem gap_forms_primitive (h : ℕ) : primitive_forms (gap_forms h) := by
     subst hℓ'
     exact ⟨le_rfl, Nat.coprime_one_left h⟩
 
-/-- **Routine.** What it means for r to be blocked at the wheel q. -/
-theorem gap_mem_blocked {L : Finset (ℕ × ℕ)} {q r : ℕ} :
-    r ∈ blocked L q ↔ r < q ∧ ∃ ℓ ∈ L, (ℓ.1 * r + ℓ.2) % q = 0 := by
-  unfold blocked
-  rw [Finset.mem_filter, Finset.mem_range]
-
-/-- **Routine.** Two different blocked positions make at least two. -/
-theorem gap_two_le_blocked {L : Finset (ℕ × ℕ)} {q r s : ℕ} (hr : r ∈ blocked L q)
-    (hs : s ∈ blocked L q) (hne : r ≠ s) : 2 ≤ (blocked L q).card := by
-  have hsub : ({r, s} : Finset ℕ) ⊆ blocked L q := by
-    intro x hx
-    rcases Finset.mem_insert.mp hx with rfl | hx'
-    · exact hr
-    · rw [Finset.mem_singleton] at hx'
-      rw [hx']
-      exact hs
-  calc 2 = ({r, s} : Finset ℕ).card := (Finset.card_pair hne).symm
-    _ ≤ _ := Finset.card_le_card hsub
-
 /-- **Routine.** The gap pair count is the pattern count for the two forms. -/
 theorem gap_count_eq (h N : ℕ) : gap_pair_count h N = pattern_count (gap_forms h) N := by
   unfold gap_pair_count pattern_count
@@ -310,8 +292,7 @@ theorem gap_count_eq (h N : ℕ) : gap_pair_count h N = pattern_count (gap_forms
   simp [gap_forms]
 
 /-- A bad wheel of the pair at gap `h` divides `h` and blocks one position. -/
-theorem gap_bad_wheel (h_le : blocked_le_card) (h_eq : blocked_eq_card_iff) {h : ℕ}
-    (hh : 0 < h) {q : ℕ}
+theorem gap_bad_wheel (h_eq : blocked_eq_card_iff) {h : ℕ} (hh : 0 < h) {q : ℕ}
     (hq : q ∈ (bad_product (gap_forms h)).natAbs.primeFactors.filter
       (fun q => (gap_forms h).card < q)) :
     q ∈ h.primeFactors.filter (fun p => p ≠ 2) ∧ blocked_count (gap_forms h) q = 1 := by
@@ -322,39 +303,24 @@ theorem gap_bad_wheel (h_le : blocked_le_card) (h_eq : blocked_eq_card_iff) {h :
   have hcop : ∀ ℓ ∈ gap_forms h, Nat.Coprime ℓ.1 ℓ.2 :=
     fun ℓ hℓ => (gap_forms_primitive h ℓ hℓ).2
   have hdvd : (q : ℤ) ∣ bad_product (gap_forms h) := Int.natCast_dvd.mpr hqd
-  -- It divides the bad product, so it blocks fewer than two positions (BadWheels),
+  -- It divides the bad product, so it does not block two positions (BadWheels).
   have hne : (blocked (gap_forms h) q).card ≠ (gap_forms h).card :=
     fun e => ((h_eq _ q hqP hcop).mp e) hdvd
-  have hle := h_le (gap_forms h) q hqP hcop
-  rw [gap_forms_card hh] at hne hle
-  -- and it blocks 0 (the form n).
-  have h0 : 0 ∈ blocked (gap_forms h) q :=
-    gap_mem_blocked.mpr ⟨hqP.pos, (1, 0), by simp [gap_forms], by simp⟩
-  have h1 : 1 ≤ (blocked (gap_forms h) q).card := Finset.card_pos.mpr ⟨0, h0⟩
-  -- q divides h: otherwise q minus the remainder of h is a second blocked position.
+  rw [gap_forms_card hh] at hne
+  -- The wheel blocks one position if it divides h and two otherwise (shared `PatternFacts`),
+  have hbc : blocked_count (gap_forms h) q = if q ∣ h then 1 else 2 :=
+    RNS.PatternFacts.blocked_count_shift q h hqP.pos hh.ne'
+  -- so it divides h.
   have hqh : q ∣ h := by
     by_contra hnd
-    have hm0 : h % q ≠ 0 := fun e => hnd (Nat.dvd_of_mod_eq_zero e)
-    have hml : h % q < q := Nat.mod_lt h hqP.pos
-    have hd := Nat.mod_add_div h q
-    obtain ⟨a, ha⟩ : ∃ a, a = h / q := ⟨_, rfl⟩
-    obtain ⟨b, hb⟩ : ∃ b, b = h % q := ⟨_, rfl⟩
-    rw [← ha, ← hb] at hd
-    rw [← hb] at hm0 hml
-    have hr : q - b ∈ blocked (gap_forms h) q := by
-      refine gap_mem_blocked.mpr ⟨by omega, (1, h), by simp [gap_forms], ?_⟩
-      show (1 * (q - b) + h) % q = 0
-      have e : 1 * (q - b) + h = q * a + q := by omega
-      rw [e, Nat.add_mod_right, Nat.mul_mod_right]
-    have h2 := gap_two_le_blocked h0 hr (by omega)
-    omega
+    rw [if_neg hnd] at hbc
+    exact hne hbc
   -- So q is an odd prime factor of h, and it blocks exactly one position.
   refine ⟨Finset.mem_filter.mpr ⟨Nat.mem_primeFactors.mpr ⟨hqP, hqh, hh.ne'⟩, by omega⟩, ?_⟩
-  unfold blocked_count
-  omega
+  rw [hbc, if_pos hqh]
 
 /-- **Step.** The bad factor of the pair is at most the gap correction. -/
-theorem gap_bad_factor_le (h_le : blocked_le_card) (h_eq : blocked_eq_card_iff) {h : ℕ}
+theorem gap_bad_factor_le (h_eq : blocked_eq_card_iff) {h : ℕ}
     (hh : 0 < h) : bad_factor (gap_forms h) ≤ odd_divisor_correction h := by
   unfold bad_factor odd_divisor_correction
   calc ∏ q ∈ (bad_product (gap_forms h)).natAbs.primeFactors.filter
@@ -364,16 +330,16 @@ theorem gap_bad_factor_le (h_le : blocked_le_card) (h_eq : blocked_eq_card_iff) 
           (fun q => (gap_forms h).card < q), ((q : ℝ) - 1) / ((q : ℝ) - 2) := by
         -- Each bad wheel blocks one position out of two forms: (q − 1)/(q − 2).
         refine Finset.prod_congr rfl (fun q hq => ?_)
-        rw [(gap_bad_wheel h_le h_eq hh hq).2, gap_forms_card hh]
+        rw [(gap_bad_wheel h_eq hh hq).2, gap_forms_card hh]
         first | (push_cast; ring) | push_cast | norm_num
     _ ≤ ∏ p ∈ h.primeFactors.filter (fun p => p ≠ 2), ((p : ℝ) - 1) / ((p : ℝ) - 2) := by
         -- The bad wheels are odd prime factors of h, and adding the rest only makes the product
         -- larger (each factor is at least 1).
         apply Finset.prod_le_prod_of_subset_of_one_le₀
         · intro q hq
-          exact (gap_bad_wheel h_le h_eq hh hq).1
+          exact (gap_bad_wheel h_eq hh hq).1
         · intro q hq
-          have := one_le_corr (three_le_of_mem (gap_bad_wheel h_le h_eq hh hq).1)
+          have := one_le_corr (three_le_of_mem (gap_bad_wheel h_eq hh hq).1)
           linarith
         · intro p hp _
           exact one_le_corr (three_le_of_mem hp)
@@ -402,7 +368,7 @@ theorem gap_pair_bound_ford_step (h_count : pattern_count_le) (h_le : blocked_le
   -- The bound for the two forms of gap h,
   have hb := hC (gap_forms h) (gap_forms_primitive h) (gap_forms_card hh) N hN
   -- and the bad factor is at most the correction.
-  have hbad := gap_bad_factor_le h_le h_eq hh
+  have hbad := gap_bad_factor_le h_eq hh
   have hbad0 := bad_factor_nonneg_gap h_le hh
   have hQ := quotient_nonneg N
   rw [gap_count_eq]
