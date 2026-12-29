@@ -16,7 +16,7 @@ Each bound below is a property of the wheels alone. "Open past $`n`$" means divi
 
 **O(n):** the $`n-1`$ consecutive numbers starting at $`n^2-n+1`$ contain one that is open past $`n-1`$, and the $`n-1`$ starting at $`n^2+1`$ contain one that is open past $`n`$.
 
-Each bound is stated at these windows only. The forms for every window of the same length are false (for J, first at $`n = 43`$; for all three, at large sizes by Rankin's bound, see `ErdosRankinBound`; for O already at $`n = 2`$). They were stated that way until a review on 2026-12-27, which made the three claims resting on them empty; the proofs only ever used these windows.
+Each bound is stated at these windows only. The forms for every window of the same length are false (for J, first at $`n = 43`$; for all three, at large sizes by Rankin's bound, see `ErdosRankinBound`; for O already at $`n = 2`$).
 
 **Legendre's conjecture:** for $`n \ge 1`$ there is a prime between $`n^2`$ and $`(n+1)^2`$.
 
@@ -28,8 +28,8 @@ Each bound is stated at these windows only. The forms for every window of the sa
 
 ## Claims
 
-<a id="legendre_of_jacobsthal"></a>
-### `legendre_of_jacobsthal`
+<a id="legendre_of_window_bound"></a>
+### `legendre_of_window_bound`
 
 If, for every n ≥ 1, the run of 2n numbers just above n² contains one that no prime up to n divides, then there is always a prime between n² and (n + 1)².
 
@@ -46,20 +46,20 @@ The survivor bound gives Legendre's conjecture.
 up to n divides, then there is always a prime between n² and (n + 1)².
 
 **The survivor bound gives Legendre.** -/
-def legendre_of_jacobsthal : Prop :=
-  (∀ n, 1 ≤ n → jacobsthal_bound_holds n) → legendre_conjecture
+def legendre_of_window_bound : Prop :=
+  (∀ n, 1 ≤ n → legendre_window_bound n) → legendre_conjecture
 ```
 
 **Terms used:**
 
-- `jacobsthal_bound_holds` (this node) — The survivor bound behind Legendre (open): the run of twice-n consecutive numbers starting just above n² is not entirely blocked by the primes up to n.
+- `legendre_window_bound` (this node) — The survivor bound behind Legendre (open): the run of twice-n consecutive numbers starting just above n² is not entirely blocked by the primes up to n.
 - `legendre_conjecture` (this node) — Legendre's conjecture (open): a prime lies strictly between every two consecutive squares from 1 on.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
-**Open conjectures in its hypotheses (assumed, never claimed):** `jacobsthal_bound_holds`
+**Open conjectures in its hypotheses (assumed, never claimed):** `legendre_window_bound`
 
-**Proof:** `RNS.GapConjectures.legendre_of_jacobsthal_holds` in [`RNSSolutions/GapConjectures.lean`](../../RNSSolutions/GapConjectures.lean)
+**Proof:** `RNS.GapConjectures.legendre_of_window_bound_holds` in [`RNSSolutions/GapConjectures.lean`](../../RNSSolutions/GapConjectures.lean)
 
 <a id="brocard_of_four_survivors"></a>
 ### `brocard_of_four_survivors`
@@ -81,17 +81,17 @@ of any two consecutive primes from 3 on.
 
 **The four-survivor bound gives Brocard.** -/
 def brocard_of_four_survivors : Prop :=
-  (∀ p, p.Prime → 3 ≤ p → four_survivors_bound_holds p) → brocard_conjecture
+  (∀ p, p.Prime → 3 ≤ p → four_survivors_bound p) → brocard_conjecture
 ```
 
 **Terms used:**
 
-- `four_survivors_bound_holds` (this node) — The survivor bound behind Brocard (open): the window of length 4p + 4 starting at p² holds at least 4 numbers that no prime up to p divides.
+- `four_survivors_bound` (this node) — The survivor bound behind Brocard (open): the window of length 4p + 4 starting at p² holds at least 4 numbers that no prime up to p divides.
 - `brocard_conjecture` (this node) — Brocard's conjecture (open): between the squares of two consecutive primes from 3 on there are at least 4 primes.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
-**Open conjectures in its hypotheses (assumed, never claimed):** `four_survivors_bound_holds`
+**Open conjectures in its hypotheses (assumed, never claimed):** `four_survivors_bound`
 
 **Proof:** `RNS.GapConjectures.brocard_of_four_survivors_holds` in [`RNSSolutions/GapConjectures.lean`](../../RNSSolutions/GapConjectures.lean)
 
@@ -116,17 +116,17 @@ another between n² and n² + n.
 
 **The two-sided survivor bound gives Oppermann.** -/
 def oppermann_of_bound : Prop :=
-  (∀ n, 2 ≤ n → oppermann_bound_holds n) → oppermann_conjecture
+  (∀ n, 2 ≤ n → oppermann_window_bound n) → oppermann_conjecture
 ```
 
 **Terms used:**
 
-- `oppermann_bound_holds` (this node) — The survivor bound behind Oppermann (open), on both sides of n squared: the run of n − 1 numbers starting just above n² − n has one that no prime up to n − 1 divides, and the run of n − 1 numbers starting just above n² has one that no prime up to n divides.
+- `oppermann_window_bound` (this node) — The survivor bound behind Oppermann (open), on both sides of n squared: the run of n − 1 numbers starting just above n² − n has one that no prime up to n − 1 divides, and the run of n − 1 numbers starting just above n² has one that no prime up to n divides.
 - `oppermann_conjecture` (this node) — Oppermann's conjecture (open): for every n from 2 on, a prime lies strictly between n² − n and n², and another strictly between n² and n² + n.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
-**Open conjectures in its hypotheses (assumed, never claimed):** `oppermann_bound_holds`
+**Open conjectures in its hypotheses (assumed, never claimed):** `oppermann_window_bound`
 
 **Proof:** `RNS.GapConjectures.oppermann_of_bound_holds` in [`RNSSolutions/GapConjectures.lean`](../../RNSSolutions/GapConjectures.lean)
 
@@ -233,7 +233,7 @@ def brocard_of_oppermann : Prop :=
 
 ## Explanation
 
-Each named survivor bound, a statement about one window just above a square, implies its conjecture; Oppermann's conjecture implies both Andrica's and Legendre's, giving Legendre two independent routes.
+Each named survivor bound, a statement about one window at or just above a square, implies its conjecture; Oppermann's conjecture implies Andrica's, Legendre's and Brocard's, giving Legendre and Brocard two independent routes each. Brocard from Oppermann is new here, not from the source.
 
 **Key step:** A composite number below (m + 1)² always has a prime factor at most m, so any number in the window that escapes every prime up to m must be prime; each bound on survivors therefore turns straight into a prime in the window.
 
@@ -268,6 +268,8 @@ How this node was found and built, including changes of approach that the final 
 - 2026-11-12: GapConjectures: record the known methods behind the Brocard window ideas (Legendre's sieve, Buchstab's identity, Harman's split); add docs/BROCARD_NOTES.md
 - 2026-11-22: UnitSquares24, BrocardWindowLength, QuadraticCharSum, StepanovWeil, HasseCurve, VonKochBound, BirchTateRational; GapConjectures: Brocard from Oppermann (draft)
 - 2026-11-22: UnitSquares24, BrocardWindowLength, QuadraticCharSum, HasseCurve, VonKochBound, BirchTateRational, GapConjectures (Brocard from Oppermann): built clean (standard axioms); StepanovWeil cited; node list and graph
+- 2026-12-27: The three survivor bounds were first stated for every window of their length; those forms are false (see notation), which made the three claims resting on them empty. They are now stated at the windows the proofs use
+- 2026-12-29: Outside review: the survivor bounds renamed legendre_window_bound, four_survivors_bound and oppermann_window_bound (a _holds name means a proved claim here, and Jacobsthal's bound is a different, false statement), with legendre_of_jacobsthal renamed legendre_of_window_bound; the composite-number argument proved once, from Mathlib's Nat.minFac_sq_le_self
 
 ## Files
 

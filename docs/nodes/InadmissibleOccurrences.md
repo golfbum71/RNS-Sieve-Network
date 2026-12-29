@@ -90,7 +90,7 @@ If an offset pattern covers every position on some wheel, every prime occurrence
 
 Published work this node rests on or relates to; each entry says how.
 
-- [DeepMind formal-conjectures, OeisA1223.conjecture (statement; proof hosted by Epoch AI)](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/OEIS/1223.lean) — implies, mathematically, the negation of OeisA1223.conjecture (the link to its n-th-prime formulation is not formalized)
+- [DeepMind formal-conjectures, OeisA1223.conjecture (statement; proof hosted by Epoch AI)](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/OEIS/1223.lean) — implies, mathematically, OeisA1223.conjecture, which states that the guess (every gap block from the third gap on recurs infinitely often) is false; the block 2, 4, 2, 4, 2 is the counterexample (the link to its n-th-prime formulation is not formalized)
 
 ## Related nodes
 
