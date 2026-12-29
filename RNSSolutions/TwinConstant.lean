@@ -29,16 +29,6 @@ namespace RNS.TwinConstant
 
 open RNS.WheelFacts
 
-/-- The wheel's factor minus 1, the part that differs from a wheel that blocks nothing. -/
-private noncomputable def singular_series_delta (T : Finset Nat) (p : Nat) : Real :=
-  singular_series_factor T p - 1
-
-/-- **Routine.** The factor is 1 plus that difference. -/
-private theorem factor_eq_one_add (T : Finset Nat) (p : Nat) :
-    singular_series_factor T p = 1 + singular_series_delta T p := by
-  unfold singular_series_delta
-  ring
-
 /-- **Routine.** On a wheel above 2, the twin pattern covers 2 positions (0 and 2 are both below
 it). -/
 private theorem w_twin_eq_two (p : Nat) (hp2 : 2 < p) :

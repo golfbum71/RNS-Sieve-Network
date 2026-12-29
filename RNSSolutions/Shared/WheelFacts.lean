@@ -5,6 +5,7 @@ Authors: Geoffrey Fischer
 -/
 import Mathlib.NumberTheory.PrimeCounting   -- `Nat.primesLE`
 import Mathlib.Data.Nat.ModEq              -- `Nat.ModEq.cancel_right_of_coprime`
+import Mathlib.Tactic.Ring
 import RNSNetwork.Vocabulary
 
 /-!
@@ -18,6 +19,8 @@ Small facts read straight off the shared definitions, kept once.
 * `primesLE_eq_active_primes`: Mathlib's "primes up to n" are the wheels below n + 1.
 * `w_eq_card_of_lt`, `w_singleton_zero`: positions covered by a pattern whose
   offsets are all below the wheel, and by the single offset 0.
+* `singular_series_delta`, `factor_eq_one_add`: a wheel's singular-series
+  factor, written as 1 plus a small difference.
 * `card_ap_offsets_le`: an evenly spaced run has at most as many offsets as terms.
 * `w_ap_offsets_of_dvd`: a wheel dividing the spacing of an evenly spaced run
   is covered at one position only.
@@ -69,6 +72,17 @@ theorem w_eq_card_of_lt (T : Finset Nat) (p : Nat) (hT : ∀ t ∈ T, t < p) :
 /-- **Routine.** The single offset 0 covers one position on every wheel. -/
 theorem w_singleton_zero (q : Nat) : w ({0} : Finset Nat) q = 1 := by
   simp [w]
+
+/-- A wheel's singular-series factor minus 1: how far it is from a wheel that blocks nothing
+extra. -/
+noncomputable def singular_series_delta (T : Finset Nat) (p : Nat) : Real :=
+  singular_series_factor T p - 1
+
+/-- **Routine.** The factor is 1 plus that difference. -/
+theorem factor_eq_one_add (T : Finset Nat) (p : Nat) :
+    singular_series_factor T p = 1 + singular_series_delta T p := by
+  unfold singular_series_delta
+  ring
 
 /-- **Routine.** An evenly spaced run has at most as many different offsets as terms. -/
 theorem card_ap_offsets_le (d k : Nat) : (ap_offsets d k).card ≤ k := by
