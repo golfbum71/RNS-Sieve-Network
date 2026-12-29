@@ -69,7 +69,9 @@ import RNSSolutions.HasseCurve
 import RNSSolutions.QuadraticCharSum
 import RNSSolutions.BirchTateRational
 import RNSSolutions.TeamShift
+import RNSSolutions.ResidueReduction
 import RNSSolutions.FieldSizeTimes
+import RNSSolutions.TightFromBlockedRun
 import RNSSolutions.GoldbachStacks
 import RNSSolutions.CollatzHub
 import RNSSolutions.TerrasStoppingTime
@@ -761,8 +763,30 @@ theorem RNS.TeamShift.team_shift_step_holds : RNS.TeamShift.team_shift_step :=
 #print axioms RNS.TeamShift.team_shift_holds
 #print axioms RNS.TeamShift.team_shift_step_holds
 
+/-- `TeamShift` → `ResidueReduction`: a passing residue check forces the wheel into every
+counterexample. Conditional only through the hypotheses inside the claim (the conjecture for
+one runner fewer, and the residue check itself). -/
+theorem RNS.ResidueReduction.residue_check_forces_divisor_holds :
+    RNS.ResidueReduction.residue_check_forces_divisor :=
+  RNS.ResidueReduction.residue_check_forces_divisor_step RNS.TeamShift.team_shift_holds
 
+#print axioms RNS.ResidueReduction.residue_check_forces_divisor_holds
 
+/-- `FieldSizeTimes` → `TightFromBlockedRun`: a run of numbers blocked by the wheels of `r` makes
+the consecutive speeds with `r` sped up a tight lonely-runner set. -/
+theorem RNS.TightFromBlockedRun.single_acceleration_tight_holds :
+    RNS.TightFromBlockedRun.single_acceleration_tight :=
+  RNS.TightFromBlockedRun.single_acceleration_tight_step RNS.FieldSizeTimes.field_size_far_iff_holds
+
+#print axioms RNS.TightFromBlockedRun.single_acceleration_tight_holds
+
+/-- `FieldSizeTimes` → `TightFromBlockedRun`: several runners sped up from blocked runs give a
+tight lonely-runner set (Goddyn and Wong, Theorem 3.1). -/
+theorem RNS.TightFromBlockedRun.several_acceleration_tight_holds :
+    RNS.TightFromBlockedRun.several_acceleration_tight :=
+  RNS.TightFromBlockedRun.several_acceleration_tight_step RNS.FieldSizeTimes.field_size_far_iff_holds
+
+#print axioms RNS.TightFromBlockedRun.several_acceleration_tight_holds
 
 /-- `CRT` → `GoldbachStacks`: no combined cycle of wheels forces a gap. -/
 theorem RNS.GoldbachStacks.wheels_no_gap_holds : RNS.GoldbachStacks.wheels_no_gap :=
