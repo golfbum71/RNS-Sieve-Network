@@ -574,9 +574,9 @@ graph LR
   subgraph s9["<b>32. BirdseySchay — the twin share carried below the ceiling</b>"]
     c18["corrected_share_limit"]
     c19["next_prime_ratio"]
-    c20["twin_count_at_squares"]
-    c21["birdsey_schay_implies_twin_asymptotic"]
-    c22["birdsey_schay_implies_infinite_twin_primes"]
+    c20["twin_count_at_squares_of_birdsey_schay_heuristic"]
+    c21["hardy_littlewood_twin_of_birdsey_schay_heuristic"]
+    c22["infinite_twin_primes_of_birdsey_schay_heuristic"]
   end
   subgraph s10["<b>48. GallagherAverage — the wheel correction is 1 on average</b>"]
     c23["singular_series_average_one"]
@@ -768,9 +768,9 @@ graph LR
   click c57 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/ShareAsymptotics.md#survivor_share_asymptotic" _blank
   click c18 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/BirdseySchay.md#corrected_share_limit" _blank
   click c19 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/BirdseySchay.md#next_prime_ratio" _blank
-  click c20 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/BirdseySchay.md#twin_count_at_squares" _blank
-  click c21 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/BirdseySchay.md#birdsey_schay_implies_twin_asymptotic" _blank
-  click c22 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/BirdseySchay.md#birdsey_schay_implies_infinite_twin_primes" _blank
+  click c20 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/BirdseySchay.md#twin_count_at_squares_of_birdsey_schay_heuristic" _blank
+  click c21 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/BirdseySchay.md#hardy_littlewood_twin_of_birdsey_schay_heuristic" _blank
+  click c22 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/BirdseySchay.md#infinite_twin_primes_of_birdsey_schay_heuristic" _blank
   click c23 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/GallagherAverage.md#singular_series_average_one" _blank
   click c24 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/PrimeGapsBridge.md#admissible_iff_primegaps" _blank
   click c25 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/BadWheels.md#blocked_le_card" _blank
@@ -1605,7 +1605,7 @@ graph LR
   subgraph s21["32. BirdseySchay (in Patterns, admissibility and the Hardy-Littlewood constants)"]
     c41["corrected_share_limit"]
     c42["next_prime_ratio"]
-    c43["twin_count_at_squares"]
+    c43["twin_count_at_squares_of_birdsey_schay_heuristic"]
   end
   subgraph s22["69. BrunAnalytic (in Sieve methods)"]
     c44["twin_product_bound"]
@@ -1720,7 +1720,7 @@ graph LR
   click c13 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/ShareAsymptotics.md#pattern_share_asymptotic" _blank
   click c41 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/BirdseySchay.md#corrected_share_limit" _blank
   click c42 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/BirdseySchay.md#next_prime_ratio" _blank
-  click c43 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/BirdseySchay.md#twin_count_at_squares" _blank
+  click c43 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/BirdseySchay.md#twin_count_at_squares_of_birdsey_schay_heuristic" _blank
   click c14 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/MertensSecond.md#mertens_second_remainder" _blank
   click c15 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/MertensSecond.md#prime_reciprocal_upper" _blank
   click c44 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/BrunAnalytic.md#twin_product_bound" _blank
@@ -2494,11 +2494,11 @@ The results nothing else builds on, each with everything beneath it.
     - [`MertensThird.survivor_share_eq_exp_remainder`](docs/nodes/MertensThird.md#survivor_share_eq_exp_remainder) — proved in Lean
   - [`PrimeNumberTheorem.prime_number_theorem`](docs/nodes/PrimeNumberTheorem.md#prime_number_theorem) — proved in Lean
     - [`PrimeNumberTheorem.pnt_equivalent`](docs/nodes/PrimeNumberTheorem.md#pnt_equivalent) — outside source, proved in Lean in another project
-- [`BirdseySchay.birdsey_schay_implies_infinite_twin_primes`](docs/nodes/BirdseySchay.md#birdsey_schay_implies_infinite_twin_primes) — proved in Lean, assuming open conjecture(s)
+- [`BirdseySchay.infinite_twin_primes_of_birdsey_schay_heuristic`](docs/nodes/BirdseySchay.md#infinite_twin_primes_of_birdsey_schay_heuristic) — proved in Lean, assuming open conjecture(s)
   - `birdsey_schay_heuristic` — open conjecture, taken as a hypothesis
-  - [`BirdseySchay.birdsey_schay_implies_twin_asymptotic`](docs/nodes/BirdseySchay.md#birdsey_schay_implies_twin_asymptotic) — proved in Lean, assuming open conjecture(s)
+  - [`BirdseySchay.hardy_littlewood_twin_of_birdsey_schay_heuristic`](docs/nodes/BirdseySchay.md#hardy_littlewood_twin_of_birdsey_schay_heuristic) — proved in Lean, assuming open conjecture(s)
     - `birdsey_schay_heuristic` — open conjecture, taken as a hypothesis
-    - [`BirdseySchay.twin_count_at_squares`](docs/nodes/BirdseySchay.md#twin_count_at_squares) — proved in Lean, assuming open conjecture(s)
+    - [`BirdseySchay.twin_count_at_squares_of_birdsey_schay_heuristic`](docs/nodes/BirdseySchay.md#twin_count_at_squares_of_birdsey_schay_heuristic) — proved in Lean, assuming open conjecture(s)
       - `birdsey_schay_heuristic` — open conjecture, taken as a hypothesis
       - [`BirdseySchay.corrected_share_limit`](docs/nodes/BirdseySchay.md#corrected_share_limit) — proved in Lean
         - [`TwinShare.twin_share_eq_prod`](docs/nodes/TwinShare.md#twin_share_eq_prod) — proved in Lean
@@ -3122,7 +3122,7 @@ exactly the following, each recorded as such rather than claimed:
 - `four_survivors_bound` — assumed by [`GapConjectures.brocard_of_four_survivors`](docs/nodes/GapConjectures.md#brocard_of_four_survivors)
 - `oppermann_window_bound` — assumed by [`GapConjectures.oppermann_of_bound`](docs/nodes/GapConjectures.md#oppermann_of_bound)
 - `oppermann_conjecture` — assumed by [`GapConjectures.andrica_of_oppermann`](docs/nodes/GapConjectures.md#andrica_of_oppermann), [`GapConjectures.legendre_of_oppermann`](docs/nodes/GapConjectures.md#legendre_of_oppermann), [`GapConjectures.brocard_of_oppermann`](docs/nodes/GapConjectures.md#brocard_of_oppermann)
-- `birdsey_schay_heuristic` — assumed by [`BirdseySchay.twin_count_at_squares`](docs/nodes/BirdseySchay.md#twin_count_at_squares), [`BirdseySchay.birdsey_schay_implies_twin_asymptotic`](docs/nodes/BirdseySchay.md#birdsey_schay_implies_twin_asymptotic), [`BirdseySchay.birdsey_schay_implies_infinite_twin_primes`](docs/nodes/BirdseySchay.md#birdsey_schay_implies_infinite_twin_primes)
+- `birdsey_schay_heuristic` — assumed by [`BirdseySchay.twin_count_at_squares_of_birdsey_schay_heuristic`](docs/nodes/BirdseySchay.md#twin_count_at_squares_of_birdsey_schay_heuristic), [`BirdseySchay.hardy_littlewood_twin_of_birdsey_schay_heuristic`](docs/nodes/BirdseySchay.md#hardy_littlewood_twin_of_birdsey_schay_heuristic), [`BirdseySchay.infinite_twin_primes_of_birdsey_schay_heuristic`](docs/nodes/BirdseySchay.md#infinite_twin_primes_of_birdsey_schay_heuristic)
 - `bateman_horn_sq_add_one` — assumed by [`PolynomialPatterns.landau_of_bateman_horn`](docs/nodes/PolynomialPatterns.md#landau_of_bateman_horn)
 - `bateman_horn_conjecture` — assumed by 
 - `lonely_runner_upto` — assumed by [`TeamShift.team_shift_step`](docs/nodes/TeamShift.md#team_shift_step), [`ResidueReduction.residue_check_forces_divisor`](docs/nodes/ResidueReduction.md#residue_check_forces_divisor)
@@ -3279,6 +3279,8 @@ Nodes that apply the RNS to published work: proven results, cited theorems, or s
   - [Bonse's inequality (Wikipedia), after H. Bonse, Archiv der Mathematik und Physik 3 (12) (1907), 292-295](https://en.wikipedia.org/wiki/Bonse%27s_inequality) — the inequality this node proves, in the network's ceiling language
   - [Bonse's Inequality along Subsequences of Primes, Integers 26 (2026)](https://math.colgate.edu/~integers/aa99/aa99.pdf) — survey of extensions (higher powers, Panaitopol, Zhang)
 - [`PillaiBrauer`](docs/nodes/PillaiBrauer.md)
+  - [S. S. Pillai, On m consecutive integers I, Proc. Indian Acad. Sci. Sect. A 11 (1940), 6-12](https://doi.org/10.1007/BF03050543) — the bound 16, and runs of every length from 17 to 430 with no member coprime to the others
+  - [A. Brauer, On a property of k consecutive integers, Bull. Amer. Math. Soc. 47 (1941), 328-331](https://doi.org/10.1090/S0002-9904-1941-07455-0) — such runs for every length from 17 on (not formalized here)
   - [M. Waldschmidt, S. S. Pillai's work on consecutive integers (lecture notes, 2006)](https://webusers.imj-prg.fr/%7Emichel.waldschmidt/articles/pdf/Kumbakonam21122006.pdf) — states both halves and the run from 2184 with shifts by multiples of 30030
   - [Arithmetic Progressions in a Unique Factorization Domain (arXiv:1108.1267)](https://ar5iv.labs.arxiv.org/html/1108.1267) — history of Pillai's and Brauer's results and the arithmetic-progression form
 - [`KanoldBound`](docs/nodes/KanoldBound.md)

@@ -361,16 +361,16 @@ Proved without it: the corrected share times log q tends to half the twin-prime
 constant (`corrected_share_limit`, from `TwinShare` and `ShareAsymptotics`), and
 neighbouring primes have ratio tending to 1 (`next_prime_ratio`, from the prime
 number theorem). Proved from it: the twin count is Hardy and Littlewood's
-prediction at the prime squares (`twin_count_at_squares`) and then at every
-bound (`birdsey_schay_implies_twin_asymptotic`), by squeezing each bound
+prediction at the prime squares (`twin_count_at_squares_of_birdsey_schay_heuristic`) and then at every
+bound (`hardy_littlewood_twin_of_birdsey_schay_heuristic`), by squeezing each bound
 between neighbouring prime squares. So the single Mertens correction lands
 exactly on Hardy and Littlewood's constant. Joined to `HardyLittlewood`, the
 heuristic gives infinitely many twin primes
-(`birdsey_schay_implies_infinite_twin_primes`). Numerically, below 9973²: 438,192
+(`infinite_twin_primes_of_birdsey_schay_heuristic`). Numerically, below 9973²: 438,192
 twin pairs against the heuristic's 410,353 (ratio 1.068) and the plain
 Hardy–Littlewood term's 387,236 (ratio 1.132).
 - Sources: [J. S. Birdsey and G. Schay, A Sieve for Twin Primes, arXiv:1906.09220](https://arxiv.org/abs/1906.09220) — the heuristic (Eq. 14) and Eq. 16; [OEIS A005597](https://oeis.org/A005597) — the twin-prime constant
-- Lean: `corrected_share_limit`, `next_prime_ratio`, `twin_count_at_squares`, `birdsey_schay_implies_twin_asymptotic`, `birdsey_schay_implies_infinite_twin_primes`
+- Lean: `corrected_share_limit`, `next_prime_ratio`, `twin_count_at_squares_of_birdsey_schay_heuristic`, `hardy_littlewood_twin_of_birdsey_schay_heuristic`, `infinite_twin_primes_of_birdsey_schay_heuristic`
 - Rests on: `TwinShare`, `ShareAsymptotics`, `PrimeNumberTheorem`, `TwinConstant`, `SingularSeries`, `Admissibility`, `HardyLittlewood`
 - Open inputs: `birdsey_schay_heuristic`
 - Status: Built clean (standard axioms only); conditional on the heuristic for the last three claims (the third added 2026-12-23)
@@ -448,11 +448,13 @@ ceiling 121 lies inside the cycle 210, and it stays inside.
   (Geoffrey Fischer, 2026-11-05).
 
 ### 45. `PillaiBrauer` — runs where no member is coprime to all the others
-Among any 16 or fewer consecutive positive integers one is coprime to all the
-others (Pillai; now proved here). From 17 on this fails through the wheels up to 13:
-every member of the run 2184 to 2200 shares one of 2, 3, 5, 7, 11, 13 with
-another member, and shifting by any multiple of the cycle 30030 keeps that.
-- Prior work: Pillai (1940), Brauer (1941).
+Among any 16 or fewer consecutive integers one is coprime to all the others
+(Pillai, for positive integers; proved here, also for the run starting at 0). At
+length 17 this fails through the wheels up to 13: every member of the run 2184
+to 2200 shares one of 2, 3, 5, 7, 11, 13 with another member, and shifting by
+any multiple of the cycle 30030 keeps that. That it fails for every length from
+17 on is Brauer's theorem, not formalized here.
+- Prior work: Pillai (1940; the bound 16, and lengths 17 to 430), Brauer (1941; every length from 17).
 - Lean: `pillai_sixteen`, `pillai_witness_17`, `pillai_witness_17_repeats`
   (all proved in `RNSSolutions/PillaiBrauer.lean`)
 - Rests on: Vocabulary only
