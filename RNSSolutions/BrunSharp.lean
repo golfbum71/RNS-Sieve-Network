@@ -134,7 +134,7 @@ theorem sharp_core (B : ℝ) (hB0 : 0 ≤ B)
   have htR : ((2 * m : ℕ) : ℝ) = 2 * (m : ℝ) := by push_cast; ring
   have ht1R : ((2 * m + 1 : ℕ) : ℝ) = 2 * (m : ℝ) + 1 := by push_cast; ring
   -- Part 1: the truncation error is at most 1/ℓ².
-  have hE : esymm_k (active_primes L) twin_g (2 * m + 1) ≤ 1 / ell ^ 2 := by
+  have hE : ((active_primes L).val.map twin_g).esymm (2 * m + 1) ≤ 1 / ell ^ 2 := by
     have he : Real.exp 1 ≤ 11 / 4 := (Real.exp_one_lt_d9.trans (by norm_num)).le
     have h3 : Real.exp 1 * ∑ p ∈ active_primes L, twin_g p ≤ 11 / 4 * (2 * lam + 2 * B) := by
       calc Real.exp 1 * ∑ p ∈ active_primes L, twin_g p
@@ -198,7 +198,7 @@ theorem sharp_core (B : ℝ) (hB0 : 0 ≤ B)
   -- 1/ℓ² ≤ λ²/ℓ², since λ ≥ 1.
   have hone : 1 / ell ^ 2 ≤ lam ^ 2 / ell ^ 2 :=
     div_le_div_of_nonneg_right (by nlinarith [hlamsq]) hell2pos.le
-  have hPE : ∏ p ∈ active_primes L, (1 - twin_g p) + esymm_k (active_primes L) twin_g (2 * m + 1)
+  have hPE : ∏ p ∈ active_primes L, (1 - twin_g p) + ((active_primes L).val.map twin_g).esymm (2 * m + 1)
       ≤ 513 * (lam ^ 2 / ell ^ 2) := by linarith
   have hmul := mul_le_mul_of_nonneg_left hPE hN0
   have hmul2 := mul_le_mul_of_nonneg_left hone hN0

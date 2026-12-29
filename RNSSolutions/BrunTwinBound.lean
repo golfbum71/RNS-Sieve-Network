@@ -92,7 +92,7 @@ theorem twin_sifted_bound_step (hbon : bonferroni_even_fn) (hcount : shift_multi
   have hN : (0 : ℝ) ≤ (N : ℝ) := Nat.cast_nonneg N
   -- so multiply the truncation bound by N.
   have h3 := mul_le_mul_of_nonneg_left
-    (show trunc_prod W twin_g t ≤ ∏ p ∈ W, (1 - twin_g p) + esymm_k W twin_g (t + 1) by linarith)
+    (show trunc_prod W twin_g t ≤ ∏ p ∈ W, (1 - twin_g p) + (W.val.map twin_g).esymm (t + 1) by linarith)
     hN
   -- Chain the three bounds.
   linarith

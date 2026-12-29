@@ -44,7 +44,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/BrunTwinCount.lean
     declaration: RNS.BrunTwinCount.shift_multiples_count_step
-    note: "Lean proof checked by `lake build RNSSolutions` (standard axioms only); the step takes its imports as named hypotheses, joined in RNSSolutions/Assemble.lean as `…_holds`. Recorded as noncompliant only because no Comparator receipt exists yet."
+    note: "Lean proof checked by `lake build RNSSolutions` (standard axioms only); the step takes its imports as named hypotheses, joined in RNSSolutions/Assemble.lean as `RNS.BrunTwinCount.shift_multiples_count_holds`. Recorded as noncompliant only because no Comparator receipt exists yet."
   designated: lean-proof
 sources:
 - title: Brun sieve (Wikipedia)

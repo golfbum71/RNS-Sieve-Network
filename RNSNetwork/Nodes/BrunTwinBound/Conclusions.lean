@@ -53,7 +53,7 @@ error), plus an error from each set of wheels used.
 def twin_sifted_bound : Prop :=
   ∀ (W : Finset Nat) (N t : Nat), (∀ q ∈ W, q.Prime) → Even t →
     ((sifted W (fun n => n * (n + 2)) N).card : ℝ) ≤
-      (N : ℝ) * (∏ p ∈ W, (1 - twin_g p) + esymm_k W twin_g (t + 1))
+      (N : ℝ) * (∏ p ∈ W, (1 - twin_g p) + (W.val.map twin_g).esymm (t + 1))
         + ∑ D ∈ W.powerset.filter (fun D => D.card ≤ t), ((twin_rho D : ℕ) : ℝ)
 
 /-- The twin prime pairs whose smaller member is at most `N`. -/

@@ -46,13 +46,12 @@ more wheel. -/
 def truncation_error : Prop :=
   ∀ {ι : Type} (W : Finset ι) (x : ι → ℝ) (t : Nat), (∀ p ∈ W, 0 ≤ x p ∧ x p ≤ 1) →
     0 ≤ (-1 : ℝ) ^ t * (trunc_prod W x t - ∏ p ∈ W, (1 - x p)) ∧
-    (-1 : ℝ) ^ t * (trunc_prod W x t - ∏ p ∈ W, (1 - x p)) ≤ esymm_k W x (t + 1)
+    (-1 : ℝ) ^ t * (trunc_prod W x t - ∏ p ∈ W, (1 - x p)) ≤ (W.val.map x).esymm (t + 1)
 ```
 
 **Terms used:**
 
 - `trunc_prod` (this node) — Inclusion–exclusion for the product of one minus each share, stopped after the sets of at most `t` wheels.
-- `esymm_k` (this node) — The sum, over the sets of exactly `k` wheels, of the product of their shares: the `k`-th elementary symmetric sum of the shares.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
@@ -83,12 +82,8 @@ wheels of the product of their shares is at most the total share to the `k`,
 divided by `k` factorial. -/
 def esymm_power_bound : Prop :=
   ∀ {ι : Type} (W : Finset ι) (x : ι → ℝ) (k : Nat), (∀ p ∈ W, 0 ≤ x p) →
-    esymm_k W x k ≤ (∑ p ∈ W, x p) ^ k / (k.factorial : ℝ)
+    (W.val.map x).esymm k ≤ (∑ p ∈ W, x p) ^ k / (k.factorial : ℝ)
 ```
-
-**Terms used:**
-
-- `esymm_k` (this node) — The sum, over the sets of exactly `k` wheels, of the product of their shares: the `k`-th elementary symmetric sum of the shares.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
@@ -123,6 +118,7 @@ How this node was found and built, including changes of approach that the final 
 - 2026-12-29: Outside review: Brun stage numbers dropped from the text; the empty-set facts come from Mathlib's Finset.powersetCard_zero; esymm_k noted as equal to Mathlib's Multiset.esymm; pow_add_ge renamed pow_succ_add_mul_pow_le_add_pow
 - 2026-12-29: Outside review: the one-wheel steps now come from Mathlib's Multiset.esymm_cons (through Finset.esymm_map_val) and from the shared BrunSieveFacts.bounded_sets_insert; an earlier note wrongly said Mathlib had no such recurrence, corrected. Lemmas renamed esymm_k_zero, esymm_k_insert, esymm_k_empty_succ
 - 2026-12-29: Outside review: the truncation and power bounds are now stated for real shares on a finite set of any type (nothing used whole numbers); callers use it at whole numbers
+- 2026-12-29: Outside review, Geoffrey Fischer's rule for outside mechanisms: esymm_k (the elementary symmetric sum, a mechanism, not original work) removed; the claims are stated with Mathlib's Multiset.esymm, and the proofs use Mathlib's facts directly
 
 ## Used by
 

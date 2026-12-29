@@ -265,7 +265,7 @@ sum over the sets of `n` wheels of the products of their twin shares is at most 
 theorem esymm_twin_le_exp_neg (hes : RNS.BrunTruncation.esymm_power_bound) {W : Finset ℕ}
     (hWp : ∀ p ∈ W, p.Prime) (n : ℕ) {c : ℝ}
     (h : Real.exp 1 * ∑ p ∈ W, twin_g p - (n : ℝ) ≤ -c) :
-    RNS.BrunTruncation.esymm_k W twin_g n ≤ Real.exp (-c) := by
+    (W.val.map twin_g).esymm n ≤ Real.exp (-c) := by
   have hS0 : 0 ≤ ∑ p ∈ W, twin_g p :=
     Finset.sum_nonneg (fun p hp => (twin_g_bounds p (hWp p hp)).1)
   -- The sets-of-size-n sum is at most S^n / n!, which is at most e^(eS − n) ≤ e^(−c).

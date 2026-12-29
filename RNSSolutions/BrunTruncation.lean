@@ -69,31 +69,6 @@ theorem trunc_prod_empty {ι : Type*} (x : ι → ℝ) (t : ℕ) : trunc_prod �
   rw [trunc_prod_eq_bounded_sets, Finset.powerset_empty, Finset.filter_singleton,
     if_pos (by simp), Finset.sum_singleton, Finset.prod_empty]
 
-/-- **Routine.** `esymm_k` is Mathlib's elementary symmetric sum of the shares
-(`Finset.esymm_map_val`). -/
-theorem esymm_k_eq_esymm {ι : Type*} (W : Finset ι) (x : ι → ℝ) (k : ℕ) :
-    esymm_k W x k = (W.val.map x).esymm k := by
-  unfold esymm_k
-  rw [Finset.esymm_map_val, Finset.powersetCard_eq_filter]
-
-/-- **Routine.** The 0-th elementary symmetric sum is 1 (Mathlib's `Multiset.esymm_zero`). -/
-theorem esymm_k_zero {ι : Type*} (W : Finset ι) (x : ι → ℝ) : esymm_k W x 0 = 1 := by
-  rw [esymm_k_eq_esymm, Multiset.esymm_zero]
-
-/-- **Key.** Adding one wheel a: the (k + 1)-th symmetric sum gains (share of a) × the k-th
-(Mathlib's `Multiset.esymm_cons`). -/
-theorem esymm_k_insert {ι : Type*} [DecidableEq ι] (s : Finset ι) (a : ι) (ha : a ∉ s)
-    (x : ι → ℝ) (k : ℕ) :
-    esymm_k (insert a s) x (k + 1) = esymm_k s x (k + 1) + x a * esymm_k s x k := by
-  rw [esymm_k_eq_esymm, esymm_k_eq_esymm, esymm_k_eq_esymm, Finset.insert_val_of_notMem ha,
-    Multiset.map_cons, Multiset.esymm_cons]
-
-/-- **Routine.** With no wheels, the symmetric sums past 0 are 0 (Mathlib's
-`Multiset.esymm_of_card_lt`). -/
-theorem esymm_k_empty_succ {ι : Type*} (x : ι → ℝ) (k : ℕ) : esymm_k ∅ x (k + 1) = 0 := by
-  rw [esymm_k_eq_esymm]
-  exact Multiset.esymm_of_card_lt (by simp)
-
 /-! ### Stopping early -/
 
 /-- The claim `truncation_error`. -/
@@ -105,7 +80,8 @@ theorem truncation_error_holds : truncation_error := by
   -- No wheels: the error is 0, and so is the next term.
   | empty =>
     intro t _
-    rw [trunc_prod_empty, Finset.prod_empty, sub_self, mul_zero, esymm_k_empty_succ]
+    rw [trunc_prod_empty, Finset.prod_empty, sub_self, mul_zero, Finset.empty_val, Multiset.map_zero,
+      Multiset.esymm_of_card_lt (s := (0 : Multiset ℝ)) (n := t + 1) (by simp)]
     exact ⟨le_refl 0, le_refl 0⟩
   -- Adding a wheel a with share between 0 and 1.
   | insert a s ha ih =>
@@ -127,7 +103,8 @@ theorem truncation_error_holds : truncation_error := by
     cases t with
     -- t = 0: the truncated sum is 1, and the next term is (old sum of shares) + share of a.
     | zero =>
-      rw [trunc_prod_zero, pow_zero, one_mul, esymm_k_insert s a ha x 0, esymm_k_zero]
+      rw [trunc_prod_zero, pow_zero, one_mul, Finset.insert_val_of_notMem ha, Multiset.map_cons,
+        Multiset.esymm_cons, Multiset.esymm_zero]
       obtain ⟨h1, h2⟩ := ih 0 hxs
       rw [trunc_prod_zero, pow_zero, one_mul] at h1 h2
       constructor
@@ -136,7 +113,8 @@ theorem truncation_error_holds : truncation_error := by
       · nlinarith [mul_nonneg hxa0 (sub_nonneg.mpr hP1)]
     -- t + 1: use the one-wheel step for both the truncated sum and the symmetric sum.
     | succ t =>
-      rw [trunc_prod_insert s a ha x t, esymm_k_insert s a ha x (t + 1)]
+      rw [trunc_prod_insert s a ha x t, Finset.insert_val_of_notMem ha, Multiset.map_cons,
+        Multiset.esymm_cons]
       -- Old bounds at t + 1 and at t.
       obtain ⟨h1, h2⟩ := ih (t + 1) hxs
       obtain ⟨h3, h4⟩ := ih t hxs
@@ -187,8 +165,11 @@ theorem esymm_power_bound_holds : esymm_power_bound := by
   | empty =>
     intro k _
     cases k with
-    | zero => rw [esymm_k_zero]; simp
-    | succ k => rw [esymm_k_empty_succ]; simp
+    | zero => rw [Multiset.esymm_zero]; simp
+    | succ k =>
+      rw [Finset.empty_val, Multiset.map_zero,
+        Multiset.esymm_of_card_lt (s := (0 : Multiset ℝ)) (n := k + 1) (by simp)]
+      simp
   -- Adding a wheel a with share at least 0.
   | insert a s ha ih =>
     intro k hx
@@ -200,10 +181,10 @@ theorem esymm_power_bound_holds : esymm_power_bound := by
     -- Two cases on k.
     cases k with
     -- k = 0: 1 ≤ 1.
-    | zero => rw [esymm_k_zero]; simp
+    | zero => rw [Multiset.esymm_zero]; simp
     -- k + 1: the new sum is the old (k + 1)-th sum plus (share of a) × the old k-th sum.
     | succ k =>
-      rw [esymm_k_insert s a ha x k, Finset.sum_insert ha]
+      rw [Finset.insert_val_of_notMem ha, Multiset.map_cons, Multiset.esymm_cons, Finset.sum_insert ha]
       -- Bounds for the old sums at k + 1 and at k.
       have ih1 := ih (k + 1) hxs
       have ih2 := ih k hxs
