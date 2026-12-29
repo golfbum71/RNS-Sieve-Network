@@ -15,9 +15,11 @@ import Mathlib.Basic.Real.Basic
 
 Hooley's form of Brun's sieve splits the wheels into ranges, chooses an upper
 sieve for each range (inclusion–exclusion stopped early for the large wheels,
-late for the small ones), and multiplies them. This node proves the first
-step, Ford's Lemma 2.1: the product of upper sieves is an upper sieve for all
-the wheels together.
+late for the small ones), and multiplies them. This file states Ford's
+Lemma 2.1 (the product of upper sieves is an upper sieve for all the wheels
+together) with its expansion, Theorem 2.3 in product and exponential forms,
+and the general bounded-range step of Theorem 2.4; the proofs are in
+`RNSSolutions/BrunHooley.lean`.
 
 An upper sieve for a set of wheels gives a weight to each set of its wheels.
 At a number, add the weights of the sets all of whose wheels divide it (the
@@ -31,13 +33,7 @@ number no wheel divides, and at least 0 at every other number.
 * **The product is an upper sieve.** The combined sieve sum is at least 1 at
   every number that no wheel of any range divides, and at least 0 elsewhere.
 
-Ford's Theorem 2.3 (the survivor count at most the length times the product
-of the stopped shares, plus remainders) is proved here in two forms, and the
-general step of Theorem 2.4 is proved; Theorem 2.4 with Ford's concrete
-ranges, which removes Brun's log log loss, is still planned.
-
-For the expansion and Lemma 2.1 the wheels need not be primes and the ranges
-need not be disjoint; the three bound claims assume prime wheels.
+The wheels need not be primes and the ranges need not be disjoint.
 
 Proof: `RNSSolutions/BrunHooley.lean`. Rests on `BrunPureSieve` and
 `BrunTruncation`.
@@ -89,7 +85,7 @@ end RNS.BrunHooley
 
 /-! ## The Brun–Hooley bound (Ford, Theorem 2.3)
 
-Sift a finite set of positions `S`, each carrying a value `val n`, by prime
+Sift a finite set of positions `S`, each carrying a value `val n`, by
 wheels split into ranges `P i` (`i` in `I`). In range `i` use Brun's sieve
 stopped after the sets of at most `b i` wheels, with `b i` even. Write each
 multiple count as `X` times a product of shares `g q` over the chosen wheels,
@@ -127,7 +123,7 @@ range's survival product plus a truncation error), plus the remainders of all th
 (Ford, Theorem 2.3).
 
 **The Brun–Hooley bound** (Ford, Theorem 2.3, before the exponential
-step). For prime wheels in ranges, even stopping points, `X ≥ 0` and shares
+step). For wheels in ranges (any whole numbers), even stopping points, `X ≥ 0` and shares
 between 0 and 1: the sifted positions are at most `X` times the product over
 the ranges of (the product of one minus the shares, plus the total share to
 the power `b i + 1` over `(b i + 1)!`), plus the absolute remainders of the
@@ -135,7 +131,7 @@ choices of at most `b i` wheels from each range. -/
 def brun_hooley_bound : Prop :=
   ∀ (I : Finset ℕ) (P : ℕ → Finset ℕ) (b : ℕ → ℕ) (S : Finset ℕ) (val : ℕ → ℕ) (X : ℝ)
     (g : ℕ → ℝ),
-    (∀ i ∈ I, Even (b i)) → (∀ i ∈ I, ∀ q ∈ P i, q.Prime) → 0 ≤ X →
+    (∀ i ∈ I, Even (b i)) → 0 ≤ X →
     (∀ i ∈ I, ∀ q ∈ P i, 0 ≤ g q ∧ g q ≤ 1) →
     ((sifted_positions I P S val).card : ℝ) ≤
       X * ∏ i ∈ I, (∏ q ∈ P i, (1 - g q) +
@@ -170,8 +166,8 @@ divided by the range's product, plus the absolute remainders. -/
 def brun_hooley_bound_exp : Prop :=
   ∀ (I : Finset ℕ) (P : ℕ → Finset ℕ) (b : ℕ → ℕ) (S : Finset ℕ) (val : ℕ → ℕ) (X : ℝ)
     (g : ℕ → ℝ),
-    (∀ i ∈ I, Even (b i)) → (∀ i ∈ I, ∀ q ∈ P i, q.Prime) → 0 ≤ X →
-    (∀ i ∈ I, ∀ q ∈ P i, 0 ≤ g q ∧ g q ≤ 1) → (∀ i ∈ I, ∀ q ∈ P i, g q < 1) →
+    (∀ i ∈ I, Even (b i)) → 0 ≤ X →
+    (∀ i ∈ I, ∀ q ∈ P i, 0 ≤ g q ∧ g q < 1) →
     ((sifted_positions I P S val).card : ℝ) ≤
       X * (∏ i ∈ I, ∏ q ∈ P i, (1 - g q)) *
         Real.exp (∑ i ∈ I, ((∑ q ∈ P i, g q) ^ (b i + 1) / ((b i + 1).factorial : ℝ)) /
@@ -197,7 +193,7 @@ only on `L` and `v`, not on the number of ranges. -/
 def brun_hooley_order : Prop :=
   ∀ (I : Finset ℕ) (P : ℕ → Finset ℕ) (b : ℕ → ℕ) (S : Finset ℕ) (val : ℕ → ℕ) (X : ℝ)
     (g : ℕ → ℝ) (L v : ℝ),
-    (∀ i ∈ I, Even (b i)) → Set.InjOn b I → (∀ i ∈ I, ∀ q ∈ P i, q.Prime) → 0 ≤ X →
+    (∀ i ∈ I, Even (b i)) → Set.InjOn b I → 0 ≤ X →
     (∀ i ∈ I, ∀ q ∈ P i, 0 ≤ g q ∧ g q < 1) → 0 ≤ L → (∀ i ∈ I, ∑ q ∈ P i, g q ≤ L) →
     0 < v → (∀ i ∈ I, v ≤ ∏ q ∈ P i, (1 - g q)) →
     ((sifted_positions I P S val).card : ℝ) ≤

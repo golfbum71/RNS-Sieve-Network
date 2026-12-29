@@ -146,14 +146,7 @@ theorem larger_sieve_holds : larger_sieve := by
   -- positive.
   intro A S M N hA hden
   -- The pairs (a, a) are the diagonal ...
-  have hdiagA : (A ×ˢ A).filter (fun x => x.1 = x.2) = A.diag := by
-    ext x
-    simp only [Finset.mem_filter, Finset.mem_product, Finset.mem_diag]
-    constructor
-    · rintro ⟨⟨h1, _⟩, h3⟩
-      exact ⟨h1, h3⟩
-    · rintro ⟨h1, h3⟩
-      exact ⟨⟨h1, h3 ▸ h1⟩, h3⟩
+  have hdiagA : (A ×ˢ A).filter (fun x => x.1 = x.2) = A.diag := (Finset.diag_eq_filter).symm
   -- ... and the pairs (a, b) with a ≠ b are the off-diagonal.
   have hoffA : (A ×ˢ A).filter (fun x => ¬ x.1 = x.2) = A.offDiag := by
     ext x
