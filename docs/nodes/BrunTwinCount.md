@@ -82,6 +82,7 @@ How this node was found and built, including changes of approach that the final 
 - 2026-12-29: Outside review: the twin count is now the shift count at c = 2 (six twin lemmas removed); the periodic-count lemmas moved to the shared PeriodicCount module; title says the count is up to an error of the number of twin roots
 - 2026-12-29: Outside review, Geoffrey Fischer's rule on special implementations: the counts are the general multiples count of PatternUpperBound at the forms m and m + c, with no method of their own, so they are now proved from it (BrunTwinCount rests on PatternUpperBound); the claims stay, since BrunTwinBound and SelbergTwinRails use the explicit root counts
 - 2026-12-29: Outside review, Geoffrey Fischer's rule on special implementations: twin_multiples_count was shift_multiples_count at c = 2 with the root count rewritten, so the claim is removed; BrunTwinBound and SelbergTwinRails take shift_multiples_count at c = 2, with twin_rho = shift_rho 2 for prime wheels in the shared BrunSieveFacts
+- 2026-12-29: Outside review: twin_rho noted as equal to shift_rho 2 for prime wheels; kept in the classical 1-at-2 form by Geoffrey Fischer's decision
 
 ## Used by
 
