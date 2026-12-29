@@ -7,15 +7,14 @@ import RNSNetwork.Nodes.TightFromBlockedRun.Conclusions
 import Mathlib.Tactic
 import Mathlib.RingTheory.Coprime.Lemmas
 import Mathlib.Data.Int.Interval
+import Mathlib.NumberTheory.DiophantineApproximation.Basic
 
 /-!
 # Proofs for TightFromBlockedRun
 
 * `near_of_small`: a signed distance of at most one part is near.
-* Dirichlet: the remainders of `j * k` for `j = 0, …, n - 1`, sorted into `n`
-  equal boxes of the lap, together with the end of the lap put in the last box:
-  two share a box, and their difference is a consecutive speed at most one part
-  from the start.
+* Dirichlet: Mathlib's approximation theorem gives a consecutive speed whose
+  position is at most one part from a whole number of laps.
 * One-step replacement: write the old runner's position as a whole number of
   laps `a` plus a signed remainder `e`. If `a` shares a prime wheel with `r`,
   the runner `r / p` is near. Otherwise the inverse of `a` for `r` gives a speed
@@ -56,95 +55,36 @@ theorem near_of_small (n M : ℕ) (z : ℤ) (hn : 2 ≤ n) (hM : 0 < M)
     rw [hmod]
     linarith
 
-/-- The claim `consecutive_covered` (Dirichlet's box argument). -/
+/-- The claim `consecutive_covered`, from Dirichlet's approximation theorem (Mathlib): some speed `v`
+from 1 to `n - 1` makes `v * k / M` at most `1 / n` away from a whole number `j`. -/
 theorem consecutive_covered_holds : consecutive_covered := by
-  -- Take the time k/M.
+  -- Take the time k/M, and write n = N + 1.
   intro n hn M hM k
-  have hn' : (2 : ℤ) ≤ n := by exact_mod_cast hn
-  have hM' : (0 : ℤ) < M := by exact_mod_cast hM
-  -- x(j) is the position of the speed-j runner, as a remainder in 0 … M − 1.
-  set x : ℕ → ℤ := fun j => ((j : ℤ) * k) % (M : ℤ) with hx
-  have hx0 : ∀ j, 0 ≤ x j := fun j => Int.emod_nonneg _ (ne_of_gt hM')
-  have hx1 : ∀ j, x j < M := fun j => Int.emod_lt_of_pos _ hM'
-  -- Put each of the n + 1 runners 0 … n into one of n boxes: box ⌊n x(j) / M⌋, and the last runner
-  -- into the top box.
-  set f : ℕ → ℤ := fun j => if j < n then ((n : ℤ) * x j) / (M : ℤ) else (n : ℤ) - 1 with hf
-  have hmaps : Set.MapsTo f (Finset.range (n + 1) : Set ℕ) (Finset.Ico (0 : ℤ) n : Set ℤ) := by
-    intro j _
-    rw [Finset.mem_coe, Finset.mem_Ico]
-    by_cases hj : j < n
-    · simp only [hf, hj, ↓reduceIte]
-      refine ⟨Int.ediv_nonneg (by nlinarith [hx0 j]) hM'.le, ?_⟩
-      apply Int.ediv_lt_of_lt_mul hM'
-      nlinarith [hx1 j]
-    · simp only [hf, hj, ↓reduceIte]
-      constructor <;> linarith
-  -- n + 1 runners, n boxes,
-  have hcard : (Finset.Ico (0 : ℤ) n).card < (Finset.range (n + 1)).card := by
-    rw [Int.card_Ico, Finset.card_range]
-    simp
-  -- so two share a box.
-  obtain ⟨i, hi, j, hj, hij, hfij⟩ := Finset.exists_ne_map_eq_of_card_lt_of_maps_to hcard hmaps
-  rw [Finset.mem_range] at hi hj
-  -- the box bounds
-  have box : ∀ l, l < n → (f l) * M ≤ (n : ℤ) * x l ∧ (n : ℤ) * x l < (f l + 1) * M := by
-    intro l hl
-    simp only [hf, hl, ↓reduceIte]
-    exact ⟨Int.ediv_mul_le _ (ne_of_gt hM'), Int.lt_ediv_add_one_mul_self _ hM'⟩
-  -- two points in one box give a consecutive speed near the start
-  -- (If two runners a < b share a box, then b − a is a consecutive speed near the start.)
-  have key : ∀ a b : ℕ, a < b → b ≤ n → f a = f b →
-      ∃ v ∈ Finset.Icc (1 : ℤ) ((n : ℤ) - 1), near n M (v * k) := by
-    intro a b hab hb hfab
-    -- Two cases: b is a real runner, or the extra one.
-    by_cases hbn : b < n
-    -- b < n: the positions of a and b are within one box width,
-    · obtain ⟨ha1, ha2⟩ := box a (by omega)
-      obtain ⟨hb1, hb2⟩ := box b hbn
-      rw [hfab] at ha1 ha2
-      refine ⟨(b : ℤ) - a, ?_, ?_⟩
-      · rw [Finset.mem_Icc]
-        constructor
-        · have : (a : ℤ) < b := by exact_mod_cast hab
-          linarith
-        · have : (b : ℤ) < n := by exact_mod_cast hbn
-          linarith
-      -- and (b − a) k has the same remainder as x(b) − x(a), which is small.
-      · have hcong : (((b : ℤ) - a) * k) % (M : ℤ) = (x b - x a) % (M : ℤ) := by
-          rw [sub_mul, Int.sub_emod]
-        rw [near_congr n M _ _ hcong]
-        have e1 : (f b + 1) * (M : ℤ) = f b * M + M := by ring
-        rw [e1] at ha2 hb2
-        apply near_of_small n M _ hn hM
-        · linarith
-        · linarith
-    -- b = n: then a shares the top box,
-    · have hbn' : b = n := by omega
-      have hfb : f b = (n : ℤ) - 1 := by simp [hf, hbn']
-      -- a is not 0 (runner 0 is in box 0, not the top),
-      have ha0 : a ≠ 0 := by
-        rintro rfl
-        have h0 : f 0 = 0 := by simp [hf, hx, show 0 < n by omega]
-        rw [h0, hfb] at hfab
-        linarith
-      obtain ⟨ha1, _⟩ := box a (by omega)
-      rw [hfab, hfb] at ha1
-      -- and a itself is within one n-th of a full lap.
-      refine ⟨(a : ℤ), ?_, ?_⟩
-      · rw [Finset.mem_Icc]
-        constructor
-        · have : 1 ≤ a := Nat.one_le_iff_ne_zero.mpr ha0
-          exact_mod_cast this
-        · have : (a : ℤ) < n := by exact_mod_cast (show a < n by omega)
-          linarith
-      · unfold near
-        right
-        simp only [hx] at ha1
-        linarith
-  -- Apply this to the two runners in one box, in order.
-  rcases Nat.lt_or_gt_of_ne hij with h | h
-  · exact key i j h (by omega) hfij
-  · exact key j i h (by omega) hfij.symm
+  obtain ⟨N, rfl⟩ : ∃ N : ℕ, n = N + 1 := ⟨n - 1, by omega⟩
+  obtain ⟨j, v, hv0, hvN, habs⟩ :=
+    Real.exists_int_int_abs_mul_sub_le ((k : ℝ) / M) (show 0 < N by omega)
+  have hMr : (0 : ℝ) < M := by exact_mod_cast hM
+  have hNr : (0 : ℝ) < (N : ℝ) + 1 := by positivity
+  -- Clear the denominators: (N + 1) × (v k − j M) is between −M and M.
+  have hreal : |((N : ℝ) + 1) * (v * k - j * M)| ≤ M := by
+    have e : ((N : ℝ) + 1) * (v * k - j * M) = ((N : ℝ) + 1) * M * (v * ((k : ℝ) / M) - j) := by
+      field_simp
+    rw [e, abs_mul, abs_of_pos (mul_pos hNr hMr)]
+    calc ((N : ℝ) + 1) * M * |v * ((k : ℝ) / M) - j|
+        ≤ ((N : ℝ) + 1) * M * (1 / ((N : ℝ) + 1)) :=
+          mul_le_mul_of_nonneg_left habs (mul_pos hNr hMr).le
+      _ = M := by field_simp
+  obtain ⟨h1, h2⟩ := abs_le.mp hreal
+  have h1' : -(M : ℤ) ≤ ((N + 1 : ℕ) : ℤ) * (v * k - j * M) := by exact_mod_cast h1
+  have h2' : ((N + 1 : ℕ) : ℤ) * (v * k - j * M) ≤ (M : ℤ) := by exact_mod_cast h2
+  refine ⟨v, Finset.mem_Icc.mpr ⟨by omega, by push_cast; linarith⟩, ?_⟩
+  -- The position v k is that number plus j whole laps.
+  have hlap : v * k = (v * k - j * M) + M * j := by ring
+  have hcong : (v * k) % (M : ℤ) = (v * k - j * M) % (M : ℤ) := by
+    calc (v * k) % (M : ℤ) = ((v * k - j * M) + M * j) % (M : ℤ) := by rw [← hlap]
+      _ = (v * k - j * M) % (M : ℤ) := Int.add_mul_emod_self_left _ _ _
+  rw [near_congr _ M _ _ hcong]
+  exact near_of_small _ M _ hn hM h2' h1'
 
 /-- The claim `blocked_run_short`. -/
 theorem blocked_run_short_holds : blocked_run_short := by
@@ -373,28 +313,17 @@ theorem accelerated_even_holds : accelerated_even := by
   -- Let s = n − r.
   set s : ℤ := (n : ℤ) - r with hs
   have hs1 : 1 ≤ s := by omega
-  -- Some power of 2 is at least s.
-  have hex : ∃ k : ℕ, s ≤ 2 ^ k := by
-    refine ⟨s.toNat, ?_⟩
-    have h : s.toNat ≤ 2 ^ s.toNat := Nat.lt_two_pow_self.le
-    have h2 : ((s.toNat : ℕ) : ℤ) ≤ ((2 ^ s.toNat : ℕ) : ℤ) := by exact_mod_cast h
-    have hc : ((s.toNat : ℕ) : ℤ) = s := Int.toNat_of_nonneg (by omega)
-    push_cast at h2
-    linarith
-  classical
-  -- Take the smallest such power, 2^k.
-  obtain ⟨k, hk, hmin⟩ : ∃ k : ℕ, s ≤ 2 ^ k ∧ ∀ j : ℕ, j < k → ¬ s ≤ 2 ^ j :=
-    ⟨Nat.find hex, Nat.find_spec hex, fun j h => Nat.find_min hex h⟩
-  -- It is below 2s,
+  -- Take the largest power of 2 that is at most 2s − 1; doubling it goes past 2s − 1.
+  obtain ⟨t, ht⟩ : ∃ t : ℕ, (t : ℤ) = 2 * s - 1 := ⟨(2 * s - 1).toNat, Int.toNat_of_nonneg (by omega)⟩
+  obtain ⟨k, hk1, hk3⟩ : ∃ k : ℕ, 2 ^ k ≤ t ∧ t < 2 ^ (k + 1) :=
+    ⟨Nat.log 2 t, Nat.pow_log_le_self 2 (by omega), Nat.lt_pow_succ_log_self one_lt_two t⟩
   have hk2 : (2 : ℤ) ^ k ≤ 2 * s - 1 := by
-    cases k with
-    | zero =>
-      rw [pow_zero] at hk ⊢
-      omega
-    | succ k' =>
-      have h := not_le.mp (hmin k' (Nat.lt_succ_self k'))
-      rw [pow_succ]
-      linarith
+    rw [← ht]
+    exact_mod_cast hk1
+  have hk : s ≤ 2 ^ k := by
+    have h : (t : ℤ) < 2 ^ (k + 1) := by exact_mod_cast hk3
+    rw [pow_succ] at h
+    linarith
   -- so it lies in the blocked run from s to m s − 1.
   have hrange : 2 * s - 1 ≤ m * s - 1 := by nlinarith
   -- But a power of 2 shares no factor with an odd r. Contradiction.
@@ -460,10 +389,8 @@ private theorem coprime_speed {n r m q : ℤ} (hr2 : 2 ≤ r)
   have hbq : b = q + r * (-((q - (n - r)) / r)) := by rw [hb]; linarith
   -- That speed b still shares no factor with r,
   have hcop : IsCoprime b r := by
-    obtain ⟨s, t, hst⟩ := hq
-    refine ⟨s, t + s * ((q - (n - r)) / r), ?_⟩
     rw [hbq]
-    linear_combination hst
+    exact hq.add_mul_left_left _
   refine ⟨b, ?_, by linarith, ?_, ⟨-((q - (n - r)) / r), by rw [hbq]; ring⟩, hcop⟩
   -- so it is outside the blocked run,
   · by_contra hlt

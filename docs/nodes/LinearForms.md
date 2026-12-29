@@ -45,8 +45,8 @@ def sophieGermainSystem_admissible : Prop :=
 
 **Proof:** `RNS.LinearForms.sophieGermainSystem_admissible_holds` in [`RNSSolutions/LinearForms.lean`](../../RNSSolutions/LinearForms.lean)
 
-<a id="sophie_germain_of_linearforms_conjecture"></a>
-### `sophie_germain_of_LinearForms_conjecture`
+<a id="sophie_germain_conjecture_of_dickson_conjecture"></a>
+### `sophie_germain_conjecture_of_dickson_conjecture`
 
 If Dickson's conjecture is true, there are infinitely many Sophie Germain primes.
 
@@ -55,7 +55,7 @@ Dickson's conjecture would give infinitely many Sophie Germain primes.
 **In mathematical notation:**
 
 ```math
-\begin{aligned} & \text{the linear forms conjecture} \\ &\qquad \Longrightarrow \ \text{infinitely many primes } p \text{ with } 2p+1 \text{ prime} \end{aligned}
+\begin{aligned} & \text{Dickson's conjecture} \\ &\qquad \Longrightarrow \ \text{infinitely many primes } p \text{ with } 2p+1 \text{ prime} \end{aligned}
 ```
 
 ```lean
@@ -64,20 +64,20 @@ primes.
 
 **Dickson's conjecture would give infinitely many Sophie Germain
 primes.** -/
-def sophie_germain_of_LinearForms_conjecture : Prop :=
-  LinearForms_conjecture → sophie_germain_conjecture
+def sophie_germain_conjecture_of_dickson_conjecture : Prop :=
+  dickson_conjecture → sophie_germain_conjecture
 ```
 
 **Terms used:**
 
-- `LinearForms_conjecture` (this node) — Dickson's conjecture (open, never claimed): an admissible finite system of linear forms with positive leading coefficients is simultaneously prime infinitely often.
+- `dickson_conjecture` (this node) — Dickson's conjecture (open, never claimed): an admissible finite system of linear forms with positive leading coefficients is simultaneously prime infinitely often.
 - `sophie_germain_conjecture` (this node) — The Sophie Germain conjecture (open): infinitely many Sophie Germain primes.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
-**Open conjectures in its hypotheses (assumed, never claimed):** `LinearForms_conjecture`
+**Open conjectures in its hypotheses (assumed, never claimed):** `dickson_conjecture`
 
-**Proof:** `RNS.LinearForms.sophie_germain_of_LinearForms_conjecture_holds` in [`RNSSolutions/LinearForms.lean`](../../RNSSolutions/LinearForms.lean)
+**Proof:** `RNS.LinearForms.sophie_germain_conjecture_of_dickson_conjecture_holds` in [`RNSSolutions/LinearForms.lean`](../../RNSSolutions/LinearForms.lean)
 
 ## Explanation
 
@@ -103,6 +103,7 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 How this node was found and built, including changes of approach that the final proof does not show.
 
 - 2026-11-04: First batch of 20 nodes split out of rns_sieve_6_parts_J_K.lean, Part K; claims, proofs and Assemble lines written together (commit: All 20 nodes, Assemble, regenerated graph)
+- 2026-12-29: Outside review: the open input renamed from LinearForms_conjecture to dickson_conjecture (its standard name; the linear forms conjecture of Green and Tao is a different statement)
 
 ## Files
 

@@ -36,7 +36,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/PatternReciprocals.lean
     declaration: RNS.PatternReciprocals.summable_of_count_bound_rpow_holds
-    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-27). Recorded as noncompliant only because no Comparator receipt exists yet."
+    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet."
   designated: lean-proof
 - id: pattern_count_bound
   declaration: RNS.PatternReciprocals.pattern_count_bound
@@ -54,7 +54,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/PatternReciprocals.lean
     declaration: RNS.PatternReciprocals.pattern_count_bound_step
-    note: "Complete Lean step checked by `lake build RNSSolutions` (standard axioms only, 2026-11-15). Recorded as noncompliant only because no Comparator receipt exists yet."
+    note: "Complete Lean step checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet."
   designated: lean-proof
 - id: pattern_reciprocal_summable
   declaration: RNS.PatternReciprocals.pattern_reciprocal_summable
@@ -73,7 +73,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/PatternReciprocals.lean
     declaration: RNS.PatternReciprocals.pattern_reciprocal_summable_step
-    note: "Complete Lean step checked by `lake build RNSSolutions` (standard axioms only, 2026-11-15). Recorded as noncompliant only because no Comparator receipt exists yet."
+    note: "Complete Lean step checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet."
   designated: lean-proof
 sources:
 - title: K. Ford, Sieve Methods Lecture Notes, Spring 2023

@@ -101,10 +101,11 @@ size where the wheel divides the spacing, and the run length fewer elsewhere
 ### 9. `WheelOrder` — what each wheel adds when wheels arrive in order
 Bringing wheels in one at a time, the positions a wheel blocks for the
 first time equal the open positions left by every earlier wheel times the
-full size of every later wheel. Separately, from any 6n±1 position, the next
-number with a chosen last digit is reached in the raw digit distance or at
-most one further step of 10.
-- Lean: `wheel_marginal_new_formula` (Part F); `wheel_gap_floor` (Part G)
+full size of every later wheel. Separately, from any number, the next number
+with a chosen last digit that is also in a column is the raw digit distance
+away or 10 more.
+- Lean: `wheel_marginal_new_formula` (Part F);
+  `is_candidate_add_digit_gap_or_add_ten` (Part G's `wheel_gap_floor`)
 - Rests on: no other node (Part G uses the `is_candidate` definition, not
   the `Wheel6` claim)
 - Status: Clean
@@ -183,11 +184,12 @@ that holds for the twin pattern, there are infinitely many twin primes.
 
 ### 15. `HensleyRichards` — Hardy and Littlewood's two conjectures clash
 If an admissible pattern packs more offsets into a window than there are
-primes up to that length, Conjecture A (every admissible pattern
-repeats forever) and Conjecture B (prime counts are subadditive) cannot both
-hold.
-- Lean: `HL_A_and_B_incompatible` (Part J)
-- Rests on: no other node; `HL_conjecture_A`, `HL_conjecture_B` appear only
+primes up to that length, the prime k-tuples conjecture (every admissible
+pattern repeats forever) and the second Hardy–Littlewood conjecture (prime
+counts are subadditive) cannot both hold.
+- Lean: `not_prime_tuples_and_second_hardy_littlewood` (Part J)
+- Rests on: no other node; `prime_tuples_conjecture`,
+  `second_hardy_littlewood_conjecture` appear only
   inside the conclusion (not both true)
 - Status: Clean. Proved outright, given a dense admissible pattern; the
   pattern itself is not exhibited
@@ -197,8 +199,8 @@ The pair "a number and twice it plus one" passes the linear-forms version
 of admissibility; so Dickson's conjecture would give infinitely many Sophie
 Germain primes.
 - Lean: `sophieGermainSystem_admissible`,
-  `sophie_germain_conjecture_of_LinearForms_conjecture` (Part K)
-- Rests on: Vocabulary; open input `LinearForms_conjecture`
+  `sophie_germain_conjecture_of_dickson_conjecture` (Part K)
+- Rests on: Vocabulary; open input `dickson_conjecture`
 - Status: Conditional, Clean
 
 ### 17. `GapConjectures` — Legendre, Brocard, Oppermann, Andrica
@@ -242,11 +244,11 @@ multiple of 6 keeps both primes in the same column. One claim is refuted
 rather than proved: the wheel number between two primes six apart (the one
 in the other column) is not always composite (5, 7, 11 is a counterexample).
 - Lean (`twin_cousin_sexy_tracks.lean`, `prime_gap_track_constraint.lean`):
-  `twin_prime_mod_six`, `cousin_prime_mod_six`, `sexy_prime_same_track`,
+  `twin_prime_mod_six`, `cousin_prime_mod_six`,
   `sexy_middle_not_always_blocked`,
   `prime_gap_forbidden_four_from_six_minus_one`,
   `prime_gap_forbidden_two_from_six_plus_one`,
-  `prime_gap_same_track_of_six_dvd`
+  `mod_six_eq_of_six_dvd_sub`
 - Rests on: `Wheel6`
 - Status: Clean
 
@@ -297,7 +299,7 @@ Within one cycle (a position at most the cycle length), a position survives the 
 - Sources: [Legendre's formula (MathWorld), the identity phi(t, k) = phi(m_k) - phi(m_k - t - 1, k)](https://mathworld.wolfram.com/LegendresFormula.html) — the counting form, as Legendre's mirror identity for phi(x, a); [D. H. Lehmer, The distribution of totatives, Canad. J. Math. 7 (1955), 347-357](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/A1B6054448396406512E4ECE51DC6ADD/S0008414X00030467a.pdf/distribution_of_totatives.pdf) — Theorem 1; [G. F. Grob and M. Schmitt, Cycles and Patterns in the Sieve of Eratosthenes, arXiv:1905.03117, Theorem 2](https://arxiv.org/abs/1905.03117) — restates it
 - Lean: `survivor_reflection`, `survivor_count_reflection` (proved in `RNSSolutions/SurvivorSymmetry.lean`)
 - Rests on: Vocabulary and Mathlib only
-- Status: Clean. Both claims proved; `#print axioms` shows only the standard three (2026-11-05).
+- Status: Clean. Both claims proved; `#print axioms` shows only the standard three.
 
 ### 24. `SpreadBounds` — how unevenly survivors can spread
 Any two stretches of the same length hold survivor counts differing by at most two to the number of wheels. With wheels 2 and 3 frozen, the two columns' survivor counts up to any point differ by at most two to the number of remaining wheels. Both checked numerically beforehand (4,761 cases; the column imbalance reaches 18 at the wheels up to 23, against a bound of 128).
@@ -311,7 +313,7 @@ Multiplying by a number keeps the 6n-1 and 6n+1 columns in place if the number l
 - Sources: [Modular arithmetic (Wikipedia)](https://en.wikipedia.org/wiki/Modular_arithmetic) — remainders multiply, the standard fact behind how a wheel moves the columns; the column form is the network's own
 - Lean: `column_action` (proved in `RNSSolutions/ColumnAction.lean`)
 - Rests on: Vocabulary and Mathlib only
-- Status: Clean. The claim is proved; `#print axioms` shows only the standard three (2026-11-04).
+- Status: Clean. The claim is proved; `#print axioms` shows only the standard three.
 
 ### 26. `ShareBounds` — the survivor share falls like one over the logarithm
 With the wheels below a bound, the surviving share of the cycle is at most one over the logarithm of the bound, and the twin share is at most twice the square of that. Checked numerically beforehand for wheels up to 200,000; the share times the logarithm approaches 0.5615, the constant in MertensThird.
@@ -325,21 +327,21 @@ Among all survivors of a cycle, the twin survivors make up exactly the product o
 - Sources: [J. S. Birdsey and G. Schay, A Sieve for Twin Primes, arXiv:1906.09220](https://arxiv.org/abs/1906.09220) — the exact share their second method uses
 - Lean: `twin_share_eq_prod`, `twin_share_split` (proved in `RNSSolutions/TwinShare.lean`)
 - Rests on: `SurvivorCount`
-- Status: Clean. Both claims proved; `#print axioms` shows only the standard three (2026-11-04).
+- Status: Clean. Both claims proved; `#print axioms` shows only the standard three.
 
 ### 28. `InadmissibleOccurrences` — inadmissible patterns sit next to their blocking wheel
 If an offset pattern covers every position on some wheel, every prime occurrence of it contains that wheel's prime, so it occurs only finitely often. Corollary: the prime-gap block 2, 4, 2, 4, 2 occurs only at 5, 7, 11, 13, 17, 19. Proved directly from the definition of w; Admissibility's claims are not needed.
 - Sources: [DeepMind formal-conjectures, OeisA1223.conjecture (statement; proof hosted by Epoch AI)](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/OEIS/1223.lean) — statement this settles
 - Lean: `inadmissible_occurrence_contains_prime`, `gap_block_24242_unique` (proved in `RNSSolutions/InadmissibleOccurrences.lean`)
 - Rests on: Vocabulary and Mathlib only
-- Status: Clean. Both claims proved; `#print axioms` shows only the standard three (2026-11-04).
+- Status: Clean. Both claims proved; `#print axioms` shows only the standard three.
 
 ### 29. `GapCertificate` — the Lacampagne-Selfridge counterexample
 For the wheels up to 13 (cycle 30030), the gaps between consecutive survivors take every even value from 2 to 22 except 20 (22 is the largest gap, checked numerically, not proved here). This refutes de Polignac's 1849 guess (every even gap up to twice the second-largest wheel occurs) and Erdős's first guess for this cycle (every even value up to the largest gap occurs; Erdős Problem 854). Erdős asked for large enough cycles, so that eventual form stays open. Every survivor gap is even.
 - Sources: [M. Ziller, On differences between consecutive numbers coprime to primorials, arXiv:2007.01808 (2020)](https://arxiv.org/abs/2007.01808) — records de Polignac's guess and tabulates the missing gaps (Table 1); this node proves the wheels-up-to-13 row; [T. F. Bloom, Erdős Problem 854](https://www.erdosproblems.com/854) — Erdős's guess and the Lacampagne-Selfridge computation at 2·3·5·7·11·13; [DeepMind formal-conjectures, Erdős Problem 854](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/854.lean) — states the problem
 - Lean: `survivor_gaps_even`, `survivor_gaps_30030_miss_20`, `survivor_gaps_30030_present`, `de_polignac_gap_guess_false`, `erdos_first_guess_fails_at_13` (proved in `RNSSolutions/GapCertificate.lean`)
 - Rests on: Vocabulary and Mathlib only
-- Status: Clean. All 5 claims proved; `#print axioms` shows only the standard three (2026-11-05).
+- Status: Clean. All 5 claims proved; `#print axioms` shows only the standard three.
 
 ### 30. `BlockingRuns` — blocking runs and the largest survivor gap
 A setting of the wheels (one blocked position per wheel) is a shift of the ordinary sieve, by the Chinese Remainder Theorem; so a run of consecutive numbers can be blocked by some setting exactly when some gap between consecutive survivors is at least one longer. This is proved for each length; so the longest blocked run is one less than the largest survivor gap (Jacobsthal's function of the cycle length, standard background). Once JacobsthalQuadratic is added (planned), such runs will be at most a constant times the square of the number of wheels.
@@ -369,7 +371,7 @@ Hardy–Littlewood term's 387,236 (ratio 1.132).
 - Lean: `corrected_share_limit`, `next_prime_ratio`, `twin_count_at_squares`, `birdsey_schay_implies_twin_asymptotic`, `birdsey_schay_implies_infinite_twin_primes`
 - Rests on: `TwinShare`, `ShareAsymptotics`, `PrimeNumberTheorem`, `TwinConstant`, `SingularSeries`, `Admissibility`, `HardyLittlewood`
 - Open inputs: `birdsey_schay_heuristic`
-- Status: Built clean 2026-11-09 (standard axioms only); conditional on the heuristic for the last three claims (the third added 2026-12-23)
+- Status: Built clean (standard axioms only); conditional on the heuristic for the last three claims (the third added 2026-12-23)
 
 ### 33. `LargestGap` — the largest gap from the proportional share
 Adding one wheel at most doubles the largest gap between the survivor count and its proportional share, minus one over the new prime (Codecà and Nair 1998, Theorem 1(i)). The gap bound is stated at the whole numbers: at most the bound at the top of each jump, at least minus the bound just before the next whole number, which is the same as a bound at every real point. Proof: by Meissel's identity the new gap is the old gap at the point minus the old gap at the point divided by the new prime; comparing with the first survivor above (or the last one below) the point divided by the new prime gives two bounds, and one of them always reaches twice the bound minus one over the new prime. Checked numerically beforehand on 156 cases (wheels from 2 to 13, cycles up to 100,000). As proved, differs from the plan: the bound is proved in this discrete form directly, with no supremum over real fractions. Still planned: the exact mean-square formula.
@@ -377,7 +379,7 @@ Adding one wheel at most doubles the largest gap between the survivor count and 
 - Lean: `largest_gap_add_wheel` (step, assembled) (with `share`, `gap_bound`) (`RNSSolutions/LargestGap.lean`); still planned: `mean_square_gap`
 - Rests on: `UniformSubdivision` (`frozen_wheels_repeat`, `one_wheel_removed`); planned also `Sawtooth`
 - Scope: mean_square_gap: Tier 3: its proof integrates the squared gap over the cycle (Theorem 4(v), via Franel's formula) and needs real integration.
-- Status: Partly built. `largest_gap_add_wheel` built on GitHub, standard axioms only (2026-12-08). `mean_square_gap` planned.
+- Status: Partly built. `largest_gap_add_wheel` built on GitHub, standard axioms only. `mean_square_gap` planned.
 
 ### 34. `LehmerExcess` — the closed form for the 6n-1 type (Codecà–Nair)
 When every wheel leaves remainder one less than the number of intervals (for six intervals, every wheel on the 6n-1 side), the survivor count's excess over its proportional share at the end of each interval except the last (for at least one wheel) has an exact closed form, of size two to the number of wheels times the distance of the fraction from one half. The 6n-1 side of Lehmer's picture, and the natural partner to UniformSubdivision's 6n-1-side claim. Checked numerically beforehand on 1,479 cases.
@@ -392,7 +394,7 @@ Cut the cycle of two prime wheels into a given number of equal parts. The surviv
 - Sources: [J. Germain, The distribution of totatives, Canad. Math. Bull. 48 (2005), 211-220](https://doi.org/10.4153/CMB-2005-019-9) — Theorem 1.1 and Corollary 1.4, both proved here (Corollary 1.4 by its proof (ii)), with the two-part exception to Theorem 1.1 recorded; [R. R. Hall and P. Shiu, The distribution of totatives, Canad. Math. Bull. 45 (2002), 109-114](https://doi.org/10.4153/CMB-2002-012-1) — proves Erdős's conjecture (the "only if" half of Corollary 1.4), reproved here by Germain's route; its ordering-of-residues theorem is false as stated for composite moduli (smallest case 8 parts with residues 1, 3, 5), though the triples its reduction produces were all fine in 8,012 checked cases
 - Lean: `two_wheel_split_of_remainders`, `odd_primitive_LFunction_zero_ne_zero`, `odd_primitive_weighted_sum_ne_zero`, `character_transform`, `weighted_sum_eq_LFunction_zero`, `odd_weighted_sum_ne_zero_iff`, `coprime_split_iff_characters`, `all_residues_split_iff_wheels`, `split_add_wheel`, `split_fewer_parts`, `split_remove_dividing_wheel`, `two_parts_exception`, `split_iff_nondividing_wheels`, `germain_theorem`, `eq_one_of_odd_characters`, `two_wheel_remainders_of_split`, `two_wheel_split_iff` (proved in `RNSSolutions/GermainCriterion.lean`)
 - Rests on: `Sawtooth`, `HurwitzZetaZero`
-- Status: Clean. All 17 claims proved; `#print axioms` shows only the standard three (2026-11-05).
+- Status: Clean. All 17 claims proved; `#print axioms` shows only the standard three.
 
 ### 36. `Sawtooth` — the survivor count minus its proportional share
 The survivors up to any point are a signed count over the ways of choosing
@@ -1129,56 +1131,56 @@ checked by search only, so confirm with Loogle before starting.
 For prime pairs a fixed even gap apart, the wheel-built correction constant equals the twin-prime constant times, for each odd prime dividing the gap, that prime minus one over that prime minus two. So a gap of six has exactly twice the twin constant: the wheel of size 3 blocks one position instead of two, because a gap divisible by 6 keeps both numbers in the same column. Classical (Hardy and Littlewood 1923). As proved: matches the plan, plus one added claim, gap_constant_classical, giving the same result in terms of the classical twin constant.
 - Lean: `gap_constant_eq_twin_mul`, `gap_constant_classical`, `sexy_constant_eq_two_twin`, `goldbach_constant` (with `odd_divisor_correction`, `goldbach_constant_of`)
 - Rests on: `SingularSeries`, `TwinConstant`
-- Status: Clean. Proved; `#print axioms` shows only the standard three (GitHub Actions build, 2026-11-08).
+- Status: Clean. Proved; `#print axioms` shows only the standard three.
 
 ### 72. `PolyaCutoff` — sifting to Polya's cutoff gives the Hardy-Littlewood constant exactly
 If the wheels run only up to the power one over e to Euler's constant (about 0.56) of the range, the share of the cycle surviving an admissible pattern, times the logarithm of the range to the number of offsets, tends to the pattern's Hardy-Littlewood constant. So the conjectured constant comes out of the wheels alone, with no correction. For a single offset this matches the prime number theorem, in contrast to CeilingOvershoot, where wheels up to the square root overshoot by twice e to minus Euler's constant. Pólya's observation, made rigorous by Banks, Ford and Tao. As proved: matches the plan, for every nonempty admissible pattern, with the wheels up to the integer part of x to the power e to minus Euler's constant; joined to the PNT+ outside claim for Mertens' third theorem in Assemble.
 - Lean: `polya_cutoff_share`; joined to the PNT+ outside claim as `polya_cutoff_share_of_mertens_third`
 - Rests on: `ShareAsymptotics`
-- Status: Clean. Proved; `#print axioms` shows only the standard three (GitHub Actions build, 2026-11-08).
+- Status: Clean. Proved; `#print axioms` shows only the standard three.
 
 ### 73. `BadWheels` — which wheels block fewer positions for linear forms
 For a pattern of linear forms whose two coefficients share no factor, a wheel blocks at most one position per form, and it blocks fewer exactly when it divides the bad product: the leading coefficients times the cross differences over ordered pairs of distinct forms. For the two columns 6n-1 and 6n+1 (forms 6n+5 and 6n+7) that product is -5184 = -2^6 3^4, so the wheels 2 and 3 are the only exceptions: the 6n±1 wheel is exactly the removal of the bad wheels. Ford, Theorem 2.5 (first part) and Lemma 7.7. As proved, differs from the plan: each form's two coefficients must share no factor (an added hypothesis); the bad product of the two columns is -5184, not 432 as first planned (the conclusion, wheels 2 and 3 only, is unchanged); and no claim of LinearForms is imported, only its encoding of a form as a pair of numbers, so the planned arrow from LinearForms is not drawn.
 - Lean: `blocked_le_card`, `blocked_eq_card_iff`, `twin_columns_bad_wheels`, `divisors_pairwise_coprime` (with `blocked`, `form_roots`, `cross`, `bad_product`)
 - Rests on: Vocabulary and the form encoding of `LinearForms` (no claim imported)
-- Status: Clean. Proved; `#print axioms` shows only the standard three (GitHub Actions build, 2026-11-08).
+- Status: Clean. Proved; `#print axioms` shows only the standard three.
 
 ### 74. `BrunHooley` — Hooley's product of truncated sieves
 Split the wheels into ranges and stop inclusion-exclusion separately in each range, early for large wheels and late for small ones; the product of these upper sieves is again an upper sieve. This gives an upper bound of the right order for any pattern and any number of wheels, needing only that each wheel's share is about the pattern size over the wheel on average. The Brun-Hooley sieve, Ford Sections 2 and 3. As proved, differs from the plan: proved are Ford's Lemma 2.1 (the product of upper sieves is an upper sieve, with its expansion) and Theorem 2.3 in two forms: survivors at most X times the product over the ranges of (one minus the shares, multiplied out, plus the total share to the power b+1 over (b+1)!), plus the remainders of the choices of at most b wheels per range; and the same with e to the sum of each range's error over its product. Sifting is of the values of a finite set of positions, so patterns fit directly. Of Theorem 2.4 the general step is proved (brun_hooley_order): distinct even stopping points with every range's total share at most L and product at least v give the factor e^(e^L / v), whatever the number of ranges; and choice_product_le bounds the product of a choice by the product of y_i^(b_i). Still planned: the concrete ranges z^(1/4^j) with stopping points 2^(j-1) under Ford's kappa, B hypothesis (brun_hooley_ford). The remainders are stated per choice of wheels from each range, not per squarefree modulus; for disjoint ranges these agree.
 - Lean: `combined_eq_product`, `product_upper_sieve`, `brun_hooley_bound`, `product_exp_bound`, `brun_hooley_bound_exp`, `brun_hooley_order`, `choice_product_le` (with `sieve_sum`, `is_upper_sieve`, `combined_sieve_sum`, `small_sets`, `sifted_positions`, `choice_count`, `choice_remainder`); still planned: `brun_hooley_ford`
 - Rests on: `BrunPureSieve` (`bonferroni_even_fn`), `BrunTruncation` (`truncation_error`, `esymm_power_bound`)
-- Status: Clean. Proved; `#print axioms` shows only the standard three (GitHub Actions build, 2026-11-09). Ford's concrete Theorem 2.4 still planned.
+- Status: Clean. Proved; `#print axioms` shows only the standard three. Ford's concrete Theorem 2.4 still planned.
 
 ### 75. `PatternUpperBound` — every pattern of linear forms is at most its conjectured order
 For a pattern of primitive linear forms, the positions up to N where every form is prime number at most a constant depending only on the number of forms, times the bad factor, times N over the logarithm of N to the number of forms. The bad factor is the product, over the wheels larger than the number of forms that divide the bad product, of (the wheel minus the positions it blocks) over (the wheel minus the number of forms): for a pair at gap h it is the gap's own correction, for the Sophie Germain pair it is 1. Covers twins, triples, pairs at any gap and Sophie Germain pairs. Ford, Theorem 2.5. As proved, differs from the plan: Selberg's sieve (SelbergBound) in place of the Brun-Hooley sieve, with every wheel above the number of forms kept in at its own share; the singular series is replaced by its bad-wheel factors; the constant is not given as a number; admissibility is not assumed. The lower bound for Selberg's sum (Ford's Theorem 4.4) is proved for any number of forms.
 - Lean: `pattern_multiples_count`, `pattern_sieve_bound`, `pattern_selberg_sum_lower`, `pattern_count_le` (with `pattern_value`, `blocked_count`, `pattern_rho`, `primitive_forms`, `pattern_wheels`, `pattern_wheel_product`, `pattern_sifted`, `pattern_selberg_sum`, `bad_factor`, `pattern_count`)
 - Rests on: `SelbergBound`, `BadWheels`
-- Status: Clean. Proved; `#print axioms` shows only the standard three (GitHub Actions build, 2026-11-15).
+- Status: Clean. Proved; `#print axioms` shows only the standard three.
 
 ### 76. `GapPairs` — prime pairs at any gap, and Goldbach pairs, by the gap's own constant
 Prime pairs up to N a fixed gap apart, and the ways of writing a number as a sum of two primes, number at most 40000 N over log N squared, times the gap's own correction from GapConstant, times the gap over Euler's phi of the gap; in terms of the totient alone, 40000 N over log N squared times the cube of the gap over its totient. After Ford, Corollary 2.6. As proved, differs from the plan: the node rests on SelbergTwinRails, not on PatternUpperBound, and Ford's corollary has the first power of the gap over its totient where this has the correction times the first power (at most the cube). The first-power form is still planned (PatternUpperBound).
 - Lean: `pair_factor_le_correction`, `correction_le_totient_ratio_sq`, `gap_pair_bound`, `goldbach_pair_bound`, `gap_pair_bound_totient`, `goldbach_pair_bound_totient` (with `totient_ratio`)
 - Rests on: `SelbergTwinRails`
-- Status: Clean. Proved; `#print axioms` shows only the standard three (GitHub Actions build, 2026-11-14).
+- Status: Clean. Proved; `#print axioms` shows only the standard three.
 - Added 2026-11-15: `gap_pair_bound_ford` (the gap's correction alone, from `PatternUpperBound`), `correction_le_two_totient_ratio` (the correction is at most twice the gap over its totient), `gap_pair_bound_ford_totient` (Ford's Corollary 2.6, the first power of the gap over its totient). Clean (GitHub Actions build, 2026-11-15). Goldbach pairs keep the earlier form: their forms have a negative coefficient.
 
 ### 77. `PatternReciprocals` — reciprocal sums converge for every pattern of two or more
 For every pattern of two or more offsets, the reciprocals of the positions where the position plus every offset is prime add up to a finite total. Brun's theorem for twins is the case of the pattern 0, 2; triples such as 0, 2, 6 and pairs at any gap are covered too. First a general fact: if the positions with some property, up to any point past a start, number at most a constant times that point over the square of its logarithm, their reciprocals add up to a finite total. As proved, differs from the plan: the node rests on GapPairs, not on PatternUpperBound (the pair bound already has the square of the logarithm), and the pattern need not be admissible.
 - Lean: `summable_of_count_bound_rpow`, `pattern_count_bound`, `pattern_reciprocal_summable` (with `position_count`, `reciprocal_of`, `fits`)
 - Rests on: `GapPairs`
-- Status: Clean. Proved; `#print axioms` shows only the standard three (GitHub Actions build, 2026-11-15).
+- Status: Clean. Proved; `#print axioms` shows only the standard three.
 
 ### 78. `GermainReciprocals` — the Sophie Germain primes' reciprocals add up to a finite total
 Primes p with 2p + 1 also prime number at most a constant times N over log N squared from some start on, so the sum of their reciprocals is finite. The pattern of the forms n and 2n + 1: every odd wheel blocks two different positions (0, and half of the wheel minus one), so the bad factor of PatternUpperBound is 1; the sum then follows from the general fact of PatternReciprocals. As proved, differs from the plan: no arrow from LinearForms (the pattern is written directly in BadWheels' encoding).
 - Lean: `germain_count_le`, `germain_reciprocal_summable` (with `germain`)
 - Rests on: `PatternUpperBound`, `BadWheels`, `PatternReciprocals`
-- Status: Clean. Proved; `#print axioms` shows only the standard three (GitHub Actions build, 2026-11-15).
+- Status: Clean. Proved; `#print axioms` shows only the standard three.
 
 ### 79. `BrunSharp` — Brun's twin bound with log log squared
 Twin prime pairs up to N number at most a constant times N times (log log N over log N) squared, from some point on (constant 515). The wheels are those below e to the (log N over 16 log log N), that is up to N to the one over 16 log log N, and inclusion-exclusion stops after about 8 log log N wheels. Then the product of one minus each twin share is at most 512 (log log N over log N) squared, and the truncation error, the sieve's error term and the small positions are each at most N over log N squared. Ford Section 1.11.1, Brun's 1919 bound. As proved, differs from the plan: rests on BrunAnalytic's twin product bound and MertensSecond instead of ShareAsymptotics; the stopping point is about 8 log log N, the same size as the planned 4 log(1/V(z)).
 - Lean: `twin_count_loglog`; joined to the PNT+ outside claim as `twin_count_loglog_of_mertens_second`
 - Rests on: `BrunTwinBound`, `BrunTruncation`, `BrunAnalytic`, `MertensSecond`
-- Status: Clean. Proved; `#print axioms` shows only the standard three (GitHub Actions build, 2026-12-26).
+- Status: Clean. Proved; `#print axioms` shows only the standard three.
 
 ### 80. `RomanoffTheorem` — a positive share of numbers are a prime plus a power of 2
 A positive proportion of positive integers can be written as a prime plus a power of 2 (Romanoff 1934). The proof bounds the second moment with the prime-pair bound at gaps that are differences of powers of 2.
@@ -1197,13 +1199,13 @@ The number of primes in any window of a given length is at most twice the length
 Each column, 6n-1 or 6n+1, holds at most about the window's length over the logarithm of five sixths of that length primes in any window, uniformly in where the window sits (Brun-Titchmarsh with modulus 6, constant 2 of Montgomery and Vaughan). A first, weaker form follows at once from the window bound for all primes. As proved, differs from the plan: only the first, weaker form is proved: the primes of one column in a window are among the window's primes, so PNT+'s window bound (twice the length over the logarithm of the sieve level, plus an error) bounds each column. The sharper bound for one column (about the length over the logarithm of five sixths of it, a Selberg sieve for the modulus 6) is not proved and stays planned. The column is any remainder on division by 6, not only 5 and 1; Wheel6 is not used, so the planned arrow from it is not drawn.
 - Lean: `column_window_le_all`, `column_window_weak`; joined to the PNT+ outside claim as `column_window_weak_of_pnt_plus`; still planned: `column_window_bound`
 - Rests on: `BrunTitchmarshPNT`
-- Status: Clean. Proved; `#print axioms` shows only the standard three (GitHub Actions build, 2026-11-09). The sharper column bound still planned.
+- Status: Clean. Proved; `#print axioms` shows only the standard three. The sharper column bound still planned.
 
 ### 83. `BuchstabIdentity` — adding one wheel, counted by the first wheel that blocks
 The survivors of the wheels up to a larger prime equal the survivors of the wheels up to a smaller one, minus, for each wheel in between, the positions it is the first to block. With the plain pattern this is Legendre's recurrence for phi(x, a): bringing in the next wheel removes the survivors of the earlier wheels among the multiples of the new prime. Buchstab's identity, Ford Lemma 3.8. As proved: matches the plan (all three claims, for any finite sets of prime wheels). Added 2026-12-27: the same identities with a weight on every position and a fixed factor d (each survivor n contributes the weight on d times n), Legendre's identity in that form, and Buchstab's identity applied any number of times.
 - Lean: `legendre_phi_recurrence`, `buchstab_identity`, `buchstab_product_identity`; weighted (added 2026-12-27): `weighted_legendre_recurrence`, `weighted_legendre`, `weighted_buchstab`, `weighted_buchstab_iterate` (with `weighted_survivors`)
 - Rests on: Mathlib only
-- Status: Clean. Proved; `#print axioms` shows only the standard three (GitHub Actions build, 2026-11-08; weighted claims 2026-12-27).
+- Status: Clean. Proved; `#print axioms` shows only the standard three.
 - Related outside work: Tau Ceti's PrimeDetectingSieves roadmap §§0.1–0.2 states the weighted identities for sifting by all primes below a level; an independent Lean proof is in open Tau Ceti pull request #69635. The weighted claims here hold for any finite sets of prime wheels.
 
 ### 84. `FundamentalLemma` — the survivor count matches its share while the wheels stay small
@@ -1231,7 +1233,7 @@ When each wheel blocks only a small share on average, the survivor count is asym
 The wheels from 5 up form a Selberg sieve problem for the twin columns: the numbers m(m + 2) for m from 1 to N, each wheel's share 2 over the wheel; the wheels 2 and 3 are left out, since the sieve needs every share strictly between 0 and 1. Built (2026-11-09): for any level y at least 1, the survivors of the twin columns among 1 to N number at most N over Selberg's twin sum (over the divisors l of the wheel product with l² at most y, the product of 2/(p − 2) over the prime factors of l), plus, over the divisors d up to y, 6 to the number of prime factors of d. The 6 is Selberg's 3 per prime factor times `BrunTwinCount`'s error of 2 per prime factor. Built (2026-11-09): the twin sum grows like log² of the level (after Ford Theorem 4.4): for y at least 6⁴ and below the square of the cut-off, the twin sum is at least (log y − 4 log 6)² / 576. Route: adding a wheel q splits the twin sum into the sets without q plus 2/(q − 2) times the sets without q up to M/q; the smooth sum (2 to the number of prime factors of n over n, n built from the wheels) splits the same way with 2/q, and (2/q)(1 + 2/(q − 2)) = 2/(q − 2), so induction on the wheels puts the twin sum above the smooth sum; that is at least the square of the sum of 1/a over a up to y^(1/4) prime to 6, and the numbers 6k + 1 give (1/6) log. The constant is crude. Built (2026-11-09): from N at least 5184⁸ on, at most 40000 N / log² N twin prime pairs up to N (`selberg_twin_bound`): level t², cut-off t² + 1, t the eighth root of N; each error term 6^ω(d) is at most d² since every wheel is at least 5, so the error is at most t⁶ ≤ 64 N / log² N. The right order, against Brun's N / log^(3/2) N; the constant is crude. Built (2026-11-09): the same at any gap h > 0 (`selberg_gap_bound`) and for Goldbach pairs (`selberg_goldbach_bound`): at most 40000 times the product over the primes p ≥ 5 dividing h (or N) of p/(p − 2), times N / log² N, from N ≥ 5184⁸. The sieve is on m(m + c), with the wheels dividing c left out; leaving them out costs at most that product (split the sets of wheels by the left-out part). Goldbach pairs are the shift c = (Q − 1)N, Q the product of the wheels not dividing N, counted from the smaller member. Rests also on `BrunTwinCount.shift_multiples_count` (the multiples count of m(m + c), built the same day). Next: the constant four times the twin-prime constant (Ford Theorem 4.5).
 - Lean: `selberg_twin_columns_bound`, `twin_selberg_sum_lower`, `selberg_twin_bound`, `selberg_gap_bound`, `selberg_goldbach_bound`
 - Rests on: `SelbergBound`, `BrunTwinCount` (built); planned also `TwinConstant`, `ShareAsymptotics`
-- Status: Partly built. `selberg_twin_columns_bound` proved; `#print axioms` shows only the standard three (GitHub Actions build, 2026-11-09). The rest planned.
+- Status: Partly built. `selberg_twin_columns_bound` proved; `#print axioms` shows only the standard three. The rest planned.
 
 ### 88. `ParityBarrier` — Selberg's parity example
 The numbers with an even and with an odd count of prime factors have the same sieve data: the multiples of every product of wheels split evenly between the two sets, to within a vanishing error. Yet with the wheels up to the square root one set keeps only 1 and the other keeps about all the primes. So wheel densities alone cannot tell primes from products of two primes; beating parity needs an ingredient that breaks this example. Ford Sections 1.7.4 and 4.2.
@@ -1245,7 +1247,7 @@ For polynomial patterns such as n^2 + 1, a wheel blocks the roots of the polynom
 - Lean: `poly_admissible_iff`, `sq_add_one_admissible`, `landau_of_bateman_horn` (with `poly_blocked`, `poly_admissible`, `coeffs_coprime`, `sq_add_one_count`, `sq_add_one_partial`); still planned: the general `bateman_horn_conjecture`
 - Rests on: Mathlib only
 - Open inputs: `sq_add_one_constant_converges` (a known theorem, not proved here), `bateman_horn_sq_add_one`
-- Status: Conditional. Proved; `#print axioms` shows only the standard three (GitHub Actions build, 2026-11-09); the Landau step takes the two inputs as hypotheses.
+- Status: Conditional. Proved; `#print axioms` shows only the standard three; the Landau step takes the two inputs as hypotheses.
 
 ---
 
@@ -1259,37 +1261,37 @@ for existing Lean; confirm with Loogle before starting.
 The numbers up to x whose prime factors are all wheels up to y. Rankin's bound: their count is at most x to a power alpha times the product over the wheels of one over one minus the wheel to the minus alpha, for any alpha between 0 and 1; at alpha = 1 that product is the reciprocal of the survivor share. A lower bound counts the products of the wheels directly, and a Buchstab-type identity removes the largest wheel. Ford Chapter 5. As proved, differs from the plan: the wheels may be any finite set of primes, not only all primes up to y. Rankin's bound holds for every positive alpha, not only alpha between 0 and 1. The lower bound is weaker than Ford's: it counts only products of distinct wheels, at most u of them where y to the u is at most x, whereas Ford counts products with repetition.
 - Lean: `rankin_upper`, `smooth_count_lower` (products of at most u distinct wheels), `smooth_buchstab` (with `smooth_upto`)
 - Rests on: Mathlib only
-- Status: Clean. Proved; `#print axioms` shows only the standard three (GitHub Actions build, 2026-11-08).
+- Status: Clean. Proved; `#print axioms` shows only the standard three.
 
 ### 91. `RandomRotation` — rotating every wheel at random
 Turn each wheel to a position chosen uniformly at random, independently. The chance that every member of a given finite set of positions survives equals the product over the wheels of one minus the number of distinct positions the set occupies on that wheel over the wheel size: exactly the pattern's survivor share. By the Chinese Remainder Theorem each choice of rotations is a shift of the whole cycle, so this is a count of shifts. The random-sieve model of Banks, Ford and Tao and the starting point of the large-gap construction (Ford Lemma 8.4). As proved: matches the plan; the survival share is stated for the wheels below the limit, as the share of the cycle surviving the pattern.
 - Lean: `rotation_is_shift`, `random_rotation_survival`
 - Rests on: `CRT`, `SurvivorCount`
-- Status: Clean. Proved; `#print axioms` shows only the standard three (GitHub Actions build, 2026-11-08).
+- Status: Clean. Proved; `#print axioms` shows only the standard three.
 
 ### 92. `ErdosSmallGaps` — some prime gaps are well below average
 There is a fixed positive c such that, past any starting point, some prime p has its next prime closer than (1 - c) log p: infinitely often a gap between consecutive primes is below a fixed fraction of the average gap (Erdős 1940; Ford Theorem 7.1). Proof following Erdős' band argument, with Selberg's pair bound in place of his Brun-type bound and the second moment of the pair factor in place of his average: among the primes between X and 2X, if every next prime were at least (1 - c) log X away, the gaps would add up to more than X unless many fell in the narrow band of sizes from (1 - c) log X to (1 + c) log 2X; Selberg's pair bound, added over that band with the second moment of the pair factor, shows few do. Because the band is narrow, the crude constant 40000 in the pair bound is enough. As proved, differs from the plan: one claim instead of two (the conditional small_gap_step is folded into the proof); rests on Schnirelmann's second moment of the pair factor instead of an average of the gap constant; c is explicit but tiny (the square of 1/(4000000 (C + 3)), C the second-moment constant), not 1/8.
 - Lean: `erdos_small_gaps`; joined to the PNT+ outside claim as `erdos_small_gaps_of_pnt`
 - Rests on: `PrimeNumberTheorem`, `SelbergTwinRails`, `Schnirelmann`
-- Status: Clean. Proved; `#print axioms` shows only the standard three (GitHub Actions build, 2026-12-26).
+- Status: Clean. Proved; `#print axioms` shows only the standard three.
 
 ### 93. `SmallWheelSurvivors` — survivors match the share with the wheels up to log x
 With the wheels up to about log x, the numbers up to x surviving every wheel number e to minus Euler's constant times x over the logarithm of the largest wheel, asymptotically. The proof is Legendre's exact identity, whose 2 to the number of wheels error terms are small in this range, plus Mertens' third theorem. Heath-Brown, Corollary 1.2. As proved, differs from the plan: the wheels are the primes up to the integer part of log x, and the limit is stated with log log x in place of the logarithm of the largest wheel (the same limit, since that wheel is about log x). Legendre's error bound (at most 2 to the number of wheels) is added as its own claim, legendre_error.
 - Lean: `legendre_error`, `small_wheel_survivors`; joined to the PNT+ outside claim as `small_wheel_survivors_of_mertens_third`
 - Rests on: `BrunPureSieve`, `MertensThird`
-- Status: Clean. Proved; `#print axioms` shows only the standard three (GitHub Actions build, 2026-11-08).
+- Status: Clean. Proved; `#print axioms` shows only the standard three.
 
 ### 94. `SieveDataLimits` — what the multiple counts alone can decide
 Knowing only how many numbers each product of wheels divides pins the survivor count to an interval, not a value; the best upper and lower bounds are linear programs whose duals are the upper and lower sieves. Worked case: if 100 numbers have 60 even and 10 divisible by 3, the numbers coprime to 6 are between 30 and 40, and both ends occur. Tao, 254A Notes 4 (Theorem 5, Exercises 4 and 8). As proved, differs from the plan: the worked case is proved in full (both bounds for every set with that data, and two explicit sets of 100 numbers reaching 30 and 40). Of the duality, only the weak half is proved: every upper sieve bounds the survivors from above and every lower sieve from below, for any wheels (not only primes) and any family of known multiple counts. The strong half, that the best sieve reaches the best possible bound (linear-programming duality), is not proved and stays planned.
 - Lean: `two_three_bounds`, `two_three_ends`, `upper_sieve_bound`, `lower_sieve_bound` (with `survive_two_three`, `multiple_count`, `survivors_in`); still planned: `sieve_duality` (strong half)
 - Rests on: Mathlib only
-- Status: Clean. Proved; `#print axioms` shows only the standard three (GitHub Actions build, 2026-11-09). Strong duality still planned.
+- Status: Clean. Proved; `#print axioms` shows only the standard three. Strong duality still planned.
 
 ### 95. `LargerSieve` — Gallagher's larger sieve: when each wheel leaves few positions
 If a set of numbers in a window of length N occupies g(q) positions on each wheel q (any finite set of wheel sizes; only prime powers carry weight), then its size is at most the sum of Λ(q) minus log N, over the sum of Λ(q)/g(q) minus log N, whenever the denominator is positive; Λ(q) is the von Mangoldt weight. So when every wheel leaves at most G positions open, the bound approaches G from above as the total weight grows. Elementary: counting pairs that agree on a wheel. Gallagher 1971. As proved: matches the plan, with the von Mangoldt weight (log of the prime for a prime power, 0 otherwise) on any finite set of wheel sizes.
 - Lean: `larger_sieve`, `larger_sieve_few` (with `classes`)
 - Rests on: Mathlib only
-- Status: Clean. Proved; `#print axioms` shows only the standard three (GitHub Actions build, 2026-11-08).
+- Status: Clean. Proved; `#print axioms` shows only the standard three.
 
 ### 96. `ArithmeticLargeSieve` — the large sieve: many blocked positions on every wheel
 If every wheel p up to X blocks f(p) positions, the survivors in a window of length N number at most (square root of N plus X) squared over Q, where Q sums, over squarefree products of the wheels up to X, the product of f(p) over p minus f(p). Q is the same sum as Selberg's J. Montgomery's arithmetic large sieve, from the analytic large sieve inequality.
@@ -1303,93 +1305,93 @@ There is a number c such that every number from 2 on is a sum of at most c prime
 - Sources: [Odlyzko, Sieve Methods (1971), Theorem 3.21](https://thesis.library.caltech.edu/8060/1/Odlyzko_am_1971.pdf); [Schnirelmann density](https://en.wikipedia.org/wiki/Schnirelmann_density); Mathlib `Combinatorics/Schnirelmann.lean` and `NumberTheory/Chebyshev.lean`
 - Lean: `goldbach_first_moment`, `pair_factor_second_moment`, `goldbach_second_moment`, `prime_pair_sums_density`, `schnirelmann_inequality`, `schnirelmann_basis`, `schnirelmann_bounded_sum` (with `prime_pair_sums`, `fold_sum`)
 - Rests on: `SelbergTwinRails`
-- Status: Clean. Proved; `#print axioms` shows only the standard three (GitHub Actions build, 2026-11-14).
+- Status: Clean. Proved; `#print axioms` shows only the standard three.
 
 ### 98. `MaierMatrix` — short windows with too many and too few primes
 Maier's matrix: rows are windows of length (log x) to a power A, columns are the positions coprime to a product P of wheels from a middle range. Counting primes by rows and by columns must agree, but the number of columns differs from the length times the share of P by a factor that oscillates (the Buchstab function minus e to minus Euler's constant). So some windows hold noticeably more primes than average and some fewer. The column count is finite and wheel-native; the prime counts in progressions modulo P are cited. As proved, differs from the plan: the double count is proved, plus an added claim, maier_row_count: from the first row on, a row's prime entries are exactly the primes of its window. Maier's theorem itself (maier_irregularity) is cited from Maier 1985, not proved, as planned. The oscillation of the column count (Buchstab's identity for the wheels of a middle range, Soundararajan's Exercise 11) is not stated, so the planned arrows from SpreadBounds and BuchstabIdentity are not drawn.
 - Lean: `maier_column_identity`, `maier_row_count`; cited: `maier_irregularity` (Maier 1985, Theorem 1)
 - Rests on: Mathlib only
-- Status: Built. The double count and row count proved (standard three axioms, 2026-11-09); Maier's theorem cited from the paper, not proved in Lean.
+- Status: Built. The double count and row count proved (standard three axioms); Maier's theorem cited from the paper, not proved in Lean.
 
 ### 99. `GallagherLocal` — one wheel's correction averages to 1
 For a single wheel, its correction factor for a pattern of k offsets (one minus the occupied positions over the wheel, divided by one minus one over the wheel to the k), averaged over all patterns of k distinct offsets up to h, tends to 1 as h grows. This is the one-wheel step of Gallagher's theorem, which GallagherAverage currently cites. As proved, differs from the plan: the offsets run below h (0 to h - 1) rather than up to h, and at least one offset is required; the proof needs only Mathlib, so the planned arrow from SingularSeries is not drawn.
 - Lean: `one_wheel_average` (with `one_wheel_factor`)
 - Rests on: Mathlib only (uses the vocabulary's blocked count `w`)
-- Status: Clean. Proved; `#print axioms` shows only the standard three (GitHub Actions build, 2026-11-08).
+- Status: Clean. Proved; `#print axioms` shows only the standard three.
 
 ### 100. `ChenWeights` — Chen's weights for numbers with at most two prime factors
 For numbers between x to the 2/3 and x, being prime or a product of two primes is at least one, minus half the count of primes up to the cube root dividing it, minus half the count of its factorizations into three primes with only the first below the cube root, minus half the count of small primes whose square divides it. A finite inequality on factorizations; the weight Chen's theorem sieves with. Tao, Supplement 5, Lemma 11. As proved, differs from the plan: stated with a cutoff y in place of the cube root of x (wheels are the primes below y), and for every number from 1 up to just below y cubed, a wider range than Tao's numbers between x to the 2/3 and x; the weight is at most 1 when the number has at most two prime factors and at most 0 otherwise.
 - Lean: `chen_weight_le` (with `small_factors`, `small_square_factors`, `chen_triples`); stated for every number from 1 up to just below the cube of the cutoff
 - Rests on: Mathlib only
-- Status: Clean. Proved; `#print axioms` shows only the standard three (GitHub Actions build, 2026-11-08).
+- Status: Clean. Proved; `#print axioms` shows only the standard three.
 
 ### 101. `SelbergBound` — Selberg's upper bound sieve
 For a sieve problem in Mathlib's form (a weighted finite set, the product of the wheels to sift by, a multiplicative share strictly between 0 and 1 at each wheel, a total mass X, and a level), Selberg's Λ² weights give: the sifted sum is at most X over Selberg's bounding sum, plus, over the divisors d of the wheel product up to the level, 3 to the number of prime factors of d times the size of the error at d. Mathlib sets the problem up and diagonalises the main term but stops before the bound; the proof here is Arend Mellendijk's from PrimeNumberTheoremAnd (`selberg_bound_simple`), ported into `RNSSolutions/SelbergBound/` so this repository's build checks it (three small changes for current Mathlib, each noted in its file). The engine for `SelbergTwinRails`.
 - Sources: [PrimeNumberTheoremAnd, Sieve/Selberg.lean](https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/blob/127b50e33f6033e2147921167a117af96d9ba4ea/PrimeNumberTheoremAnd/Mathlib/NumberTheory/Sieve/Selberg.lean) — the Lean proof, ported; Ford, Sieve Methods, Theorem 4.1; Heath-Brown, Lectures on sieves
 - Lean: `selberg_bound`, `bounding_sum_pos`
 - Rests on: Mathlib only
-- Status: Clean. Proved; `#print axioms` shows only the standard three (GitHub Actions build, 2026-11-09).
+- Status: Clean. Proved; `#print axioms` shows only the standard three.
 
 ### 102. `PigeonholeWheel` — one pigeon per wheel
 When a new wheel joins, each surviving position has one copy in the longer cycle for every slot of the new wheel. No two copies share a slot, so by pigeonhole every slot receives exactly one copy: one copy is closed (the pigeon) and the others, one fewer than the wheel size, stay open (the holes). Starting from the two open positions of wheels 2 and 3 (the 6n+1 and 6n-1 positions), two survivors are carried through every further wheel; if every prime were a wheel only position 1 would be open, so the primes never run out. A third proof of the theorem in `Infinitude`, related to the proofs through Euler's totient function.
 - Sources: [Euclid, Elements IX.20](https://mathcs.clarku.edu/~djoyce/elements/bookIX/propIX20.html); [Meštrović, survey of the proofs](https://arxiv.org/abs/1202.3670)
 - Lean: `one_closed_copy`, `open_copies`, `two_survivors_persist`, `pigeonhole_primes_unbounded` (with `lift_slot`, `survives`)
 - Rests on: Vocabulary only
-- Status: Clean. Proved; `#print axioms` shows only the standard three (GitHub Actions build, 2026-11-10).
+- Status: Clean. Proved; `#print axioms` shows only the standard three.
 
 ### 103. `BrocardWindow` — where every wheel's marks fall between two prime squares
 The window is the numbers strictly between a base prime's square and the next prime's square. A wheel at a given distance below the base prime marks the window at steps 1, 2, 3 and so on; each mark is the square of the base prime plus the step, minus the square of the distance plus the step (a difference of two squares). The mark is inside the window exactly when twice the step times the wheel lies between the distance squared and the distance squared plus the window length. Two different wheels share a slot only at a multiple of their product with a remaining factor of at least 5, so two wheels whose product is at least a fifth of the next prime's square never share a slot. A wheel whose cube reaches the next prime's square makes a new mark only when its row is prime; one whose fourth power reaches it, only when its row is a prime or a product of two primes. Nothing here proves Brocard's conjecture; the arrangement by distance and step is original (2026-11-14), the identities are classical.
 - Sources: [Brocard's conjecture](https://en.wikipedia.org/wiki/Brocard%27s_conjecture); [Fermat's factorization method](https://en.wikipedia.org/wiki/Fermat%27s_factorization_method); [Legendre sieve](https://en.wikipedia.org/wiki/Legendre_sieve); Ford, Sieve Methods, Lemma 3.8; [Baker, Harman, Pintz (2001)](https://doi.org/10.1112/plms/83.3.532)
 - Lean: `mark_formula`, `mark_in_window_iff`, `collision_product`, `collision_cofactor`, `no_collision_large_product`, `large_wheel_row`, `middle_wheel_row`
 - Rests on: Mathlib only
-- Status: Clean. Proved; `#print axioms` shows only the standard three (GitHub Actions build, 2026-11-14).
+- Status: Clean. Proved; `#print axioms` shows only the standard three.
 
 ### 104. `BrocardPrediction` — the cycling-only count of primes between two prime squares
 The window is the numbers strictly between a base prime's square and the next prime's square; the slots are the window numbers on the 6n-1 and 6n+1 tracks; the wheels are the primes from 5 up. Proved: the slots a wheel is the first to block number an alternating sum, over the sets of smaller wheels, of the shared slots of the wheel and the set (Legendre's formula in collision-rule form, for any window); the primes of the window plus the first-blocked slots of every wheel up to the base prime are exactly the slots; the cycling-only count (each shared-slot count replaced by the window length over three times the product, products longer than the window dropped) equals a third of the window length times (one, minus the reciprocals of the primes above the base prime up to the window length, minus a Möbius sum on the tracks), whenever the window length is from the base prime up to five times the base prime plus four; and for twin primes the prediction is a third of the window length times (the reciprocal sum plus the Möbius sum), minus one. As proved, differs from the plan: only Mathlib is used, so the planned arrow from `BrocardWindow` is not drawn; the twin prediction takes a third of the window length minus one as the number of slots (checked numerically, not a Lean claim); the size of the prediction with explicit constants is not proved and stays planned (re-derived 2026-12-08: the route through Ramaré's coprime Möbius bound is too weak; a working route needs a base prime of about one million on, see `BROCARD_NOTES.md`, "The size of the prediction"). Tested against all 2,992 twin windows with base prime from 11 to 300,000: the prediction is below the true count of primes from base 59 on (see `BROCARD_NOTES.md`). That the true count stays near the prediction in every window is open.
 - Sources: [Legendre sieve](https://en.wikipedia.org/wiki/Legendre_sieve); for the planned size: Rosser and Schoenfeld (1962), Theorem 5; Ramaré's bound as recorded in [Helfgott, arXiv 1501.05438](https://arxiv.org/abs/1501.05438); [Ramaré and Zuniga-Alterman, arXiv 2408.05969](https://arxiv.org/abs/2408.05969)
 - Lean: `window_exact_count`, `window_prime_count`, `cycling_blocked_closed_form`, `twin_prediction_closed_form` (with `wheels_below`, `shared_slots`, `first_blocked`, `cycling_blocked`, `prime_reciprocals`, `moebius_sum`, `twin_prediction`); still planned: `cycling_prediction_size`
 - Rests on: Mathlib only
-- Status: Clean. Proved; `#print axioms` shows only the standard three (GitHub Actions build, 2026-11-14). The size of the prediction still planned.
+- Status: Clean. Proved; `#print axioms` shows only the standard three. The size of the prediction still planned.
 
 ### 105. `EulerFactorZeros` — one wheel's Euler factor, and why two wheels never share a zero
 Each prime wheel's Euler factor, one minus the prime to the power minus s, vanishes exactly at the whole multiples of 2πi over the logarithm of the prime: the wheel's period on the logarithmic scale. No whole multiple of the logarithm of one prime equals a whole multiple of the logarithm of another, except zero (unique factorization, the analytic face of the Chinese Remainder Theorem), so two different wheels' Euler factors share only the zero at s = 0. The case of the rationals of Theorem 1.7.1.1 (1) and (3) in A. M. Masullo, *The Music of the Primes* (preprint, 2026).
 - Lean: `euler_factor_zeros_holds`, `log_periods_independent_holds`, `euler_factor_common_zero_holds` (`RNSSolutions/EulerFactorZeros.lean`)
 - Rests on: Mathlib only (related: `CRT`, `OrbitalTrace`)
-- Status: Clean (GitHub Actions build, 2026-11-21)
+- Status: Clean
 
 ### 106. `OrbitalTrace` — the trace on one wheel's loop, and why it vanishes below the wheel
 Scaling by a number above 1 (for a prime wheel, the prime) turns the positive numbers into a loop. The trace of a test function on the loop, the sum of its Mellin transform at the evenly spaced points 2πi m over the loop's length, equals the loop's length times the sum of the test function at every power of the scaling number (Poisson summation, rescaled from Mathlib's loop of length 1). So a test function vanishing outside the open interval from 1 to the scaling number has trace zero. Stated in the logarithmic coordinate, where the Mellin transform is a Fourier transform, for test functions whose logarithmic form is a Schwartz function. The toy example of §1.2.8 in Masullo's preprint, his model for why all but finitely many orbital traces vanish.
 - Lean: `orbital_trace_poisson_holds`, `orbital_trace_vanishes_holds` (`RNSSolutions/OrbitalTrace.lean`)
 - Rests on: Mathlib only (related: `EulerFactorZeros`)
-- Status: Clean (GitHub Actions build, 2026-11-21)
+- Status: Clean
 
 ### 107. `UnitSquares24` — 24 is the largest cycle on which every open position squares to 1
 On a cycle of a given length, every open position (one sharing no factor with the length) squares to 1 exactly when the length divides 24; so every prime from 5 on squares to one more than a multiple of 24. In number-field language, w₂ of the rationals is 24. Classical.
 - Sources: [Carmichael function](https://en.wikipedia.org/wiki/Carmichael_function); [Birch–Tate conjecture, Encyclopedia of Mathematics](https://encyclopediaofmath.org/wiki/Birch–Tate_conjecture)
 - Lean: `units_square_one_iff_holds`, `prime_sq_mod_24_holds` (`RNSSolutions/UnitSquares24.lean`)
 - Rests on: Mathlib only (related: `CRT`, `BrocardWindowLength`)
-- Status: Clean (GitHub Actions build, 2026-11-22)
+- Status: Clean
 
 ### 108. `BrocardWindowLength` — the window between two prime squares from 5 on is a multiple of 24
 For primes from 5 on, the larger square minus the smaller is a multiple of 24; for primes from 3 on, it is at least four times the smaller prime plus 4. For consecutive primes this is the Brocard window. Elementary; it measures the window and says nothing yet about how the wheels block it.
 - Sources: [Brocard's conjecture](https://en.wikipedia.org/wiki/Brocard%27s_conjecture)
 - Lean: `window_length_mod_24` (step, assembled), `window_length_lower_holds` (`RNSSolutions/BrocardWindowLength.lean`)
 - Rests on: `UnitSquares24`
-- Status: Clean (GitHub Actions build, 2026-11-22)
+- Status: Clean
 
 ### 109. `QuadraticCharSum` — on one wheel, the residue character of a pair pattern adds up to −1
 On an odd prime wheel, the quadratic character of the product of a position's distances to two different offsets adds up to −1 around the wheel; to the wheel size minus 1 when the offsets coincide; and to −1 for any quadratic with nonzero discriminant. The exact degree-two case of Hasse and Weil, proved through Mathlib's Jacobi sums. Classical.
 - Sources: [Kopparty, The Weil bounds (Rutgers notes)](https://sites.math.rutgers.edu/~sk1233/courses/finitefields-F13/weil.pdf); [Jacobi sum](https://en.wikipedia.org/wiki/Jacobi_sum)
 - Lean: `pair_char_sum_distinct_holds`, `pair_char_sum_equal_holds`, `quadratic_char_sum_holds` (`RNSSolutions/QuadraticCharSum.lean`)
 - Rests on: Mathlib only (related: `StepanovWeil`, `SurvivorCount`, `PolynomialPatterns`)
-- Status: Clean (GitHub Actions build, 2026-11-22)
+- Status: Clean
 
 ### 110. `HasseCurve` — three consecutive positions, and Hasse's bound for y² = x³ − x
 The product of three consecutive positions is x³ − x after a shift, so its character counts the points of y² = x³ − x on the wheel. On wheels of size 3 more than a multiple of 4 the character sum is 0 and the curve has exactly the wheel size many points. On every odd prime wheel the squared sum is at most four times the wheel size (Hasse, 1933), proved without Weil by Jacobsthal's method (1907): twisting by a square multiplies Jacobsthal's sum by a sign; the squares of all twisted sums add up to the wheel size times (the wheel size minus 1) times (1 plus the character of −1), from the two-offset sums of `QuadraticCharSum`; the twists by squares carry at most twice that. The earlier step from the cited Weil bound is kept as a second justification.
 - Sources: [Hasse's theorem on elliptic curves](https://en.wikipedia.org/wiki/Hasse%27s_theorem_on_elliptic_curves); [Sutherland, MIT 18.783 Lecture 7](https://math.mit.edu/classes/18.783/2025/LectureNotes7.pdf); [Paley and the Paley graphs, §3 (arXiv:1702.00285)](https://arxiv.org/abs/1702.00285); [Jacobsthal identity for Q(√−2) (arXiv:1110.5815)](https://arxiv.org/abs/1110.5815)
 - Lean: `three_consecutive_sum_zero_holds`, `three_consecutive_point_count` (assembled), `jacobsthal_twist_holds`, `jacobsthal_second_moment` (assembled), `hasse_bound_holds` (assembled); also `hasse_bound_of_weil` (the older route, conditional on the cited Weil bound)
 - Rests on: `QuadraticCharSum` (related: `StepanovWeil`)
-- Status: Clean (GitHub Actions build, 2026-11-22). Hasse's bound for this curve is now unconditional.
+- Status: Clean. Hasse's bound for this curve is now unconditional.
 
 ### 111. `StepanovWeil` — the square-root bound for the residue character of any pattern (cited)
 For an offset pattern with no two members on the same position of an odd prime wheel, the squared character sum of the product of distances is at most (pattern size − 1)² times the wheel size. Weil (1948); elementary proof by Stepanov (1969), in Schmidt's form. Cited, not proved in Lean; a Lean proof by Stepanov's method is the future work. Checked numerically on 2026-11-22 (every pattern of up to 3 offsets, 4 below 40, on every odd prime wheel below 120).
@@ -1410,7 +1412,7 @@ Von Koch (1901): on the Riemann hypothesis, the prime count is within a constant
 - Sources: [Birch–Tate conjecture, Encyclopedia of Mathematics](https://encyclopediaofmath.org/wiki/Birch–Tate_conjecture); [Deligne and Ribet, Invent. Math. 59 (1980)](https://doi.org/10.1007/BF01453237)
 - Lean: `zeta_neg_one_holds`, `w2_times_zeta` (assembled)
 - Rests on: `UnitSquares24`
-- Status: Clean (GitHub Actions build, 2026-11-22)
+- Status: Clean
 
 ### Added 2026-11-22 to existing nodes
 - `GapConjectures` gains `brocard_of_oppermann`: Oppermann's conjecture gives Brocard's (four primes, one from each of Oppermann's intervals at the smaller prime, the next number and the one after). Proved; Oppermann stays an open hypothesis.
@@ -1469,7 +1471,7 @@ A product of distinct wheels, each at most a bound, has a factor in every range 
 - Sources: [Polymath, arXiv 1402.0811](https://arxiv.org/abs/1402.0811); [Zhang, Ann. of Math. 179 (2014)](https://doi.org/10.4007/annals.2014.179.3.7)
 - Lean: `smooth_densely_divisible`, `densely_divisible_factor` (step from `smooth_densely_divisible`) (with `densely_divisible`) (`RNSSolutions/DenseDivisibility.lean`)
 - Rests on: nothing (related: `SmoothNumbers`, `CRT`)
-- Status: Done. Built on GitHub, standard axioms only (2026-12-08).
+- Status: Done. Built on GitHub, standard axioms only.
 
 ### 116. `LevelOfDistribution` — Bombieri-Vinogradov and the Elliott-Halberstam conjecture
 Defines the worst column miss of one width and the level of distribution in RNS vocabulary; proves that a higher level gives every lower one. Cited: Bombieri-Vinogradov (level one half), Friedlander-Granville (the full width fails), the fixed-column record with weighted widths (Bombieri-Friedlander-Iwaniec 4/7, Maynard 3/5, Lichtman 66/107, Pascadi 5/8), Maynard's gaps of at most 12 on Elliott-Halberstam, Polymath8b's 6 on the generalized form, and Bombieri's asymptotic sieve (the full conjecture does not get past parity). Elliott-Halberstam itself is an open hypothesis, never claimed.
@@ -1495,14 +1497,14 @@ The pack is together at the start exactly at multiples of its combined cycle of 
 As proved, differs from the plan: times are fractions (equivalent to real times, a classical fact not proved here); the count of the target's spots is not stated, and the third-of-a-lap bound is part of `pile_up_frees_iff`. The family's shared words (`far`, `lonely_at`, `has_lonely_time`, and `lonely_runner_upto`, used only as a named hypothesis) are in `RNSNetwork/Vocabulary.lean`.
 - Lean: `pack_together_iff`, `locked_never_separated`, `pile_up_frees_iff`; corollary in the proof file: `shared_point_pile_up`
 - Rests on: nothing (related: `CRT`, `SmallDivisorPulse`, `TeamShift`)
-- Status: Clean. Proved; `#print axioms` shows only the standard three (GitHub Actions build, 2026-12-28).
+- Status: Clean. Proved; `#print axioms` shows only the standard three.
 
 ### 119. `SmallDivisorPulse` — every small number divides a speed of any counterexample
 If no speed is divisible by a number from 2 up to the field size, the time one over that number works; so the least common multiple of 2 up to the field size divides the product of a counterexample's speeds. Rosenfeld 2025, Lemma 4; the general form of the even/odd pulse.
 - Sources: [Rosenfeld, The lonely runner conjecture holds for eight runners, Math. Comp. (2026), arXiv 2509.14111](https://arxiv.org/abs/2509.14111)
 - Lean: `small_divisor_time_works`, `counterexample_lcm_dvd_product`
-- Rests on: nothing (related: `PileUpLock`)
-- Status: Clean. Proved; `#print axioms` shows only the standard three (GitHub Actions build, 2026-11-23).
+- Rests on: `FieldSizeTimes` (related: `PileUpLock`)
+- Status: Clean. Proved; `#print axioms` shows only the standard three.
 
 ### 120. `TeamShift` — a team sharing a factor: shift the clock, the team stays put, the last runner moves
 All moving runners but one share a factor: take a good time for the team and step by one over the shared factor; the team returns to place and the last runner reaches a good spot. Rosenfeld 2025, Lemma 5; the working form of the team idea. Conditional on the conjecture for one runner fewer (named hypothesis).
@@ -1510,7 +1512,7 @@ All moving runners but one share a factor: take a good time for the team and ste
 As proved, differs from the plan: stronger than Rosenfeld's lemma, since the team's factor need only fail to divide the extra speed (the PileUpLock condition) rather than all speeds sharing no factor; the team must have at least two runners. `team_shift` is unconditional given the team's lonely moment; `team_shift_step` takes the conjecture for one runner fewer (`lonely_runner_upto`) as a named hypothesis.
 - Lean: `team_shift`, `team_shift_step` (hypothesis `lonely_runner_upto`)
 - Rests on: `ModulusLift` (related: `PileUpLock`)
-- Status: Clean. Proved; `#print axioms` shows only the standard three (GitHub Actions build, 2026-12-28). `team_shift_step` is conditional on the conjecture for one runner fewer.
+- Status: Clean. Proved; `#print axioms` shows only the standard three. `team_shift_step` is conditional on the conjecture for one runner fewer.
 
 ### 121. `ResidueReduction` — only the remainders matter: a residue sieve for the lonely runner
 At times that are fractions of the field size times a wheel, only the speeds' remainders matter; if every admissible list of remainders has a good time, every counterexample has a speed divisible by that wheel. Rosenfeld 2025, Lemma 6, with the Corollary 3 size bound (via Malikiosis-Santos-Schymura, as cited there) cited. The four- and five-runner checks are proved by a kernel pass (`small_field_checks`).
@@ -1518,7 +1520,7 @@ At times that are fractions of the field size times a wheel, only the speeds' re
 As proved, differs from the plan: `residues_decide` is stated as `far_emod` (being far from the start depends only on the remainder); the residue check is stated over multisets of remainders, with Rosenfeld's sharing condition as "leaving out any one remainder, the rest share no factor with the modulus"; the speeds of the counterexample must share no common factor (Rosenfeld's normalization). Still planned: Rosenfeld's Corollary 3 size bound. Proved by a kernel pass over every increasing list of remainders (`decide +kernel`, split by the smallest remainder; about 70 seconds of build time): for four runners the residue check passes for the wheels 2, 3, 7, 11 and 13; for five runners it passes for 5 (`small_field_checks`, 2026-12-08). Checked numerically, not in Lean: for four runners it fails for 5.
 - Lean: `far_emod`, `residue_check_forces_divisor`, `small_field_checks` (with `residue_check`)
 - Rests on: `TeamShift`, `ModulusLift` (related: `SmallDivisorPulse`, `CRT`)
-- Status: Clean. Proved; `#print axioms` shows only the standard three (GitHub Actions build, 2026-12-29). `residue_check_forces_divisor` takes the conjecture for one runner fewer and the residue check as hypotheses. `small_field_checks` built 2026-12-08 (standard axioms).
+- Status: Clean. Proved; `#print axioms` shows only the standard three. `residue_check_forces_divisor` takes the conjecture for one runner fewer and the residue check as hypotheses. `small_field_checks` built 2026-12-08 (standard axioms).
 
 ### 122. `LonelyRecords` — the Lonely Runner Conjecture and its proved cases, up to fifteen runners (cited)
 The conjecture (Wills 1967, Cusick 1973) as an open hypothesis in formal-conjectures' form; cited proved cases: up to seven (Barajas-Serra 2008; five by Cusick-Pomerance 1984), eight (Rosenfeld 2025), nine and ten (Trakulthongchai 2026; nine also Rosenfeld), eleven to thirteen (Sungkawichai-Trakulthongchai 2026), fourteen and fifteen (Allikvere 2026, unrefereed, computation not formally verified); Tao's finite-check reduction.
@@ -1532,14 +1534,14 @@ A list of speeds good at a denominator is good at every multiple of it; being go
 - Sources: [Trakulthongchai, Nine and ten lonely runners, Electron. J. Combin. 33(2) P2.46, arXiv 2511.22427](https://arxiv.org/abs/2511.22427)
 - Lean: `far_scale`, `good_lifts`, `good_residues`, `good_at_map_emod_of_dvd`, `gcd_ne_one_of_dvd` (with `good_at`)
 - Rests on: nothing (related: `ResidueReduction`, `CRT`)
-- Status: Clean. Proved; `#print axioms` shows only the standard three (GitHub Actions build, 2026-11-23).
+- Status: Clean. Proved; `#print axioms` shows only the standard three.
 
 ### 124. `FieldSizeTimes` — times with the number of runners as denominator
 With the number of runners as denominator, one part of the lap is exactly the loneliness distance, so a runner is far enough exactly when it is not at the start, and the runner standing still is lonely exactly when no speed times the numerator is a multiple of the number of runners. The consecutive speeds are lonely at such a time exactly when the numerator shares no factor with the number of runners; for a prime number of runners, exactly when the numerator is not a multiple of it. The easy half of Sungkawichai and Trakulthongchai's Remark 3.2. Not proved: that these are the only lonely times of the consecutive speeds, and their polynomial method (Proposition 4.1).
 - Sources: [Sungkawichai and Trakulthongchai, arXiv 2604.23906](https://arxiv.org/abs/2604.23906); [Goddyn and Wong, Tight instances of the lonely runner, Integers 6 (2006) A38](https://www.sfu.ca/~goddyn/Papers/063tight_lonely_runner.tex.txt)
 - Lean: `field_size_far_iff`, `field_size_lonely_iff`, `consecutive_field`; corollary in the proof file: `consecutive_prime_field`; still planned: Proposition 4.1
 - Rests on: nothing (related: `SmallDivisorPulse`, `JacobsthalTightness`)
-- Status: Clean. Proved; `#print axioms` shows only the standard three (GitHub Actions build, 2026-12-28).
+- Status: Clean. Proved; `#print axioms` shows only the standard three.
 
 ### 125. `LonelyConnections` — the Lonely Runner under other names (cited)
 Equivalent forms: Wills' Diophantine approximation (with Kronecker's reduction from real to whole-number speeds), Cusick's view-obstruction problem and billiard trajectories, the covering radius of lattice zonotopes (Henze-Malikiosis), the Lonely Runner polyhedra (Beck-Hoşten-Schymura). One-way: the conjecture implies a nowhere-zero flow statement (Bienia et al.) and colouring bounds for distance graphs; coprime mappings give the conjecture for small speeds. The shifted version is false from five moving runners (Blanco-Criado-Santos 2026).
@@ -1560,7 +1562,7 @@ The consecutive speeds are tight (Dirichlet's pigeonhole: every fractional time 
 - Sources: [Goddyn and Wong, Tight instances of the lonely runner, Integers 6 (2006) A38](https://www.sfu.ca/~goddyn/Papers/063tight_lonely_runner.tex.txt) (Theorems 2.1 and 3.1, Lemma 3.2); [arXiv 2608.13599](https://arxiv.org/abs/2608.13599) (Theorem 1.1)
 - Lean: `consecutive_covered`, `one_step_replacement`, `blocked_run_short`, `accelerated_large`, `accelerated_even`, `several_acceleration_tight` (with `near`, `never_strictly_lonely`, `blocked_run`, `multi_accelerated`); corollary in the proof file: `single_acceleration_tight`
 - Rests on: `FieldSizeTimes` (related: `JacobsthalTightness`, `BlockingRuns`)
-- Status: Clean. Proved; `#print axioms` shows only the standard three (GitHub Actions build, 2026-12-29).
+- Status: Clean. Proved; `#print axioms` shows only the standard three.
 
 
 ### 128. `GoldbachStacks` — Goldbach's conjecture as a building problem with prime stacks
@@ -1568,7 +1570,7 @@ Original to this project (Geo's stack picture). Each odd prime is a stack two wi
 - Sources: [Goldbach's conjecture](https://en.wikipedia.org/wiki/Goldbach%27s_conjecture); [Hardy and Littlewood, Partitio Numerorum III (1923)](https://doi.org/10.1007/BF02403921); [Bertrand's postulate](https://en.wikipedia.org/wiki/Bertrand%27s_postulate); [OEIS A082467](https://oeis.org/A082467)
 - Lean: `goldbach_iff_odd_goldbach`, `no_gap_iff_odd_goldbach`, `frontier_ahead_iff_no_gap`, `frontier_ahead_iff_goldbach`, `stack_mod_three`, `wheel_no_gap`, `wheels_no_gap`, `window_no_gap_iff_no_gap`, `window_no_gap_iff_goldbach`, `layer_span`, `window_has_stack`, `layer_shift`, `layer_next`, `layers_cover_iff_no_gap`, `layers_cover_iff_goldbach`, `rail_rule`, `distance_rule`, `reach_is_gap_sum`, `combs_coincide_iff`, `combs_apart` (with `window_no_gap` and `layers_cover` (open, stated only), `layer`, `is_stack`, `built`, `goldbach`, `odd_goldbach`, `no_gap`, `frontier_ahead`)
 - Rests on: `CRT` (`wheels_no_gap` only; related: `Schnirelmann`, `SelbergTwinRails`)
-- Status: Clean. Proved; `#print axioms` shows only the standard three (GitHub Actions build, 2026-11-23; layers 2026-12-04; rails, reach and combs 2026-12-06).
+- Status: Clean. Proved; `#print axioms` shows only the standard three.
 
 
 ### 129. `CollatzHub` — the Collatz map seen from the 6n-2 hub
@@ -1577,35 +1579,35 @@ Original to this project (Geo's hub picture). Every odd step of the Collatz 3x+1
 - Notes: [`COLLATZ_NOTES.md`](COLLATZ_NOTES.md) records the whole session (the diagram and its corrected labels, the exit table, the linking sieve, ladder chunks, climbers, shared peaks, funnels and mountains, critical branching, the dip law, the fair game, the rising tide, the Lyapunov search, smaller peaks, pioneers and their staircase, runaways, coverage of escape routes, the floor on backward trees, digit signatures of climbers, the staircase's free steps), each item marked proved, measured or heuristic; the scripts that reproduce the measurements are in [`scripts/collatz/`](../scripts/collatz/README.md)
 - Lean: `hub_step_tracks_collatz`, `run_formula`, `exit_pairing`, `predecessors_complete`, `ladder_entry`, `ladder_cycle`, `run_entry`, `pairing_is_ladder`, `up_only_on_bad_loop`, `funnel_trunk`, `fair_block`, `counting_step`, `count_zero_at_ceiling`, `rung_hub_value`, `ladder_sum`, `sub_peak_rule`, `free_step`, `block_handoff`, `block_chain`, `block_of_ones_drops`, `climb_formula`, `halving_formula`, `one_drop_tide`, `block_step`, `block_landing`, `block_ending_lift`, `two_blocks`, `shape_landing`, `cycle_equation`, `cycle_shape_tests`, `neg17_handoff`, `neg17_chain`, `digit_carry`, `base3_law`, `peak_signature`, `short_descents`, `climbs_never_merge`, `drop_onto`, `shadow_length`, `base6_steps`, `hub_base6`, `n_register`, `syr_carry`, `ending_decides`, `fork_rules`, `syr_landing`, `offset_third`, `terras_certificate`, `terras_needs_long_trip` (conditional on `PowerGap`) (with `collatz_hub_form` (open, stated only), `col`, `hubStep`, `hubIter`, `reachesBelow`, `ancBelow`, `rung`, `rungCount`, `parityWord`, `oddCount`, `halvingCount`, `shapeOffset`, `syr`, `tOdd`, `syrOffset`)
 - Rests on: nothing (related: `Wheel6`)
-- Status: Clean. Proved; `#print axioms` shows only the standard three (GitHub Actions build, 2026-11-24).
+- Status: Clean. Proved; `#print axioms` shows only the standard three.
 
 ### 130. `TerrasStoppingTime` — Terras's coefficient stopping time
 Terras (1976), the first major paper on the Collatz map, read with CollatzHub's one-digit step (halve an even number, send an odd number x to (3x+1)/2). The coefficient stopping time of a number is the first step where the growth factor, 3 to the number of odd steps over 2 to the number of steps, falls below 1. Stated here: every pattern of odd and even steps of a given length is taken by some ending below the matching power of 2 (the existence half of Terras's Theorem 1.2); a step count is a coefficient stopping time exactly when it is 1 or the largest power of 3 not above 2^k is above 2^(k-1), so the counts 3, 6, 9, 11, 14, 17, ... never occur (Theorem 2.1 and Corollary 2.5, matching Terras's Table B); the coefficient stopping time is fixed on each residue class modulo 2^k (Proposition 1.6); and it never comes after the stopping time (Proposition 1.8). Also the finite-block law for paradoxical sequences (Rozier and Terracol's term): along a residue class modulo 2^j, a pattern whose growth factor is below 1 comes back up to its start only on an initial block of the class, set by the gap 2^j - 3^(odd steps), so each pattern has finitely many. Not proved: Terras's Conjecture 2.9, that the two stopping times agree from 2 on, stated as `terras_coefficient_conjecture`.
 - Sources: [Terras (1976)](https://eudml.org/doc/205476); [Rozier and Terracol (2026)](https://arxiv.org/abs/2502.00948); earlier Lean work on Theorem 1.2: [Collatz-Map-Basics](https://github.com/rwst/Collatz-Map-Basics)
 - Lean: `shape_realized`, `terras_values`, `coeff_stop_coset`, `coeff_stop_le_stop`, `paradox_block` (with `terras_coefficient_conjecture` (open, stated only), `IsCoeffStop`, `IsStop`, `TerrasTest`)
 - Rests on: `CollatzHub` (`ending_decides`, `fork_rules`, `syr_landing`, `syr_carry`)
-- Status: Clean. Proved; `#print axioms` shows only the standard three (GitHub Actions build, 2026-11-29). The conjecture is stated only.
+- Status: Clean. Proved; `#print axioms` shows only the standard three. The conjecture is stated only.
 
 ### 131. `SmallCycles` — no small positive Collatz cycles
 Stérin and Woods's Open Problem 3.2: no number returns to itself after m one-digit Collatz steps with 0 < m at most the ceiling of log2 of the number. Proved, with the ceiling read literally, from the cycle equation (`syr_landing`), the offset bound (the +1s count most when the odd steps come last), a finite check (only 8 steps with 5 odd survives, whose one candidate 129 is not a cycle), and Ellison's 1971 lower bound on |2^x − 3^y|, taken as the named hypothesis `EllisonWeak` (weakened to whole numbers: 10^x · (2^x − 3^y) > 18^x). The statement also follows from Belaga's 2003 bound on the largest element of a cycle; this is an explicit, elementary proof of it. Notes section 50 has the paper proof and the independent reviewer's checks.
 - Sources: [Stérin and Woods](https://arxiv.org/abs/2007.06979); Belaga (2003), Acta Arith. 106, as summarized in [Lagarias's annotated bibliography](https://arxiv.org/abs/math/0608208); [Ellison (1971)](http://www.numdam.org/item/STNB_1970-1971____A10_0/); [Waldschmidt](https://arxiv.org/abs/0908.4031)
 - Lean: `no_small_cycles` (conditional on `EllisonWeak`)
 - Rests on: `CollatzHub` (`syr_landing`)
-- Status: Clean, conditional on `EllisonWeak` (an outside result, Ellison 1971). Proved; `#print axioms` shows only the standard three (GitHub Actions build, 2026-11-30).
+- Status: Clean, conditional on `EllisonWeak` (an outside result, Ellison 1971). Proved; `#print axioms` shows only the standard three.
 
 ### 132. `CollatzLaws` — exact laws from the Collatz notes
 Exact results from COLLATZ_NOTES sections 42, 44 and 49, with CollatzHub's one-digit step. The same-quotient law: after any number of steps, the number reached divided by 3 to the number of odd steps, rounded down, equals the start divided by 2 to the number of steps, rounded down (so the start is below 2^k exactly when the number reached is below 3^(odd steps)). Pioneer climbs never share a value: two pioneers whose climbs to their peaks meet are the same number. Powers of 3 repeat modulo powers of 2, so the steps after the top of a run are periodic in the run length. The mirror law (added 2026-12-27): for even e, 2^e + 2 ends in exactly one more base-3 zero than e − 1 does (Lemma 1 of KokunoYumeto's all-even note, where it places each family of shared-future pairs on its base-3 layer).
 - Sources: [Collatz notes](COLLATZ_NOTES.md), sections 42, 44, 49; [KokunoYumeto, collatz-workbench, all-even note](https://github.com/KokunoYumeto/collatz-workbench/blob/main/collatz_reconstruction/research_program/all_even_join_extension_20260916/note.md), Lemma 1
 - Lean: `same_quotient`, `pioneer_peaks`, `three_pow_period`, `run_periodic` (with `IsPeak`, `IsPioneer`); `ternary_zeros_two_pow` (added 2026-12-27)
 - Rests on: `CollatzHub` (`syr_carry`, `ending_decides`)
-- Status: Done. Built on GitHub, standard axioms only (2026-11-30; `ternary_zeros_two_pow` 2026-12-27).
+- Status: Done. Built on GitHub, standard axioms only.
 
 ### 133. `BrocardPhases` — what the square start fixes, and the exact error term
 A slot is the base prime's square plus an offset. A wheel hits a slot exactly when it divides its distance below the base prime, squared, plus the offset. A wheel that hits a slot makes minus the offset a square on that wheel (Legendre symbol 1), so a wheel leaving 3 on division by 4 never hits a slot whose offset is a square unless it divides the base prime and the root. The slot is on the 6n±1 tracks exactly when the offset leaves 0 or 4 on division by 6, and it leaves the offset plus one on division by 24. Two wheels sharing a slot, the smaller being its smallest prime factor, have the smaller squared times the larger below the window's top. The Step C identity: the primes in the window number exactly the main term (window length less one, times the product of one minus each reciprocal of the primes up to the base prime) minus the phase error (a signed sum, over every set of those primes, of the remainders of the window's two ends on the set's product, over that product); so Brocard at one base prime is exactly "phase error at most main term minus 4". Large-gap windows: given the Riemann hypothesis (`AlpogeRH`) and the cited Carneiro–Milinovich–Soundararajan bound (`PrimeGapCMS`), every window longer than four times (22/25 × next prime × log of its square) plus 4 holds four primes; that is 6 of the 1,228 windows below 10,000 and about 1.3 percent of windows below a million. On the 6n±1 tracks: the window has (next square − base square)/6 slots on the 6n−1 track and one fewer on the 6n+1 track (2 and 3 cause no rounding); its primes are its 6n+1 primes plus its 6n−1 primes; and each track's primes are exactly its slots times the product over the wheels from 5 to the base prime of one minus the reciprocal, minus the track error (one term per set of wheels from 5 up: the slots over the set's product less the slots the product covers), so Brocard at one base prime is "the two track errors together at most the two main terms together minus 4". Nothing bounds the phase error; numerically it runs about 11 percent of the main term (Mertens' constant), never small (see `BROCARD_NOTES.md`).
 - Sources: [Legendre sieve](https://en.wikipedia.org/wiki/Legendre_sieve); [Legendre symbol](https://en.wikipedia.org/wiki/Legendre_symbol); [sums of two squares](https://en.wikipedia.org/wiki/Fermat%27s_theorem_on_sums_of_two_squares); [Mertens' theorems](https://en.wikipedia.org/wiki/Mertens%27_theorems); [Brocard's conjecture](https://en.wikipedia.org/wiki/Brocard%27s_conjecture)
 - Lean: `hit_rule`, `residue_condition`, `residue_legendre`, `two_square_slots`, `collision_floor` (`RNSSolutions/BrocardPhases.lean`); `empty_set_hits`, `window_two_columns`; `slot_classes`, `slot_mod_24`, `step_c_identity`, `brocard_at_iff`, `column_slot_count`, `column_step_c`, `brocard_at_iff_columns` (steps, assembled); `large_gap_windows` (step, conditional on `PrimeGapCMS.cms_prime_gap` and `AlpogeRH.riemann_hypothesis`)
 - Rests on: `UnitSquares24` (`prime_sq_mod_24`), `Sawtooth` (`legendre_count`, `column_legendre_count`), `PrimeGapCMS` (`cms_prime_gap`), `AlpogeRH` (`riemann_hypothesis`) (related: `BrocardWindow`, `BrocardPrediction`, `BrocardWindowLength`, `GapConjectures`, `QuadraticCharSum`, `ParityBarrier`)
-- Status: Done. Built on GitHub, standard axioms only (2026-12-02).
+- Status: Done. Built on GitHub, standard axioms only.
 
 ### 134. `AlpogeRH` — the Riemann hypothesis (outside source)
 Every nontrivial zero of the Riemann zeta function has real part one half (Mathlib's `RiemannHypothesis`). Levent Alpöge released a Lean proof on 2026-11-20 (about 17 million lines, depending only on Mathlib, found working with Claude); the Lean FRO and the Mathlib Initiative certified the statement and the proof on 2026-11-21. Not rebuilt here, so it enters other nodes as a named hypothesis.
@@ -1626,7 +1628,7 @@ With every wheel frozen but one, the surviving positions are evenly spaced, one 
 - Sources: [Three-gap theorem](https://en.wikipedia.org/wiki/Three-gap_theorem) (motivation for the run lengths, not formalized)
 - Lean: `traversal_stride`, `traversal_monotone`, `traversal_covers`, `traversal_winding` (`RNSSolutions/TraversalOrder.lean`)
 - Rests on: nothing (related: `UniformSubdivision`, `Sawtooth`, `WheelOrder`)
-- Status: Done. Built on GitHub, standard axioms only (2026-12-08).
+- Status: Done. Built on GitHub, standard axioms only.
 
 ### 137. `TwinLift` — every viable twin position survives the next wheel
 Freeze any set of wheels and take a position on their combined cycle where a twin pair is not blocked. Adding the next wheel q (a prime from 5 up, not dividing the cycle length) splits that position into q copies, one per turn of the frozen cycle; exactly two copies are blocked on the new wheel (one for each number of the pair) and exactly q − 2 stay viable. Since q − 2 is at least 3, no viable twin position ever dies out: patterns nest inside patterns forever. Local half only: it does not show a viable position lands on a number whose larger wheels are clear, so it does not by itself give infinitely many twin primes.
@@ -1643,7 +1645,7 @@ Where the Fermat numbers 2^(2^j) + 1 and the Mersenne numbers 2^p − 1 sit in t
 - Sources: [Fermat number](https://en.wikipedia.org/wiki/Fermat_number); [Mathlib Fermat.lean](https://github.com/leanprover-community/mathlib4/blob/master/Mathlib/NumberTheory/Fermat.lean); [Mersenne divisor form](https://proofwiki.org/wiki/Factor_of_Mersenne_Number_Mp_is_of_form_2kp_%2B_1); [Euler and Lagrange on Mersenne divisors](https://t5k.org/notes/proofs/MerDiv2.html)
 - Lean: `fermat_column`, `fermat_index_step`, `mersenne_column`, `mersenne_index_step`, `fermat_one_wheel`, `mersenne_one_wheel`, `fermat_wheel_form`, `mersenne_wheel_form`, `euler_lagrange_block` (`RNSSolutions/FermatMersenneWheels.lean`)
 - Rests on: nothing (related: `ColumnStructure`, `SophieGermainWheel`, `Infinitude`)
-- Status: Done. Built on GitHub, standard axioms only (2026-12-09).
+- Status: Done. Built on GitHub, standard axioms only.
 ### 140. `LottPonagandla` — polynomial progressions in the generalized twin primes (cited)
 Lott and Ponagandla (2025), Corollary 1.2: there is one gap b ≤ 246 such that, for every finite list of integer polynomials vanishing at 0, some x, y make every x + P(y) and every x + P(y) + b prime; the gap is chosen before the polynomials. Their proof freezes the small wheels (the W-trick): it starts on a position of the small wheels' cycle that blocks neither n nor n + b and steps by multiples of that cycle, so the frozen wheels stay put; the larger wheels are handled by averaging (Maynard's sieve weights and transference), not wheel by wheel. Cited, not proved in Lean.
 - Sources: [Lott and Ponagandla, arXiv:2505.17375](https://arxiv.org/abs/2505.17375), Corollary 1.2; [Lott, Magyar, Petridis, Pintz, arXiv:2504.14424](https://arxiv.org/abs/2504.14424) (transference)
@@ -1656,14 +1658,14 @@ Freeze the wheels up to a prime p and let q be the next prime. Between p and q²
 - Sources: [Sieve of Eratosthenes](https://en.wikipedia.org/wiki/Sieve_of_Eratosthenes); [Bertrand's postulate](https://en.wikipedia.org/wiki/Bertrand%27s_postulate) (used in the proof)
 - Lean: `open_below_next_square`, `twin_window_iff` (steps, assembled); open statement `twin_prime_conjecture`
 - Rests on: `SquareRootShield` (`square_root_shield`) (related: `BirdseySchay`, `TwinLift`, `TwinIndexForms`, `HardyLittlewood`)
-- Status: Done. Built on GitHub, standard axioms only (2026-12-10).
+- Status: Done. Built on GitHub, standard axioms only.
 
 ### 142. `RationalPyramid` — rooms, pairs, the pyramid of fractions, and the trails to the reals
 Sizes of infinity by filling rooms with none left over. The reals from any point of the number line to any other, keeping the first end and leaving out the second, pair off two to a room as mirror images across the middle (the kept end and the middle share the last room). Measured from 0 in either direction, no room belongs to two starts; between any two points a mirror pair still tells where the middle is. In the pyramid of all fractions every spot is one start (the fraction in lowest terms) and one multiple; the repeats of each start never end, though their set of values has one member. The pyramid fits on one path and the reals do not; still, each positive irrational has its own endless trail of fractions in the Stern-Brocot tree, which closes in on it. The mathematics is classical (Cantor; Stern; Brocot); the arrangement, reading pairs and spots by their starts, the room shared by the kept end and the middle, and pairing at any point of the number line are Geoffrey Fischer's. It stands alone: it uses no wheels, and nothing here is a statement about primes.
 - Sources: [Cantor's diagonal argument](https://en.wikipedia.org/wiki/Cantor%27s_diagonal_argument); [Stern-Brocot tree](https://en.wikipedia.org/wiki/Stern%E2%80%93Brocot_tree); [Rational number](https://en.wikipedia.org/wiki/Rational_number); [Hilbert's hotel](https://en.wikipedia.org/wiki/Hilbert%27s_paradox_of_the_Grand_Hotel)
 - Lean: `pairs_fill`, `room_has_one_start`, `pair_has_one_middle`, `start_and_multiple`, `endless_skips`, `pyramid_listed`, `trail_closes_in`, `trail_is_unique` (`RNSSolutions/RationalPyramid.lean`)
 - Rests on: nothing; stands alone
-- Status: Done. Built on GitHub, standard axioms only (2026-12-26).
+- Status: Done. Built on GitHub, standard axioms only.
 
 ### 143. `AdmissibleTuplesTauCeti` — admissible patterns and the W-trick (Tau Ceti)
 Tau Ceti, the AI-written Lean library of the Tau Ceti project, proves the basic facts about offset patterns that `Admissibility` also proves, in residue-class language: a pattern needs checking only on the wheels no larger than its number of offsets, and a pattern whose shifts are all prime infinitely often must be admissible. It states the prime k-tuples conjecture as a named statement and proves it gives infinitely many twin primes, proves the W-trick (an admissible pattern has a starting point below any cycle at which every offset is open on the whole cycle), and proves that a number survives every wheel up to m exactly when it shares no factor with the primorial of m. Definitions and statements copied word for word as named hypotheses.
@@ -1704,7 +1706,7 @@ Tau Ceti proves Mertens' third theorem in two forms: the share of numbers escapi
 The wheel part of the Westzynthius-Erdős-Rankin construction (Ford Section 8.2.1). For the wheels up to x and the stretch from x + 1 to y: position 0 on the wheels up to w and on those from just above z to a quarter of x leaves only primes and numbers built from the wheels between w and z (when 4y is below (x + 1)(w + 1)); on each wheel some position holds at least its share of any set, so taking the busiest position wheel by wheel between w and z leaves at most the primes of the stretch times the product of (1 − 1/wheel); and any leftovers no more numerous than the wheels above a quarter of x can be covered one per wheel. So if the primes of the stretch times that product, plus the numbers of the stretch built from the wheels between w and z, are at most the number of primes above a quarter of x up to x, some setting of the wheels up to x blocks the whole stretch. All finite counting. Stage 2 is ErdosRankinBound (built).
 - Lean: `best_position`, `greedy_sieve`, `survivor_structure`, `cover_leftovers`, `erdos_rankin_cover` (with `covers`, `primes_in`, `mid_smooth`)
 - Rests on: Mathlib only (related: `BlockingRuns`, `LongGaps`, `SmoothNumbers`, `RandomRotation`)
-- Status: Clean. Proved; `#print axioms` shows only the standard three (GitHub Actions build, 2026-12-26). Stage 2 in ErdosRankinBound.
+- Status: Clean. Proved; `#print axioms` shows only the standard three. Stage 2 in ErdosRankinBound.
 
 ### 149. `MertensFirstTauCeti` — Mertens' first theorem, explicit (Tau Ceti)
 Tau Ceti proves Mertens' first theorem with an explicit constant: for every x at least 1, the sum of log p / p over the primes up to x is at most log x + log 4 + 4. The statement is copied here word for word as a named hypothesis.
@@ -1716,16 +1718,16 @@ Tau Ceti proves Mertens' first theorem with an explicit constant: for every x at
 For prime wheels each at most z and at least 2e^t (with t positive, z at least 1 and 2t at most log z), the numbers up to Y built only from those wheels number at most Y times e to the (−(t/log z) log Y + the sum of 1/p + t e^t (1 + (log 4 + 4)/log z) + e^(2t) times the sum of 1/p²). Rankin's trick at the exponent 1 − t/log z, made explicit: on each wheel the factor 1/(1 − p^(t/log z − 1)) is at most e to the (1/p + (t/log z) e^t log p/p + e^(2t)/p²), and Mertens' first theorem adds up the middle terms. The count stage 2 of ErdosRankin needs for the numbers built from the middle wheels.
 - Lean: `band_smooth_bound`; joined to the Tau Ceti outside claim as `band_smooth_bound_of_mertens_first`
 - Rests on: `SmoothNumbers`, `MertensFirstTauCeti`
-- Status: Clean. Proved; `#print axioms` shows only the standard three (GitHub Actions build, 2026-12-27).
+- Status: Clean. Proved; `#print axioms` shows only the standard three.
 
 ### 151. `ErdosRankinBound` — Rankin's bound for the longest blocked run (Erdős-Rankin, stage 2)
 For all large x, some choice of one blocked position per wheel up to x blocks a run of at least x log x log log log x / (log log x)² / 4000 consecutive numbers, with the constant 1/4000 written into the claim: the blocked-run form, on the wheels, of Rankin's 1938 bound. BlockingRuns (related, not joined here) turns a blocked run into a lower bound for Jacobsthal's function of the primorial and for the largest gap between survivors. The sizes in ErdosRankin's construction: tiny wheels up to (log x)^20, middle wheels up to x^(log log log x / (10 log log x)), stretch up to x log x log log log x / (1000 (log log x)²). With V = x / log x: the primes left after the middle wheels are at most 0.26 V (prime number theorem and Mertens' third theorem), the numbers built from the middle wheels at most the stretch length over (log x)³ (BandSmoothCount), and the primes above a quarter of x at least 0.65 V. As proved, differs from Ford: the middle band stops at 1/10 of log log log x / log log x instead of 1/5, which lets BandSmoothCount use a simple choice of its parameter and only lowers the constant.
 - Lean: `erdos_rankin_bound`; joined to the outside claims as `erdos_rankin_bound_of_outside` (PNT+'s prime number theorem and Mertens second, Tau Ceti's Mertens third and first)
 - Rests on: `ErdosRankin`, `BandSmoothCount`, `PrimeNumberTheorem`, `MertensTauCeti`, `MertensSecond`
-- Status: Clean. Proved; `#print axioms` shows only the standard three (GitHub Actions build, 2026-12-27).
+- Status: Clean. Proved; `#print axioms` shows only the standard three.
 
 ### 152. `ThreeKindTimes` — Geo's combined method: team times, prime times and field-size times (Lonely Runner)
 The runner to be lonely stands still. Three kinds of time: a team time (a team of at least two runners held together), a prime time (prime denominator, the prime break-out) and a field-size time (denominator the number of runners). Open statements, never claimed, for speeds with no common factor: one of the three kinds always gives a lonely time (`three_kinds_cover`), and a prime time does whenever the number of runners is prime (`prime_field_prime_times`); checked by computer for fields of 3 to 8 runners with small speeds and no common factor, which is evidence, not proof. Proved: the team rule (a team is together exactly when the denominator divides the greatest common factor of its speed differences times the numerator), that sets with no common factor are enough (`common_factor_reduction`), and the steps from each open statement to the lonely-runner statement.
 - Lean: `team_together_iff_reference`, `common_factor_reduction`, `three_kinds_cover_step`, `prime_times_step`; corollary in the proof file: `team_together_iff_dvd_gcd_mul`
 - Rests on: `ModulusLift` (related: `PileUpLock`)
-- Status: Clean. Proved; `#print axioms` shows only the standard three (GitHub Actions build, 2026-12-28). The two open statements are stated, never claimed.
+- Status: Clean. Proved; `#print axioms` shows only the standard three. The two open statements are stated, never claimed.

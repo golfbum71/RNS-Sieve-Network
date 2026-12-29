@@ -34,7 +34,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/SieveDataLimits.lean
     declaration: RNS.SieveDataLimits.two_three_bounds_holds
-    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-09). Recorded as noncompliant only because no Comparator receipt exists yet."
+    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet."
   designated: lean-proof
 - id: two_three_ends
   declaration: RNS.SieveDataLimits.two_three_ends
@@ -53,7 +53,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/SieveDataLimits.lean
     declaration: RNS.SieveDataLimits.two_three_ends_holds
-    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-09). Recorded as noncompliant only because no Comparator receipt exists yet."
+    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet."
   designated: lean-proof
 - id: upper_sieve_bound
   declaration: RNS.SieveDataLimits.upper_sieve_bound
@@ -74,7 +74,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/SieveDataLimits.lean
     declaration: RNS.SieveDataLimits.upper_sieve_bound_holds
-    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-09). Recorded as noncompliant only because no Comparator receipt exists yet."
+    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet."
   designated: lean-proof
 - id: lower_sieve_bound
   declaration: RNS.SieveDataLimits.lower_sieve_bound
@@ -95,7 +95,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/SieveDataLimits.lean
     declaration: RNS.SieveDataLimits.lower_sieve_bound_holds
-    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-09). Recorded as noncompliant only because no Comparator receipt exists yet."
+    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet."
   designated: lean-proof
 planned:
   source_status: New

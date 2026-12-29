@@ -47,7 +47,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/SelbergTwinRails.lean
     declaration: RNS.SelbergTwinRails.selberg_twin_columns_bound_step
-    note: Lean step checked by `lake build RNSSolutions` (standard axioms only, 2026-11-09), from
+    note: Lean step checked by `lake build RNSSolutions` (standard axioms only), from
       its imports taken as named hypotheses. Recorded as noncompliant only because no Comparator
       receipt exists yet.
   designated: lean-proof
@@ -67,7 +67,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/SelbergTwinRails.lean
     declaration: RNS.SelbergTwinRails.twin_selberg_sum_lower_holds
-    note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-09).
+    note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only).
       Recorded as noncompliant only because no Comparator receipt exists yet.
   designated: lean-proof
 - id: selberg_twin_bound
@@ -89,7 +89,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/SelbergTwinRails.lean
     declaration: RNS.SelbergTwinRails.selberg_twin_bound_step
-    note: Lean step checked by `lake build RNSSolutions` (standard axioms only, 2026-11-09), from
+    note: Lean step checked by `lake build RNSSolutions` (standard axioms only), from
       its imports taken as named hypotheses. Recorded as noncompliant only because no Comparator
       receipt exists yet.
   designated: lean-proof
@@ -112,7 +112,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/SelbergTwinRails.lean
     declaration: RNS.SelbergTwinRails.selberg_gap_bound_step
-    note: Lean step checked by `lake build RNSSolutions` (standard axioms only, 2026-11-09), from
+    note: Lean step checked by `lake build RNSSolutions` (standard axioms only), from
       its imports taken as named hypotheses. Recorded as noncompliant only because no Comparator
       receipt exists yet.
   designated: lean-proof
@@ -135,7 +135,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/SelbergTwinRails.lean
     declaration: RNS.SelbergTwinRails.selberg_goldbach_bound_step
-    note: Lean step checked by `lake build RNSSolutions` (standard axioms only, 2026-11-09), from
+    note: Lean step checked by `lake build RNSSolutions` (standard axioms only), from
       its imports taken as named hypotheses. Recorded as noncompliant only because no Comparator
       receipt exists yet.
   designated: lean-proof

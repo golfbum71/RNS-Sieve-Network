@@ -51,7 +51,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/BirdseySchay.lean
     declaration: RNS.BirdseySchay.corrected_share_limit_step
-    note: Lean step checked by `lake build RNSSolutions` (standard axioms only, 2026-11-09), from
+    note: Lean step checked by `lake build RNSSolutions` (standard axioms only), from
       its imports taken as named hypotheses. Recorded as noncompliant only because no Comparator
       receipt exists yet.
   designated: lean-proof
@@ -69,7 +69,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/BirdseySchay.lean
     declaration: RNS.BirdseySchay.next_prime_ratio_step
-    note: Lean step checked by `lake build RNSSolutions` (standard axioms only, 2026-11-09), from
+    note: Lean step checked by `lake build RNSSolutions` (standard axioms only), from
       its imports taken as named hypotheses. Recorded as noncompliant only because no Comparator
       receipt exists yet.
   designated: lean-proof
@@ -95,7 +95,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/BirdseySchay.lean
     declaration: RNS.BirdseySchay.twin_count_at_squares_step
-    note: Lean step checked by `lake build RNSSolutions` (standard axioms only, 2026-11-09), from
+    note: Lean step checked by `lake build RNSSolutions` (standard axioms only), from
       its imports taken as named hypotheses. Recorded as noncompliant only because no Comparator
       receipt exists yet.
   designated: lean-proof
@@ -119,7 +119,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/BirdseySchay.lean
     declaration: RNS.BirdseySchay.birdsey_schay_implies_twin_asymptotic_step
-    note: Lean step checked by `lake build RNSSolutions` (standard axioms only, 2026-11-09), from
+    note: Lean step checked by `lake build RNSSolutions` (standard axioms only), from
       its imports taken as named hypotheses. Recorded as noncompliant only because no Comparator
       receipt exists yet.
   designated: lean-proof
@@ -139,7 +139,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/BirdseySchay.lean
     declaration: RNS.BirdseySchay.birdsey_schay_implies_infinite_twin_primes_step
-    note: Lean step checked by `lake build RNSSolutions` (standard axioms only, 2026-12-23), from
+    note: Lean step checked by `lake build RNSSolutions` (standard axioms only), from
       its imports taken as named hypotheses. Recorded as noncompliant only because no Comparator
       receipt exists yet.
   designated: lean-proof

@@ -11,10 +11,10 @@ import RNSNetwork.Nodes.HensleyRichards.Conclusions
 Rests on no other node. Tactic proofs are copied from
 `rns_sieve_6_parts_J_K.lean`, Part J (reported clean by `#print axioms`).
 
-Idea: Conjecture A, applied to the dense pattern, gives a starting number
+Idea: the prime k-tuples conjecture, applied to the dense pattern, gives a starting number
 past 3 at which every offset lands on a prime; those primes all sit in a
 window of the given length, so the prime count across the window exceeds the
-count up to the window length, contradicting Conjecture B.
+count up to the window length, contradicting the second Hardy–Littlewood conjecture.
 -/
 
 namespace RNS.HensleyRichards
@@ -44,20 +44,23 @@ private theorem primeCounting_add_ge_of_primes_in_window
   rw [Nat.primesLE_card_eq_primeCounting, Nat.primesLE_card_eq_primeCounting] at hcard
   omega
 
-/-- The claim `HL_A_and_B_incompatible` (Hensley and Richards): a dense enough admissible pattern
-rules out believing both conjectures. -/
-theorem HL_A_and_B_incompatible_holds : HL_A_and_B_incompatible := by
-  unfold HL_A_and_B_incompatible
+/-- The claim `not_prime_tuples_and_second_hardy_littlewood` (Hensley and Richards): a dense enough
+admissible pattern rules out believing both conjectures. -/
+theorem not_prime_tuples_and_second_hardy_littlewood_holds :
+    not_prime_tuples_and_second_hardy_littlewood := by
+  unfold not_prime_tuples_and_second_hardy_littlewood
   -- Take the pattern, the window length `y`, and the facts about them.
-  intro T y hTne hTadm hTwin hy2 hTcount
+  intro T y hTadm hTwin hy2 hTcount
+  -- The pattern has more members than the primes up to y, so it is not empty.
+  have hTne : T.Nonempty := Finset.card_pos.mp (by omega)
   -- Suppose both conjectures held.
   rintro ⟨hA, hB⟩
-  -- Conjecture A gives infinitely many starts where the whole pattern is prime; pick one at 3 or
-  -- later.
+  -- The prime k-tuples conjecture gives infinitely many starts where the whole pattern is prime;
+  -- pick one at 3 or later.
   obtain ⟨n, hnS, hn3⟩ :=
     (hA T hTne hTadm).exists_notMem_finset (Finset.range 3)
   have hn3' : 3 ≤ n := by simpa [Finset.mem_range] using hn3
-  have hnS' : ∀ t ∈ T, (n + t).Prime := hnS
+  have hnS' : ∀ t ∈ T, (n + t).Prime := by simpa using hnS
   -- Let x be one less than that start.
   set x := n - 1 with hx_def
   have hx2 : 2 ≤ x := by omega
@@ -76,18 +79,18 @@ theorem HL_A_and_B_incompatible_holds : HL_A_and_B_incompatible := by
     intro p hp
     rw [hS_def, Finset.mem_image] at hp
     obtain ⟨t, htT, hteq⟩ := hp
-    have hteq' : n + t = p := hteq
+    have hteq' : n + t = p := by simpa using hteq
     have htlt : t < y := hTwin t htT
     have hpprime : p.Prime := by rw [← hteq']; exact hnS' t htT
     refine ⟨hpprime, ?_, ?_⟩ <;> omega
   -- So the primes up to x + y are at least the primes up to x plus the pattern's size.
   have hge := primeCounting_add_ge_of_primes_in_window x y S hS_spec
   rw [hS_card] at hge
-  -- Conjecture B says the window above x holds at most as many primes as the first y numbers.
+  -- The second Hardy–Littlewood conjecture says the window above x holds at most as many primes as the first y numbers.
   have hble := hB x y hx2 hy2
   -- But the pattern has more members than the primes up to y: contradiction.
   omega
 
 end RNS.HensleyRichards
 
-#print axioms RNS.HensleyRichards.HL_A_and_B_incompatible_holds
+#print axioms RNS.HensleyRichards.not_prime_tuples_and_second_hardy_littlewood_holds

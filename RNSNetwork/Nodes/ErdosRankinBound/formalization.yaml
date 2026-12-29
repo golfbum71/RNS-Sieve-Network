@@ -51,7 +51,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/ErdosRankinBound.lean
     declaration: RNS.ErdosRankinBound.erdos_rankin_bound_step
-    note: Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-27). The
+    note: Lean proof checked by `lake build RNSSolutions` (standard axioms only). The
       step takes its imports as named hypotheses; in RNSSolutions/Assemble.lean every arrow inside
       the network is joined (`erdos_rankin_bound_of_outside`), leaving the outside claims
       PrimeNumberTheorem.pnt_equivalent and MertensSecond.mertens_second_remainder (PNT+),

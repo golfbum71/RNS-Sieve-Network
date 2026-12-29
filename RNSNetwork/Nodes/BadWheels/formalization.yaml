@@ -36,7 +36,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/BadWheels.lean
     declaration: RNS.BadWheels.blocked_le_card_holds
-    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-08). Recorded as noncompliant only because no Comparator receipt exists yet."
+    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet."
   designated: lean-proof
 - id: blocked_eq_card_iff
   declaration: RNS.BadWheels.blocked_eq_card_iff
@@ -53,7 +53,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/BadWheels.lean
     declaration: RNS.BadWheels.blocked_eq_card_iff_holds
-    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-08). Recorded as noncompliant only because no Comparator receipt exists yet."
+    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet."
   designated: lean-proof
 - id: twin_columns_bad_wheels
   declaration: RNS.BadWheels.twin_columns_bad_wheels
@@ -70,7 +70,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/BadWheels.lean
     declaration: RNS.BadWheels.twin_columns_bad_wheels_holds
-    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-08). Recorded as noncompliant only because no Comparator receipt exists yet."
+    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet."
   designated: lean-proof
 - id: divisors_pairwise_coprime
   declaration: RNS.BadWheels.divisors_pairwise_coprime
@@ -87,7 +87,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/BadWheels.lean
     declaration: RNS.BadWheels.divisors_pairwise_coprime_holds
-    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-08). Recorded as noncompliant only because no Comparator receipt exists yet."
+    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet."
   designated: lean-proof
 sources:
 - title: K. Ford, Sieve Methods Lecture Notes, Spring 2023

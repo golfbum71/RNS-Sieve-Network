@@ -68,6 +68,7 @@ import RNSSolutions.BrocardWindowLength
 import RNSSolutions.HasseCurve
 import RNSSolutions.QuadraticCharSum
 import RNSSolutions.BirchTateRational
+import RNSSolutions.SmallDivisorPulse
 import RNSSolutions.TeamShift
 import RNSSolutions.ResidueReduction
 import RNSSolutions.FieldSizeTimes
@@ -206,10 +207,6 @@ theorem RNS.GapTracks.prime_gap_forbidden_four_from_six_minus_one_holds : RNS.Ga
 theorem RNS.GapTracks.prime_gap_forbidden_two_from_six_plus_one_holds : RNS.GapTracks.prime_gap_forbidden_two_from_six_plus_one :=
   RNS.GapTracks.prime_gap_forbidden_two_from_six_plus_one_step RNS.Wheel6.prime_gt_three_is_candidate_holds
 
-/-- `Wheel6` → `GapTracks`. -/
-theorem RNS.GapTracks.prime_gap_same_track_of_six_dvd_holds : RNS.GapTracks.prime_gap_same_track_of_six_dvd :=
-  RNS.GapTracks.prime_gap_same_track_of_six_dvd_step RNS.Wheel6.prime_gt_three_is_candidate_holds
-
 #print axioms RNS.SurvivorCount.twin_survivor_count_holds
 #print axioms RNS.SurvivorCount.general_survivor_count_holds
 #print axioms RNS.SingularSeries.local_density_factorization_holds
@@ -233,7 +230,6 @@ theorem RNS.GapTracks.prime_gap_same_track_of_six_dvd_holds : RNS.GapTracks.prim
 #print axioms RNS.GapTracks.cousin_prime_mod_six_holds
 #print axioms RNS.GapTracks.prime_gap_forbidden_four_from_six_minus_one_holds
 #print axioms RNS.GapTracks.prime_gap_forbidden_two_from_six_plus_one_holds
-#print axioms RNS.GapTracks.prime_gap_same_track_of_six_dvd_holds
 
 /-- `UniformSubdivision` → `LehmerSplit` (whole count). -/
 theorem RNS.LehmerSplit.lehmer_even_split_holds : RNS.LehmerSplit.lehmer_even_split :=
@@ -762,6 +758,21 @@ theorem RNS.TeamShift.team_shift_step_holds : RNS.TeamShift.team_shift_step :=
 
 #print axioms RNS.TeamShift.team_shift_holds
 #print axioms RNS.TeamShift.team_shift_step_holds
+
+/-- `FieldSizeTimes` → `SmallDivisorPulse`: at time 1/j a speed not divisible by j is far enough. -/
+theorem RNS.SmallDivisorPulse.small_divisor_time_works_holds :
+    RNS.SmallDivisorPulse.small_divisor_time_works :=
+  RNS.SmallDivisorPulse.small_divisor_time_works_step RNS.FieldSizeTimes.field_size_far_iff_holds
+
+/-- The small numbers divide the product of a counterexample's speeds, with the claim above plugged
+in. -/
+theorem RNS.SmallDivisorPulse.counterexample_lcm_dvd_product_holds :
+    RNS.SmallDivisorPulse.counterexample_lcm_dvd_product :=
+  RNS.SmallDivisorPulse.counterexample_lcm_dvd_product_step
+    RNS.SmallDivisorPulse.small_divisor_time_works_holds
+
+#print axioms RNS.SmallDivisorPulse.small_divisor_time_works_holds
+#print axioms RNS.SmallDivisorPulse.counterexample_lcm_dvd_product_holds
 
 /-- `TeamShift`, `ModulusLift` → `ResidueReduction`: a passing residue check forces the wheel into every
 counterexample. Conditional only through the hypotheses inside the claim (the conjecture for

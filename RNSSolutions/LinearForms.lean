@@ -79,10 +79,10 @@ theorem sophieGermainSystem_admissible_holds : sophieGermainSystem_admissible :=
       intro hz
       exact hp3 (Nat.dvd_of_mod_eq_zero (by simpa using hz))
 
-/-- The claim `sophie_germain_of_LinearForms_conjecture`. -/
-theorem sophie_germain_of_LinearForms_conjecture_holds :
-    sophie_germain_of_LinearForms_conjecture := by
-  unfold sophie_germain_of_LinearForms_conjecture
+/-- The claim `sophie_germain_conjecture_of_dickson_conjecture`. -/
+theorem sophie_germain_conjecture_of_dickson_conjecture_holds :
+    sophie_germain_conjecture_of_dickson_conjecture := by
+  unfold sophie_germain_conjecture_of_dickson_conjecture
   -- Assume Dickson's conjecture.
   intro hLF
   -- The Sophie Germain pair is admissible (claim above).
@@ -103,4 +103,4 @@ theorem sophie_germain_of_LinearForms_conjecture_holds :
 end RNS.LinearForms
 
 #print axioms RNS.LinearForms.sophieGermainSystem_admissible_holds
-#print axioms RNS.LinearForms.sophie_germain_of_LinearForms_conjecture_holds
+#print axioms RNS.LinearForms.sophie_germain_conjecture_of_dickson_conjecture_holds

@@ -53,7 +53,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/LargestGap.lean
     declaration: RNS.LargestGap.largest_gap_add_wheel_step
-    note: "Complete Lean step checked by `lake build RNSSolutions` (standard axioms only, 2026-12-08); the step takes its imports as named hypotheses, joined in Assemble.lean. Recorded as noncompliant only because no Comparator receipt exists yet."
+    note: "Complete Lean step checked by `lake build RNSSolutions` (standard axioms only); the step takes its imports as named hypotheses, joined in Assemble.lean. Recorded as noncompliant only because no Comparator receipt exists yet."
   designated: lean-proof
 planned:
   rests_on:

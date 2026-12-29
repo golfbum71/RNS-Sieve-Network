@@ -16,7 +16,7 @@ node:
     the first claim, in any set of speeds that is never lonely every number from 2 up to the field size
     divides some speed (not stated as a claim), and their least common multiple divides the product of the speeds. Rosenfeld 2025, Lemma 4. The general
     form of the even/odd pulse. Times are fractions, as in PileUpLock.
-  key_step: "small_divisor_time_works_holds: at time 1/j a runner whose speed is not a multiple of j sits at a nonzero fraction r/j of the track, which is at least 1/j from the start in both directions."
+  key_step: "small_divisor_time_works_step: at time 1/j a runner whose speed is not a multiple of j sits at a nonzero fraction r/j of the track, which is at least 1/j from the start in both directions."
   notation: |
     $\|x\|$ is the distance from $x$ to the nearest whole number.
 
@@ -31,15 +31,17 @@ conclusions:
     Let $2 \le j \le |S| + 1$. If no speed in $S$ is a multiple of $j$:
 
     $$t = \frac1j \ \text{ is a lonely time for } S$$
-  imports: []
-  imports_status: none
+  imports:
+  - FieldSizeTimes.v1.field_size_far_iff
+  imports_status: identified
   justifications:
   - id: lean-proof
     kind: lean-noncompliant
     solution: RNSSolutions/SmallDivisorPulse.lean
-    declaration: RNS.SmallDivisorPulse.small_divisor_time_works_holds
-    note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-23).
-      Recorded as noncompliant only because no Comparator receipt exists yet.
+    declaration: RNS.SmallDivisorPulse.small_divisor_time_works_step
+    note: Lean step checked by `lake build RNSSolutions` (standard axioms only), from its
+      imports taken as named hypotheses. Recorded as noncompliant only because no Comparator receipt exists
+      yet.
   designated: lean-proof
 - id: counterexample_lcm_dvd_product
   declaration: RNS.SmallDivisorPulse.counterexample_lcm_dvd_product
@@ -58,7 +60,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/SmallDivisorPulse.lean
     declaration: RNS.SmallDivisorPulse.counterexample_lcm_dvd_product_step
-    note: Lean step checked by `lake build RNSSolutions` (standard axioms only, 2026-11-23), from its
+    note: Lean step checked by `lake build RNSSolutions` (standard axioms only), from its
       imports taken as named hypotheses. Recorded as noncompliant only because no Comparator receipt exists
       yet.
   designated: lean-proof
@@ -80,3 +82,5 @@ history:
     note: "PileUpLock, SmallDivisorPulse, TeamShift: statements and proofs (draft)"
   - date: "2026-11-23"
     note: "PileUpLock, SmallDivisorPulse, TeamShift: built clean (standard axioms); metadata, node list and graph"
+  - date: "2026-12-29"
+    note: "small_divisor_time_works now rests on FieldSizeTimes' field_size_far_iff instead of a second proof of it (outside review)"

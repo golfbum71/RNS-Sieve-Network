@@ -48,7 +48,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/BrunHooley.lean
     declaration: RNS.BrunHooley.combined_eq_product_holds
-    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-09). Recorded as noncompliant only because no Comparator receipt exists yet."
+    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet."
   designated: lean-proof
 - id: product_upper_sieve
   declaration: RNS.BrunHooley.product_upper_sieve
@@ -65,7 +65,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/BrunHooley.lean
     declaration: RNS.BrunHooley.product_upper_sieve_holds
-    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-09). Recorded as noncompliant only because no Comparator receipt exists yet."
+    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet."
   designated: lean-proof
 - id: brun_hooley_bound
   declaration: RNS.BrunHooley.brun_hooley_bound
@@ -85,7 +85,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/BrunHooley.lean
     declaration: RNS.BrunHooley.brun_hooley_bound_step
-    note: "Lean step, from its imports taken as named hypotheses, checked by `lake build RNSSolutions` (standard axioms only, 2026-11-09); recorded as noncompliant only because no Comparator receipt exists yet. The step takes its imports as named hypotheses, joined in RNSSolutions/Assemble.lean."
+    note: "Lean step, from its imports taken as named hypotheses, checked by `lake build RNSSolutions` (standard axioms only); recorded as noncompliant only because no Comparator receipt exists yet. The step takes its imports as named hypotheses, joined in RNSSolutions/Assemble.lean."
   designated: lean-proof
 - id: product_exp_bound
   declaration: RNS.BrunHooley.product_exp_bound
@@ -102,7 +102,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/BrunHooley.lean
     declaration: RNS.BrunHooley.product_exp_bound_holds
-    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-09). Recorded as noncompliant only because no Comparator receipt exists yet."
+    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet."
   designated: lean-proof
 - id: brun_hooley_bound_exp
   declaration: RNS.BrunHooley.brun_hooley_bound_exp
@@ -120,7 +120,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/BrunHooley.lean
     declaration: RNS.BrunHooley.brun_hooley_bound_exp_step
-    note: "Lean step, from its imports taken as named hypotheses, checked by `lake build RNSSolutions` (standard axioms only, 2026-11-09); recorded as noncompliant only because no Comparator receipt exists yet. The step takes its imports as named hypotheses, joined in RNSSolutions/Assemble.lean."
+    note: "Lean step, from its imports taken as named hypotheses, checked by `lake build RNSSolutions` (standard axioms only); recorded as noncompliant only because no Comparator receipt exists yet. The step takes its imports as named hypotheses, joined in RNSSolutions/Assemble.lean."
   designated: lean-proof
 - id: brun_hooley_order
   declaration: RNS.BrunHooley.brun_hooley_order
@@ -138,7 +138,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/BrunHooley.lean
     declaration: RNS.BrunHooley.brun_hooley_order_step
-    note: "Lean step, from its imports taken as named hypotheses, checked by `lake build RNSSolutions` (standard axioms only, 2026-11-09); recorded as noncompliant only because no Comparator receipt exists yet. The step takes its imports as named hypotheses, joined in RNSSolutions/Assemble.lean."
+    note: "Lean step, from its imports taken as named hypotheses, checked by `lake build RNSSolutions` (standard axioms only); recorded as noncompliant only because no Comparator receipt exists yet. The step takes its imports as named hypotheses, joined in RNSSolutions/Assemble.lean."
   designated: lean-proof
 - id: choice_product_le
   declaration: RNS.BrunHooley.choice_product_le
@@ -155,7 +155,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/BrunHooley.lean
     declaration: RNS.BrunHooley.choice_product_le_holds
-    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-09). Recorded as noncompliant only because no Comparator receipt exists yet."
+    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet."
   designated: lean-proof
 planned:
   source_status: New

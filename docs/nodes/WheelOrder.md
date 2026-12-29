@@ -83,16 +83,16 @@ def prime_gt_five_digit_ok : Prop :=
 
 **Proof:** `RNS.WheelOrder.prime_gt_five_digit_ok_holds` in [`RNSSolutions/WheelOrder.lean`](../../RNSSolutions/WheelOrder.lean)
 
-<a id="wheel_gap_floor"></a>
-### `wheel_gap_floor`
+<a id="is_candidate_add_digit_gap_or_add_ten"></a>
+### `is_candidate_add_digit_gap_or_add_ten`
 
-From any position in the 6n ± 1 columns, the next number ending in a chosen digit (1, 3, 7 or 9) that is also in a column is either the plain digit distance away or 10 more. (The column start is not actually needed: it holds from any starting number, since the number reached is odd and adding 10 shifts its remainder on division by 6 by 4.)
+From any number, the next number ending in a chosen digit (1, 3, 7 or 9) that is also in a 6n ± 1 column is either the plain digit distance away or 10 more: the number reached is odd, and adding 10 shifts its remainder on division by 6 by 4.
 
-From any 6n+-1 position, the next number with a chosen last digit is the raw digit distance away, or 10 more.
+From any number, the next column number with a chosen last digit is the raw digit distance away, or 10 more.
 
 **In mathematical notation:**
 
-If $`n \equiv \pm 1 \pmod 6`$ and $`b \in \{1, 3, 7, 9\}`$, then with $`g = g(n, b)`$:
+For any $`n`$ and $`b \in \{1, 3, 7, 9\}`$, with $`g = g(n, b)`$:
 
 
 ```math
@@ -100,16 +100,15 @@ If $`n \equiv \pm 1 \pmod 6`$ and $`b \in \{1, 3, 7, 9\}`$, then with $`g = g(n,
 ```
 
 ```lean
-/-- In plain words: From any position in the 6n ± 1 columns, the next number ending in a chosen digit
-(1, 3, 7 or 9) that is also in a column is either the plain digit distance away or 10 more. (The
-column start is not actually needed: it holds from any starting number, since the number reached is
-odd and adding 10 shifts its remainder on division by 6 by 4.)
+/-- In plain words: From any number, the next number ending in a chosen digit (1, 3, 7 or 9) that is
+also in a 6n ± 1 column is either the plain digit distance away or 10 more: the number reached is
+odd, and adding 10 shifts its remainder on division by 6 by 4.
 
-**The wheel-gap floor.** From any number on the 6n±1 wheel, stepping
-forward by the raw last-digit distance to a target digit 1, 3, 7 or 9 lands
-on the wheel again, or does after exactly one further step of 10. -/
-def wheel_gap_floor : Prop :=
-  ∀ n b : Nat, is_candidate n = true → (b = 1 ∨ b = 3 ∨ b = 7 ∨ b = 9) →
+**The next column number with a chosen last digit.** From any number, stepping forward by the raw
+last-digit distance to a target digit 1, 3, 7 or 9 lands in a column, or does after exactly one
+further step of 10. -/
+def is_candidate_add_digit_gap_or_add_ten : Prop :=
+  ∀ n b : Nat, (b = 1 ∨ b = 3 ∨ b = 7 ∨ b = 9) →
     is_candidate (n + digit_gap (n % 10) b) = true ∨
       is_candidate (n + digit_gap (n % 10) b + 10) = true
 ```
@@ -121,13 +120,13 @@ def wheel_gap_floor : Prop :=
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
-**Proof:** `RNS.WheelOrder.wheel_gap_floor_holds` in [`RNSSolutions/WheelOrder.lean`](../../RNSSolutions/WheelOrder.lean)
+**Proof:** `RNS.WheelOrder.is_candidate_add_digit_gap_or_add_ten_holds` in [`RNSSolutions/WheelOrder.lean`](../../RNSSolutions/WheelOrder.lean)
 
 ## Explanation
 
-Bringing distinct prime wheels in one at a time, the positions of the full combined cycle that a wheel blocks for the first time equal the open positions in one turn of the earlier wheels' own cycle times the full size of every later wheel. Every prime above 5 ends in 1, 3, 7 or 9. Separately, from any 6n±1 position, the next number with a chosen last digit is reached in the raw digit distance or at most one further step of 10.
+Bringing distinct prime wheels in one at a time, the positions of the full combined cycle that a wheel blocks for the first time equal the open positions in one turn of the earlier wheels' own cycle times the full size of every later wheel. Every prime above 5 ends in 1, 3, 7 or 9. Separately, from any number, the next number with a chosen last digit that is also in a column is the raw digit distance away or 10 more.
 
-**Key step:** card_filter_mod_mul and avoid_count_eq_prod: a condition that depends only on the position within a smaller cycle M repeats A times in the cycle M × A; so the open positions multiply as (wheel − 1) per wheel, and the first-time blocks of a wheel are (earlier open positions) × (later sizes).
+**Key step:** card_filter_mod_mul and card_open_positions (Euler's function, `Nat.totient`): a condition that depends only on the position within a smaller cycle M repeats A times in the cycle M × A; so the open positions multiply as (wheel − 1) per wheel, and the first-time blocks of a wheel are (earlier open positions) × (later sizes).
 
 ## Published sources
 
@@ -140,6 +139,7 @@ Published work this node rests on or relates to; each entry says how.
 How this node was found and built, including changes of approach that the final proof does not show.
 
 - 2026-11-04: First batch of 20 nodes split out of rns_sieve_6.lean, Parts F and G; claims, proofs and Assemble lines written together (commit: All 20 nodes, Assemble, regenerated graph)
+- 2026-12-29: Outside review: the digit-gap claim no longer assumes the start is in a column (it was never used) and is renamed from wheel_gap_floor to is_candidate_add_digit_gap_or_add_ten, since it gives a ceiling on the step, not a floor
 
 ## Used by
 

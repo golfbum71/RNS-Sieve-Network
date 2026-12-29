@@ -32,8 +32,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/PillaiBrauer.lean
     declaration: RNS.PillaiBrauer.pillai_sixteen_holds
-    note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only,
-      2026-11-05), by a kernel-checked pass over every start of the cycle 30030 (decide +kernel,
+    note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only), by a kernel-checked pass over every start of the cycle 30030 (decide +kernel,
       30 block checks). Recorded as noncompliant only because no Comparator receipt exists yet.
   - id: paper
     kind: literature
@@ -58,8 +57,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/PillaiBrauer.lean
     declaration: RNS.PillaiBrauer.pillai_witness_17_holds
-    note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only,
-      2026-11-05). Recorded as noncompliant only because no Comparator receipt exists yet.
+    note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet.
   designated: lean-proof
 - id: pillai_witness_17_repeats
   declaration: RNS.PillaiBrauer.pillai_witness_17_repeats
@@ -77,8 +75,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/PillaiBrauer.lean
     declaration: RNS.PillaiBrauer.pillai_witness_17_repeats_holds
-    note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only,
-      2026-11-05). Recorded as noncompliant only because no Comparator receipt exists yet.
+    note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet.
   designated: lean-proof
 sources:
 - title: M. Waldschmidt, S. S. Pillai's work on consecutive integers (lecture notes, 2006)

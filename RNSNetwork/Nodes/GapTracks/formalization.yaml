@@ -64,23 +64,6 @@ conclusions:
           hypotheses; the proof file imports claims only, never proofs. Recorded as noncompliant only because no Comparator
           receipt exists yet.
     designated: lean-proof
-  - id: sexy_prime_same_track
-    declaration: RNS.GapTracks.sexy_prime_same_track
-    summary: "Adding 6 never changes the column."
-    plain: "Adding 6 to a number never changes its remainder on division by 6, so it stays in the same column."
-    math: |
-      $$p + 6 \equiv p \pmod 6$$
-    imports: []
-    imports_status: none
-    justifications:
-      - id: lean-proof
-        kind: lean-noncompliant
-        solution: RNSSolutions/GapTracks.lean
-        declaration: RNS.GapTracks.sexy_prime_same_track_holds
-        note: >-
-          Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-04). Recorded as noncompliant only because no Comparator
-          receipt exists yet.
-    designated: lean-proof
   - id: sexy_middle_not_always_blocked
     declaration: RNS.GapTracks.sexy_middle_not_always_blocked
     summary: "Refuted: the wheel number between primes six apart is not always composite."
@@ -97,15 +80,15 @@ conclusions:
         solution: RNSSolutions/GapTracks.lean
         declaration: RNS.GapTracks.sexy_middle_not_always_blocked_holds
         note: >-
-          Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-04). Recorded as noncompliant only because no Comparator
+          Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator
           receipt exists yet.
     designated: lean-proof
   - id: prime_gap_forbidden_four_from_six_minus_one
     declaration: RNS.GapTracks.prime_gap_forbidden_four_from_six_minus_one
-    summary: "From the 6n-1 column, no prime gap leaves remainder 4 on division by 6."
-    plain: "Starting from a prime one below a multiple of 6, the gap to any later prime never leaves remainder 4 on division by 6."
+    summary: "From the 6n-1 column, no gap to a prime leaves remainder 4 on division by 6."
+    plain: "Starting from a number one below a multiple of 6 (a prime in the 6n-1 column, for example), the gap to any later prime never leaves remainder 4 on division by 6."
     math: |
-      For primes $3 < p < q$:
+      For $p < q$ with $q$ prime:
 
       $$p \equiv 5 \pmod 6 \ \Longrightarrow \ q - p \not\equiv 4 \pmod 6$$
     imports: 
@@ -124,10 +107,10 @@ conclusions:
     designated: lean-proof
   - id: prime_gap_forbidden_two_from_six_plus_one
     declaration: RNS.GapTracks.prime_gap_forbidden_two_from_six_plus_one
-    summary: "From the 6n+1 column, no prime gap leaves remainder 2 on division by 6."
-    plain: "Starting from a prime one above a multiple of 6, the gap to any later prime never leaves remainder 2 on division by 6."
+    summary: "From the 6n+1 column, no gap to a prime leaves remainder 2 on division by 6."
+    plain: "Starting from a number above 3 that is one above a multiple of 6 (a prime in the 6n+1 column, for example), the gap to any later prime never leaves remainder 2 on division by 6."
     math: |
-      For primes $3 < p < q$:
+      For $3 < p < q$ with $q$ prime:
 
       $$p \equiv 1 \pmod 6 \ \Longrightarrow \ q - p \not\equiv 2 \pmod 6$$
     imports: 
@@ -144,26 +127,23 @@ conclusions:
           hypotheses; the proof file imports claims only, never proofs. Recorded as noncompliant only because no Comparator
           receipt exists yet.
     designated: lean-proof
-  - id: prime_gap_same_track_of_six_dvd
-    declaration: RNS.GapTracks.prime_gap_same_track_of_six_dvd
-    summary: "A prime gap that is a multiple of 6 keeps both primes in the same column."
-    plain: "If the gap between two primes above 3 is a multiple of 6, both primes are in the same column."
+  - id: mod_six_eq_of_six_dvd_sub
+    declaration: RNS.GapTracks.mod_six_eq_of_six_dvd_sub
+    summary: "A gap that is a multiple of 6 keeps the column."
+    plain: "If the distance between two numbers is a multiple of 6, they leave the same remainder on division by 6; so two primes a multiple of 6 apart sit in the same column."
     math: |
-      For primes $3 < p < q$:
+      For $p \le q$:
 
       $$6 \mid q - p \ \Longrightarrow \ p \equiv q \pmod 6$$
-    imports: 
-      - Wheel6.v1.prime_gt_three_is_candidate
-    imports_status: identified
+    imports: []
+    imports_status: none
     justifications:
       - id: lean-proof
         kind: lean-noncompliant
         solution: RNSSolutions/GapTracks.lean
-        declaration: RNS.GapTracks.prime_gap_same_track_of_six_dvd_step
-        assembled: RNSSolutions/Assemble.lean (RNS.GapTracks.prime_gap_same_track_of_six_dvd_holds)
+        declaration: RNS.GapTracks.mod_six_eq_of_six_dvd_sub_holds
         note: >-
-          Lean proof of the step from the imported claims, taken as named
-          hypotheses; the proof file imports claims only, never proofs. Recorded as noncompliant only because no Comparator
+          Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator
           receipt exists yet.
     designated: lean-proof
 
@@ -187,3 +167,5 @@ sources:
 history:
   - date: "2026-11-04"
     note: "First batch of 20 nodes split out of twin_cousin_sexy_tracks.lean and prime_gap_track_constraint.lean; claims, proofs and Assemble lines written together (commit: All 20 nodes, Assemble, regenerated graph)"
+  - date: "2026-12-29"
+    note: "Outside review: unused conditions dropped (primality of the start in the forbidden-gap claims; primality altogether in the same-column claim, renamed mod_six_eq_of_six_dvd_sub, which now needs no Wheel6). sexy_prime_same_track is the case q = p + 6 of that claim, so it became the corollary add_six_mod_six in the proof file"

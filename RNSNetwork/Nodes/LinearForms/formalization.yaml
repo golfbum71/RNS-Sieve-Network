@@ -34,25 +34,25 @@ conclusions:
         solution: RNSSolutions/LinearForms.lean
         declaration: RNS.LinearForms.sophieGermainSystem_admissible_holds
         note: >-
-          Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-04). Recorded as noncompliant only because no Comparator
+          Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator
           receipt exists yet.
     designated: lean-proof
-  - id: sophie_germain_of_LinearForms_conjecture
-    declaration: RNS.LinearForms.sophie_germain_of_LinearForms_conjecture
+  - id: sophie_germain_conjecture_of_dickson_conjecture
+    declaration: RNS.LinearForms.sophie_germain_conjecture_of_dickson_conjecture
     summary: "Dickson's conjecture would give infinitely many Sophie Germain primes."
     plain: "If Dickson's conjecture is true, there are infinitely many Sophie Germain primes."
     math: |
-      $$\begin{aligned} & \text{the linear forms conjecture} \\ &\qquad \Longrightarrow \ \text{infinitely many primes } p \text{ with } 2p+1 \text{ prime} \end{aligned}$$
+      $$\begin{aligned} & \text{Dickson's conjecture} \\ &\qquad \Longrightarrow \ \text{infinitely many primes } p \text{ with } 2p+1 \text{ prime} \end{aligned}$$
     imports: []
     imports_status: none
-    open_inputs: ["LinearForms_conjecture"]  # open conjectures: hypotheses of the claim, never claimed
+    open_inputs: ["dickson_conjecture"]  # open conjectures: hypotheses of the claim, never claimed
     justifications:
       - id: lean-proof
         kind: lean-noncompliant
         solution: RNSSolutions/LinearForms.lean
-        declaration: RNS.LinearForms.sophie_germain_of_LinearForms_conjecture_holds
+        declaration: RNS.LinearForms.sophie_germain_conjecture_of_dickson_conjecture_holds
         note: >-
-          Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-04). Recorded as noncompliant only because no Comparator
+          Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator
           receipt exists yet.
     designated: lean-proof
 
@@ -76,3 +76,5 @@ related:
 history:
   - date: "2026-11-04"
     note: "First batch of 20 nodes split out of rns_sieve_6_parts_J_K.lean, Part K; claims, proofs and Assemble lines written together (commit: All 20 nodes, Assemble, regenerated graph)"
+  - date: "2026-12-29"
+    note: "Outside review: the open input renamed from LinearForms_conjecture to dickson_conjecture (its standard name; the linear forms conjecture of Green and Tao is a different statement)"

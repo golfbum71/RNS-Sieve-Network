@@ -6,6 +6,7 @@ Authors: Geoffrey Fischer
 import RNSNetwork.Nodes.TeamShift.Conclusions
 import RNSNetwork.Nodes.ModulusLift.Conclusions
 import RNSSolutions.Shared.GcdFacts
+import RNSSolutions.Shared.LonelyFacts
 import Mathlib.Tactic
 
 /-!
@@ -22,7 +23,7 @@ quarter of a lap is also short of three quarters.
 
 namespace RNS.TeamShift
 
-open RNS.LonelyRunner
+open RNS.LonelyRunner RNS.LonelyFacts
 
 /-- **Step.**
 
@@ -61,22 +62,6 @@ theorem spaced_quarter (p0 s E : ℤ) (hs : 0 < s) (h0 : 0 ≤ p0) (h1 : p0 < s)
     -- so it lies between a quarter and three quarters of the lap.
     have hc's : 0 ≤ (c' : ℤ) * s := mul_nonneg (by positivity) hs.le
     refine ⟨by linarith, by linarith, by linarith, by linarith⟩
-
-/-- **Routine.** Going round whole laps does not change whether a point is far from the start. -/
-private theorem far_add_mul (n m : ℕ) (y t : ℤ) : far n m (y + (m : ℤ) * t) ↔ far n m y := by
-  unfold far
-  rw [Int.add_mul_emod_self_left]
-
-/-- **Routine.** Far enough for `n` runners is far enough for more. -/
-private theorem far_mono {n n' m : ℕ} {y : ℤ} (hm : 0 < m) (hn : n ≤ n') (h : far n m y) :
-    far n' m y := by
-  have hm' : (0 : ℤ) < m := by exact_mod_cast hm
-  have hn' : (n : ℤ) ≤ n' := by exact_mod_cast hn
-  -- The remainder is between 0 and m, so a larger n only helps.
-  have h0 := Int.emod_nonneg y hm'.ne'
-  have h1 := Int.emod_lt_of_pos y hm'
-  exact ⟨h.1.trans (mul_le_mul_of_nonneg_right hn' h0),
-    h.2.trans (mul_le_mul_of_nonneg_right hn' (by linarith))⟩
 
 /-- **Key.** The extra runner reaches a good spot: if `q` does not divide its speed `u`, then
 shifting the clock by some number `j` of steps of `1 / |q|` puts it at least a quarter of a lap from

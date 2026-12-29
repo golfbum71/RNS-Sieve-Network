@@ -44,7 +44,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/ModulusLift.lean
     declaration: RNS.ModulusLift.far_scale_holds
-    note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-23).
+    note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only).
       Recorded as noncompliant only because no Comparator receipt exists yet.
   designated: lean-proof
 - id: good_lifts
@@ -63,7 +63,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/ModulusLift.lean
     declaration: RNS.ModulusLift.good_lifts_step
-    note: Lean step checked by `lake build RNSSolutions` (standard axioms only, 2026-11-23), from its
+    note: Lean step checked by `lake build RNSSolutions` (standard axioms only), from its
       imports taken as named hypotheses. Recorded as noncompliant only because no Comparator receipt exists
       yet.
   designated: lean-proof
@@ -80,7 +80,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/ModulusLift.lean
     declaration: RNS.ModulusLift.good_residues_holds
-    note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-23).
+    note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only).
       Recorded as noncompliant only because no Comparator receipt exists yet.
   designated: lean-proof
 - id: good_at_map_emod_of_dvd
@@ -101,7 +101,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/ModulusLift.lean
     declaration: RNS.ModulusLift.good_at_map_emod_of_dvd_step
-    note: Lean step checked by `lake build RNSSolutions` (standard axioms only, 2026-11-23), from its
+    note: Lean step checked by `lake build RNSSolutions` (standard axioms only), from its
       imports taken as named hypotheses. Recorded as noncompliant only because no Comparator receipt exists
       yet.
   designated: lean-proof
@@ -120,7 +120,7 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/ModulusLift.lean
     declaration: RNS.ModulusLift.gcd_ne_one_of_dvd_holds
-    note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-23).
+    note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only).
       Recorded as noncompliant only because no Comparator receipt exists yet.
   designated: lean-proof
 sources:

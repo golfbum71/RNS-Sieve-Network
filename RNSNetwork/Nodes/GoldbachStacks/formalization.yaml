@@ -78,7 +78,7 @@ conclusions:
         kind: lean-noncompliant
         solution: RNSSolutions/GoldbachStacks.lean
         declaration: RNS.GoldbachStacks.goldbach_iff_odd_goldbach_holds
-        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-23). Recorded as noncompliant only because no Comparator receipt exists yet."
+        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet."
     designated: lean-proof
   - id: no_gap_iff_odd_goldbach
     declaration: RNS.GoldbachStacks.no_gap_iff_odd_goldbach
@@ -93,7 +93,7 @@ conclusions:
         kind: lean-noncompliant
         solution: RNSSolutions/GoldbachStacks.lean
         declaration: RNS.GoldbachStacks.no_gap_iff_odd_goldbach_holds
-        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-23). Recorded as noncompliant only because no Comparator receipt exists yet."
+        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet."
     designated: lean-proof
   - id: frontier_ahead_iff_no_gap
     declaration: RNS.GoldbachStacks.frontier_ahead_iff_no_gap
@@ -108,7 +108,7 @@ conclusions:
         kind: lean-noncompliant
         solution: RNSSolutions/GoldbachStacks.lean
         declaration: RNS.GoldbachStacks.frontier_ahead_iff_no_gap_holds
-        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-23). Recorded as noncompliant only because no Comparator receipt exists yet."
+        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet."
     designated: lean-proof
   - id: frontier_ahead_iff_goldbach
     declaration: RNS.GoldbachStacks.frontier_ahead_iff_goldbach
@@ -123,7 +123,7 @@ conclusions:
         kind: lean-noncompliant
         solution: RNSSolutions/GoldbachStacks.lean
         declaration: RNS.GoldbachStacks.frontier_ahead_iff_goldbach_holds
-        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-23). Recorded as noncompliant only because no Comparator receipt exists yet."
+        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet."
     designated: lean-proof
   - id: stack_mod_three
     declaration: RNS.GoldbachStacks.stack_mod_three
@@ -140,7 +140,7 @@ conclusions:
         kind: lean-noncompliant
         solution: RNSSolutions/GoldbachStacks.lean
         declaration: RNS.GoldbachStacks.stack_mod_three_holds
-        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-23). Recorded as noncompliant only because no Comparator receipt exists yet."
+        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet."
     designated: lean-proof
   - id: wheel_no_gap
     declaration: RNS.GoldbachStacks.wheel_no_gap
@@ -157,7 +157,7 @@ conclusions:
         kind: lean-noncompliant
         solution: RNSSolutions/GoldbachStacks.lean
         declaration: RNS.GoldbachStacks.wheel_no_gap_holds
-        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-23). Recorded as noncompliant only because no Comparator receipt exists yet."
+        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet."
     designated: lean-proof
   - id: wheels_no_gap
     declaration: RNS.GoldbachStacks.wheels_no_gap
@@ -176,7 +176,7 @@ conclusions:
         solution: RNSSolutions/GoldbachStacks.lean
         declaration: RNS.GoldbachStacks.wheels_no_gap_step
         assembled: RNSSolutions/Assemble.lean (RNS.GoldbachStacks.wheels_no_gap_holds)
-        note: "Complete Lean step checked by `lake build RNSSolutions` (standard axioms only, 2026-11-23). Recorded as noncompliant only because no Comparator receipt exists yet."
+        note: "Complete Lean step checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet."
     designated: lean-proof
   - id: window_no_gap_iff_no_gap
     declaration: RNS.GoldbachStacks.window_no_gap_iff_no_gap
@@ -191,7 +191,7 @@ conclusions:
         kind: lean-noncompliant
         solution: RNSSolutions/GoldbachStacks.lean
         declaration: RNS.GoldbachStacks.window_no_gap_iff_no_gap_holds
-        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-23). Recorded as noncompliant only because no Comparator receipt exists yet."
+        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet."
     designated: lean-proof
   - id: window_no_gap_iff_goldbach
     declaration: RNS.GoldbachStacks.window_no_gap_iff_goldbach
@@ -206,7 +206,7 @@ conclusions:
         kind: lean-noncompliant
         solution: RNSSolutions/GoldbachStacks.lean
         declaration: RNS.GoldbachStacks.window_no_gap_iff_goldbach_holds
-        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-23). Recorded as noncompliant only because no Comparator receipt exists yet."
+        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet."
     designated: lean-proof
 
   - id: layer_span
@@ -222,7 +222,7 @@ conclusions:
         kind: lean-noncompliant
         solution: RNSSolutions/GoldbachStacks.lean
         declaration: RNS.GoldbachStacks.layer_span_holds
-        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-04). Recorded as noncompliant only because no Comparator receipt exists yet."
+        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet."
     designated: lean-proof
   - id: window_has_stack
     declaration: RNS.GoldbachStacks.window_has_stack
@@ -239,7 +239,7 @@ conclusions:
         kind: lean-noncompliant
         solution: RNSSolutions/GoldbachStacks.lean
         declaration: RNS.GoldbachStacks.window_has_stack_holds
-        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-04). Recorded as noncompliant only because no Comparator receipt exists yet."
+        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet."
     designated: lean-proof
   - id: layer_shift
     declaration: RNS.GoldbachStacks.layer_shift
@@ -256,7 +256,7 @@ conclusions:
         kind: lean-noncompliant
         solution: RNSSolutions/GoldbachStacks.lean
         declaration: RNS.GoldbachStacks.layer_shift_holds
-        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-04). Recorded as noncompliant only because no Comparator receipt exists yet."
+        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet."
     designated: lean-proof
   - id: layer_next
     declaration: RNS.GoldbachStacks.layer_next
@@ -273,7 +273,7 @@ conclusions:
         kind: lean-noncompliant
         solution: RNSSolutions/GoldbachStacks.lean
         declaration: RNS.GoldbachStacks.layer_next_holds
-        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-04). Recorded as noncompliant only because no Comparator receipt exists yet."
+        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet."
     designated: lean-proof
   - id: layers_cover_iff_no_gap
     declaration: RNS.GoldbachStacks.layers_cover_iff_no_gap
@@ -288,7 +288,7 @@ conclusions:
         kind: lean-noncompliant
         solution: RNSSolutions/GoldbachStacks.lean
         declaration: RNS.GoldbachStacks.layers_cover_iff_no_gap_holds
-        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-04). Recorded as noncompliant only because no Comparator receipt exists yet."
+        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet."
     designated: lean-proof
   - id: layers_cover_iff_goldbach
     declaration: RNS.GoldbachStacks.layers_cover_iff_goldbach
@@ -303,7 +303,7 @@ conclusions:
         kind: lean-noncompliant
         solution: RNSSolutions/GoldbachStacks.lean
         declaration: RNS.GoldbachStacks.layers_cover_iff_goldbach_holds
-        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-04). Recorded as noncompliant only because no Comparator receipt exists yet."
+        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet."
     designated: lean-proof
 
   - id: rail_rule
@@ -323,7 +323,7 @@ conclusions:
         solution: RNSSolutions/GoldbachStacks.lean
         declaration: RNS.GoldbachStacks.rail_rule_step
         assembled: RNSSolutions/Assemble.lean (RNS.GoldbachStacks.rail_rule_holds)
-        note: "Lean step checked by `lake build RNSSolutions` (standard axioms only, 2026-12-06), from its imports taken as named hypotheses. Recorded as noncompliant only because no Comparator receipt exists yet."
+        note: "Lean step checked by `lake build RNSSolutions` (standard axioms only), from its imports taken as named hypotheses. Recorded as noncompliant only because no Comparator receipt exists yet."
     designated: lean-proof
   - id: distance_rule
     declaration: RNS.GoldbachStacks.distance_rule
@@ -342,7 +342,7 @@ conclusions:
         solution: RNSSolutions/GoldbachStacks.lean
         declaration: RNS.GoldbachStacks.distance_rule_step
         assembled: RNSSolutions/Assemble.lean (RNS.GoldbachStacks.distance_rule_holds)
-        note: "Lean step checked by `lake build RNSSolutions` (standard axioms only, 2026-12-06), from its imports taken as named hypotheses. Recorded as noncompliant only because no Comparator receipt exists yet."
+        note: "Lean step checked by `lake build RNSSolutions` (standard axioms only), from its imports taken as named hypotheses. Recorded as noncompliant only because no Comparator receipt exists yet."
     designated: lean-proof
   - id: reach_is_gap_sum
     declaration: RNS.GoldbachStacks.reach_is_gap_sum
@@ -359,7 +359,7 @@ conclusions:
         kind: lean-noncompliant
         solution: RNSSolutions/GoldbachStacks.lean
         declaration: RNS.GoldbachStacks.reach_is_gap_sum_holds
-        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-06). Recorded as noncompliant only because no Comparator receipt exists yet."
+        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet."
     designated: lean-proof
   - id: combs_coincide_iff
     declaration: RNS.GoldbachStacks.combs_coincide_iff
@@ -374,7 +374,7 @@ conclusions:
         kind: lean-noncompliant
         solution: RNSSolutions/GoldbachStacks.lean
         declaration: RNS.GoldbachStacks.combs_coincide_iff_holds
-        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-06). Recorded as noncompliant only because no Comparator receipt exists yet."
+        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet."
     designated: lean-proof
   - id: combs_apart
     declaration: RNS.GoldbachStacks.combs_apart
@@ -391,7 +391,7 @@ conclusions:
         kind: lean-noncompliant
         solution: RNSSolutions/GoldbachStacks.lean
         declaration: RNS.GoldbachStacks.combs_apart_holds
-        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-06). Recorded as noncompliant only because no Comparator receipt exists yet."
+        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet."
     designated: lean-proof
 
 open_statements:

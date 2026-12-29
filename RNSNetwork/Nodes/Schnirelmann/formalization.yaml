@@ -63,7 +63,7 @@ conclusions:
         kind: lean-noncompliant
         solution: RNSSolutions/Schnirelmann.lean
         declaration: RNS.Schnirelmann.goldbach_first_moment_holds
-        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-14). Recorded as noncompliant only because no Comparator receipt exists yet."
+        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet."
     designated: lean-proof
   - id: pair_factor_second_moment
     declaration: RNS.Schnirelmann.pair_factor_second_moment
@@ -80,7 +80,7 @@ conclusions:
         kind: lean-noncompliant
         solution: RNSSolutions/Schnirelmann.lean
         declaration: RNS.Schnirelmann.pair_factor_second_moment_holds
-        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-14). Recorded as noncompliant only because no Comparator receipt exists yet."
+        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet."
     designated: lean-proof
   - id: goldbach_second_moment
     declaration: RNS.Schnirelmann.goldbach_second_moment
@@ -99,7 +99,7 @@ conclusions:
         kind: lean-noncompliant
         solution: RNSSolutions/Schnirelmann.lean
         declaration: RNS.Schnirelmann.goldbach_second_moment_step
-        note: "Complete Lean step checked by `lake build RNSSolutions` (standard axioms only, 2026-11-14). Recorded as noncompliant only because no Comparator receipt exists yet."
+        note: "Complete Lean step checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet."
     designated: lean-proof
   - id: prime_pair_sums_density
     declaration: RNS.Schnirelmann.prime_pair_sums_density
@@ -116,7 +116,7 @@ conclusions:
         kind: lean-noncompliant
         solution: RNSSolutions/Schnirelmann.lean
         declaration: RNS.Schnirelmann.prime_pair_sums_density_step
-        note: "Complete Lean step checked by `lake build RNSSolutions` (standard axioms only, 2026-11-14). Recorded as noncompliant only because no Comparator receipt exists yet."
+        note: "Complete Lean step checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet."
     designated: lean-proof
   - id: schnirelmann_inequality
     declaration: RNS.Schnirelmann.schnirelmann_inequality
@@ -133,7 +133,7 @@ conclusions:
         kind: lean-noncompliant
         solution: RNSSolutions/Schnirelmann.lean
         declaration: RNS.Schnirelmann.schnirelmann_inequality_holds
-        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-14). Recorded as noncompliant only because no Comparator receipt exists yet."
+        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet."
     designated: lean-proof
   - id: schnirelmann_basis
     declaration: RNS.Schnirelmann.schnirelmann_basis
@@ -151,7 +151,7 @@ conclusions:
         kind: lean-noncompliant
         solution: RNSSolutions/Schnirelmann.lean
         declaration: RNS.Schnirelmann.schnirelmann_basis_step
-        note: "Complete Lean step checked by `lake build RNSSolutions` (standard axioms only, 2026-11-14). Recorded as noncompliant only because no Comparator receipt exists yet."
+        note: "Complete Lean step checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet."
     designated: lean-proof
   - id: schnirelmann_bounded_sum
     declaration: RNS.Schnirelmann.schnirelmann_bounded_sum
@@ -170,7 +170,7 @@ conclusions:
         kind: lean-noncompliant
         solution: RNSSolutions/Schnirelmann.lean
         declaration: RNS.Schnirelmann.schnirelmann_bounded_sum_step
-        note: "Complete Lean step checked by `lake build RNSSolutions` (standard axioms only, 2026-11-14). Recorded as noncompliant only because no Comparator receipt exists yet."
+        note: "Complete Lean step checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet."
     designated: lean-proof
 sources:
 - title: A. M. Odlyzko, Sieve Methods, senior thesis, Caltech (1971)
