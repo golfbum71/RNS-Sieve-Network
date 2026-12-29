@@ -10,9 +10,10 @@ node:
   status: active
   title: "Legendre, Brocard, Oppermann, Andrica"
   description: >-
-    Each named survivor bound, a statement about one window just above a
-    square, implies its conjecture; Oppermann's conjecture implies both
-    Andrica's and Legendre's, giving Legendre two independent routes.
+    Each named survivor bound, a statement about one window at or just above
+    a square, implies its conjecture; Oppermann's conjecture implies Andrica's,
+    Legendre's and Brocard's, giving Legendre and Brocard two independent
+    routes each. Brocard from Oppermann is new here, not from the source.
   key_step: "A composite number below (m + 1)² always has a prime factor at most m, so any number in the window that escapes every prime up to m must be prime; each bound on survivors therefore turns straight into a prime in the window."
   notation: |
     Each bound below is a property of the wheels alone. "Open past $n$" means divisible by no prime $p \le n$.
@@ -23,7 +24,7 @@ node:
 
     **O(n):** the $n-1$ consecutive numbers starting at $n^2-n+1$ contain one that is open past $n-1$, and the $n-1$ starting at $n^2+1$ contain one that is open past $n$.
 
-    Each bound is stated at these windows only. The forms for every window of the same length are false (for J, first at $n = 43$; for all three, at large sizes by Rankin's bound, see `ErdosRankinBound`; for O already at $n = 2$). They were stated that way until a review on 2026-12-27, which made the three claims resting on them empty; the proofs only ever used these windows.
+    Each bound is stated at these windows only. The forms for every window of the same length are false (for J, first at $n = 43$; for all three, at large sizes by Rankin's bound, see `ErdosRankinBound`; for O already at $n = 2$).
 
     **Legendre's conjecture:** for $n \ge 1$ there is a prime between $n^2$ and $(n+1)^2$.
 
@@ -34,20 +35,20 @@ node:
     **Andrica's conjecture**, in whole numbers: for consecutive primes $p < q$ with $p \ge 3$, $(q-p-1)^2 < 4p$.
 
 conclusions:
-  - id: legendre_of_jacobsthal
-    declaration: RNS.GapConjectures.legendre_of_jacobsthal
+  - id: legendre_of_window_bound
+    declaration: RNS.GapConjectures.legendre_of_window_bound
     summary: "The survivor bound gives Legendre's conjecture."
     plain: "If, for every n ≥ 1, the run of 2n numbers just above n² contains one that no prime up to n divides, then there is always a prime between n² and (n + 1)²."
     math: |
       $$\begin{aligned} & \mathbf{J}(n) \text{ for all } n \ge 1 \\ &\qquad \Longrightarrow \ \text{Legendre's conjecture} \end{aligned}$$
     imports: []
     imports_status: none
-    open_inputs: ["jacobsthal_bound_holds"]  # open conjectures: hypotheses of the claim, never claimed
+    open_inputs: ["legendre_window_bound"]  # open conjectures: hypotheses of the claim, never claimed
     justifications:
       - id: lean-proof
         kind: lean-noncompliant
         solution: RNSSolutions/GapConjectures.lean
-        declaration: RNS.GapConjectures.legendre_of_jacobsthal_holds
+        declaration: RNS.GapConjectures.legendre_of_window_bound_holds
         note: >-
           Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator
           receipt exists yet.
@@ -60,7 +61,7 @@ conclusions:
       $$\begin{aligned} & \mathbf{F}(p) \text{ for all primes } p \ge 3 \\ &\qquad \Longrightarrow \ \text{Brocard's conjecture} \end{aligned}$$
     imports: []
     imports_status: none
-    open_inputs: ["four_survivors_bound_holds"]  # open conjectures: hypotheses of the claim, never claimed
+    open_inputs: ["four_survivors_bound"]  # open conjectures: hypotheses of the claim, never claimed
     justifications:
       - id: lean-proof
         kind: lean-noncompliant
@@ -78,7 +79,7 @@ conclusions:
       $$\begin{aligned} & \mathbf{O}(n) \text{ for all } n \ge 2 \\ &\qquad \Longrightarrow \ \text{Oppermann's conjecture} \end{aligned}$$
     imports: []
     imports_status: none
-    open_inputs: ["oppermann_bound_holds"]  # open conjectures: hypotheses of the claim, never claimed
+    open_inputs: ["oppermann_window_bound"]  # open conjectures: hypotheses of the claim, never claimed
     justifications:
       - id: lean-proof
         kind: lean-noncompliant
@@ -191,3 +192,7 @@ history:
     note: "UnitSquares24, BrocardWindowLength, QuadraticCharSum, StepanovWeil, HasseCurve, VonKochBound, BirchTateRational; GapConjectures: Brocard from Oppermann (draft)"
   - date: "2026-11-22"
     note: "UnitSquares24, BrocardWindowLength, QuadraticCharSum, HasseCurve, VonKochBound, BirchTateRational, GapConjectures (Brocard from Oppermann): built clean (standard axioms); StepanovWeil cited; node list and graph"
+  - date: "2026-12-27"
+    note: "The three survivor bounds were first stated for every window of their length; those forms are false (see notation), which made the three claims resting on them empty. They are now stated at the windows the proofs use"
+  - date: "2026-12-29"
+    note: "Outside review: the survivor bounds renamed legendre_window_bound, four_survivors_bound and oppermann_window_bound (a _holds name means a proved claim here, and Jacobsthal's bound is a different, false statement), with legendre_of_jacobsthal renamed legendre_of_window_bound; the composite-number argument proved once, from Mathlib's Nat.minFac_sq_le_self"

@@ -159,38 +159,9 @@ def prime_gap_forbidden_two_from_six_plus_one : Prop :=
 
 **Proof:** `RNS.GapTracks.prime_gap_forbidden_two_from_six_plus_one_step` in [`RNSSolutions/GapTracks.lean`](../../RNSSolutions/GapTracks.lean); joined to its inputs in [`RNSSolutions/Assemble.lean`](../../RNSSolutions/Assemble.lean)
 
-<a id="mod_six_eq_of_six_dvd_sub"></a>
-### `mod_six_eq_of_six_dvd_sub`
-
-If the distance between two numbers is a multiple of 6, they leave the same remainder on division by 6; so two primes a multiple of 6 apart sit in the same column.
-
-A gap that is a multiple of 6 keeps the column.
-
-**In mathematical notation:**
-
-For $`p \le q`$:
-
-
-```math
-6 \mid q - p \ \Longrightarrow \ p \equiv q \pmod 6
-```
-
-```lean
-/-- In plain words: If the distance between two numbers is a multiple of 6, they leave the same
-remainder on division by 6; so two primes a multiple of 6 apart sit in the same column.
-
-**A gap that is a multiple of 6 keeps the column.** -/
-def mod_six_eq_of_six_dvd_sub : Prop :=
-  ∀ p q : Nat, p ≤ q → (q - p) % 6 = 0 → p % 6 = q % 6
-```
-
-**Rests on:** no other node (Mathlib and the Vocabulary only)
-
-**Proof:** `RNS.GapTracks.mod_six_eq_of_six_dvd_sub_holds` in [`RNSSolutions/GapTracks.lean`](../../RNSSolutions/GapTracks.lean)
-
 ## Explanation
 
-The smaller of two twin primes above 3 always lies in the 6n-1 column, and the smaller of two cousin primes in the 6n+1 column. In general, a gap starting from the 6n-1 column never leaves remainder 4 on division by 6, and a gap starting from the 6n+1 column never leaves remainder 2; a gap that is a multiple of 6 keeps both primes in the same column. One claim is refuted rather than proved: the wheel number between two primes six apart (the one in the other column) is not always composite (5, 7, 11 is a counterexample).
+The smaller of two twin primes above 3 always lies in the 6n-1 column, and the smaller of two cousin primes in the 6n+1 column. In general, a gap starting from the 6n-1 column never leaves remainder 4 on division by 6, and a gap starting from the 6n+1 column never leaves remainder 2; a gap that is a multiple of 6 keeps both primes in the same column (Mathlib's Nat.modEq_iff_dvd', not a claim here). One claim is refuted rather than proved: the wheel number between two primes six apart (the one in the other column) is not always composite (5, 7, 11 is a counterexample).
 
 **Key step:** Wheel6 puts every prime above 3 at remainder 1 or 5 on division by 6; each claim is that fact applied to both primes, plus the arithmetic of remainders.
 
@@ -208,6 +179,7 @@ How this node was found and built, including changes of approach that the final 
 
 - 2026-11-04: First batch of 20 nodes split out of twin_cousin_sexy_tracks.lean and prime_gap_track_constraint.lean; claims, proofs and Assemble lines written together (commit: All 20 nodes, Assemble, regenerated graph)
 - 2026-12-29: Outside review: unused conditions dropped (primality of the start in the forbidden-gap claims; primality altogether in the same-column claim, renamed mod_six_eq_of_six_dvd_sub, which now needs no Wheel6). sexy_prime_same_track (adding 6 keeps the column) is the case q = p + 6 of that claim and is Mathlib's Nat.add_mod_right, so it was dropped
+- 2026-12-29: Outside review: mod_six_eq_of_six_dvd_sub is Mathlib's Nat.modEq_iff_dvd' at 6 and nothing uses it, so it was dropped as a claim (covered by another means)
 
 ## Files
 
