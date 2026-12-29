@@ -30,8 +30,9 @@ import Mathlib.Tactic.Positivity
 # Proofs for BirdseySchay
 
 Imports claims only. Every claim is a step from other nodes' claims, taken as
-named hypotheses. The heuristic itself is never assumed outside the two claims
-that state it as their hypothesis.
+named hypotheses. The heuristic itself is never assumed outside the three claims
+that state it as their hypothesis (the two Hardy–Littlewood counts and infinitely
+many twin primes).
 
 Idea.
 * `corrected_share_limit`: the twin share among survivors is the twin share of

@@ -13,8 +13,9 @@ import Mathlib.Tactic.IntervalCases
 
 Imports claims only, never other nodes' proofs. Rests on no other node.
 
-* `pillai_witness_17` and `pillai_witness_17_repeats` are finite checks by
-  `decide` on the run 2184, ..., 2200 and the six wheels.
+* `pillai_witness_17` is a finite check by `decide` on the run 2184, ..., 2200
+  and the six wheels; `pillai_witness_17_repeats` follows from it for every
+  number of cycles, because each of the six wheels divides 30030.
 * `pillai_sixteen` reduces, through `coprime_of_good`, to a check that depends
   only on the start's position on the cycle 30030. That check is a Boolean
   program run by Lean's kernel (`decide +kernel`), split into 30 blocks of 1001
