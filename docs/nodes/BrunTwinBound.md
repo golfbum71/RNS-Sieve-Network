@@ -47,7 +47,7 @@ error), plus an error from each set of wheels used.
 def twin_sifted_bound : Prop :=
   ∀ (W : Finset Nat) (N t : Nat), (∀ q ∈ W, q.Prime) → Even t →
     ((sifted W (fun n => n * (n + 2)) N).card : ℝ) ≤
-      (N : ℝ) * (∏ p ∈ W, (1 - twin_g p) + esymm_k W twin_g (t + 1))
+      (N : ℝ) * (∏ p ∈ W, (1 - twin_g p) + (W.val.map twin_g).esymm (t + 1))
         + ∑ D ∈ W.powerset.filter (fun D => D.card ≤ t), ((twin_rho D : ℕ) : ℝ)
 ```
 
@@ -55,7 +55,6 @@ def twin_sifted_bound : Prop :=
 
 - `sifted` ([`BrunPureSieve`](BrunPureSieve.md)) — The positions from 1 to `N` at which no wheel in `W` divides `g m`.
 - `twin_g` (this node) — The twin share of a wheel: one half for the wheel at 2, two over the wheel for every other wheel.
-- `esymm_k` ([`BrunTruncation`](BrunTruncation.md)) — The sum, over the sets of exactly `k` wheels, of the product of their shares: the `k`-th elementary symmetric sum of the shares.
 - `twin_rho` ([`BrunTwinCount`](BrunTwinCount.md)) — The number of twin roots in one cycle of the product of `D`: one for the wheel at 2, two for every other wheel, multiplied together.
 
 **Rests on:** [`BrunPureSieve.bonferroni_even_fn`](BrunPureSieve.md#bonferroni_even_fn), [`BrunTwinCount.shift_multiples_count`](BrunTwinCount.md#shift_multiples_count), [`BrunTruncation.truncation_error`](BrunTruncation.md#truncation_error)
