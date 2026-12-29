@@ -8,7 +8,6 @@ import RNSSolutions.CRT
 import RNSSolutions.SquareRootShield
 import RNSSolutions.Admissibility
 import RNSSolutions.SurvivorCount
-import RNSSolutions.SingularSeries
 import RNSSolutions.TwinConstant
 import RNSSolutions.Pruning
 import RNSSolutions.WheelOrder
@@ -27,9 +26,7 @@ import RNSSolutions.LehmerSplit
 import RNSSolutions.Sawtooth
 import RNSSolutions.SurvivorSymmetry
 import RNSSolutions.SpreadBounds
-import RNSSolutions.TwinShare
 import RNSSolutions.LehmerExcess
-import RNSSolutions.ShareBounds
 import RNSSolutions.BlockingRuns
 import RNSSolutions.SophieGermainPowers
 import RNSSolutions.SophieGermainTheorem
@@ -43,12 +40,10 @@ import RNSSolutions.BrunPureSieve
 import RNSSolutions.BrunTwinCount
 import RNSSolutions.BrunTruncation
 import RNSSolutions.BrunTwinBound
-import RNSSolutions.MertensSecond
 import RNSSolutions.BrunAnalytic
 import RNSSolutions.BrunTheorem
 import RNSSolutions.RandomRotation
 import RNSSolutions.PolyaCutoff
-import RNSSolutions.MertensThird
 import RNSSolutions.ShareAsymptotics
 import RNSSolutions.GapConstant
 import RNSSolutions.SmallWheelSurvivors
@@ -82,7 +77,6 @@ import RNSSolutions.LargestGap
 import RNSSolutions.TwinSquareWindow
 import RNSSolutions.BrunSharp
 import RNSSolutions.ErdosSmallGaps
-import RNSSolutions.PrimeNumberTheorem
 import RNSSolutions.BandSmoothCount
 import RNSSolutions.SmoothNumbers
 import RNSSolutions.ErdosRankin
@@ -112,12 +106,6 @@ theorem RNS.SurvivorCount.twin_survivor_count_holds : RNS.SurvivorCount.twin_sur
 theorem RNS.SurvivorCount.general_survivor_count_holds :
     RNS.SurvivorCount.general_survivor_count :=
   RNS.SurvivorCount.general_survivor_count_step RNS.CRT.crt_map_bijective_holds
-
-/-- `SurvivorCount` → `SingularSeries` (local density). -/
-theorem RNS.SingularSeries.local_density_factorization_holds :
-    RNS.SingularSeries.local_density_factorization :=
-  RNS.SingularSeries.local_density_factorization_step
-    RNS.SurvivorCount.general_survivor_count_holds
 
 /-- `SingularSeries` → `TwinConstant`. -/
 theorem RNS.TwinConstant.twin_prime_constant_eq_classical_holds :
@@ -213,7 +201,6 @@ theorem RNS.GapTracks.prime_gap_same_track_of_six_dvd_holds : RNS.GapTracks.prim
 
 #print axioms RNS.SurvivorCount.twin_survivor_count_holds
 #print axioms RNS.SurvivorCount.general_survivor_count_holds
-#print axioms RNS.SingularSeries.local_density_factorization_holds
 #print axioms RNS.TwinConstant.twin_prime_constant_eq_classical_holds
 #print axioms RNS.Pruning.card_wheel_survivors_gen_ap_offsets_holds
 #print axioms RNS.ShieldCertificates.prime_of_shield_cover_holds
@@ -257,12 +244,6 @@ theorem RNS.SpreadBounds.interval_spread_bound_holds : RNS.SpreadBounds.interval
 
 #print axioms RNS.SpreadBounds.interval_spread_bound_holds
 
-/-- `SurvivorCount` → `TwinShare`. -/
-theorem RNS.TwinShare.twin_share_eq_prod_holds : RNS.TwinShare.twin_share_eq_prod :=
-  RNS.TwinShare.twin_share_eq_prod_step RNS.SurvivorCount.twin_survivor_count_holds
-    RNS.SurvivorCount.general_survivor_count_holds
-
-#print axioms RNS.TwinShare.twin_share_eq_prod_holds
 
 /-- `Sawtooth` → `SpreadBounds` (columns). -/
 theorem RNS.SpreadBounds.column_imbalance_bound_holds :
@@ -278,18 +259,6 @@ theorem RNS.LehmerExcess.lehmer_excess_closed_form_holds :
 
 #print axioms RNS.LehmerExcess.lehmer_excess_closed_form_holds
 
-/-- `SurvivorCount` → `ShareBounds` (plain share). -/
-theorem RNS.ShareBounds.survivor_share_le_inv_log_holds : RNS.ShareBounds.survivor_share_le_inv_log :=
-  RNS.ShareBounds.survivor_share_le_inv_log_step RNS.SurvivorCount.general_survivor_count_holds
-
-/-- `SurvivorCount` → `ShareBounds` (twin share). -/
-theorem RNS.ShareBounds.twin_share_le_two_inv_log_sq_holds :
-    RNS.ShareBounds.twin_share_le_two_inv_log_sq :=
-  RNS.ShareBounds.twin_share_le_two_inv_log_sq_step RNS.SurvivorCount.twin_survivor_count_holds
-    RNS.SurvivorCount.general_survivor_count_holds
-
-#print axioms RNS.ShareBounds.survivor_share_le_inv_log_holds
-#print axioms RNS.ShareBounds.twin_share_le_two_inv_log_sq_holds
 
 /-- `CRT` → `BlockingRuns` (settings are shifts). -/
 theorem RNS.BlockingRuns.blocked_run_is_shift_holds : RNS.BlockingRuns.blocked_run_is_shift :=
