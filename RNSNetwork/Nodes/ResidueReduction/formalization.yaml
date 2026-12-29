@@ -12,7 +12,7 @@ node:
   title: 'only the remainders matter: a residue sieve for the lonely runner'
   description: 'Pick a wheel and a modulus equal to the number of runners times that wheel. At times that
     are fractions of that modulus, a speed and that speed plus the modulus look the same, so only the
-    speeds'' remainders matter (far_mod). The residue check: every list of remainders, as many as the
+    speeds'' remainders matter (far_emod). The residue check: every list of remainders, as many as the
     moving runners, none a multiple of the wheel, and with every list-but-one sharing no factor with the
     modulus, has a lonely time with that denominator. If the check passes, every set of speeds with no
     common factor that is never lonely has a speed divisible by the wheel (residue_check_forces_divisor).
@@ -35,8 +35,8 @@ node:
 
     $$\left\| \frac{r_i t}{m} \right\| \ge \frac{1}{k+1} \ \text{ for every } i$$
 conclusions:
-- id: far_mod
-  declaration: RNS.ResidueReduction.far_mod
+- id: far_emod
+  declaration: RNS.ResidueReduction.far_emod
   summary: Being at least one n-th of a lap from the start depends only on the remainder of the position
     for the denominator.
   plain: "Whether a runner is at least one n-th of a lap from the start depends only on the remainder of its position for the denominator m."
@@ -50,7 +50,7 @@ conclusions:
   - id: lean-proof
     kind: lean-noncompliant
     solution: RNSSolutions/ResidueReduction.lean
-    declaration: RNS.ResidueReduction.far_mod_holds
+    declaration: RNS.ResidueReduction.far_emod_holds
     note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-23).
       Recorded as noncompliant only because no Comparator receipt exists yet.
   designated: lean-proof
@@ -66,6 +66,7 @@ conclusions:
     $$p \mid v \ \text{ for some } v \in S$$
   imports:
   - TeamShift.v1.team_shift
+  - ModulusLift.v1.good_residues
   imports_status: identified
   open_inputs:
   - lonely_runner_upto
@@ -128,3 +129,5 @@ history:
     note: "ResidueReduction: small_field_checks over increasing lists only, to cut the kernel pass (draft)"
   - date: "2026-12-08"
     note: "ResidueReduction: small_field_checks, built clean (standard axioms)"
+  - date: "2026-12-29"
+    note: "far_mod renamed far_emod. The residue check is stated with ModulusLift's good_at, and the step back from remainders to speeds is ModulusLift's good_residues instead of a second proof of it (outside review)"

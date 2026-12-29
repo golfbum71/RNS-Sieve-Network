@@ -16,8 +16,6 @@ A set $`V`$ of integer speeds is **never strictly lonely** (for $`n`$) when at e
 
 **Blocked run** $`\mathrm{BR}(r, m)`$: no $`b`$ with $`n - r \le b \le m(n-r) - 1`$ is coprime to $`r`$.
 
-$`A(r, m)`$ is the set $`\{1, 2, \dots, n-1\}`$ with $`r`$ replaced by $`mr`$.
-
 ## Claims
 
 <a id="consecutive_covered"></a>
@@ -137,49 +135,6 @@ def blocked_run_short : Prop :=
 
 **Proof:** `RNS.TightFromBlockedRun.blocked_run_short_holds` in [`RNSSolutions/TightFromBlockedRun.lean`](../../RNSSolutions/TightFromBlockedRun.lean)
 
-<a id="single_acceleration_tight"></a>
-### `single_acceleration_tight`
-
-If every number from n − r up to m(n − r) − 1 shares a factor with r, then speeding up r to m × r in the consecutive speeds gives a tight set: n − 1 speeds, lonely at time 1/n, but never strictly lonely.
-
-If the numbers from (number of runners minus r) to m times that, minus one, are all blocked by the wheels of r, the consecutive speeds with r sped up to m times r are tight: lonely at one over the number of runners and never strictly lonely.
-
-**In mathematical notation:**
-
-For $`n \ge 2`$, $`1 \le r \le n-1`$ and $`m \ge 2`$, if $`\mathrm{BR}(r, m)`$ holds then $`A(r, m)`$
-
-
-```math
-\begin{aligned} & \text{has } n - 1 \text{ members,} \\ & \text{has the lonely time } t = \tfrac1n, \\ & \text{and is never strictly lonely} \end{aligned}
-```
-
-```lean
-/-- In plain words: If every number from n − r up to m(n − r) − 1 shares a factor with r, then
-speeding up r to m × r in the consecutive speeds gives a tight set: n − 1 speeds, lonely at time
-1/n, but never strictly lonely.
-
-**A blocked run gives a tight set** (Goddyn and Wong, Theorem 2.1,
-sufficiency of the blocked-run condition). If the numbers from `n - r` to `m * (n - r) - 1` are all blocked by
-the wheels of `r`, then the consecutive speeds with `r` sped up to `m * r` are
-`n - 1` distinct speeds, lonely at the time `1 / n`, and never strictly lonely. -/
-def single_acceleration_tight : Prop :=
-  ∀ (n : ℕ) (r m : ℤ), 2 ≤ n → 1 ≤ r → r ≤ (n : ℤ) - 1 → 2 ≤ m →
-    blocked_run r ((n : ℤ) - r) (m * ((n : ℤ) - r) - 1) →
-    (accelerated n r m).card = n - 1 ∧ lonely_at (accelerated n r m) n 1 ∧
-      never_strictly_lonely n (accelerated n r m)
-```
-
-**Terms used:**
-
-- `blocked_run` (this node) — A blocked run: every number from `lo` to `hi` shares a factor with `r` (is blocked by one of the wheels of `r`).
-- `accelerated` (this node) — The consecutive speeds `1, …, n - 1` with the speed `r` replaced by `m * r`.
-- `lonely_at` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — A lonely moment for the runner standing still.
-- `never_strictly_lonely` (this node) — Never strictly lonely: at every time that is a fraction, some speed in `V` is at most `1 / n` of a lap from the start.
-
-**Rests on:** [`TightFromBlockedRun.consecutive_covered`](TightFromBlockedRun.md#consecutive_covered), [`TightFromBlockedRun.one_step_replacement`](TightFromBlockedRun.md#one_step_replacement), [`TightFromBlockedRun.blocked_run_short`](TightFromBlockedRun.md#blocked_run_short), [`FieldSizeTimes.field_size_far_iff`](FieldSizeTimes.md#field_size_far_iff)
-
-**Proof:** `RNS.TightFromBlockedRun.single_acceleration_tight_step` in [`RNSSolutions/TightFromBlockedRun.lean`](../../RNSSolutions/TightFromBlockedRun.lean)
-
 <a id="accelerated_large"></a>
 ### `accelerated_large`
 
@@ -254,7 +209,7 @@ def accelerated_even : Prop :=
 <a id="several_acceleration_tight"></a>
 ### `several_acceleration_tight`
 
-If every sped-up speed r has its own blocked run (from n − r to its multiplier times n − r, minus one), then speeding up all of them at once still gives a tight set.
+Give every speed a multiplier of at least 1. If every sped-up speed r has its own blocked run (from n − r to its multiplier times n − r, minus one), then speeding up all of them at once still gives a tight set.
 
 If every sped-up speed r has the numbers from (number of runners minus r) to (its multiplier times that) minus one blocked by its wheels, the speeds are distinct, lonely at one over the number of runners and never strictly lonely (Goddyn and Wong, Theorem 3.1).
 
@@ -268,11 +223,12 @@ Let $`n \ge 2`$ and choose a multiplier $`m_j \ge 1`$ for each $`j`$. If $`\math
 ```
 
 ```lean
-/-- In plain words: If every sped-up speed r has its own blocked run (from n − r to its multiplier
-times n − r, minus one), then speeding up all of them at once still gives a tight set.
+/-- In plain words: Give every speed a multiplier of at least 1. If every sped-up speed r has its own
+blocked run (from n − r to its multiplier times n − r, minus one), then speeding up all of them at once still gives a tight set.
 
 **Several runners sped up from blocked runs give a tight set** (Goddyn and
-Wong, Theorem 3.1). If every speed `r` that is sped up (`mult r` at least 2) has
+Wong, Theorem 3.1). Let every multiplier be at least 1. If every speed `r` that
+is sped up (`mult r` at least 2) has
 the numbers from `n - r` to `mult r * (n - r) - 1` blocked by its wheels, then
 the speeds `mult j * j` are `n - 1` distinct speeds, lonely at the time `1 / n`,
 and never strictly lonely. -/
@@ -297,7 +253,7 @@ def several_acceleration_tight : Prop :=
 
 ## Explanation
 
-The consecutive speeds 1 up to one less than the number of runners are tight: the time one over the number of runners gives every runner one part of a lap of room, and no time gives more (Dirichlet's pigeonhole). Speed up the runner of speed r to m times its speed. If every number from the number of runners minus r up to m times that, minus one, shares a factor with r (a run of positions blocked by the wheels of r), the new set is still tight. The proof replaces one runner at a time (Goddyn and Wong's Lemma 3.2): at a time when only the sped-up runner could have been close, either a smaller wheel of r takes its place, or an unchanged runner whose speed is the inverse remainder for r does, and the blocked run is exactly what keeps that runner unchanged. A blocked run is shorter than the speed that blocks it, which keeps the sped-up runner off the fence post at the time one over the number of runners. This is the wheel-native part of the link between tight lonely runners and Jacobsthal's problem (JacobsthalTightness): the longer the blocked runs of a wheel cycle, the more a runner can be sped up. Goddyn and Wong 2006, Theorem 2.1 (sufficiency of the blocked-run condition, multiplier at least 2; its two-runner and (3, 1, 4) branches are not proved here) and Lemma 3.2, at times that are fractions; never strictly lonely means every fractional time has a runner at most one part from the start. Several runners at once (Theorem 3.1): speed them up one at a time in increasing order; each sped-up speed is even (its blocked run contains a power of 2) and more than half the field (a blocked run is shorter than its speed), so no unchanged runner the replacement needs has been sped up, and the sped-up speeds never collide. Goddyn and Wong use Bertrand's postulate for a sharper run bound; it is not needed here. Not proved: the necessity direction, and real times.
+The consecutive speeds 1 up to one less than the number of runners are tight: the time one over the number of runners gives every runner one part of a lap of room, and no time gives more (Dirichlet's pigeonhole). Speed up the runner of speed r to m times its speed. If every number from the number of runners minus r up to m times that, minus one, shares a factor with r (a run of positions blocked by the wheels of r), the new set is still tight (a corollary of the case of several runners, single_acceleration_tight in the proof file). The proof replaces one runner at a time (Goddyn and Wong's Lemma 3.2): at a time when only the sped-up runner could have been close, either a smaller wheel of r takes its place, or an unchanged runner whose speed is the inverse remainder for r does, and the blocked run is exactly what keeps that runner unchanged. A blocked run is shorter than the speed that blocks it, which keeps the sped-up runner off the fence post at the time one over the number of runners. This is the wheel-native part of the link between tight lonely runners and Jacobsthal's problem (JacobsthalTightness): the longer the blocked runs of a wheel cycle, the more a runner can be sped up. Goddyn and Wong 2006, Theorem 2.1 (sufficiency of the blocked-run condition, multiplier at least 2; its two-runner and (3, 1, 4) branches are not proved here) and Lemma 3.2, at times that are fractions; never strictly lonely means every fractional time has a runner at most one part from the start. Several runners at once (Theorem 3.1): speed them up one at a time in increasing order; each sped-up speed is even (its blocked run contains a power of 2) and more than half the field (a blocked run is shorter than its speed), so no unchanged runner the replacement needs has been sped up, and the sped-up speeds never collide. Goddyn and Wong use Bertrand's postulate for a sharper run bound; it is not needed here. Not proved: the necessity direction, and real times.
 
 **Key step:** one_step_replacement: if the old runner r is near at the time k/M but m × r is not, write r × k as a whole number of laps a plus a small signed remainder e; either a prime of r divides a, and r / p is near, or a is invertible for r and the inverse picks an unchanged speed b that is near.
 
@@ -325,6 +281,7 @@ How this node was found and built, including changes of approach that the final 
 - 2026-11-23: TightFromBlockedRun: built clean (standard axioms); JacobsthalTightness points to it; node list and graph
 - 2026-11-23: TightFromBlockedRun: several sped-up runners (Goddyn-Wong Theorem 3.1), statements and proofs (draft)
 - 2026-11-23: TightFromBlockedRun: several sped-up runners built clean (standard axioms); metadata, node list and graph
+- 2026-12-29: single_acceleration_tight downgraded from a claim to a corollary in the proof file: it is several_acceleration_tight with all other multipliers 1, and its separate proof repeated the general one (outside review; the old proof is in RNSSolutions/TightFromBlockedRun.lean up to commit f3e65c1)
 
 ## Used by
 

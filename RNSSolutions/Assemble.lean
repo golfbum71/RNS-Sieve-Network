@@ -9,12 +9,19 @@ import RNSSolutions.SquareRootShield
 import RNSSolutions.Admissibility
 import RNSSolutions.SurvivorCount
 import RNSSolutions.SingularSeries
+import RNSSolutions.TwinConstant
 import RNSSolutions.Pruning
+import RNSSolutions.WheelOrder
 import RNSSolutions.ShieldCertificates
 import RNSSolutions.Infinitude
 import RNSSolutions.ColumnStructure
+import RNSSolutions.DirichletColumns
 import RNSSolutions.HardyLittlewood
+import RNSSolutions.HensleyRichards
+import RNSSolutions.LinearForms
 import RNSSolutions.GapConjectures
+import RNSSolutions.SophieGermainWheel
+import RNSSolutions.GapTracks
 import RNSSolutions.UniformSubdivision
 import RNSSolutions.LehmerSplit
 import RNSSolutions.Sawtooth
@@ -111,6 +118,12 @@ theorem RNS.SingularSeries.local_density_factorization_holds :
   RNS.SingularSeries.local_density_factorization_step
     RNS.SurvivorCount.general_survivor_count_holds
 
+/-- `SingularSeries` → `TwinConstant`. -/
+theorem RNS.TwinConstant.twin_prime_constant_eq_classical_holds :
+    RNS.TwinConstant.twin_prime_constant_eq_classical :=
+  RNS.TwinConstant.twin_prime_constant_eq_classical_step
+    RNS.SingularSeries.factor_multipliable_holds
+
 /-- `SurvivorCount` → `Pruning`. -/
 theorem RNS.Pruning.card_wheel_survivors_gen_ap_offsets_holds :
     RNS.Pruning.card_wheel_survivors_gen_ap_offsets :=
@@ -169,9 +182,38 @@ theorem RNS.ColumnStructure.col_minus_composite_has_proper_minus_factor_holds : 
 theorem RNS.HardyLittlewood.infinite_twin_primes_of_hardy_littlewood_conjecture_holds : RNS.HardyLittlewood.infinite_twin_primes_of_hardy_littlewood_conjecture :=
   RNS.HardyLittlewood.infinite_twin_primes_of_hardy_littlewood_conjecture_step RNS.SingularSeries.hardy_littlewood_constant_pos_holds RNS.Admissibility.zero_two_admissible_holds
 
+/-- `Wheel6` → `SophieGermainWheel`. -/
+theorem RNS.SophieGermainWheel.sophie_germain_mod_six_holds : RNS.SophieGermainWheel.sophie_germain_mod_six :=
+  RNS.SophieGermainWheel.sophie_germain_mod_six_step RNS.Wheel6.prime_gt_three_is_candidate_holds
+
+/-- `WheelOrder` → `SophieGermainWheel`. -/
+theorem RNS.SophieGermainWheel.sophie_germain_last_digit_holds : RNS.SophieGermainWheel.sophie_germain_last_digit :=
+  RNS.SophieGermainWheel.sophie_germain_last_digit_step RNS.WheelOrder.prime_gt_five_digit_ok_holds
+
+/-- `Wheel6` → `GapTracks`. -/
+theorem RNS.GapTracks.twin_prime_mod_six_holds : RNS.GapTracks.twin_prime_mod_six :=
+  RNS.GapTracks.twin_prime_mod_six_step RNS.Wheel6.prime_gt_three_is_candidate_holds
+
+/-- `Wheel6` → `GapTracks`. -/
+theorem RNS.GapTracks.cousin_prime_mod_six_holds : RNS.GapTracks.cousin_prime_mod_six :=
+  RNS.GapTracks.cousin_prime_mod_six_step RNS.Wheel6.prime_gt_three_is_candidate_holds
+
+/-- `Wheel6` → `GapTracks`. -/
+theorem RNS.GapTracks.prime_gap_forbidden_four_from_six_minus_one_holds : RNS.GapTracks.prime_gap_forbidden_four_from_six_minus_one :=
+  RNS.GapTracks.prime_gap_forbidden_four_from_six_minus_one_step RNS.Wheel6.prime_gt_three_is_candidate_holds
+
+/-- `Wheel6` → `GapTracks`. -/
+theorem RNS.GapTracks.prime_gap_forbidden_two_from_six_plus_one_holds : RNS.GapTracks.prime_gap_forbidden_two_from_six_plus_one :=
+  RNS.GapTracks.prime_gap_forbidden_two_from_six_plus_one_step RNS.Wheel6.prime_gt_three_is_candidate_holds
+
+/-- `Wheel6` → `GapTracks`. -/
+theorem RNS.GapTracks.prime_gap_same_track_of_six_dvd_holds : RNS.GapTracks.prime_gap_same_track_of_six_dvd :=
+  RNS.GapTracks.prime_gap_same_track_of_six_dvd_step RNS.Wheel6.prime_gt_three_is_candidate_holds
+
 #print axioms RNS.SurvivorCount.twin_survivor_count_holds
 #print axioms RNS.SurvivorCount.general_survivor_count_holds
 #print axioms RNS.SingularSeries.local_density_factorization_holds
+#print axioms RNS.TwinConstant.twin_prime_constant_eq_classical_holds
 #print axioms RNS.Pruning.card_wheel_survivors_gen_ap_offsets_holds
 #print axioms RNS.ShieldCertificates.prime_of_shield_cover_holds
 #print axioms RNS.ShieldCertificates.family_prime_of_shield_cover_holds
@@ -185,6 +227,13 @@ theorem RNS.HardyLittlewood.infinite_twin_primes_of_hardy_littlewood_conjecture_
 #print axioms RNS.ColumnStructure.col_minus_has_minus_prime_factor_holds
 #print axioms RNS.ColumnStructure.col_minus_composite_has_proper_minus_factor_holds
 #print axioms RNS.HardyLittlewood.infinite_twin_primes_of_hardy_littlewood_conjecture_holds
+#print axioms RNS.SophieGermainWheel.sophie_germain_mod_six_holds
+#print axioms RNS.SophieGermainWheel.sophie_germain_last_digit_holds
+#print axioms RNS.GapTracks.twin_prime_mod_six_holds
+#print axioms RNS.GapTracks.cousin_prime_mod_six_holds
+#print axioms RNS.GapTracks.prime_gap_forbidden_four_from_six_minus_one_holds
+#print axioms RNS.GapTracks.prime_gap_forbidden_two_from_six_plus_one_holds
+#print axioms RNS.GapTracks.prime_gap_same_track_of_six_dvd_holds
 
 /-- `UniformSubdivision` → `LehmerSplit` (whole count). -/
 theorem RNS.LehmerSplit.lehmer_even_split_holds : RNS.LehmerSplit.lehmer_even_split :=
@@ -714,22 +763,15 @@ theorem RNS.TeamShift.team_shift_step_holds : RNS.TeamShift.team_shift_step :=
 #print axioms RNS.TeamShift.team_shift_holds
 #print axioms RNS.TeamShift.team_shift_step_holds
 
-/-- `TeamShift` → `ResidueReduction`: a passing residue check forces the wheel into every
+/-- `TeamShift`, `ModulusLift` → `ResidueReduction`: a passing residue check forces the wheel into every
 counterexample. Conditional only through the hypotheses inside the claim (the conjecture for
 one runner fewer, and the residue check itself). -/
 theorem RNS.ResidueReduction.residue_check_forces_divisor_holds :
     RNS.ResidueReduction.residue_check_forces_divisor :=
   RNS.ResidueReduction.residue_check_forces_divisor_step RNS.TeamShift.team_shift_holds
+    RNS.ModulusLift.good_residues_holds
 
 #print axioms RNS.ResidueReduction.residue_check_forces_divisor_holds
-
-/-- `FieldSizeTimes` → `TightFromBlockedRun`: a run of numbers blocked by the wheels of `r` makes
-the consecutive speeds with `r` sped up a tight lonely-runner set. -/
-theorem RNS.TightFromBlockedRun.single_acceleration_tight_holds :
-    RNS.TightFromBlockedRun.single_acceleration_tight :=
-  RNS.TightFromBlockedRun.single_acceleration_tight_step RNS.FieldSizeTimes.field_size_far_iff_holds
-
-#print axioms RNS.TightFromBlockedRun.single_acceleration_tight_holds
 
 /-- `FieldSizeTimes` → `TightFromBlockedRun`: several runners sped up from blocked runs give a
 tight lonely-runner set (Goddyn and Wong, Theorem 3.1). -/

@@ -8,7 +8,7 @@ For each claim the network records what it says, what other claims it rests
 on, and how it is justified. You can read off what any result depends on
 without opening a single proof.
 
-**Where things stand:** 132 of 147 nodes are built, holding 493 claims: 466 proved in Lean, 18 taken from outside sources proved in Lean in other projects and 9 cited from a published paper. They are joined by 251 arrows, each a Lean-checked step. Of the other 15 nodes, drawn dashed or purple, 6 are planned citations of published results; 6 are new work, stated or scoped but not yet proved; 3 are outside sources, proved in Lean in other projects and cited here.
+**Where things stand:** 132 of 147 nodes are built, holding 492 claims: 465 proved in Lean, 18 taken from outside sources proved in Lean in other projects and 9 cited from a published paper. They are joined by 248 arrows, each a Lean-checked step. Of the other 15 nodes, drawn dashed or purple, 6 are planned citations of published results; 6 are new work, stated or scoped but not yet proved; 3 are outside sources, proved in Lean in other projects and cited here.
 
 ## How to read the graph
 
@@ -2253,7 +2253,7 @@ graph LR
     c12["team_shift_step"]
   end
   subgraph s5["<b>121. ResidueReduction — only the remainders matter: a residue sieve for the lonely runner</b>"]
-    c13["far_mod"]
+    c13["far_emod"]
     c14["residue_check_forces_divisor"]
     c15["small_field_checks"]
   end
@@ -2275,16 +2275,15 @@ graph LR
     c19["consecutive_covered"]
     c20["one_step_replacement"]
     c21["blocked_run_short"]
-    c22["single_acceleration_tight"]
-    c23["accelerated_large"]
-    c24["accelerated_even"]
-    c25["several_acceleration_tight"]
+    c22["accelerated_large"]
+    c23["accelerated_even"]
+    c24["several_acceleration_tight"]
   end
   subgraph s11["<b>152. ThreeKindTimes — Geo's combined method: team times, prime times and field-size times</b>"]
-    c26["team_together_iff_reference"]
-    c27["common_factor_reduction"]
-    c28["three_kinds_cover_step"]
-    c29["prime_times_step"]
+    c25["team_together_iff_reference"]
+    c26["common_factor_reduction"]
+    c27["three_kinds_cover_step"]
+    c28["prime_times_step"]
   end
   o1{{"<i>open conjecture</i><br/>lonely_runner_upto"}}
   o2{{"<i>open conjecture</i><br/>three_kinds_cover"}}
@@ -2297,24 +2296,21 @@ graph LR
   c11 ==> c12
   o1 -.-> c12
   c11 ==> c14
+  c8 ==> c14
   o1 -.-> c14
   c16 ==> c17
   c17 ==> c18
-  c19 ==> c22
-  c20 ==> c22
   c21 ==> c22
-  c16 ==> c22
-  c21 ==> c23
-  c19 ==> c25
-  c20 ==> c25
-  c23 ==> c25
-  c24 ==> c25
-  c16 ==> c25
+  c19 ==> c24
+  c20 ==> c24
+  c22 ==> c24
+  c23 ==> c24
+  c16 ==> c24
+  c6 ==> c26
   c6 ==> c27
+  o2 -.-> c27
   c6 ==> c28
-  o2 -.-> c28
-  c6 ==> c29
-  o3 -.-> c29
+  o3 -.-> c28
   classDef verified fill:#dafbe1,stroke:#1a7f37,color:#1f2328;
   classDef conditional_built fill:#dafbe1,stroke:#9a6700,color:#1f2328,stroke-width:2px;
   classDef cited_built fill:#ddf4ff,stroke:#0969da,color:#1f2328;
@@ -2327,8 +2323,8 @@ graph LR
   classDef external fill:#fbefff,stroke:#8250df,color:#1f2328;
   classDef openconj fill:#fff8c5,stroke:#9a6700,color:#1f2328;
   classDef stub fill:#f6f8fa,stroke:#d0d7de,color:#57606a;
-  class c1,c2,c3,c4,c5,c6,c7,c8,c9,c10,c11,c13,c15,c16,c17,c18,c19,c20,c21,c22,c23,c24,c25,c26,c27 verified;
-  class c12,c14,c28,c29 conditional_built;
+  class c1,c2,c3,c4,c5,c6,c7,c8,c9,c10,c11,c13,c15,c16,c17,c18,c19,c20,c21,c22,c23,c24,c25,c26 verified;
+  class c12,c14,c27,c28 conditional_built;
   class p1,p2,p3 cited;
   class o1,o2,o3 openconj;
   click c1 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/PileUpLock.md#pack_together_iff" _blank
@@ -2343,7 +2339,7 @@ graph LR
   click c10 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/ModulusLift.md#gcd_ne_one_of_dvd" _blank
   click c11 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/TeamShift.md#team_shift" _blank
   click c12 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/TeamShift.md#team_shift_step" _blank
-  click c13 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/ResidueReduction.md#far_mod" _blank
+  click c13 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/ResidueReduction.md#far_emod" _blank
   click c14 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/ResidueReduction.md#residue_check_forces_divisor" _blank
   click c15 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/ResidueReduction.md#small_field_checks" _blank
   click p1 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/LonelyRecords.md" _blank
@@ -2355,14 +2351,13 @@ graph LR
   click c19 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/TightFromBlockedRun.md#consecutive_covered" _blank
   click c20 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/TightFromBlockedRun.md#one_step_replacement" _blank
   click c21 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/TightFromBlockedRun.md#blocked_run_short" _blank
-  click c22 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/TightFromBlockedRun.md#single_acceleration_tight" _blank
-  click c23 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/TightFromBlockedRun.md#accelerated_large" _blank
-  click c24 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/TightFromBlockedRun.md#accelerated_even" _blank
-  click c25 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/TightFromBlockedRun.md#several_acceleration_tight" _blank
-  click c26 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/ThreeKindTimes.md#team_together_iff_reference" _blank
-  click c27 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/ThreeKindTimes.md#common_factor_reduction" _blank
-  click c28 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/ThreeKindTimes.md#three_kinds_cover_step" _blank
-  click c29 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/ThreeKindTimes.md#prime_times_step" _blank
+  click c22 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/TightFromBlockedRun.md#accelerated_large" _blank
+  click c23 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/TightFromBlockedRun.md#accelerated_even" _blank
+  click c24 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/TightFromBlockedRun.md#several_acceleration_tight" _blank
+  click c25 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/ThreeKindTimes.md#team_together_iff_reference" _blank
+  click c26 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/ThreeKindTimes.md#common_factor_reduction" _blank
+  click c27 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/ThreeKindTimes.md#three_kinds_cover_step" _blank
+  click c28 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/ThreeKindTimes.md#prime_times_step" _blank
 ```
 
 
@@ -2875,11 +2870,12 @@ The results nothing else builds on, each with everything beneath it.
   - `lonely_runner_upto` — open conjecture, taken as a hypothesis
   - [`TeamShift.team_shift`](docs/nodes/TeamShift.md#team_shift) — proved in Lean
     - [`ModulusLift.far_scale`](docs/nodes/ModulusLift.md#far_scale) — proved in Lean
-- [`ResidueReduction.far_mod`](docs/nodes/ResidueReduction.md#far_mod) — proved in Lean
+- [`ResidueReduction.far_emod`](docs/nodes/ResidueReduction.md#far_emod) — proved in Lean
 - [`ResidueReduction.residue_check_forces_divisor`](docs/nodes/ResidueReduction.md#residue_check_forces_divisor) — proved in Lean, assuming open conjecture(s)
   - `lonely_runner_upto` — open conjecture, taken as a hypothesis
   - [`TeamShift.team_shift`](docs/nodes/TeamShift.md#team_shift) — proved in Lean
     - [`ModulusLift.far_scale`](docs/nodes/ModulusLift.md#far_scale) — proved in Lean
+  - [`ModulusLift.good_residues`](docs/nodes/ModulusLift.md#good_residues) — proved in Lean
 - [`ResidueReduction.small_field_checks`](docs/nodes/ResidueReduction.md#small_field_checks) — proved in Lean
 - [`ModulusLift.good_at_map_emod_of_dvd`](docs/nodes/ModulusLift.md#good_at_map_emod_of_dvd) — proved in Lean
   - [`ModulusLift.good_lifts`](docs/nodes/ModulusLift.md#good_lifts) — proved in Lean
@@ -2889,11 +2885,6 @@ The results nothing else builds on, each with everything beneath it.
 - [`FieldSizeTimes.consecutive_field`](docs/nodes/FieldSizeTimes.md#consecutive_field) — proved in Lean
   - [`FieldSizeTimes.field_size_lonely_iff`](docs/nodes/FieldSizeTimes.md#field_size_lonely_iff) — proved in Lean
     - [`FieldSizeTimes.field_size_far_iff`](docs/nodes/FieldSizeTimes.md#field_size_far_iff) — proved in Lean
-- [`TightFromBlockedRun.single_acceleration_tight`](docs/nodes/TightFromBlockedRun.md#single_acceleration_tight) — proved in Lean
-  - [`TightFromBlockedRun.consecutive_covered`](docs/nodes/TightFromBlockedRun.md#consecutive_covered) — proved in Lean
-  - [`TightFromBlockedRun.one_step_replacement`](docs/nodes/TightFromBlockedRun.md#one_step_replacement) — proved in Lean
-  - [`TightFromBlockedRun.blocked_run_short`](docs/nodes/TightFromBlockedRun.md#blocked_run_short) — proved in Lean
-  - [`FieldSizeTimes.field_size_far_iff`](docs/nodes/FieldSizeTimes.md#field_size_far_iff) — proved in Lean
 - [`TightFromBlockedRun.several_acceleration_tight`](docs/nodes/TightFromBlockedRun.md#several_acceleration_tight) — proved in Lean
   - [`TightFromBlockedRun.consecutive_covered`](docs/nodes/TightFromBlockedRun.md#consecutive_covered) — proved in Lean
   - [`TightFromBlockedRun.one_step_replacement`](docs/nodes/TightFromBlockedRun.md#one_step_replacement) — proved in Lean

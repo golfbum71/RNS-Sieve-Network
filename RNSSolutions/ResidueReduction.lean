@@ -16,24 +16,19 @@ divides those speeds; if it also divided the left-out speed it would divide
 all, so it is 1; otherwise `TeamShift` (with the conjecture for one runner
 fewer) makes the whole set lonely. So the remainders pass the check's
 conditions, the check gives a time, and since only remainders matter
-(`far_mod`), that time is lonely for the speeds themselves.
+(ModulusLift's `good_residues`, a named hypothesis), that time is lonely for the
+speeds themselves.
 -/
 
 namespace RNS.ResidueReduction
 
 open RNS.LonelyRunner
 
-/-- **Routine.** Two positions with the same remainder are equally far from the start. -/
-theorem far_congr (n m : ℕ) (y y' : ℤ) (h : y % (m : ℤ) = y' % (m : ℤ)) :
-    far n m y ↔ far n m y' := by
-  unfold far
-  rw [h]
-
-/-- The claim `far_mod`. -/
-theorem far_mod_holds : far_mod := by
+/-- The claim `far_emod`: a remainder has the same remainder as the original. -/
+theorem far_emod_holds : far_emod := by
   intro n m y
-  -- A remainder has the same remainder as the original.
-  exact far_congr n m _ _ (Int.emod_emod y m)
+  unfold far
+  rw [Int.emod_emod]
 
 /-- A number is its remainder plus a multiple of the modulus, so anything
 dividing the modulus and the remainder divides the number. -/
@@ -42,11 +37,12 @@ theorem dvd_of_dvd_emod {d y m : ℤ} (hm : d ∣ m) (hr : d ∣ y % m) : d ∣ 
   rw [← h]
   exact dvd_add hr (dvd_mul_of_dvd_right hm _)
 
-/-- The claim `residue_check_forces_divisor`, from TeamShift. Roadmap: suppose no speed is divisible
+/-- The claim `residue_check_forces_divisor`, from TeamShift and ModulusLift. Roadmap: suppose no speed is divisible
 by p; reduce every speed modulo M = (k + 1)p; the remainders pass the two conditions of the
 residue check; the check gives a time at which every remainder is far, and so every speed is
 far, contradicting that the set is never lonely. -/
-theorem residue_check_forces_divisor_step (hTS : RNS.TeamShift.team_shift) :
+theorem residue_check_forces_divisor_step (hTS : RNS.TeamShift.team_shift)
+    (hGR : RNS.ModulusLift.good_residues) :
     residue_check_forces_divisor := by
   -- Take k ≥ 3 runners, the wheel p, and a never-lonely set S of k speeds with no common factor.
   intro k p hk hp hLR hcheck S hcard h0 hgcd hS
@@ -71,7 +67,8 @@ theorem residue_check_forces_divisor_step (hTS : RNS.TeamShift.team_shift) :
     -- Each remainder lies in 0 … M − 1, and is not divisible by p (otherwise its speed would be).
     refine ⟨Int.emod_nonneg v (ne_of_gt hM), Int.emod_lt_of_pos v hM, ?_⟩
     intro hpr
-    exact hnd v (Finset.mem_val.mp hv) (dvd_of_dvd_emod hpM (show (p : ℤ) ∣ v % (Mn : ℤ) from hpr))
+    simp only [hf] at hpr
+    exact hnd v (Finset.mem_val.mp hv) (dvd_of_dvd_emod hpM hpr)
   -- leaving out one speed, the rest share no factor with the modulus
   have hRgcd : ∀ r ∈ R, Int.gcd (R.erase r).gcd (Mn : ℤ) = 1 := by
     -- Fix the speed u left out.
@@ -91,7 +88,9 @@ theorem residue_check_forces_divisor_step (hTS : RNS.TeamShift.team_shift) :
       have hmem : f v ∈ R.erase (f u) := by
         rw [herase]
         exact Multiset.mem_map_of_mem f (Finset.mem_val.mpr hv)
-      exact dvd_of_dvd_emod hqM (show q ∣ v % (Mn : ℤ) from dvd_trans hqA (Multiset.gcd_dvd hmem))
+      have hqv := dvd_trans hqA (Multiset.gcd_dvd hmem)
+      simp only [hf] at hqv
+      exact dvd_of_dvd_emod hqM hqv
     -- Two cases on whether q also divides u.
     by_cases hqu : q ∣ u
     -- If it does, q divides every speed, so q divides their gcd 1, and q = 1.
@@ -117,23 +116,17 @@ theorem residue_check_forces_divisor_step (hTS : RNS.TeamShift.team_shift) :
       -- That contradicts S never being lonely.
       have := hTS (S.erase u) u q (by omega) hqT hqu hTlonely
       rwa [Finset.insert_erase hu] at this
-  -- the check gives a time, and only remainders matter
-  -- The residue check gives a time t at which every remainder is far,
-  obtain ⟨t, ht⟩ := hcheck R hRcard hRent hRgcd
+  -- The check gives a time that is good for the remainders, so it is good for the speeds,
+  -- since only remainders matter. That contradicts S never being lonely.
+  obtain ⟨t, ht⟩ := (hGR (k + 1) Mn S.val).mp (hcheck R hRcard hRent hRgcd)
   apply hS
-  -- so the time t/M works for S too: the speed times t has the same remainder as the remainder
-  -- times t.
   refine ⟨Mn, t, hMpos, fun v hv => ?_⟩
-  have hfar := ht (f v) (Multiset.mem_map_of_mem f (Finset.mem_val.mpr hv))
   rw [hcard]
-  have hy : (f v * t) % (Mn : ℤ) = (v * t) % (Mn : ℤ) := by
-    show (v % (Mn : ℤ) * t) % (Mn : ℤ) = (v * t) % (Mn : ℤ)
-    rw [Int.mul_emod, Int.emod_emod, ← Int.mul_emod]
-  exact (far_congr (k + 1) Mn _ _ hy).mp hfar
+  exact ht v (Finset.mem_val.mpr hv)
 
 end RNS.ResidueReduction
 
-#print axioms RNS.ResidueReduction.far_mod_holds
+#print axioms RNS.ResidueReduction.far_emod_holds
 #print axioms RNS.ResidueReduction.residue_check_forces_divisor_step
 
 
