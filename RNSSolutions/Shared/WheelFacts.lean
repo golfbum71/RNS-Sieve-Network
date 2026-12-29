@@ -21,6 +21,8 @@ Small facts read straight off the shared definitions, kept once.
 * `mem_active_primes`: the active wheels are the primes below the limit.
 * `prime_of_mem_active_primes`: every active wheel is a prime.
 * `primorial_modulus_pos`: the combined cycle is positive.
+* `primorial_modulus_eq`, `dvd_primorial_modulus`: the combined cycle is the product of the
+  wheels, so every wheel divides it.
 * `primesLE_eq_active_primes`: Mathlib's "primes up to n" are the wheels below n + 1.
 * `w_le`: a pattern covers at most every position of a wheel.
 * `w_eq_card_of_lt`, `w_singleton_zero`: positions covered by a pattern whose
@@ -76,6 +78,16 @@ theorem primorial_modulus_pos (limit : Nat) : 0 < primorial_modulus limit := by
   unfold primorial_modulus
   -- A product of positive numbers is positive; each wheel is a prime, hence positive.
   exact Finset.prod_pos fun q hq => (prime_of_mem_active_primes hq).pos
+
+/-- **Routine.** The combined cycle is the product of the active wheels (its definition). -/
+theorem primorial_modulus_eq (limit : Nat) :
+    primorial_modulus limit = (active_primes limit).prod id := rfl
+
+/-- **Routine.** Every active wheel divides the combined cycle. -/
+theorem dvd_primorial_modulus {limit q : Nat} (hq : q ∈ active_primes limit) :
+    q ∣ primorial_modulus limit := by
+  rw [primorial_modulus_eq]
+  exact Finset.dvd_prod_of_mem id hq
 
 /-- **Routine.** Mathlib's "primes up to `n`" is the network's wheel set below `n + 1`. -/
 theorem primesLE_eq_active_primes (n : ℕ) : Nat.primesLE n = active_primes (n + 1) := by
