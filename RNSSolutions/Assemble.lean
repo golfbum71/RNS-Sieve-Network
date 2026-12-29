@@ -483,7 +483,7 @@ theorem RNS.BrunTwinCount.twin_multiples_count_holds : RNS.BrunTwinCount.twin_mu
 /-- `BrunPureSieve`, `BrunTwinCount`, `BrunTruncation` → `BrunTwinBound`: Brun's twin bound with
 its error terms. -/
 theorem RNS.BrunTwinBound.twin_sifted_bound_holds : RNS.BrunTwinBound.twin_sifted_bound :=
-  RNS.BrunTwinBound.twin_sifted_bound_step RNS.BrunPureSieve.twin_bonferroni_upper_holds
+  RNS.BrunTwinBound.twin_sifted_bound_step RNS.BrunPureSieve.bonferroni_even_fn_holds
     RNS.BrunTwinCount.twin_multiples_count_holds RNS.BrunTruncation.truncation_error_holds
 
 #print axioms RNS.BrunTwinBound.twin_sifted_bound_holds

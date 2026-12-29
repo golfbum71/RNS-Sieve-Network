@@ -169,46 +169,6 @@ def bonferroni_odd_fn : Prop :=
 
 **Proof:** `RNS.BrunPureSieve.bonferroni_odd_fn_holds` in [`RNSSolutions/BrunPureSieve.lean`](../../RNSSolutions/BrunPureSieve.lean)
 
-<a id="twin_bonferroni_upper"></a>
-### `twin_bonferroni_upper`
-
-For the twin pattern (no wheel dividing n × (n + 2)), stopping inclusion-exclusion at an even size gives an upper bound on the twin survivors (the first stage of Brun's upper bound).
-
-The truncation inequality behind Brun's upper bound, for the twin pattern - the positions n where no wheel divides n(n+2) are at most inclusion-exclusion stopped at an even number of wheels.
-
-**In mathematical notation:**
-
-For the twin function $`g(m) = m(m+2)`$ and even $`t`$:
-
-
-```math
-\Phi^{g}_W(N) \le \Sigma^{g}_W(N, t)
-```
-
-```lean
-/-- In plain words: For the twin pattern (no wheel dividing n × (n + 2)), stopping inclusion-
-exclusion at an even size gives an upper bound on the twin survivors (the first stage of Brun's
-upper bound).
-
-**The even-depth truncation inequality for the twin pattern** (the first step towards Brun's
-upper bound). The positions `n` from 1 to `N`
-at which no wheel divides `n (n + 2)` are at most inclusion–exclusion stopped
-at an even number of wheels. -/
-def twin_bonferroni_upper : Prop :=
-  ∀ (W : Finset Nat) (N t : Nat), (∀ q ∈ W, q.Prime) → Even t →
-    ((sifted W (fun n => n * (n + 2)) N).card : ℤ) ≤
-      truncated_count_fn W (fun n => n * (n + 2)) N t
-```
-
-**Terms used:**
-
-- `sifted` (this node) — The positions from 1 to `N` at which no wheel in `W` divides `g m`.
-- `truncated_count_fn` (this node) — Inclusion–exclusion for `g`, stopped after the sets of at most `t` wheels: over the sets `D` of at most `t` wheels, plus or minus the number of positions from 1 to `N` at which the product of `D` divides `g m`.
-
-**Rests on:** no other node (Mathlib and the Vocabulary only)
-
-**Proof:** `RNS.BrunPureSieve.twin_bonferroni_upper_holds` in [`RNSSolutions/BrunPureSieve.lean`](../../RNSSolutions/BrunPureSieve.lean)
-
 ## Explanation
 
 Count the survivors of prime wheels among 1 to N by inclusion-exclusion over sets of wheels. Stopping after the sets of at most an even number of wheels overcounts, stopping after an odd number undercounts (the Bonferroni inequalities), and going all the way is exact (Legendre's identity). Exact and finite; the starting point of Brun's sieve.
@@ -246,6 +206,7 @@ How this node was found and built, including changes of approach that the final 
 - 2026-11-06: BrunPureSieve stage 1 built clean; docs and graph
 - 2026-12-29: Outside review: the plain Bonferroni bounds and the exact count are now the function version with g = id (one sum-swap argument instead of two), using the shared SurvivorFacts.prod_dvd_iff; twin_bonferroni_upper described as the first step towards Brun's bound
 - 2026-12-29: Outside review: the second route to Legendre's count renamed legendre_count_holds (in this namespace); the exact case of the pointwise sum now uses Mathlib's Finset.sum_powerset_neg_one_pow_card
+- 2026-12-29: Outside review, Geoffrey Fischer's rule on special implementations: twin_bonferroni_upper was bonferroni_even_fn at g(n) = n(n + 2) with nothing of its own, so the claim is removed; BrunTwinBound now takes bonferroni_even_fn
 
 ## Used by
 
