@@ -91,38 +91,6 @@ def buchstab_identity : Prop :=
 
 **Proof:** `RNS.BuchstabIdentity.buchstab_identity_holds` in [`RNSSolutions/BuchstabIdentity.lean`](../../RNSSolutions/BuchstabIdentity.lean)
 
-<a id="buchstab_product_identity"></a>
-### `buchstab_product_identity`
-
-The product of (1 − each share) equals 1 minus the sum, over each share, of that share times the product of (1 − share) for all the smaller ones.
-
-The product of one minus each share is one minus the sum of each share times the product for the smaller wheels.
-
-**In mathematical notation:**
-
-For any finite set $`E`$ of whole numbers and real numbers $`x_q`$:
-
-
-```math
-\begin{aligned} &\prod_{q \in E} (1 - x_q) \\ &\quad = 1 - \sum_{q \in E} x_q \prod_{\substack{r \in E \\ r < q}} (1 - x_r) \end{aligned}
-```
-
-```lean
-/-- In plain words: The product of (1 − each share) equals 1 minus the sum, over each share, of that
-share times the product of (1 − share) for all the smaller ones.
-
-**The product form.** For any shares `x` of the wheels in `E`, the
-product of one minus each share is one minus, over each wheel `q`, its share
-times the product of one minus the shares of the wheels smaller than `q`. -/
-def buchstab_product_identity : Prop :=
-  ∀ (E : Finset Nat) (x : Nat → ℝ),
-    ∏ q ∈ E, (1 - x q) = 1 - ∑ q ∈ E, x q * ∏ r ∈ E.filter (fun r => r < q), (1 - x r)
-```
-
-**Rests on:** no other node (Mathlib and the Vocabulary only)
-
-**Proof:** `RNS.BuchstabIdentity.buchstab_product_identity_holds` in [`RNSSolutions/BuchstabIdentity.lean`](../../RNSSolutions/BuchstabIdentity.lean)
-
 <a id="weighted_legendre_recurrence"></a>
 ### `weighted_legendre_recurrence`
 
@@ -132,7 +100,7 @@ With weights and a fixed factor d: adding a prime wheel q removes the weighted s
 
 **In mathematical notation:**
 
-Write $`S_W(w; d, N) = \sum_{1 \le n \le N,\ n \text{ survives } W} w(dn)`$ for any weights $`w`$ in a commutative additive group. For a prime $`q \notin W`$:
+Write $`S_W(w; d, N) = \sum_{1 \le n \le N,\ n \text{ survives } W} w(dn)`$ for any weights $`w`$ in a commutative additive monoid. For a prime $`q \notin W`$:
 
 
 ```math
@@ -149,7 +117,7 @@ divided by q, now counted with factor d times q.
 survivors of `W` and `q`, plus the weighted survivors of `W` with factor
 `d q` up to `N / q`, are the weighted survivors of `W`. -/
 def weighted_legendre_recurrence : Prop :=
-  ∀ (M : Type) [AddCommGroup M] (w : Nat → M) (W : Finset Nat) (q d N : Nat),
+  ∀ (M : Type) [AddCommMonoid M] (w : Nat → M) (W : Finset Nat) (q d N : Nat),
     (∀ r ∈ W, r.Prime) → q.Prime → q ∉ W →
     weighted_survivors w (insert q W) d N + weighted_survivors w W (d * q) (N / q) =
       weighted_survivors w W d N
@@ -303,11 +271,11 @@ def weighted_buchstab_iterate : Prop :=
 
 ## Explanation
 
-The survivors of the wheels up to a larger prime equal the survivors of the wheels up to a smaller one, minus, for each wheel in between, the positions it is the first to block. With the plain pattern this is Legendre's recurrence for phi(x, a): bringing in the next wheel removes the survivors of the earlier wheels among the multiples of the new prime. Buchstab's identity, Ford Lemma 3.8. As proved: matches the plan (the first three claims, for any finite sets of prime wheels). Added 2026-12-27: the same identities with weights and a fixed factor d (each survivor n contributes the weight on d times n, in any commutative additive group), Legendre's identity in that form, and Buchstab's identity applied any number of times.
+The survivors of the wheels up to a larger prime equal the survivors of the wheels up to a smaller one, minus, for each wheel in between, the positions it is the first to block. With the plain pattern this is Legendre's recurrence for phi(x, a): bringing in the next wheel removes the survivors of the earlier wheels among the multiples of the new prime. Buchstab's identity, Ford Lemma 3.8. As proved: legendre_phi_recurrence and buchstab_identity match the plan, for any finite sets of prime wheels. Also: the same identities with weights and a fixed factor d (each survivor n contributes the weight on d times n, in any commutative additive group; any additive monoid for the recurrence), Legendre's identity in that form, and Buchstab's identity applied any number of times.
 
 **What it adds:** SurvivorCount and BrunPureSieve count the survivors of a fixed set of wheels; this node says how the count changes when wheels are added, one at a time (Legendre) or several at once (Buchstab). The weighted claims carry a weight on every position and a fixed factor, which covers signed counts and logarithm sums, and the iterated claim opens Buchstab's identity as many times as wanted.
 
-**Key step:** legendre_phi_recurrence_holds: the old survivors that q removes are exactly q times the old survivors up to N/q, because q shares no factor with the old wheels.
+**Key step:** SurvivorFacts.sum_one_wheel_removed (through weighted_legendre_recurrence_holds): the old survivors that q removes are exactly q times the old survivors up to N/q, because q shares no factor with the old wheels.
 
 ## Published sources
 
@@ -335,12 +303,15 @@ How this node was found and built, including changes of approach that the final 
 - 2026-11-08: Plan 11 nodes from Ford Ch. 5-9 and other sieve lecture notes
 - 2026-11-08: BuchstabIdentity: Legendre recurrence, Buchstab identity, product form (draft)
 - 2026-12-27: Added weighted Legendre recurrence, weighted Legendre identity, weighted Buchstab identity and the iterated form, after comparing with Tau Ceti's PrimeDetectingSieves roadmap (its sections 0.1-0.2 are in open Tau Ceti pull request #69635)
+- 2026-12-29: Outside review: the weighted claims are proved first and the counting claims are their case with every weight 1 (one proof of each argument); weighted_legendre_recurrence needs only an additive monoid; the product form is stated for any ordered labels and commutative ring and is Mathlib's Finset.prod_one_sub_ordered; Sawtooth's two Legendre counts now rest on weighted_legendre
+- 2026-12-29: Outside review: buchstab_product_identity dropped as a claim; it was Mathlib's Finset.prod_one_sub_ordered applied directly, and nothing used it. The description cites the Mathlib lemma
 
 ## Used by
 
 - [`UniformSubdivision`](UniformSubdivision.md)
 - [`LehmerSplit`](LehmerSplit.md)
-- [`LargestGap`](LargestGap.md)
+- [`DiscrepancyBound`](DiscrepancyBound.md)
+- [`Sawtooth`](Sawtooth.md)
 - [`PetiteSieve`](PetiteSieve.md)
 
 ## Files

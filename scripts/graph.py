@@ -311,7 +311,7 @@ GROUPS = [
         "BirdseySchay", "GapConstant", "PolyaCutoff", "BadWheels", "PolynomialPatterns", "GallagherLocal", "AdmissibleTuplesTauCeti"]),
     ("spread", "How survivors spread across the cycle", [
         "UniformSubdivision", "TraversalOrder", "LehmerSplit", "SurvivorSymmetry", "SpreadBounds", "Sawtooth",
-        "LehmerExcess", "GermainCriterion", "HurwitzZetaZero", "LargestGap", "MenonIdentity",
+        "LehmerExcess", "GermainCriterion", "HurwitzZetaZero", "DiscrepancyBound", "MenonIdentity",
         "RamanujanSums", "TuranCycle", "MaierMatrix"]),
     ("gaps", "Gaps between survivors and between primes", [
         "GapConjectures", "GapTracks", "DudekJohnston", "GapCertificate", "BlockingRuns", "KanoldBound",

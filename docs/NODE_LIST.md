@@ -375,13 +375,13 @@ Hardy–Littlewood term's 387,236 (ratio 1.132).
 - Open inputs: `birdsey_schay_heuristic`
 - Status: Built clean (standard axioms only); conditional on the heuristic for the last three claims (the third added 2026-12-23)
 
-### 33. `LargestGap` — the largest gap from the proportional share
-Adding one wheel at most doubles the largest gap between the survivor count and its proportional share, minus one over the new prime (Codecà and Nair 1998, Theorem 1(i)). The gap bound is stated at the whole numbers: at most the bound at the top of each jump, at least minus the bound just before the next whole number, which is the same as a bound at every real point. Proof: by Meissel's identity the new gap is the old gap at the point minus the old gap at the point divided by the new prime; comparing with the first survivor above (or the last one below) the point divided by the new prime gives two bounds, and one of them always reaches twice the bound minus one over the new prime. Checked numerically beforehand on 156 cases (wheels from 2 to 13, cycles up to 100,000). As proved, differs from the plan: the bound is proved in this discrete form directly, with no supremum over real fractions. Still planned: the exact mean-square formula.
+### 33. `DiscrepancyBound` — how far the survivor count strays from its share
+Adding one wheel at most doubles the largest discrepancy between the survivor count and its proportional share, minus one over the new prime (Codecà and Nair 1998, Theorem 1(i)). The discrepancy bound is stated at the whole numbers: at most the bound at the top of each jump, at least minus the bound just before the next whole number, which is the same as a bound at every real point. Proof: by Meissel's identity the new discrepancy is the old discrepancy at the point minus the old discrepancy at the point divided by the new prime; comparing with the first survivor above (or the last one below) the point divided by the new prime gives two bounds, and one of them always reaches twice the bound minus one over the new prime. Checked numerically beforehand on 156 cases (wheels from 2 to 13, cycles up to 100,000). As proved, differs from the plan: the bound is proved in this discrete form directly, with no supremum over real fractions. Still planned: the exact mean-square formula.
 - Sources: [P. Codecà and M. Nair, Extremal values of Delta(x,N), Canad. Math. Bull. 41 (1998), 335-347](https://doi.org/10.4153/CMB-1998-046-3) — Theorem 1(i); Theorem 3(i) for the mean square
-- Lean: `largest_gap_add_wheel` (step, assembled) (with `share`, `gap_bound`) (`RNSSolutions/LargestGap.lean`); still planned: `mean_square_gap`
+- Lean: `discrepancy_bound_insert` (step, assembled) (with `share`, `discrepancy_bound`) (`RNSSolutions/DiscrepancyBound.lean`); still planned: `mean_square_gap`
 - Rests on: `UniformSubdivision` (`frozen_wheels_repeat`), `BuchstabIdentity` (`legendre_phi_recurrence`); planned also `Sawtooth`
-- Scope: mean_square_gap: Tier 3: its proof integrates the squared gap over the cycle (Theorem 4(v), via Franel's formula) and needs real integration.
-- Status: Partly built. `largest_gap_add_wheel` built on GitHub, standard axioms only. `mean_square_gap` planned.
+- Scope: mean_square_gap: Tier 3: its proof integrates the squared discrepancy over the cycle (Theorem 4(v), via Franel's formula) and needs real integration.
+- Status: Partly built. `discrepancy_bound_insert` built on GitHub, standard axioms only. `mean_square_gap` planned.
 
 ### 34. `LehmerExcess` — the closed form for the 6n-1 type (Codecà–Nair)
 When every wheel leaves remainder one less than the number of intervals (for six intervals, every wheel on the 6n-1 side), the survivor count's excess over its proportional share at the end of each interval except the last (for a nonempty set of wheels) has an exact closed form, of size two to the number of wheels times the distance of the fraction from one half. The 6n-1 side of Lehmer's picture, and the natural partner to UniformSubdivision's 6n-1-side claim. Checked numerically beforehand on 1,479 cases.
@@ -410,9 +410,9 @@ the remainders cancel.
   function); the starting point of Germain, Canad. Math. Bull. 48 (2005),
   Theorem 1.1, which writes it over divisors with fractional parts.
 - Lean: `legendre_count`, `sawtooth_identity`,
-  `even_split_iff_remainders_cancel`, `column_legendre_count` (proved in `RNSSolutions/Sawtooth.lean`;
+  `even_split_iff_remainders_cancel`, `column_legendre_count` (steps in `RNSSolutions/Sawtooth.lean`, the counts from `BuchstabIdentity.weighted_legendre`;
   no source file)
-- Rests on: Vocabulary only
+- Rests on: `BuchstabIdentity` (`weighted_legendre`)
 - Status: Clean. All four claims proved; `#print axioms` shows only the
   standard three (Geoffrey Fischer, 2026-11-04). Checked numerically beforehand on
   16,065 cases (wheels from 2 to 13, up to 14 intervals, fractions past the
@@ -706,7 +706,7 @@ hit set by size, and Mathlib's partial alternating binomial sum
 (`Int.alternating_sum_range_choose_eq_choose`) does the rest. Brun's pure
 sieve, the starting point of his sieve and of the fundamental lemma.
 - Prior work: Brun (1915, 1919); Bonferroni inequalities; Legendre.
-- Lean: `bonferroni_even`, `bonferroni_odd`, `legendre_exact`, `bonferroni_even_fn`,
+- Lean: `bonferroni_even`, `bonferroni_odd`, `bonferroni_even_fn`,
   `bonferroni_odd_fn`, `twin_bonferroni_upper`
 - Rests on: Vocabulary only
 - Status: Clean. Proved; `#print axioms` shows only the standard three (GitHub
@@ -956,8 +956,9 @@ Check here before searching again. Links pinned to a commit were current on
 - Germain, *The distribution of totatives*, Canad. Math. Bull. 48 (2005) —
   exact criterion via odd characters. For: GermainCriterion.
 - Codecà and Nair, *Extremal values of Δ(x, N)*, Canad. Math. Bull. 41
-  (1998) — largest gap from the proportional share; cites Vijayaraghavan
-  (1951), Erdős (1958, 1960), Suryanarayana. For: LargestGap and the
+  (1998) — the largest discrepancy from the proportional share; cites
+  Vijayaraghavan (1951), Erdős (1958, 1960), Suryanarayana. For:
+  DiscrepancyBound and the
   column-imbalance question. Its primorial conjecture must be read from
   the original.
 - Grob and Schmitt, arXiv:1905.03117 (2019); Grob, arXiv:2107.06950 (2021)
@@ -1006,7 +1007,7 @@ Check here before searching again. Links pinned to a commit were current on
   1998, Thm 1(i), read from the paper): for a squarefree cycle length above
   1 and a new prime not dividing it, the largest gap between the survivor
   count and its proportional share, after adding the prime, is at most twice
-  the old one minus one over the new prime. Done (node `LargestGap`,
+  the old one minus one over the new prime. Done (node `DiscrepancyBound`,
   2026-12-08), in the discrete form described in the node, with no supremum
   over real fractions and neither the squarefree nor the above-1 hypothesis.
   The original plan was three sessions: (1) the largest gap as a maximum
@@ -1205,8 +1206,8 @@ Each column, 6n-1 or 6n+1, holds at most about the window's length over the loga
 - Status: Clean. Proved; `#print axioms` shows only the standard three. The sharper column bound still planned.
 
 ### 83. `BuchstabIdentity` — adding one wheel, counted by the first wheel that blocks
-The survivors of the wheels up to a larger prime equal the survivors of the wheels up to a smaller one, minus, for each wheel in between, the positions it is the first to block. With the plain pattern this is Legendre's recurrence for phi(x, a): bringing in the next wheel removes the survivors of the earlier wheels among the multiples of the new prime. Buchstab's identity, Ford Lemma 3.8. As proved: matches the plan (all three claims, for any finite sets of prime wheels). Added 2026-12-27: the same identities with a weight on every position and a fixed factor d (each survivor n contributes the weight on d times n), Legendre's identity in that form, and Buchstab's identity applied any number of times.
-- Lean: `legendre_phi_recurrence`, `buchstab_identity`, `buchstab_product_identity`; weighted (added 2026-12-27): `weighted_legendre_recurrence`, `weighted_legendre`, `weighted_buchstab`, `weighted_buchstab_iterate` (with `weighted_survivors`)
+The survivors of the wheels up to a larger prime equal the survivors of the wheels up to a smaller one, minus, for each wheel in between, the positions it is the first to block. With the plain pattern this is Legendre's recurrence for phi(x, a): bringing in the next wheel removes the survivors of the earlier wheels among the multiples of the new prime. Buchstab's identity, Ford Lemma 3.8. As proved: matches the plan (for any finite sets of prime wheels). Also: the same identities with a weight on every position and a fixed factor d (each survivor n contributes the weight on d times n), Legendre's identity in that form, and Buchstab's identity applied any number of times.
+- Lean: `legendre_phi_recurrence`, `buchstab_identity` (the product form is Mathlib's `Finset.prod_one_sub_ordered`); weighted: `weighted_legendre_recurrence`, `weighted_legendre`, `weighted_buchstab`, `weighted_buchstab_iterate` (with `weighted_survivors`)
 - Rests on: Mathlib only
 - Status: Clean. Proved; `#print axioms` shows only the standard three.
 - Related outside work: Tau Ceti's PrimeDetectingSieves roadmap §§0.1–0.2 states the weighted identities for sifting by all primes below a level; an independent Lean proof is in open Tau Ceti pull request #69635. The weighted claims here hold for any finite sets of prime wheels.
@@ -1424,7 +1425,7 @@ Von Koch (1901): on the Riemann hypothesis, the prime count is within a constant
 
 ### Added to nodes 71-89
 - `BadWheels` gains `divisors_pairwise_coprime` (Ford Lemma 7.7).
-- `BuchstabIdentity` gains `buchstab_product_identity` (Tao, Notes 4, Exercise 13).
+- `BuchstabIdentity` gains `buchstab_product_identity` (Tao, Notes 4, Exercise 13); dropped 2026-12-29 as Mathlib's `Finset.prod_one_sub_ordered`.
 - `GapConstant` gains `goldbach_constant` (Tao, Supplement 4, Exercise 12).
 - `SelbergTwinRails` gains `selberg_gap_bound`, `selberg_goldbach_bound` (Ford Thm 4.5; Heath-Brown Thms 3.1-3.2) and `survivor_reciprocal_lower` (Odlyzko Lemma 3.3).
 - `BrunHooley` cites Tao, Notes 4 (Remark 12, Proposition 14).
@@ -1554,10 +1555,10 @@ Equivalent forms: Wills' Diophantine approximation (with Kronecker's reduction f
 - Status: Planned (cited)
 
 ### 126. `JacobsthalTightness` — tight lonely runners wait on Jacobsthal's problem (cited)
-Tight speed sets (best loneliness exactly one over the number of runners) can be built by speeding up consecutive runners when every number in a stretch shares a factor with a given number: Jacobsthal's problem, the longest run of blocked positions in one wheel cycle. Erdős' long blocked runs give tight sets; Pomerance showed a range of speeds gives no tight set; the survey says closing the gap, and Tao's question about speeds up to twice the field size, need better Jacobsthal bounds. Links the Lonely Runner family to `BlockingRuns`, `LargestGap`, `KanoldBound` and `JacobsthalQuadratic`.
+Tight speed sets (best loneliness exactly one over the number of runners) can be built by speeding up consecutive runners when every number in a stretch shares a factor with a given number: Jacobsthal's problem, the longest run of blocked positions in one wheel cycle. Erdős' long blocked runs give tight sets; Pomerance showed a range of speeds gives no tight set; the survey says closing the gap, and Tao's question about speeds up to twice the field size, need better Jacobsthal bounds. Links the Lonely Runner family to `BlockingRuns`, `KanoldBound` and `JacobsthalQuadratic`.
 - Sources: [Perarnau and Serra, survey, Sections 4 and 8.2, arXiv 2409.20160](https://arxiv.org/abs/2409.20160); [Goddyn and Wong 2006](https://www.sfu.ca/~goddyn/Papers/063tight_lonely_runner.tex.txt); [arXiv 2608.13599](https://arxiv.org/abs/2608.13599)
 - Lean (planned): `pomerance_not_tight`, `bohman_peng_small_speeds`; the one- and several-runner constructions are proved in `TightFromBlockedRun` (127)
-- Rests on: nothing (related: `BlockingRuns`, `LargestGap`, `KanoldBound`, `JacobsthalQuadratic`, `FieldSizeTimes`)
+- Rests on: nothing (related: `BlockingRuns`, `KanoldBound`, `JacobsthalQuadratic`, `FieldSizeTimes`)
 - Status: Planned (cited); the tight-set constructions are proved in `TightFromBlockedRun`
 
 ### 127. `TightFromBlockedRun` — a run of blocked numbers makes a tight lonely runner

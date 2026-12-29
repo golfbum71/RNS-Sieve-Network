@@ -5,7 +5,8 @@ Authors: Geoffrey Fischer
 -/
 import RNSNetwork.Vocabulary
 import Mathlib.Data.Finset.Powerset
-import Mathlib.Basic.Real.Basic
+import Mathlib.Algebra.Ring.Defs
+import Mathlib.Order.Defs.LinearOrder
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 
 /-!
@@ -22,9 +23,9 @@ wheel, the positions it is the first new wheel to block. Those are the
 multiples of that wheel which no old wheel and no smaller new wheel blocks,
 counted as survivors up to the bound divided by that wheel.
 
-The product form is the same bookkeeping for shares: the share escaping every
-new wheel is one minus, over each new wheel, its share times the share
-escaping the smaller new wheels.
+The same bookkeeping for shares (the share escaping every new wheel is one
+minus, over each new wheel, its share times the share escaping the smaller new
+wheels) is Mathlib's `Finset.prod_one_sub_ordered` and is not restated here.
 
 Proof: `RNSSolutions/BuchstabIdentity.lean`. Rests on no other node.
 Metadata: `formalization.yaml`.
@@ -57,23 +58,14 @@ def buchstab_identity : Prop :=
       ((survivors_upto W N).card : ℤ) -
         ∑ q ∈ E, ((survivors_upto (W ∪ E.filter (fun r => r < q)) (N / q)).card : ℤ)
 
-/-- In plain words: The product of (1 − each share) equals 1 minus the sum, over each share, of that
-share times the product of (1 − share) for all the smaller ones.
-
-**The product form.** For any shares `x` of the wheels in `E`, the
-product of one minus each share is one minus, over each wheel `q`, its share
-times the product of one minus the shares of the wheels smaller than `q`. -/
-def buchstab_product_identity : Prop :=
-  ∀ (E : Finset Nat) (x : Nat → ℝ),
-    ∏ q ∈ E, (1 - x q) = 1 - ∑ q ∈ E, x q * ∏ r ∈ E.filter (fun r => r < q), (1 - x r)
-
 /-! ## Weights, a fixed factor, and the iterated form
 
 The same identities with each survivor carrying a weight. A survivor `n` of
 the wheels from 1 to `N` contributes the weight placed on `d` times `n`, where
 `d` is a fixed factor. With every weight 1 and `d = 1` this is the survivor
-count of the claims above. The weights take values in any additive group, so
-counts, signed counts, sums of logarithms and complex values are all covered.
+count of the claims above. The weights take values in any additive group (for
+the recurrence, any additive monoid), so counts, signed counts, sums of
+logarithms and complex values are all covered.
 
 The iterated form applies Buchstab's identity again to each term it
 subtracts, a chosen number of times. After that many rounds the subtracted
@@ -95,7 +87,7 @@ divided by q, now counted with factor d times q.
 survivors of `W` and `q`, plus the weighted survivors of `W` with factor
 `d q` up to `N / q`, are the weighted survivors of `W`. -/
 def weighted_legendre_recurrence : Prop :=
-  ∀ (M : Type) [AddCommGroup M] (w : Nat → M) (W : Finset Nat) (q d N : Nat),
+  ∀ (M : Type) [AddCommMonoid M] (w : Nat → M) (W : Finset Nat) (q d N : Nat),
     (∀ r ∈ W, r.Prime) → q.Prime → q ∉ W →
     weighted_survivors w (insert q W) d N + weighted_survivors w W (d * q) (N / q) =
       weighted_survivors w W d N

@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Geoffrey Fischer
 -/
 import RNSNetwork.Nodes.RamanujanSums.Conclusions
+import RNSSolutions.Shared.SurvivorFacts
 import Mathlib.Algebra.BigOperators.Associated    -- `Finset.prod_primes_dvd`
 import Mathlib.Algebra.Field.GeomSum              -- `geom_sum_eq`
 import Mathlib.Algebra.BigOperators.Ring.Finset   -- `Finset.prod_add`, `Finset.sum_mul`
@@ -14,8 +15,7 @@ import Mathlib.Tactic.Ring
 # Proofs for RamanujanSums
 
 Imports claims only, never other nodes' proofs. Rests on no other node; the
-first three helper lemmas repeat ones in `RNSSolutions/Sawtooth.lean`, with
-complex numbers in place of integers.
+facts about products of prime wheels come from the shared `SurvivorFacts`.
 
 Idea. Surviving every wheel, as a number 1 or 0, is a signed count over the
 choices of wheels (Legendre). So the sum is a signed sum, over the choices,
@@ -27,21 +27,6 @@ same signed sum.
 -/
 
 namespace RNS.RamanujanSums
-
-/-- **Routine.**
-
-For distinct primes, being a multiple of every one of them is the same as
-being a multiple of their product. -/
-private theorem prod_dvd_iff {S : Finset Nat} (hS : ∀ q ∈ S, q.Prime) (n : Nat) :
-    S.prod id ∣ n ↔ ∀ q ∈ S, q ∣ n := by
-  -- Two directions.
-  constructor
-  -- If the product divides n, each wheel does.
-  · intro h q hq
-    exact (Finset.dvd_prod_of_mem id hq).trans h
-  -- If each prime divides n, so does their product.
-  · intro h
-    exact Finset.prod_primes_dvd n (fun a ha => (hS a ha).prime) h
 
 /-- **Key.**
 
@@ -63,20 +48,7 @@ private theorem survives_expand (W : Finset Nat) (hW : ∀ q ∈ W, q.Prime) (n 
   have hS' : ∀ q ∈ S, q.Prime := fun q hq => hW q (Finset.mem_powerset.mp hS hq)
   rw [Finset.prod_const_one, mul_one, Finset.prod_neg, Finset.prod_boole]
   congr 1
-  simp only [prod_dvd_iff hS' n]
-
-/-- **Routine.**
-
-Dividing the cycle by the product of some of its wheels leaves the product
-of the others. -/
-private theorem complement_prod (W S : Finset Nat) (hW : ∀ q ∈ W, q.Prime) (hS : S ⊆ W) :
-    W.prod id / S.prod id = (W \ S).prod id := by
-  -- The product of the chosen wheels is positive.
-  have hpos : 0 < S.prod id :=
-    Nat.pos_of_ne_zero (Finset.prod_ne_zero_iff.mpr fun q hq => (hW q (hS hq)).ne_zero)
-  -- The whole product is the others' product times the chosen product.
-  rw [← Finset.prod_sdiff hS]
-  exact Nat.mul_div_cancel _ hpos
+  simp only [RNS.SurvivorFacts.prod_dvd_iff hS' n]
 
 /-- **Routine.**
 
@@ -200,7 +172,7 @@ theorem ramanujan_wheel_product_holds : ramanujan_wheel_product := by
     -- the lemma above gives the sum,
     have h := multiples_root_sum W hW (S.prod id) n hd
     -- and cycle / product of S is the product of the other wheels.
-    rw [complement_prod W S hW hsub] at h
+    rw [RNS.SurvivorFacts.prod_div_prod_eq_prod_sdiff W S hW hsub] at h
     rw [← h, Finset.mul_sum]
     refine Finset.sum_congr rfl fun k _ => ?_
     ring
@@ -220,9 +192,9 @@ theorem ramanujan_wheel_product_holds : ramanujan_wheel_product := by
   congr 1
   -- the term is the product of the others if all of them divide n, and 0 otherwise.
   by_cases h : ∀ q ∈ W \ S, q ∣ n
-  · rw [if_pos h, if_pos ((prod_dvd_iff hS' n).mpr h), Nat.cast_prod]
+  · rw [if_pos h, if_pos ((RNS.SurvivorFacts.prod_dvd_iff hS' n).mpr h), Nat.cast_prod]
     rfl
-  · rw [if_neg h, if_neg (fun h' => h ((prod_dvd_iff hS' n).mp h'))]
+  · rw [if_neg h, if_neg (fun h' => h ((RNS.SurvivorFacts.prod_dvd_iff hS' n).mp h'))]
 
 end RNS.RamanujanSums
 

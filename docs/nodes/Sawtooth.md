@@ -58,9 +58,9 @@ def legendre_count : Prop :=
 
 - `survivors_upto` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The numbers from 1 to `N` that survive every wheel in `W`: none of the wheel sizes divides them.
 
-**Rests on:** no other node (Mathlib and the Vocabulary only)
+**Rests on:** [`BuchstabIdentity.weighted_legendre`](BuchstabIdentity.md#weighted_legendre)
 
-**Proof:** `RNS.Sawtooth.legendre_count_holds` in [`RNSSolutions/Sawtooth.lean`](../../RNSSolutions/Sawtooth.lean)
+**Proof:** `RNS.Sawtooth.legendre_count_step` in [`RNSSolutions/Sawtooth.lean`](../../RNSSolutions/Sawtooth.lean); joined to its inputs in [`RNSSolutions/Assemble.lean`](../../RNSSolutions/Assemble.lean)
 
 <a id="sawtooth_identity"></a>
 ### `sawtooth_identity`
@@ -71,7 +71,7 @@ At a fraction of the cycle, the survivors minus their proportional share, times 
 
 **In mathematical notation:**
 
-For $`k \ge 0`$ and $`a \ge 0`$ (at $`k = 0`$ it holds trivially, Lean's division by zero giving 0):
+For $`k \ge 0`$ and $`a \ge 0`$ (at $`k = 0`$, where Lean's remainder on division by 0 is the number itself, both sides are $`-a\,\Phi_W(M)`$ by Legendre's count):
 
 
 ```math
@@ -100,9 +100,9 @@ def sawtooth_identity : Prop :=
 
 - `survivors_upto` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The numbers from 1 to `N` that survive every wheel in `W`: none of the wheel sizes divides them.
 
-**Rests on:** no other node (Mathlib and the Vocabulary only)
+**Rests on:** [`Sawtooth.legendre_count`](Sawtooth.md#legendre_count)
 
-**Proof:** `RNS.Sawtooth.sawtooth_identity_holds` in [`RNSSolutions/Sawtooth.lean`](../../RNSSolutions/Sawtooth.lean)
+**Proof:** `RNS.Sawtooth.sawtooth_identity_step` in [`RNSSolutions/Sawtooth.lean`](../../RNSSolutions/Sawtooth.lean); joined to its inputs in [`RNSSolutions/Assemble.lean`](../../RNSSolutions/Assemble.lean)
 
 <a id="even_split_iff_remainders_cancel"></a>
 ### `even_split_iff_remainders_cancel`
@@ -113,7 +113,7 @@ The split at a given fraction of the cycle is even exactly when the signed sum o
 
 **In mathematical notation:**
 
-For $`k \ge 0`$ and $`a \ge 0`$ (at $`k = 0`$ it holds trivially, Lean's division by zero giving 0):
+For $`k \ge 0`$ and $`a \ge 0`$ (at $`k = 0`$, where Lean's remainder on division by 0 is the number itself, the sum of remainders is $`a\,\Phi_W(M)`$ by Legendre's count, so the statement reads $`0 = a\,\Phi_W(M) \iff a\,\Phi_W(M) = 0`$):
 
 
 ```math
@@ -139,39 +139,38 @@ def even_split_iff_remainders_cancel : Prop :=
 
 - `survivors_upto` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The numbers from 1 to `N` that survive every wheel in `W`: none of the wheel sizes divides them.
 
-**Rests on:** no other node (Mathlib and the Vocabulary only)
+**Rests on:** [`Sawtooth.sawtooth_identity`](Sawtooth.md#sawtooth_identity)
 
-**Proof:** `RNS.Sawtooth.even_split_iff_remainders_cancel_holds` in [`RNSSolutions/Sawtooth.lean`](../../RNSSolutions/Sawtooth.lean)
+**Proof:** `RNS.Sawtooth.even_split_iff_remainders_cancel_step` in [`RNSSolutions/Sawtooth.lean`](../../RNSSolutions/Sawtooth.lean); joined to its inputs in [`RNSSolutions/Assemble.lean`](../../RNSSolutions/Assemble.lean)
 
 <a id="column_legendre_count"></a>
 ### `column_legendre_count`
 
-With the wheels 2 and 3 in use, the survivors in one column up to any bound are an alternating sum over choices of the other wheels, counting only the multiples that land in that column.
+The survivors in one column up to any bound are an alternating sum over choices of the wheels other than 2 and 3, counting only the multiples that land in that column.
 
-With wheels 2 and 3 in use, a column's survivors up to a bound are the signed sum, over choices of the other wheels, of the multipliers up to the bound over their product that put the product's multiple in that column.
+A column's survivors up to a bound are the signed sum, over choices of the wheels other than 2 and 3, of the multipliers up to the bound over their product that put the product's multiple in that column.
 
 **In mathematical notation:**
 
-If $`2, 3 \in W`$, then for $`r = 1`$ or $`5`$ and every $`x \ge 0`$:
+For $`r = 1`$ or $`5`$ and every $`x \ge 0`$, with $`M'`$ the product of the wheels other than 2 and 3:
 
 
 ```math
-\begin{aligned} \Phi^{r}_W(x) = \sum_{d \mid M/6} \mu(d) \cdot \#\{\,& 1 \le m \le \lfloor x/d \rfloor : \\ & dm \equiv r \!\!\pmod 6\,\} \end{aligned}
+\begin{aligned} \Phi^{r}_W(x) = \sum_{d \mid M'} \mu(d) \cdot \#\{\,& 1 \le m \le \lfloor x/d \rfloor : \\ & dm \equiv r \!\!\pmod 6\,\} \end{aligned}
 ```
 
 ```lean
-/-- In plain words: With the wheels 2 and 3 in use, the survivors in one column up to any bound are
-an alternating sum over choices of the other wheels, counting only the multiples that land in
-that column.
+/-- In plain words: The survivors in one column up to any bound are an alternating sum over choices
+of the wheels other than 2 and 3, counting only the multiples that land in that column.
 
-**Legendre's count, within one column.** For prime wheels `W` including 2
-and 3, a column `r` (1 for 6n+1, 5 for 6n-1) and a bound `x`: the column's
+**Legendre's count, within one column.** For prime wheels `W` (2 and 3
+among them or not: they never divide a number in a column), a column `r` (1 for 6n+1, 5 for 6n-1) and a bound `x`: the column's
 survivors from 1 to `x` number the signed sum, over every choice `S` of some
 of the wheels other than 2 and 3, of how many multipliers from 1 to `x`
 divided by the product of the chosen wheels put that product's multiple in
 column `r`. -/
 def column_legendre_count : Prop :=
-  ∀ (W : Finset Nat) (r x : Nat), (∀ q ∈ W, q.Prime) → 2 ∈ W → 3 ∈ W → (r = 1 ∨ r = 5) →
+  ∀ (W : Finset Nat) (r x : Nat), (∀ q ∈ W, q.Prime) → (r = 1 ∨ r = 5) →
     ((column_survivors_upto W r x).card : Int)
       = ∑ S ∈ ((W.erase 2).erase 3).powerset, (-1 : Int) ^ S.card *
           (((Finset.Icc 1 (x / S.prod id)).filter (fun m => (S.prod id * m) % 6 = r)).card : Int)
@@ -181,15 +180,15 @@ def column_legendre_count : Prop :=
 
 - `column_survivors_upto` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The survivors from 1 to `N` in one column: those leaving remainder `r` on division by 6 (5 for the 6n-1 column, 1 for the 6n+1 column).
 
-**Rests on:** no other node (Mathlib and the Vocabulary only)
+**Rests on:** [`BuchstabIdentity.weighted_legendre`](BuchstabIdentity.md#weighted_legendre)
 
-**Proof:** `RNS.Sawtooth.column_legendre_count_holds` in [`RNSSolutions/Sawtooth.lean`](../../RNSSolutions/Sawtooth.lean)
+**Proof:** `RNS.Sawtooth.column_legendre_count_step` in [`RNSSolutions/Sawtooth.lean`](../../RNSSolutions/Sawtooth.lean); joined to its inputs in [`RNSSolutions/Assemble.lean`](../../RNSSolutions/Assemble.lean)
 
 ## Explanation
 
 The survivors up to any point are a signed count over choices of wheels (Legendre). At a fraction of the cycle, the survivors minus their proportional share, times the fraction's denominator, are minus a signed sum of remainders, one for each choice of wheels; so an even split is exactly the vanishing of that sum. The identity behind Germain's criterion.
 
-**Key step:** survives_expand: "survives every wheel" as 1 or 0 is the product over the wheels of (1 − divides), and multiplying that product out gives the alternating sum over choices of wheels (inclusion-exclusion).
+**Key step:** legendre_count is BuchstabIdentity's weighted_legendre with every weight 1 and factor 1 (the column form with weight 1 on one column); the sawtooth identity then follows term by term from k times the floor of aM'/k being aM' minus its remainder on division by k.
 
 ## Published sources
 
@@ -197,19 +196,29 @@ Published work this node rests on or relates to; each entry says how.
 
 - [J. Germain, The distribution of totatives, Canad. Math. Bull. 48 (2005), 211-220](https://doi.org/10.4153/CMB-2005-019-9) — The identity behind Theorem 1.1, stated over choices of wheels rather than divisors and remainders rather than fractional parts
 
+## Related nodes
+
+Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
+
+- [`BrunPureSieve`](BrunPureSieve.md) — Proves legendre_count a second way (legendre_count_pointwise, a pointwise expansion of each number's sign), recorded as the second-route justification; this node's designated proof takes BuchstabIdentity's weighted identity. Two routes kept on purpose (Geoffrey Fischer's rule for results reached two ways)
+
 ## History
 
 How this node was found and built, including changes of approach that the final proof does not show.
 
 - 2026-11-05: Add Sawtooth, SurvivorSymmetry, ColumnAction, SpreadBounds (interval), TwinShare
+- 2026-12-29: Outside review: legendre_count and column_legendre_count are now the case of BuchstabIdentity.weighted_legendre with weights 1 (or 1 on one column) and factor 1, instead of a second proof of Legendre's inclusion-exclusion
+- 2026-12-29: Outside review: column_legendre_count no longer assumes 2 and 3 are among the wheels (they never divide a number in a column, so the count is the same either way); the k = 0 notes corrected
 
 ## Used by
 
 - [`SpreadBounds`](SpreadBounds.md)
 - [`LehmerExcess`](LehmerExcess.md)
 - [`GermainCriterion`](GermainCriterion.md)
+- [`Sawtooth`](Sawtooth.md)
+- [`SmallWheelSurvivors`](SmallWheelSurvivors.md)
 - [`BrocardPhases`](BrocardPhases.md)
-- [`LargestGap`](LargestGap.md)
+- [`DiscrepancyBound`](DiscrepancyBound.md)
 
 ## Files
 
