@@ -13,9 +13,11 @@ node:
   title: counting the twin multiples of a set of wheels, up to an error of the number of twin roots
   description: For distinct prime wheels with product d, the positions m from 1 to N where d divides m
     times m plus 2 number N times twin_rho divided by d, off by at most twin_rho, where twin_rho is one
-    for the wheel at 2 and two for each other wheel, multiplied together. One cycle at a time, with the
-    Chinese Remainder Theorem splitting a cycle into the wheels.
-  key_step: "count_bound_real: a condition that repeats with the cycle d holds N/d full cycles' worth of times plus at most one partial cycle; one cycle's count is the number of roots of x(x + 2) on the cycle, which multiplies over the prime wheels by the Chinese Remainder Theorem (1 at 2, 2 elsewhere)."
+    for the wheel at 2 and two for each other wheel, multiplied together. Both counts are special cases
+    of PatternUpperBound's multiples count for any set of linear forms (here m and m + c), and are
+    proved from it; they are kept as claims because BrunTwinBound and SelbergTwinRails use them with
+    the explicit root count rather than the blocked counts of a set of forms.
+  key_step: "PatternUpperBound's multiples count for the forms m and m + c: a prime wheel blocks one position when it divides c and two otherwise (shift_rho); the twin count is the shift 2, since a prime divides 2 exactly when it is 2."
   notation: |
     $d$ is a product of different primes.
 
@@ -32,13 +34,14 @@ conclusions:
     For every $N \ge 0$:
 
     $$\left|\ \#\{\,1 \le m \le N : d \mid m(m+2)\,\} - N\,\frac{\rho(d)}{d}\ \right| \le \rho(d)$$
-  imports: []
-  imports_status: none
+  imports:
+  - BrunTwinCount.v1.shift_multiples_count
+  imports_status: identified
   justifications:
   - id: lean-proof
     kind: lean-noncompliant
     solution: RNSSolutions/BrunTwinCount.lean
-    declaration: RNS.BrunTwinCount.twin_multiples_count_holds
+    declaration: RNS.BrunTwinCount.twin_multiples_count_step
     note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet.
   designated: lean-proof
 - id: shift_multiples_count
@@ -51,13 +54,14 @@ conclusions:
     For all $c, N \ge 0$:
 
     $$\left|\ \#\{\,1 \le m \le N : d \mid m(m+c)\,\} - N\,\frac{\rho_c(d)}{d}\ \right| \le \rho_c(d)$$
-  imports: []
-  imports_status: none
+  imports:
+  - PatternUpperBound.v1.pattern_multiples_count
+  imports_status: identified
   justifications:
   - id: lean-proof
     kind: lean-noncompliant
     solution: RNSSolutions/BrunTwinCount.lean
-    declaration: RNS.BrunTwinCount.shift_multiples_count_holds
+    declaration: RNS.BrunTwinCount.shift_multiples_count_step
     note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet.
   designated: lean-proof
 sources:
@@ -82,3 +86,5 @@ history:
     note: "SelbergTwinRails: prime pairs at any gap and Goldbach pairs, built clean (standard axioms); BrunTwinCount: multiples count at any shift"
   - date: "2026-12-29"
     note: "Outside review: the twin count is now the shift count at c = 2 (six twin lemmas removed); the periodic-count lemmas moved to the shared PeriodicCount module; title says the count is up to an error of the number of twin roots"
+  - date: "2026-12-29"
+    note: "Outside review, Geoffrey Fischer's rule on special implementations: the counts are the general multiples count of PatternUpperBound at the forms m and m + c, with no method of their own, so they are now proved from it (BrunTwinCount rests on PatternUpperBound); the claims stay, since BrunTwinBound and SelbergTwinRails use the explicit root counts"

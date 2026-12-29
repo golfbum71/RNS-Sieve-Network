@@ -23,7 +23,7 @@ import Mathlib.Tactic.Positivity
 * `count_bound_real`: up to `N` the count is `N` times one cycle's count over the cycle, off by at
   most one cycle's count.
 
-Used by BrunTwinCount and PatternUpperBound.
+Used by PatternUpperBound.
 -/
 
 namespace RNS.PeriodicCount

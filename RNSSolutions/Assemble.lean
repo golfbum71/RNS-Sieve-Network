@@ -468,6 +468,18 @@ theorem RNS.FortunateCeiling.fortune_of_ceiling_holds : RNS.FortunateCeiling.for
 #print axioms RNS.FortunateCeiling.fortunate_prime_below_ceiling_holds
 #print axioms RNS.FortunateCeiling.fortune_of_ceiling_holds
 
+/-- `PatternUpperBound` → `BrunTwinCount`: the multiples count for the forms m and m + c. -/
+theorem RNS.BrunTwinCount.shift_multiples_count_holds : RNS.BrunTwinCount.shift_multiples_count :=
+  RNS.BrunTwinCount.shift_multiples_count_step RNS.PatternUpperBound.pattern_multiples_count_holds
+
+#print axioms RNS.BrunTwinCount.shift_multiples_count_holds
+
+/-- `BrunTwinCount` → `BrunTwinCount`: the twin multiples count is the shift 2. -/
+theorem RNS.BrunTwinCount.twin_multiples_count_holds : RNS.BrunTwinCount.twin_multiples_count :=
+  RNS.BrunTwinCount.twin_multiples_count_step RNS.BrunTwinCount.shift_multiples_count_holds
+
+#print axioms RNS.BrunTwinCount.twin_multiples_count_holds
+
 /-- `BrunPureSieve`, `BrunTwinCount`, `BrunTruncation` → `BrunTwinBound`: Brun's twin bound with
 its error terms. -/
 theorem RNS.BrunTwinBound.twin_sifted_bound_holds : RNS.BrunTwinBound.twin_sifted_bound :=

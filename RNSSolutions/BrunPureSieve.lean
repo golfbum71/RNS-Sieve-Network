@@ -107,21 +107,15 @@ private theorem point_odd (H : Finset Nat) (t : Nat) (ht : Odd t) :
     rw [value_succ, ht.neg_one_pow, neg_one_mul, if_neg (Nat.add_one_ne_zero n)]
     exact neg_nonpos.mpr (Nat.cast_nonneg _)
 
-/-- **Step.** Keeping all sizes up to the number of wheels hitting gives exactly 1 or 0. -/
+/-- **Step.** Keeping all sizes up to the number of wheels hitting gives exactly 1 or 0: then every
+subset is kept, and the full alternating sum is Mathlib's `Finset.sum_powerset_neg_one_pow_card`. -/
 private theorem point_exact (H : Finset Nat) (t : Nat) (hk : H.card ≤ t) :
     (if H.card = 0 then (1 : ℤ) else 0) =
       ∑ D ∈ H.powerset.filter (fun D => D.card ≤ t), (-1 : ℤ) ^ D.card := by
-  rw [partial_signed]
-  generalize H.card = k at hk
-  cases k with
-  -- k = 0: the sum is 1.
-  | zero =>
-    rw [value_zero]
-    simp
-  -- k ≥ 1: the binomial (k − 1 choose t) is 0 since k − 1 < t.
-  | succ n =>
-    rw [value_succ, Nat.choose_eq_zero_of_lt (show n < t by omega), Nat.cast_zero, mul_zero,
-      if_neg (Nat.add_one_ne_zero n)]
+  rw [Finset.filter_true_of_mem fun D hD =>
+      (Finset.card_le_card (Finset.mem_powerset.mp hD)).trans hk,
+    Finset.sum_powerset_neg_one_pow_card]
+  simp only [Finset.card_eq_zero]
 
 /-! ## Any function of the position -/
 
@@ -232,7 +226,7 @@ private theorem truncated_exact (W : Finset Nat) (hW : ∀ q ∈ W, q.Prime) (N 
 /-- **A second route to `Sawtooth.legendre_count`** (Legendre's count), by expanding the sign
 of each position. Sawtooth's own proof adds the wheels one at a time
 (`BuchstabIdentity.weighted_legendre`); this one shares nothing with it. -/
-theorem legendre_count_pointwise : RNS.Sawtooth.legendre_count := by
+theorem legendre_count_holds : RNS.Sawtooth.legendre_count := by
   intro W x hW
   rw [truncated_exact W hW x W.card le_rfl]
   -- Truncating at all the wheels keeps every set of wheels.
@@ -243,7 +237,7 @@ end RNS.BrunPureSieve
 
 #print axioms RNS.BrunPureSieve.bonferroni_even_holds
 #print axioms RNS.BrunPureSieve.bonferroni_odd_holds
-#print axioms RNS.BrunPureSieve.legendre_count_pointwise
+#print axioms RNS.BrunPureSieve.legendre_count_holds
 #print axioms RNS.BrunPureSieve.bonferroni_even_fn_holds
 #print axioms RNS.BrunPureSieve.bonferroni_odd_fn_holds
 #print axioms RNS.BrunPureSieve.twin_bonferroni_upper_holds

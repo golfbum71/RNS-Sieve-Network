@@ -786,25 +786,23 @@ so they fit the RNS vocabulary directly. Statements marked "checked" held
 in a numerical test (4,761 cases: wheel sets drawn from the primes up to 19,
 up to 24 equal intervals).
 
-### 65. `BrunTwinCount` — counting the twin multiples of a set of wheels (Brun stage 2)
+### 65. `BrunTwinCount` — counting the twin multiples of a set of wheels
 Take distinct prime wheels and their product. Among the positions 1 to N,
 count those where the product divides the position times the position two
-further on. In one full cycle of the product there are one such position for
-the wheel at 2 and two for every other wheel, multiplied together. So up to
-N the count is N times that number divided by the product, off by at most
-that number. The proof goes one cycle at a time: full cycles each add the
-same amount and the leftover piece adds between nothing and one cycle's worth.
-Inside a cycle the positions are the residues of the product; the Chinese
-Remainder Theorem splits them into residues of each wheel, and for one wheel
-the residue times the residue two further on is zero only at zero and at
-minus two (the same residue for the wheel at 2).
+further on (or c further on). In one full cycle of the product there are one
+such position for each wheel dividing the shift and two for every other wheel,
+multiplied together. So up to N the count is N times that number divided by
+the product, off by at most that number. Both counts are PatternUpperBound's
+multiples count for the forms m and m + c, and are proved from it; they are
+kept as claims for the explicit root count that BrunTwinBound and
+SelbergTwinRails use.
 - Prior work: Brun (1919); standard in every sieve text.
-- Lean: `twin_multiples_count` (with `twin_rho`)
-- Rests on: Vocabulary only
+- Lean: `twin_multiples_count` (with `twin_rho`), `shift_multiples_count` (with `shift_rho`)
+- Rests on: `PatternUpperBound.pattern_multiples_count`
 - Status: Clean. Proved; `#print axioms` shows only the standard three (GitHub
   Actions build, 2026-11-06).
 
-### 66. `BrunTruncation` — stopping early for a product of shares (Brun stage 3)
+### 66. `BrunTruncation` — stopping early for a product of shares
 Give each wheel a share between zero and one. The share escaping every wheel
 is the product of one minus each share. Expand it by inclusion–exclusion and
 stop after the sets of at most some number of wheels: stopping at an even
@@ -818,7 +816,7 @@ by its factorial. Proved by adding one wheel at a time.
 - Status: Clean. Proved; `#print axioms` shows only the standard three (GitHub
   Actions build, 2026-11-06).
 
-### 67. `BrunTwinBound` — Brun's twin bound with every error term (Brun stage 4)
+### 67. `BrunTwinBound` — Brun's twin bound with every error term
 Joins stages 1 to 3. The twin survivors of a set of prime wheels up to N
 are at most N times the product of one minus each wheel's twin share, plus
 N times the truncation error from stage 3, plus the total number of twin
