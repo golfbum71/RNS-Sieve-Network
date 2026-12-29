@@ -65,8 +65,8 @@ theorem trunc_prod_insert (s : Finset ℕ) (a : ℕ) (ha : a ∉ s) (x : ℕ →
 
 /-- **Routine.** With no wheels, the truncated sum is 1. -/
 theorem trunc_prod_empty (x : ℕ → ℝ) (t : ℕ) : trunc_prod ∅ x t = 1 := by
-  rw [trunc_prod_eq_bounded_sets, Finset.powerset_empty]
-  simp
+  rw [trunc_prod_eq_bounded_sets, Finset.powerset_empty, Finset.filter_singleton,
+    if_pos (by simp), Finset.sum_singleton, Finset.prod_empty]
 
 /-- **Routine.** `esymm_k` is Mathlib's elementary symmetric sum of the shares
 (`Finset.esymm_map_val`). -/
