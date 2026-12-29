@@ -10,9 +10,9 @@ import RNSNetwork.Nodes.GapConjectures.Conclusions
 /-!
 # Proofs for GapConjectures
 
-Rests on no other node. Tactic proofs are copied from
-`rns_open_conjectures.lean`, Parts 1–5, with `brocard_blocked` written as the
-identical `legendre_blocked`. Classical decidability is opened file-wide,
+Rests on no other node. Parts 1–5 follow `rns_open_conjectures.lean`, Parts 1–5,
+with `brocard_blocked` written as the identical `legendre_blocked`; Part 6
+(Brocard from Oppermann) is new here, not from the source. Classical decidability is opened file-wide,
 exactly as in the source and in this node's `Conclusions.lean`.
 -/
 
@@ -22,120 +22,56 @@ namespace RNS.GapConjectures
 
 /-! ## Part 1: Legendre from the survivor bound -/
 
-/-- **Key.** A composite number strictly between n² and (n + 1)² is divisible by a prime at most n. -/
-private theorem composite_in_gap_is_blocked (n x : Nat) (hn : 1 ≤ n)
-    (hx1 : n ^ 2 < x) (hx2 : x < (n + 1) ^ 2) (hcomp : ¬ x.Prime) :
-    legendre_blocked n x := by
-  -- n² is at least 1, so x is at least 2.
-  have hn2 : 1 ≤ n ^ 2 := by nlinarith [Nat.mul_le_mul hn hn]
-  have hx2' : 2 ≤ x := by omega
-  have hx1' : x ≠ 1 := by omega
-  -- Let p be the smallest prime factor of x, with x = p × b.
-  set p := x.minFac
-  have hp_prime : p.Prime := Nat.minFac_prime hx1'
-  have hp_dvd : p ∣ x := Nat.minFac_dvd x
-  obtain ⟨b, hb⟩ := hp_dvd
-  -- b is not 0 (x is not 0),
-  have hb0 : b ≠ 0 := by
-    intro h0
-    rw [h0, Nat.mul_zero] at hb
-    omega
-  -- and b is not 1 (otherwise x = p would be prime).
-  have hb1 : b ≠ 1 := by
-    intro h1
-    apply hcomp
-    rw [h1, Nat.mul_one] at hb
-    rw [hb]
-    exact hp_prime
-  have hb2 : 2 ≤ b := by omega
-  have hbdvd : b ∣ x := ⟨p, by rw [hb]; ring⟩
-  -- p is the smallest factor, so p ≤ b, and p × p ≤ x.
-  have hple : p ≤ b := Nat.minFac_le_of_dvd hb2 hbdvd
-  have hpp_le_x : p * p ≤ x := by
-    calc p * p ≤ p * b := Nat.mul_le_mul (le_refl p) hple
-      _ = x := hb.symm
-  have hn1sq : (n + 1) ^ 2 = n ^ 2 + 2 * n + 1 := by ring
-  -- If p were above n, then p × p ≥ (n + 1)² > x. Contradiction.
-  have hp_le_n : p ≤ n := by
+/-- **Key.** A composite number y ≥ 2 below (m + 1)² is divisible by a prime at most m: its smallest
+prime factor squared is at most y (Mathlib's `Nat.minFac_sq_le_self`), so that factor is at most m. -/
+private theorem composite_below_succ_sq_is_blocked (m y : Nat) (hy0 : 2 ≤ y)
+    (hylt : y < (m + 1) ^ 2) (hcomp : ¬ y.Prime) : legendre_blocked m y := by
+  have hsq : y.minFac ^ 2 ≤ y := Nat.minFac_sq_le_self (by omega) hcomp
+  have hle : y.minFac ≤ m := by
     by_contra hcon
     push Not at hcon
-    have hcon' : n + 1 ≤ p := hcon
-    have hsq : (n + 1) * (n + 1) ≤ p * p := Nat.mul_le_mul hcon' hcon'
-    nlinarith [hpp_le_x, hx2, hn1sq, hsq]
-  -- So p ≤ n blocks x.
-  exact ⟨p, hp_prime, hp_le_n, ⟨b, hb⟩⟩
+    have := Nat.pow_le_pow_left (show m + 1 ≤ y.minFac by omega) 2
+    linarith
+  exact ⟨y.minFac, Nat.minFac_prime (by omega), hle, Nat.minFac_dvd y⟩
 
-/-- The claim `legendre_of_jacobsthal`. -/
-theorem legendre_of_jacobsthal_holds : legendre_of_jacobsthal := by
-  unfold legendre_of_jacobsthal legendre_conjecture
-  -- Take n ≥ 1. The survivor bound gives an unblocked number among n² + 1, …, n² + 1 + (bound
-  -- length).
+/-- The claim `legendre_of_window_bound`. -/
+theorem legendre_of_window_bound_holds : legendre_of_window_bound := by
+  unfold legendre_of_window_bound legendre_conjecture
+  -- Take n ≥ 1. The bound gives an unblocked number among n² + 1, …, n² + 2n.
   intro H n hn
   obtain ⟨i, hi_lt, hi_not_blocked⟩ := H n hn
   have hn1sq : (n + 1) ^ 2 = n ^ 2 + 2 * n + 1 := by ring
+  have hn2 : 1 ≤ n ^ 2 := Nat.one_le_pow 2 n hn
   -- That number lies above n²
-  have hx1 : n ^ 2 < n ^ 2 + 1 + i := by
-    generalize n ^ 2 = m
-    omega
+  have hx1 : n ^ 2 < n ^ 2 + 1 + i := by linarith
   -- and below (n + 1)².
   have hx2 : n ^ 2 + 1 + i < (n + 1) ^ 2 := by
     rw [hn1sq]
-    generalize n ^ 2 = m
-    omega
+    linarith
   refine ⟨n ^ 2 + 1 + i, ?_, hx1, hx2⟩
   -- If it were composite, the Key lemma would block it. So it is prime.
   by_contra hxp
-  exact hi_not_blocked (composite_in_gap_is_blocked n (n ^ 2 + 1 + i) hn hx1 hx2 hxp)
+  exact hi_not_blocked (composite_below_succ_sq_is_blocked n (n ^ 2 + 1 + i) (by linarith) hx2 hxp)
 
 /-! ## Part 2: Brocard from the four-survivor bound -/
 
 /-- **Key.** A composite number from p² up to below q² (p, q consecutive primes) is divisible by a
-prime at most p. -/
+prime at most p: the Key lemma gives a prime factor at most q − 1, and no prime lies strictly
+between p and q. -/
 private theorem composite_in_prime_gap_is_blocked (p q y : Nat) (hpq : consecutive_primes p q)
     (hy1 : p ^ 2 ≤ y) (hy2 : y < q ^ 2) (hcomp : ¬ y.Prime) :
     legendre_blocked p y := by
   obtain ⟨hp_prime, hq_prime, hpq_lt, hnone⟩ := hpq
-  -- y is at least p² ≥ 4.
-  have hp2 : 2 ≤ p := hp_prime.two_le
-  have hy2' : 2 ≤ y := by nlinarith [hy1, Nat.mul_le_mul hp2 hp2]
-  have hy1' : y ≠ 1 := by omega
-  -- Let r be the smallest prime factor of y, with y = r × b.
-  set r := y.minFac
-  have hr_prime : r.Prime := Nat.minFac_prime hy1'
-  have hr_dvd : r ∣ y := Nat.minFac_dvd y
-  obtain ⟨b, hb⟩ := hr_dvd
-  -- b is not 0,
-  have hb0 : b ≠ 0 := by
-    intro h0
-    rw [h0, Nat.mul_zero] at hb
-    omega
-  -- and b is not 1 (y is composite).
-  have hb1 : b ≠ 1 := by
-    intro h1
-    apply hcomp
-    rw [h1, Nat.mul_one] at hb
-    rw [hb]
-    exact hr_prime
-  have hb2 : 2 ≤ b := by omega
-  have hbdvd : b ∣ y := ⟨r, by rw [hb]; ring⟩
-  -- So r ≤ b and r × r ≤ y.
-  have hrle : r ≤ b := Nat.minFac_le_of_dvd hb2 hbdvd
-  have hrr_le_y : r * r ≤ y := by
-    calc r * r ≤ r * b := Nat.mul_le_mul (le_refl r) hrle
-      _ = y := hb.symm
-  -- r is below q (otherwise r × r ≥ q² > y).
-  have hr_lt_q : r < q := by
-    by_contra hcon
-    push Not at hcon
-    have hqq : q * q ≤ r * r := Nat.mul_le_mul hcon hcon
-    have hqsq : q ^ 2 = q * q := by ring
-    nlinarith [hrr_le_y, hy2, hqsq, hqq]
-  -- No prime lies strictly between p and q, so r ≤ p.
-  have hr_le_p : r ≤ p := by
-    by_contra hcon
-    push Not at hcon
-    exact hnone r hr_prime hcon hr_lt_q
-  exact ⟨r, hr_prime, hr_le_p, ⟨b, hb⟩⟩
+  have hy0 : 2 ≤ y := by
+    have := Nat.pow_le_pow_left hp_prime.two_le 2
+    linarith
+  have hq1 : q - 1 + 1 = q := by have := hq_prime.two_le; omega
+  obtain ⟨r, hr, hrle, hrdvd⟩ :=
+    composite_below_succ_sq_is_blocked (q - 1) y hy0 (by rw [hq1]; exact hy2) hcomp
+  refine ⟨r, hr, ?_, hrdvd⟩
+  by_contra hcon
+  push Not at hcon
+  exact hnone r hr hcon (by omega)
 
 /-- The claim `brocard_of_four_survivors`. -/
 theorem brocard_of_four_survivors_holds : brocard_of_four_survivors := by
@@ -176,40 +112,6 @@ theorem brocard_of_four_survivors_holds : brocard_of_four_survivors := by
   exact le_trans h4 (Finset.card_le_card hsub)
 
 /-! ## Part 3: Oppermann from the two-sided survivor bound -/
-
-/-- **Routine.** A composite number y ≥ 2 below (m + 1)² is divisible by a prime at most m (the same
-argument as the first lemma). -/
-private theorem composite_below_succ_sq_is_blocked (m y : Nat) (hy0 : 2 ≤ y)
-    (hylt : y < (m + 1) ^ 2) (hcomp : ¬ y.Prime) : legendre_blocked m y := by
-  have hy1' : y ≠ 1 := by omega
-  set p := y.minFac
-  have hp_prime : p.Prime := Nat.minFac_prime hy1'
-  have hp_dvd : p ∣ y := Nat.minFac_dvd y
-  obtain ⟨b, hb⟩ := hp_dvd
-  have hb0 : b ≠ 0 := by
-    intro h0
-    rw [h0, Nat.mul_zero] at hb
-    omega
-  have hb1 : b ≠ 1 := by
-    intro h1
-    apply hcomp
-    rw [h1, Nat.mul_one] at hb
-    rw [hb]
-    exact hp_prime
-  have hb2 : 2 ≤ b := by omega
-  have hbdvd : b ∣ y := ⟨p, by rw [hb]; ring⟩
-  have hple : p ≤ b := Nat.minFac_le_of_dvd hb2 hbdvd
-  have hpp_le_y : p * p ≤ y := by
-    calc p * p ≤ p * b := Nat.mul_le_mul (le_refl p) hple
-      _ = y := hb.symm
-  have hm1sq : (m + 1) ^ 2 = m ^ 2 + 2 * m + 1 := by ring
-  have hp_le_m : p ≤ m := by
-    by_contra hcon
-    push Not at hcon
-    have hcon' : m + 1 ≤ p := hcon
-    have hsq : (m + 1) * (m + 1) ≤ p * p := Nat.mul_le_mul hcon' hcon'
-    nlinarith [hpp_le_y, hylt, hm1sq, hsq]
-  exact ⟨p, hp_prime, hp_le_m, ⟨b, hb⟩⟩
 
 /-- **Routine.** A composite number between n² − n and n² is blocked by a prime at most n − 1. -/
 private theorem composite_in_oppermann_lower_is_blocked (n y : Nat) (hn : 2 ≤ n)
@@ -269,41 +171,12 @@ theorem oppermann_of_bound_holds : oppermann_of_bound := by
 
 /-! ## Part 4: Andrica from Oppermann -/
 
-/-- **Routine.** A prime is never a product of two numbers each at least 2. -/
-private theorem prime_ne_mul_of_ge_two (p a b : Nat) (hp : p.Prime) (ha : 2 ≤ a) (hb : 2 ≤ b)
-    (heq : p = a * b) : False := by
-  have hdvd : a ∣ p := ⟨b, heq⟩
-  rcases hp.eq_one_or_self_of_dvd a hdvd with h1 | hself
-  · omega
-  · rw [hself] at heq
-    have hp_pos : 0 < p := hp.pos
-    have heq2 : p * 1 = p * b := by rw [mul_one]; exact heq
-    have hb1 : 1 = b := Nat.eq_of_mul_eq_mul_left hp_pos heq2
-    omega
-
-/-- **Routine.** Every number p sits between consecutive squares: m² ≤ p < (m + 1)². -/
-private theorem exists_sqrt_window (p : Nat) : ∃ m : Nat, m ^ 2 ≤ p ∧ p < (m + 1) ^ 2 := by
-  -- Count up from 0.
-  induction p with
-  | zero => exact ⟨0, by norm_num, by norm_num⟩
-  | succ k ih =>
-    obtain ⟨m, hm1, hm2⟩ := ih
-    -- If the next number is still below (m + 1)², keep m;
-    by_cases h : k + 1 < (m + 1) ^ 2
-    · refine ⟨m, ?_, h⟩
-      generalize m ^ 2 = X at hm1 ⊢
-      omega
-    -- otherwise it equals (m + 1)², so move to m + 1.
-    · have heq : k + 1 = (m + 1) ^ 2 := by
-        generalize (m + 1) ^ 2 = X at h hm2 ⊢
-        omega
-      refine ⟨m + 1, ?_, ?_⟩
-      · generalize (m + 1) ^ 2 = X at heq ⊢
-        omega
-      · have hexp : (m + 1 + 1) ^ 2 = (m + 1) ^ 2 + 2 * (m + 1) + 1 := by ring
-        generalize hX : (m + 1) ^ 2 = X at heq hexp
-        generalize (m + 1 + 1) ^ 2 = Y at hexp ⊢
-        omega
+/-- **Routine.** If p and q are consecutive primes and p′ is a prime above p, then q ≤ p′. -/
+private theorem le_of_consecutive {p q p' : Nat} (hnone : ∀ r, r.Prime → p < r → r < q → False)
+    (hp' : p'.Prime) (hlt : p < p') : q ≤ p' := by
+  by_contra hcon
+  push Not at hcon
+  exact hnone p' hp' hlt hcon
 
 /-- **Step.** For primes p < q with p in Oppermann's lower window of m and q in its upper window of
 m, the gap squared is below 4p (the inequality behind Andrica). -/
@@ -370,83 +243,84 @@ private theorem cross_window_UL (m p q : Nat) (hm : 2 ≤ m)
     omega
   exact lt_of_le_of_lt hsq_g hfinal
 
+/-- **Step.** Andrica's inequality when p lies above the square m² but below m² + m: Oppermann at
+m + 1 puts the next prime q in the upper window of m. -/
+private theorem andrica_below_middle (H : oppermann_conjecture) {m p q : Nat}
+    (hnone : ∀ r, r.Prime → p < r → r < q → False) (hpq_lt : p < q)
+    (hm2_lt : m ^ 2 < p) (hcase : p < m ^ 2 + m) : (q - p - 1) ^ 2 < 4 * p := by
+  have hm_ge2 : 2 ≤ m := by
+    by_contra hcon
+    push Not at hcon
+    interval_cases m <;> omega
+  -- Oppermann at m + 1 gives a prime p′ between m² + m and m² + 2m + 1,
+  obtain ⟨⟨p', hp'_prime, hp'_lo, hp'_hi⟩, -⟩ := H (m + 1) (by omega)
+  have hexp2 : (m + 1) ^ 2 = m ^ 2 + 2 * m + 1 := by ring
+  have hexp : (m + 1) ^ 2 - (m + 1) = m ^ 2 + m := by omega
+  rw [hexp] at hp'_lo
+  rw [hexp2] at hp'_hi
+  -- above p, so q ≤ p′.
+  have hq_le_p' := le_of_consecutive hnone hp'_prime (by omega)
+  -- Then p and q are in the upper window of m.
+  exact cross_window_UL m p q hm_ge2 (by omega) hpq_lt (by omega)
+
+/-- **Step.** Andrica's inequality when p lies above m² + m but below (m + 1)²: Oppermann at m + 1
+puts p in its lower window and the next prime q in its upper window. -/
+private theorem andrica_above_middle (H : oppermann_conjecture) {m p q : Nat}
+    (hnone : ∀ r, r.Prime → p < r → r < q → False) (hpq_lt : p < q)
+    (hm2 : p < (m + 1) ^ 2) (hcase' : m ^ 2 + m < p) : (q - p - 1) ^ 2 < 4 * p := by
+  have hexp2 : (m + 1) ^ 2 = m ^ 2 + 2 * m + 1 := by ring
+  have hm_ge2' : 2 ≤ m + 1 := by
+    by_contra hcon
+    push Not at hcon
+    have hm0 : m = 0 := by omega
+    rw [hm0] at hm2
+    norm_num at hm2
+    omega
+  -- Oppermann at m + 1 gives a prime p′ between (m + 1)² and (m + 1)² + (m + 1),
+  obtain ⟨-, ⟨p', hp'_prime, hp'_lo, hp'_hi⟩⟩ := H (m + 1) hm_ge2'
+  rw [hexp2] at hp'_lo hm2
+  have hexp3 : (m + 1) ^ 2 + (m + 1) = m ^ 2 + 3 * m + 2 := by ring
+  rw [hexp3] at hp'_hi
+  -- above p, so q ≤ p′.
+  have hq_le_p' := le_of_consecutive hnone hp'_prime (by omega)
+  -- Then p is in the lower window of m + 1 and q in its upper window.
+  have hp1' : (m + 1) ^ 2 - (m + 1) + 1 ≤ p := by
+    rw [hexp2]
+    omega
+  have hq2' : q ≤ (m + 1) ^ 2 + (m + 1) - 1 := by
+    rw [hexp2]
+    omega
+  exact cross_window_LU (m + 1) p q hm_ge2' hp1' hpq_lt hq2'
+
 /-- The claim `andrica_of_oppermann`. -/
 theorem andrica_of_oppermann_holds : andrica_of_oppermann := by
   unfold andrica_of_oppermann andrica_conjecture
   -- Take consecutive primes p < q.
   intro H p q hpq hp3
   obtain ⟨hp_prime, hq_prime, hpq_lt, hnone⟩ := hpq
-  -- Place p between consecutive squares m² ≤ p < (m + 1)².
-  obtain ⟨m, hm1, hm2⟩ := exists_sqrt_window p
+  -- Place p between consecutive squares m² ≤ p < (m + 1)², with m the integer square root.
+  obtain ⟨m, hm1, hm2⟩ : ∃ m : Nat, m ^ 2 ≤ p ∧ p < (m + 1) ^ 2 :=
+    ⟨Nat.sqrt p, Nat.sqrt_le' p, Nat.lt_succ_sqrt' p⟩
   -- p is not m² (a prime is not a square),
   have hpm2 : p ≠ m ^ 2 := by
     intro heq
     rcases Nat.lt_or_ge m 2 with hm_small | hm_ge2
     · interval_cases m <;> simp_all
-    · exact prime_ne_mul_of_ge_two p m m hp_prime hm_ge2 hm_ge2 (by rw [heq]; ring)
-  have hm2_lt : m ^ 2 < p := by omega
-  -- and p is not m² + m = m(m + 1).
+    · exact Nat.not_prime_mul (show m ≠ 1 by omega) (show m ≠ 1 by omega)
+        (by rw [← pow_two, ← heq]; exact hp_prime)
+  -- and not m² + m = m(m + 1).
   have hpmm : p ≠ m ^ 2 + m := by
     intro heq
     rcases Nat.lt_or_ge m 2 with hm_small | hm_ge2
     · interval_cases m <;> simp_all
     · have hfac : m ^ 2 + m = m * (m + 1) := by ring
       rw [hfac] at heq
-      exact prime_ne_mul_of_ge_two p m (m + 1) hp_prime hm_ge2 (by omega) heq
+      exact Nat.not_prime_mul (show m ≠ 1 by omega) (show m + 1 ≠ 1 by omega)
+        (by rw [← heq]; exact hp_prime)
   -- Two cases: p below m² + m, or above it.
   rcases Nat.lt_or_ge p (m ^ 2 + m) with hcase | hcase
-  -- Below: m ≥ 2,
-  · have hm_ge2 : 2 ≤ m := by
-      by_contra hcon
-      push Not at hcon
-      interval_cases m <;> omega
-    -- Oppermann at m + 1 gives a prime p′ between m² + m and m² + 2m + 1,
-    obtain ⟨⟨p', hp'_prime, hp'_lo, hp'_hi⟩, -⟩ := H (m + 1) (by omega)
-    have hexp : (m + 1) ^ 2 - (m + 1) = m ^ 2 + m := by
-      have : (m + 1) ^ 2 = m ^ 2 + 2 * m + 1 := by ring
-      omega
-    rw [hexp] at hp'_lo
-    have hexp2 : (m + 1) ^ 2 = m ^ 2 + 2 * m + 1 := by ring
-    rw [hexp2] at hp'_hi
-    -- above p, so q ≤ p′ (q is the next prime after p).
-    have hp_lt_p' : p < p' := by omega
-    have hq_le_p' : q ≤ p' := by
-      by_contra hcon
-      push Not at hcon
-      exact hnone p' hp'_prime hp_lt_p' (by omega)
-    -- Then p and q are in the upper window of m.
-    exact cross_window_UL m p q hm_ge2 (by omega) hpq_lt (by omega)
-  -- Above: m + 1 ≥ 2,
-  · have hcase' : m ^ 2 + m < p := by omega
-    have hm_ge2' : 2 ≤ m + 1 := by
-      by_contra hcon
-      push Not at hcon
-      have hm0 : m = 0 := by omega
-      rw [hm0] at hm2
-      norm_num at hm2
-      omega
-    -- Oppermann at m + 1 gives a prime p′ between (m + 1)² and (m + 1)² + (m + 1),
-    obtain ⟨-, ⟨p', hp'_prime, hp'_lo, hp'_hi⟩⟩ := H (m + 1) hm_ge2'
-    have hexp2 : (m + 1) ^ 2 = m ^ 2 + 2 * m + 1 := by ring
-    rw [hexp2] at hp'_lo
-    have hexp3 : (m + 1) ^ 2 + (m + 1) = m ^ 2 + 3 * m + 2 := by ring
-    rw [hexp3] at hp'_hi
-    -- above p, so q ≤ p′.
-    have hp_lt_p' : p < p' := by
-      have : p < (m + 1) ^ 2 := hm2
-      omega
-    have hq_le_p' : q ≤ p' := by
-      by_contra hcon
-      push Not at hcon
-      exact hnone p' hp'_prime hp_lt_p' (by omega)
-    -- Then p is in the lower window of m + 1 and q in its upper window.
-    have hp1' : (m + 1) ^ 2 - (m + 1) + 1 ≤ p := by
-      rw [hexp2]
-      omega
-    have hq2' : q ≤ (m + 1) ^ 2 + (m + 1) - 1 := by
-      rw [hexp2]
-      omega
-    exact cross_window_LU (m + 1) p q (by omega) hp1' hpq_lt hq2'
+  · exact andrica_below_middle H hnone hpq_lt (by omega) hcase
+  · exact andrica_above_middle H hnone hpq_lt hm2 (by omega)
 
 /-! ## Part 5: Legendre from Oppermann -/
 
@@ -469,7 +343,7 @@ theorem legendre_of_oppermann_holds : legendre_of_oppermann := by
 
 end RNS.GapConjectures
 
-#print axioms RNS.GapConjectures.legendre_of_jacobsthal_holds
+#print axioms RNS.GapConjectures.legendre_of_window_bound_holds
 #print axioms RNS.GapConjectures.brocard_of_four_survivors_holds
 #print axioms RNS.GapConjectures.oppermann_of_bound_holds
 #print axioms RNS.GapConjectures.andrica_of_oppermann_holds

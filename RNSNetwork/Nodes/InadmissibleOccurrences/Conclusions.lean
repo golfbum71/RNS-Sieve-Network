@@ -19,8 +19,11 @@ of size 5. In particular the prime-gap block 2, 4, 2, 4, 2 occurs only there.
 Proof: `RNSSolutions/InadmissibleOccurrences.lean`. Metadata:
 `formalization.yaml`.
 
-Source: DeepMind formal-conjectures, `OeisA1223.conjecture` (the gap-block
-statement).
+Source: DeepMind formal-conjectures, `OeisA1223.conjecture`. That statement says
+the old guess (every block of prime gaps from the third gap on recurs
+infinitely often) is false; the block 2, 4, 2, 4, 2 here is the counterexample,
+so this node implies it mathematically (the link to its n-th-prime wording is
+not formalized).
 -/
 
 namespace RNS.InadmissibleOccurrences

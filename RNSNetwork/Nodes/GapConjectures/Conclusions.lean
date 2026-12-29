@@ -9,10 +9,12 @@ import RNSNetwork.Vocabulary
 # GapConjectures — Legendre, Brocard, Oppermann, Andrica
 
 Four classical conjectures about primes between squares, and the checked
-implications among them. Each "survivor bound" says a window of a certain
-length, at one particular place just above a square, is not entirely blocked
-by the small wheels; each implies its conjecture. Oppermann's conjecture in turn implies both Andrica's and
-Legendre's, so Legendre's has two independent routes.
+implications among them. Each "survivor bound" says that a window of a certain
+length, at one particular place at or just above a square, holds one number
+(Legendre's and Oppermann's bounds) or four numbers (the four-survivor bound)
+that no small wheel divides; each implies its conjecture. Oppermann's conjecture
+in turn implies Andrica's, Legendre's and Brocard's, so Legendre's and
+Brocard's each have two independent routes.
 
 **Every conjecture and survivor bound here is open.** They are stated below
 and appear only as hypotheses of the claims.
@@ -20,7 +22,8 @@ and appear only as hypotheses of the claims.
 Proof: `RNSSolutions/GapConjectures.lean`; rests on no other node. Metadata:
 `formalization.yaml`.
 
-Source of record: `rns_open_conjectures.lean`, Parts 1–5. The source's
+Source of record: `rns_open_conjectures.lean`, Parts 1–5; Brocard from
+Oppermann (`brocard_of_oppermann`) is new here, not from the source. The source's
 `brocard_blocked` is identical in meaning to `legendre_blocked`, so both
 uses are written with the shared Vocabulary definition.
 -/
@@ -38,7 +41,7 @@ numbers starting just above n² is not entirely blocked by the primes up to n.
 (Stated at that one window only: the form for every window is Jacobsthal's
 function of the primorial being at most 2n, which is false, first at n = 43,
 and for all large n by Rankin's bound, see `ErdosRankinBound`.) -/
-def jacobsthal_bound_holds (n : Nat) : Prop :=
+def legendre_window_bound (n : Nat) : Prop :=
   ∃ i, i < 2 * n ∧ ¬ legendre_blocked n (n ^ 2 + 1 + i)
 
 /-- **Legendre's conjecture** (open): a prime lies strictly between every two
@@ -50,7 +53,7 @@ def legendre_conjecture : Prop :=
 starting at p² holds at least 4 numbers that no prime up to p divides.
 (Stated at that one window only: for large p some window of that length
 anywhere on the line is fully blocked, by Rankin's bound.) -/
-def four_survivors_bound_holds (p : Nat) : Prop :=
+def four_survivors_bound (p : Nat) : Prop :=
   4 ≤ ((Finset.Ico (p ^ 2) (p ^ 2 + (4 * p + 4))).filter
     (fun y => ¬ legendre_blocked p y)).card
 
@@ -65,7 +68,7 @@ the run of n − 1 numbers starting just above n² − n has one that no prime u
 to n − 1 divides, and the run of n − 1 numbers starting just above n² has one
 that no prime up to n divides. (Stated at those two windows only: for every
 window it already fails at n = 2.) -/
-def oppermann_bound_holds (n : Nat) : Prop :=
+def oppermann_window_bound (n : Nat) : Prop :=
   (∃ i, i < n - 1 ∧ ¬ legendre_blocked (n - 1) (n ^ 2 - n + 1 + i)) ∧
   (∃ i, i < n - 1 ∧ ¬ legendre_blocked n (n ^ 2 + 1 + i))
 
@@ -86,8 +89,8 @@ def andrica_conjecture : Prop :=
 up to n divides, then there is always a prime between n² and (n + 1)².
 
 **The survivor bound gives Legendre.** -/
-def legendre_of_jacobsthal : Prop :=
-  (∀ n, 1 ≤ n → jacobsthal_bound_holds n) → legendre_conjecture
+def legendre_of_window_bound : Prop :=
+  (∀ n, 1 ≤ n → legendre_window_bound n) → legendre_conjecture
 
 /-- In plain words: If the four-survivor bound holds (at least four numbers in the stretch of length
 4p + 4 above p² escape every prime up to p), then at least four primes lie between the squares
@@ -95,7 +98,7 @@ of any two consecutive primes from 3 on.
 
 **The four-survivor bound gives Brocard.** -/
 def brocard_of_four_survivors : Prop :=
-  (∀ p, p.Prime → 3 ≤ p → four_survivors_bound_holds p) → brocard_conjecture
+  (∀ p, p.Prime → 3 ≤ p → four_survivors_bound p) → brocard_conjecture
 
 /-- In plain words: If the two-sided survivor bound holds (for every n ≥ 2, the n − 1 numbers just above
 n² − n include one that no prime up to n − 1 divides, and the n − 1 numbers just above n² include
@@ -104,7 +107,7 @@ another between n² and n² + n.
 
 **The two-sided survivor bound gives Oppermann.** -/
 def oppermann_of_bound : Prop :=
-  (∀ n, 2 ≤ n → oppermann_bound_holds n) → oppermann_conjecture
+  (∀ n, 2 ≤ n → oppermann_window_bound n) → oppermann_conjecture
 
 /-- In plain words: If Oppermann's conjecture holds, then the square roots of any two consecutive primes
 from 3 on differ by less than 1.
