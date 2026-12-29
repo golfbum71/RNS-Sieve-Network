@@ -150,6 +150,7 @@ How this node was found and built, including changes of approach that the final 
 
 - 2026-11-08: Plan 11 nodes from Ford Ch. 5-9 and other sieve lecture notes
 - 2026-11-08: SmoothNumbers: Rankin's bound, lower bound, recurrence (draft)
+- 2026-12-29: Outside review: the count of sets of at most u wheels now uses the shared SurvivorFacts.sum_filter_card_le_eq (same argument as BrunPureSieve)
 
 ## Used by
 

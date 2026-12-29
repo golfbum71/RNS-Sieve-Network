@@ -121,11 +121,7 @@ theorem twin_rho_eq_shift_rho_two_iff (D : Finset ℕ) :
   · intro h1
     exact Finset.prod_congr rfl fun p hp => key p fun e => h1 (e ▸ hp)
 
-/-- **Link.** For prime wheels the twin root count is the shifted root count at
-shift 2, since a set of primes leaves out 1. -/
-theorem twin_rho_eq_shift_rho_two (D : Finset ℕ) (hD : ∀ p ∈ D, p.Prime) :
-    RNS.BrunTwinCount.twin_rho D = RNS.BrunTwinCount.shift_rho 2 D :=
-  (twin_rho_eq_shift_rho_two_iff D).2 fun h => Nat.not_prime_one (hD 1 h)
+-- For prime wheels the two counts agree: `BrunSieveFacts.twin_rho_eq_shift_rho`.
 
 /-! ## Counting prime factors with repeats -/
 

@@ -41,24 +41,9 @@ Grouping the subsets by size gives the alternating binomial sum. -/
 private theorem partial_signed (H : Finset Nat) (t : Nat) :
     ∑ D ∈ H.powerset.filter (fun D => D.card ≤ t), (-1 : ℤ) ^ D.card =
       ∑ j ∈ Finset.range (t + 1), (-1 : ℤ) ^ j * (H.card.choose j : ℤ) := by
-  -- Group the subsets by their size j.
-  have hmap : ∀ D ∈ H.powerset.filter (fun D => D.card ≤ t), D.card ∈ Finset.range (t + 1) :=
-    fun D hD => Finset.mem_range.mpr (Nat.lt_succ_of_le (Finset.mem_filter.mp hD).2)
-  rw [← Finset.sum_fiberwise_of_maps_to' hmap (fun j => (-1 : ℤ) ^ j)]
-  refine Finset.sum_congr rfl fun j hj => ?_
-  -- The subsets of size j number (size of H choose j).
-  have hj' : j ≤ t := Nat.lt_succ_iff.mp (Finset.mem_range.mp hj)
-  have hfib : (H.powerset.filter (fun D => D.card ≤ t)).filter (fun D => D.card = j) =
-      H.powersetCard j := by
-    ext D
-    simp only [Finset.mem_filter, Finset.mem_powerset, Finset.mem_powersetCard]
-    constructor
-    · rintro ⟨⟨h1, _⟩, h3⟩
-      exact ⟨h1, h3⟩
-    · rintro ⟨h1, h3⟩
-      exact ⟨⟨h1, by omega⟩, h3⟩
-  rw [hfib, Finset.sum_const, Finset.card_powersetCard, nsmul_eq_mul]
-  exact mul_comm _ _
+  -- Group the subsets by their size j (shared `SurvivorFacts.sum_filter_card_le_eq`).
+  rw [RNS.SurvivorFacts.sum_filter_card_le_eq]
+  exact Finset.sum_congr rfl fun j _ => by rw [nsmul_eq_mul, mul_comm]
 
 /-- **Routine.** With no wheels hitting, the alternating sum is 1. -/
 private theorem value_zero (t : Nat) :
