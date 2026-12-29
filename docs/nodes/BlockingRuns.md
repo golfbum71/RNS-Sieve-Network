@@ -54,8 +54,8 @@ def blocked_run_is_shift : Prop :=
 
 **Proof:** `RNS.BlockingRuns.blocked_run_is_shift_step` in [`RNSSolutions/BlockingRuns.lean`](../../RNSSolutions/BlockingRuns.lean); joined to its inputs in [`RNSSolutions/Assemble.lean`](../../RNSSolutions/Assemble.lean)
 
-<a id="longest_blocked_run_eq_max_gap_sub_one"></a>
-### `longest_blocked_run_eq_max_gap_sub_one`
+<a id="exists_blocked_run_iff_exists_survivor_gap_ge"></a>
+### `exists_blocked_run_iff_exists_survivor_gap_ge`
 
 Some choice of blocked positions covers a stretch of a given length exactly when some gap between consecutive survivors is at least one longer than that stretch.
 
@@ -83,7 +83,7 @@ the wheels below `limit` and a length `L`: some setting of the wheels blocks
 a run of `L` consecutive numbers exactly when there are two consecutive
 survivors `a < c` (no survivor strictly between) with `c - a` at least
 `L + 1`. -/
-def longest_blocked_run_eq_max_gap_sub_one : Prop :=
+def exists_blocked_run_iff_exists_survivor_gap_ge : Prop :=
   ∀ (limit L : Nat),
     (∃ (b : ∀ q : active_primes limit, ZMod (q : Nat)) (s : Nat),
         ∀ i < L, ∃ q : active_primes limit, ((s + i : Nat) : ZMod (q : Nat)) = b q) ↔
@@ -97,7 +97,7 @@ def longest_blocked_run_eq_max_gap_sub_one : Prop :=
 
 **Rests on:** [`BlockingRuns.blocked_run_is_shift`](BlockingRuns.md#blocked_run_is_shift)
 
-**Proof:** `RNS.BlockingRuns.longest_blocked_run_eq_max_gap_sub_one_step` in [`RNSSolutions/BlockingRuns.lean`](../../RNSSolutions/BlockingRuns.lean); joined to its inputs in [`RNSSolutions/Assemble.lean`](../../RNSSolutions/Assemble.lean)
+**Proof:** `RNS.BlockingRuns.exists_blocked_run_iff_exists_survivor_gap_ge_step` in [`RNSSolutions/BlockingRuns.lean`](../../RNSSolutions/BlockingRuns.lean); joined to its inputs in [`RNSSolutions/Assemble.lean`](../../RNSSolutions/Assemble.lean)
 
 ## Explanation
 
@@ -123,6 +123,7 @@ How this node was found and built, including changes of approach that the final 
 
 - 2026-11-05: Add BlockingRuns: settings are shifts; longest blocked run = largest survivor gap - 1
 - 2026-11-05: BlockingRuns: have instead of haveI (linter)
+- 2026-12-29: Outside review: longest_blocked_run_eq_max_gap_sub_one renamed exists_blocked_run_iff_exists_survivor_gap_ge (the claim is an if-and-only-if for each length, not an equality of a longest run and a largest gap); same statement
 
 ## Used by
 

@@ -36,7 +36,7 @@ conclusions:
     $$k\,\Phi_{W+p}\!\left(\left\lfloor \frac{a M p}{k} \right\rfloor\right) = a\,\Phi_{W+p}(Mp)$$
   imports:
   - UniformSubdivision.v1.frozen_wheels_repeat
-  - UniformSubdivision.v1.one_wheel_removed
+  - BuchstabIdentity.v1.legendre_phi_recurrence
   imports_status: identified
   justifications:
   - id: lean-proof
@@ -81,3 +81,5 @@ sources:
 history:
   - date: "2026-11-04"
     note: "Prove Lehmer's even split, whole and per column (not yet built)"
+  - date: "2026-12-29"
+    note: "Meissel's identity now taken from BuchstabIdentity.legendre_phi_recurrence (UniformSubdivision.one_wheel_removed said the same and was dropped)"

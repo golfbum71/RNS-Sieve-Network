@@ -22,15 +22,20 @@ import RNSSolutions.LinearForms
 import RNSSolutions.GapConjectures
 import RNSSolutions.SophieGermainWheel
 import RNSSolutions.GapTracks
+import RNSSolutions.UniformSubdivision
+import RNSSolutions.BuchstabIdentity
 import RNSSolutions.LehmerSplit
 import RNSSolutions.Sawtooth
 import RNSSolutions.SurvivorSymmetry
 import RNSSolutions.SpreadBounds
 import RNSSolutions.TwinShare
+import RNSSolutions.LehmerExcess
 import RNSSolutions.ShareBounds
+import RNSSolutions.BlockingRuns
 import RNSSolutions.SophieGermainPowers
 import RNSSolutions.SophieGermainTheorem
 import RNSSolutions.GermainAuxiliary
+import RNSSolutions.BonseCeiling
 import RNSSolutions.Schatunowsky
 import RNSSolutions.GermainCriterion
 import RNSSolutions.HurwitzZetaZero
@@ -227,10 +232,17 @@ theorem RNS.GapTracks.prime_gap_forbidden_two_from_six_plus_one_holds : RNS.GapT
 #print axioms RNS.GapTracks.prime_gap_forbidden_four_from_six_minus_one_holds
 #print axioms RNS.GapTracks.prime_gap_forbidden_two_from_six_plus_one_holds
 
-/-- `UniformSubdivision` → `LehmerSplit` (whole count). -/
+/-- `BuchstabIdentity` → `UniformSubdivision`: Meissel's identity gives the uniform subdivision. -/
+theorem RNS.UniformSubdivision.uniform_subdivision_holds :
+    RNS.UniformSubdivision.uniform_subdivision :=
+  RNS.UniformSubdivision.uniform_subdivision_step RNS.BuchstabIdentity.legendre_phi_recurrence_holds
+
+#print axioms RNS.UniformSubdivision.uniform_subdivision_holds
+
+/-- `UniformSubdivision`, `BuchstabIdentity` → `LehmerSplit` (whole count). -/
 theorem RNS.LehmerSplit.lehmer_even_split_holds : RNS.LehmerSplit.lehmer_even_split :=
   RNS.LehmerSplit.lehmer_even_split_step RNS.UniformSubdivision.frozen_wheels_repeat_holds
-    RNS.UniformSubdivision.one_wheel_removed_holds
+    RNS.BuchstabIdentity.legendre_phi_recurrence_holds
 
 /-- `UniformSubdivision` → `LehmerSplit` (each column). -/
 theorem RNS.LehmerSplit.lehmer_even_split_column_holds :
@@ -262,6 +274,12 @@ theorem RNS.SpreadBounds.column_imbalance_bound_holds :
 
 #print axioms RNS.SpreadBounds.column_imbalance_bound_holds
 
+/-- `Sawtooth` → `LehmerExcess`. -/
+theorem RNS.LehmerExcess.lehmer_excess_closed_form_holds :
+    RNS.LehmerExcess.lehmer_excess_closed_form :=
+  RNS.LehmerExcess.lehmer_excess_closed_form_step RNS.Sawtooth.sawtooth_identity_holds
+
+#print axioms RNS.LehmerExcess.lehmer_excess_closed_form_holds
 
 /-- `SurvivorCount` → `ShareBounds` (plain share). -/
 theorem RNS.ShareBounds.survivor_share_le_inv_log_holds : RNS.ShareBounds.survivor_share_le_inv_log :=
@@ -276,6 +294,18 @@ theorem RNS.ShareBounds.twin_share_le_two_inv_log_sq_holds :
 #print axioms RNS.ShareBounds.survivor_share_le_inv_log_holds
 #print axioms RNS.ShareBounds.twin_share_le_two_inv_log_sq_holds
 
+/-- `CRT` → `BlockingRuns` (settings are shifts). -/
+theorem RNS.BlockingRuns.blocked_run_is_shift_holds : RNS.BlockingRuns.blocked_run_is_shift :=
+  RNS.BlockingRuns.blocked_run_is_shift_step RNS.CRT.crt_map_bijective_holds
+
+/-- `BlockingRuns`: the longest blocked run, from settings being shifts. -/
+theorem RNS.BlockingRuns.exists_blocked_run_iff_exists_survivor_gap_ge_holds :
+    RNS.BlockingRuns.exists_blocked_run_iff_exists_survivor_gap_ge :=
+  RNS.BlockingRuns.exists_blocked_run_iff_exists_survivor_gap_ge_step
+    RNS.BlockingRuns.blocked_run_is_shift_holds
+
+#print axioms RNS.BlockingRuns.blocked_run_is_shift_holds
+#print axioms RNS.BlockingRuns.exists_blocked_run_iff_exists_survivor_gap_ge_holds
 
 /-- `SophieGermainPowers` → `SophieGermainTheorem`. -/
 theorem RNS.SophieGermainTheorem.sophie_germain_theorem_holds :
@@ -880,11 +910,11 @@ theorem RNS.GoldbachStacks.distance_rule_holds : RNS.GoldbachStacks.distance_rul
 #print axioms RNS.GoldbachStacks.rail_rule_holds
 #print axioms RNS.GoldbachStacks.distance_rule_holds
 
-/-- `UniformSubdivision` → `LargestGap`: adding one wheel at most doubles the
+/-- `UniformSubdivision`, `BuchstabIdentity` → `LargestGap`: adding one wheel at most doubles the
 largest gap, minus one over the new prime. -/
 theorem RNS.LargestGap.largest_gap_add_wheel_holds : RNS.LargestGap.largest_gap_add_wheel :=
   RNS.LargestGap.largest_gap_add_wheel_step RNS.UniformSubdivision.frozen_wheels_repeat_holds
-    RNS.UniformSubdivision.one_wheel_removed_holds
+    RNS.BuchstabIdentity.legendre_phi_recurrence_holds
 
 #print axioms RNS.LargestGap.largest_gap_add_wheel_holds
 

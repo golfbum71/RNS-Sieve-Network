@@ -52,7 +52,7 @@ def lehmer_even_split : Prop :=
 
 - `survivors_upto` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The numbers from 1 to `N` that survive every wheel in `W`: none of the wheel sizes divides them.
 
-**Rests on:** [`UniformSubdivision.frozen_wheels_repeat`](UniformSubdivision.md#frozen_wheels_repeat), [`UniformSubdivision.one_wheel_removed`](UniformSubdivision.md#one_wheel_removed)
+**Rests on:** [`UniformSubdivision.frozen_wheels_repeat`](UniformSubdivision.md#frozen_wheels_repeat), [`BuchstabIdentity.legendre_phi_recurrence`](BuchstabIdentity.md#legendre_phi_recurrence)
 
 **Proof:** `RNS.LehmerSplit.lehmer_even_split_step` in [`RNSSolutions/LehmerSplit.lean`](../../RNSSolutions/LehmerSplit.lean); joined to its inputs in [`RNSSolutions/Assemble.lean`](../../RNSSolutions/Assemble.lean)
 
@@ -112,6 +112,7 @@ Published work this node rests on or relates to; each entry says how.
 How this node was found and built, including changes of approach that the final proof does not show.
 
 - 2026-11-04: Prove Lehmer's even split, whole and per column (not yet built)
+- 2026-12-29: Meissel's identity now taken from BuchstabIdentity.legendre_phi_recurrence (UniformSubdivision.one_wheel_removed said the same and was dropped)
 
 ## Files
 

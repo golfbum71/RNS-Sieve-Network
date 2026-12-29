@@ -57,44 +57,6 @@ def frozen_wheels_repeat : Prop :=
 
 **Proof:** `RNS.UniformSubdivision.frozen_wheels_repeat_holds` in [`RNSSolutions/UniformSubdivision.lean`](../../RNSSolutions/UniformSubdivision.lean)
 
-<a id="one_wheel_removed"></a>
-### `one_wheel_removed`
-
-Adding a new prime wheel removes exactly its multiples among the old survivors, and those match one-for-one the old survivors up to the bound divided by the new prime (Meissel's identity).
-
-Adding a new prime wheel removes exactly its multiples, which match one-for-one the old survivors up to the bound divided by the new prime (Meissel's identity).
-
-**In mathematical notation:**
-
-For every $`N \ge 0`$:
-
-
-```math
-\Phi_{W+p}(N) = \Phi_W(N) - \Phi_W\!\left(\left\lfloor \tfrac{N}{p} \right\rfloor\right)
-```
-
-```lean
-/-- In plain words: Adding a new prime wheel removes exactly its multiples among the old survivors,
-and those match one-for-one the old survivors up to the bound divided by the new prime
-(Meissel's identity).
-
-**One wheel removed.** Adding a new prime wheel to a set of prime wheels
-removes exactly its multiples, and those correspond one-for-one with the old
-survivors up to the bound divided by the new prime (Meissel's identity). -/
-def one_wheel_removed : Prop :=
-  ∀ (W : Finset Nat) (p N : Nat), p.Prime → (∀ q ∈ W, q.Prime) → p ∉ W →
-    (survivors_upto (insert p W) N).card
-      = (survivors_upto W N).card - (survivors_upto W (N / p)).card
-```
-
-**Terms used:**
-
-- `survivors_upto` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The numbers from 1 to `N` that survive every wheel in `W`: none of the wheel sizes divides them.
-
-**Rests on:** no other node (Mathlib and the Vocabulary only)
-
-**Proof:** `RNS.UniformSubdivision.one_wheel_removed_holds` in [`RNSSolutions/UniformSubdivision.lean`](../../RNSSolutions/UniformSubdivision.lean)
-
 <a id="uniform_subdivision"></a>
 ### `uniform_subdivision`
 
@@ -129,9 +91,9 @@ def uniform_subdivision : Prop :=
 
 - `survivors_upto` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The numbers from 1 to `N` that survive every wheel in `W`: none of the wheel sizes divides them.
 
-**Rests on:** no other node (Mathlib and the Vocabulary only)
+**Rests on:** [`BuchstabIdentity.legendre_phi_recurrence`](BuchstabIdentity.md#legendre_phi_recurrence)
 
-**Proof:** `RNS.UniformSubdivision.uniform_subdivision_holds` in [`RNSSolutions/UniformSubdivision.lean`](../../RNSSolutions/UniformSubdivision.lean)
+**Proof:** `RNS.UniformSubdivision.uniform_subdivision_step` in [`RNSSolutions/UniformSubdivision.lean`](../../RNSSolutions/UniformSubdivision.lean); joined to its inputs in [`RNSSolutions/Assemble.lean`](../../RNSSolutions/Assemble.lean)
 
 <a id="uniform_subdivision_plus_side"></a>
 ### `uniform_subdivision_plus_side`
@@ -314,6 +276,7 @@ How this node was found and built, including changes of approach that the final 
 - 2026-11-04: Add UniformSubdivision node (claims only, not yet built)
 - 2026-11-04: Record frozen_wheels_repeat as proved on the UniformSubdivision page
 - 2026-11-04: Mark UniformSubdivision as built: all five claims proved
+- 2026-12-29: Outside review: one_wheel_removed was the same statement as BuchstabIdentity.legendre_phi_recurrence (covered by another means), so it was dropped; uniform_subdivision, LehmerSplit and LargestGap now take Buchstab's claim. Meissel's identity with a test is proved once in RNSSolutions/Shared/SurvivorFacts.lean and gives both Buchstab's claim and the column form
 
 ## Used by
 

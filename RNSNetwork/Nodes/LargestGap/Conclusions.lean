@@ -22,7 +22,7 @@ prime wheel `p` at most doubles the bound, minus one over the new prime. If the
 old wheels' gap never exceeds `D`, the new wheels' gap never exceeds
 `2 * D - 1 / p`.
 
-The proof uses Meissel's identity (`UniformSubdivision.one_wheel_removed`): the
+The proof uses Meissel's identity (`BuchstabIdentity.legendre_phi_recurrence`): the
 new gap at a point is the old gap there minus the old gap at the point divided
 by `p`. Going the other way from the point (to the first survivor above the
 point divided by `p`, or the last one below it) gives two bounds, and one of
