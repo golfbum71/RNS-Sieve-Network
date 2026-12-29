@@ -148,7 +148,8 @@ private theorem choice_sum_eq (I S : Finset ℕ) (val : ℕ → ℕ) (c : (i : �
       if (∀ x ∈ I.attach, ∀ q ∈ c x.1 x.2, q ∣ val n) then
         ∏ x ∈ I.attach, (-1 : ℝ) ^ (c x.1 x.2).card else 0 :=
     fun n _ => by
-      rw [Finset.prod_ite_zero]
+      -- the two sides differ only in how the condition is decided
+      rw [Finset.prod_ite_zero]; exact if_congr Iff.rfl rfl rfl
   unfold choice_count
   rw [Finset.sum_congr rfl h1, ← Finset.sum_filter, Finset.sum_const, nsmul_eq_mul, mul_comm]
 
