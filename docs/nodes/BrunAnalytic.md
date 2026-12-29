@@ -105,6 +105,7 @@ How this node was found and built, including changes of approach that the final 
 - 2026-11-06: BrunAnalytic: explicit argument, smaller arithmetic steps
 - 2026-11-06: MertensSecond and BrunAnalytic built clean (Brun stage 5); docs and graph
 - 2026-12-29: Outside review: the truncation step and the adding up now come from the shared BrunSieveFacts lemmas (also used by BrunSharp)
+- 2026-12-29: Outside review: the product and small-position parts now come from shared BrunSieveFacts lemmas, also used by BrunSharp
 
 ## Used by
 

@@ -77,6 +77,7 @@ How this node was found and built, including changes of approach that the final 
 - 2026-12-26: BrunSharp built clean on the first GitHub build (standard axioms); constant 515.
 - 2026-12-29: Pre-review pass: the wrapper cube_div_six_le_exp removed; Mathlib's Real.pow_div_factorial_le_exp used at its one use
 - 2026-12-29: Outside review: the main proof split into parts (product, twin roots, small positions), the truncation step and the adding up shared with BrunAnalytic through BrunSieveFacts; the heartbeat override removed; sharp_core renamed twin_prime_count_le_515_mul_sq_div_sq
+- 2026-12-29: Outside review: the product and small-position parts now come from shared BrunSieveFacts lemmas (twin_product_le_two_mul_inv_sq, wheel_le_mul_one_div), also used by BrunAnalytic
 
 ## Files
 
