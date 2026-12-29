@@ -10,8 +10,8 @@ node:
   status: active
   title: "both columns hold infinitely many primes"
   description: >-
-    Each of the two columns 6n-1 and 6n+1 holds infinitely many primes, and
-    past any position there is a later prime in each column. This is
+    Each of the two columns 6n-1 and 6n+1 holds infinitely many primes (so
+    past any position there is a later prime in each column). This is
     Dirichlet's theorem on primes in arithmetic progressions, which Mathlib
     proves, applied to the two columns.
   key_step: "Mathlib's Dirichlet theorem gives infinitely many primes with remainder 5 (and with remainder 1) on division by 6; each such prime is the column entry at position p/6."
@@ -53,40 +53,6 @@ conclusions:
           Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator
           receipt exists yet.
     designated: lean-proof
-  - id: col_minus_primes_unbounded
-    declaration: RNS.DirichletColumns.col_minus_primes_unbounded
-    summary: "Past any position, a later 6n-1 entry is prime."
-    plain: "However far along the 6n−1 column you go, there is a prime further along."
-    math: |
-      $$\text{for every } N \text{ there is } n > N \text{ with } 6n+5 \text{ prime}$$
-    imports: []
-    imports_status: none
-    justifications:
-      - id: lean-proof
-        kind: lean-noncompliant
-        solution: RNSSolutions/DirichletColumns.lean
-        declaration: RNS.DirichletColumns.col_minus_primes_unbounded_holds
-        note: >-
-          Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator
-          receipt exists yet.
-    designated: lean-proof
-  - id: col_plus_primes_unbounded
-    declaration: RNS.DirichletColumns.col_plus_primes_unbounded
-    summary: "Past any position, a later 6n+1 entry is prime."
-    plain: "However far along the 6n+1 column you go, there is a prime further along."
-    math: |
-      $$\text{for every } N \text{ there is } n > N \text{ with } 6n+1 \text{ prime}$$
-    imports: []
-    imports_status: none
-    justifications:
-      - id: lean-proof
-        kind: lean-noncompliant
-        solution: RNSSolutions/DirichletColumns.lean
-        declaration: RNS.DirichletColumns.col_plus_primes_unbounded_holds
-        note: >-
-          Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator
-          receipt exists yet.
-    designated: lean-proof
 
 sources:
   - title: "rns_sieve_6.lean, Part I"
@@ -115,3 +81,5 @@ related:
 history:
   - date: "2026-11-04"
     note: "First batch of 20 nodes split out of rns_sieve_6.lean, Part I; claims, proofs and Assemble lines written together (commit: All 20 nodes, Assemble, regenerated graph)"
+  - date: "2026-12-29"
+    note: "Outside review: col_minus_primes_unbounded and col_plus_primes_unbounded say the same as the two infinitude claims (an infinite set of positions goes past any position, Mathlib's Set.infinite_iff_exists_gt), so they were downgraded to corollaries in the proof file"
