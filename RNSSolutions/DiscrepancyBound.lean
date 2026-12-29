@@ -365,6 +365,7 @@ private theorem share_insert (hF : RNS.UniformSubdivision.frozen_wheels_repeat) 
       = count_upto W (p * W.prod id) - count_upto W (W.prod id) := by
     have := hM (p * W.prod id)
     rw [Nat.mul_div_cancel_left _ hp.pos] at this
+    rw [count_upto_def]
     exact this
   -- the old wheels repeat `p` times over the new cycle
   have h2 : count_upto W (p * W.prod id) = p * count_upto W (W.prod id) := by

@@ -76,7 +76,7 @@ conclusions:
     is zero.
   plain: "The survivors split perfectly evenly at a given fraction of the cycle exactly when that alternating sum of remainders is zero."
   math: |
-    For $k \ge 0$ and $a \ge 0$ (at $k = 0$, where Lean's remainder on division by 0 is the number itself, both sides are $-a\,\Phi_W(M)$ by Legendre's count):
+    For $k \ge 0$ and $a \ge 0$ (at $k = 0$, where Lean's remainder on division by 0 is the number itself, the sum of remainders is $a\,\Phi_W(M)$ by Legendre's count, so the statement reads $0 = a\,\Phi_W(M) \iff a\,\Phi_W(M) = 0$):
 
     $$\begin{aligned} & k\,\Phi_W\!\left(\left\lfloor \frac{aM}{k} \right\rfloor\right) = a\,\Phi_W(M) \\ &\quad \iff R_{W,k}(a) = 0 \end{aligned}$$
   imports:
@@ -99,9 +99,9 @@ conclusions:
     product's multiple in that column.
   plain: "The survivors in one column up to any bound are an alternating sum over choices of the wheels other than 2 and 3, counting only the multiples that land in that column."
   math: |
-    For $r = 1$ or $5$ and every $x \ge 0$ (with $M$ the product of the wheels other than 2 and 3):
+    For $r = 1$ or $5$ and every $x \ge 0$, with $M'$ the product of the wheels other than 2 and 3:
 
-    $$\begin{aligned} \Phi^{r}_W(x) = \sum_{d \mid M/6} \mu(d) \cdot \#\{\,& 1 \le m \le \lfloor x/d \rfloor : \\ & dm \equiv r \!\!\pmod 6\,\} \end{aligned}$$
+    $$\begin{aligned} \Phi^{r}_W(x) = \sum_{d \mid M'} \mu(d) \cdot \#\{\,& 1 \le m \le \lfloor x/d \rfloor : \\ & dm \equiv r \!\!\pmod 6\,\} \end{aligned}$$
   imports:
   - BuchstabIdentity.v1.weighted_legendre
   imports_status: identified
@@ -115,6 +115,9 @@ conclusions:
       taken as a named hypothesis. Recorded as noncompliant only because no Comparator receipt
       exists yet.
   designated: lean-proof
+related:
+- node: BrunPureSieve
+  note: "Its legendre_exact is the same statement as legendre_count here, reached by a different route (a pointwise expansion of each number's sign, where this node takes BuchstabIdentity's weighted identity). Kept as a second route on purpose (Geoffrey Fischer's rule for results reached two ways)"
 sources:
 - title: J. Germain, The distribution of totatives, Canad. Math. Bull. 48 (2005), 211-220
   url: https://doi.org/10.4153/CMB-2005-019-9

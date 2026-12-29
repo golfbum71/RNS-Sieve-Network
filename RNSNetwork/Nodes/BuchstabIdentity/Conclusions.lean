@@ -25,7 +25,7 @@ counted as survivors up to the bound divided by that wheel.
 
 The same bookkeeping for shares (the share escaping every new wheel is one
 minus, over each new wheel, its share times the share escaping the smaller new
-wheels) is Mathlib's `Finset.prod_one_sub_ordered`, used directly.
+wheels) is Mathlib's `Finset.prod_one_sub_ordered` and is not restated here.
 
 Proof: `RNSSolutions/BuchstabIdentity.lean`. Rests on no other node.
 Metadata: `formalization.yaml`.

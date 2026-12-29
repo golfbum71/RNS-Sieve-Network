@@ -144,7 +144,7 @@ sources:
   relationship: the origin of the truncated inclusion-exclusion method
 related:
 - node: Sawtooth
-  note: "legendre_exact here is the same statement as Sawtooth.legendre_count, proved again independently (the overlap is recorded, not yet replaced by an arrow)"
+  note: "legendre_exact here is the same statement as Sawtooth.legendre_count, reached by a different route: here a pointwise expansion of the sign of each number, there BuchstabIdentity's weighted identity by adding wheels one at a time. Kept as a second route on purpose (Geoffrey Fischer's rule for results reached two ways)"
 - node: SurvivorCount
   note: "the exact count that the truncations bracket"
 - node: TuranCycle
