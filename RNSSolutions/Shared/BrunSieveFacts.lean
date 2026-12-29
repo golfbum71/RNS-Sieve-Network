@@ -71,16 +71,23 @@ theorem twin_rho_cast (D : Finset ℕ) :
   intro p _
   split_ifs <;> simp
 
+/-- **Routine.** For prime wheels the twin root count is the root count at shift 2: a prime
+divides 2 exactly when it is 2. -/
+theorem twin_rho_eq_shift_rho (D : Finset ℕ) (hD : ∀ p ∈ D, p.Prime) :
+    twin_rho D = shift_rho 2 D :=
+  Finset.prod_congr rfl fun p hp => by
+    simp only [Nat.prime_dvd_prime_iff_eq (hD p hp) Nat.prime_two]
+
 /-! ### Sums over the sets of at most `t` wheels -/
 
 /-- **Routine.** A sum over the sets of size at most t, written with an if. -/
-theorem bounded_sets_ite (W : Finset ℕ) (y : ℕ → ℝ) (t : ℕ) :
+theorem bounded_sets_ite {ι : Type*} (W : Finset ι) (y : ι → ℝ) (t : ℕ) :
     ∑ D ∈ W.powerset.filter (fun D => D.card ≤ t), ∏ p ∈ D, y p
       = ∑ D ∈ W.powerset, if D.card ≤ t then ∏ p ∈ D, y p else 0 := by
   rw [Finset.sum_filter]
 
 /-- **Routine.** Over sets of size 0 only the empty set counts, and its product is 1. -/
-theorem bounded_sets_zero (W : Finset ℕ) (y : ℕ → ℝ) :
+theorem bounded_sets_zero {ι : Type*} (W : Finset ι) (y : ι → ℝ) :
     ∑ D ∈ W.powerset.filter (fun D => D.card ≤ 0), ∏ p ∈ D, y p = 1 := by
   have h : W.powerset.filter (fun D => D.card ≤ 0) = {∅} := by
     ext D
@@ -94,7 +101,8 @@ theorem bounded_sets_zero (W : Finset ℕ) (y : ℕ → ℝ) :
 
 /-- **Routine.** Adding one wheel a: sets of size at most t + 1 either avoid a, or contain a
 together with a set of size at most t. -/
-theorem bounded_sets_insert (s : Finset ℕ) (a : ℕ) (ha : a ∉ s) (y : ℕ → ℝ) (t : ℕ) :
+theorem bounded_sets_insert {ι : Type*} [DecidableEq ι] (s : Finset ι) (a : ι) (ha : a ∉ s)
+    (y : ι → ℝ) (t : ℕ) :
     ∑ D ∈ (insert a s).powerset.filter (fun D => D.card ≤ t + 1), ∏ p ∈ D, y p
       = ∑ D ∈ s.powerset.filter (fun D => D.card ≤ t + 1), ∏ p ∈ D, y p
         + y a * ∑ D ∈ s.powerset.filter (fun D => D.card ≤ t), ∏ p ∈ D, y p := by

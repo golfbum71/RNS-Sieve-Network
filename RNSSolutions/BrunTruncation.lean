@@ -45,50 +45,52 @@ open Finset
 
 /-- **Routine.** The truncated sum is the shared sum over sets of at most `t` wheels, with each
 share negated: `(−1)^|D| ∏ x = ∏ (−x)`. -/
-theorem trunc_prod_eq_bounded_sets (W : Finset ℕ) (x : ℕ → ℝ) (t : ℕ) :
+theorem trunc_prod_eq_bounded_sets {ι : Type*} (W : Finset ι) (x : ι → ℝ) (t : ℕ) :
     trunc_prod W x t = ∑ D ∈ W.powerset.filter (fun D => D.card ≤ t), ∏ p ∈ D, -x p := by
   unfold trunc_prod
   exact Finset.sum_congr rfl fun D _ => (Finset.prod_neg x).symm
 
 /-- **Routine.** Truncating at 0 wheels leaves just the empty set's term, 1. -/
-theorem trunc_prod_zero (W : Finset ℕ) (x : ℕ → ℝ) : trunc_prod W x 0 = 1 := by
+theorem trunc_prod_zero {ι : Type*} (W : Finset ι) (x : ι → ℝ) : trunc_prod W x 0 = 1 := by
   rw [trunc_prod_eq_bounded_sets, RNS.BrunSieveFacts.bounded_sets_zero]
 
 /-- **Key.** Adding one wheel a: the new truncated sum at t + 1 is the old one at t + 1 minus (share
 of a) × the old one at t (the shared `BrunSieveFacts.bounded_sets_insert` with the shares
 negated). -/
-theorem trunc_prod_insert (s : Finset ℕ) (a : ℕ) (ha : a ∉ s) (x : ℕ → ℝ) (t : ℕ) :
+theorem trunc_prod_insert {ι : Type*} [DecidableEq ι] (s : Finset ι) (a : ι) (ha : a ∉ s)
+    (x : ι → ℝ) (t : ℕ) :
     trunc_prod (insert a s) x (t + 1) = trunc_prod s x (t + 1) - x a * trunc_prod s x t := by
   rw [trunc_prod_eq_bounded_sets, trunc_prod_eq_bounded_sets, trunc_prod_eq_bounded_sets,
     RNS.BrunSieveFacts.bounded_sets_insert s a ha (fun p => -x p) t]
   ring
 
 /-- **Routine.** With no wheels, the truncated sum is 1. -/
-theorem trunc_prod_empty (x : ℕ → ℝ) (t : ℕ) : trunc_prod ∅ x t = 1 := by
+theorem trunc_prod_empty {ι : Type*} (x : ι → ℝ) (t : ℕ) : trunc_prod ∅ x t = 1 := by
   rw [trunc_prod_eq_bounded_sets, Finset.powerset_empty, Finset.filter_singleton,
     if_pos (by simp), Finset.sum_singleton, Finset.prod_empty]
 
 /-- **Routine.** `esymm_k` is Mathlib's elementary symmetric sum of the shares
 (`Finset.esymm_map_val`). -/
-theorem esymm_k_eq_esymm (W : Finset ℕ) (x : ℕ → ℝ) (k : ℕ) :
+theorem esymm_k_eq_esymm {ι : Type*} (W : Finset ι) (x : ι → ℝ) (k : ℕ) :
     esymm_k W x k = (W.val.map x).esymm k := by
   unfold esymm_k
   rw [Finset.esymm_map_val, Finset.powersetCard_eq_filter]
 
 /-- **Routine.** The 0-th elementary symmetric sum is 1 (Mathlib's `Multiset.esymm_zero`). -/
-theorem esymm_k_zero (W : Finset ℕ) (x : ℕ → ℝ) : esymm_k W x 0 = 1 := by
+theorem esymm_k_zero {ι : Type*} (W : Finset ι) (x : ι → ℝ) : esymm_k W x 0 = 1 := by
   rw [esymm_k_eq_esymm, Multiset.esymm_zero]
 
 /-- **Key.** Adding one wheel a: the (k + 1)-th symmetric sum gains (share of a) × the k-th
 (Mathlib's `Multiset.esymm_cons`). -/
-theorem esymm_k_insert (s : Finset ℕ) (a : ℕ) (ha : a ∉ s) (x : ℕ → ℝ) (k : ℕ) :
+theorem esymm_k_insert {ι : Type*} [DecidableEq ι] (s : Finset ι) (a : ι) (ha : a ∉ s)
+    (x : ι → ℝ) (k : ℕ) :
     esymm_k (insert a s) x (k + 1) = esymm_k s x (k + 1) + x a * esymm_k s x k := by
   rw [esymm_k_eq_esymm, esymm_k_eq_esymm, esymm_k_eq_esymm, Finset.insert_val_of_notMem ha,
     Multiset.map_cons, Multiset.esymm_cons]
 
 /-- **Routine.** With no wheels, the symmetric sums past 0 are 0 (Mathlib's
 `Multiset.esymm_of_card_lt`). -/
-theorem esymm_k_empty_succ (x : ℕ → ℝ) (k : ℕ) : esymm_k ∅ x (k + 1) = 0 := by
+theorem esymm_k_empty_succ {ι : Type*} (x : ι → ℝ) (k : ℕ) : esymm_k ∅ x (k + 1) = 0 := by
   rw [esymm_k_eq_esymm]
   exact Multiset.esymm_of_card_lt (by simp)
 
@@ -96,7 +98,8 @@ theorem esymm_k_empty_succ (x : ℕ → ℝ) (k : ℕ) : esymm_k ∅ x (k + 1) =
 
 /-- The claim `truncation_error`. -/
 theorem truncation_error_holds : truncation_error := by
-  intro W x
+  intro ι W x
+  classical
   -- Add the wheels one at a time.
   induction W using Finset.induction_on with
   -- No wheels: the error is 0, and so is the next term.
@@ -176,7 +179,8 @@ theorem pow_succ_add_mul_pow_le_add_pow (S y : ℝ) (hS : 0 ≤ S) (hy : 0 ≤ y
 
 /-- The claim `esymm_power_bound`. -/
 theorem esymm_power_bound_holds : esymm_power_bound := by
-  intro W x
+  intro ι W x
+  classical
   -- Add the wheels one at a time.
   induction W using Finset.induction_on with
   -- No wheels: the 0-th sum is 1 ≤ 1, and the others are 0.

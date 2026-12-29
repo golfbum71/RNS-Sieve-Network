@@ -792,12 +792,12 @@ count those where the product divides the position times the position two
 further on (or c further on). In one full cycle of the product there are one
 such position for each wheel dividing the shift and two for every other wheel,
 multiplied together. So up to N the count is N times that number divided by
-the product, off by at most that number. Both counts are PatternUpperBound's
-multiples count for the forms m and m + c, and are proved from it; they are
-kept as claims for the explicit root count that BrunTwinBound and
-SelbergTwinRails use.
+the product, off by at most that number. The count is PatternUpperBound's
+multiples count for the forms m and m + c, and is proved from it; it is kept
+as a claim for the explicit root count that BrunTwinBound and
+SelbergTwinRails use (the twin count is the shift 2).
 - Prior work: Brun (1919); standard in every sieve text.
-- Lean: `twin_multiples_count` (with `twin_rho`), `shift_multiples_count` (with `shift_rho`)
+- Lean: `shift_multiples_count` (with `shift_rho`; the twin count is the shift 2)
 - Rests on: `PatternUpperBound.pattern_multiples_count`
 - Status: Clean. Proved; `#print axioms` shows only the standard three (GitHub
   Actions build, 2026-11-06).
@@ -826,7 +826,7 @@ smaller member is at least L survives every wheel below L, so the twin prime
 pairs up to N are at most L plus the twin survivors of the wheels below L.
 - Prior work: Brun (1919).
 - Lean: `twin_sifted_bound` (step), `twin_count_le_sifted`
-- Rests on: `BrunPureSieve.bonferroni_even_fn`, `BrunTwinCount.twin_multiples_count`,
+- Rests on: `BrunPureSieve.bonferroni_even_fn`, `BrunTwinCount.shift_multiples_count`,
   `BrunTruncation.truncation_error` (arrows in `RNSSolutions/Assemble.lean`)
 - Status: Clean. Proved; `#print axioms` shows only the standard three (GitHub
   Actions build, 2026-11-06).

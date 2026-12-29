@@ -44,7 +44,7 @@ one, the stopped sum minus the product, times plus or minus one by the parity
 of the stopping point, lies between zero and the sum over the sets of one
 more wheel. -/
 def truncation_error : Prop :=
-  ∀ (W : Finset Nat) (x : Nat → ℝ) (t : Nat), (∀ p ∈ W, 0 ≤ x p ∧ x p ≤ 1) →
+  ∀ {ι : Type} (W : Finset ι) (x : ι → ℝ) (t : Nat), (∀ p ∈ W, 0 ≤ x p ∧ x p ≤ 1) →
     0 ≤ (-1 : ℝ) ^ t * (trunc_prod W x t - ∏ p ∈ W, (1 - x p)) ∧
     (-1 : ℝ) ^ t * (trunc_prod W x t - ∏ p ∈ W, (1 - x p)) ≤ esymm_k W x (t + 1)
 ```
@@ -82,7 +82,7 @@ shares is at most the total share raised to the k-th power, divided by k factori
 wheels of the product of their shares is at most the total share to the `k`,
 divided by `k` factorial. -/
 def esymm_power_bound : Prop :=
-  ∀ (W : Finset Nat) (x : Nat → ℝ) (k : Nat), (∀ p ∈ W, 0 ≤ x p) →
+  ∀ {ι : Type} (W : Finset ι) (x : ι → ℝ) (k : Nat), (∀ p ∈ W, 0 ≤ x p) →
     esymm_k W x k ≤ (∑ p ∈ W, x p) ^ k / (k.factorial : ℝ)
 ```
 
@@ -122,6 +122,7 @@ How this node was found and built, including changes of approach that the final 
 - 2026-11-06: BrunTruncation built clean (Brun stage 3); docs and graph
 - 2026-12-29: Outside review: Brun stage numbers dropped from the text; the empty-set facts come from Mathlib's Finset.powersetCard_zero; esymm_k noted as equal to Mathlib's Multiset.esymm; pow_add_ge renamed pow_succ_add_mul_pow_le_add_pow
 - 2026-12-29: Outside review: the one-wheel steps now come from Mathlib's Multiset.esymm_cons (through Finset.esymm_map_val) and from the shared BrunSieveFacts.bounded_sets_insert; an earlier note wrongly said Mathlib had no such recurrence, corrected. Lemmas renamed esymm_k_zero, esymm_k_insert, esymm_k_empty_succ
+- 2026-12-29: Outside review: the truncation and power bounds are now stated for real shares on a finite set of any type (nothing used whole numbers); callers use it at whole numbers
 
 ## Used by
 

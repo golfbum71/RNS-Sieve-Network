@@ -37,13 +37,13 @@ namespace RNS.BrunTruncation
 
 /-- Inclusion–exclusion for the product of one minus each share, stopped after
 the sets of at most `t` wheels. -/
-def trunc_prod (W : Finset Nat) (x : Nat → ℝ) (t : Nat) : ℝ :=
+def trunc_prod {ι : Type*} (W : Finset ι) (x : ι → ℝ) (t : Nat) : ℝ :=
   ∑ D ∈ W.powerset.filter (fun D => D.card ≤ t), (-1 : ℝ) ^ D.card * ∏ p ∈ D, x p
 
 /-- The sum, over the sets of exactly `k` wheels, of the product of their shares: the `k`-th
 elementary symmetric sum of the shares. It equals Mathlib's `Multiset.esymm` of the shares
 (`Finset.esymm_map_val`); the proofs use Mathlib's facts about it. -/
-def esymm_k (W : Finset Nat) (x : Nat → ℝ) (k : Nat) : ℝ :=
+def esymm_k {ι : Type*} (W : Finset ι) (x : ι → ℝ) (k : Nat) : ℝ :=
   ∑ D ∈ W.powerset.filter (fun D => D.card = k), ∏ p ∈ D, x p
 
 /-- In plain words: When every share is between zero and one, stopping the expansion of the product of
@@ -56,7 +56,7 @@ one, the stopped sum minus the product, times plus or minus one by the parity
 of the stopping point, lies between zero and the sum over the sets of one
 more wheel. -/
 def truncation_error : Prop :=
-  ∀ (W : Finset Nat) (x : Nat → ℝ) (t : Nat), (∀ p ∈ W, 0 ≤ x p ∧ x p ≤ 1) →
+  ∀ {ι : Type} (W : Finset ι) (x : ι → ℝ) (t : Nat), (∀ p ∈ W, 0 ≤ x p ∧ x p ≤ 1) →
     0 ≤ (-1 : ℝ) ^ t * (trunc_prod W x t - ∏ p ∈ W, (1 - x p)) ∧
     (-1 : ℝ) ^ t * (trunc_prod W x t - ∏ p ∈ W, (1 - x p)) ≤ esymm_k W x (t + 1)
 
@@ -67,7 +67,7 @@ shares is at most the total share raised to the k-th power, divided by k factori
 wheels of the product of their shares is at most the total share to the `k`,
 divided by `k` factorial. -/
 def esymm_power_bound : Prop :=
-  ∀ (W : Finset Nat) (x : Nat → ℝ) (k : Nat), (∀ p ∈ W, 0 ≤ x p) →
+  ∀ {ι : Type} (W : Finset ι) (x : ι → ℝ) (k : Nat), (∀ p ∈ W, 0 ≤ x p) →
     esymm_k W x k ≤ (∑ p ∈ W, x p) ^ k / (k.factorial : ℝ)
 
 end RNS.BrunTruncation

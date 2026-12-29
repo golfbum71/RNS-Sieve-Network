@@ -474,17 +474,11 @@ theorem RNS.BrunTwinCount.shift_multiples_count_holds : RNS.BrunTwinCount.shift_
 
 #print axioms RNS.BrunTwinCount.shift_multiples_count_holds
 
-/-- `BrunTwinCount` → `BrunTwinCount`: the twin multiples count is the shift 2. -/
-theorem RNS.BrunTwinCount.twin_multiples_count_holds : RNS.BrunTwinCount.twin_multiples_count :=
-  RNS.BrunTwinCount.twin_multiples_count_step RNS.BrunTwinCount.shift_multiples_count_holds
-
-#print axioms RNS.BrunTwinCount.twin_multiples_count_holds
-
 /-- `BrunPureSieve`, `BrunTwinCount`, `BrunTruncation` → `BrunTwinBound`: Brun's twin bound with
 its error terms. -/
 theorem RNS.BrunTwinBound.twin_sifted_bound_holds : RNS.BrunTwinBound.twin_sifted_bound :=
   RNS.BrunTwinBound.twin_sifted_bound_step RNS.BrunPureSieve.bonferroni_even_fn_holds
-    RNS.BrunTwinCount.twin_multiples_count_holds RNS.BrunTruncation.truncation_error_holds
+    RNS.BrunTwinCount.shift_multiples_count_holds RNS.BrunTruncation.truncation_error_holds
 
 #print axioms RNS.BrunTwinBound.twin_sifted_bound_holds
 
@@ -606,7 +600,7 @@ theorem RNS.BrunHooley.brun_hooley_order_holds : RNS.BrunHooley.brun_hooley_orde
 theorem RNS.SelbergTwinRails.selberg_twin_columns_bound_holds :
     RNS.SelbergTwinRails.selberg_twin_columns_bound :=
   RNS.SelbergTwinRails.selberg_twin_columns_bound_step RNS.SelbergBound.selberg_bound_holds
-    RNS.BrunTwinCount.twin_multiples_count_holds
+    RNS.BrunTwinCount.shift_multiples_count_holds
 
 /-- `SelbergTwinRails` → `SelbergTwinRails`: Selberg's bound for twin primes. -/
 theorem RNS.SelbergTwinRails.selberg_twin_bound_holds : RNS.SelbergTwinRails.selberg_twin_bound :=

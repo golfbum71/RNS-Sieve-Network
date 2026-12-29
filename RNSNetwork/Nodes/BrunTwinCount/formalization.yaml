@@ -12,11 +12,12 @@ node:
     multiples of products of wheels; this node counts those multiples, used in BrunTwinBound.
   title: counting the twin multiples of a set of wheels, up to an error of the number of twin roots
   description: For distinct prime wheels with product d, the positions m from 1 to N where d divides m
-    times m plus 2 number N times twin_rho divided by d, off by at most twin_rho, where twin_rho is one
-    for the wheel at 2 and two for each other wheel, multiplied together. Both counts are special cases
-    of PatternUpperBound's multiples count for any set of linear forms (here m and m + c), and are
-    proved from it; they are kept as claims because BrunTwinBound and SelbergTwinRails use them with
-    the explicit root count rather than the blocked counts of a set of forms.
+    times m plus c number N times shift_rho divided by d, off by at most shift_rho, where shift_rho is
+    one for a wheel dividing c and two for each other wheel, multiplied together; the twin count is
+    c = 2. This is a special case of PatternUpperBound's multiples count for any set of linear forms
+    (here m and m + c), and is proved from it; it is kept as a claim because BrunTwinBound and
+    SelbergTwinRails use it with the explicit root count rather than the blocked counts of a set of
+    forms.
   key_step: "PatternUpperBound's multiples count for the forms m and m + c: a prime wheel blocks one position when it divides c and two otherwise (shift_rho); the twin count is the shift 2, since a prime divides 2 exactly when it is 2."
   notation: |
     $d$ is a product of different primes.
@@ -25,25 +26,6 @@ node:
 
     $\rho_c(d) = \prod_{p \mid d} \rho_c(p)$ with $\rho_c(p) = 1$ if $p \mid c$, and $2$ if not.
 conclusions:
-- id: twin_multiples_count
-  declaration: RNS.BrunTwinCount.twin_multiples_count
-  summary: Up to N, the twin multiples of a product of distinct prime wheels number N times twin_rho
-    over the product, off by at most twin_rho.
-  plain: "For a product of different prime wheels, the positions m up to N where the product divides m × (m + 2) number N times (the number of twin roots) divided by the product, off by at most the number of twin roots."
-  math: |
-    For every $N \ge 0$:
-
-    $$\left|\ \#\{\,1 \le m \le N : d \mid m(m+2)\,\} - N\,\frac{\rho(d)}{d}\ \right| \le \rho(d)$$
-  imports:
-  - BrunTwinCount.v1.shift_multiples_count
-  imports_status: identified
-  justifications:
-  - id: lean-proof
-    kind: lean-noncompliant
-    solution: RNSSolutions/BrunTwinCount.lean
-    declaration: RNS.BrunTwinCount.twin_multiples_count_step
-    note: "Lean proof checked by `lake build RNSSolutions` (standard axioms only); the step takes its imports as named hypotheses, joined in RNSSolutions/Assemble.lean as `…_holds`. Recorded as noncompliant only because no Comparator receipt exists yet."
-  designated: lean-proof
 - id: shift_multiples_count
   declaration: RNS.BrunTwinCount.shift_multiples_count
   summary: Up to N, the positions m where a product of distinct prime wheels divides m (m + c) number
@@ -88,3 +70,5 @@ history:
     note: "Outside review: the twin count is now the shift count at c = 2 (six twin lemmas removed); the periodic-count lemmas moved to the shared PeriodicCount module; title says the count is up to an error of the number of twin roots"
   - date: "2026-12-29"
     note: "Outside review, Geoffrey Fischer's rule on special implementations: the counts are the general multiples count of PatternUpperBound at the forms m and m + c, with no method of their own, so they are now proved from it (BrunTwinCount rests on PatternUpperBound); the claims stay, since BrunTwinBound and SelbergTwinRails use the explicit root counts"
+  - date: "2026-12-29"
+    note: "Outside review, Geoffrey Fischer's rule on special implementations: twin_multiples_count was shift_multiples_count at c = 2 with the root count rewritten, so the claim is removed; BrunTwinBound and SelbergTwinRails take shift_multiples_count at c = 2, with twin_rho = shift_rho 2 for prime wheels in the shared BrunSieveFacts"

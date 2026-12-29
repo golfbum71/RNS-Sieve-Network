@@ -25,8 +25,9 @@ for `m (m + c)` at any shift `c` (`shift_multiples_count`): one root for a
 wheel dividing `c`, two otherwise. Used by `SelbergTwinRails` for prime pairs
 at any gap and Goldbach pairs.
 
-Both counts are `PatternUpperBound.pattern_multiples_count` for the forms `m`
-and `m + c`; the twin count is the shift 2.
+The count is `PatternUpperBound.pattern_multiples_count` for the forms `m`
+and `m + c`; the twin count is the shift 2, and for prime wheels `twin_rho`
+is `shift_rho 2` (shared `BrunSieveFacts.twin_rho_eq_shift_rho`).
 
 Proof: `RNSSolutions/BrunTwinCount.lean`. Rests on `PatternUpperBound`.
 Metadata: `formalization.yaml`.
@@ -37,19 +38,6 @@ namespace RNS.BrunTwinCount
 /-- The number of twin roots in one cycle of the product of `D`: one for the
 wheel at 2, two for every other wheel, multiplied together. -/
 def twin_rho (D : Finset Nat) : Nat := ∏ p ∈ D, (if p = 2 then 1 else 2)
-
-/-- In plain words: For a product of different prime wheels, the positions m up to N where the
-product divides m × (m + 2) number N times (the number of twin roots) divided by the product,
-off by at most the number of twin roots.
-
-**The twin multiples count.** For a set of distinct prime wheels with
-product `d`, the positions `m` from 1 to `N` where `d` divides `m (m + 2)`
-number `N · twin_rho / d`, off by at most `twin_rho`. -/
-def twin_multiples_count : Prop :=
-  ∀ (D : Finset Nat) (N : Nat), (∀ p ∈ D, p.Prime) →
-    |((((Finset.Ioc 0 N).filter (fun m => D.prod id ∣ m * (m + 2))).card : ℕ) : ℝ)
-        - (N : ℝ) * ((twin_rho D : ℕ) : ℝ) / ((D.prod id : ℕ) : ℝ)|
-      ≤ ((twin_rho D : ℕ) : ℝ)
 
 /-- The number of roots of `x (x + c)` in one cycle of the product of `D`: one
 for a wheel dividing `c`, two for every other wheel, multiplied together. -/
