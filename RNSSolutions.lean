@@ -43,11 +43,15 @@ import RNSSolutions.FortunateCeiling
 import RNSSolutions.MenonIdentity
 import RNSSolutions.AlmostPrimeWindow
 import RNSSolutions.TuranCycle
+import RNSSolutions.BrunPureSieve
 import RNSSolutions.MertensThird
 import RNSSolutions.PrimeNumberTheorem
 import RNSSolutions.CeilingOvershoot
 import RNSSolutions.ShareAsymptotics
 import RNSSolutions.Assemble
+import RNSSolutions.BrunTwinCount
+import RNSSolutions.BrunTruncation
+import RNSSolutions.BrunTwinBound
 import RNSSolutions.MertensSecond
 import RNSSolutions.BrunAnalytic
 import RNSSolutions.BrunTheorem

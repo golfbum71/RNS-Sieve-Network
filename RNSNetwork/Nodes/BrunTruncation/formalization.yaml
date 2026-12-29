@@ -1,0 +1,74 @@
+# Node metadata, following the shape of IEANTN's formalization.yaml.
+# See docs/NODE_LIST.md for the plain-language list of all nodes.
+
+node:
+  id: BrunTruncation.v1
+  family: BrunTruncation
+  version: v1
+  order: 66
+  kind: paper
+  status: active
+  improves: BrunPureSieve stops inclusion-exclusion early for counts; this node does the same for the
+    product of one minus each wheel's share, with the size of the error, stage 3 of Brun's theorem.
+  title: stopping inclusion-exclusion early for a product of shares (Brun stage 3)
+  description: With shares between zero and one, inclusion-exclusion for the product of one minus each
+    share, stopped after the sets of at most some number of wheels, overestimates at an even stopping
+    point and underestimates at an odd one, by at most the sum over sets of one more wheel of the
+    product of their shares; that sum is at most the total share to that power over its factorial.
+  key_step: "trunc_prod_insert: adding one wheel a changes the truncated sum by −(share of a) × (the truncated sum one level shorter), which matches how the full product changes, so the error bounds pass from s to s ∪ {a} by induction."
+  notation: |
+    $W$ is a finite set, with a real number $x_p$ for each $p \in W$.
+
+    $$\begin{aligned} e_k &= \sum_{\substack{D \subseteq W \\ |D| = k}} \ \prod_{p \in D} x_p \\ E_t &= e_0 - e_1 + e_2 - \dots + (-1)^t e_t \end{aligned}$$
+conclusions:
+- id: truncation_error
+  declaration: RNS.BrunTruncation.truncation_error
+  summary: When every share is between zero and one, the signed error of stopping early lies between
+    zero and the sum over the sets of one more wheel of the product of their shares.
+  plain: "When every share is between zero and one, stopping the expansion of the product of (1 − share) after a fixed number of wheels gives a sum that is too high when stopping after an even number of wheels and too low after an odd number, off by no more than the next term (the sum over sets of one more wheel of the product of their shares)."
+  math: |
+    If $0 \le x_p \le 1$ for every $p \in W$:
+
+    $$0 \ \le \ (-1)^t \left(E_t - \prod_{p \in W} (1 - x_p)\right) \le \ e_{t+1}$$
+  imports: []
+  imports_status: none
+  justifications:
+  - id: lean-proof
+    kind: lean-noncompliant
+    solution: RNSSolutions/BrunTruncation.lean
+    declaration: RNS.BrunTruncation.truncation_error_holds
+    note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet.
+  designated: lean-proof
+- id: esymm_power_bound
+  declaration: RNS.BrunTruncation.esymm_power_bound
+  summary: When no share is negative, the sum over the sets of k wheels of the product of their shares is
+    at most the total share to the k over k factorial.
+  plain: "When no share is negative, the sum over all sets of k wheels of the product of their shares is at most the total share raised to the k-th power, divided by k factorial."
+  math: |
+    If $x_p \ge 0$ for every $p \in W$:
+
+    $$e_k \le \frac{1}{k!} \left(\sum_{p \in W} x_p\right)^k$$
+  imports: []
+  imports_status: none
+  justifications:
+  - id: lean-proof
+    kind: lean-noncompliant
+    solution: RNSSolutions/BrunTruncation.lean
+    declaration: RNS.BrunTruncation.esymm_power_bound_holds
+    note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet.
+  designated: lean-proof
+related:
+- node: BrunSieveTauCeti
+  note: "Tau Ceti's Brun brackets stop inclusion-exclusion by the sizes of the prime factors instead of their number (brun_upper, brun_lower)"
+sources:
+- title: Brun sieve (Wikipedia)
+  url: https://en.wikipedia.org/wiki/Brun_sieve
+  relationship: describes Brun's sieve, a careful use of inclusion-exclusion; this node is its truncation stage
+
+# How the node was found and built (seeded from the commit log, 2026-12-12;
+# add changes of approach and dead ends by hand).
+history:
+  - date: "2026-11-06"
+    note: "BrunTruncation: stopping early for a product of shares, Brun stage 3 (draft)"
+  - date: "2026-11-06"
+    note: "BrunTruncation built clean (Brun stage 3); docs and graph"
