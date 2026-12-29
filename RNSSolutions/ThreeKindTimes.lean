@@ -32,12 +32,14 @@ theorem team_together_iff_reference_holds : team_together_iff_reference := by
     rw [show (x - y) * k = (x - a) * k - (y - a) * k by ring]
     exact hxy
 
-/-- The claim `together_with_iff_dvd_gcd_mul`, from PileUpLock's `pack_together_iff` with every speed
-measured from the reference speed. -/
-theorem together_with_iff_dvd_gcd_mul_step (h : RNS.PileUpLock.pack_together_iff) :
-    together_with_iff_dvd_gcd_mul := by
-  intro T a m k
-  exact h ℤ T (fun b => b - a) m k
+/-- **Corollary: the team rule.** For a member `a` of the team, the team is together at `k / m` exactly
+when `m` divides the greatest common factor of the members' speed differences from `a`, times `k`.
+This is the claim above followed by PileUpLock's `pack_together_iff`, taken as a named hypothesis,
+with every speed measured from `a`. -/
+theorem team_together_iff_dvd_gcd_mul (h : RNS.PileUpLock.pack_together_iff) {T : Finset ℤ} {a : ℤ}
+    (ha : a ∈ T) (m : ℕ) (k : ℤ) :
+    team_together T m k ↔ (m : ℤ) ∣ T.gcd (fun b => b - a) * k :=
+  (team_together_iff_reference_holds T a m k ha).trans (h ℤ T (fun b => b - a) m k)
 
 /-- Dividing out the common factor: a nonempty set of nonzero speeds has a set of
 the same size, with no common factor, whose lonely moments give lonely moments of
@@ -153,7 +155,7 @@ theorem check_not_lonely_third : ¬ lonely_at {1, 2, 3} 3 1 := by
 end RNS.ThreeKindTimes
 
 #print axioms RNS.ThreeKindTimes.team_together_iff_reference_holds
-#print axioms RNS.ThreeKindTimes.together_with_iff_dvd_gcd_mul_step
+#print axioms RNS.ThreeKindTimes.team_together_iff_dvd_gcd_mul
 #print axioms RNS.ThreeKindTimes.common_factor_reduction_step
 #print axioms RNS.ThreeKindTimes.three_kinds_cover_step_holds_from
 #print axioms RNS.ThreeKindTimes.prime_times_step_holds_from

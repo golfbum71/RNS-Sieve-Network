@@ -131,19 +131,18 @@ theorem pile_up_frees_iff_holds : pile_up_frees_iff := by
     -- g not 0: the lemma above.
     · exact frees_of_gcd_ne_zero P sp u hg0 hgu
 
-/-- The claim `shared_point_pile_up`, from `pile_up_frees_iff` with every speed shifted by the
-shared speed. -/
-theorem shared_point_pile_up_step (h : pile_up_frees_iff) : shared_point_pile_up := by
-  intro ι P sp a u
-  exact h ι P (fun i => sp i - a) (u - a)
-
-/-- The claim `shared_point_pile_up`, proved outright by plugging in the claim above. -/
-theorem shared_point_pile_up_holds : shared_point_pile_up :=
-  shared_point_pile_up_step pile_up_frees_iff_holds
+/-- **Corollary: the pile-up at a shared point.** Measuring every speed relative to any whole-number
+speed `a`: some moment has the whole pack together at one point and the target at least a third of a
+lap from it exactly when the target's relative speed is not a multiple of the greatest common factor
+of the pack's relative speeds. This is `pile_up_frees_iff` with every speed shifted by `a`. -/
+theorem shared_point_pile_up {ι : Type} (P : Finset ι) (sp : ι → ℤ) (a u : ℤ) :
+    (∃ m : ℕ, ∃ k : ℤ, 0 < m ∧ (∀ i ∈ P, (m : ℤ) ∣ (sp i - a) * k) ∧ far 3 m ((u - a) * k)) ↔
+      ¬ P.gcd (fun i => sp i - a) ∣ (u - a) :=
+  pile_up_frees_iff_holds ι P (fun i => sp i - a) (u - a)
 
 end RNS.PileUpLock
 
 #print axioms RNS.PileUpLock.pack_together_iff_holds
 #print axioms RNS.PileUpLock.locked_never_separated_holds
 #print axioms RNS.PileUpLock.pile_up_frees_iff_holds
-#print axioms RNS.PileUpLock.shared_point_pile_up_holds
+#print axioms RNS.PileUpLock.shared_point_pile_up

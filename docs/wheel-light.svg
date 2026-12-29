@@ -106,7 +106,7 @@
 <path d="M150.9,-199.3 C179.9,-237.6 214.9,-206.4 249.6,-239.7" fill="none" stroke="#8c959f" stroke-width="1.3" opacity="0.55"/>
 <path d="M-150.3,-199.7 C-179.2,-238.1 -173.2,-242.5 -201.0,-281.6" fill="none" stroke="#8c959f" stroke-width="1.3" opacity="0.45" stroke-dasharray="4 4"/>
 <path d="M-16.2,249.5 C-22.4,345.3 -33.3,344.4 -42.6,439.9" fill="none" stroke="#8c959f" stroke-width="1.3" opacity="0.55"/>
-<path d="M-49.6,-245.0 C-59.2,-292.1 -45.5,-294.5 -52.8,-341.9" fill="none" stroke="#8c959f" stroke-width="1.3" opacity="0.55"/>
+<path d="M-49.6,-245.0 C-59.2,-292.1 -18.9,-297.4 -21.9,-345.3" fill="none" stroke="#8c959f" stroke-width="1.3" opacity="0.55"/>
 <path d="M-441.0,-30.0 C-488.9,-33.3 -487.1,-53.0 -534.8,-58.2" fill="none" stroke="#8c959f" stroke-width="1.3" opacity="0.45" stroke-dasharray="4 4"/>
 <path d="M484.8,545.8 C516.7,581.7 -775.9,56.5 -823.8,60.0" fill="none" stroke="#8c959f" stroke-width="1.3" opacity="0.55"/>
 <path d="M484.8,545.8 C516.7,581.7 516.7,581.7 548.5,617.6" fill="none" stroke="#8c959f" stroke-width="1.3" opacity="0.45" stroke-dasharray="4 4"/>
@@ -123,13 +123,12 @@
 <path d="M-102.6,228.0 C-122.3,271.8 -139.0,263.6 -161.4,306.0" fill="none" stroke="#8c959f" stroke-width="1.3" opacity="0.55"/>
 <path d="M-102.6,228.0 C-161.7,359.3 -150.4,364.2 -205.3,497.3" fill="none" stroke="#8c959f" stroke-width="1.3" opacity="0.55"/>
 <path d="M-102.6,228.0 C-122.3,271.8 -246.9,166.9 -286.6,193.8" fill="none" stroke="#8c959f" stroke-width="1.3" opacity="0.55"/>
-<path d="M-64.2,-241.6 C-76.6,-288.0 -74.2,-288.6 -86.1,-335.1" fill="none" stroke="#8c959f" stroke-width="1.3" opacity="0.55"/>
-<path d="M-64.2,-241.6 C-76.6,-288.0 -102.1,-280.0 -118.6,-325.0" fill="none" stroke="#8c959f" stroke-width="1.3" opacity="0.55"/>
+<path d="M-64.2,-241.6 C-76.6,-288.0 -76.6,-288.0 -88.9,-334.4" fill="none" stroke="#8c959f" stroke-width="1.3" opacity="0.55"/>
+<path d="M-64.2,-241.6 C-76.6,-288.0 -47.9,-294.1 -55.7,-341.5" fill="none" stroke="#8c959f" stroke-width="1.3" opacity="0.55"/>
 <path d="M-823.8,60.0 C-871.7,63.5 -872.8,45.8 -920.7,48.3" fill="none" stroke="#8c959f" stroke-width="1.3" opacity="0.55"/>
 <path d="M-823.8,60.0 C-871.7,63.5 -251.2,837.1 -265.0,883.1" fill="none" stroke="#8c959f" stroke-width="1.3" opacity="0.55"/>
 <path d="M-253.1,-235.9 C-393.6,-366.8 357.3,402.2 484.8,545.8" fill="none" stroke="#8c959f" stroke-width="1.3" opacity="0.55"/>
 <path d="M-253.1,-235.9 C-463.8,-432.2 -182.2,607.2 -265.0,883.1" fill="none" stroke="#8c959f" stroke-width="1.3" opacity="0.55"/>
-<path d="M-106.4,-226.2 C-126.9,-269.7 -102.1,-280.0 -118.6,-325.0" fill="none" stroke="#8c959f" stroke-width="1.3" opacity="0.55"/>
 <path d="M-199.4,150.8 C-237.7,179.7 0.5,298.0 0.6,346.0" fill="none" stroke="#8c959f" stroke-width="1.3" opacity="0.55"/>
 <path d="M-130.2,213.4 C-230.3,377.3 418.6,-141.9 600.4,-203.6" fill="none" stroke="#8c959f" stroke-width="1.3" opacity="0.55"/>
 <path d="M-130.2,213.4 C-155.3,254.4 -139.0,263.6 -161.4,306.0" fill="none" stroke="#8c959f" stroke-width="1.3" opacity="0.55"/>
@@ -170,7 +169,7 @@
 <path d="M61.9,-340.4 C70.4,-387.7 -347.5,185.7 -389.8,208.3" fill="none" stroke="#8c959f" stroke-width="1.3" opacity="0.55"/>
 <path d="M61.9,-340.4 C70.4,-387.7 320.0,-229.8 359.0,-257.8" fill="none" stroke="#8c959f" stroke-width="1.3" opacity="0.55"/>
 <path d="M61.9,-340.4 C70.4,-387.7 336.7,-204.6 377.7,-229.5" fill="none" stroke="#8c959f" stroke-width="1.3" opacity="0.55"/>
-<path d="M-86.1,-335.1 C-98.1,-381.6 -81.8,-385.4 -91.8,-432.4" fill="none" stroke="#8c959f" stroke-width="1.3" opacity="0.55"/>
+<path d="M-88.9,-334.4 C-101.2,-380.8 -85.0,-384.7 -95.4,-431.6" fill="none" stroke="#8c959f" stroke-width="1.3" opacity="0.55"/>
 <path d="M447.6,-298.5 C487.5,-325.1 555.0,-188.2 600.4,-203.6" fill="none" stroke="#8c959f" stroke-width="1.3" opacity="0.55"/>
 <path d="M447.6,-298.5 C487.5,-325.1 481.8,-333.5 521.3,-360.8" fill="none" stroke="#8c959f" stroke-width="1.3" opacity="0.55"/>
 <path d="M447.6,-298.5 C487.5,-325.1 -585.7,-18.5 -633.7,-20.0" fill="none" stroke="#8c959f" stroke-width="1.3" opacity="0.45" stroke-dasharray="4 4"/>
@@ -302,14 +301,14 @@
 <g transform="translate(-201.0,-281.6)"><circle r="8" fill="#ffffff" stroke="#0969da" stroke-width="2" stroke-dasharray="3 2"/><text transform="rotate(414.5)" font-size="13" fill="#57606a" dominant-baseline="central" text-anchor="end"><tspan x="-15" dy="0">SmoothLevel</tspan></text></g>
 <g transform="translate(-106.4,-226.2)"><circle r="8" fill="#dafbe1" stroke="#1a7f37" stroke-width="2"/><text transform="rotate(424.8)" font-size="13" fill="#1f2328" dominant-baseline="central" text-anchor="end"><tspan x="-15" dy="0">PileUpLock</tspan></text></g>
 <g transform="translate(-92.7,-232.2)"><circle r="8" fill="#dafbe1" stroke="#1a7f37" stroke-width="2"/><text transform="rotate(428.2)" font-size="13" fill="#1f2328" dominant-baseline="central" text-anchor="end"><tspan x="-15" dy="-0.55em">Small</tspan><tspan x="-15" dy="1.1em">DivisorPulse</tspan></text></g>
-<g transform="translate(-86.1,-335.1)"><circle r="8" fill="#dafbe1" stroke="#9a6700" stroke-width="3"/><text transform="rotate(435.6)" font-size="13" fill="#1f2328" dominant-baseline="central" text-anchor="end"><tspan x="-15" dy="0">TeamShift</tspan></text></g>
-<g transform="translate(-91.8,-432.4)"><circle r="8" fill="#dafbe1" stroke="#9a6700" stroke-width="3"/><text transform="rotate(438.0)" font-size="13" fill="#1f2328" dominant-baseline="central" text-anchor="end"><tspan x="-15" dy="-0.55em">Residue</tspan><tspan x="-15" dy="1.1em">Reduction</tspan></text></g>
+<g transform="translate(-88.9,-334.4)"><circle r="8" fill="#dafbe1" stroke="#9a6700" stroke-width="3"/><text transform="rotate(435.1)" font-size="13" fill="#1f2328" dominant-baseline="central" text-anchor="end"><tspan x="-15" dy="0">TeamShift</tspan></text></g>
+<g transform="translate(-95.4,-431.6)"><circle r="8" fill="#dafbe1" stroke="#9a6700" stroke-width="3"/><text transform="rotate(437.5)" font-size="13" fill="#1f2328" dominant-baseline="central" text-anchor="end"><tspan x="-15" dy="-0.55em">Residue</tspan><tspan x="-15" dy="1.1em">Reduction</tspan></text></g>
 <g transform="translate(-78.6,-237.3)"><circle r="8" fill="#ffffff" stroke="#0969da" stroke-width="2" stroke-dasharray="3 2"/><text transform="rotate(431.7)" font-size="13" fill="#57606a" dominant-baseline="central" text-anchor="end"><tspan x="-15" dy="0">LonelyRecords</tspan></text></g>
 <g transform="translate(-64.2,-241.6)"><circle r="8" fill="#dafbe1" stroke="#1a7f37" stroke-width="2"/><text transform="rotate(435.1)" font-size="13" fill="#1f2328" dominant-baseline="central" text-anchor="end"><tspan x="-15" dy="0">ModulusLift</tspan></text></g>
 <g transform="translate(-49.6,-245.0)"><circle r="8" fill="#dafbe1" stroke="#1a7f37" stroke-width="2"/><text transform="rotate(438.5)" font-size="13" fill="#1f2328" dominant-baseline="central" text-anchor="end"><tspan x="-15" dy="-0.55em">Field</tspan><tspan x="-15" dy="1.1em">SizeTimes</tspan></text></g>
 <g transform="translate(-34.9,-247.6)"><circle r="8" fill="#ffffff" stroke="#0969da" stroke-width="2" stroke-dasharray="3 2"/><text transform="rotate(442.0)" font-size="13" fill="#57606a" dominant-baseline="central" text-anchor="end"><tspan x="-15" dy="-0.55em">Lonely</tspan><tspan x="-15" dy="1.1em">Connections</tspan></text></g>
 <g transform="translate(-20.0,-249.2)"><circle r="8" fill="#ffffff" stroke="#0969da" stroke-width="2" stroke-dasharray="3 2"/><text transform="rotate(445.4)" font-size="13" fill="#57606a" dominant-baseline="central" text-anchor="end"><tspan x="-15" dy="-0.55em">Jacobsthal</tspan><tspan x="-15" dy="1.1em">Tightness</tspan></text></g>
-<g transform="translate(-52.8,-341.9)"><circle r="8" fill="#dafbe1" stroke="#1a7f37" stroke-width="2"/><text transform="rotate(441.2)" font-size="13" fill="#1f2328" dominant-baseline="central" text-anchor="end"><tspan x="-15" dy="-0.55em">TightFrom</tspan><tspan x="-15" dy="1.1em">BlockedRun</tspan></text></g>
+<g transform="translate(-21.9,-345.3)"><circle r="8" fill="#dafbe1" stroke="#1a7f37" stroke-width="2"/><text transform="rotate(446.4)" font-size="13" fill="#1f2328" dominant-baseline="central" text-anchor="end"><tspan x="-15" dy="-0.55em">TightFrom</tspan><tspan x="-15" dy="1.1em">BlockedRun</tspan></text></g>
 <g transform="translate(203.3,280.0)"><circle r="8" fill="#dafbe1" stroke="#1a7f37" stroke-width="2"/><text transform="rotate(54.0)" font-size="13" fill="#1f2328" dominant-baseline="central" text-anchor="start"><tspan x="15" dy="-0.55em">Goldbach</tspan><tspan x="15" dy="1.1em">Stacks</tspan></text></g>
 <g transform="translate(150.9,-199.3)"><circle r="8" fill="#dafbe1" stroke="#1a7f37" stroke-width="2"/><text transform="rotate(-52.9)" font-size="13" fill="#1f2328" dominant-baseline="central" text-anchor="start"><tspan x="15" dy="0">CollatzHub</tspan></text></g>
 <g transform="translate(249.6,-239.7)"><circle r="8" fill="#dafbe1" stroke="#1a7f37" stroke-width="2"/><text transform="rotate(-43.8)" font-size="13" fill="#1f2328" dominant-baseline="central" text-anchor="start"><tspan x="15" dy="-0.55em">Terras</tspan><tspan x="15" dy="1.1em">StoppingTime</tspan></text></g>
@@ -333,7 +332,7 @@
 <g transform="translate(-216.7,124.7)"><circle r="8" fill="#fbefff" stroke="#8250df" stroke-width="2"/><text transform="rotate(330.1)" font-size="13" fill="#1f2328" dominant-baseline="central" text-anchor="end"><tspan x="-15" dy="-0.55em">Mertens</tspan><tspan x="-15" dy="1.1em">FirstTauCeti</tspan></text></g>
 <g transform="translate(-255.2,233.6)"><circle r="8" fill="#dafbe1" stroke="#1a7f37" stroke-width="2"/><text transform="rotate(317.5)" font-size="13" fill="#1f2328" dominant-baseline="central" text-anchor="end"><tspan x="-15" dy="-0.55em">BandSmooth</tspan><tspan x="-15" dy="1.1em">Count</tspan></text></g>
 <g transform="translate(-42.6,439.9)"><circle r="8" fill="#dafbe1" stroke="#1a7f37" stroke-width="2"/><text transform="rotate(275.5)" font-size="13" fill="#1f2328" dominant-baseline="central" text-anchor="end"><tspan x="-15" dy="-0.55em">Erdos</tspan><tspan x="-15" dy="1.1em">RankinBound</tspan></text></g>
-<g transform="translate(-118.6,-325.0)"><circle r="8" fill="#dafbe1" stroke="#9a6700" stroke-width="3"/><text transform="rotate(430.0)" font-size="13" fill="#1f2328" dominant-baseline="central" text-anchor="end"><tspan x="-15" dy="-0.55em">Three</tspan><tspan x="-15" dy="1.1em">KindTimes</tspan></text></g>
+<g transform="translate(-55.7,-341.5)"><circle r="8" fill="#dafbe1" stroke="#9a6700" stroke-width="3"/><text transform="rotate(440.7)" font-size="13" fill="#1f2328" dominant-baseline="central" text-anchor="end"><tspan x="-15" dy="-0.55em">Three</tspan><tspan x="-15" dy="1.1em">KindTimes</tspan></text></g>
 <circle r="125" fill="#f3f0e8" stroke="#a39e8f" stroke-width="1.5"/>
 <text y="-26" font-size="22" font-weight="650" fill="#1f2328" text-anchor="middle">The RNS wheel</text>
 <text y="4" font-size="13" font-weight="400" fill="#57606a" text-anchor="middle">primorial modulus · CRT</text>

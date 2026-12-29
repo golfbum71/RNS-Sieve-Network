@@ -17,7 +17,7 @@ node:
     The consecutive speeds 1 up to one less than the number of runners are lonely at such a time exactly
     when the numerator shares no factor with the number of runners (consecutive_field): the tight cases,
     one runner per fence post. When the number of runners is prime, that says the numerator is not a
-    multiple of it (consecutive_prime_field). The easy half of Sungkawichai and Trakulthongchai''s Remark
+    multiple of it (a corollary in the proof file, consecutive_prime_field). The easy half of Sungkawichai and Trakulthongchai''s Remark
     3.2. Not proved here: that these are the
     only lonely times of the consecutive speeds, and their polynomial method over the remainders for a
     prime (Proposition 4.1).'
@@ -88,27 +88,6 @@ conclusions:
       imports taken as named hypotheses. Recorded as noncompliant only because no Comparator receipt exists
       yet.
   designated: lean-proof
-- id: consecutive_prime_field
-  declaration: RNS.FieldSizeTimes.consecutive_prime_field
-  summary: If the number of runners is prime, the consecutive speeds are lonely at a numerator over the
-    number of runners exactly when the numerator is not a multiple of it.
-  plain: "When the number of runners is prime and the speeds are 1, 2, ..., k, the runner standing still is lonely at a numerator over that prime exactly when the numerator is not a multiple of the prime."
-  math: |
-    Let $k+1$ be prime. For every integer $s$:
-
-    $$\begin{aligned} & \frac{s}{k+1} \text{ is a lonely time for } \{1, 2, \dots, k\} \\ &\quad \iff k + 1 \nmid s \end{aligned}$$
-  imports:
-  - FieldSizeTimes.v1.consecutive_field
-  imports_status: identified
-  justifications:
-  - id: lean-proof
-    kind: lean-noncompliant
-    solution: RNSSolutions/FieldSizeTimes.lean
-    declaration: RNS.FieldSizeTimes.consecutive_prime_field_step
-    note: Lean step checked by `lake build RNSSolutions` (standard axioms only, 2026-11-23), from its
-      imports taken as named hypotheses. Recorded as noncompliant only because no Comparator receipt exists
-      yet.
-  designated: lean-proof
 sources:
 - title: T. Sungkawichai and T. Trakulthongchai, Eleven, twelve, and thirteen lonely runners, arXiv 2604.23906
   url: https://arxiv.org/abs/2604.23906
@@ -130,4 +109,4 @@ history:
   - date: "2026-11-23"
     note: "ModulusLift, FieldSizeTimes: built clean (standard axioms); node list and graph with LonelyConnections, JacobsthalTightness"
   - date: "2026-12-28"
-    note: "consecutive_field added: the statement for any number of runners, not only a prime one (outside review); consecutive_prime_field now follows from it"
+    note: "consecutive_field added: the statement for any number of runners, not only a prime one (outside review); the prime case, consecutive_prime_field, is covered by it and is downgraded from a claim to a corollary in the proof file"

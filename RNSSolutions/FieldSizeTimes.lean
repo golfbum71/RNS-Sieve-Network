@@ -121,20 +121,17 @@ theorem consecutive_field_step (h : field_size_lonely_iff) : consecutive_field :
 theorem consecutive_field_holds : consecutive_field :=
   consecutive_field_step field_size_lonely_iff_holds
 
-/-- The claim `consecutive_prime_field`, from `consecutive_field`: a prime shares no factor with a
-number exactly when it does not divide it. -/
-theorem consecutive_prime_field_step (h : consecutive_field) : consecutive_prime_field := by
-  intro k hk s
-  rw [h k s, ← Int.isCoprime_iff_gcd_eq_one, isCoprime_comm]
+/-- **Corollary: a prime number of runners.** If `k + 1` is prime, the speeds `1, …, k` are lonely at
+the time `s / (k + 1)` exactly when `s` is not a multiple of `k + 1`. This is `consecutive_field`: a
+prime shares no factor with a number exactly when it does not divide it. -/
+theorem consecutive_prime_field {k : ℕ} (hk : (k + 1).Prime) (s : ℤ) :
+    lonely_at (Finset.Icc (1 : ℤ) k) (k + 1) s ↔ ¬ ((k + 1 : ℕ) : ℤ) ∣ s := by
+  rw [consecutive_field_holds k s, ← Int.isCoprime_iff_gcd_eq_one, isCoprime_comm]
   exact (Nat.prime_iff_prime_int.mp hk).coprime_iff_not_dvd
-
-/-- The claim `consecutive_prime_field`, proved outright by plugging in the claim above. -/
-theorem consecutive_prime_field_holds : consecutive_prime_field :=
-  consecutive_prime_field_step consecutive_field_holds
 
 end RNS.FieldSizeTimes
 
 #print axioms RNS.FieldSizeTimes.field_size_far_iff_holds
 #print axioms RNS.FieldSizeTimes.field_size_lonely_iff_holds
 #print axioms RNS.FieldSizeTimes.consecutive_field_holds
-#print axioms RNS.FieldSizeTimes.consecutive_prime_field_holds
+#print axioms RNS.FieldSizeTimes.consecutive_prime_field

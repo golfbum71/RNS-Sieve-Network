@@ -1493,7 +1493,7 @@ Planned nodes scoped in a discussion of whether the RNS helps with the Lonely Ru
 The pack is together at the start exactly at multiples of its combined cycle of lap times; the target is freed if and only if its lap time does not divide that cycle, and then sits at least a third of a lap away; a locked target is never separated by a pile-up. Shared-point form with the pack's speed differences. Original to this project (Geo's pile-up idea). Frees only some runners (about 70 percent of small three-runner cases, about 2 percent of six-runner cases, none of the consecutive-speed sets from four runners on).
 - Sources: [formal-conjectures LonelyRunnerConjecture](https://google-deepmind.github.io/formal-conjectures/doc/FormalConjectures/Wikipedia/LonelyRunnerConjecture.html) (statement matched); [Rosenfeld, arXiv 2509.14111](https://arxiv.org/abs/2509.14111) (related Lemmas 4 and 5)
 As proved, differs from the plan: times are fractions (equivalent to real times, a classical fact not proved here); the count of the target's spots is not stated, and the third-of-a-lap bound is part of `pile_up_frees_iff`. The node also holds the family's shared vocabulary (`far`, `lonely_at`, `has_lonely_time`, and `lonely_runner_upto` as a named hypothesis).
-- Lean: `pack_together_iff`, `locked_never_separated`, `pile_up_frees_iff`, `shared_point_pile_up`
+- Lean: `pack_together_iff`, `locked_never_separated`, `pile_up_frees_iff`; corollary in the proof file: `shared_point_pile_up`
 - Rests on: nothing (related: `CRT`, `SmallDivisorPulse`, `TeamShift`)
 - Status: Clean. Proved; `#print axioms` shows only the standard three (GitHub Actions build, 2026-11-23).
 
@@ -1537,7 +1537,7 @@ A list of speeds good at a denominator is good at every multiple of it; being go
 ### 124. `FieldSizeTimes` — times with the number of runners as denominator
 With the number of runners as denominator, one part of the lap is exactly the loneliness distance, so a runner is far enough exactly when it is not at the start, and the runner standing still is lonely exactly when no speed times the numerator is a multiple of the number of runners. The consecutive speeds are lonely at such a time exactly when the numerator shares no factor with the number of runners; for a prime number of runners, exactly when the numerator is not a multiple of it. The easy half of Sungkawichai and Trakulthongchai's Remark 3.2. Not proved: that these are the only lonely times of the consecutive speeds, and their polynomial method (Proposition 4.1).
 - Sources: [Sungkawichai and Trakulthongchai, arXiv 2604.23906](https://arxiv.org/abs/2604.23906); [Goddyn and Wong, Tight instances of the lonely runner, Integers 6 (2006) A38](https://www.sfu.ca/~goddyn/Papers/063tight_lonely_runner.tex.txt)
-- Lean: `field_size_far_iff`, `field_size_lonely_iff`, `consecutive_field`, `consecutive_prime_field`; still planned: Proposition 4.1
+- Lean: `field_size_far_iff`, `field_size_lonely_iff`, `consecutive_field`; corollary in the proof file: `consecutive_prime_field`; still planned: Proposition 4.1
 - Rests on: nothing (related: `SmallDivisorPulse`, `JacobsthalTightness`)
 - Status: Clean. Proved; `#print axioms` shows only the standard three (GitHub Actions build, 2026-11-23).
 
@@ -1726,6 +1726,6 @@ For all large x, some choice of one blocked position per wheel up to x blocks a 
 
 ### 152. `ThreeKindTimes` — Geo's combined method: team times, prime times and field-size times (Lonely Runner)
 The runner to be lonely stands still. Three kinds of time: a team time (a team of at least two runners held together), a prime time (prime denominator, the prime break-out) and a field-size time (denominator the number of runners). Open statements, never claimed, for speeds with no common factor: one of the three kinds always gives a lonely time (`three_kinds_cover`), and a prime time does whenever the number of runners is prime (`prime_field_prime_times`); checked by computer for fields of 3 to 8 runners with small speeds and no common factor, which is evidence, not proof. Proved: the team rule (a team is together exactly when the denominator divides the greatest common factor of its speed differences times the numerator), that sets with no common factor are enough (`common_factor_reduction`), and the steps from each open statement to the lonely-runner statement.
-- Lean: `team_together_iff_reference`, `together_with_iff_dvd_gcd_mul`, `common_factor_reduction`, `three_kinds_cover_step`, `prime_times_step`
-- Rests on: `PileUpLock`, `ModulusLift`
+- Lean: `team_together_iff_reference`, `common_factor_reduction`, `three_kinds_cover_step`, `prime_times_step`; corollary in the proof file: `team_together_iff_dvd_gcd_mul`
+- Rests on: `ModulusLift` (related: `PileUpLock`)
 - Status: Clean. Proved; `#print axioms` shows only the standard three (GitHub Actions build, 2026-12-28). The two open statements are stated, never claimed.

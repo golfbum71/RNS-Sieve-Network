@@ -22,8 +22,9 @@ is a multiple of that greatest common factor is locked: whenever the whole pack
 is at the start, so is the target (`locked_never_separated`). Otherwise the
 target can be freed: some moment has the pack at the start and the target at
 least a third of a lap away, and this happens only for unlocked targets
-(`pile_up_frees_iff`). The same holds with the pack together at any shared
-point, measuring speeds relative to any whole-number speed (`shared_point_pile_up`).
+(`pile_up_frees_iff`). The same holds with the pack together at any shared point:
+measure every speed relative to one whole-number speed. That is a corollary, not a
+separate claim (`shared_point_pile_up` in the proof file).
 
 This file also holds the shared vocabulary of the Lonely Runner family:
 `far`, `lonely_at`, `has_lonely_time`, `lonely_runner_upto`. These use times
@@ -95,21 +96,5 @@ def pile_up_frees_iff : Prop :=
   ∀ (ι : Type) (P : Finset ι) (sp : ι → ℤ) (u : ℤ),
     (∃ m : ℕ, ∃ k : ℤ, 0 < m ∧ (∀ i ∈ P, (m : ℤ) ∣ sp i * k) ∧ far 3 m (u * k)) ↔
       ¬ P.gcd sp ∣ u
-
-/-- In plain words: The same holds with the pack together at any shared point instead of the start:
-measure all speeds relative to one speed, and the target is freed exactly when its relative
-speed is not a multiple of the pack's relative greatest common factor.
-
-**Pile-up at a shared point.** Measuring every speed relative to any
-whole-number speed `a`: some moment has the whole pack together at one point and the target
-at least a third of a lap from it if and only if the target's relative speed
-is not a multiple of the greatest common factor of the pack's relative speeds.
-This is `pile_up_frees_iff` with the speeds measured from `a`; it is stated on its own because it is
-the form the method uses, with the pack held together anywhere on the track. -/
-def shared_point_pile_up : Prop :=
-  ∀ (ι : Type) (P : Finset ι) (sp : ι → ℤ) (a u : ℤ),
-    (∃ m : ℕ, ∃ k : ℤ, 0 < m ∧ (∀ i ∈ P, (m : ℤ) ∣ (sp i - a) * k) ∧
-        far 3 m ((u - a) * k)) ↔
-      ¬ P.gcd (fun i => sp i - a) ∣ (u - a)
 
 end RNS.PileUpLock
