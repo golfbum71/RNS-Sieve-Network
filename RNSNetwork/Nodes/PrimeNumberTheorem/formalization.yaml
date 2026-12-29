@@ -1,0 +1,72 @@
+# Node metadata, following the shape of IEANTN's formalization.yaml.
+# See docs/NODE_LIST.md for the plain-language list of all nodes.
+
+node:
+  id: PrimeNumberTheorem.v1
+  family: PrimeNumberTheorem
+  version: v1
+  order: 41
+  kind: external
+  status: active
+  title: the prime number theorem
+  description: The number of primes up to x is asymptotically x over log x. Proved in Lean in
+    PrimeNumberTheoremAnd and copied here word for word as a named hypothesis (PNT+ builds on a
+    different toolchain); the limit form used by other nodes is proved here from it.
+  key_step: "\"Asymptotically equivalent\" means the ratio tends to 1 (Mathlib's isEquivalent_iff_tendsto_one); the ratio is the claimed expression after one rearrangement of fractions."
+  notation: |
+    $\pi(x)$ is the number of primes up to $x$, $\log$ is the natural logarithm, and $\sim$ means the ratio tends to $1$.
+conclusions:
+- id: pnt_equivalent
+  declaration: RNS.PrimeNumberTheorem.pnt_equivalent
+  summary: The number of primes up to x is asymptotically equivalent to x over log x (outside source;
+    word for word PNT+ pi_alt').
+  plain: "The number of primes up to a point grows like the point divided by its logarithm, in the sense that their ratio tends to 1 (outside source)."
+  math: |
+    $$\pi(x) \ \sim \ \frac{x}{\log x} \qquad (x \to \infty)$$
+  imports: []
+  imports_status: none
+  justifications:
+  - id: outside-lean
+    kind: external
+    source: PrimeNumberTheoremAnd (PNT+), pi_alt' in PrimeNumberTheoremAnd/Consequences.lean, commit
+      127b50e33f6033e2147921167a117af96d9ba4ea (2026-10-19), Lean v4.35.0
+    locator: pi_alt'
+    note: Statement copied word for word. Checked 2026-11-06 by text search over the 11 PNT+ files it
+      imports - the only sorry statements are prelim_decay_2 and prelim_decay_3 in Wiener.lean, used
+      only by decay_alt, which nothing in that import chain uses. Not rebuilt here (toolchain differs),
+      so `#print axioms` has not been run on it from this repository.
+  designated: outside-lean
+- id: prime_number_theorem
+  declaration: RNS.PrimeNumberTheorem.prime_number_theorem
+  summary: The number of primes up to x times log x over x tends to 1.
+  plain: "The number of primes up to a point, times the logarithm of the point, divided by the point, gets closer and closer to 1 as the point grows."
+  math: |
+    $$\lim_{x \to \infty} \frac{\pi(x) \log x}{x} = 1$$
+  imports:
+  - PrimeNumberTheorem.v1.pnt_equivalent
+  imports_status: identified
+  justifications:
+  - id: lean-proof
+    kind: lean-noncompliant
+    solution: RNSSolutions/PrimeNumberTheorem.lean
+    declaration: RNS.PrimeNumberTheorem.prime_number_theorem_step
+    note: Lean step checked by `lake build RNSSolutions` (standard axioms only, 2026-11-06),
+      from its imports taken as named hypotheses.
+  designated: lean-proof
+sources:
+- title: "PrimeNumberTheoremAnd, the prime number theorem (Lean)"
+  url: "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/blob/127b50e33f6033e2147921167a117af96d9ba4ea/PrimeNumberTheoremAnd/Consequences.lean#L900"
+  relationship: "the outside Lean proof this node cites"
+- title: "Prime number theorem (Wikipedia)"
+  url: "https://en.wikipedia.org/wiki/Prime_number_theorem"
+  relationship: "the classical statement"
+
+# How the node was found and built (seeded from the commit log, 2026-12-12;
+# add changes of approach and dead ends by hand).
+history:
+  - date: "2026-11-06"
+    note: "MertensThird, PrimeNumberTheorem stated; CeilingOvershoot step (draft)"
+  - date: "2026-11-06"
+    note: "PrimeNumberTheorem: outside claim is PNT+ pi_alt' word for word; limit form proved here"
+  - date: "2026-11-06"
+    note: "MertensThird, PrimeNumberTheorem: built clean; docs and graph"

@@ -1,0 +1,110 @@
+# Node metadata, following the shape of IEANTN's formalization.yaml.
+# See docs/NODE_LIST.md for the plain-language list of all nodes.
+
+node:
+  id: MertensThird.v1
+  family: MertensThird
+  version: v1
+  order: 40
+  kind: external
+  status: active
+  title: Mertens' third theorem
+  description: The survivor share after the wheels up to x (the product over the primes up to x of one
+    minus one over the prime) is e to the minus Euler's constant over log x, times e to a remainder that
+    is at most a constant over log x. The remainder bound is proved in Lean in PrimeNumberTheoremAnd
+    (no sorry) and copied here word for word as a named hypothesis; the identity and the limit form
+    used by other nodes are proved here.
+  key_step: "product_identity_holds: the survivor share is a product of (1 − 1/p), which is e to the sum of log(1 − 1/p); PNT+ defines the leftover term so that this exponential is exactly the claimed expression."
+  notation: |
+    $V(x) = \prod_{p \le x} \left(1 - \frac1p\right)$, over primes $p$, is the share that survives the wheels up to $x$, and $\gamma$ is Euler's constant ($0.5772\ldots$).
+
+    The error term is
+
+    $$E(x) = \sum_{p \le x} \log\left(1 - \frac1p\right) + \log\log x + \gamma$$
+conclusions:
+- id: mertens_third_remainder
+  declaration: RNS.MertensThird.mertens_third_remainder
+  summary: The remainder in Mertens' third theorem is at most a constant over log x, for x at least 2
+    (outside source; word for word PNT+ Mertens.E₃.abs_le).
+  plain: "The leftover term in Mertens' third theorem is at most a constant divided by the log of the point, from 2 on (outside source)."
+  math: |
+    There is a constant $C$ such that for every real $x \ge 2$:
+
+    $$|E(x)| \le \frac{C}{\log x}$$
+  imports: []
+  imports_status: none
+  justifications:
+  - id: outside-lean
+    kind: external
+    source: PrimeNumberTheoremAnd (PNT+), Mertens.E₃.abs_le in PrimeNumberTheoremAnd/IEANTN/Mertens.lean,
+      commit 127b50e33f6033e2147921167a117af96d9ba4ea (2026-10-19), Lean v4.35.0; blueprint Theorem 7.1.8
+    locator: Mertens.E₃.abs_le
+    note: Statement and the definition E₃ copied word for word. Checked 2026-11-06 that Mertens.lean and
+      its non-Mathlib proof import (PrimeNumberTheoremAnd.EulerMaclaurin; the other non-Mathlib import is
+      the blueprint tool Architect) contain no sorry and no axiom at that commit; not
+      rebuilt here (toolchain differs), so `#print axioms` has not been run on it from this repository.
+  designated: outside-lean
+- id: product_identity
+  declaration: RNS.MertensThird.product_identity
+  summary: The survivor share equals e to the minus Euler's constant times e to the remainder over log x
+    (blueprint Theorem 7.1.7).
+  plain: "For any point above 1, the share of numbers left after sieving by every prime up to that point equals e to the minus Euler's constant, times e to the leftover term, divided by the log of the point."
+  math: |
+    For every real $x > 1$:
+
+    $$V(x) = \frac{e^{-\gamma}\, e^{E(x)}}{\log x}$$
+  imports: []
+  imports_status: none
+  justifications:
+  - id: lean-proof
+    kind: lean-noncompliant
+    solution: RNSSolutions/MertensThird.lean
+    declaration: RNS.MertensThird.product_identity_holds
+    note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only,
+      2026-11-06), adapted from PNT+ Mertens.prod_one_minus_div_prime_eq.
+  designated: lean-proof
+- id: mertens_third
+  declaration: RNS.MertensThird.mertens_third
+  summary: The survivor share times log x tends to e to the minus Euler's constant.
+  plain: "The share left after sieving by every prime up to a point, times the log of the point, gets closer and closer to e to the minus Euler's constant (about 0.561)."
+  math: |
+    $$\lim_{x \to \infty} V(x) \log x = e^{-\gamma}$$
+  imports:
+  - MertensThird.v1.mertens_third_remainder
+  - MertensThird.v1.product_identity
+  imports_status: identified
+  justifications:
+  - id: lean-proof
+    kind: lean-noncompliant
+    solution: RNSSolutions/MertensThird.lean
+    declaration: RNS.MertensThird.mertens_third_step
+    note: Lean step checked by `lake build RNSSolutions` (standard axioms only, 2026-11-06),
+      from its imports taken as named hypotheses.
+  designated: lean-proof
+sources:
+- title: "PrimeNumberTheoremAnd, Mertens' third theorem (Lean)"
+  url: "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/blob/127b50e33f6033e2147921167a117af96d9ba4ea/PrimeNumberTheoremAnd/IEANTN/Mertens.lean#L2379"
+  relationship: "the outside Lean proof this node cites"
+- title: "PNT+ blueprint, explicit chapter (Mertens' theorems, after Goldmakher)"
+  url: "https://alexkontorovich.github.io/PrimeNumberTheoremAnd/blueprint/explicit-chapter.html"
+  relationship: "Theorems 7.1.6 to 7.1.8, the definition, identity and bound used here"
+- title: "Mertens' theorems (Wikipedia)"
+  url: "https://en.wikipedia.org/wiki/Mertens%27_theorems"
+  relationship: "the classical statement"
+related:
+- node: ShareBounds
+  note: "the elementary bound on the same share (at most one over the logarithm), proved here"
+- node: MertensTauCeti
+  note: "Tau Ceti proves the same limit (mertens_third_limit) and an error on the product itself within a constant over log squared x (mertens_third_uniform)"
+
+# How the node was found and built (seeded from the commit log, 2026-12-12;
+# add changes of approach and dead ends by hand).
+history:
+  - date: "2026-11-06"
+    note: "MertensThird, PrimeNumberTheorem stated; CeilingOvershoot step (draft)"
+  - date: "2026-11-06"
+    note: "MertensThird, CeilingOvershoot: built clean; docs and graph"
+  - date: "2026-11-06"
+    note: "MertensThird: outside claim is PNT+ E₃.abs_le word for word; identity proved here"
+  - date: "2026-11-06"
+    note: "MertensThird, PrimeNumberTheorem: built clean; docs and graph"

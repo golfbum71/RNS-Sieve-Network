@@ -1,0 +1,126 @@
+# Node metadata, following the shape of IEANTN's formalization.yaml.
+# See docs/NODE_LIST.md for the plain-language list of all nodes.
+
+node:
+  id: SingularSeries.v1
+  family: SingularSeries
+  version: v1
+  order: 6
+  kind: paper
+  status: active
+  title: "the correction constant exists and is positive"
+  description: >-
+    Each wheel's correction factor differs from 1 by an amount that shrinks
+    like one over the wheel size squared, so the product over all wheels
+    converges, and for an admissible pattern the result is strictly positive.
+    The exact surviving fraction equals the correction product times the naive
+    independent-blocking guess.
+  key_step: "delta_bound_aux: once the wheel exceeds every offset the pattern covers exactly k positions, and the factor's distance from 1 is a polynomial gap ((p − 1)^k − p^(k−1)(p − k)) over (p − 1)^k, which is of size k²/p²; summable over primes, so the product converges, and with no factor 0 its value is positive."
+  notation: |
+    $L$ is the limit, and $q$ runs over the primes below $L$ (the wheels).
+
+    $T$ is a pattern: any finite set of whole numbers $t \ge 0$ (the offsets). It has $k = |T| \ge 1$ offsets.
+
+    $w_T(p) = \#\{\,t \bmod p : t \in T\,\}$ is the number of positions $T$ covers on the wheel of size $p$.
+
+    $T$ is **admissible** when $w_T(p) < p$ for every prime $p$.
+
+    $$\mathfrak{S}_p(T) = \frac{p^{k-1}\,(p - w_T(p))}{(p-1)^k}, \qquad \mathfrak{S}(T) = \prod_{p \text{ prime}} \mathfrak{S}_p(T)$$
+
+conclusions:
+  - id: delta_bound
+    declaration: RNS.SingularSeries.delta_bound
+    summary: "For a nonempty pattern, each correction factor at a wheel larger than every offset differs from 1 by at most a constant over the wheel size squared."
+    plain: "For any pattern with at least one offset, once the wheel is bigger than every offset, its correction factor differs from 1 by at most a constant (chosen for that pattern) divided by the wheel size squared."
+    math: |
+      For every pattern $T$ with at least one offset there is a constant $C \ge 0$ such that, for every prime $p$ larger than every offset in $T$:
+
+      $$\bigl|\,\mathfrak{S}_p(T) - 1\,\bigr| \le \frac{C}{p^2}$$
+    imports: []
+    imports_status: none  # no inputs beyond Mathlib and the Vocabulary
+    justifications:
+      - id: lean-proof
+        kind: lean-noncompliant
+        solution: RNSSolutions/SingularSeries.lean
+        declaration: RNS.SingularSeries.delta_bound_holds
+        note: >-
+          Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-04). Recorded as noncompliant only because no Comparator
+          receipt exists yet.
+    designated: lean-proof
+  - id: factor_multipliable
+    declaration: RNS.SingularSeries.factor_multipliable
+    summary: "For a nonempty pattern, the product of the correction factors over all primes converges."
+    plain: "For any pattern with at least one offset, multiplying the correction factors over all the primes converges to a finite value."
+    math: |
+      For every pattern $T$ with at least one offset, in any order of the primes:
+
+      $$\prod_{p \text{ prime}} \mathfrak{S}_p(T) \ \text{ converges}$$
+    imports: []
+    imports_status: none  # no inputs beyond Mathlib and the Vocabulary
+    justifications:
+      - id: lean-proof
+        kind: lean-noncompliant
+        solution: RNSSolutions/SingularSeries.lean
+        declaration: RNS.SingularSeries.factor_multipliable_holds
+        note: >-
+          Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-04). Recorded as noncompliant only because no Comparator
+          receipt exists yet.
+    designated: lean-proof
+  - id: hardy_littlewood_constant_pos
+    declaration: RNS.SingularSeries.hardy_littlewood_constant_pos
+    summary: "For a nonempty admissible pattern the Hardy-Littlewood constant is strictly positive."
+    plain: "For any admissible pattern with at least one offset, the Hardy-Littlewood constant (that infinite product) is strictly bigger than 0."
+    math: |
+      For a pattern $T$ with at least one offset:
+
+      $$T \text{ admissible} \ \Longrightarrow \ \mathfrak{S}(T) > 0$$
+    imports: []
+    imports_status: none  # no inputs beyond Mathlib and the Vocabulary
+    justifications:
+      - id: lean-proof
+        kind: lean-noncompliant
+        solution: RNSSolutions/SingularSeries.lean
+        declaration: RNS.SingularSeries.hardy_littlewood_constant_pos_holds
+        note: >-
+          Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-04). Recorded as noncompliant only because no Comparator
+          receipt exists yet.
+    designated: lean-proof
+  - id: local_density_factorization
+    declaration: RNS.SingularSeries.local_density_factorization
+    summary: "For a nonempty admissible pattern, the surviving fraction of the cycle equals the correction product times the naive independent-blocking guess."
+    plain: "For an admissible pattern with at least one offset, the share of the cycle where it survives equals the product of its correction factors times the naive guess (each wheel blocking independently, as if the offsets were random)."
+    math: |
+      For an admissible $T$ with at least one offset and every limit $L$, with $M = \prod_{q < L} q$:
+
+      $$\begin{aligned} &\frac1M\,\#\{\,n \bmod M : q \nmid n+t \text{ for all } q < L,\ t \in T\,\} \\[4pt] &\qquad = \prod_{q < L} \mathfrak{S}_q(T) \cdot \prod_{q < L} \left(1 - \frac1q\right)^{k} \end{aligned}$$
+    imports: 
+      - SurvivorCount.v1.general_survivor_count
+    imports_status: identified  # every input is drawn as an edge
+    justifications:
+      - id: lean-proof
+        kind: lean-noncompliant
+        solution: RNSSolutions/SingularSeries.lean
+        declaration: RNS.SingularSeries.local_density_factorization_step
+        assembled: RNSSolutions/Assemble.lean (RNS.SingularSeries.local_density_factorization_holds)
+        note: >-
+          Lean proof of the step from the imported claims, taken as named
+          hypotheses; the proof file imports claims only, never proofs. Recorded as noncompliant only because no Comparator
+          receipt exists yet.
+    designated: lean-proof
+
+sources:
+  - title: "rns_sieve_6.lean, Part B Steps 3 and 4"
+    authors: ["Geoffrey Fischer"]
+    type: "lean-file"
+    relationship: formalizes
+  - title: "Some problems of 'Partitio numerorum'; III: On the expression of a number as a sum of primes, Acta Math. 44 (1923), 1-70"
+    authors: ["G. H. Hardy", "J. E. Littlewood"]
+    type: "paper"
+    url: "https://archive.ymsc.tsinghua.edu.cn/pacm_paperurl/20170108203038474495327"
+    relationship: "Theorem X1, p. 61, eq. (5.664) — defines the singular series whose convergence and positivity this node proves; singular_series_factor is their factor (p/(p-1))^(m-1) (p-nu)/(p-1) term for term"
+
+# How the node was found and built (seeded from the commit log, 2026-12-12;
+# add changes of approach and dead ends by hand).
+history:
+  - date: "2026-11-03"
+    note: "Counting layer: SurvivorCount, SingularSeries, TwinConstant, Assemble"

@@ -1,0 +1,84 @@
+# Node metadata, following the shape of IEANTN's formalization.yaml.
+# See docs/NODE_LIST.md for the plain-language list of all nodes.
+
+node:
+  id: ShareBounds.v1
+  family: ShareBounds
+  version: v1
+  order: 26
+  kind: paper
+  status: active
+  title: the survivor share falls like one over the logarithm
+  description: With the wheels below a bound, the surviving share of the cycle is at most one over
+    the logarithm of the bound, and the twin share is at most twice the square of that. Checked numerically
+    beforehand for wheels up to 200,000; the share times the logarithm approaches 0.5615, the constant
+    in MertensThird.
+  key_step: "harmonic_le_prod: every number up to N factors into primes up to N, so 1 + 1/2 + ... + 1/N is at most the product over those primes of (1 + 1/q + 1/q² + ...) = q/(q − 1); and the harmonic sum is at least log(N + 1), where N is one less than the bound."
+  notation: |
+    $L$ is the limit, and $q$ runs over the primes below $L$ (the wheels).
+
+    $M = \prod_{q < L} q$ is the length of the combined cycle.
+
+    $\log$ is the natural logarithm.
+conclusions:
+- id: survivor_share_le_inv_log
+  declaration: RNS.ShareBounds.survivor_share_le_inv_log
+  summary: With the wheels below a bound, the surviving share is at most one over the logarithm of
+    the bound.
+  plain: "For any bound of 2 or more, sieving with every prime below the bound leaves at most a share of one over the logarithm of the bound."
+  math: |
+    For every $L \ge 2$:
+
+    $$\frac{\#\{\,n \bmod M : q \nmid n \text{ for all } q < L\,\}}{M} \le \frac{1}{\log L}$$
+  imports:
+  - SurvivorCount.v1.general_survivor_count
+  imports_status: identified
+  justifications:
+  - id: lean-proof
+    kind: lean-noncompliant
+    solution: RNSSolutions/ShareBounds.lean
+    declaration: RNS.ShareBounds.survivor_share_le_inv_log_step
+    assembled: RNSSolutions/Assemble.lean (RNS.ShareBounds.survivor_share_le_inv_log_holds)
+    note: Lean proof of the step from the imported claims, taken as named hypotheses; the proof file
+      imports claims only, never proofs. Recorded as noncompliant only because no Comparator receipt
+      exists yet.
+  designated: lean-proof
+- id: twin_share_le_two_inv_log_sq
+  declaration: RNS.ShareBounds.twin_share_le_two_inv_log_sq
+  summary: The twin share is at most twice the square of one over the logarithm of the bound.
+  plain: "For any bound of 2 or more, sieving twin pairs with every prime below the bound leaves at most a share of twice the square of one over the logarithm of the bound."
+  math: |
+    For every $L \ge 2$:
+
+    $$\begin{aligned} &\frac{\#\{\,n \bmod M : q \nmid n \text{ and } q \nmid n+2 \text{ for all } q < L\,\}}{M} \\[4pt] &\qquad \le \frac{2}{(\log L)^2} \end{aligned}$$
+  imports:
+  - SurvivorCount.v1.twin_survivor_count
+  - SurvivorCount.v1.general_survivor_count
+  imports_status: identified
+  justifications:
+  - id: lean-proof
+    kind: lean-noncompliant
+    solution: RNSSolutions/ShareBounds.lean
+    declaration: RNS.ShareBounds.twin_share_le_two_inv_log_sq_step
+    assembled: RNSSolutions/Assemble.lean (RNS.ShareBounds.twin_share_le_two_inv_log_sq_holds)
+    note: Lean proof of the step from the imported claims, taken as named hypotheses; the proof file
+      imports claims only, never proofs. Recorded as noncompliant only because no Comparator receipt
+      exists yet.
+  designated: lean-proof
+sources:
+- title: "Mertens' theorems (Wikipedia)"
+  url: "https://en.wikipedia.org/wiki/Mertens%27_theorems"
+  relationship: "Mertens' third theorem gives the limit 0.5615 that the survivor share times the logarithm approaches"
+- title: "J. B. Rosser and L. Schoenfeld, Approximate formulas for some functions of prime numbers, Illinois J. Math. 6 (1962), 64-94"
+  url: "https://projecteuclid.org/download/pdf_1/euclid.ijm/1255631807"
+  relationship: "a sharper explicit bound of the same kind, proved analytically; this node's bound is weaker and proved directly"
+
+# How the node was found and built (seeded from the commit log, 2026-12-12;
+# add changes of approach and dead ends by hand).
+history:
+  - date: "2026-11-05"
+    note: "Fix casts and a deprecated name; add column imbalance, LehmerExcess, InadmissibleOccurrences, ShareBounds"
+  - date: "2026-11-05"
+    note: "ShareBounds: spell out ArithmeticFunction.sigma; normalise the logarithm cast"
+  - date: "2026-11-05"
+    note: "ShareBounds: use Finset.prod_le_prod₀ (renamed in Mathlib, 2026-09)"
