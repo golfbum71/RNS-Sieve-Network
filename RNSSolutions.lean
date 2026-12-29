@@ -29,7 +29,9 @@ import RNSSolutions.InadmissibleOccurrences
 import RNSSolutions.ShareBounds
 import RNSSolutions.BlockingRuns
 import RNSSolutions.BonseCeiling
+import RNSSolutions.PillaiBrauer
 import RNSSolutions.PrimeGapsBridge
+import RNSSolutions.RamanujanSums
 import RNSSolutions.SophieGermainPowers
 import RNSSolutions.SophieGermainTheorem
 import RNSSolutions.GermainAuxiliary
@@ -38,6 +40,7 @@ import RNSSolutions.Schatunowsky
 import RNSSolutions.GermainCriterion
 import RNSSolutions.HurwitzZetaZero
 import RNSSolutions.FortunateCeiling
+import RNSSolutions.MenonIdentity
 import RNSSolutions.AlmostPrimeWindow
 import RNSSolutions.TuranCycle
 import RNSSolutions.BrunPureSieve
@@ -67,6 +70,7 @@ import RNSSolutions.PolynomialPatterns
 import RNSSolutions.RailBrunTitchmarsh
 import RNSSolutions.BrunHooley
 import RNSSolutions.MaierMatrix
+import RNSSolutions.BirdseySchay
 import RNSSolutions.SelbergBound
 import RNSSolutions.SelbergTwinRails
 import RNSSolutions.PigeonholeWheel
