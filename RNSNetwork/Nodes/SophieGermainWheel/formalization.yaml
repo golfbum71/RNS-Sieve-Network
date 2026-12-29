@@ -1,0 +1,97 @@
+# Node metadata, following the shape of IEANTN's formalization.yaml.
+# See docs/NODE_LIST.md for the plain-language list of all nodes.
+
+node:
+  id: SophieGermainWheel.v1
+  family: SophieGermainWheel
+  version: v1
+  order: 18
+  kind: paper
+  status: active
+  title: "where Sophie Germain primes can sit"
+  description: >-
+    Every Sophie Germain prime above 3 lies in the 6n-1 column; none ends in
+    the digit 7; so above 5 its last digit is 1, 3 or 9.
+  key_step: "If the prime sat one above a multiple of 6, then twice it plus one would be a multiple of 3; if it ended in 7, twice it plus one would end in 5. Either way the partner could not be prime."
+  notation: |
+    $p$ is a **Sophie Germain prime** when $p$ and $2p+1$ are both prime.
+
+conclusions:
+  - id: sophie_germain_mod_six
+    declaration: RNS.SophieGermainWheel.sophie_germain_mod_six
+    summary: "Every Sophie Germain prime above 3 lies in the 6n-1 column."
+    plain: "Every Sophie Germain prime bigger than 3 sits one below a multiple of 6."
+    math: |
+      For every Sophie Germain prime $p > 3$:
+
+      $$p \equiv 5 \pmod 6$$
+    imports: 
+      - Wheel6.v1.prime_gt_three_is_candidate
+    imports_status: identified
+    justifications:
+      - id: lean-proof
+        kind: lean-noncompliant
+        solution: RNSSolutions/SophieGermainWheel.lean
+        declaration: RNS.SophieGermainWheel.sophie_germain_mod_six_step
+        assembled: RNSSolutions/Assemble.lean (RNS.SophieGermainWheel.sophie_germain_mod_six_holds)
+        note: >-
+          Lean proof of the step from the imported claims, taken as named
+          hypotheses; the proof file imports claims only, never proofs. Recorded as noncompliant only because no Comparator
+          receipt exists yet.
+    designated: lean-proof
+  - id: sophie_germain_not_ends_in_seven
+    declaration: RNS.SophieGermainWheel.sophie_germain_not_ends_in_seven
+    summary: "No Sophie Germain prime ends in 7."
+    plain: "No Sophie Germain prime ends in the digit 7."
+    math: |
+      For every Sophie Germain prime $p$:
+
+      $$p \not\equiv 7 \pmod{10}$$
+    imports: []
+    imports_status: none
+    justifications:
+      - id: lean-proof
+        kind: lean-noncompliant
+        solution: RNSSolutions/SophieGermainWheel.lean
+        declaration: RNS.SophieGermainWheel.sophie_germain_not_ends_in_seven_holds
+        note: >-
+          Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-11-04). Recorded as noncompliant only because no Comparator
+          receipt exists yet.
+    designated: lean-proof
+  - id: sophie_germain_last_digit
+    declaration: RNS.SophieGermainWheel.sophie_germain_last_digit
+    summary: "A Sophie Germain prime above 5 ends in 1, 3 or 9."
+    plain: "Every Sophie Germain prime bigger than 5 ends in 1, 3 or 9."
+    math: |
+      For every Sophie Germain prime $p > 5$:
+
+      $$p \bmod 10 \in \{1, 3, 9\}$$
+    imports: 
+      - WheelOrder.v1.prime_gt_five_digit_ok
+    imports_status: identified
+    justifications:
+      - id: lean-proof
+        kind: lean-noncompliant
+        solution: RNSSolutions/SophieGermainWheel.lean
+        declaration: RNS.SophieGermainWheel.sophie_germain_last_digit_step
+        assembled: RNSSolutions/Assemble.lean (RNS.SophieGermainWheel.sophie_germain_last_digit_holds)
+        note: >-
+          Lean proof of the step from the imported claims, taken as named
+          hypotheses; the proof file imports claims only, never proofs. Recorded as noncompliant only because no Comparator
+          receipt exists yet.
+    designated: lean-proof
+
+sources:
+  - title: "Safe and Sophie Germain primes (Wikipedia)"
+    url: "https://en.wikipedia.org/wiki/Safe_and_Sophie_Germain_primes"
+    relationship: "states that a Sophie Germain prime above 3 leaves remainder 2 on division by 3, which gives this node's column claim; the last-digit and never-ends-in-7 claims are proved here, not taken from the source"
+  - title: "sophie_germain_wheel.lean"
+    authors: ["Geoffrey Fischer"]
+    type: "lean-file"
+    relationship: formalizes
+
+# How the node was found and built (seeded from the commit log, 2026-12-23;
+# add changes of approach and dead ends by hand).
+history:
+  - date: "2026-11-04"
+    note: "First batch of 20 nodes split out of sophie_germain_wheel.lean; claims, proofs and Assemble lines written together (commit: All 20 nodes, Assemble, regenerated graph)"

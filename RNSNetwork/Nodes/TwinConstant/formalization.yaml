@@ -1,0 +1,63 @@
+# Node metadata, following the shape of IEANTN's formalization.yaml.
+# See docs/NODE_LIST.md for the plain-language list of all nodes.
+
+node:
+  id: TwinConstant.v1
+  family: TwinConstant
+  version: v1
+  order: 7
+  kind: paper
+  status: active
+  title: "the classical twin-prime constant is recovered"
+  description: >-
+    For the twin pattern, the constant built from the wheels equals the
+    textbook value: 2 times the product, over odd primes, of one minus one
+    over (the prime minus one) squared.
+  key_step: "singular_series_factor_odd_eq_classical: on every odd wheel the twin pattern covers 2 positions, so the wheel's factor is exactly 1 − 1/(p − 1)²; the wheel 2 contributes the factor 2, which is pulled out of the infinite product."
+  notation: |
+    $\mathfrak{S}(T)$ is the Hardy–Littlewood constant of the pattern $T$. For the twin pattern each prime $p$ contributes
+
+    $$\frac{p\,(p - w(p))}{(p-1)^2}, \qquad w(2) = 1, \quad w(p) = 2 \text{ for } p > 2$$
+
+conclusions:
+  - id: twin_prime_constant_eq_classical
+    declaration: RNS.TwinConstant.twin_prime_constant_eq_classical
+    summary: "The wheel-built constant of the twin pattern equals the classical twin-prime constant."
+    plain: "The twin-prime constant built from the wheels (the product over every wheel, 2 included, of the share each leaves the twin pattern compared with random numbers; the wheel of size 2 gives the factor 2) equals the classical twin-prime constant, 2 times the product of (1 − 1/(p − 1)²) over the odd primes."
+    math: |
+      $$\mathfrak{S}(\{0, 2\}) = 2 \prod_{\substack{p > 2 \\ p \text{ prime}}} \left(1 - \frac{1}{(p-1)^2}\right)$$
+    imports: 
+      - SingularSeries.v1.factor_multipliable
+    imports_status: identified  # every input is drawn as an edge
+    justifications:
+      - id: lean-proof
+        kind: lean-noncompliant
+        solution: RNSSolutions/TwinConstant.lean
+        declaration: RNS.TwinConstant.twin_prime_constant_eq_classical_step
+        assembled: RNSSolutions/Assemble.lean (RNS.TwinConstant.twin_prime_constant_eq_classical_holds)
+        note: >-
+          Lean proof of the step from the imported claims, taken as named
+          hypotheses; the proof file imports claims only, never proofs. Recorded as noncompliant only because no Comparator
+          receipt exists yet.
+    designated: lean-proof
+
+sources:
+  - title: "rns_sieve_6.lean, Bonus section"
+    authors: ["Geoffrey Fischer"]
+    type: "lean-file"
+    relationship: formalizes
+  - title: "Some problems of 'Partitio numerorum'; III: On the expression of a number as a sum of primes, Acta Math. 44 (1923), 1-70"
+    authors: ["G. H. Hardy", "J. E. Littlewood"]
+    type: "paper"
+    url: "https://archive.ymsc.tsinghua.edu.cn/pacm_paperurl/20170108203038474495327"
+    relationship: "Conjecture B, p. 42 — the twin-prime constant in its classical form"
+  - title: "OEIS A005597, decimal expansion of the twin prime constant"
+    type: "paper"
+    url: "https://oeis.org/A005597"
+    relationship: "the product over the odd primes, 0.66016...; the node's constant is twice it, about 1.3203"
+
+# How the node was found and built (seeded from the commit log, 2026-12-12;
+# add changes of approach and dead ends by hand).
+history:
+  - date: "2026-11-03"
+    note: "Counting layer: SurvivorCount, SingularSeries, TwinConstant, Assemble"
