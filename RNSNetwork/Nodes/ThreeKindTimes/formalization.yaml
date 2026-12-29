@@ -150,6 +150,6 @@ history:
   - date: "2026-12-28"
     note: "ThreeKindTimes: built clean (standard axioms); first builds needed the checks to unfold the definitions before deciding, and Assemble to import the proofs of PileUpLock and ModulusLift"
   - date: "2026-12-28"
-    note: "Checked on 4,656 hard fields of 21 runners (one more than the largest claimed record, 20 runners), denominators up to 1,500: none left unsolved by the three kinds; prime times solved all but the tight field 1 to 21, which only the field-size time 1/21 solves. Scripts and data in scripts/lonely/."
+    note: "Checked on 4,656 hard fields of 21 runners (beyond the proved records cited in LonelyRecords, which stop at fifteen runners), denominators up to 1,500: none left unsolved by the three kinds; prime times solved all but the tight field 1 to 21, which only the field-size time 1/21 solves. Scripts and data in scripts/lonely/."
   - date: "2026-12-28"
     note: "kind_time renamed lonely_kind_time (outside review). The team rule with the greatest common factor is covered by team_together_iff_reference and PileUpLock's pack_together_iff, so it is downgraded from a claim to a corollary in the proof file, team_together_iff_dvd_gcd_mul"
