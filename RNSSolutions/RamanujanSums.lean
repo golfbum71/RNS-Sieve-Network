@@ -172,7 +172,8 @@ theorem ramanujan_wheel_product_holds : ramanujan_wheel_product := by
     -- the lemma above gives the sum,
     have h := multiples_root_sum W hW (S.prod id) n hd
     -- and cycle / product of S is the product of the other wheels.
-    rw [RNS.SurvivorFacts.prod_div_prod_eq_prod_sdiff W S hW hsub] at h
+    rw [RNS.SurvivorFacts.prod_div_prod_eq_prod_sdiff W S
+      (fun q hq => (hW q (hsub hq)).ne_zero) hsub] at h
     rw [← h, Finset.mul_sum]
     refine Finset.sum_congr rfl fun k _ => ?_
     ring
