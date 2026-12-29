@@ -33,7 +33,8 @@ namespace RNS.BonseCeiling
 The product of any set of the wheels below `m` is at most their whole cycle (it divides it). -/
 private theorem prod_le_primorial {s : Finset Nat} {m : Nat} (h : s ⊆ active_primes m) :
     s.prod id ≤ primorial_modulus m :=
-  Nat.le_of_dvd (WheelFacts.primorial_modulus_pos m) (Finset.prod_dvd_prod_of_subset _ _ id h)
+  Nat.le_of_dvd (WheelFacts.primorial_modulus_pos m)
+    (by rw [WheelFacts.primorial_modulus_eq]; exact Finset.prod_dvd_prod_of_subset _ _ id h)
 
 /-- **Step.**
 
@@ -53,7 +54,9 @@ private theorem cycle_step {q p : Nat} (hq : q.Prime) (hqp : q < p) :
       exact WheelFacts.mem_active_primes.mpr ⟨lt_trans hx'.1 hqp, hx'.2⟩
   -- So q × (product below q) is at most the product below p.
   have hle := prod_le_primorial hsub
-  rwa [Finset.prod_insert hnot] at hle
+  rw [Finset.prod_insert hnot] at hle
+  rw [WheelFacts.primorial_modulus_eq q]
+  exact hle
 
 /-- **Routine.** The product of an explicit set of primes, each below `p`, is at most the cycle for
 `p`. -/
