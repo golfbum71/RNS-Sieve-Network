@@ -59,7 +59,7 @@ conclusions:
     declaration: RNS.SurvivorSymmetry.survivor_count_reflection_step
     assembled: RNSSolutions/Assemble.lean (RNS.SurvivorSymmetry.survivor_count_reflection_holds)
     note: Lean proof of the step from the position-by-position mirror, checked by the GitHub Actions
-      build (standard axioms only, 2026-11-05, run 42061420167). Checked numerically beforehand on
+      build (standard axioms only, run 42061420167). Checked numerically beforehand on
       44,628 cases. Recorded as noncompliant only because no Comparator receipt exists yet.
   designated: lean-proof
 sources:
