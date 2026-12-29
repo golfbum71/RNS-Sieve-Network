@@ -5,6 +5,8 @@ Authors: Geoffrey Fischer
 -/
 import RNSNetwork.Vocabulary
 import Mathlib.Data.Finset.Card
+import Mathlib.Algebra.BigOperators.Associated
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Tactic.Ring
 
 /-!
@@ -12,9 +14,10 @@ import Mathlib.Tactic.Ring
 
 * `survives_add_mul_prod`: adding a whole number of cycles does not change whether a number
   survives.
-* `filter_one_wheel_removed`: Meissel's identity for any test that multiplying by the new prime
-  carries to another test. With no test it is Legendre's recurrence; with the column test it is
-  the column form.
+* `sum_one_wheel_removed`: Meissel's identity with a value on every number; `filter_one_wheel_removed`
+  is the count of the numbers passing a test that multiplying by the new prime carries to another
+  test (with the column test it is the column form).
+* `prod_dvd_iff`, `complement_prod`: products of distinct prime wheels.
 * `lehmer_floor`, `eq_mul_add_one_of_mod_eq_one`, `piece_end`: the floor arithmetic behind
   splitting a cycle into `k` equal pieces when the new wheel leaves remainder 1 on division by `k`.
 -/
@@ -33,70 +36,98 @@ theorem survives_add_mul_prod (W : Finset Nat) (k m : Nat) :
     exact h q hq ((Nat.dvd_add_left
       (Dvd.dvd.mul_left (Finset.dvd_prod_of_mem id hq) m)).mp hdvd)
 
+/-- **Key** (Meissel's identity, with weights). Give every number `k` a value `f k`. The values of
+the survivors of `W` and `p` up to `N`, plus the values of `p` times each survivor of `W` up to
+`N / p`, add up to the values of the survivors of `W` up to `N`: the survivors that `p` divides are
+exactly `p` times the survivors up to `N / p`. -/
+theorem sum_one_wheel_removed {M : Type*} [AddCommMonoid M] (f : Nat → M) (W : Finset Nat)
+    (p N : Nat) (hp : p.Prime) (hW : ∀ q ∈ W, q.Prime) (hpW : p ∉ W) :
+    ∑ k ∈ survivors_upto (insert p W) N, f k + ∑ j ∈ survivors_upto W (N / p), f (p * j)
+      = ∑ k ∈ survivors_upto W N, f k := by
+  have hp0 : 0 < p := hp.pos
+  -- The old survivors that p does not divide are the survivors of W with p added.
+  have h1 : (survivors_upto W N).filter (fun k => ¬ p ∣ k) = survivors_upto (insert p W) N := by
+    ext k
+    simp only [survivors_upto, Finset.mem_filter, Finset.mem_Icc, Finset.mem_insert,
+      forall_eq_or_imp]
+    tauto
+  -- The old survivors that p divides are p times the old survivors up to N / p.
+  have h2 : ∑ k ∈ (survivors_upto W N).filter (fun k => p ∣ k), f k =
+      ∑ j ∈ survivors_upto W (N / p), f (p * j) := by
+    apply Finset.sum_nbij' (fun k => k / p) (fun j => p * j)
+    -- a multiple k = p j of p that survives W gives j, which is at least 1, at most N / p, and
+    -- survives W (a wheel dividing j would divide k);
+    · intro k hk
+      simp only [survivors_upto, Finset.mem_filter, Finset.mem_Icc] at hk ⊢
+      obtain ⟨⟨⟨h1k, hkN⟩, hsurv⟩, hpk⟩ := hk
+      obtain ⟨j, rfl⟩ := hpk
+      rw [Nat.mul_div_cancel_left j hp0]
+      refine ⟨⟨?_, ?_⟩, ?_⟩
+      · rcases Nat.eq_zero_or_pos j with hj | hj
+        · subst hj; simp at h1k
+        · exact hj
+      · exact (Nat.le_div_iff_mul_le hp0).mpr (by rw [mul_comm]; exact hkN)
+      · intro r hr hrj
+        exact hsurv r hr (Dvd.dvd.mul_left hrj p)
+    -- a survivor j up to N / p gives p j, from 1 to N, surviving W (a wheel dividing p j divides p
+    -- or j; it is not p, which is not in W, and it does not divide j);
+    · intro j hj
+      simp only [survivors_upto, Finset.mem_filter, Finset.mem_Icc] at hj ⊢
+      obtain ⟨⟨hj1, hjN⟩, hsurv⟩ := hj
+      refine ⟨⟨⟨?_, ?_⟩, ?_⟩, dvd_mul_right p j⟩
+      · have := Nat.mul_pos hp0 hj1
+        omega
+      · have := (Nat.le_div_iff_mul_le hp0).mp hjN
+        rw [mul_comm]; exact this
+      · intro r hr hrd
+        rcases (Nat.Prime.dvd_mul (hW r hr)).mp hrd with h | h
+        · have hrp : r = p := (Nat.prime_dvd_prime_iff_eq (hW r hr) hp).mp h
+          subst hrp
+          exact hpW hr
+        · exact hsurv r hr h
+    -- multiplying and dividing undo each other, both ways;
+    · intro k hk
+      simp only [Finset.mem_filter] at hk
+      exact Nat.mul_div_cancel' hk.2
+    · intro j _
+      exact Nat.mul_div_cancel_left j hp0
+    -- and the values agree.
+    · intro k hk
+      simp only [Finset.mem_filter] at hk
+      rw [Nat.mul_div_cancel' hk.2]
+  -- Put the two parts together.
+  rw [← h1, ← h2]
+  exact (add_comm _ _).trans (Finset.sum_filter_add_sum_filter_not _ _ _)
+
 /-- **Key** (Meissel's identity, with a test). Let the test `C'` be what the test `C` says after
 multiplying by the new prime `p`. Then the survivors of `W` and `p` up to `N` passing `C`, plus
 the survivors of `W` up to `N / p` passing `C'`, are the survivors of `W` up to `N` passing `C`:
-the survivors that `p` divides are exactly `p` times the survivors up to `N / p`. -/
+`sum_one_wheel_removed` with value 1 on the numbers passing the test and 0 elsewhere. -/
 theorem filter_one_wheel_removed (W : Finset Nat) (p N : Nat) (C C' : Nat → Prop)
     [DecidablePred C] [DecidablePred C'] (hp : p.Prime) (hW : ∀ q ∈ W, q.Prime) (hpW : p ∉ W)
     (hC : ∀ j, C (p * j) ↔ C' j) :
     ((survivors_upto (insert p W) N).filter C).card + ((survivors_upto W (N / p)).filter C').card
       = ((survivors_upto W N).filter C).card := by
-  -- The new survivors passing C are the old ones passing C that p does not divide.
-  have hins : (survivors_upto (insert p W) N).filter C
-      = ((survivors_upto W N).filter C).filter (fun k => ¬ p ∣ k) := by
-    ext k
-    simp only [survivors_upto, Finset.mem_filter, Finset.forall_mem_insert]
-    tauto
-  -- Those p divides are p times the old survivors up to N / p passing C′:
-  have himg : ((survivors_upto W N).filter C).filter (fun k => p ∣ k)
-      = ((survivors_upto W (N / p)).filter C').image (fun j => p * j) := by
-    ext k
-    simp only [survivors_upto, Finset.mem_filter, Finset.mem_image, Finset.mem_Icc]
-    constructor
-    -- a multiple k = p × (k / p) gives k / p,
-    · rintro ⟨⟨⟨⟨hk1, hkN⟩, hsurv⟩, hkC⟩, hpk⟩
-      have hcancel : p * (k / p) = k := Nat.mul_div_cancel' hpk
-      refine ⟨k / p, ⟨⟨⟨?_, Nat.div_le_div_right hkN⟩, ?_⟩, ?_⟩, hcancel⟩
-      -- which is at least 1,
-      · rcases Nat.eq_zero_or_pos (k / p) with h0 | h0
-        · rw [h0, Nat.mul_zero] at hcancel
-          omega
-        · omega
-      -- survives W (a wheel dividing k / p would divide k),
-      · intro q hq hqj
-        have hqk : q ∣ p * (k / p) := Nat.dvd_mul_left_of_dvd hqj p
-        rw [hcancel] at hqk
-        exact hsurv q hq hqk
-      -- and passes C′ (since p × (k / p) = k passes C).
-      · apply (hC (k / p)).mp
-        rw [hcancel]
-        exact hkC
-    -- Conversely p j for a survivor j up to N / p passing C′:
-    · rintro ⟨j, ⟨⟨⟨hj1, hjN⟩, hsurv⟩, hjC⟩, rfl⟩
-      refine ⟨⟨⟨⟨?_, ?_⟩, ?_⟩, (hC j).mpr hjC⟩, Nat.dvd_mul_right p j⟩
-      -- it is at least 1,
-      · have hpos : 0 < p * j := Nat.mul_pos hp.pos (by omega)
-        omega
-      -- at most N,
-      · calc p * j ≤ p * (N / p) := Nat.mul_le_mul (Nat.le_refl p) hjN
-          _ ≤ N := Nat.mul_div_le N p
-      -- and survives W: a wheel dividing p j divides p or j; it is not p (p is not in W), and it
-      -- does not divide j.
-      · intro q hq hqd
-        rcases (hW q hq).dvd_mul.mp hqd with h | h
-        · have hqp : q = p := (Nat.prime_dvd_prime_iff_eq (hW q hq) hp).mp h
-          exact hpW (by rw [← hqp]; exact hq)
-        · exact hsurv q hq h
-  -- Split the old survivors passing C into p's multiples and the rest,
-  have hsplit := Finset.card_filter_add_card_filter_not
-    (s := (survivors_upto W N).filter C) (fun k => p ∣ k)
-  -- and multiplying by p does not merge numbers.
-  have hinj : Function.Injective (fun j : Nat => p * j) :=
-    fun a b hab => Nat.eq_of_mul_eq_mul_left hp.pos hab
-  rw [himg, Finset.card_image_of_injective _ hinj] at hsplit
-  rw [hins]
-  omega
+  have h := sum_one_wheel_removed (fun k => if C k then 1 else 0) W p N hp hW hpW
+  simp only [hC] at h
+  rwa [← Finset.card_filter, ← Finset.card_filter, ← Finset.card_filter] at h
+
+/-- **Routine.** For distinct primes, being a multiple of every one of them is the same as being a
+multiple of their product. -/
+theorem prod_dvd_iff {S : Finset Nat} (hS : ∀ q ∈ S, q.Prime) (n : Nat) :
+    S.prod id ∣ n ↔ ∀ q ∈ S, q ∣ n :=
+  ⟨fun h q hq => (Finset.dvd_prod_of_mem id hq).trans h,
+   fun h => Finset.prod_primes_dvd n (fun a ha => (hS a ha).prime) h⟩
+
+/-- **Routine.** Dividing the cycle by the product of some of its wheels leaves the product of the
+others. -/
+theorem complement_prod (W S : Finset Nat) (hW : ∀ q ∈ W, q.Prime) (hS : S ⊆ W) :
+    W.prod id / S.prod id = (W \ S).prod id := by
+  have hpos : 0 < S.prod id :=
+    Nat.pos_of_ne_zero (Finset.prod_ne_zero_iff.mpr fun q hq => (hW q (hS hq)).ne_zero)
+  -- The whole product is the others' product times the chosen product.
+  rw [← Finset.prod_sdiff hS]
+  exact Nat.mul_div_cancel _ hpos
 
 /-- **Routine.**
 

@@ -20,12 +20,18 @@ chosen, divided by the fraction's denominator, contributes its remainder.
 Stated multiplied through by the denominator, so everything stays a whole
 number.
 
+Within one column (the wheels including 2 and 3, the column of numbers leaving
+remainder 1 or 5 on division by 6), the same signed count runs over choices of
+the other wheels only, counting the multipliers that put each product's
+multiple in that column.
+
 Each choice of wheels corresponds to one divisor of the cycle, and its sign is
 the Möbius function of that divisor, so this is the identity Germain writes
 with the Möbius function and fractional parts; the remainder divided by the
 denominator is the fractional part.
 
-Proof: `RNSSolutions/Sawtooth.lean`. Metadata: `formalization.yaml`.
+Proof: `RNSSolutions/Sawtooth.lean`; the two counts are cases of
+BuchstabIdentity's `weighted_legendre`. Metadata: `formalization.yaml`.
 
 Source: J. Germain, "The distribution of totatives", Canad. Math. Bull. 48
 (2005), the identity behind Theorem 1.1. `GermainCriterion` rests on it.

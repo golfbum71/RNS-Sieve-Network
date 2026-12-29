@@ -58,9 +58,9 @@ def legendre_count : Prop :=
 
 - `survivors_upto` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The numbers from 1 to `N` that survive every wheel in `W`: none of the wheel sizes divides them.
 
-**Rests on:** no other node (Mathlib and the Vocabulary only)
+**Rests on:** [`BuchstabIdentity.weighted_legendre`](BuchstabIdentity.md#weighted_legendre)
 
-**Proof:** `RNS.Sawtooth.legendre_count_holds` in [`RNSSolutions/Sawtooth.lean`](../../RNSSolutions/Sawtooth.lean)
+**Proof:** `RNS.Sawtooth.legendre_count_step` in [`RNSSolutions/Sawtooth.lean`](../../RNSSolutions/Sawtooth.lean); joined to its inputs in [`RNSSolutions/Assemble.lean`](../../RNSSolutions/Assemble.lean)
 
 <a id="sawtooth_identity"></a>
 ### `sawtooth_identity`
@@ -100,9 +100,9 @@ def sawtooth_identity : Prop :=
 
 - `survivors_upto` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The numbers from 1 to `N` that survive every wheel in `W`: none of the wheel sizes divides them.
 
-**Rests on:** no other node (Mathlib and the Vocabulary only)
+**Rests on:** [`Sawtooth.legendre_count`](Sawtooth.md#legendre_count)
 
-**Proof:** `RNS.Sawtooth.sawtooth_identity_holds` in [`RNSSolutions/Sawtooth.lean`](../../RNSSolutions/Sawtooth.lean)
+**Proof:** `RNS.Sawtooth.sawtooth_identity_step` in [`RNSSolutions/Sawtooth.lean`](../../RNSSolutions/Sawtooth.lean); joined to its inputs in [`RNSSolutions/Assemble.lean`](../../RNSSolutions/Assemble.lean)
 
 <a id="even_split_iff_remainders_cancel"></a>
 ### `even_split_iff_remainders_cancel`
@@ -139,9 +139,9 @@ def even_split_iff_remainders_cancel : Prop :=
 
 - `survivors_upto` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The numbers from 1 to `N` that survive every wheel in `W`: none of the wheel sizes divides them.
 
-**Rests on:** no other node (Mathlib and the Vocabulary only)
+**Rests on:** [`Sawtooth.sawtooth_identity`](Sawtooth.md#sawtooth_identity)
 
-**Proof:** `RNS.Sawtooth.even_split_iff_remainders_cancel_holds` in [`RNSSolutions/Sawtooth.lean`](../../RNSSolutions/Sawtooth.lean)
+**Proof:** `RNS.Sawtooth.even_split_iff_remainders_cancel_step` in [`RNSSolutions/Sawtooth.lean`](../../RNSSolutions/Sawtooth.lean); joined to its inputs in [`RNSSolutions/Assemble.lean`](../../RNSSolutions/Assemble.lean)
 
 <a id="column_legendre_count"></a>
 ### `column_legendre_count`
@@ -181,9 +181,9 @@ def column_legendre_count : Prop :=
 
 - `column_survivors_upto` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The survivors from 1 to `N` in one column: those leaving remainder `r` on division by 6 (5 for the 6n-1 column, 1 for the 6n+1 column).
 
-**Rests on:** no other node (Mathlib and the Vocabulary only)
+**Rests on:** [`BuchstabIdentity.weighted_legendre`](BuchstabIdentity.md#weighted_legendre)
 
-**Proof:** `RNS.Sawtooth.column_legendre_count_holds` in [`RNSSolutions/Sawtooth.lean`](../../RNSSolutions/Sawtooth.lean)
+**Proof:** `RNS.Sawtooth.column_legendre_count_step` in [`RNSSolutions/Sawtooth.lean`](../../RNSSolutions/Sawtooth.lean); joined to its inputs in [`RNSSolutions/Assemble.lean`](../../RNSSolutions/Assemble.lean)
 
 ## Explanation
 
@@ -202,12 +202,14 @@ Published work this node rests on or relates to; each entry says how.
 How this node was found and built, including changes of approach that the final proof does not show.
 
 - 2026-11-05: Add Sawtooth, SurvivorSymmetry, ColumnAction, SpreadBounds (interval), TwinShare
+- 2026-12-29: Outside review: legendre_count and column_legendre_count are now the case of BuchstabIdentity.weighted_legendre with weights 1 (or 1 on one column) and factor 1, instead of a second proof of Legendre's inclusion-exclusion
 
 ## Used by
 
 - [`SpreadBounds`](SpreadBounds.md)
 - [`LehmerExcess`](LehmerExcess.md)
 - [`GermainCriterion`](GermainCriterion.md)
+- [`Sawtooth`](Sawtooth.md)
 - [`BrocardPhases`](BrocardPhases.md)
 - [`LargestGap`](LargestGap.md)
 

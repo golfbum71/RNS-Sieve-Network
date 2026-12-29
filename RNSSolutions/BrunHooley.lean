@@ -6,6 +6,7 @@ Authors: Geoffrey Fischer
 import RNSNetwork.Nodes.BrunHooley.Conclusions
 import RNSNetwork.Nodes.BrunPureSieve.Conclusions
 import RNSNetwork.Nodes.BrunTruncation.Conclusions
+import RNSSolutions.Shared.SurvivorFacts
 import Mathlib
 
 /-!
@@ -82,13 +83,6 @@ private theorem card_Ioc_one (p : Prop) [Decidable p] :
     ((Finset.Ioc 0 1).filter (fun _ : ℕ => p)).card = if p then 1 else 0 := by
   split_ifs with h <;> simp [h]
 
-/-- For distinct prime wheels, the product divides a number exactly when
-every wheel does. -/
-private theorem prod_dvd_iff (D : Finset ℕ) (hD : ∀ q ∈ D, q.Prime) (m : ℕ) :
-    D.prod id ∣ m ↔ ∀ q ∈ D, q ∣ m :=
-  ⟨fun h q hq => dvd_trans (Finset.dvd_prod_of_mem id hq) h,
-   fun h => Finset.prod_primes_dvd m (fun q hq => (hD q hq).prime) h⟩
-
 /-- **Step.**
 
 Brun's sieve stopped at an even number of wheels is an upper sieve on one
@@ -110,7 +104,7 @@ private theorem one_range (hbon : RNS.BrunPureSieve.bonferroni_even_fn) (P : Fin
         if (∀ q ∈ D, q ∣ m) then (-1 : ℤ) ^ D.card else 0 := by
     intro D hD
     have hDP : D ⊆ P := Finset.mem_powerset.mp (Finset.mem_filter.mp hD).1
-    have hiff := prod_dvd_iff D (fun q hq => hP q (hDP hq)) m
+    have hiff := RNS.SurvivorFacts.prod_dvd_iff (fun q hq => hP q (hDP hq)) m
     rw [card_Ioc_one]
     by_cases hd : ∀ q ∈ D, q ∣ m
     · rw [if_pos (hiff.mpr hd), if_pos hd]
