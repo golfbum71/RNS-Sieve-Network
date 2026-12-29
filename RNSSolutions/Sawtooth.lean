@@ -146,6 +146,8 @@ theorem column_legendre_count_step (hL : RNS.BuchstabIdentity.weighted_legendre)
   rw [hset, Finset.natCast_card_filter, h]
   refine Finset.sum_congr rfl (fun S _ => ?_)
   rw [Finset.sum_boole]
+  push_cast
+  rfl
 
 end RNS.Sawtooth
 
