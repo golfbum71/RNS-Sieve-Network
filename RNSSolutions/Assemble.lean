@@ -80,7 +80,7 @@ import RNSSolutions.TerrasStoppingTime
 import RNSSolutions.SmallCycles
 import RNSSolutions.CollatzLaws
 import RNSSolutions.BrocardPhases
-import RNSSolutions.LargestGap
+import RNSSolutions.DiscrepancyBound
 import RNSSolutions.TwinSquareWindow
 import RNSSolutions.BrunSharp
 import RNSSolutions.ErdosSmallGaps
@@ -933,13 +933,14 @@ theorem RNS.GoldbachStacks.distance_rule_holds : RNS.GoldbachStacks.distance_rul
 #print axioms RNS.GoldbachStacks.rail_rule_holds
 #print axioms RNS.GoldbachStacks.distance_rule_holds
 
-/-- `UniformSubdivision`, `BuchstabIdentity` → `LargestGap`: adding one wheel at most doubles the
-largest gap, minus one over the new prime. -/
-theorem RNS.LargestGap.discrepancy_bound_insert_holds : RNS.LargestGap.discrepancy_bound_insert :=
-  RNS.LargestGap.discrepancy_bound_insert_step RNS.UniformSubdivision.frozen_wheels_repeat_holds
+/-- `UniformSubdivision`, `BuchstabIdentity` → `DiscrepancyBound`: adding one wheel at most doubles
+the discrepancy bound, minus one over the new prime. -/
+theorem RNS.DiscrepancyBound.discrepancy_bound_insert_holds :
+    RNS.DiscrepancyBound.discrepancy_bound_insert :=
+  RNS.DiscrepancyBound.discrepancy_bound_insert_step RNS.UniformSubdivision.frozen_wheels_repeat_holds
     RNS.BuchstabIdentity.legendre_phi_recurrence_holds
 
-#print axioms RNS.LargestGap.discrepancy_bound_insert_holds
+#print axioms RNS.DiscrepancyBound.discrepancy_bound_insert_holds
 
 /-- `SquareRootShield` → `TwinSquareWindow`. -/
 theorem RNS.TwinSquareWindow.open_below_next_square_holds : RNS.TwinSquareWindow.open_below_next_square :=

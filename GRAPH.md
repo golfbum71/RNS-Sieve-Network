@@ -806,7 +806,7 @@ graph LR
 
 ### How survivors spread across the cycle
 
-Nodes: [`UniformSubdivision`](docs/nodes/UniformSubdivision.md), [`LehmerSplit`](docs/nodes/LehmerSplit.md), [`SurvivorSymmetry`](docs/nodes/SurvivorSymmetry.md), [`SpreadBounds`](docs/nodes/SpreadBounds.md), [`LargestGap`](docs/nodes/LargestGap.md), [`LehmerExcess`](docs/nodes/LehmerExcess.md), [`GermainCriterion`](docs/nodes/GermainCriterion.md), [`Sawtooth`](docs/nodes/Sawtooth.md), [`MenonIdentity`](docs/nodes/MenonIdentity.md), [`RamanujanSums`](docs/nodes/RamanujanSums.md), [`HurwitzZetaZero`](docs/nodes/HurwitzZetaZero.md), [`TuranCycle`](docs/nodes/TuranCycle.md), [`TraversalOrder`](docs/nodes/TraversalOrder.md), [`MaierMatrix`](docs/nodes/MaierMatrix.md).
+Nodes: [`UniformSubdivision`](docs/nodes/UniformSubdivision.md), [`LehmerSplit`](docs/nodes/LehmerSplit.md), [`SurvivorSymmetry`](docs/nodes/SurvivorSymmetry.md), [`SpreadBounds`](docs/nodes/SpreadBounds.md), [`DiscrepancyBound`](docs/nodes/DiscrepancyBound.md), [`LehmerExcess`](docs/nodes/LehmerExcess.md), [`GermainCriterion`](docs/nodes/GermainCriterion.md), [`Sawtooth`](docs/nodes/Sawtooth.md), [`MenonIdentity`](docs/nodes/MenonIdentity.md), [`RamanujanSums`](docs/nodes/RamanujanSums.md), [`HurwitzZetaZero`](docs/nodes/HurwitzZetaZero.md), [`TuranCycle`](docs/nodes/TuranCycle.md), [`TraversalOrder`](docs/nodes/TraversalOrder.md), [`MaierMatrix`](docs/nodes/MaierMatrix.md).
 
 ```mermaid
 graph LR
@@ -836,7 +836,7 @@ graph LR
     c15["interval_spread_bound"]
     c16["column_imbalance_bound"]
   end
-  subgraph s6["<b>33. LargestGap — the largest discrepancy from the proportional share</b>"]
+  subgraph s6["<b>33. DiscrepancyBound — how far the survivor count strays from its share</b>"]
     c17["discrepancy_bound_insert"]
   end
   subgraph s7["<b>34. LehmerExcess — the closed form for the 6n-1 type (Codecà–Nair)</b>"]
@@ -964,7 +964,7 @@ graph LR
   click c14 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/Sawtooth.md#column_legendre_count" _blank
   click c15 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/SpreadBounds.md#interval_spread_bound" _blank
   click c16 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/SpreadBounds.md#column_imbalance_bound" _blank
-  click c17 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/LargestGap.md#discrepancy_bound_insert" _blank
+  click c17 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/DiscrepancyBound.md#discrepancy_bound_insert" _blank
   click c18 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/LehmerExcess.md#lehmer_excess_closed_form" _blank
   click c19 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/HurwitzZetaZero.md#hurwitz_zeta_at_zero" _blank
   click c20 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/HurwitzZetaZero.md#sin_zeta_at_one" _blank
@@ -2000,7 +2000,7 @@ graph LR
   subgraph s35["64. ShareAsymptotics (in Survivor shares and analytic inputs)"]
     p9["<i>proved in Lean</i>"]
   end
-  subgraph s36["33. LargestGap (in How survivors spread across the cycle)"]
+  subgraph s36["33. DiscrepancyBound (in How survivors spread across the cycle)"]
     c66["discrepancy_bound_insert"]
   end
   subgraph s37["68. MertensSecond (in Survivor shares and analytic inputs)"]
@@ -2131,7 +2131,7 @@ graph LR
   click c65 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/ShareBounds.md#twin_share_le_two_inv_log_sq" _blank
   click p8 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/PrimeNumberTheorem.md" _blank
   click p9 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/ShareAsymptotics.md" _blank
-  click c66 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/LargestGap.md#discrepancy_bound_insert" _blank
+  click c66 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/DiscrepancyBound.md#discrepancy_bound_insert" _blank
   click c8 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/BrunPureSieve.md#bonferroni_even" _blank
   click c9 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/BrunPureSieve.md#bonferroni_odd" _blank
   click c10 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/BrunPureSieve.md#legendre_exact" _blank
@@ -2543,7 +2543,7 @@ The results nothing else builds on, each with everything beneath it.
     - `hardy_littlewood_conjecture` — open conjecture, taken as a hypothesis
     - [`SingularSeries.hardy_littlewood_constant_pos`](docs/nodes/SingularSeries.md#hardy_littlewood_constant_pos) — proved in Lean
     - [`Admissibility.zero_two_admissible`](docs/nodes/Admissibility.md#zero_two_admissible) — proved in Lean
-- [`LargestGap.discrepancy_bound_insert`](docs/nodes/LargestGap.md#discrepancy_bound_insert) — proved in Lean
+- [`DiscrepancyBound.discrepancy_bound_insert`](docs/nodes/DiscrepancyBound.md#discrepancy_bound_insert) — proved in Lean
   - [`UniformSubdivision.frozen_wheels_repeat`](docs/nodes/UniformSubdivision.md#frozen_wheels_repeat) — proved in Lean
   - [`BuchstabIdentity.legendre_phi_recurrence`](docs/nodes/BuchstabIdentity.md#legendre_phi_recurrence) — proved in Lean
 - [`LehmerExcess.lehmer_excess_closed_form`](docs/nodes/LehmerExcess.md#lehmer_excess_closed_form) — proved in Lean
@@ -3256,7 +3256,7 @@ Nodes that apply the RNS to published work: proven results, cited theorems, or s
 - [`BirdseySchay`](docs/nodes/BirdseySchay.md)
   - [J. S. Birdsey and G. Schay, A Sieve for Twin Primes, arXiv:1906.09220 (2019)](https://arxiv.org/abs/1906.09220) — the heuristic (their second method, Eq. 14) and its agreement with Hardy-Littlewood (Eq. 16). The node writes Eq. 14 for pairs (wheel 3 brought in, which halves their product from 5), over the whole range below the square, with their exact correction ratio replaced by its limit e^gamma/2; both versions predict the same as the bound grows
   - [OEIS A005597, decimal expansion of the twin prime constant](https://oeis.org/A005597) — the twin-prime constant and Cohen's form of the conjectured twin count
-- [`LargestGap`](docs/nodes/LargestGap.md)
+- [`DiscrepancyBound`](docs/nodes/DiscrepancyBound.md)
   - [P. Codecà and M. Nair, Extremal values of Delta(x,N), Canad. Math. Bull. 41 (1998), 335-347](https://doi.org/10.4153/CMB-1998-046-3) — Theorem 1(i); Theorem 3(i) for the mean square (read from the paper)
 - [`LehmerExcess`](docs/nodes/LehmerExcess.md)
   - [P. Codecà and M. Nair, Extremal values of Delta(x,N), Canad. Math. Bull. 41 (1998), 335-347](https://doi.org/10.4153/CMB-1998-046-3) — Theorem 2 and the identity in its proof (read from the paper)
@@ -3697,7 +3697,7 @@ Nodes that apply the RNS to published work: proven results, cited theorems, or s
 | 30 | [`BlockingRuns`](docs/nodes/BlockingRuns.md) | blocking runs and the largest survivor gap | proved in Lean |
 | 31 | [`CeilingOvershoot`](docs/nodes/CeilingOvershoot.md) | the wheel product overshoots the primes by about 12% | proved in Lean |
 | 32 | [`BirdseySchay`](docs/nodes/BirdseySchay.md) | the twin share carried below the ceiling | proved in Lean; rests on open conjectures as hypotheses |
-| 33 | [`LargestGap`](docs/nodes/LargestGap.md) | the largest discrepancy from the proportional share | proved in Lean |
+| 33 | [`DiscrepancyBound`](docs/nodes/DiscrepancyBound.md) | how far the survivor count strays from its share | proved in Lean |
 | 34 | [`LehmerExcess`](docs/nodes/LehmerExcess.md) | the closed form for the 6n-1 type (Codecà–Nair) | proved in Lean |
 | 35 | [`GermainCriterion`](docs/nodes/GermainCriterion.md) | Germain's exact criterion for an even split | proved in Lean |
 | 36 | [`Sawtooth`](docs/nodes/Sawtooth.md) | the survivor count minus its proportional share | proved in Lean |

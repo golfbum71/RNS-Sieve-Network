@@ -282,7 +282,7 @@ How this node was found and built, including changes of approach that the final 
 ## Used by
 
 - [`LehmerSplit`](LehmerSplit.md)
-- [`LargestGap`](LargestGap.md)
+- [`DiscrepancyBound`](DiscrepancyBound.md)
 
 ## Files
 

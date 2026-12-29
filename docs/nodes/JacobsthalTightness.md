@@ -6,7 +6,7 @@
 
 ## Explanation
 
-A speed set is tight when the best loneliness is exactly one over the number of runners, as for the consecutive speeds. Speeding up some of the consecutive runners can give new tight sets when every number in a stretch shares a factor with a given number; that is Jacobsthal's problem, the longest run of blocked positions in one wheel cycle (BlockingRuns, LargestGap, KanoldBound, JacobsthalQuadratic). Erdős' long blocked runs give tight sets with the fastest speed about twice the field size minus a logarithm; Pomerance showed sets with the fastest speed below twice the field size minus a constant times the square of a logarithm are not tight. The survey states that closing this gap, and pushing the proved range of speeds toward Tao's question (fastest speed at most twice the field size), would need better bounds for Jacobsthal's problem. The constructions (Goddyn and Wong's Theorems 2.1 and 3.1, sufficiency) are now proved in TightFromBlockedRun at fractional times; the rest stays cited.
+A speed set is tight when the best loneliness is exactly one over the number of runners, as for the consecutive speeds. Speeding up some of the consecutive runners can give new tight sets when every number in a stretch shares a factor with a given number; that is Jacobsthal's problem, the longest run of blocked positions in one wheel cycle (BlockingRuns, KanoldBound, JacobsthalQuadratic). Erdős' long blocked runs give tight sets with the fastest speed about twice the field size minus a logarithm; Pomerance showed sets with the fastest speed below twice the field size minus a constant times the square of a logarithm are not tight. The survey states that closing this gap, and pushing the proved range of speeds toward Tao's question (fastest speed at most twice the field size), would need better bounds for Jacobsthal's problem. The constructions (Goddyn and Wong's Theorems 2.1 and 3.1, sufficiency) are now proved in TightFromBlockedRun at fractional times; the rest stays cited.
 
 ## Published sources
 
@@ -22,7 +22,6 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 
 - [`TightFromBlockedRun`](TightFromBlockedRun.md) — proves the one- and several-runner constructions from blocked runs
 - [`BlockingRuns`](BlockingRuns.md) — Jacobsthal's problem: the longest run of blocked positions in a wheel cycle
-- [`LargestGap`](LargestGap.md) — the largest survivor gap of a cycle
 - [`KanoldBound`](KanoldBound.md) — an explicit bound for Jacobsthal's function
 - [`JacobsthalQuadratic`](JacobsthalQuadratic.md) — the quadratic bound (stronger bounds are now known)
 - [`FieldSizeTimes`](FieldSizeTimes.md) — the consecutive speeds, the basic tight set
