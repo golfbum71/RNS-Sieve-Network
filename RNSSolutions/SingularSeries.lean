@@ -99,13 +99,47 @@ private lemma poly_gap_bound (p : ℝ) (hp1 : 1 ≤ p) :
     rw [abs_le]
     constructor <;> nlinarith [hmulR, hmulL, hp1p, hbound_nonneg, hAnonneg, htarget_eq]
 
+/-- **Step.**
+
+For `k ≥ 2`, the gap between `(p − 1)^k` and `p^(k−1) (p − k)`, divided by `(p − 1)^k`, is at most
+`k (k − 1) 2^(k−1)` over `p²`. -/
+private theorem abs_poly_gap_div_le (p : ℝ) (hp : 2 ≤ p) (k : ℕ) (hk : 2 ≤ k) :
+    |(p - 1) ^ k - p ^ (k - 1) * (p - k)| / (p - 1) ^ k
+      ≤ (k : ℝ) * ((k : ℝ) - 1) * 2 ^ (k - 1) / p ^ 2 := by
+  have hkR : (2 : ℝ) ≤ (k : ℝ) := by exact_mod_cast hk
+  have hp2pos : 0 < p ^ 2 := pow_pos (by linarith) 2
+  have hden_pos : 0 < (p - 1) ^ k := pow_pos (by linarith) k
+  -- Half of k (k − 1) is not negative.
+  have hcoef : 0 ≤ (k : ℝ) * ((k : ℝ) - 1) / 2 :=
+    div_nonneg (mul_nonneg (by linarith) (by linarith)) (by norm_num)
+  -- Write k = m + 2.
+  obtain ⟨m, rfl⟩ : ∃ m, k = m + 2 := ⟨k - 2, by omega⟩
+  -- The polynomial gap is at most (m + 1)(m + 2)/2 × p^m (lemma above).
+  have hgap := poly_gap_bound p (by linarith) m
+  -- p^k ≤ 2^k (p − 1)^k, since p ≤ 2(p − 1).
+  have hpk : p ^ (m + 2) ≤ 2 ^ (m + 2) * (p - 1) ^ (m + 2) := by
+    rw [← mul_pow]
+    exact pow_le_pow_left₀ (by linarith) (by linarith) (m + 2)
+  have hcast : ((m + 2 : ℕ) : ℝ) = (m : ℝ) + 2 := by norm_num
+  rw [hcast] at hcoef
+  rw [show m + 2 - 1 = m + 1 from rfl, hcast]
+  -- Cross-multiply: gap × p² ≤ (k (k − 1)/2) p^k ≤ C (p − 1)^k.
+  rw [div_le_div_iff₀ hden_pos hp2pos]
+  calc |(p - 1) ^ (m + 2) - p ^ (m + 1) * (p - ((m : ℝ) + 2))| * p ^ 2
+      ≤ (((m : ℝ) + 1) * ((m : ℝ) + 2) / 2 * p ^ m) * p ^ 2 :=
+        mul_le_mul_of_nonneg_right hgap hp2pos.le
+    _ = ((m : ℝ) + 2) * ((m : ℝ) + 2 - 1) / 2 * p ^ (m + 2) := by ring
+    _ ≤ ((m : ℝ) + 2) * ((m : ℝ) + 2 - 1) / 2 * (2 ^ (m + 2) * (p - 1) ^ (m + 2)) :=
+        mul_le_mul_of_nonneg_left hpk hcoef
+    _ = ((m : ℝ) + 2) * ((m : ℝ) + 2 - 1) * 2 ^ (m + 1) * (p - 1) ^ (m + 2) := by ring
+
 /-- **Key.**
 
 **Key convergence estimate.** Once `p` exceeds every offset in `T`
 (so `w T p = T.card` exactly, by `w_eq_card_of_lt`), the correction factor's
 deviation from 1 shrinks like `O(1/p^2)` — fast enough for the sum over
 all primes to converge. -/
-private theorem delta_bound_aux (T : Finset Nat) (hk : 1 ≤ T.card) :
+private theorem abs_singular_series_delta_le (T : Finset Nat) (hk : 1 ≤ T.card) :
     ∃ C : Real, 0 ≤ C ∧ ∀ p : Nat, p.Prime → (∀ t ∈ T, t < p) →
       |singular_series_delta T p| ≤ C / (p : Real) ^ 2 := by
   -- Let k be the number of offsets.
@@ -114,15 +148,13 @@ private theorem delta_bound_aux (T : Finset Nat) (hk : 1 ≤ T.card) :
   -- The constant C = k (k − 1) 2^(k−1) is not negative.
   have hC_nonneg : 0 ≤ (k:Real) * ((k:Real) - 1) * 2 ^ (k - 1) :=
     mul_nonneg (mul_nonneg (by linarith) (by linarith)) (by positivity)
-  -- Use it.
   refine ⟨(k : Real) * ((k : Real) - 1) * 2 ^ (k - 1), hC_nonneg, ?_⟩
   -- Take a prime p above every offset.
   intro p hp hp_gt
-  -- p is at least 2, so positive and p − 1 ≠ 0.
+  -- p is at least 2, so p − 1 is positive.
   have hpR2 : (2 : Real) ≤ (p : Real) := by exact_mod_cast hp.two_le
-  have hpR1 : (1 : Real) ≤ (p : Real) := by linarith
-  have hp2pos : (0 : Real) < (p : Real) ^ 2 := pow_pos (by linarith) 2
   have hpm1 : (p : Real) - 1 ≠ 0 := by linarith
+  have hden_pos : (0 : Real) < ((p : Real) - 1) ^ k := pow_pos (by linarith) k
   -- The pattern covers exactly k positions.
   have hw : w T p = k := w_eq_card_of_lt T p hp_gt
   -- So the difference from 1 is −((p − 1)^k − p^(k−1)(p − k)) / (p − 1)^k.
@@ -137,79 +169,20 @@ private theorem delta_bound_aux (T : Finset Nat) (hk : 1 ≤ T.card) :
   · have hδ0 : singular_series_delta T p = 0 := by
       rw [hδ_eq, hk1]
       norm_num
-    rw [hδ0]
-    simp only [abs_zero, ge_iff_le]
-    positivity
-  -- Otherwise k ≥ 2; write k = m + 2.
-  · have hk2 : 2 ≤ k := by omega
-    have hden_pos : (0:Real) < ((p:Real) - 1) ^ k := by positivity
-    obtain ⟨m, hm⟩ : ∃ m, k = m + 2 := ⟨k - 2, by omega⟩
-    have h1 : k - 1 = m + 1 := by omega
-    have h2 : k - 2 = m := by omega
-    -- The polynomial gap is at most (k − 1) k / 2 × p^(k − 2) (lemma above).
-    have hbound_k : |((p:Real) - 1) ^ k - (p:Real) ^ (k - 1) * ((p:Real) - k)|
-        ≤ ((k:Real) - 1) * (k:Real) / 2 * (p:Real) ^ (k - 2) := by
-      have hb := poly_gap_bound (p:Real) hpR1 m
-      have hLHS_eq : ((p:Real) - 1) ^ k - (p:Real) ^ (k - 1) * ((p:Real) - k)
-          = (p - 1) ^ (m + 2) - p ^ (m + 1) * (p - ((m:Real) + 2)) := by
-        rw [h1, hm]; push_cast; ring
-      have hRHS_eq : ((k:Real) - 1) * (k:Real) / 2 * (p:Real) ^ (k - 2)
-          = ((m:Real) + 1) * ((m:Real) + 2) / 2 * p ^ m := by
-        rw [h2, hm]; push_cast; ring
-      rw [hLHS_eq, hRHS_eq]
-      exact hb
-    -- p^k ≤ 2^k (p − 1)^k, since p ≤ 2(p − 1).
-    have hpk_le : (p:Real)^k ≤ 2^k * ((p:Real)-1)^k := by
-      have hstep : (p:Real) ≤ 2 * ((p:Real) - 1) := by linarith
-      have hmono := pow_le_pow_left₀ (by positivity : (0:Real) ≤ (p:Real)) hstep k
-      rwa [mul_pow] at hmono
-    -- Gap × p² ≤ (k (k − 1)/2) p^k,
-    have hXp2 : |((p:Real)-1)^k - (p:Real)^(k-1)*((p:Real)-k)| * (p:Real)^2
-        ≤ ((k:Real)*((k:Real)-1)/2) * (p:Real)^k := by
-      have h0 := mul_le_mul_of_nonneg_right hbound_k (le_of_lt hp2pos)
-      have hexp2 : (k-2)+2 = k := by omega
-      calc |((p:Real)-1)^k - (p:Real)^(k-1)*((p:Real)-k)| * (p:Real)^2
-          ≤ (((k:Real)-1)*(k:Real)/2 * (p:Real)^(k-2)) * (p:Real)^2 := h0
-        _ = ((k:Real)*((k:Real)-1)/2) * (p:Real)^k := by
-            rw [mul_assoc, ← pow_add, hexp2]; ring
-    -- and that is ≤ C × (p − 1)^k.
-    have hCD : ((k:Real)*((k:Real)-1)/2) * (p:Real)^k
-        ≤ ((k:Real)*((k:Real)-1)*2^(k-1)) * ((p:Real)-1)^k := by
-      have hksucc : k = (k - 1) + 1 := by omega
-      have h2k : (2:Real)^k = 2 * 2^(k-1) := by
-        conv_lhs => rw [hksucc]
-        rw [pow_succ]
-        ring
-      have hcoef_nonneg : (0:Real) ≤ (k:Real)*((k:Real)-1)/2 := by nlinarith
-      calc ((k:Real)*((k:Real)-1)/2) * (p:Real)^k
-          ≤ ((k:Real)*((k:Real)-1)/2) * (2^k * ((p:Real)-1)^k) :=
-            mul_le_mul_of_nonneg_left hpk_le hcoef_nonneg
-        _ = ((k:Real)*((k:Real)-1)*2^(k-1)) * ((p:Real)-1)^k := by rw [h2k]; ring
-    -- So C/p² − |gap|/(p − 1)^k ≥ 0.
-    have hnum_nonneg : ((k:Real)*((k:Real)-1)*2^(k-1)) * ((p:Real)-1)^k
-        - |((p:Real)-1)^k - (p:Real)^(k-1)*((p:Real)-k)| * (p:Real)^2 ≥ 0 := by
-      linarith [hXp2, hCD]
-    rw [hδ_eq, abs_div, abs_neg, abs_of_pos hden_pos]
-    have expand : (k:Real)*((k:Real)-1)*2^(k-1) / (p:Real)^2
-        - |((p:Real)-1)^k - (p:Real)^(k-1)*((p:Real)-k)| / ((p:Real)-1)^k
-        = (((k:Real)*((k:Real)-1)*2^(k-1)) * ((p:Real)-1)^k
-            - |((p:Real)-1)^k - (p:Real)^(k-1)*((p:Real)-k)| * (p:Real)^2)
-          / ((p:Real)^2 * ((p:Real)-1)^k) := by
-      field_simp
-    have hge : (k:Real)*((k:Real)-1)*2^(k-1) / (p:Real)^2
-        - |((p:Real)-1)^k - (p:Real)^(k-1)*((p:Real)-k)| / ((p:Real)-1)^k ≥ 0 := by
-      rw [expand]
-      exact div_nonneg hnum_nonneg (by positivity)
-    linarith [hge]
+    rw [hδ0, abs_zero]
+    exact div_nonneg hC_nonneg (sq_nonneg _)
+  -- Otherwise k ≥ 2, and the estimate above applies.
+  · rw [hδ_eq, abs_div, abs_neg, abs_of_pos hden_pos]
+    exact abs_poly_gap_div_le p hpR2 k (by omega)
 
 /-- **Step.**
 
 `∑ ‖δ(p)‖` over all primes converges. Requires `T` nonempty (`hk`),
-matching `delta_bound_aux`'s hypothesis. -/
+matching `abs_singular_series_delta_le`'s hypothesis. -/
 private theorem delta_summable (T : Finset Nat) (hk : 1 ≤ T.card) :
     Summable (fun p : Nat.Primes => ‖singular_series_delta T p‖) := by
   -- The differences are at most C/p² from the point where p exceeds every offset.
-  obtain ⟨C, hC_nonneg, hC⟩ := delta_bound_aux T hk
+  obtain ⟨C, hC_nonneg, hC⟩ := abs_singular_series_delta_le T hk
   -- The sum of p^(−2) over primes converges,
   have hrpow : Summable (fun p : Nat.Primes => (p:ℝ) ^ (-2:ℝ)) :=
     Nat.Primes.summable_rpow.mpr (by norm_num)
@@ -268,7 +241,7 @@ private theorem multipliable_aux (T : Finset Nat) (hk : 1 ≤ T.card) :
   have heq : (fun p : Nat.Primes => singular_series_factor T p)
       = (fun p : Nat.Primes => 1 + singular_series_delta T p) := by
     funext p
-    exact factor_eq_one_add T p
+    exact singular_series_factor_eq_one_add T p
   rw [heq]
   exact hM
 
@@ -280,7 +253,7 @@ private theorem constant_pos_aux (T : Finset Nat) (hT : is_admissible T)
   -- The logarithms of the factors have a finite sum, since the differences from 1 do,
   have hlog : Summable fun p : Nat.Primes => Real.log (singular_series_factor T p) :=
     (Real.summable_log_one_add_of_summable (delta_summable T hk).of_norm).congr
-      fun p => by rw [factor_eq_one_add]
+      fun p => by rw [singular_series_factor_eq_one_add]
   -- so the product of the factors, all positive, is e to that sum, which is positive.
   rw [hardy_littlewood_constant,
     ← Real.rexp_tsum_eq_tprod
@@ -289,12 +262,12 @@ private theorem constant_pos_aux (T : Finset Nat) (hT : is_admissible T)
 
 /-! ## The conclusions that rest on no other node -/
 
-/-- The claim `delta_bound`. -/
-theorem delta_bound_holds : delta_bound := by
-  unfold delta_bound
+/-- The claim `abs_singular_series_factor_sub_one_le`. -/
+theorem abs_singular_series_factor_sub_one_le_holds : abs_singular_series_factor_sub_one_le := by
+  unfold abs_singular_series_factor_sub_one_le
   intro T hk
   -- It is the key lemma, with the difference written out.
-  obtain ⟨C, hC_nonneg, hC⟩ := delta_bound_aux T hk
+  obtain ⟨C, hC_nonneg, hC⟩ := abs_singular_series_delta_le T hk
   refine ⟨C, hC_nonneg, fun p hp hp_gt => ?_⟩
   have h := hC p hp hp_gt
   unfold singular_series_delta at h
@@ -312,7 +285,6 @@ theorem hardy_littlewood_constant_pos_holds : hardy_littlewood_constant_pos := b
 
 /-! ## Local density, as a step from `SurvivorCount` -/
 
--- (Each wheel's survivor share (q − covered)/q = factor × (1 − 1/q)^k.)
 /-- **Routine.** Each wheel's survivor share (q − covered)/q equals its singular-series factor
 times (1 − 1/q)^k. -/
 private theorem local_density_factor_eq (T : Finset Nat) (hk : 1 ≤ T.card) (q : Nat)
@@ -341,19 +313,18 @@ factorization. -/
 theorem local_density_factorization_step
     (h_gen : RNS.SurvivorCount.general_survivor_count) : local_density_factorization := by
   unfold local_density_factorization
-  -- Take an admissible pattern and a limit.
-  intro T limit hT hk
+  -- Take a pattern and a limit.
+  intro T limit hk
   -- The survivor count is the product of (q − covered).
   rw [h_gen T limit]
-  -- Its cast to real numbers is the product of the real differences (covered < q, by
-  -- admissibility).
+  -- Its cast to real numbers is the product of the real differences (covered ≤ q
+  -- on every wheel).
   have hcast_num : ((∏ q ∈ active_primes limit, (q - w T q) : ℕ) : Real)
       = ∏ q ∈ active_primes limit, ((q : Real) - w T q) := by
     rw [Nat.cast_prod]
     apply Finset.prod_congr rfl
     intro q hq
-    have hwlt : w T q < q := hT q (prime_of_mem_active_primes hq)
-    exact Nat.cast_sub hwlt.le
+    exact Nat.cast_sub (w_le T (prime_of_mem_active_primes hq).pos)
   -- The cycle is the product of the wheels.
   have hcast_den : (primorial_modulus limit : Real) = ∏ q ∈ active_primes limit, (q : Real) := by
     unfold primorial_modulus
@@ -367,7 +338,7 @@ theorem local_density_factorization_step
 
 end RNS.SingularSeries
 
-#print axioms RNS.SingularSeries.delta_bound_holds
+#print axioms RNS.SingularSeries.abs_singular_series_factor_sub_one_le_holds
 #print axioms RNS.SingularSeries.factor_multipliable_holds
 #print axioms RNS.SingularSeries.hardy_littlewood_constant_pos_holds
 #print axioms RNS.SingularSeries.local_density_factorization_step

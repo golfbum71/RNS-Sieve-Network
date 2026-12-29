@@ -55,8 +55,8 @@ def mertens_third_remainder : Prop :=
 
 **Justification:** outside source — PrimeNumberTheoremAnd (PNT+), Mertens.E₃.abs_le in PrimeNumberTheoremAnd/IEANTN/Mertens.lean, commit 127b50e33f6033e2147921167a117af96d9ba4ea (2026-10-19), Lean v4.35.0; blueprint Theorem 7.1.8, `Mertens.E₃.abs_le`. Proved in Lean there; taken here as a named hypothesis.
 
-<a id="product_identity"></a>
-### `product_identity`
+<a id="survivor_share_eq_exp_remainder"></a>
+### `survivor_share_eq_exp_remainder`
 
 For any point above 1, the share of numbers left after sieving by every prime up to that point equals e to the minus Euler's constant, times e to the leftover term, divided by the log of the point.
 
@@ -80,7 +80,7 @@ the log of the point.
 7.1.7, PNT+ `Mertens.prod_one_minus_div_prime_eq`, proved here). For `x` above
 1, the survivor share is e to the minus Euler's constant, times e to the
 remainder, over the logarithm of `x`. -/
-def product_identity : Prop :=
+def survivor_share_eq_exp_remainder : Prop :=
   ∀ x : ℝ, 1 < x →
     survivor_share x =
       Real.exp (-Real.eulerMascheroniConstant) * Real.exp (E₃ x) / Real.log x
@@ -93,10 +93,10 @@ def product_identity : Prop :=
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
-**Proof:** `RNS.MertensThird.product_identity_holds` in [`RNSSolutions/MertensThird.lean`](../../RNSSolutions/MertensThird.lean)
+**Proof:** `RNS.MertensThird.survivor_share_eq_exp_remainder_holds` in [`RNSSolutions/MertensThird.lean`](../../RNSSolutions/MertensThird.lean)
 
-<a id="mertens_third"></a>
-### `mertens_third`
+<a id="mertens_third_limit"></a>
+### `mertens_third_limit`
 
 The share left after sieving by every prime up to a point, times the log of the point, gets closer and closer to e to the minus Euler's constant (about 0.561).
 
@@ -114,7 +114,7 @@ point, gets closer and closer to e to the minus Euler's constant (about 0.561).
 
 **Mertens' third theorem, limit form.** The survivor share times the
 logarithm of `x` tends to e to the minus Euler's constant. -/
-def mertens_third : Prop :=
+def mertens_third_limit : Prop :=
   Tendsto (fun x : ℝ => survivor_share x * Real.log x) atTop
     (𝓝 (Real.exp (-Real.eulerMascheroniConstant)))
 ```
@@ -123,15 +123,15 @@ def mertens_third : Prop :=
 
 - `survivor_share` (this node) — The survivor share after the wheels up to `y`: the product, over the primes up to `y`, of one minus one over the prime.
 
-**Rests on:** [`MertensThird.mertens_third_remainder`](MertensThird.md#mertens_third_remainder), [`MertensThird.product_identity`](MertensThird.md#product_identity)
+**Rests on:** [`MertensThird.mertens_third_remainder`](MertensThird.md#mertens_third_remainder), [`MertensThird.survivor_share_eq_exp_remainder`](MertensThird.md#survivor_share_eq_exp_remainder)
 
-**Proof:** `RNS.MertensThird.mertens_third_step` in [`RNSSolutions/MertensThird.lean`](../../RNSSolutions/MertensThird.lean)
+**Proof:** `RNS.MertensThird.mertens_third_limit_step` in [`RNSSolutions/MertensThird.lean`](../../RNSSolutions/MertensThird.lean)
 
 ## Explanation
 
 The survivor share after the wheels up to x (the product over the primes up to x of one minus one over the prime) is e to the minus Euler's constant over log x, times e to a remainder that is at most a constant over log x. The remainder bound is proved in Lean in PrimeNumberTheoremAnd (no sorry) and copied here word for word as a named hypothesis; the identity and the limit form used by other nodes are proved here.
 
-**Key step:** product_identity_holds: the survivor share is a product of (1 − 1/p), which is e to the sum of log(1 − 1/p); PNT+ defines the leftover term so that this exponential is exactly the claimed expression.
+**Key step:** survivor_share_eq_exp_remainder_holds: the survivor share is a product of (1 − 1/p), which is e to the sum of log(1 − 1/p); PNT+ defines the leftover term so that this exponential is exactly the claimed expression.
 
 ## Published sources
 
@@ -157,6 +157,7 @@ How this node was found and built, including changes of approach that the final 
 - 2026-11-06: MertensThird: outside claim is PNT+ E₃.abs_le word for word; identity proved here
 - 2026-11-06: MertensThird, PrimeNumberTheorem: built clean; docs and graph
 - 2026-12-28: Outside review asked to delete mertens_third as a repeat of MertensTauCeti.mertens_third_limit; both are kept as two routes to one theorem, and the texts say so
+- 2026-12-28: Renamed to say what they state: mertens_third is now mertens_third_limit, the name of the same theorem in MertensTauCeti, and product_identity is now survivor_share_eq_exp_remainder
 
 ## Used by
 

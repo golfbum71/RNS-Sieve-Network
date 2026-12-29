@@ -22,12 +22,12 @@ Proved in Lean in PrimeNumberTheoremAnd (PNT+, `Mertens.lean`, no `sorry`;
 checked at commit 127b50e, 2026-10-19). PNT+ builds on a different Lean
 toolchain, so the one result needed from it, the remainder bound
 `mertens_third_remainder`, is copied word for word (with the definition `E₃`)
-and taken as a named hypothesis. The identity `product_identity` (blueprint
+and taken as a named hypothesis. The identity `survivor_share_eq_exp_remainder` (blueprint
 7.1.7) is proved here, with the proof adapted from PNT+, and the limit form
-`mertens_third` (share times logarithm tends to e to the minus Euler's
+`mertens_third_limit` (share times logarithm tends to e to the minus Euler's
 constant), the form other nodes use, follows.
 
-`mertens_third` is the same statement as `MertensTauCeti.mertens_third_limit`, on
+`mertens_third_limit` is the same statement as `MertensTauCeti.mertens_third_limit`, on
 purpose: it is one theorem reached by two routes, not two theorems. Here the
 limit is proved from PNT+'s error bound. There it is copied from Tau Ceti, which
 gets it from its Mertens theorem for number fields, applied to the ordinary
@@ -72,7 +72,7 @@ the log of the point.
 7.1.7, PNT+ `Mertens.prod_one_minus_div_prime_eq`, proved here). For `x` above
 1, the survivor share is e to the minus Euler's constant, times e to the
 remainder, over the logarithm of `x`. -/
-def product_identity : Prop :=
+def survivor_share_eq_exp_remainder : Prop :=
   ∀ x : ℝ, 1 < x →
     survivor_share x =
       Real.exp (-Real.eulerMascheroniConstant) * Real.exp (E₃ x) / Real.log x
@@ -82,7 +82,7 @@ point, gets closer and closer to e to the minus Euler's constant (about 0.561).
 
 **Mertens' third theorem, limit form.** The survivor share times the
 logarithm of `x` tends to e to the minus Euler's constant. -/
-def mertens_third : Prop :=
+def mertens_third_limit : Prop :=
   Tendsto (fun x : ℝ => survivor_share x * Real.log x) atTop
     (𝓝 (Real.exp (-Real.eulerMascheroniConstant)))
 

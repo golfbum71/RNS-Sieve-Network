@@ -48,11 +48,11 @@ open Filter Topology
 
 /-- **Link.** The two copies of Mertens' third theorem are the same statement:
 `MertensTauCeti.mertens_third_limit` (Tau Ceti, over `Nat.primesLE ⌊x⌋₊`, with
-`1 - p⁻¹`) and `MertensThird.mertens_third` (PNT+, over the wheels below
+`1 - p⁻¹`) and `MertensThird.mertens_third_limit` (PNT+, over the wheels below
 `⌊x⌋₊ + 1`, with `1 - 1/p`). Either source can stand in for the other. -/
-theorem mertens_third_limit_iff_mertens_third :
-    RNS.MertensTauCeti.mertens_third_limit ↔ RNS.MertensThird.mertens_third := by
-  unfold RNS.MertensTauCeti.mertens_third_limit RNS.MertensThird.mertens_third
+theorem mertens_third_limit_iff :
+    RNS.MertensTauCeti.mertens_third_limit ↔ RNS.MertensThird.mertens_third_limit := by
+  unfold RNS.MertensTauCeti.mertens_third_limit RNS.MertensThird.mertens_third_limit
     RNS.MertensThird.survivor_share
   simp only [one_div, RNS.WheelFacts.primesLE_eq_active_primes]
 

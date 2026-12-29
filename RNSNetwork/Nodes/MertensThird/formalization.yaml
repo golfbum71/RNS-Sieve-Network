@@ -14,7 +14,7 @@ node:
     is at most a constant over log x. The remainder bound is proved in Lean in PrimeNumberTheoremAnd
     (no sorry) and copied here word for word as a named hypothesis; the identity and the limit form
     used by other nodes are proved here.
-  key_step: "product_identity_holds: the survivor share is a product of (1 − 1/p), which is e to the sum of log(1 − 1/p); PNT+ defines the leftover term so that this exponential is exactly the claimed expression."
+  key_step: "survivor_share_eq_exp_remainder_holds: the survivor share is a product of (1 − 1/p), which is e to the sum of log(1 − 1/p); PNT+ defines the leftover term so that this exponential is exactly the claimed expression."
   notation: |
     $V(x) = \prod_{p \le x} \left(1 - \frac1p\right)$, over primes $p$, is the share that survives the wheels up to $x$, and $\gamma$ is Euler's constant ($0.5772\ldots$).
 
@@ -44,8 +44,8 @@ conclusions:
       the blueprint tool Architect) contain no sorry and no axiom at that commit; not
       rebuilt here (toolchain differs), so `#print axioms` has not been run on it from this repository.
   designated: outside-lean
-- id: product_identity
-  declaration: RNS.MertensThird.product_identity
+- id: survivor_share_eq_exp_remainder
+  declaration: RNS.MertensThird.survivor_share_eq_exp_remainder
   summary: The survivor share equals e to the minus Euler's constant times e to the remainder over log x
     (blueprint Theorem 7.1.7).
   plain: "For any point above 1, the share of numbers left after sieving by every prime up to that point equals e to the minus Euler's constant, times e to the leftover term, divided by the log of the point."
@@ -59,25 +59,25 @@ conclusions:
   - id: lean-proof
     kind: lean-noncompliant
     solution: RNSSolutions/MertensThird.lean
-    declaration: RNS.MertensThird.product_identity_holds
+    declaration: RNS.MertensThird.survivor_share_eq_exp_remainder_holds
     note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only,
       2026-11-06), adapted from PNT+ Mertens.prod_one_minus_div_prime_eq.
   designated: lean-proof
-- id: mertens_third
-  declaration: RNS.MertensThird.mertens_third
+- id: mertens_third_limit
+  declaration: RNS.MertensThird.mertens_third_limit
   summary: The survivor share times log x tends to e to the minus Euler's constant.
   plain: "The share left after sieving by every prime up to a point, times the log of the point, gets closer and closer to e to the minus Euler's constant (about 0.561)."
   math: |
     $$\lim_{x \to \infty} V(x) \log x = e^{-\gamma}$$
   imports:
   - MertensThird.v1.mertens_third_remainder
-  - MertensThird.v1.product_identity
+  - MertensThird.v1.survivor_share_eq_exp_remainder
   imports_status: identified
   justifications:
   - id: lean-proof
     kind: lean-noncompliant
     solution: RNSSolutions/MertensThird.lean
-    declaration: RNS.MertensThird.mertens_third_step
+    declaration: RNS.MertensThird.mertens_third_limit_step
     note: Lean step checked by `lake build RNSSolutions` (standard axioms only, 2026-11-06),
       from its imports taken as named hypotheses.
   designated: lean-proof
@@ -110,3 +110,5 @@ history:
     note: "MertensThird, PrimeNumberTheorem: built clean; docs and graph"
   - date: "2026-12-28"
     note: "Outside review asked to delete mertens_third as a repeat of MertensTauCeti.mertens_third_limit; both are kept as two routes to one theorem, and the texts say so"
+  - date: "2026-12-28"
+    note: "Renamed to say what they state: mertens_third is now mertens_third_limit, the name of the same theorem in MertensTauCeti, and product_identity is now survivor_share_eq_exp_remainder"

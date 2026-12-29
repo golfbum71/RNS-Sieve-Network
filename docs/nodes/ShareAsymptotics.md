@@ -63,7 +63,7 @@ def survivor_share_asymptotic : Prop :=
 - `wheel_survivors_gen` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The positions of the combined cycle left open by the offset pattern `T` on every active wheel.
 - `primorial_modulus` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The length of the combined cycle of all active wheels: the product of every prime below `limit` (the primorial).
 
-**Rests on:** [`SurvivorCount.general_survivor_count`](SurvivorCount.md#general_survivor_count), [`MertensThird.mertens_third`](MertensThird.md#mertens_third)
+**Rests on:** [`SurvivorCount.general_survivor_count`](SurvivorCount.md#general_survivor_count), [`MertensThird.mertens_third_limit`](MertensThird.md#mertens_third_limit)
 
 **Proof:** `RNS.ShareAsymptotics.survivor_share_asymptotic_step` in [`RNSSolutions/ShareAsymptotics.lean`](../../RNSSolutions/ShareAsymptotics.lean)
 
@@ -99,7 +99,7 @@ def twin_share_asymptotic : Prop :=
 - `primorial_modulus` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The length of the combined cycle of all active wheels: the product of every prime below `limit` (the primorial).
 - `odd_twin_product` (this node) — The odd twin product, over the odd primes, of one minus one over (the prime minus 1) squared (about 0.6602; half the classical twin-prime constant).
 
-**Rests on:** [`SurvivorCount.general_survivor_count`](SurvivorCount.md#general_survivor_count), [`TwinShare.twin_share_eq_prod`](TwinShare.md#twin_share_eq_prod), [`TwinShare.twin_share_split`](TwinShare.md#twin_share_split), [`MertensThird.mertens_third`](MertensThird.md#mertens_third)
+**Rests on:** [`SurvivorCount.general_survivor_count`](SurvivorCount.md#general_survivor_count), [`TwinShare.twin_share_eq_prod`](TwinShare.md#twin_share_eq_prod), [`TwinShare.twin_share_split`](TwinShare.md#twin_share_split), [`MertensThird.mertens_third_limit`](MertensThird.md#mertens_third_limit)
 
 **Proof:** `RNS.ShareAsymptotics.twin_share_asymptotic_step` in [`RNSSolutions/ShareAsymptotics.lean`](../../RNSSolutions/ShareAsymptotics.lean)
 
@@ -178,7 +178,7 @@ def twin_share_asymptotic_classical : Prop :=
 - `primorial_modulus` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The length of the combined cycle of all active wheels: the product of every prime below `limit` (the primorial).
 - `twin_prime_classical_constant` ([`TwinConstant`](TwinConstant.md)) — The classical closed form of the twin-prime constant, about 1.3203: 2 times the product over the odd primes of one minus one over (the prime minus one) squared.
 
-**Rests on:** [`SurvivorCount.general_survivor_count`](SurvivorCount.md#general_survivor_count), [`TwinShare.twin_share_eq_prod`](TwinShare.md#twin_share_eq_prod), [`TwinShare.twin_share_split`](TwinShare.md#twin_share_split), [`MertensThird.mertens_third`](MertensThird.md#mertens_third)
+**Rests on:** [`SurvivorCount.general_survivor_count`](SurvivorCount.md#general_survivor_count), [`TwinShare.twin_share_eq_prod`](TwinShare.md#twin_share_eq_prod), [`TwinShare.twin_share_split`](TwinShare.md#twin_share_split), [`MertensThird.mertens_third_limit`](MertensThird.md#mertens_third_limit)
 
 **Proof:** `RNS.ShareAsymptotics.twin_share_asymptotic_classical_step` in [`RNSSolutions/ShareAsymptotics.lean`](../../RNSSolutions/ShareAsymptotics.lean)
 
@@ -223,7 +223,7 @@ def pattern_share_asymptotic : Prop :=
 - `primorial_modulus` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The length of the combined cycle of all active wheels: the product of every prime below `limit` (the primorial).
 - `hardy_littlewood_constant` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The Hardy–Littlewood constant of an offset pattern: the product of every wheel's correction factor, over all primes.
 
-**Rests on:** [`SingularSeries.local_density_factorization`](SingularSeries.md#local_density_factorization), [`SingularSeries.factor_multipliable`](SingularSeries.md#factor_multipliable), [`MertensThird.mertens_third`](MertensThird.md#mertens_third)
+**Rests on:** [`SingularSeries.local_density_factorization`](SingularSeries.md#local_density_factorization), [`SingularSeries.factor_multipliable`](SingularSeries.md#factor_multipliable), [`MertensThird.mertens_third_limit`](MertensThird.md#mertens_third_limit)
 
 **Proof:** `RNS.ShareAsymptotics.pattern_share_asymptotic_step` in [`RNSSolutions/ShareAsymptotics.lean`](../../RNSSolutions/ShareAsymptotics.lean)
 

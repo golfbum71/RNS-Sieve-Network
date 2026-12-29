@@ -18,7 +18,7 @@ import Mathlib.Tactic.Linarith
 Imports claims only. `mertens_third_remainder` is an outside source (PNT+
 `Mertens.E₃.abs_le`, copied word for word) and is not proved here.
 
-`product_identity_holds` is adapted from PNT+ `Mertens.prod_one_minus_div_prime_eq`
+`survivor_share_eq_exp_remainder_holds` is adapted from PNT+ `Mertens.prod_one_minus_div_prime_eq`
 (PrimeNumberTheoremAnd, `PrimeNumberTheoremAnd/IEANTN/Mertens.lean`, commit
 127b50e, Apache 2.0): the only change is the first step, matching the
 network's wheels (primes below `⌊x⌋₊ + 1`) with PNT+'s primes in `Ioc 0 ⌊x⌋₊`.
@@ -33,8 +33,8 @@ namespace RNS.MertensThird
 
 open Filter Topology
 
-/-- The claim `product_identity` (PNT+ blueprint Theorem 7.1.7). -/
-theorem product_identity_holds : product_identity := by
+/-- The claim `survivor_share_eq_exp_remainder` (PNT+ blueprint Theorem 7.1.7). -/
+theorem survivor_share_eq_exp_remainder_holds : survivor_share_eq_exp_remainder := by
   -- Take a point above 1.
   intro x hx
   -- Write the share as the product over the primes from 1 to x, which is how PNT+ writes it.
@@ -53,9 +53,9 @@ theorem product_identity_holds : product_identity := by
   -- Clear denominators.
   field_simp
 
-/-- The claim `mertens_third`, from the bound on the leftover term (`mertens_third_remainder`) as a
-named hypothesis. -/
-theorem mertens_third_step (h : mertens_third_remainder) : mertens_third := by
+/-- The claim `mertens_third_limit`, from the bound on the leftover term
+(`mertens_third_remainder`) as a named hypothesis. -/
+theorem mertens_third_limit_step (h : mertens_third_remainder) : mertens_third_limit := by
   -- The leftover term is at most C / log x.
   obtain ⟨C, hC⟩ := h
   -- So the leftover term tends to 0:
@@ -73,17 +73,17 @@ theorem mertens_third_step (h : mertens_third_remainder) : mertens_third := by
     ((Real.continuous_exp.tendsto 0).comp hE).const_mul _
   rw [Real.exp_zero, mul_one] at h2
   -- That expression equals share × log x from 1 on, by the identity above.
-  unfold mertens_third
+  unfold mertens_third_limit
   refine h2.congr' ?_
   filter_upwards [Filter.eventually_gt_atTop (1 : ℝ)] with x hx
   show Real.exp (-Real.eulerMascheroniConstant) * Real.exp (E₃ x) =
     survivor_share x * Real.log x
   -- log x is not zero there.
   have hl : Real.log x ≠ 0 := (Real.log_pos hx).ne'
-  rw [product_identity_holds x hx]
+  rw [survivor_share_eq_exp_remainder_holds x hx]
   rw [div_mul_cancel₀ _ hl]
 
 end RNS.MertensThird
 
-#print axioms RNS.MertensThird.product_identity_holds
-#print axioms RNS.MertensThird.mertens_third_step
+#print axioms RNS.MertensThird.survivor_share_eq_exp_remainder_holds
+#print axioms RNS.MertensThird.mertens_third_limit_step

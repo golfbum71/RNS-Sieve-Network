@@ -18,9 +18,7 @@ Proof: `RNSSolutions/SingularSeries.lean`. Only the local-density claim
 assumes another node's claim (`SurvivorCount.general_survivor_count`).
 Metadata: `formalization.yaml`.
 
-Source of record: `rns_sieve_6.lean`, Part B Steps 3 and 4. The same
-convergence and positivity results are packaged separately, Comparator-ready,
-in the `HardyLittlewood` repository.
+Source of record: `rns_sieve_6.lean`, Part B Steps 3 and 4.
 -/
 
 namespace RNS.SingularSeries
@@ -33,7 +31,7 @@ by the wheel size squared.
 a constant such that, at every wheel larger than all the offsets, the
 correction factor differs from 1 by at most that constant divided by the
 wheel size squared. -/
-def delta_bound : Prop :=
+def abs_singular_series_factor_sub_one_le : Prop :=
   ∀ T : Finset Nat, 1 ≤ T.card → ∃ C : Real, 0 ≤ C ∧
     ∀ p : Nat, p.Prime → (∀ t ∈ T, t < p) →
       |singular_series_factor T p - 1| ≤ C / (p : Real) ^ 2
@@ -60,16 +58,17 @@ one. -/
 def hardy_littlewood_constant_pos : Prop :=
   ∀ T : Finset Nat, is_admissible T → 1 ≤ T.card → 0 < hardy_littlewood_constant T
 
-/-- In plain words: For an admissible pattern with at least one offset, the share of the cycle where
-it survives equals the product of its correction factors times the naive guess (each wheel blocking
+/-- In plain words: For any pattern with at least one offset, the share of the cycle where it
+survives equals the product of its correction factors times the naive guess (each wheel blocking
 independently, as if the offsets were random).
 
-**Exact local density.** For a nonempty admissible pattern, the fraction
+**Exact local density.** For a nonempty pattern, the fraction
 of the combined cycle that survives every active wheel equals the product of
 those wheels' correction factors times the naive guess, the product of
-(1 minus one over the wheel size) raised to the number of offsets. -/
+(1 minus one over the wheel size) raised to the number of offsets. The pattern
+need not be admissible: if it covers a whole active wheel, both sides are 0. -/
 def local_density_factorization : Prop :=
-  ∀ (T : Finset Nat) (limit : Nat), is_admissible T → 1 ≤ T.card →
+  ∀ (T : Finset Nat) (limit : Nat), 1 ≤ T.card →
     ((wheel_survivors_gen T limit).card : Real) / (primorial_modulus limit : Real)
       = (∏ q ∈ active_primes limit, singular_series_factor T q)
         * ∏ q ∈ active_primes limit, (1 - 1 / (q : Real)) ^ T.card

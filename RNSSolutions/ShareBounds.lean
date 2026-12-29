@@ -117,9 +117,13 @@ private theorem harmonic_le_prod (N : Nat) :
     -- that sum is the product over the wheels of (geometric sum / q^N);
     _ = ∏ q ∈ active_primes (N + 1),
           ((∑ i ∈ Finset.range (N + 1), (q : Real) ^ i) / (q : Real) ^ N) := by
-        rw [hrecip, hsigma, Finset.prod_div_distrib]
-        push_cast
-        rfl
+        rw [hrecip, hsigma, Nat.cast_prod, Nat.cast_prod, ← Finset.prod_div_distrib]
+        refine Finset.prod_congr rfl (fun q _ => ?_)
+        -- (only the passage from whole to real numbers is left, term by term)
+        have hsum : ((∑ i ∈ Finset.range (N + 1), q ^ i : Nat) : Real)
+            = ∑ i ∈ Finset.range (N + 1), (q : Real) ^ i :=
+          (Nat.cast_sum _ _).trans (Finset.sum_congr rfl fun i _ => Nat.cast_pow q i)
+        rw [hsum, Nat.cast_pow]
     -- and each factor is at most q/(q − 1) (lemma above).
     _ ≤ ∏ q ∈ active_primes (N + 1), ((q : Real) / ((q : Real) - 1)) := by
         refine Finset.prod_le_prod₀ (fun q _ => by positivity) (fun q hq => ?_)
@@ -166,15 +170,9 @@ theorem survivor_share_le_inv_log_step (hgen : general_survivor_count) :
     field_simp
   -- Rewrite the share as the product of (q − 1)/q.
   rw [share_eq_prod hgen limit]
-  -- The product of q/(q − 1) is positive (it is at least a positive log),
-  have hApos : 0 < ∏ q ∈ active_primes limit, ((q : Real) / ((q : Real) - 1)) := by linarith
-  -- so the share is 1 over it,
-  have hs : ∏ q ∈ active_primes limit, (((q : Real) - 1) / q)
-      = 1 / ∏ q ∈ active_primes limit, ((q : Real) / ((q : Real) - 1)) := by
-    field_simp
-    linarith
+  -- Since the two products multiply to 1, the share is 1 over the product of q/(q − 1),
   -- and 1 over a bigger number is smaller: share ≤ 1 / log(bound).
-  rw [hs]
+  rw [eq_one_div_of_mul_eq_one_left hprod]
   exact one_div_le_one_div_of_le hlog hA
 
 /-- **The twin share is at most twice the square of that**, as a step from the
@@ -192,7 +190,6 @@ theorem twin_share_le_two_inv_log_sq_step (htwin : twin_survivor_count)
     refine Finset.prod_nonneg (fun q hq => ?_)
     have h2 : (2 : Real) ≤ q := by exact_mod_cast (prime_of_mem_active_primes hq).two_le
     exact div_nonneg (by linarith) (by linarith)
-  -- the twin share, factor by factor
   -- The twin share as a product, factor by factor:
   have htw : ((wheel_survivors limit).card : Real) / (primorial_modulus limit : Real)
       = ∏ q ∈ active_primes limit, ((if q = 2 then (1 : Real) else (q : Real) - 2) / q) := by
@@ -205,6 +202,10 @@ theorem twin_share_le_two_inv_log_sq_step (htwin : twin_survivor_count)
     · have h3 : 2 ≤ q := (prime_of_mem_active_primes hq).two_le
       rw [if_neg h, if_neg h, Nat.cast_sub h3]
       simp
+  -- A wheel other than 2 is at least 3.
+  have hthree : ∀ q ∈ active_primes limit, q ≠ 2 → (3 : Real) ≤ q := fun q hq h => by
+    have := (prime_of_mem_active_primes hq).two_le
+    exact_mod_cast (show 3 ≤ q by omega)
   -- Each factor is at most (2 for the wheel of size 2, else 1) times ((q − 1)/q)²:
   have hfac : ∀ q ∈ active_primes limit,
       (if q = 2 then (1 : Real) else (q : Real) - 2) / q
@@ -215,9 +216,7 @@ theorem twin_share_le_two_inv_log_sq_step (htwin : twin_survivor_count)
     · subst h
       norm_num
     -- for q ≥ 3, (q − 2)/q ≤ (q − 1)²/q², since q(q − 2) ≤ (q − 1)².
-    · have h3 : (3 : Real) ≤ q := by
-        have := (prime_of_mem_active_primes hq).two_le
-        exact_mod_cast (show 3 ≤ q by omega)
+    · have h3 := hthree q hq h
       rw [if_neg h, if_neg h, one_mul, div_pow, div_le_div_iff₀ (by linarith) (by positivity)]
       nlinarith
   -- Multiply the factor bounds (all factors are not negative).
@@ -225,9 +224,7 @@ theorem twin_share_le_two_inv_log_sq_step (htwin : twin_survivor_count)
       by_cases h : q = 2
       · subst h
         norm_num
-      · have h3 : (3 : Real) ≤ q := by
-          have := (prime_of_mem_active_primes hq).two_le
-          exact_mod_cast (show 3 ≤ q by omega)
+      · have h3 := hthree q hq h
         rw [if_neg h]
         exact div_nonneg (by linarith) (by linarith)) hfac
   -- Split the right side: the 2 appears once (if the wheel of size 2 is active), times the square
@@ -243,6 +240,6 @@ theorem twin_share_le_two_inv_log_sq_step (htwin : twin_survivor_count)
   have hsq0 : 0 ≤ (∏ q ∈ active_primes limit, (((q : Real) - 1) / q)) ^ 2 := by positivity
   -- Combine.
   rw [htw]
-  nlinarith
+  exact hle.trans (mul_le_mul htwo hsq hsq0 (by norm_num))
 
 end RNS.ShareBounds

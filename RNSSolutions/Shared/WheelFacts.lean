@@ -17,9 +17,10 @@ Small facts read straight off the shared definitions, kept once.
 * `prime_of_mem_active_primes`: every active wheel is a prime.
 * `primorial_modulus_pos`: the combined cycle is positive.
 * `primesLE_eq_active_primes`: Mathlib's "primes up to n" are the wheels below n + 1.
+* `w_le`: a pattern covers at most every position of a wheel.
 * `w_eq_card_of_lt`, `w_singleton_zero`: positions covered by a pattern whose
   offsets are all below the wheel, and by the single offset 0.
-* `singular_series_delta`, `factor_eq_one_add`: a wheel's singular-series
+* `singular_series_delta`, `singular_series_factor_eq_one_add`: a wheel's singular-series
   factor, written as 1 plus a small difference.
 * `card_ap_offsets_le`: an evenly spaced run has at most as many offsets as terms.
 * `w_ap_offsets_of_dvd`: a wheel dividing the spacing of an evenly spaced run
@@ -52,6 +53,17 @@ theorem primesLE_eq_active_primes (n : ℕ) : Nat.primesLE n = active_primes (n 
   rw [Nat.primesLE_eq_filter_range]
   rfl
 
+/-- **Routine.** A pattern covers at most `q` positions on the wheel of size `q`. -/
+theorem w_le (T : Finset Nat) {q : Nat} (hq : 0 < q) : w T q ≤ q := by
+  unfold w
+  -- The covered positions are remainders, so they lie in 0, 1, ..., q − 1.
+  calc (T.image (fun t => t % q)).card ≤ (Finset.range q).card := by
+        apply Finset.card_le_card
+        intro x hx
+        obtain ⟨t, _, rfl⟩ := Finset.mem_image.mp hx
+        exact Finset.mem_range.mpr (Nat.mod_lt t hq)
+    _ = q := Finset.card_range q
+
 /-- **Routine.** If every offset is below the wheel, the pattern covers exactly as many positions as
 it has offsets. -/
 theorem w_eq_card_of_lt (T : Finset Nat) (p : Nat) (hT : ∀ t ∈ T, t < p) :
@@ -79,7 +91,7 @@ noncomputable def singular_series_delta (T : Finset Nat) (p : Nat) : Real :=
   singular_series_factor T p - 1
 
 /-- **Routine.** The factor is 1 plus that difference. -/
-theorem factor_eq_one_add (T : Finset Nat) (p : Nat) :
+theorem singular_series_factor_eq_one_add (T : Finset Nat) (p : Nat) :
     singular_series_factor T p = 1 + singular_series_delta T p := by
   unfold singular_series_delta
   ring

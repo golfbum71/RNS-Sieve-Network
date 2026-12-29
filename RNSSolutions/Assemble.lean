@@ -496,7 +496,7 @@ theorem RNS.PolyaCutoff.polya_cutoff_share_of_mertens_third
     (h : RNS.MertensThird.mertens_third_remainder) : RNS.PolyaCutoff.polya_cutoff_share :=
   RNS.PolyaCutoff.polya_cutoff_share_step
     (RNS.ShareAsymptotics.pattern_share_asymptotic_step RNS.SingularSeries.local_density_factorization_holds
-      RNS.SingularSeries.factor_multipliable_holds (RNS.MertensThird.mertens_third_step h))
+      RNS.SingularSeries.factor_multipliable_holds (RNS.MertensThird.mertens_third_limit_step h))
 
 #print axioms RNS.PolyaCutoff.polya_cutoff_share_of_mertens_third
 
@@ -531,7 +531,7 @@ The remaining hypothesis is the outside claim `MertensThird.mertens_third_remain
 theorem RNS.SmallWheelSurvivors.small_wheel_survivors_of_mertens_third
     (h : RNS.MertensThird.mertens_third_remainder) : RNS.SmallWheelSurvivors.small_wheel_survivors :=
   RNS.SmallWheelSurvivors.small_wheel_survivors_step RNS.SmallWheelSurvivors.legendre_error_holds
-    (RNS.MertensThird.mertens_third_step h)
+    (RNS.MertensThird.mertens_third_limit_step h)
 
 #print axioms RNS.SmallWheelSurvivors.legendre_error_holds
 #print axioms RNS.SmallWheelSurvivors.small_wheel_survivors_of_mertens_third

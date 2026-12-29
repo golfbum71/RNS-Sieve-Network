@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Geoffrey Fischer
 -/
 import RNSNetwork.Nodes.GallagherLocal.Conclusions
+import RNSSolutions.Shared.WheelFacts
 import Mathlib
 
 /-!
@@ -25,19 +26,6 @@ over the wheel) to the `k`. Summing over the `p` positions and dividing by
 namespace RNS.GallagherLocal
 
 open Filter Topology
-
-/-- **Routine.**
-
-A pattern occupies at most `p` positions on the wheel of size `p`. -/
-private theorem w_le (T : Finset Nat) {p : Nat} (hp : 0 < p) : w T p ≤ p := by
-  unfold w
-  -- The covered positions are remainders, so they lie in 0, 1, ..., p − 1.
-  calc (T.image (fun t => t % p)).card ≤ (Finset.range p).card := by
-        apply Finset.card_le_card
-        intro x hx
-        obtain ⟨t, _, rfl⟩ := Finset.mem_image.mp hx
-        exact Finset.mem_range.mpr (Nat.mod_lt t hp)
-    _ = p := Finset.card_range p
 
 /-- **Routine.**
 
@@ -270,7 +258,7 @@ theorem one_wheel_average_holds : one_wheel_average := by
           refine Finset.sum_congr rfl (fun T hT => ?_)
           have hcard : T.card = k := (Finset.mem_powersetCard.mp hT).2
           unfold one_wheel_factor
-          rw [hcard, Nat.cast_sub (w_le T hp0),
+          rw [hcard, Nat.cast_sub (WheelFacts.w_le T hp0),
             show (1 : ℝ) - (w T p : ℝ) / p = ((p : ℝ) - w T p) / p by
               rw [sub_div, div_self hpR.ne'],
             div_div]

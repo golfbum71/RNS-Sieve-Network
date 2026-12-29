@@ -74,7 +74,7 @@ private theorem singular_series_factor_odd_eq_classical (p : Nat.Primes) (hp2 : 
       = 1 - 1 / (((p : ℕ) : Real) - 1) ^ 2 := by
   -- An odd prime is above 2.
   have hgt : 2 < (p : ℕ) := lt_of_le_of_ne p.2.two_le (Ne.symm hp2)
-  rw [factor_eq_one_add, delta_eq_twin (p : ℕ) hgt]
+  rw [singular_series_factor_eq_one_add, delta_eq_twin (p : ℕ) hgt]
   ring
 
 /-- **Routine.** In a convergent product, replacing one nonzero factor by 1 divides the product by

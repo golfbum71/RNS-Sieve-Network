@@ -48,7 +48,7 @@ conclusions:
     $$\lim_{x \to \infty} \frac{\Phi_{W_x}(x) \cdot \log\log x}{x} = e^{-\gamma}$$
   imports:
   - SmallWheelSurvivors.v1.legendre_error
-  - MertensThird.v1.mertens_third
+  - MertensThird.v1.mertens_third_limit
   imports_status: identified
   justifications:
   - id: lean-proof

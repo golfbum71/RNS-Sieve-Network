@@ -551,7 +551,7 @@ graph LR
     c4["ap_offsets_admissible_iff"]
   end
   subgraph s2["<b>6. SingularSeries — the correction constant exists and is positive</b>"]
-    c5["delta_bound"]
+    c5["abs_singular_series_factor_sub_one_le"]
     c6["factor_multipliable"]
     c7["hardy_littlewood_constant_pos"]
     c8["local_density_factorization"]
@@ -752,7 +752,7 @@ graph LR
   click c4 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/Admissibility.md#ap_offsets_admissible_iff" _blank
   click c49 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/SurvivorCount.md#general_survivor_count" _blank
   click c50 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/SurvivorCount.md#twin_survivor_count" _blank
-  click c5 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/SingularSeries.md#delta_bound" _blank
+  click c5 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/SingularSeries.md#abs_singular_series_factor_sub_one_le" _blank
   click c6 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/SingularSeries.md#factor_multipliable" _blank
   click c7 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/SingularSeries.md#hardy_littlewood_constant_pos" _blank
   click c8 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/SingularSeries.md#local_density_factorization" _blank
@@ -1525,8 +1525,8 @@ graph LR
   end
   subgraph s2["<b>40. MertensThird — Mertens' third theorem</b>"]
     c3["mertens_third_remainder"]
-    c4["product_identity"]
-    c5["mertens_third"]
+    c4["survivor_share_eq_exp_remainder"]
+    c5["mertens_third_limit"]
   end
   subgraph s3["<b>41. PrimeNumberTheorem — the prime number theorem</b>"]
     c6["pnt_equivalent"]
@@ -1704,8 +1704,8 @@ graph LR
   click c38 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/TwinShare.md#twin_share_eq_prod" _blank
   click c39 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/TwinShare.md#twin_share_split" _blank
   click c3 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/MertensThird.md#mertens_third_remainder" _blank
-  click c4 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/MertensThird.md#product_identity" _blank
-  click c5 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/MertensThird.md#mertens_third" _blank
+  click c4 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/MertensThird.md#survivor_share_eq_exp_remainder" _blank
+  click c5 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/MertensThird.md#mertens_third_limit" _blank
   click c6 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/PrimeNumberTheorem.md#pnt_equivalent" _blank
   click c7 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/PrimeNumberTheorem.md#prime_number_theorem" _blank
   click c8 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/CeilingOvershoot.md#ceiling_overshoot" _blank
@@ -2378,7 +2378,7 @@ The results nothing else builds on, each with everything beneath it.
 - [`Admissibility.admissible_of_small_primes`](docs/nodes/Admissibility.md#admissible_of_small_primes) — proved in Lean
 - [`Admissibility.zero_two_four_not_admissible`](docs/nodes/Admissibility.md#zero_two_four_not_admissible) — proved in Lean
 - [`SurvivorCount.local_survivor_count`](docs/nodes/SurvivorCount.md#local_survivor_count) — proved in Lean
-- [`SingularSeries.delta_bound`](docs/nodes/SingularSeries.md#delta_bound) — proved in Lean
+- [`SingularSeries.abs_singular_series_factor_sub_one_le`](docs/nodes/SingularSeries.md#abs_singular_series_factor_sub_one_le) — proved in Lean
 - [`Pruning.card_wheel_survivors_gen_ap_offsets`](docs/nodes/Pruning.md#card_wheel_survivors_gen_ap_offsets) — proved in Lean
   - [`SurvivorCount.general_survivor_count`](docs/nodes/SurvivorCount.md#general_survivor_count) — proved in Lean
     - [`CRT.crt_map_bijective`](docs/nodes/CRT.md#crt_map_bijective) — proved in Lean
@@ -2483,9 +2483,9 @@ The results nothing else builds on, each with everything beneath it.
   - [`BlockingRuns.blocked_run_is_shift`](docs/nodes/BlockingRuns.md#blocked_run_is_shift) — proved in Lean
     - [`CRT.crt_map_bijective`](docs/nodes/CRT.md#crt_map_bijective) — proved in Lean
 - [`CeilingOvershoot.ceiling_overshoot`](docs/nodes/CeilingOvershoot.md#ceiling_overshoot) — proved in Lean
-  - [`MertensThird.mertens_third`](docs/nodes/MertensThird.md#mertens_third) — proved in Lean
+  - [`MertensThird.mertens_third_limit`](docs/nodes/MertensThird.md#mertens_third_limit) — proved in Lean
     - [`MertensThird.mertens_third_remainder`](docs/nodes/MertensThird.md#mertens_third_remainder) — outside source, proved in Lean in another project
-    - [`MertensThird.product_identity`](docs/nodes/MertensThird.md#product_identity) — proved in Lean
+    - [`MertensThird.survivor_share_eq_exp_remainder`](docs/nodes/MertensThird.md#survivor_share_eq_exp_remainder) — proved in Lean
   - [`PrimeNumberTheorem.prime_number_theorem`](docs/nodes/PrimeNumberTheorem.md#prime_number_theorem) — proved in Lean
     - [`PrimeNumberTheorem.pnt_equivalent`](docs/nodes/PrimeNumberTheorem.md#pnt_equivalent) — outside source, proved in Lean in another project
 - [`BirdseySchay.birdsey_schay_implies_infinite_twin_primes`](docs/nodes/BirdseySchay.md#birdsey_schay_implies_infinite_twin_primes) — proved in Lean, assuming open conjecture(s)
@@ -2503,9 +2503,9 @@ The results nothing else builds on, each with everything beneath it.
         - [`ShareAsymptotics.survivor_share_asymptotic`](docs/nodes/ShareAsymptotics.md#survivor_share_asymptotic) — proved in Lean
           - [`SurvivorCount.general_survivor_count`](docs/nodes/SurvivorCount.md#general_survivor_count) — proved in Lean
             - [`CRT.crt_map_bijective`](docs/nodes/CRT.md#crt_map_bijective) — proved in Lean
-          - [`MertensThird.mertens_third`](docs/nodes/MertensThird.md#mertens_third) — proved in Lean
+          - [`MertensThird.mertens_third_limit`](docs/nodes/MertensThird.md#mertens_third_limit) — proved in Lean
             - [`MertensThird.mertens_third_remainder`](docs/nodes/MertensThird.md#mertens_third_remainder) — outside source, proved in Lean in another project
-            - [`MertensThird.product_identity`](docs/nodes/MertensThird.md#product_identity) — proved in Lean
+            - [`MertensThird.survivor_share_eq_exp_remainder`](docs/nodes/MertensThird.md#survivor_share_eq_exp_remainder) — proved in Lean
         - [`ShareAsymptotics.twin_share_asymptotic_classical`](docs/nodes/ShareAsymptotics.md#twin_share_asymptotic_classical) — proved in Lean
           - [`SurvivorCount.general_survivor_count`](docs/nodes/SurvivorCount.md#general_survivor_count) — proved in Lean
             - [`CRT.crt_map_bijective`](docs/nodes/CRT.md#crt_map_bijective) — proved in Lean
@@ -2515,9 +2515,9 @@ The results nothing else builds on, each with everything beneath it.
             - [`SurvivorCount.general_survivor_count`](docs/nodes/SurvivorCount.md#general_survivor_count) — proved in Lean
               - [`CRT.crt_map_bijective`](docs/nodes/CRT.md#crt_map_bijective) — proved in Lean
           - [`TwinShare.twin_share_split`](docs/nodes/TwinShare.md#twin_share_split) — proved in Lean
-          - [`MertensThird.mertens_third`](docs/nodes/MertensThird.md#mertens_third) — proved in Lean
+          - [`MertensThird.mertens_third_limit`](docs/nodes/MertensThird.md#mertens_third_limit) — proved in Lean
             - [`MertensThird.mertens_third_remainder`](docs/nodes/MertensThird.md#mertens_third_remainder) — outside source, proved in Lean in another project
-            - [`MertensThird.product_identity`](docs/nodes/MertensThird.md#product_identity) — proved in Lean
+            - [`MertensThird.survivor_share_eq_exp_remainder`](docs/nodes/MertensThird.md#survivor_share_eq_exp_remainder) — proved in Lean
       - [`PrimeNumberTheorem.prime_number_theorem`](docs/nodes/PrimeNumberTheorem.md#prime_number_theorem) — proved in Lean
         - [`PrimeNumberTheorem.pnt_equivalent`](docs/nodes/PrimeNumberTheorem.md#pnt_equivalent) — outside source, proved in Lean in another project
       - [`TwinConstant.twin_prime_constant_eq_classical`](docs/nodes/TwinConstant.md#twin_prime_constant_eq_classical) — proved in Lean
@@ -2636,9 +2636,9 @@ The results nothing else builds on, each with everything beneath it.
     - [`SurvivorCount.general_survivor_count`](docs/nodes/SurvivorCount.md#general_survivor_count) — proved in Lean
       - [`CRT.crt_map_bijective`](docs/nodes/CRT.md#crt_map_bijective) — proved in Lean
   - [`TwinShare.twin_share_split`](docs/nodes/TwinShare.md#twin_share_split) — proved in Lean
-  - [`MertensThird.mertens_third`](docs/nodes/MertensThird.md#mertens_third) — proved in Lean
+  - [`MertensThird.mertens_third_limit`](docs/nodes/MertensThird.md#mertens_third_limit) — proved in Lean
     - [`MertensThird.mertens_third_remainder`](docs/nodes/MertensThird.md#mertens_third_remainder) — outside source, proved in Lean in another project
-    - [`MertensThird.product_identity`](docs/nodes/MertensThird.md#product_identity) — proved in Lean
+    - [`MertensThird.survivor_share_eq_exp_remainder`](docs/nodes/MertensThird.md#survivor_share_eq_exp_remainder) — proved in Lean
 - [`ShareAsymptotics.odd_twin_product_eq_classical`](docs/nodes/ShareAsymptotics.md#odd_twin_product_eq_classical) — proved in Lean
 - [`BrunTheorem.brun_theorem`](docs/nodes/BrunTheorem.md#brun_theorem) — proved in Lean
   - [`PatternReciprocals.summable_of_count_bound_rpow`](docs/nodes/PatternReciprocals.md#summable_of_count_bound_rpow) — proved in Lean
@@ -2675,9 +2675,9 @@ The results nothing else builds on, each with everything beneath it.
       - [`SurvivorCount.general_survivor_count`](docs/nodes/SurvivorCount.md#general_survivor_count) — proved in Lean
         - [`CRT.crt_map_bijective`](docs/nodes/CRT.md#crt_map_bijective) — proved in Lean
     - [`SingularSeries.factor_multipliable`](docs/nodes/SingularSeries.md#factor_multipliable) — proved in Lean
-    - [`MertensThird.mertens_third`](docs/nodes/MertensThird.md#mertens_third) — proved in Lean
+    - [`MertensThird.mertens_third_limit`](docs/nodes/MertensThird.md#mertens_third_limit) — proved in Lean
       - [`MertensThird.mertens_third_remainder`](docs/nodes/MertensThird.md#mertens_third_remainder) — outside source, proved in Lean in another project
-      - [`MertensThird.product_identity`](docs/nodes/MertensThird.md#product_identity) — proved in Lean
+      - [`MertensThird.survivor_share_eq_exp_remainder`](docs/nodes/MertensThird.md#survivor_share_eq_exp_remainder) — proved in Lean
 - [`BadWheels.twin_columns_bad_wheels`](docs/nodes/BadWheels.md#twin_columns_bad_wheels) — proved in Lean
 - [`BadWheels.divisors_pairwise_coprime`](docs/nodes/BadWheels.md#divisors_pairwise_coprime) — proved in Lean
 - [`BrunHooley.combined_eq_product`](docs/nodes/BrunHooley.md#combined_eq_product) — proved in Lean
@@ -2805,9 +2805,9 @@ The results nothing else builds on, each with everything beneath it.
 - [`SmallWheelSurvivors.small_wheel_survivors`](docs/nodes/SmallWheelSurvivors.md#small_wheel_survivors) — proved in Lean
   - [`SmallWheelSurvivors.legendre_error`](docs/nodes/SmallWheelSurvivors.md#legendre_error) — proved in Lean
     - [`BrunPureSieve.legendre_exact`](docs/nodes/BrunPureSieve.md#legendre_exact) — proved in Lean
-  - [`MertensThird.mertens_third`](docs/nodes/MertensThird.md#mertens_third) — proved in Lean
+  - [`MertensThird.mertens_third_limit`](docs/nodes/MertensThird.md#mertens_third_limit) — proved in Lean
     - [`MertensThird.mertens_third_remainder`](docs/nodes/MertensThird.md#mertens_third_remainder) — outside source, proved in Lean in another project
-    - [`MertensThird.product_identity`](docs/nodes/MertensThird.md#product_identity) — proved in Lean
+    - [`MertensThird.survivor_share_eq_exp_remainder`](docs/nodes/MertensThird.md#survivor_share_eq_exp_remainder) — proved in Lean
 - [`SieveDataLimits.two_three_bounds`](docs/nodes/SieveDataLimits.md#two_three_bounds) — proved in Lean
 - [`SieveDataLimits.two_three_ends`](docs/nodes/SieveDataLimits.md#two_three_ends) — proved in Lean
 - [`SieveDataLimits.upper_sieve_bound`](docs/nodes/SieveDataLimits.md#upper_sieve_bound) — proved in Lean

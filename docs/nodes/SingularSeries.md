@@ -23,8 +23,8 @@ $`T`$ is **admissible** when $`w_T(p) < p`$ for every prime $`p`$.
 
 ## Claims
 
-<a id="delta_bound"></a>
-### `delta_bound`
+<a id="abs_singular_series_factor_sub_one_le"></a>
+### `abs_singular_series_factor_sub_one_le`
 
 For any pattern with at least one offset, once the wheel is bigger than every offset, its correction factor differs from 1 by at most a constant (chosen for that pattern) divided by the wheel size squared.
 
@@ -48,7 +48,7 @@ by the wheel size squared.
 a constant such that, at every wheel larger than all the offsets, the
 correction factor differs from 1 by at most that constant divided by the
 wheel size squared. -/
-def delta_bound : Prop :=
+def abs_singular_series_factor_sub_one_le : Prop :=
   ∀ T : Finset Nat, 1 ≤ T.card → ∃ C : Real, 0 ≤ C ∧
     ∀ p : Nat, p.Prime → (∀ t ∈ T, t < p) →
       |singular_series_factor T p - 1| ≤ C / (p : Real) ^ 2
@@ -60,7 +60,7 @@ def delta_bound : Prop :=
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
-**Proof:** `RNS.SingularSeries.delta_bound_holds` in [`RNSSolutions/SingularSeries.lean`](../../RNSSolutions/SingularSeries.lean)
+**Proof:** `RNS.SingularSeries.abs_singular_series_factor_sub_one_le_holds` in [`RNSSolutions/SingularSeries.lean`](../../RNSSolutions/SingularSeries.lean)
 
 <a id="factor_multipliable"></a>
 ### `factor_multipliable`
@@ -140,13 +140,13 @@ def hardy_littlewood_constant_pos : Prop :=
 <a id="local_density_factorization"></a>
 ### `local_density_factorization`
 
-For an admissible pattern with at least one offset, the share of the cycle where it survives equals the product of its correction factors times the naive guess (each wheel blocking independently, as if the offsets were random).
+For any pattern with at least one offset, the share of the cycle where it survives equals the product of its correction factors times the naive guess (each wheel blocking independently, as if the offsets were random). If the pattern covers a whole wheel, both are 0.
 
-For a nonempty admissible pattern, the surviving fraction of the cycle equals the correction product times the naive independent-blocking guess.
+For a nonempty pattern, the surviving fraction of the cycle equals the correction product times the naive independent-blocking guess.
 
 **In mathematical notation:**
 
-For an admissible $`T`$ with at least one offset and every limit $`L`$, with $`M = \prod_{q < L} q`$:
+For every pattern $`T`$ with at least one offset and every limit $`L`$, with $`M = \prod_{q < L} q`$:
 
 
 ```math
@@ -154,16 +154,17 @@ For an admissible $`T`$ with at least one offset and every limit $`L`$, with $`M
 ```
 
 ```lean
-/-- In plain words: For an admissible pattern with at least one offset, the share of the cycle where
-it survives equals the product of its correction factors times the naive guess (each wheel blocking
+/-- In plain words: For any pattern with at least one offset, the share of the cycle where it
+survives equals the product of its correction factors times the naive guess (each wheel blocking
 independently, as if the offsets were random).
 
-**Exact local density.** For a nonempty admissible pattern, the fraction
+**Exact local density.** For a nonempty pattern, the fraction
 of the combined cycle that survives every active wheel equals the product of
 those wheels' correction factors times the naive guess, the product of
-(1 minus one over the wheel size) raised to the number of offsets. -/
+(1 minus one over the wheel size) raised to the number of offsets. The pattern
+need not be admissible: if it covers a whole active wheel, both sides are 0. -/
 def local_density_factorization : Prop :=
-  ∀ (T : Finset Nat) (limit : Nat), is_admissible T → 1 ≤ T.card →
+  ∀ (T : Finset Nat) (limit : Nat), 1 ≤ T.card →
     ((wheel_survivors_gen T limit).card : Real) / (primorial_modulus limit : Real)
       = (∏ q ∈ active_primes limit, singular_series_factor T q)
         * ∏ q ∈ active_primes limit, (1 - 1 / (q : Real)) ^ T.card
@@ -171,7 +172,6 @@ def local_density_factorization : Prop :=
 
 **Terms used:**
 
-- `is_admissible` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — An offset pattern is admissible when no wheel is completely covered by it: at every prime, at least one position is left open.
 - `wheel_survivors_gen` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The positions of the combined cycle left open by the offset pattern `T` on every active wheel.
 - `primorial_modulus` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The length of the combined cycle of all active wheels: the product of every prime below `limit` (the primorial).
 - `active_primes` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The wheels in use: every prime below `limit`.
@@ -185,7 +185,7 @@ def local_density_factorization : Prop :=
 
 Each wheel's correction factor differs from 1 by an amount that shrinks like one over the wheel size squared, so the product over all wheels converges, and for an admissible pattern the result is strictly positive. The exact surviving fraction equals the correction product times the naive independent-blocking guess.
 
-**Key step:** delta_bound_aux: once the wheel exceeds every offset the pattern covers exactly k positions, and the factor's distance from 1 is a polynomial gap ((p − 1)^k − p^(k−1)(p − k)) over (p − 1)^k, which is of size k²/p²; summable over primes, so the product converges, and with no factor 0 its value is positive.
+**Key step:** abs_singular_series_delta_le: once the wheel exceeds every offset the pattern covers exactly k positions, and the factor's distance from 1 is a polynomial gap ((p − 1)^k − p^(k−1)(p − k)) over (p − 1)^k, which is of size k²/p²; summable over primes, so the product converges, and with no factor 0 its value is positive.
 
 ## Published sources
 
@@ -199,6 +199,7 @@ How this node was found and built, including changes of approach that the final 
 
 - 2026-11-03: Counting layer: SurvivorCount, SingularSeries, TwinConstant, Assemble
 - 2026-12-28: hardy_littlewood_constant_pos proved as e to the sum of the logarithms of the factors; the earlier route, bounding the tail of the product below by one half, is in this file up to commit 21b4987
+- 2026-12-28: Exact local density no longer asks for an admissible pattern: a pattern that covers a whole wheel makes both sides 0. delta_bound renamed abs_singular_series_factor_sub_one_le
 
 ## Used by
 
