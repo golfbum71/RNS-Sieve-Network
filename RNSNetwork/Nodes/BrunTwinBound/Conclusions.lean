@@ -10,7 +10,7 @@ import RNSNetwork.Nodes.BrunTruncation.Conclusions
 /-!
 # BrunTwinBound — Brun's upper bound for the twin survivors, with every error term
 
-Brun's sieve, stage 4. Join the three stages:
+Join three results:
 
 * `BrunPureSieve`: for a set of prime wheels, the twin survivors among 1 to `N` are
   at most inclusion–exclusion stopped at an even number of wheels;

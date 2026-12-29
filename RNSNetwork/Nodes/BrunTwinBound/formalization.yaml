@@ -8,9 +8,9 @@ node:
   order: 67
   kind: paper
   status: active
-  improves: Joins Brun stages 1 to 3 into one upper bound for the twin survivors with every error term
-    explicit, and links twin primes to twin survivors; stage 4 of Brun's theorem.
-  title: Brun's upper bound for the twin survivors, with every error term (Brun stage 4)
+  improves: Joins BrunPureSieve, BrunTwinCount and BrunTruncation into one upper bound for the twin
+    survivors with every error term explicit, and links twin primes to twin survivors.
+  title: Brun's upper bound for the twin survivors, with every error term
   description: For any finite set of prime wheels, the twin survivors among 1 to N are at most N times (the product of one minus
     each wheel's twin share, plus the sum over the sets of one more wheel than the stopping point of the
     products of their twin shares), plus the total number of twin roots over the sets used. Twin prime
@@ -83,3 +83,5 @@ history:
     note: "BrunTwinBound: match the division form for linarith"
   - date: "2026-11-06"
     note: "BrunTwinBound built clean (Brun stage 4); docs and graph"
+  - date: "2026-12-29"
+    note: "Outside review: Brun stage numbers dropped; twin_g_mem split into twin_g_nonneg and twin_g_le_one"

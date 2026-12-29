@@ -54,28 +54,19 @@ theorem esymm_ite (W : Finset ℕ) (x : ℕ → ℝ) (k : ℕ) :
   unfold esymm_k
   rw [Finset.sum_filter]
 
-/-- **Routine.** The only set with no members is the empty set. -/
-theorem filter_card_zero (W : Finset ℕ) :
-    W.powerset.filter (fun D => D.card = 0) = {∅} := by
-  ext D
-  simp only [Finset.mem_filter, Finset.mem_powerset, Finset.mem_singleton, Finset.card_eq_zero]
-  constructor
-  · exact fun h => h.2
-  · rintro rfl
-    exact ⟨Finset.empty_subset _, rfl⟩
-
 /-- **Routine.** Truncating at 0 wheels leaves just the empty set's term, 1. -/
 theorem trunc_prod_zero (W : Finset ℕ) (x : ℕ → ℝ) : trunc_prod W x 0 = 1 := by
   unfold trunc_prod
   have h : W.powerset.filter (fun D => D.card ≤ 0) = W.powerset.filter (fun D => D.card = 0) :=
     Finset.filter_congr (fun D _ => Nat.le_zero)
-  rw [h, filter_card_zero, Finset.sum_singleton]
+  -- (the sets with no members: only the empty set, Mathlib's `Finset.powersetCard_zero`)
+  rw [h, ← Finset.powersetCard_eq_filter, Finset.powersetCard_zero, Finset.sum_singleton]
   simp
 
 /-- **Routine.** The 0-th elementary symmetric sum is 1. -/
 theorem esymm_zero (W : Finset ℕ) (x : ℕ → ℝ) : esymm_k W x 0 = 1 := by
   unfold esymm_k
-  rw [filter_card_zero, Finset.sum_singleton]
+  rw [← Finset.powersetCard_eq_filter, Finset.powersetCard_zero, Finset.sum_singleton]
   simp
 
 /-- **Key.** Adding one wheel a: the new truncated sum at t + 1 is the old one at t + 1 minus (share
@@ -188,7 +179,7 @@ theorem truncation_error_holds : truncation_error := by
 /-- **Routine.**
 
 The first two terms of the binomial expansion. -/
-theorem pow_add_ge (S y : ℝ) (hS : 0 ≤ S) (hy : 0 ≤ y) (k : ℕ) :
+theorem pow_succ_add_mul_pow_le_add_pow (S y : ℝ) (hS : 0 ≤ S) (hy : 0 ≤ y) (k : ℕ) :
     S ^ (k + 1) + ((k : ℝ) + 1) * y * S ^ k ≤ (S + y) ^ (k + 1) := by
   -- Build up k.
   induction k with
@@ -250,7 +241,7 @@ theorem esymm_power_bound_holds : esymm_power_bound := by
       have ih2' := (le_div_iff₀ hF).mp ih2
       -- The first two binomial terms of (S + share of a)^(k + 1) are at least what is needed (lemma
       -- above).
-      have hpow := pow_add_ge (∑ p ∈ s, x p) (x a) hS hxa k
+      have hpow := pow_succ_add_mul_pow_le_add_pow (∑ p ∈ s, x p) (x a) hS hxa k
       have hk : (0 : ℝ) ≤ ((k : ℝ) + 1) * x a := by positivity
       have h3 := mul_le_mul_of_nonneg_left ih2' hk
       -- Combine.

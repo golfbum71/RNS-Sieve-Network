@@ -125,4 +125,5 @@ import RNSSolutions.Shared.WheelFacts
 import RNSSolutions.Shared.ShareFacts
 import RNSSolutions.Shared.BrunSieveFacts
 import RNSSolutions.Shared.SurvivorFacts
+import RNSSolutions.Shared.PeriodicCount
 import RNSSolutions.ThreeKindTimes

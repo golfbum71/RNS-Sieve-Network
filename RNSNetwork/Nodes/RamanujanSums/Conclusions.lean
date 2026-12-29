@@ -12,8 +12,9 @@ import Mathlib.RingTheory.RootsOfUnity.Complex   -- `Complex.exp`, roots of unit
 Place the positions of one combined cycle evenly around a circle. Add up the
 points that survive every wheel, each turned by a chosen frequency: position
 `k` contributes the cycle's basic turn raised to `k` times the frequency. The
-total is Ramanujan's sum for the cycle length at that frequency, the
-frequency content of the survivor pattern.
+total is the frequency content of the survivor pattern; when the wheels are
+distinct primes it is Ramanujan's sum `c_M(n)` for the cycle length `M` at
+that frequency `n`.
 
 For prime wheels it is a product over the wheels: a wheel contributes its size
 minus 1 if it divides the frequency, and minus 1 if it does not. So each

@@ -5,6 +5,7 @@ Authors: Geoffrey Fischer
 -/
 import RNSNetwork.Nodes.PatternUpperBound.Conclusions
 import RNSNetwork.Nodes.SelbergBound.Conclusions
+import RNSSolutions.Shared.PeriodicCount
 import Mathlib.NumberTheory.SelbergSieve
 import Mathlib.Data.Nat.Count                          -- `Nat.count_add`, `Nat.count_monotone`
 import Mathlib.Data.Nat.Find                           -- `Nat.findGreatest`
@@ -68,94 +69,7 @@ and 3k is at most (k + 1)²), and t⁶ log^k N is at most a constant times N.
 
 namespace RNS.PatternUpperBound
 
-open RNS.BadWheels BoundingSieve
-
-/-! ## Counting one cycle at a time -/
-
-theorem ioc_count_eq (P : ℕ → Prop) [DecidablePred P] (N : ℕ) :
-    ((Finset.Ioc 0 N).filter P).card = Nat.count (fun k => P (k + 1)) N := by
-  rw [Nat.count_eq_card_filter_range]
-  apply Finset.card_nbij' (fun m => m - 1) (fun k => k + 1)
-  · intro m hm
-    rw [Finset.mem_coe, Finset.mem_filter, Finset.mem_Ioc] at hm
-    obtain ⟨⟨h1, h2⟩, h3⟩ := hm
-    rw [Finset.mem_coe, Finset.mem_filter, Finset.mem_range]
-    have h : m - 1 + 1 = m := by omega
-    show m - 1 < N ∧ P (m - 1 + 1)
-    refine ⟨by omega, ?_⟩
-    rw [h]
-    exact h3
-  · intro k hk
-    rw [Finset.mem_coe, Finset.mem_filter, Finset.mem_range] at hk
-    obtain ⟨h1, h2⟩ := hk
-    rw [Finset.mem_coe, Finset.mem_filter, Finset.mem_Ioc]
-    show (0 < k + 1 ∧ k + 1 ≤ N) ∧ P (k + 1)
-    exact ⟨⟨by omega, by omega⟩, h2⟩
-  · intro m hm
-    rw [Finset.mem_coe, Finset.mem_filter, Finset.mem_Ioc] at hm
-    obtain ⟨⟨h1, _⟩, _⟩ := hm
-    show m - 1 + 1 = m
-    omega
-  · intro k _
-    show k + 1 - 1 = k
-    omega
-
-/-- **Routine.** For a property repeating every d, counting up to d + N is the count up to d plus
-the count up to N. -/
-theorem count_period_add (Q : ℕ → Prop) [DecidablePred Q] (d : ℕ)
-    (hQ : ∀ k, Q (d + k) ↔ Q k) (N : ℕ) :
-    Nat.count Q (d + N) = Nat.count Q d + Nat.count Q N := by
-  rw [Nat.count_add]
-  congr 1
-  rw [Nat.count_eq_card_filter_range, Nat.count_eq_card_filter_range,
-    Finset.filter_congr (fun k _ => hQ k)]
-
-/-- **Routine.** For a property repeating every d, counting up to q d + r is q times the count up
-to d plus the count up to r. -/
-theorem count_period_mul (Q : ℕ → Prop) [DecidablePred Q] (d : ℕ)
-    (hQ : ∀ k, Q (d + k) ↔ Q k) (q r : ℕ) :
-    Nat.count Q (q * d + r) = q * Nat.count Q d + Nat.count Q r := by
-  induction q with
-  | zero => simp
-  | succ q ih =>
-    rw [show (q + 1) * d + r = d + (q * d + r) by ring, count_period_add Q d hQ, ih]
-    ring
-
-/-- **Step.** For a property repeating every d, the count up to N differs from N times (the count
-over one period)/d by at most the count over one period. -/
-theorem count_bound_real (Q : ℕ → Prop) [DecidablePred Q] (d : ℕ) (hd : 0 < d)
-    (hQ : ∀ k, Q (d + k) ↔ Q k) (N : ℕ) :
-    |(Nat.count Q N : ℝ) - (N : ℝ) * (Nat.count Q d : ℝ) / (d : ℝ)|
-      ≤ (Nat.count Q d : ℝ) := by
-  have hNd : N / d * d + N % d = N := by
-    rw [Nat.mul_comm]
-    exact Nat.div_add_mod N d
-  have hsplit : Nat.count Q N = N / d * Nat.count Q d + Nat.count Q (N % d) := by
-    have h := count_period_mul Q d hQ (N / d) (N % d)
-    rw [hNd] at h
-    exact h
-  have hc : Nat.count Q (N % d) ≤ Nat.count Q d :=
-    Nat.count_monotone Q (Nat.mod_lt N hd).le
-  have hc' : (Nat.count Q (N % d) : ℝ) ≤ (Nat.count Q d : ℝ) := by exact_mod_cast hc
-  have hc0 : (0 : ℝ) ≤ (Nat.count Q (N % d) : ℝ) := Nat.cast_nonneg _
-  have hdR : (0 : ℝ) < (d : ℝ) := by exact_mod_cast hd
-  have hb : ((N % d : ℕ) : ℝ) ≤ (d : ℝ) := by exact_mod_cast (Nat.mod_lt N hd).le
-  have hR0 : (0 : ℝ) ≤ (Nat.count Q d : ℝ) := Nat.cast_nonneg _
-  have ht0 : (0 : ℝ) ≤ ((N % d : ℕ) : ℝ) * (Nat.count Q d : ℝ) / (d : ℝ) := by positivity
-  have ht1 : ((N % d : ℕ) : ℝ) * (Nat.count Q d : ℝ) / (d : ℝ) ≤ (Nat.count Q d : ℝ) := by
-    rw [div_le_iff₀ hdR]
-    nlinarith [mul_le_mul_of_nonneg_left hb hR0]
-  have hN : (N : ℝ) = ((N / d : ℕ) : ℝ) * (d : ℝ) + ((N % d : ℕ) : ℝ) := by
-    exact_mod_cast hNd.symm
-  have heq : (N : ℝ) * (Nat.count Q d : ℝ) / (d : ℝ)
-      = ((N / d : ℕ) : ℝ) * (Nat.count Q d : ℝ)
-        + ((N % d : ℕ) : ℝ) * (Nat.count Q d : ℝ) / (d : ℝ) := by
-    rw [hN]
-    field_simp <;> ring
-  rw [hsplit]
-  push_cast
-  rw [abs_le]
-  constructor <;> linarith
+open RNS.BadWheels BoundingSieve RNS.PeriodicCount
 
 /-! ## One cycle is the residues where the product of the forms is zero -/
 
@@ -325,7 +239,7 @@ theorem pattern_multiples_count_holds : pattern_multiples_count := by
   have hd : 0 < D.prod id := Finset.prod_pos (fun p hp => (hD p hp).pos)
   have hcount : ((Finset.Ioc 0 N).filter (fun m => D.prod id ∣ pattern_value L m)).card
       = Nat.count (fun k => D.prod id ∣ pattern_value L (k + 1)) N :=
-    ioc_count_eq (fun m => D.prod id ∣ pattern_value L m) N
+    card_filter_Ioc_eq_count (fun m => D.prod id ∣ pattern_value L m) N
   have hper := pattern_period_count L (D.prod id) hd
   rw [pattern_roots_prod L D hD] at hper
   have hb := count_bound_real (fun k => D.prod id ∣ pattern_value L (k + 1)) (D.prod id) hd

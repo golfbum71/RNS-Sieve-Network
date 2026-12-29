@@ -9,8 +9,8 @@ node:
   kind: paper
   status: active
   improves: BrunPureSieve bounds the twin survivors by inclusion-exclusion whose terms count twin
-    multiples of products of wheels; this node counts those multiples, stage 2 of Brun's theorem.
-  title: counting the twin multiples of a set of wheels exactly (Brun stage 2)
+    multiples of products of wheels; this node counts those multiples, used in BrunTwinBound.
+  title: counting the twin multiples of a set of wheels, up to an error of the number of twin roots
   description: For distinct prime wheels with product d, the positions m from 1 to N where d divides m
     times m plus 2 number N times twin_rho divided by d, off by at most twin_rho, where twin_rho is one
     for the wheel at 2 and two for each other wheel, multiplied together. One cycle at a time, with the
@@ -80,3 +80,5 @@ history:
     note: "SelbergTwinRails: prime pairs at any gap and Goldbach pairs (draft); BrunTwinCount: multiples count at any shift"
   - date: "2026-11-09"
     note: "SelbergTwinRails: prime pairs at any gap and Goldbach pairs, built clean (standard axioms); BrunTwinCount: multiples count at any shift"
+  - date: "2026-12-29"
+    note: "Outside review: the twin count is now the shift count at c = 2 (six twin lemmas removed); the periodic-count lemmas moved to the shared PeriodicCount module; title says the count is up to an error of the number of twin roots"

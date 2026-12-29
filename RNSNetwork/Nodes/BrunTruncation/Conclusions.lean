@@ -11,7 +11,8 @@ import Mathlib.Basic.Real.Basic
 /-!
 # BrunTruncation — stopping inclusion–exclusion early for a product of shares
 
-Brun's sieve, stage 3. Give each wheel a share between zero and one (for the
+The error bound for truncating the product of one minus each share, used in
+`BrunTwinBound`. Give each wheel a share between zero and one (for the
 twin pattern, the share of a wheel's cycle that the pattern hits). The share
 that escapes every wheel is the product of one minus each share. Expanding
 that product by inclusion–exclusion and stopping after the sets of at most
@@ -39,7 +40,10 @@ the sets of at most `t` wheels. -/
 def trunc_prod (W : Finset Nat) (x : Nat → ℝ) (t : Nat) : ℝ :=
   ∑ D ∈ W.powerset.filter (fun D => D.card ≤ t), (-1 : ℝ) ^ D.card * ∏ p ∈ D, x p
 
-/-- The sum, over the sets of exactly `k` wheels, of the product of their shares. -/
+/-- The sum, over the sets of exactly `k` wheels, of the product of their shares: the `k`-th
+elementary symmetric sum of the shares. It equals Mathlib's `Multiset.esymm` of the shares
+(`Finset.esymm_map_val`); it is kept in this form because the proofs here add one wheel at a time,
+and Mathlib has no such recurrence for `Multiset.esymm`. -/
 def esymm_k (W : Finset Nat) (x : Nat → ℝ) (k : Nat) : ℝ :=
   ∑ D ∈ W.powerset.filter (fun D => D.card = k), ∏ p ∈ D, x p
 

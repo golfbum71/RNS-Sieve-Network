@@ -190,7 +190,8 @@ For the twin function $`g(m) = m(m+2)`$ and even $`t`$:
 exclusion at an even size gives an upper bound on the twin survivors (the first stage of Brun's
 upper bound).
 
-**Brun's upper bound for the twin pattern.** The positions `n` from 1 to `N`
+**The even-depth truncation inequality for the twin pattern** (the first step towards Brun's
+upper bound). The positions `n` from 1 to `N`
 at which no wheel divides `n (n + 2)` are at most inclusion–exclusion stopped
 at an even number of wheels. -/
 def twin_bonferroni_upper : Prop :=
@@ -243,6 +244,7 @@ How this node was found and built, including changes of approach that the final 
 - 2026-11-06: BrunPureSieve: truncation for any function of the position; twin case (Brun stage 1, draft)
 - 2026-11-06: BrunPureSieve: drop redundant case split
 - 2026-11-06: BrunPureSieve stage 1 built clean; docs and graph
+- 2026-12-29: Outside review: the plain Bonferroni bounds and the exact count are now the function version with g = id (one sum-swap argument instead of two), using the shared SurvivorFacts.prod_dvd_iff; twin_bonferroni_upper described as the first step towards Brun's bound
 
 ## Used by
 

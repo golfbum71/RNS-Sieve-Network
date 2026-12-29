@@ -1876,15 +1876,15 @@ graph LR
     c10["bonferroni_odd_fn"]
     c11["twin_bonferroni_upper"]
   end
-  subgraph s3["<b>65. BrunTwinCount — counting the twin multiples of a set of wheels exactly (Brun stage 2)</b>"]
+  subgraph s3["<b>65. BrunTwinCount — counting the twin multiples of a set of wheels, up to an error of the number of twin roots</b>"]
     c12["twin_multiples_count"]
     c13["shift_multiples_count"]
   end
-  subgraph s4["<b>66. BrunTruncation — stopping inclusion-exclusion early for a product of shares (Brun stage 3)</b>"]
+  subgraph s4["<b>66. BrunTruncation — stopping inclusion-exclusion early for a product of shares</b>"]
     c14["truncation_error"]
     c15["esymm_power_bound"]
   end
-  subgraph s5["<b>67. BrunTwinBound — Brun's upper bound for the twin survivors, with every error term (Brun stage 4)</b>"]
+  subgraph s5["<b>67. BrunTwinBound — Brun's upper bound for the twin survivors, with every error term</b>"]
     c16["twin_sifted_bound"]
     c17["twin_count_le_sifted"]
   end
@@ -3722,9 +3722,9 @@ Nodes that apply the RNS to published work: proven results, cited theorems, or s
 | 61 | [`TuranCycle`](docs/nodes/TuranCycle.md) | Turán's sieve, exactly, on the positions 1 to N | proved in Lean |
 | 62 | [`BrunPureSieve`](docs/nodes/BrunPureSieve.md) | truncated inclusion-exclusion for the wheels (Brun's pure sieve) | proved in Lean |
 | 64 | [`ShareAsymptotics`](docs/nodes/ShareAsymptotics.md) | how fast the survivor and twin shares of the cycle shrink | proved in Lean |
-| 65 | [`BrunTwinCount`](docs/nodes/BrunTwinCount.md) | counting the twin multiples of a set of wheels exactly (Brun stage 2) | proved in Lean |
-| 66 | [`BrunTruncation`](docs/nodes/BrunTruncation.md) | stopping inclusion-exclusion early for a product of shares (Brun stage 3) | proved in Lean |
-| 67 | [`BrunTwinBound`](docs/nodes/BrunTwinBound.md) | Brun's upper bound for the twin survivors, with every error term (Brun stage 4) | proved in Lean |
+| 65 | [`BrunTwinCount`](docs/nodes/BrunTwinCount.md) | counting the twin multiples of a set of wheels, up to an error of the number of twin roots | proved in Lean |
+| 66 | [`BrunTruncation`](docs/nodes/BrunTruncation.md) | stopping inclusion-exclusion early for a product of shares | proved in Lean |
+| 67 | [`BrunTwinBound`](docs/nodes/BrunTwinBound.md) | Brun's upper bound for the twin survivors, with every error term | proved in Lean |
 | 68 | [`MertensSecond`](docs/nodes/MertensSecond.md) | the sum of the reciprocals of the primes (Mertens' second theorem) | proved in Lean |
 | 69 | [`BrunAnalytic`](docs/nodes/BrunAnalytic.md) | how few twin primes there are | proved in Lean |
 | 70 | [`BrunTheorem`](docs/nodes/BrunTheorem.md) | the reciprocals of the twin primes have a finite sum (Brun's theorem) | proved in Lean |
