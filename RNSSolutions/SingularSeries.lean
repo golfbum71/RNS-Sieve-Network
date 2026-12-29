@@ -57,16 +57,6 @@ private theorem singular_series_factor_pos (T : Finset Nat) (hT : is_admissible 
   -- A quotient of positives is positive.
   exact div_pos (mul_pos hpow_pos hnum_pos) hden_pos
 
-/-- The factor minus 1. -/
-private noncomputable def singular_series_delta (T : Finset Nat) (p : Nat) : Real :=
-  singular_series_factor T p - 1
-
-/-- **Routine.** The factor is 1 plus that difference. -/
-private theorem factor_eq_one_add (T : Finset Nat) (p : Nat) :
-    singular_series_factor T p = 1 + singular_series_delta T p := by
-  unfold singular_series_delta
-  ring
-
 /-- **Routine.**
 
 The gap between (p − 1)^k and p^(k−1) (p − k), for k = m + 2, is at most
