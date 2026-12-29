@@ -24,17 +24,6 @@ open RNS.UniformSubdivision
 
 /-- **Routine.**
 
-Nothing survives up to 0. -/
-private theorem survivors_upto_zero (W : Finset Nat) : (survivors_upto W 0).card = 0 := by
-  rw [Finset.card_eq_zero]
-  unfold survivors_upto
-  rw [Finset.filter_eq_empty_iff]
-  intro k hk
-  simp only [Finset.mem_Icc] at hk
-  omega
-
-/-- **Routine.**
-
 Nothing survives up to 0, in any column. -/
 private theorem column_survivors_upto_zero (W : Finset Nat) (r : Nat) :
     (column_survivors_upto W r 0).card = 0 := by
@@ -72,7 +61,7 @@ theorem lehmer_even_split_step (h_rep : frozen_wheels_repeat)
     have hQp : W.prod id * p / p = W.prod id := Nat.mul_div_cancel _ hp.pos
     -- The old cycle repeated p times holds p times its survivors.
     have hrep := h_rep W p 0
-    rw [Nat.add_zero, Nat.mul_comm p (W.prod id), survivors_upto_zero, Nat.add_zero] at hrep
+    rw [Nat.add_zero, Nat.mul_comm p (W.prod id), RNS.SurvivorFacts.survivors_upto_zero, Finset.card_empty, Nat.add_zero] at hrep
     -- p × (old count) = k t × (old count) + (old count).
     have hpφ : p * (survivors_upto W (W.prod id)).card
         = k * t * (survivors_upto W (W.prod id)).card + (survivors_upto W (W.prod id)).card := by

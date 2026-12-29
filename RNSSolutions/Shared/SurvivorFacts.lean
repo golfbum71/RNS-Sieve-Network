@@ -112,6 +112,10 @@ theorem filter_one_wheel_removed (W : Finset Nat) (p N : Nat) (C C' : Nat → Pr
   simp only [hC] at h
   rwa [← Finset.card_filter, ← Finset.card_filter, ← Finset.card_filter] at h
 
+/-- **Routine.** Nothing survives up to 0. -/
+theorem survivors_upto_zero (W : Finset Nat) : survivors_upto W 0 = ∅ := by
+  simp [survivors_upto]
+
 /-- **Routine.** For distinct primes, being a multiple of every one of them is the same as being a
 multiple of their product. -/
 theorem prod_dvd_iff {S : Finset Nat} (hS : ∀ q ∈ S, q.Prime) (n : Nat) :

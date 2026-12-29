@@ -27,26 +27,12 @@ namespace RNS.BuchstabIdentity
 /-- **Routine.** Taking the members below the largest one gives back the set without it. -/
 private theorem filter_insert_max {E : Finset Nat} {a : Nat} (hlt : ∀ x ∈ E, x < a) :
     (insert a E).filter (fun r => r < a) = E := by
-  ext x
-  simp only [Finset.mem_filter, Finset.mem_insert]
-  constructor
-  · rintro ⟨hx | hx, hxa⟩
-    · subst hx; exact absurd hxa (lt_irrefl _)
-    · exact hx
-  · intro hx
-    exact ⟨Or.inr hx, hlt x hx⟩
+  rw [Finset.filter_insert, if_neg (lt_irrefl a), Finset.filter_true_of_mem hlt]
 
 /-- **Routine.** Below a member q of E, adding the larger number a changes nothing. -/
 private theorem filter_insert_lt {E : Finset Nat} {a q : Nat} (hlt : ∀ x ∈ E, x < a)
     (hq : q ∈ E) : (insert a E).filter (fun r => r < q) = E.filter (fun r => r < q) := by
-  ext x
-  simp only [Finset.mem_filter, Finset.mem_insert]
-  constructor
-  · rintro ⟨hx | hx, hxq⟩
-    · subst hx; exact absurd (lt_trans hxq (hlt q hq)) (lt_irrefl _)
-    · exact ⟨hx, hxq⟩
-  · rintro ⟨hx, hxq⟩
-    exact ⟨Or.inr hx, hxq⟩
+  rw [Finset.filter_insert, if_neg (fun h => lt_irrefl _ (h.trans (hlt q hq)))]
 
 /-! ## Weights, a fixed factor, and the iterated form
 

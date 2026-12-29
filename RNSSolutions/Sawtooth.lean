@@ -17,8 +17,9 @@ import RNSSolutions.Shared.SurvivorFacts
 Imports claims only, never other nodes' proofs. The node's four claims are
 steps: `legendre_count` and `column_legendre_count` from BuchstabIdentity's
 `weighted_legendre` (Legendre's identity with weights: every weight 1, or
-weight 1 on one column and 0 elsewhere, with factor 1), the other two from
-`legendre_count`. `RNSSolutions/Assemble.lean` joins them up.
+weight 1 on one column and 0 elsewhere, with factor 1); `sawtooth_identity`
+from `legendre_count`, and `even_split_iff_remainders_cancel` from
+`sawtooth_identity`. `RNSSolutions/Assemble.lean` joins them up.
 
 At a fraction of the cycle, each rounded-down quotient is a whole part,
 and whole part = (value minus remainder) / denominator turns the count into

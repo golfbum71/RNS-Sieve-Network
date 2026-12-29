@@ -4,12 +4,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Geoffrey Fischer
 -/
 import Mathlib
-import RNSNetwork.Nodes.LargestGap.Conclusions
+import RNSNetwork.Nodes.DiscrepancyBound.Conclusions
 import RNSNetwork.Nodes.UniformSubdivision.Conclusions
 import RNSNetwork.Nodes.BuchstabIdentity.Conclusions
+import RNSSolutions.Shared.SurvivorFacts
 
 /-!
-# Proofs for LargestGap
+# Proofs for DiscrepancyBound
 
 Imports claims only, never other nodes' proofs. `discrepancy_bound_insert` is a
 step taking two claims as named hypotheses: UniformSubdivision's
@@ -31,7 +32,7 @@ Lower side, just before `n + 1`: the same with the last survivor at or below
 one half).
 -/
 
-namespace RNS.LargestGap
+namespace RNS.DiscrepancyBound
 
 open RNS
 
@@ -55,32 +56,17 @@ private theorem count_upto_mono (W : Finset ℕ) {m n : ℕ} (h : m ≤ n) :
 
 /-- **Routine.** Nothing survives up to 0. -/
 private theorem count_upto_zero (W : Finset ℕ) : count_upto W 0 = 0 := by
-  -- (The range 1 … 0 is empty.)
-  have h : survivors_upto W 0 ⊆ ∅ := by
-    intro k hk
-    simp only [survivors_upto, Finset.mem_filter, Finset.mem_Icc] at hk
-    have := hk.1
-    omega
   unfold count_upto
-  rw [Finset.subset_empty.mp h, Finset.card_empty]
-  simp
+  rw [RNS.SurvivorFacts.survivors_upto_zero, Finset.card_empty, Nat.cast_zero]
 
 /-- At a survivor the count jumps up by one. -/
 private theorem count_upto_succ_of_surv (W : Finset ℕ) (b : ℕ)
     (hb : ∀ q ∈ W, ¬ q ∣ b + 1) :
     count_upto W (b + 1) = count_upto W b + 1 := by
   have h : survivors_upto W (b + 1) = insert (b + 1) (survivors_upto W b) := by
-    ext k
-    simp only [survivors_upto, Finset.mem_insert, Finset.mem_filter, Finset.mem_Icc]
-    constructor
-    · rintro ⟨⟨h1, h2⟩, h3⟩
-      by_cases hk : k = b + 1
-      · exact Or.inl hk
-      · exact Or.inr ⟨⟨h1, by omega⟩, h3⟩
-    · rintro (rfl | ⟨⟨h1, h2⟩, h3⟩)
-      · exact ⟨⟨by omega, le_refl _⟩, hb⟩
-      -- b + 1 was not counted before (it is past b).
-      · exact ⟨⟨h1, by omega⟩, h3⟩
+    rw [survivors_upto, ← Finset.insert_Icc_right_eq_Icc_add_one (by omega), Finset.filter_insert,
+      if_pos hb]
+    rfl
   have hnot : b + 1 ∉ survivors_upto W b := by
     intro hk
     simp only [survivors_upto, Finset.mem_filter, Finset.mem_Icc] at hk
@@ -451,6 +437,6 @@ theorem discrepancy_bound_insert_step
     lower_side W p D hp hW hD hM n (n / p) (n % p) rfl (Nat.div_add_mod n p)
       (Nat.mod_lt n hp.pos)⟩
 
-end RNS.LargestGap
+end RNS.DiscrepancyBound
 
-#print axioms RNS.LargestGap.discrepancy_bound_insert_step
+#print axioms RNS.DiscrepancyBound.discrepancy_bound_insert_step

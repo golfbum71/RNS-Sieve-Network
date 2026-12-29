@@ -211,7 +211,7 @@ How this node was found and built, including changes of approach that the final 
 - [`GermainCriterion`](GermainCriterion.md)
 - [`Sawtooth`](Sawtooth.md)
 - [`BrocardPhases`](BrocardPhases.md)
-- [`LargestGap`](LargestGap.md)
+- [`DiscrepancyBound`](DiscrepancyBound.md)
 
 ## Files
 
