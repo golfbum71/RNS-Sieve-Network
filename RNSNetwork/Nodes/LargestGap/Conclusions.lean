@@ -23,8 +23,8 @@ old wheels' discrepancy never exceeds `D`, the new wheels' discrepancy never exc
 `2 * D - 1 / p`.
 
 The proof uses Meissel's identity (`BuchstabIdentity.legendre_phi_recurrence`): the
-new discrepancy at a point is the old discrepancy there minus the old discrepancy at the point divided
-by `p`. Going the other way from the point (to the first survivor above the
+new discrepancy at a point is the old discrepancy there minus the old
+discrepancy at the point divided by `p`. Going the other way from the point (to the first survivor above the
 point divided by `p`, or the last one below it) gives two bounds, and one of
 them always reaches `2 * D - 1 / p`.
 

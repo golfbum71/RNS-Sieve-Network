@@ -158,7 +158,7 @@ private theorem upper_side (W : Finset ℕ) (p : ℕ) (D : ℚ) (hp : p.Prime)
     count_upto_mono _ hnle
   rw [hM n, hM (p * (b0 + 1)), Nat.mul_div_cancel_left _ hp.pos, hjump, hqd] at h6
   rw [hq_eq]
-  -- **Routine.** The new discrepancy at `n`, rewritten through the old discrepancies at `n` and `b0`.
+  -- **Routine.** The new discrepancy at `n`, through the old discrepancies at `n` and `b0`.
   have idA : count_upto W n - count_upto W b0 - (n : ℚ) * (share W * ((p : ℚ) - 1) / p)
       = (count_upto W n - (n : ℚ) * share W) - (count_upto W b0 - ((b0 : ℚ) + 1) * share W)
         - (r : ℚ) * share W / p := by
