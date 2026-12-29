@@ -14,7 +14,7 @@ node:
     gap up to twice the second-largest wheel occurs) and Erdős's first guess for this cycle (every even
     value up to the largest gap occurs; Erdős Problem 854). Erdős asked for large enough cycles, so that
     eventual form stays open. Every survivor gap is even.
-  key_step: "gapM_iff_exists_lt: survivorship repeats with the cycle, so a gap occurs anywhere exactly when it starts at a survivor in the first cycle; then Lean's kernel checks all 30030 starting points (in 30 blocks) for the gap 20, and one witness each for the gaps that occur."
+  key_step: "gap_occurs_iff_exists_lt: survivorship repeats with the cycle, so a gap occurs anywhere exactly when it starts at a survivor in the first cycle; then Lean's kernel checks all 30030 starting points (in 30 blocks) for the gap 20, and one witness each for the gaps that occur."
   notation: |
     $M_L$ is the product of the primes below $L$, so $M_{14} = 2 \cdot 3 \cdot 5 \cdot 7 \cdot 11 \cdot 13 = 30030$.
 

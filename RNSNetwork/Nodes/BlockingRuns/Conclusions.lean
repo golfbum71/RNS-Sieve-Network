@@ -54,7 +54,7 @@ the wheels below `limit` and a length `L`: some setting of the wheels blocks
 a run of `L` consecutive numbers exactly when there are two consecutive
 survivors `a < c` (no survivor strictly between) with `c - a` at least
 `L + 1`. -/
-def longest_blocked_run_eq_max_gap_sub_one : Prop :=
+def exists_blocked_run_iff_exists_survivor_gap_ge : Prop :=
   ∀ (limit L : Nat),
     (∃ (b : ∀ q : active_primes limit, ZMod (q : Nat)) (s : Nat),
         ∀ i < L, ∃ q : active_primes limit, ((s + i : Nat) : ZMod (q : Nat)) = b q) ↔

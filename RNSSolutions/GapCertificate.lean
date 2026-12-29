@@ -152,11 +152,6 @@ private theorem gcd_mod_self (M x : Nat) : Nat.gcd x M = Nat.gcd (x % M) M := by
   -- gcd(x, M) = gcd(M, x mod M) = gcd(x mod M, M).
   rw [Nat.gcd_comm x M, Nat.gcd_rec M x]
 
-/-- Moving by whole cycles does not change survivorship. -/
-private theorem gcd_add_mul_self' (M a q : Nat) : Nat.gcd (a + M * q) M = Nat.gcd a M := by
-  -- Reduce, drop the multiple of M, and reduce back.
-  rw [gcd_mod_self M (a + M * q), Nat.add_mul_mod_self_left, ← gcd_mod_self M a]
-
 /-- **Routine.** Shifting a start into the first cycle does not change which later positions
 survive. -/
 private theorem gcd_shift_mod (M x j : Nat) :
@@ -165,7 +160,7 @@ private theorem gcd_shift_mod (M x j : Nat) :
   have h : x + j = (x % M + j) + M * (x / M) := by
     have := Nat.mod_add_div x M
     omega
-  rw [h, gcd_add_mul_self']
+  rw [h, Nat.gcd_add_mul_left_left]
 
 /-- A gap occurs somewhere iff it starts at a survivor inside the first cycle. -/
 private theorem gap_occurs_iff_exists_lt (M g : Nat) (hM : 0 < M) :

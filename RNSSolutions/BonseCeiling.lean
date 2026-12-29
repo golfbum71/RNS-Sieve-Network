@@ -30,18 +30,10 @@ namespace RNS.BonseCeiling
 
 /-- **Routine.**
 
-A prime below `m` is one of the wheels below `m`. -/
-private theorem mem_active {q m : Nat} (hq : q.Prime) (h : q < m) : q ∈ active_primes m :=
-  Finset.mem_filter.mpr ⟨Finset.mem_range.mpr h, hq⟩
-
-/-- **Routine.**
-
-The product of any set of the wheels below `m` divides their whole cycle. -/
-private theorem subset_prod_dvd {s : Finset Nat} {m : Nat} (h : s ⊆ active_primes m) :
-    s.prod id ∣ primorial_modulus m := by
-  -- The product over `s` times the product over the rest is the whole product.
-  unfold primorial_modulus
-  exact Dvd.intro_left _ (Finset.prod_sdiff h)
+The product of any set of the wheels below `m` is at most their whole cycle (it divides it). -/
+private theorem prod_le_primorial {s : Finset Nat} {m : Nat} (h : s ⊆ active_primes m) :
+    s.prod id ≤ primorial_modulus m :=
+  Nat.le_of_dvd (WheelFacts.primorial_modulus_pos m) (Finset.prod_dvd_prod_of_subset _ _ id h)
 
 /-- **Step.**
 
@@ -56,24 +48,12 @@ private theorem cycle_step {q p : Nat} (hq : q.Prime) (hqp : q < p) :
   have hsub : insert q (active_primes q) ⊆ active_primes p := by
     intro x hx
     rcases Finset.mem_insert.mp hx with rfl | hx
-    · exact mem_active hq hqp
-    · have hx' := Finset.mem_filter.mp hx
-      exact mem_active hx'.2 (lt_trans (Finset.mem_range.mp hx'.1) hqp)
-  -- So q × (product below q) divides the product below p ...
-  have hdvd := subset_prod_dvd hsub
-  rw [Finset.prod_insert hnot] at hdvd
-  -- ... and is at most it.
-  exact Nat.le_of_dvd (WheelFacts.primorial_modulus_pos p) hdvd
-
-/-- **Routine.**
-
-A prime from 11 on is odd. -/
-private theorem odd_of_ge_eleven {p : Nat} (hp : p.Prime) (h : 11 ≤ p) : p % 2 = 1 := by
-  -- Suppose p were even.
-  by_contra hne
-  have h2 : 2 ∣ p := Nat.dvd_of_mod_eq_zero (by omega)
-  -- Then 2 divides it, so p is 2, but p is at least 11. Contradiction.
-  rcases hp.eq_one_or_self_of_dvd 2 h2 with h | h <;> omega
+    · exact WheelFacts.mem_active_primes.mpr ⟨hqp, hq⟩
+    · have hx' := WheelFacts.mem_active_primes.mp hx
+      exact WheelFacts.mem_active_primes.mpr ⟨lt_trans hx'.1 hqp, hx'.2⟩
+  -- So q × (product below q) is at most the product below p.
+  have hle := prod_le_primorial hsub
+  rwa [Finset.prod_insert hnot] at hle
 
 /-- **The ceiling lies inside one combined cycle**, proved. -/
 theorem ceiling_inside_cycle_holds : ceiling_inside_cycle := by
@@ -84,7 +64,7 @@ theorem ceiling_inside_cycle_holds : ceiling_inside_cycle := by
     -- Take a prime p from 11 on.
     intro hp h11
     -- p is odd.
-    have hodd := odd_of_ge_eleven hp h11
+    have hodd : p % 2 = 1 := hp.eq_two_or_odd.resolve_left (by omega)
     -- Bertrand's postulate: there is a prime q with p/2 < q ≤ p (taking p/2 rounded down).
     obtain ⟨q, hq, hlt, hle⟩ := Nat.exists_prime_lt_and_le_two_mul (p / 2) (by omega)
     -- q is below p (p is odd, so q ≠ p) ...
@@ -116,12 +96,13 @@ theorem ceiling_inside_cycle_holds : ceiling_inside_cycle := by
       · have hsub : ({2, 3, 5, 7} : Finset Nat) ⊆ active_primes p := by
           intro x hx
           simp only [Finset.mem_insert, Finset.mem_singleton] at hx
-          rcases hx with rfl | rfl | rfl | rfl <;> exact mem_active (by norm_num) (by omega)
+          rcases hx with rfl | rfl | rfl | rfl <;> exact WheelFacts.mem_active_primes.mpr ⟨by omega, by norm_num⟩
         -- their product is 210,
         have h210 : ({2, 3, 5, 7} : Finset Nat).prod id = 210 := by decide
         -- so the product below p is at least 210,
         have hle210 : 210 ≤ primorial_modulus p := by
-          rw [← h210]; exact Nat.le_of_dvd (WheelFacts.primorial_modulus_pos p) (subset_prod_dvd hsub)
+          rw [← h210]
+          exact prod_le_primorial hsub
         -- and p² is at most 169.
         have hsq : p ^ 2 ≤ 13 ^ 2 := Nat.pow_le_pow_left hp13 2
         norm_num at hsq
@@ -131,12 +112,13 @@ theorem ceiling_inside_cycle_holds : ceiling_inside_cycle := by
           intro x hx
           simp only [Finset.mem_insert, Finset.mem_singleton] at hx
           rcases hx with rfl | rfl | rfl | rfl | rfl | rfl <;>
-            exact mem_active (by norm_num) (by omega)
+            exact WheelFacts.mem_active_primes.mpr ⟨by omega, by norm_num⟩
         -- their product is 30030,
         have h30030 : ({2, 3, 5, 7, 11, 13} : Finset Nat).prod id = 30030 := by decide
         -- so the product below p is at least 30030,
         have hle : 30030 ≤ primorial_modulus p := by
-          rw [← h30030]; exact Nat.le_of_dvd (WheelFacts.primorial_modulus_pos p) (subset_prod_dvd hsub)
+          rw [← h30030]
+          exact prod_le_primorial hsub
         -- and p² is at most 361.
         have hsq : p ^ 2 ≤ 19 ^ 2 := Nat.pow_le_pow_left hp19 2
         norm_num at hsq

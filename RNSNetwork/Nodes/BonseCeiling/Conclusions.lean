@@ -8,8 +8,8 @@ import RNSNetwork.Vocabulary
 /-!
 # BonseCeiling — from four wheels on, the ceiling sits inside one cycle
 
-Take the wheels below a prime `p`. Their ceiling is `p` squared: below it,
-surviving every wheel is the same as being prime. Their combined cycle is the
+Take the wheels below a prime `p`. Their ceiling is `p` squared: below it, a
+number survives every wheel exactly when it is 1 or a prime at least `p`. Their combined cycle is the
 product of the wheels. With the wheels 2, 3, 5 the ceiling (49) lies outside
 the cycle (30); once the wheel 7 is in, the ceiling (121) lies inside the
 cycle (210), and it stays inside for every larger set of wheels.

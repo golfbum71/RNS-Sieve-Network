@@ -19,8 +19,9 @@ interval. A wheel on the 6n-1 side swaps columns when it removes its
 multiples, so the count up to the end of each interval is off by the
 difference between the two columns' survivor counts in the overhang.
 
-Proof: `RNSSolutions/UniformSubdivision.lean`, which rests on no other
-node. All seven claims are proved. Metadata: `formalization.yaml`.
+Proof: `RNSSolutions/UniformSubdivision.lean`. All six claims are proved;
+`uniform_subdivision` rests on BuchstabIdentity's `legendre_phi_recurrence`
+(Meissel's identity for the whole count). Metadata: `formalization.yaml`.
 
 Prior work: the whole-count form is a case of D. H. Lehmer, "The
 distribution of totatives", Canad. J. Math. 7 (1955), Theorem 4: a prime
@@ -45,18 +46,6 @@ def frozen_wheels_repeat : Prop :=
   ∀ (W : Finset Nat) (m r : Nat),
     (survivors_upto W (m * W.prod id + r)).card
       = m * (survivors_upto W (W.prod id)).card + (survivors_upto W r).card
-
-/-- In plain words: Adding a new prime wheel removes exactly its multiples among the old survivors,
-and those match one-for-one the old survivors up to the bound divided by the new prime
-(Meissel's identity).
-
-**One wheel removed.** Adding a new prime wheel to a set of prime wheels
-removes exactly its multiples, and those correspond one-for-one with the old
-survivors up to the bound divided by the new prime (Meissel's identity). -/
-def one_wheel_removed : Prop :=
-  ∀ (W : Finset Nat) (p N : Nat), p.Prime → (∀ q ∈ W, q.Prime) → p ∉ W →
-    (survivors_upto (insert p W) N).card
-      = (survivors_upto W N).card - (survivors_upto W (N / p)).card
 
 /-- In plain words: With one new wheel added, the full cycle splits into (new wheel − 1) equal
 pieces, and each piece holds exactly one old cycle's worth of survivors.

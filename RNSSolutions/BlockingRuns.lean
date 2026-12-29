@@ -6,26 +6,20 @@ Authors: Geoffrey Fischer
 import RNSNetwork.Nodes.CRT.Conclusions
 import RNSNetwork.Nodes.BlockingRuns.Conclusions
 import RNSSolutions.Shared.WheelFacts
+import RNSSolutions.Shared.SurvivorFacts
 
 /-!
 # Proofs for BlockingRuns
 
 Imports claims only, never other nodes' proofs. `blocked_run_is_shift` is
 proved as a step from `CRT`'s `crt_map_bijective`, taken as a named
-hypothesis; `longest_blocked_run_eq_max_gap_sub_one` is proved as a step from
+hypothesis; `exists_blocked_run_iff_exists_survivor_gap_ge` is proved as a step from
 `blocked_run_is_shift`. `RNSSolutions/Assemble.lean` joins them up.
 -/
 
 namespace RNS.BlockingRuns
 
 open RNS.CRT
-
-/-- **Routine.**
-
-Every active wheel divides the cycle length. -/
-private theorem dvd_primorial {limit q : Nat} (hq : q ∈ active_primes limit) :
-    q ∣ primorial_modulus limit :=
-  Finset.dvd_prod_of_mem id hq
 
 /-- **Routine.**
 
@@ -36,15 +30,6 @@ private theorem one_survives (limit : Nat) : ∀ q ∈ active_primes limit, ¬ q
   have := (Finset.mem_filter.mp hq).2.one_lt
   have := Nat.le_of_dvd Nat.one_pos h
   omega
-
-/-- **Routine.**
-
-Adding multiples of the cycle length keeps a survivor a survivor. -/
-private theorem survives_add (limit n k : Nat) (h : ∀ q ∈ active_primes limit, ¬ q ∣ n) :
-    ∀ q ∈ active_primes limit, ¬ q ∣ n + primorial_modulus limit * k := by
-  -- The wheel divides the multiple of the cycle, so if it divided the sum it would divide n.
-  intro q hq hd
-  exact h q hq ((Nat.dvd_add_left (Dvd.dvd.mul_right (dvd_primorial hq) k)).mp hd)
 
 /-- **Every setting of the wheels is a shift of the ordinary sieve**, as a step
 from the Chinese Remainder Theorem. -/
@@ -73,7 +58,7 @@ theorem blocked_run_is_shift_step (hC : crt_map_bijective) : blocked_run_is_shif
   rw [← ZMod.natCast_eq_zero_iff]
   -- the cycle is 0 on q,
   have hPq : ((primorial_modulus limit : Nat) : ZMod (q : Nat)) = 0 :=
-    (ZMod.natCast_eq_zero_iff _ _).mpr (dvd_primorial q.2)
+    (ZMod.natCast_eq_zero_iff _ _).mpr (Finset.dvd_prod_of_mem id q.2)
   -- and (s + i) + x + cycle sits at b(q) − b(q) + 0 = 0 on q.
   have e : s + x.val + primorial_modulus limit + i = (s + i) + x.val + primorial_modulus limit := by
     omega
@@ -81,8 +66,8 @@ theorem blocked_run_is_shift_step (hC : crt_map_bijective) : blocked_run_is_shif
 
 /-- **The longest blocked run is one less than the largest survivor gap**, as a
 step from `blocked_run_is_shift`. -/
-theorem longest_blocked_run_eq_max_gap_sub_one_step (hS : blocked_run_is_shift) :
-    longest_blocked_run_eq_max_gap_sub_one := by
+theorem exists_blocked_run_iff_exists_survivor_gap_ge_step (hS : blocked_run_is_shift) :
+    exists_blocked_run_iff_exists_survivor_gap_ge := by
   classical
   -- Take the wheels and a length L.
   intro limit L
@@ -100,7 +85,9 @@ theorem longest_blocked_run_eq_max_gap_sub_one_step (hS : blocked_run_is_shift) 
       subst hL
       -- There is a survivor after 1 (1 plus one cycle survives).
       have hex : ∃ m, 1 < m ∧ ∀ q ∈ active_primes limit, ¬ q ∣ m :=
-        ⟨1 + primorial_modulus limit * 1, by omega, survives_add limit 1 1 (one_survives limit)⟩
+        ⟨1 + primorial_modulus limit * 1, by omega, by
+          rw [Nat.mul_comm]
+          exact (RNS.SurvivorFacts.survives_add_mul_prod _ 1 1).mpr (one_survives limit)⟩
       -- Use 1 and the first survivor after it; nothing between them survives.
       refine ⟨1, Nat.find hex, one_survives limit, (Nat.find_spec hex).2, (Nat.find_spec hex).1,
         fun m hm1 hm2 => ?_, by have := (Nat.find_spec hex).1; omega⟩
@@ -121,7 +108,9 @@ theorem longest_blocked_run_eq_max_gap_sub_one_step (hS : blocked_run_is_shift) 
       let P := fun n => ∀ q ∈ active_primes limit, ¬ q ∣ n
       -- There is a survivor at or after s' + L.
       have hex : ∃ m, s' + L ≤ m ∧ P m := by
-        refine ⟨1 + primorial_modulus limit * (s' + L), ?_, survives_add limit 1 _ (one_survives limit)⟩
+        refine ⟨1 + primorial_modulus limit * (s' + L), ?_, by
+          rw [Nat.mul_comm]
+          exact (RNS.SurvivorFacts.survives_add_mul_prod _ 1 _).mpr (one_survives limit)⟩
         have : s' + L ≤ primorial_modulus limit * (s' + L) := Nat.le_mul_of_pos_left _ hP
         omega
       -- The last survivor at or before s' − 1 exists (1 is one),

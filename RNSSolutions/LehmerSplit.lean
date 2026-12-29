@@ -5,13 +5,15 @@ Authors: Geoffrey Fischer
 -/
 import Mathlib.Tactic.Ring
 import RNSNetwork.Nodes.UniformSubdivision.Conclusions
+import RNSNetwork.Nodes.BuchstabIdentity.Conclusions
 import RNSNetwork.Nodes.LehmerSplit.Conclusions
 
 /-!
 # Proofs for LehmerSplit
 
 Imports claims only, never other nodes' proofs. Both conclusions are proved
-as steps from claims of `UniformSubdivision`, taken as named hypotheses;
+as steps from claims of `UniformSubdivision` (and, for the whole count,
+BuchstabIdentity's `legendre_phi_recurrence`), taken as named hypotheses;
 `RNSSolutions/Assemble.lean` plugs in the finished proofs.
 -/
 
@@ -111,19 +113,24 @@ private theorem piece_end (p k a M : ℕ) (hp : p.Prime) (hpk : p % k = 1) :
   · rw [Nat.mul_right_comm] at hEp
     exact hEp
 
-/-- **Lehmer's even split**, as a step from `frozen_wheels_repeat` and
-`one_wheel_removed`. -/
-theorem lehmer_even_split_step (h_rep : frozen_wheels_repeat) (h_rem : one_wheel_removed) :
-    lehmer_even_split := by
+/-- **Lehmer's even split**, as a step from `frozen_wheels_repeat` and BuchstabIdentity's
+`legendre_phi_recurrence` (Meissel's identity). -/
+theorem lehmer_even_split_step (h_rep : frozen_wheels_repeat)
+    (hL : RNS.BuchstabIdentity.legendre_phi_recurrence) : lehmer_even_split := by
   -- Take the wheels, the extra wheel p (remainder 1 on division by k) and the piece number a.
   intro W p k a hp hW hpW hpk
   -- Write p = k t + 1; the end of the a-th piece is a t old cycles plus the overhang a M / k.
   obtain ⟨t, -, hpt, hend, hEp'⟩ := piece_end p k a (W.prod id) hp hpk
+  -- Meissel's identity, as a subtraction.
+  have h_rem : ∀ N, (survivors_upto (insert p W) N).card
+      = (survivors_upto W N).card - (survivors_upto W (N / p)).card := fun N => by
+    have := hL W p N hW hp hpW
+    omega
   -- Survivors up to the end of the `a`-th interval.
   -- (UniformSubdivision: removing p and repeating the frozen cycle.)
   have hcount : (survivors_upto (insert p W) (a * (W.prod id * p) / k)).card
       = a * t * (survivors_upto W (W.prod id)).card := by
-    rw [hend, h_rem W p _ hp hW hpW, hEp', h_rep W (a * t) _]
+    rw [hend, h_rem _, hEp', h_rep W (a * t) _]
     omega
   -- Survivors of the whole cycle.
   -- (The whole cycle is p copies of the smaller cycle, minus what p removes.)
@@ -140,7 +147,7 @@ theorem lehmer_even_split_step (h_rep : frozen_wheels_repeat) (h_rem : one_wheel
       rw [← hpt]
       ring
     -- Removing p keeps (p − 1)/p of them: k t × (old count).
-    rw [h_rem W p _ hp hW hpW, hQp, hrep]
+    rw [h_rem _, hQp, hrep]
     omega
   -- So k × (count up to the a-th end) = k × a t × old = a × k t × old = a × (whole count).
   rw [hcount, htotal]

@@ -177,7 +177,7 @@ def erdos_first_guess_fails_at_13 : Prop :=
 
 For the wheels up to 13 (cycle 30030), the gaps between consecutive survivors take every even value from 2 to 22 except 20 (22 is the largest gap, checked numerically, not proved here). This refutes de Polignac's 1849 guess (every even gap up to twice the second-largest wheel occurs) and Erdős's first guess for this cycle (every even value up to the largest gap occurs; Erdős Problem 854). Erdős asked for large enough cycles, so that eventual form stays open. Every survivor gap is even.
 
-**Key step:** gapM_iff_exists_lt: survivorship repeats with the cycle, so a gap occurs anywhere exactly when it starts at a survivor in the first cycle; then Lean's kernel checks all 30030 starting points (in 30 blocks) for the gap 20, and one witness each for the gaps that occur.
+**Key step:** gap_occurs_iff_exists_lt: survivorship repeats with the cycle, so a gap occurs anywhere exactly when it starts at a survivor in the first cycle; then Lean's kernel checks all 30030 starting points (in 30 blocks) for the gap 20, and one witness each for the gaps that occur.
 
 ## Published sources
 
