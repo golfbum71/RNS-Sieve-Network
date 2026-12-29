@@ -34,7 +34,7 @@ conclusions:
     solution: RNSSolutions/RamanujanSums.lean
     declaration: RNS.RamanujanSums.ramanujan_wheel_product_holds
     note: Complete Lean proof checked by the GitHub Actions build (lake build RNSSolutions, standard
-      axioms only, 2026-11-05, run 42030584366). Recorded as noncompliant only because no Comparator
+      axioms only, run 42030584366). Recorded as noncompliant only because no Comparator
       receipt exists yet.
       Checked numerically beforehand for every set of wheels from the primes up to 11, at frequencies up
       to twice the cycle.
