@@ -201,6 +201,8 @@ speed `r / p` is near, since its signed remainder is the old one divided by `p`.
 private theorem near_of_prime_dvd {n M p : ℕ} {r k a e : ℤ} (hn : 2 ≤ n) (hM : 0 < M)
     (hp : p.Prime) (hy : r * k = a * M + e) (he1 : (n : ℤ) * e ≤ M) (he2 : -(M : ℤ) ≤ (n : ℤ) * e)
     (hpa : (p : ℤ) ∣ a) (hpr : (p : ℤ) ∣ r) : near n M (r / p * k) := by
+  have hn' : (2 : ℤ) ≤ n := by exact_mod_cast hn
+  have hM' : (0 : ℤ) < M := by exact_mod_cast hM
   have hp2 : (2 : ℤ) ≤ p := by exact_mod_cast hp.two_le
   obtain ⟨w, hw⟩ := hpr
   obtain ⟨a', ha'⟩ := hpa
