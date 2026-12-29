@@ -59,8 +59,6 @@ private theorem count_upto_zero (W : Finset ℕ) : count_upto W 0 = 0 := by
   unfold count_upto
   rw [RNS.SurvivorFacts.survivors_upto_zero, Finset.card_empty, Nat.cast_zero]
 
-  simp
-
 /-- At a survivor the count jumps up by one. -/
 private theorem count_upto_succ_of_surv (W : Finset ℕ) (b : ℕ)
     (hb : ∀ q ∈ W, ¬ q ∣ b + 1) :
