@@ -97,6 +97,49 @@ theorem interval_spread_bound_step (hL : legendre_count) : interval_spread_bound
   -- So the difference is at most 2^(number of wheels).
   linarith
 
+/-- **Routine.**
+
+From 1 to `X`, the numbers in column `r` (1 or 5) number `X + 6 - r`
+divided by 6, rounded down. -/
+private theorem class_count (X r : Nat) (hr : r = 1 ∨ r = 5) :
+    ((Finset.Icc 1 X).filter (fun m => m % 6 = r)).card = (X + 6 - r) / 6 := by
+  -- Build up X one step at a time.
+  induction X with
+  -- At X = 0 there are none.
+  | zero => rcases hr with rfl | rfl <;> simp
+  | succ X ih =>
+    -- Adding X + 1 adds one exactly when X + 1 lands in column r.
+    rw [Finset.card_filter, Finset.sum_Icc_succ_top (by omega), ← Finset.card_filter, ih]
+    split_ifs with h <;> omega
+
+/-- **Routine.**
+
+A prime wheel other than 2 and 3 leaves remainder 1 or 5 on division by 6. -/
+private theorem prime_mod_six {q : Nat} (hqp : q.Prime) (hq2 : q ≠ 2) (hq3 : q ≠ 3) :
+    q % 6 = 1 ∨ q % 6 = 5 := by
+  -- The wheel is not even,
+  have n2 : ¬ 2 ∣ q := fun h => hq2 ((hqp.eq_one_or_self_of_dvd 2 h).resolve_left (by norm_num)).symm
+  -- and not a multiple of 3,
+  have n3 : ¬ 3 ∣ q := fun h => hq3 ((hqp.eq_one_or_self_of_dvd 3 h).resolve_left (by norm_num)).symm
+  -- so it leaves 1 or 5.
+  omega
+
+/-- **Routine.**
+
+A product of numbers each leaving remainder 1 or 5 on division by 6 does
+too. -/
+private theorem prod_mod_six (S : Finset Nat) (h : ∀ q ∈ S, q % 6 = 1 ∨ q % 6 = 5) :
+    S.prod id % 6 = 1 ∨ S.prod id % 6 = 5 := by
+  -- Check that remainders 1 and 5 are closed under multiplication, and that the empty product 1
+  -- qualifies.
+  refine Finset.prod_induction id (fun d => d % 6 = 1 ∨ d % 6 = 5) ?_ ?_ ?_
+  · intro a b ha hb
+    -- 1 × 1 = 1, 1 × 5 = 5, 5 × 5 = 25 → 1.
+    rcases ha with ha | ha <;> rcases hb with hb | hb <;> (rw [Nat.mul_mod, ha, hb]; decide)
+  · decide
+  · intro q hq
+    exact h q hq
+
 /-- The number of multipliers from 1 to `X` putting `d`'s multiple in the 6n-1 column, minus the
 number putting it in the 6n+1 column. -/
 private def columnDiff (d X : Nat) : Int :=
