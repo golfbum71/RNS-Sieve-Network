@@ -119,6 +119,7 @@ import RNSSolutions.BandSmoothCount
 import RNSSolutions.ErdosRankinBound
 import RNSSolutions.DefinitionLinks
 import RNSSolutions.Shared.GrowthFacts
+import RNSSolutions.Shared.GcdFacts
 import RNSSolutions.Shared.WheelFacts
 import RNSSolutions.Shared.ShareFacts
 import RNSSolutions.Shared.BrunSieveFacts

@@ -40,7 +40,7 @@ moment, every team speed is a multiple of `q`, and `q` does not divide the speed
 `u` of one more runner, then the team together with that runner has a lonely
 moment. -/
 def team_shift : Prop :=
-  ∀ (T : Finset ℤ) (u q : ℤ), 2 ≤ T.card → u ∉ T → (∀ v ∈ T, q ∣ v) → ¬ q ∣ u →
+  ∀ (T : Finset ℤ) (u q : ℤ), 2 ≤ T.card → (∀ v ∈ T, q ∣ v) → ¬ q ∣ u →
     has_lonely_time T → has_lonely_time (insert u T)
 
 /-- In plain words: If the Lonely Runner Conjecture holds for one runner fewer, then any team of at
@@ -53,7 +53,7 @@ sharing a factor, plus one speed that factor does not divide, has a lonely
 moment. -/
 def team_shift_step : Prop :=
   ∀ c : ℕ, lonely_runner_upto c →
-    ∀ (T : Finset ℤ) (u q : ℤ), 0 ∉ T → 2 ≤ T.card → T.card ≤ c → u ∉ T →
+    ∀ (T : Finset ℤ) (u q : ℤ), 0 ∉ T → 2 ≤ T.card → T.card ≤ c →
       (∀ v ∈ T, q ∣ v) → ¬ q ∣ u → has_lonely_time (insert u T)
 
 end RNS.TeamShift

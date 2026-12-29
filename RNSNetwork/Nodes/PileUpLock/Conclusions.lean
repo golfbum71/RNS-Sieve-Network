@@ -56,7 +56,8 @@ def has_lonely_time (S : Finset ℤ) : Prop :=
 /-- **The Lonely Runner Conjecture for fields of up to `c + 1` runners**, at
 times that are fractions: every set of at most `c` distinct nonzero speeds has
 a lonely moment for the runner standing still. Open in general; proved in the
-literature for small fields (cited by the planned node `LonelyRecords`). Used only as a named hypothesis. -/
+literature for small fields, for example eight runners by Rosenfeld (arXiv 2509.14111). Used only as
+a named hypothesis. -/
 def lonely_runner_upto (c : ℕ) : Prop :=
   ∀ S : Finset ℤ, 0 ∉ S → S.card ≤ c → has_lonely_time S
 
@@ -78,8 +79,8 @@ speeds, the target is at the start whenever the whole pack is.
 `u` is a multiple of the greatest common factor of the pack's speeds, then at
 every moment when the whole pack is at the start, so is the target. -/
 def locked_never_separated : Prop :=
-  ∀ (ι : Type) (P : Finset ι) (sp : ι → ℤ) (u : ℤ) (m : ℕ) (k : ℤ), 0 < m →
-    (∀ i ∈ P, (m : ℤ) ∣ sp i * k) → P.gcd sp ∣ u → (u * k) % (m : ℤ) = 0
+  ∀ (ι : Type) (P : Finset ι) (sp : ι → ℤ) (u : ℤ) (m : ℕ) (k : ℤ),
+    (∀ i ∈ P, (m : ℤ) ∣ sp i * k) → P.gcd sp ∣ u → (m : ℤ) ∣ u * k
 
 /-- In plain words: There is a moment when the whole pack is at the start and the target runner is
 at least a third of a lap away exactly when the target's speed is not a multiple of the pack's
@@ -102,7 +103,9 @@ speed is not a multiple of the pack's relative greatest common factor.
 **Pile-up at a shared point.** Measuring every speed relative to any
 whole-number speed `a`: some moment has the whole pack together at one point and the target
 at least a third of a lap from it if and only if the target's relative speed
-is not a multiple of the greatest common factor of the pack's relative speeds. -/
+is not a multiple of the greatest common factor of the pack's relative speeds.
+This is `pile_up_frees_iff` with the speeds measured from `a`; it is stated on its own because it is
+the form the method uses, with the pack held together anywhere on the track. -/
 def shared_point_pile_up : Prop :=
   ∀ (ι : Type) (P : Finset ι) (sp : ι → ℤ) (a u : ℤ),
     (∃ m : ℕ, ∃ k : ℤ, 0 < m ∧ (∀ i ∈ P, (m : ℤ) ∣ (sp i - a) * k) ∧

@@ -17,13 +17,12 @@ start (`field_size_far_iff`), and the runner standing still is lonely exactly
 when no speed times the numerator is a multiple of the number of runners
 (`field_size_lonely_iff`).
 
-When the number of runners is prime, the consecutive speeds 1, 2, … up to one
-less than it are lonely at such a time exactly when the numerator is not a
-multiple of the number of runners (`consecutive_prime_field`): these are the
-tight cases, with every runner at its own fence post. This is the prime case of
-the easy half of Sungkawichai and Trakulthongchai's Remark 3.2 (arXiv
-2604.23906); the remark itself needs no prime, and the prime condition comes from
-their Proposition 4.1. Not proved here: that these are the only lonely times, and
+The consecutive speeds 1, 2, … up to one less than the number of runners are
+lonely at such a time exactly when the numerator shares no factor with the number
+of runners (`consecutive_field`): these are the tight cases, with every runner at
+its own fence post. When the number of runners is prime this just says that the
+numerator is not a multiple of it (`consecutive_prime_field`). This is the easy
+half of Sungkawichai and Trakulthongchai's Remark 3.2 (arXiv 2604.23906). Not proved here: that these are the only lonely times, and
 their polynomial method over the remainders for a prime number of runners
 (Proposition 4.1).
 
@@ -53,6 +52,15 @@ the number of runners. -/
 def field_size_lonely_iff : Prop :=
   ∀ (S : Finset ℤ) (s : ℤ),
     lonely_at S (S.card + 1) s ↔ ∀ v ∈ S, ¬ ((S.card + 1 : ℕ) : ℤ) ∣ v * s
+
+/-- In plain words: When the speeds are 1, 2, ..., k, the runner standing still is lonely at a
+numerator over the number of runners, k + 1, exactly when the numerator shares no factor with it.
+
+**Consecutive speeds at a field-size time.** The speeds `1, …, k` are lonely at the time
+`s / (k + 1)` exactly when `s` and `k + 1` have no common factor. -/
+def consecutive_field : Prop :=
+  ∀ (k : ℕ) (s : ℤ),
+    lonely_at (Finset.Icc (1 : ℤ) k) (k + 1) s ↔ Int.gcd s ((k + 1 : ℕ) : ℤ) = 1
 
 /-- In plain words: When the number of runners is prime and the speeds are 1, 2, ..., k, the runner
 standing still is lonely at a numerator over that prime exactly when the numerator is not a

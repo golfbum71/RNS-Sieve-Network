@@ -10,8 +10,6 @@ import Mathlib.Tactic
 /-!
 # Proofs for ThreeKindTimes
 
-Built clean, standard axioms only (GitHub Actions, 2026-12-28).
-
 Two members at the same place as a chosen member are at the same place as each
 other (the difference of two multiples is a multiple). The team rule is
 PileUpLock's pack rule with speeds measured from the chosen speed. A set whose speeds share a factor is
@@ -23,6 +21,7 @@ namespace RNS.ThreeKindTimes
 
 open RNS.PileUpLock
 
+/-- The claim `team_together_iff_reference`. -/
 theorem team_together_iff_reference_holds : team_together_iff_reference := by
   intro T a m k ha
   constructor
@@ -33,22 +32,12 @@ theorem team_together_iff_reference_holds : team_together_iff_reference := by
     rw [show (x - y) * k = (x - a) * k - (y - a) * k by ring]
     exact hxy
 
-theorem team_together_iff_step (h : RNS.PileUpLock.pack_together_iff) : team_together_iff := by
+/-- The claim `together_with_iff_dvd_gcd_mul`, from PileUpLock's `pack_together_iff` with every speed
+measured from the reference speed. -/
+theorem together_with_iff_dvd_gcd_mul_step (h : RNS.PileUpLock.pack_together_iff) :
+    together_with_iff_dvd_gcd_mul := by
   intro T a m k
   exact h ℤ T (fun b => b - a) m k
-
-/-- The common factor of a nonempty set of nonzero speeds is not zero. -/
-theorem common_factor_pos (S : Finset ℤ) (h0 : (0 : ℤ) ∉ S) (hne : S.Nonempty) :
-    0 < (S.gcd id).natAbs := by
-  rcases Nat.eq_zero_or_pos (S.gcd id).natAbs with h | h
-  · exfalso
-    obtain ⟨v, hv⟩ := hne
-    have hg0 : S.gcd id = 0 := Int.natAbs_eq_zero.mp h
-    have hd : S.gcd id ∣ id v := Finset.gcd_dvd hv
-    rw [hg0] at hd
-    have hv0 : v = 0 := zero_dvd_iff.mp hd
-    exact h0 (hv0 ▸ hv)
-  · exact h
 
 /-- Dividing out the common factor: a nonempty set of nonzero speeds has a set of
 the same size, with no common factor, whose lonely moments give lonely moments of
@@ -58,13 +47,17 @@ theorem reduce_common_factor (hs : RNS.ModulusLift.far_scale) (S : Finset ℤ)
     ∃ S' : Finset ℤ, (0 : ℤ) ∉ S' ∧ S'.card = S.card ∧ no_common_factor S' ∧
       (has_lonely_time S' → has_lonely_time S) := by
   classical
-  -- The common factor `g` of the speeds, and its size `e`.
-  set g : ℤ := S.gcd id with hg
-  set e : ℕ := g.natAbs with he
-  have hgd : ∀ v ∈ S, g ∣ v := fun v hv => Finset.gcd_dvd hv
-  have hed : ∀ v ∈ S, (e : ℤ) ∣ v := fun v hv => Int.natAbs_dvd.mpr (hgd v hv)
-  have he0 : 0 < e := common_factor_pos S h0 hne
-  have heq : ∀ v ∈ S, (e : ℤ) * (v / e) = v := fun v hv => Int.mul_ediv_cancel' (hed v hv)
+  -- The set has a speed w, which is not zero.
+  obtain ⟨w, hw⟩ := hne
+  have hw0 : w ≠ 0 := fun h => h0 (h ▸ hw)
+  -- The common factor of the speeds, as a natural number `e`; it is not zero.
+  set e : ℕ := (S.gcd id).natAbs with he
+  have heg : (e : ℤ) = S.gcd id :=
+    Int.natAbs_of_nonneg (Int.nonneg_of_normalize_eq_self Finset.normalize_gcd)
+  have he0 : 0 < e := Int.natAbs_pos.mpr fun h => hw0 (Finset.gcd_eq_zero_iff.mp h w hw)
+  have heq : ∀ v ∈ S, (e : ℤ) * (v / e) = v := fun v hv => by
+    rw [heg]
+    exact Int.mul_ediv_cancel' (Finset.gcd_dvd (f := id) hv)
   -- Dividing by the common factor keeps the speeds apart.
   have hcard : (S.image (fun v => v / (e : ℤ))).card = S.card := by
     apply Finset.card_image_of_injOn
@@ -81,20 +74,12 @@ theorem reduce_common_factor (hs : RNS.ModulusLift.far_scale) (S : Finset ℤ)
     have h1 := heq v hv
     rw [hv0, mul_zero] at h1
     exact h1 ▸ hv
-  · -- A factor of every reduced speed, times `e`, divides every speed, hence `g`, hence `e`.
+  · -- After dividing by the common factor, the common factor is 1 (Mathlib).
     intro q hq
-    have hdg : (e : ℤ) * q ∣ g := by
-      apply Finset.dvd_gcd
-      intro v hv
-      have h3 := mul_dvd_mul_left (e : ℤ) (hq (v / e) (Finset.mem_image_of_mem _ hv))
-      rw [heq v hv] at h3
-      exact h3
-    have hge : g ∣ (e : ℤ) := Int.dvd_natAbs.mpr (dvd_refl g)
-    have hee : (e : ℤ) * q ∣ (e : ℤ) * 1 := by
-      rw [mul_one]
-      exact dvd_trans hdg hge
-    have hne0 : (e : ℤ) ≠ 0 := by exact_mod_cast he0.ne'
-    exact (mul_dvd_mul_iff_left hne0).mp hee
+    rw [← Finset.gcd_div_id_eq_one hw hw0]
+    refine Finset.dvd_gcd fun v hv => ?_
+    rw [← heg]
+    exact hq _ (Finset.mem_image_of_mem _ hv)
   · -- A lonely moment `k / m` of the reduced speeds is the lonely moment `k / (e m)` of the speeds.
     rintro ⟨m, k, hmk⟩
     unfold lonely_at at hmk
@@ -109,20 +94,22 @@ theorem reduce_common_factor (hs : RNS.ModulusLift.far_scale) (S : Finset ℤ)
     rwa [← mul_assoc, heq v hv] at h5
 
 /-- The empty set of speeds is lonely at once. -/
-theorem empty_lonely : has_lonely_time (∅ : Finset ℤ) := by
+theorem has_lonely_time_empty : has_lonely_time (∅ : Finset ℤ) := by
   refine ⟨1, 0, ?_⟩
   unfold lonely_at
   exact ⟨Nat.one_pos, fun v hv => absurd hv (Finset.notMem_empty v)⟩
 
+/-- The claim `common_factor_reduction`, from ModulusLift's `far_scale`. -/
 theorem common_factor_reduction_step (hs : RNS.ModulusLift.far_scale) :
     common_factor_reduction := by
   intro c h S h0 hc
   rcases S.eq_empty_or_nonempty with hS | hne
   · rw [hS]
-    exact empty_lonely
+    exact has_lonely_time_empty
   · obtain ⟨S', h0', hcard, hnc, hlift⟩ := reduce_common_factor hs S h0 hne
     exact hlift (h S' h0' (by rw [hcard]; exact hc) hnc)
 
+/-- The claim `three_kinds_cover_step`, from ModulusLift's `far_scale`. -/
 theorem three_kinds_cover_step_holds_from (hs : RNS.ModulusLift.far_scale) :
     three_kinds_cover_step := by
   intro c h
@@ -131,11 +118,12 @@ theorem three_kinds_cover_step_holds_from (hs : RNS.ModulusLift.far_scale) :
   obtain ⟨m, k, hl, _⟩ := h S h0 hc hnc
   exact ⟨m, k, hl⟩
 
+/-- The claim `prime_times_step`, from ModulusLift's `far_scale`. -/
 theorem prime_times_step_holds_from (hs : RNS.ModulusLift.far_scale) : prime_times_step := by
   intro c h S h0 hc hp
   rcases S.eq_empty_or_nonempty with hS | hne
   · rw [hS]
-    exact empty_lonely
+    exact has_lonely_time_empty
   · obtain ⟨S', h0', hcard, hnc, hlift⟩ := reduce_common_factor hs S h0 hne
     apply hlift
     obtain ⟨p, k, _, hl⟩ := h S' h0' (by rw [hcard]; exact hc) (by rw [hcard]; exact hp) hnc
@@ -155,7 +143,7 @@ theorem check_team_apart : ¬ team_together {1, 2} 2 1 := by
 are lonely at time 1/4, a time of the field-size kind; a definition that took the
 field size to be the number of moving runners would use the denominator 3, which is not
 lonely here. -/
-theorem check_field_size_kind : kind_time {1, 2, 3} 4 1 :=
+theorem check_field_size_kind : lonely_kind_time {1, 2, 3} 4 1 :=
   ⟨by unfold lonely_at far; decide, Or.inr (Or.inr (by decide))⟩
 
 /-- **Check**: speeds 1, 2, 3 are not lonely at time 1/3. -/
@@ -165,7 +153,7 @@ theorem check_not_lonely_third : ¬ lonely_at {1, 2, 3} 3 1 := by
 end RNS.ThreeKindTimes
 
 #print axioms RNS.ThreeKindTimes.team_together_iff_reference_holds
-#print axioms RNS.ThreeKindTimes.team_together_iff_step
+#print axioms RNS.ThreeKindTimes.together_with_iff_dvd_gcd_mul_step
 #print axioms RNS.ThreeKindTimes.common_factor_reduction_step
 #print axioms RNS.ThreeKindTimes.three_kinds_cover_step_holds_from
 #print axioms RNS.ThreeKindTimes.prime_times_step_holds_from

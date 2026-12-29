@@ -58,11 +58,11 @@ If the target's speed is a multiple of the pack's greatest common factor, the ta
 
 **In mathematical notation:**
 
-If $`m \ge 1`$, $`m \mid s_i k`$ for all $`i \in P`$, and $`g \mid u`$:
+If $`m \mid s_i k`$ for all $`i \in P`$, and $`g \mid u`$:
 
 
 ```math
-uk \equiv 0 \pmod m
+m \mid uk
 ```
 
 ```lean
@@ -73,8 +73,8 @@ speeds, the target is at the start whenever the whole pack is.
 `u` is a multiple of the greatest common factor of the pack's speeds, then at
 every moment when the whole pack is at the start, so is the target. -/
 def locked_never_separated : Prop :=
-  ∀ (ι : Type) (P : Finset ι) (sp : ι → ℤ) (u : ℤ) (m : ℕ) (k : ℤ), 0 < m →
-    (∀ i ∈ P, (m : ℤ) ∣ sp i * k) → P.gcd sp ∣ u → (u * k) % (m : ℤ) = 0
+  ∀ (ι : Type) (P : Finset ι) (sp : ι → ℤ) (u : ℤ) (m : ℕ) (k : ℤ),
+    (∀ i ∈ P, (m : ℤ) ∣ sp i * k) → P.gcd sp ∣ u → (m : ℤ) ∣ u * k
 ```
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
@@ -145,7 +145,9 @@ speed is not a multiple of the pack's relative greatest common factor.
 **Pile-up at a shared point.** Measuring every speed relative to any
 whole-number speed `a`: some moment has the whole pack together at one point and the target
 at least a third of a lap from it if and only if the target's relative speed
-is not a multiple of the greatest common factor of the pack's relative speeds. -/
+is not a multiple of the greatest common factor of the pack's relative speeds.
+This is `pile_up_frees_iff` with the speeds measured from `a`; it is stated on its own because it is
+the form the method uses, with the pack held together anywhere on the track. -/
 def shared_point_pile_up : Prop :=
   ∀ (ι : Type) (P : Finset ι) (sp : ι → ℤ) (a u : ℤ),
     (∃ m : ℕ, ∃ k : ℤ, 0 < m ∧ (∀ i ∈ P, (m : ℤ) ∣ (sp i - a) * k) ∧
@@ -190,6 +192,7 @@ How this node was found and built, including changes of approach that the final 
 - 2026-11-23: PileUpLock, SmallDivisorPulse, TeamShift: statements and proofs (draft)
 - 2026-11-23: PileUpLock, TeamShift: absolute-value cast and explicit inequality steps, fixes from the first build
 - 2026-11-23: PileUpLock, SmallDivisorPulse, TeamShift: built clean (standard axioms); metadata, node list and graph
+- 2026-12-28: locked_never_separated no longer asks for a positive denominator, and concludes that the denominator divides the target's speed times the numerator (outside review)
 
 ## Used by
 

@@ -24,11 +24,10 @@ node:
     its speed differences times the numerator) and the two steps from the open statements to the
     lonely-runner statement, through common_factor_reduction (divide out the common factor, find the
     lonely moment, then cut the lap into that many times more parts, ModulusLift''s stretching rule).'
-  improves: 'PileUpLock''s pack rule measures runners from the start; here the same rule measures a team
-    from one of its own members, so a team can be held together anywhere on the track, not only at the
-    start. The combination of the three kinds of time is new: earlier nodes use each kind separately
-    (TeamShift, FieldSizeTimes, SmallDivisorPulse).'
-  key_step: "team_together_iff_holds: the pack rule of PileUpLock with every speed measured from one chosen speed."
+  improves: 'The combination of the three kinds of time is new: earlier nodes use each kind separately
+    (TeamShift, FieldSizeTimes, SmallDivisorPulse). The team rule itself is PileUpLock''s pack rule with speeds
+    measured from a reference speed, as its shared_point_pile_up already does.'
+  key_step: "together_with_iff_dvd_gcd_mul_holds: the pack rule of PileUpLock with every speed measured from one chosen speed."
   notation: |
     $\|x\|$ is the distance from $x$ to the nearest whole number.
 
@@ -56,11 +55,11 @@ conclusions:
     note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-28).
       Recorded as noncompliant only because no Comparator receipt exists yet.
   designated: lean-proof
-- id: team_together_iff
-  declaration: RNS.ThreeKindTimes.team_together_iff
+- id: together_with_iff_dvd_gcd_mul
+  declaration: RNS.ThreeKindTimes.together_with_iff_dvd_gcd_mul
   summary: All members of a team are at the same place as one chosen speed exactly when the denominator
     divides the greatest common factor of their differences from that speed, times the numerator.
-  plain: "Every member of a team is at the same place as one chosen runner exactly when the denominator divides the numerator times the greatest common factor of the members' speed differences from that runner, so whether a team frees the target is a finite check over that many numerators."
+  plain: "Every member of a team is at the same place as a runner of some reference speed exactly when the denominator divides the numerator times the greatest common factor of the members' speed differences from that speed."
   math: |
     For any speed $a$:
 
@@ -72,9 +71,10 @@ conclusions:
   - id: lean-proof
     kind: lean-noncompliant
     solution: RNSSolutions/ThreeKindTimes.lean
-    declaration: RNS.ThreeKindTimes.team_together_iff_step
-    note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-28).
-      Recorded as noncompliant only because no Comparator receipt exists yet.
+    declaration: RNS.ThreeKindTimes.together_with_iff_dvd_gcd_mul_step
+    note: Lean step checked by `lake build RNSSolutions` (standard axioms only, 2026-12-28), from its
+      imports taken as named hypotheses. Recorded as noncompliant only because no Comparator receipt exists
+      yet.
   designated: lean-proof
 - id: common_factor_reduction
   declaration: RNS.ThreeKindTimes.common_factor_reduction
@@ -91,8 +91,9 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/ThreeKindTimes.lean
     declaration: RNS.ThreeKindTimes.common_factor_reduction_step
-    note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-28).
-      Recorded as noncompliant only because no Comparator receipt exists yet.
+    note: Lean step checked by `lake build RNSSolutions` (standard axioms only, 2026-12-28), from its
+      imports taken as named hypotheses. Recorded as noncompliant only because no Comparator receipt exists
+      yet.
   designated: lean-proof
 - id: three_kinds_cover_step
   declaration: RNS.ThreeKindTimes.three_kinds_cover_step
@@ -111,8 +112,9 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/ThreeKindTimes.lean
     declaration: RNS.ThreeKindTimes.three_kinds_cover_step_holds_from
-    note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-28).
-      Recorded as noncompliant only because no Comparator receipt exists yet.
+    note: Lean step checked by `lake build RNSSolutions` (standard axioms only, 2026-12-28), from its
+      imports taken as named hypotheses. Recorded as noncompliant only because no Comparator receipt exists
+      yet.
   designated: lean-proof
 - id: prime_times_step
   declaration: RNS.ThreeKindTimes.prime_times_step
@@ -131,8 +133,9 @@ conclusions:
     kind: lean-noncompliant
     solution: RNSSolutions/ThreeKindTimes.lean
     declaration: RNS.ThreeKindTimes.prime_times_step_holds_from
-    note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-28).
-      Recorded as noncompliant only because no Comparator receipt exists yet.
+    note: Lean step checked by `lake build RNSSolutions` (standard axioms only, 2026-12-28), from its
+      imports taken as named hypotheses. Recorded as noncompliant only because no Comparator receipt exists
+      yet.
   designated: lean-proof
 open_statements:
 - id: three_kinds_cover
@@ -167,3 +170,5 @@ history:
     note: "ThreeKindTimes: built clean (standard axioms); first builds needed the checks to unfold the definitions before deciding, and Assemble to import the proofs of PileUpLock and ModulusLift"
   - date: "2026-12-28"
     note: "Checked on 4,656 hard fields of 21 runners (one more than the largest claimed record, 20 runners), denominators up to 1,500: none left unsolved by the three kinds; prime times solved all but the tight field 1 to 21, which only the field-size time 1/21 solves. Scripts and data in scripts/lonely/."
+  - date: "2026-12-28"
+    note: "team_together_iff renamed together_with_iff_dvd_gcd_mul, since its reference speed need not be on the team, and kind_time renamed lonely_kind_time (outside review)"

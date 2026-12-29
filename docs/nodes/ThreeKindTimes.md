@@ -55,10 +55,10 @@ def team_together_iff_reference : Prop :=
 
 **Proof:** `RNS.ThreeKindTimes.team_together_iff_reference_holds` in [`RNSSolutions/ThreeKindTimes.lean`](../../RNSSolutions/ThreeKindTimes.lean)
 
-<a id="team_together_iff"></a>
-### `team_together_iff`
+<a id="together_with_iff_dvd_gcd_mul"></a>
+### `together_with_iff_dvd_gcd_mul`
 
-Every member of a team is at the same place as one chosen runner exactly when the denominator divides the numerator times the greatest common factor of the members' speed differences from that runner, so whether a team frees the target is a finite check over that many numerators.
+Every member of a team is at the same place as a runner of some reference speed exactly when the denominator divides the numerator times the greatest common factor of the members' speed differences from that speed.
 
 All members of a team are at the same place as one chosen speed exactly when the denominator divides the greatest common factor of their differences from that speed, times the numerator.
 
@@ -72,22 +72,22 @@ m \mid (b-a)k \ \text{ for every } b \in T \iff m \mid \gcd_{b \in T}(b-a)\cdot 
 ```
 
 ```lean
-/-- In plain words: Every member of a team is at the same place as one chosen runner exactly when
-the denominator divides the numerator times the greatest common factor of the members' speed
-differences from that runner, so whether a team frees the target is a finite check over that
-many numerators.
+/-- In plain words: Every member of a team is at the same place as a runner of some reference speed
+exactly when the denominator divides the numerator times the greatest common factor of the members'
+speed differences from that speed.
 
 **The team rule.** Measured from a speed `a`, all members of `T` are at the same
 place as `a` at `k / m` exactly when `m` divides the greatest common factor of
-their differences from `a`, times `k`. -/
-def team_together_iff : Prop :=
+their differences from `a`, times `k`. The reference speed `a` can be any whole number; with `a` a
+member of `T` this is the test for the team being together (`team_together_iff_reference`). -/
+def together_with_iff_dvd_gcd_mul : Prop :=
   ∀ (T : Finset ℤ) (a : ℤ) (m : ℕ) (k : ℤ),
     (∀ b ∈ T, (m : ℤ) ∣ (b - a) * k) ↔ (m : ℤ) ∣ T.gcd (fun b => b - a) * k
 ```
 
 **Rests on:** [`PileUpLock.pack_together_iff`](PileUpLock.md#pack_together_iff)
 
-**Proof:** `RNS.ThreeKindTimes.team_together_iff_step` in [`RNSSolutions/ThreeKindTimes.lean`](../../RNSSolutions/ThreeKindTimes.lean)
+**Proof:** `RNS.ThreeKindTimes.together_with_iff_dvd_gcd_mul_step` in [`RNSSolutions/ThreeKindTimes.lean`](../../RNSSolutions/ThreeKindTimes.lean)
 
 <a id="common_factor_reduction"></a>
 ### `common_factor_reduction`
@@ -203,7 +203,7 @@ most `c` distinct nonzero speeds with no common factor has a lonely time of one
 of the three kinds. Open; checked by computer on many sets, never claimed. -/
 def three_kinds_cover (c : ℕ) : Prop :=
   ∀ S : Finset ℤ, 0 ∉ S → S.card ≤ c → no_common_factor S →
-    ∃ m : ℕ, ∃ k : ℤ, kind_time S m k
+    ∃ m : ℕ, ∃ k : ℤ, lonely_kind_time S m k
 ```
 
 <a id="prime_field_prime_times"></a>
@@ -225,9 +225,9 @@ def prime_field_prime_times (c : ℕ) : Prop :=
 
 Geo's combined method for the Lonely Runner, stated so that a later proof can plug into it. The runner to be lonely stands still. Three kinds of time are tried: a team time, when two or more of the moving runners are at the same place (a team held together) at a lonely time; a prime time, when the denominator is a prime, so every runner whose speed the prime does not divide is off the start (the prime break-out); and a field-size time, when the denominator is the number of runners (the tight sets). The open statement three_kinds_cover says that, for speeds with no common factor, one of the three kinds always gives a lonely time; prime_field_prime_times says a prime time alone does whenever, in addition, the number of runners is prime. Both are open and never claimed here. The no common factor condition is needed: a single runner of speed 2 is lonely only at times like 1/4, none of the three kinds; common_factor_reduction shows that sets with no common factor are enough. Checked by computer (Python, 2026-12-28) on fields of runners with positive speeds, one of them the target, speeds measured from the target, all speed differences sharing no common factor, prime denominators below 200 (the Lean statements also allow negative speeds): the three kinds found a lonely time in every case tried, for fields of 3 runners with speeds up to 30 (8130 fields), 4 up to 25, 5 up to 20 (74760), 6 up to 16, 7 up to 14 (24010) and 8 up to 13 (10296). Prime times alone were enough for the fields of 3, 5 and 7 runners; fields of 4 and 6 runners needed field-size times in 84 and 66 cases, and fields of 8 in 20. These checks are evidence, not proof. Proved in Lean: the team rule (a team is together exactly when the denominator divides the greatest common factor of its speed differences times the numerator) and the two steps from the open statements to the lonely-runner statement, through common_factor_reduction (divide out the common factor, find the lonely moment, then cut the lap into that many times more parts, ModulusLift's stretching rule).
 
-**What it adds:** PileUpLock's pack rule measures runners from the start; here the same rule measures a team from one of its own members, so a team can be held together anywhere on the track, not only at the start. The combination of the three kinds of time is new: earlier nodes use each kind separately (TeamShift, FieldSizeTimes, SmallDivisorPulse).
+**What it adds:** The combination of the three kinds of time is new: earlier nodes use each kind separately (TeamShift, FieldSizeTimes, SmallDivisorPulse). The team rule itself is PileUpLock's pack rule with speeds measured from a reference speed, as its shared_point_pile_up already does.
 
-**Key step:** team_together_iff_holds: the pack rule of PileUpLock with every speed measured from one chosen speed.
+**Key step:** together_with_iff_dvd_gcd_mul_holds: the pack rule of PileUpLock with every speed measured from one chosen speed.
 
 ## Published sources
 
@@ -254,6 +254,7 @@ How this node was found and built, including changes of approach that the final 
 - 2026-12-28: Independent review (correctness) found both open statements false as first written: a single runner of speed 2 is lonely only at times like 1/4, none of the three kinds. The computer checks had only used speeds with no common factor. Fixed by stating both open statements for speeds with no common factor and adding common_factor_reduction (from ModulusLift's far_scale), so the steps still reach the full statement.
 - 2026-12-28: ThreeKindTimes: built clean (standard axioms); first builds needed the checks to unfold the definitions before deciding, and Assemble to import the proofs of PileUpLock and ModulusLift
 - 2026-12-28: Checked on 4,656 hard fields of 21 runners (one more than the largest claimed record, 20 runners), denominators up to 1,500: none left unsolved by the three kinds; prime times solved all but the tight field 1 to 21, which only the field-size time 1/21 solves. Scripts and data in scripts/lonely/.
+- 2026-12-28: team_together_iff renamed together_with_iff_dvd_gcd_mul, since its reference speed need not be on the team, and kind_time renamed lonely_kind_time (outside review)
 
 ## Files
 
