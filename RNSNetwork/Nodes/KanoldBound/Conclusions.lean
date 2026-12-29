@@ -18,9 +18,11 @@ than the quadratic bound (node `JacobsthalQuadratic`) for many wheels, but it
 has no hidden constant, so it can be evaluated for any concrete set of frozen
 wheels.
 
-Cited, not proved in Lean. Checked numerically on 2026-11-05 for every set of
-up to six wheels drawn from the primes up to 23 (the bound is attained by one
-wheel and by two wheels).
+The bound itself, `stretch_holds_survivor`, is cited, not proved in Lean;
+it was checked numerically for every set of up to six wheels drawn from the
+primes up to 23 (the bound is attained by one wheel and by two wheels). The two
+steps below, `progression_holds_survivor` and `add_wheel_stretch`, are proved in
+`RNSSolutions/KanoldBound.lean`.
 
 Metadata: `formalization.yaml`.
 -/
@@ -43,8 +45,10 @@ end RNS.KanoldBound
 
 Kanold's 1967 argument for two to the number of wheels splits into cases by
 the size of the wheels and uses Rosser's explicit prime estimates for the
-large ones. Its one wheel-native step, proved here, says how much one more
-prime wheel can lengthen the longest survivor gap. -/
+large ones. Its wheel-native part is two claims, proved in
+`RNSSolutions/KanoldBound.lean`: evenly spaced runs behave like consecutive
+ones, and so with one more prime wheel r, a run length L that always holds a
+survivor grows to r·(L − 1) + 2. -/
 
 namespace RNS.KanoldBound
 

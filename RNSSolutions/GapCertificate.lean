@@ -193,8 +193,7 @@ private theorem gap_occurs_iff_exists_lt (M g : Nat) (hM : 0 < M) :
 /-- **Routine.** The wheels up to 13 are 2, 3, 5, 7, 11, 13. -/
 private theorem active_primes_fourteen : active_primes 14 = {2, 3, 5, 7, 11, 13} := by
   ext x
-  simp only [active_primes, Finset.mem_filter, Finset.mem_range, Finset.mem_insert,
-    Finset.mem_singleton]
+  simp only [WheelFacts.mem_active_primes, Finset.mem_insert, Finset.mem_singleton]
   constructor
   · rintro ⟨hx, hp⟩
     -- Check each candidate below 14.

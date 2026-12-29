@@ -105,7 +105,7 @@ import RNSSolutions.CollatzLaws
 import RNSSolutions.BrocardPhases
 import RNSSolutions.TraversalOrder
 import RNSSolutions.DenseDivisibility
-import RNSSolutions.LargestGap
+import RNSSolutions.DiscrepancyBound
 import RNSSolutions.TwinLift
 import RNSSolutions.TwinIndexForms
 import RNSSolutions.FermatMersenneWheels

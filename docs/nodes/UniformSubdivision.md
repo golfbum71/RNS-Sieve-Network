@@ -277,11 +277,12 @@ How this node was found and built, including changes of approach that the final 
 - 2026-11-04: Record frozen_wheels_repeat as proved on the UniformSubdivision page
 - 2026-11-04: Mark UniformSubdivision as built: all five claims proved
 - 2026-12-29: Outside review: one_wheel_removed was the same statement as BuchstabIdentity.legendre_phi_recurrence (covered by another means), so it was dropped; uniform_subdivision, LehmerSplit and LargestGap now take Buchstab's claim. Meissel's identity with a test is proved once in RNSSolutions/Shared/SurvivorFacts.lean and gives both Buchstab's claim and the column form
+- 2026-12-29: Kept at p − 1 pieces (Geoffrey Fischer's call, original framing first): the outside review asked to widen uniform_subdivision to any k with p % k = 1, which is Lehmer's Theorem 4 and is the separate node LehmerSplit, built on this one
 
 ## Used by
 
 - [`LehmerSplit`](LehmerSplit.md)
-- [`LargestGap`](LargestGap.md)
+- [`DiscrepancyBound`](DiscrepancyBound.md)
 
 ## Files
 

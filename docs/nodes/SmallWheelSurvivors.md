@@ -47,7 +47,7 @@ def legendre_error : Prop :=
 
 - `survivors_upto` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The numbers from 1 to `N` that survive every wheel in `W`: none of the wheel sizes divides them.
 
-**Rests on:** [`BrunPureSieve.legendre_exact`](BrunPureSieve.md#legendre_exact)
+**Rests on:** [`Sawtooth.legendre_count`](Sawtooth.md#legendre_count)
 
 **Proof:** `RNS.SmallWheelSurvivors.legendre_error_step` in [`RNSSolutions/SmallWheelSurvivors.lean`](../../RNSSolutions/SmallWheelSurvivors.lean)
 

@@ -4,26 +4,27 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Geoffrey Fischer
 -/
 import Mathlib
-import RNSNetwork.Nodes.LargestGap.Conclusions
+import RNSNetwork.Nodes.DiscrepancyBound.Conclusions
 import RNSNetwork.Nodes.UniformSubdivision.Conclusions
 import RNSNetwork.Nodes.BuchstabIdentity.Conclusions
+import RNSSolutions.Shared.SurvivorFacts
 
 /-!
-# Proofs for LargestGap
+# Proofs for DiscrepancyBound
 
-Imports claims only, never other nodes' proofs. `largest_gap_add_wheel` is a
-step taking two claims of `UniformSubdivision` as named hypotheses: frozen
-wheels repeat (to get the new share) and one wheel removed (Meissel's
-identity: the new count is the old count less the old count at the point
-divided by the new prime).
+Imports claims only, never other nodes' proofs. `discrepancy_bound_insert` is a
+step taking two claims as named hypotheses: UniformSubdivision's
+`frozen_wheels_repeat` (to get the new share) and BuchstabIdentity's
+`legendre_phi_recurrence` (Meissel's identity: the new count is the old count
+less the old count at the point divided by the new prime).
 
 Upper side, at a whole number `n`: let `b` be the first survivor of the old
 wheels above `n / p`, and `r` how far `n` sits below `p * b`.
-* Bound A: the old gap at `n / p` is at least `-D` plus `r` times the share
-  over `p` (the gap only falls between survivors), so the new gap is at most
+* Bound A: the old discrepancy at `n / p` is at least `-D` plus `r` times the share
+  over `p` (the discrepancy only falls between survivors), so the new discrepancy is at most
   `2 * D - r * share / p`.
 * Bound B: the new count only grows up to `p * b`, where the subtracted old
-  count has just jumped up by one at the survivor `b`; so the new gap is at most
+  count has just jumped up by one at the survivor `b`; so the new discrepancy is at most
   `2 * D - 1 + r * share * (p - 1) / p`.
 If `r * share` is at least 1, A gives `2 * D - 1 / p`; otherwise B does.
 Lower side, just before `n + 1`: the same with the last survivor at or below
@@ -31,19 +32,21 @@ Lower side, just before `n + 1`: the same with the last survivor at or below
 one half).
 -/
 
-namespace RNS.LargestGap
+namespace RNS.DiscrepancyBound
 
 open RNS
 
 /-- The survivors up to `n`, as a rational number. -/
 private def count_upto (W : Finset ℕ) (n : ℕ) : ℚ := ((survivors_upto W n).card : ℚ)
 
+/-- **Routine.** Unfolding `count_upto`. -/
+private theorem count_upto_def (W : Finset ℕ) (n : ℕ) :
+    ((survivors_upto W n).card : ℚ) = count_upto W n := rfl
+
 /-- **Routine.** Survivors up to a smaller point are among the survivors up to a larger one. -/
 private theorem survivors_upto_mono (W : Finset ℕ) {m n : ℕ} (h : m ≤ n) :
-    survivors_upto W m ⊆ survivors_upto W n := by
-  intro k hk
-  simp only [survivors_upto, Finset.mem_filter, Finset.mem_Icc] at hk ⊢
-  exact ⟨⟨hk.1.1, le_trans hk.1.2 h⟩, hk.2⟩
+    survivors_upto W m ⊆ survivors_upto W n :=
+  Finset.filter_subset_filter _ (Finset.Icc_subset_Icc_right h)
 
 /-- **Routine.** The count only grows. -/
 private theorem count_upto_mono (W : Finset ℕ) {m n : ℕ} (h : m ≤ n) :
@@ -53,32 +56,16 @@ private theorem count_upto_mono (W : Finset ℕ) {m n : ℕ} (h : m ≤ n) :
 
 /-- **Routine.** Nothing survives up to 0. -/
 private theorem count_upto_zero (W : Finset ℕ) : count_upto W 0 = 0 := by
-  -- (The range 1 … 0 is empty.)
-  have h : survivors_upto W 0 ⊆ ∅ := by
-    intro k hk
-    simp only [survivors_upto, Finset.mem_filter, Finset.mem_Icc] at hk
-    have := hk.1
-    omega
   unfold count_upto
-  rw [Finset.subset_empty.mp h, Finset.card_empty]
-  simp
+  rw [RNS.SurvivorFacts.survivors_upto_zero, Finset.card_empty, Nat.cast_zero]
 
 /-- At a survivor the count jumps up by one. -/
 private theorem count_upto_succ_of_surv (W : Finset ℕ) (b : ℕ)
     (hb : ∀ q ∈ W, ¬ q ∣ b + 1) :
     count_upto W (b + 1) = count_upto W b + 1 := by
   have h : survivors_upto W (b + 1) = insert (b + 1) (survivors_upto W b) := by
-    ext k
-    simp only [survivors_upto, Finset.mem_insert, Finset.mem_filter, Finset.mem_Icc]
-    constructor
-    · rintro ⟨⟨h1, h2⟩, h3⟩
-      by_cases hk : k = b + 1
-      · exact Or.inl hk
-      · exact Or.inr ⟨⟨h1, by omega⟩, h3⟩
-    · rintro (rfl | ⟨⟨h1, h2⟩, h3⟩)
-      · exact ⟨⟨by omega, le_refl _⟩, hb⟩
-      -- b + 1 was not counted before (it is past b).
-      · exact ⟨⟨h1, by omega⟩, h3⟩
+    simp only [survivors_upto]
+    rw [← Finset.insert_Icc_right_eq_Icc_add_one (by omega), Finset.filter_insert, if_pos hb]
   have hnot : b + 1 ∉ survivors_upto W b := by
     intro hk
     simp only [survivors_upto, Finset.mem_filter, Finset.mem_Icc] at hk
@@ -112,11 +99,34 @@ private theorem share_nonneg (W : Finset ℕ) : 0 ≤ share W := by
   unfold share
   exact div_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _)
 
-/-- **Step (upper side).** With `q = n / p` and the old gap bound `D`, the new
-gap at `n` is at most `2 * D - 1 / p`.
+/-- **Routine.** Two upper bounds for `X`, one falling and one rising in `t`, combine to
+`2 D - 1 / p`: the first wins when `t` is at least 1, the second when it is below 1. -/
+private theorem upper_combine {X D t p : ℚ} (hp2 : 2 ≤ p) (ht : 0 ≤ t) (hA : X ≤ 2 * D - t / p)
+    (hB : X ≤ 2 * D - 1 + t * (p - 1) / p) : X ≤ 2 * D - 1 / p := by
+  have hppos : 0 < p := by linarith
+  by_cases hT : 1 ≤ t
+  · have h7 : 0 ≤ (t - 1) / p := div_nonneg (by linarith) hppos.le
+    have h8 : (t - 1) / p = t / p - 1 / p := sub_div _ _ _
+    linarith
+  · have h7 : 0 ≤ (1 - t) * (p - 1) / p := div_nonneg (mul_nonneg (by linarith) (by linarith))
+      hppos.le
+    have h8 : 2 * D - 1 + t * (p - 1) / p = 2 * D - 1 / p - (1 - t) * (p - 1) / p := by
+      field_simp
+      ring
+    linarith
+
+/-- **Routine.** The mirror of `upper_combine`, for lower bounds. -/
+private theorem lower_combine {X D t p : ℚ} (hp2 : 2 ≤ p) (ht : 0 ≤ t)
+    (hA : -2 * D + t / p ≤ X) (hB : -2 * D + 1 - t * (p - 1) / p ≤ X) :
+    -(2 * D - 1 / p) ≤ X := by
+  have h := upper_combine (X := -X) (D := D) hp2 ht (by linarith) (by linarith)
+  linarith
+
+/-- **Step (upper side).** With `q = n / p` and the old discrepancy bound `D`, the new
+discrepancy at `n` is at most `2 * D - 1 / p`.
 
 Roadmap: take the first old survivor `b0 + 1` above `q` and let `r` be how far
-`n` sits below `p * (b0 + 1)`. Bound A uses the old gap at `n` and at `b0`;
+`n` sits below `p * (b0 + 1)`. Bound A uses the old discrepancy at `n` and at `b0`;
 Bound B uses that the new count only grows up to `p * (b0 + 1)`. One of the two
 gives the result, according to whether `r` times the share is at least 1. -/
 private theorem upper_side (W : Finset ℕ) (p : ℕ) (D : ℚ) (hp : p.Prime)
@@ -146,7 +156,7 @@ private theorem upper_side (W : Finset ℕ) (p : ℕ) (D : ℚ) (hp : p.Prime)
   have hnle : n ≤ p * (b0 + 1) := by nlinarith
   obtain ⟨r, hr⟩ : ∃ r, p * (b0 + 1) = n + r := Nat.exists_eq_add_of_le hnle
   have hrq : (p : ℚ) * ((b0 : ℚ) + 1) = n + r := by exact_mod_cast hr
-  -- the old gap bounds used: at `n` (upper), at `b0` (lower), at `p * (b0 + 1)` (upper)
+  -- the old discrepancy bounds used: at `n` (upper), at `b0` (lower), at `p * (b0 + 1)` (upper)
   have h1 := (hD n).1
   have h3 := (hD b0).2
   have h4 := (hD (p * (b0 + 1))).1
@@ -156,7 +166,7 @@ private theorem upper_side (W : Finset ℕ) (p : ℕ) (D : ℚ) (hp : p.Prime)
     count_upto_mono _ hnle
   rw [hM n, hM (p * (b0 + 1)), Nat.mul_div_cancel_left _ hp.pos, hjump, hqd] at h6
   rw [hq_eq]
-  -- **Routine.** The new gap at `n`, rewritten through the old gaps at `n` and `b0`.
+  -- **Routine.** The new discrepancy at `n`, through the old discrepancies at `n` and `b0`.
   have idA : count_upto W n - count_upto W b0 - (n : ℚ) * (share W * ((p : ℚ) - 1) / p)
       = (count_upto W n - (n : ℚ) * share W) - (count_upto W b0 - ((b0 : ℚ) + 1) * share W)
         - (r : ℚ) * share W / p := by
@@ -164,7 +174,7 @@ private theorem upper_side (W : Finset ℕ) (p : ℕ) (D : ℚ) (hp : p.Prime)
     rw [en]
     field_simp
     ring
-  -- **Routine.** The same at `p * (b0 + 1)`, through the old gaps there and at `b0`.
+  -- **Routine.** The same at `p * (b0 + 1)`, through the old discrepancies there and at `b0`.
   have idB : count_upto W (p * (b0 + 1)) - (count_upto W b0 + 1)
         - (n : ℚ) * (share W * ((p : ℚ) - 1) / p)
       = (count_upto W (p * (b0 + 1)) - (p : ℚ) * ((b0 : ℚ) + 1) * share W)
@@ -188,19 +198,23 @@ private theorem upper_side (W : Finset ℕ) (p : ℕ) (D : ℚ) (hp : p.Prime)
     rw [idB] at this
     linarith
   -- choose the bound by whether `r` times the share is at least 1
-  by_cases hT : 1 ≤ (r : ℚ) * share W
-  · -- Bound A wins
-    have h7 : 0 ≤ ((r : ℚ) * share W - 1) / p := div_nonneg (by linarith) hppos.le
-    have h8 : ((r : ℚ) * share W - 1) / p = (r : ℚ) * share W / p - 1 / p := sub_div _ _ _
-    linarith
-  · -- Bound B wins
-    have h7 : 0 ≤ (1 - (r : ℚ) * share W) * ((p : ℚ) - 1) / p :=
-      div_nonneg (mul_nonneg (by linarith) (by linarith)) hppos.le
-    have h8 : 2 * D - 1 + (r : ℚ) * share W * ((p : ℚ) - 1) / p
-        = 2 * D - 1 / p - (1 - (r : ℚ) * share W) * ((p : ℚ) - 1) / p := by
-      field_simp
-      ring
-    linarith
+  exact upper_combine hp2 (mul_nonneg (by positivity) (share_nonneg W)) hA hB
+
+/-- **Routine.** A bound `D` that holds at 0 and at 1 is at least one half: 1 survives every wheel,
+so the count jumps by 1 between them while the share moves by one share in between, so the
+two sides of the bound together give `1 ≤ 2 D`. -/
+private theorem two_D_ge_one (W : Finset ℕ) (D : ℚ) (hW : ∀ q ∈ W, q.Prime)
+    (hD : ∀ n : ℕ, count_upto W n - (n : ℚ) * share W ≤ D ∧
+      -D ≤ count_upto W n - ((n : ℚ) + 1) * share W) : 1 ≤ 2 * D := by
+  have one_surv : ∀ w ∈ W, ¬ w ∣ 0 + 1 := fun w hw h => (hW w hw).not_dvd_one h
+  have a1 := (hD 1).1
+  have a0 := (hD 0).2
+  have c1 : count_upto W (0 + 1) = count_upto W 0 + 1 := count_upto_succ_of_surv W 0 one_surv
+  rw [count_upto_zero] at c1 a0
+  simp only [zero_add] at c1
+  rw [c1] at a1
+  push_cast at a1 a0
+  linarith
 
 /-- **Step (lower side, `q` at least 1).** Take the last old survivor `a0 + 1` at or below `q`
 and let `r` be how far `n + 1` sits above `p * (a0 + 1)`; Bounds A and B mirror the upper
@@ -221,18 +235,7 @@ private theorem lower_side_pos (W : Finset ℕ) (p : ℕ) (D : ℚ) (hp : p.Prim
   -- 1 survives every wheel
   have one_surv : ∀ w ∈ W, ¬ w ∣ 0 + 1 := by
     intro w hw h
-    exact (hW w hw).one_lt.ne' (Nat.dvd_one.mp h)
-  -- the bound `D` is at least one half (compare the gaps at 0 and at 1)
-  have hhalf : 1 ≤ 2 * D := by
-    have a1 := (hD 1).1
-    have a0 := (hD 0).2
-    have c1 : count_upto W (0 + 1) = count_upto W 0 + 1 := count_upto_succ_of_surv W 0 one_surv
-    rw [count_upto_zero] at c1 a0
-    simp only [zero_add] at c1
-    rw [c1] at a1
-    push_cast at a1 a0
-    linarith
-  have hpinv : 1 / (p : ℚ) ≤ 1 / 2 := one_div_le_one_div_of_le (by norm_num) hp2
+    exact (hW w hw).not_dvd_one h
   -- the last old survivor `a` at or below `q`, with no survivor strictly between
   obtain ⟨a, ⟨ha1, ha2⟩, ha_le, hamax⟩ : ∃ a, (1 ≤ a ∧ ∀ w ∈ W, ¬ w ∣ a) ∧ a ≤ q ∧
       ∀ k, a < k → k ≤ q → ¬ (1 ≤ k ∧ ∀ w ∈ W, ¬ w ∣ k) :=
@@ -260,7 +263,7 @@ private theorem lower_side_pos (W : Finset ℕ) (p : ℕ) (D : ℚ) (hp : p.Prim
   have hle1 : p * (a0 + 1) ≤ n + 1 := by nlinarith
   obtain ⟨r, hr⟩ : ∃ r, n + 1 = p * (a0 + 1) + r := Nat.exists_eq_add_of_le hle1
   have hrq : (p : ℚ) * ((a0 : ℚ) + 1) + r = n + 1 := by exact_mod_cast hr.symm
-  -- the old gap bounds used: at `n` (lower), at `a0 + 1` (upper), at the point (lower)
+  -- the old discrepancy bounds used: at `n` (lower), at `a0 + 1` (upper), at the point (lower)
   have g1 := (hD n).2
   have g3 := (hD (a0 + 1)).1
   push_cast at g3
@@ -274,7 +277,7 @@ private theorem lower_side_pos (W : Finset ℕ) (p : ℕ) (D : ℚ) (hp : p.Prim
     count_upto_mono _ hm_le_n
   rw [hM (p * a0 + (p - 1)), hM n, hm_div, hqd, hq_eq] at g6
   rw [hq_eq]
-  -- **Routine.** The new gap, rewritten through the old gaps at `n` and `a0 + 1`.
+  -- **Routine.** The new discrepancy, rewritten through the old discrepancies at `n` and `a0 + 1`.
   have idA : count_upto W n - count_upto W (a0 + 1)
         - ((n : ℚ) + 1) * (share W * ((p : ℚ) - 1) / p)
       = (count_upto W n - ((n : ℚ) + 1) * share W)
@@ -284,7 +287,7 @@ private theorem lower_side_pos (W : Finset ℕ) (p : ℕ) (D : ℚ) (hp : p.Prim
     rw [en]
     field_simp
     ring
-  -- **Routine.** The same at the point, through the old gaps there and at `a0`.
+  -- **Routine.** The same at the point, through the old discrepancies there and at `a0`.
   have idB : count_upto W (p * a0 + (p - 1)) - count_upto W a0
         - ((n : ℚ) + 1) * (share W * ((p : ℚ) - 1) / p)
       = (count_upto W (p * a0 + (p - 1)) - (p : ℚ) * ((a0 : ℚ) + 1) * share W)
@@ -312,22 +315,10 @@ private theorem lower_side_pos (W : Finset ℕ) (p : ℕ) (D : ℚ) (hp : p.Prim
     rw [idB] at this
     linarith
   -- choose the bound by whether `r` times the share is at least 1
-  by_cases hT : 1 ≤ (r : ℚ) * share W
-  · -- Bound A wins
-    have h7 : 0 ≤ ((r : ℚ) * share W - 1) / p := div_nonneg (by linarith) hppos.le
-    have h8 : ((r : ℚ) * share W - 1) / p = (r : ℚ) * share W / p - 1 / p := sub_div _ _ _
-    linarith
-  · -- Bound B wins
-    have h7 : 0 ≤ (1 - (r : ℚ) * share W) * ((p : ℚ) - 1) / p :=
-      div_nonneg (mul_nonneg (by linarith) (by linarith)) hppos.le
-    have h8 : -2 * D + 1 - (r : ℚ) * share W * ((p : ℚ) - 1) / p
-        = -(2 * D - 1 / p) + (1 - (r : ℚ) * share W) * ((p : ℚ) - 1) / p := by
-      field_simp
-      ring
-    linarith
+  exact lower_combine hp2 (mul_nonneg (by positivity) (share_nonneg W)) hA hB
 
-/-- **Step (lower side).** With `q = n / p` and the old gap bound `D`, the new
-gap just before `n + 1` is at least `-(2 * D - 1 / p)`.
+/-- **Step (lower side).** With `q = n / p` and the old discrepancy bound `D`, the new
+discrepancy just before `n + 1` is at least `-(2 * D - 1 / p)`.
 
 Roadmap: if `q = 0` the old bound at `n` gives it directly. Otherwise take the
 last old survivor `a0 + 1` at or below `q` and let `r` be how far `n + 1` sits
@@ -343,22 +334,9 @@ private theorem lower_side (W : Finset ℕ) (p : ℕ) (D : ℚ) (hp : p.Prime)
   classical
   have hppos : (0 : ℚ) < p := by exact_mod_cast hp.pos
   have hp2 : (2 : ℚ) ≤ p := by exact_mod_cast hp.two_le
-  have hpp : 0 < p := hp.pos
   have hs0 := share_nonneg W
-  -- 1 survives every wheel
-  have one_surv : ∀ w ∈ W, ¬ w ∣ 0 + 1 := by
-    intro w hw h
-    exact (hW w hw).one_lt.ne' (Nat.dvd_one.mp h)
-  -- the bound `D` is at least one half (compare the gaps at 0 and at 1)
-  have hhalf : 1 ≤ 2 * D := by
-    have a1 := (hD 1).1
-    have a0 := (hD 0).2
-    have c1 : count_upto W (0 + 1) = count_upto W 0 + 1 := count_upto_succ_of_surv W 0 one_surv
-    rw [count_upto_zero] at c1 a0
-    simp only [zero_add] at c1
-    rw [c1] at a1
-    push_cast at a1 a0
-    linarith
+  -- the bound `D` is at least one half
+  have hhalf : 1 ≤ 2 * D := two_D_ge_one W D hW hD
   have hpinv : 1 / (p : ℚ) ≤ 1 / 2 := one_div_le_one_div_of_le (by norm_num) hp2
   by_cases hq0 : q = 0
   · -- `n` below `p`: nothing is subtracted, and the old bound at `n` is enough
@@ -375,22 +353,54 @@ private theorem lower_side (W : Finset ℕ) (p : ℕ) (D : ℚ) (hp : p.Prime)
   · exact lower_side_pos W p D hp hW hD hM n q j hqd hdiv hmod (by omega)
 
 
-/-- The claim `largest_gap_add_wheel`: **adding one wheel at most doubles the
-largest gap, minus one over the new prime**, as a step from
+/-- **Step.** The new share is the old share times `(p − 1) / p`: over one new cycle, Meissel's
+identity subtracts one old cycle's count from `p` old cycles' count. -/
+private theorem share_insert (hF : RNS.UniformSubdivision.frozen_wheels_repeat) (W : Finset ℕ)
+    (p : ℕ) (hp : p.Prime) (hpW : p ∉ W)
+    (hM : ∀ n : ℕ, count_upto (insert p W) n = count_upto W n - count_upto W (n / p)) :
+    share (insert p W) = share W * ((p : ℚ) - 1) / p := by
+  have hprod : (insert p W).prod id = p * W.prod id := Finset.prod_insert hpW
+  -- over one new cycle, Meissel's identity subtracts the count over one old cycle
+  have h1 : ((survivors_upto (insert p W) (p * W.prod id)).card : ℚ)
+      = count_upto W (p * W.prod id) - count_upto W (W.prod id) := by
+    have := hM (p * W.prod id)
+    rw [Nat.mul_div_cancel_left _ hp.pos] at this
+    rw [count_upto_def]
+    exact this
+  -- the old wheels repeat `p` times over the new cycle
+  have h2 : count_upto W (p * W.prod id) = p * count_upto W (W.prod id) := by
+    have := hF W p 0
+    rw [Nat.add_zero] at this
+    have hz := count_upto_zero W
+    unfold count_upto at hz ⊢
+    rw [this]
+    push_cast
+    rw [hz]
+    ring
+  unfold share
+  rw [hprod, h1, h2]
+  unfold count_upto
+  push_cast
+  field_simp
+
+/-- The claim `discrepancy_bound_insert`: **adding one wheel at most doubles the
+largest discrepancy, minus one over the new prime**, as a step from
 `UniformSubdivision.frozen_wheels_repeat` and
 `BuchstabIdentity.legendre_phi_recurrence` (Meissel's identity).
 
 Roadmap: Meissel's identity writes the new count through the old one; frozen
 wheels give the new share (the old share times (p − 1)/p); then the upper and
 lower sides above finish the two halves of the bound. -/
-theorem largest_gap_add_wheel_step
+theorem discrepancy_bound_insert_step
     (hF : RNS.UniformSubdivision.frozen_wheels_repeat)
-    (hL : RNS.BuchstabIdentity.legendre_phi_recurrence) : largest_gap_add_wheel := by
+    (hL : RNS.BuchstabIdentity.legendre_phi_recurrence) : discrepancy_bound_insert := by
   intro W p D hp hW hpW hD0
   classical
-  -- the old gap bound, spelled out
+  -- the old bound, in terms of `count_upto`
   have hD : ∀ n : ℕ, count_upto W n - (n : ℚ) * share W ≤ D ∧
-      -D ≤ count_upto W n - ((n : ℚ) + 1) * share W := hD0
+      -D ≤ count_upto W n - ((n : ℚ) + 1) * share W := by
+    unfold discrepancy_bound at hD0
+    simpa only [count_upto_def] using hD0
   have hPpos : 0 < W.prod id := Finset.prod_pos (fun q hq => (hW q hq).pos)
   -- Meissel's identity, as rational numbers
   have hM : ∀ n : ℕ, count_upto (insert p W) n = count_upto W n - count_upto W (n / p) := by
@@ -401,50 +411,23 @@ theorem largest_gap_add_wheel_step
         = (survivors_upto W n).card - (survivors_upto W (n / p)).card by omega,
       Nat.cast_sub (Finset.card_le_card (survivors_upto_mono W (Nat.div_le_self n p)))]
   -- the new share: the old share times (p − 1)/p
-  have hshare : share (insert p W) = share W * ((p : ℚ) - 1) / p := by
-    have hprod : (insert p W).prod id = p * W.prod id := Finset.prod_insert hpW
-    -- over one new cycle, Meissel's identity subtracts the count over one old cycle
-    have h1 : ((survivors_upto (insert p W) (p * W.prod id)).card : ℚ)
-        = count_upto W (p * W.prod id) - count_upto W (W.prod id) := by
-      have := hM (p * W.prod id)
-      rw [Nat.mul_div_cancel_left _ hp.pos] at this
-      exact this
-    -- the old wheels repeat `p` times over the new cycle
-    have h2 : count_upto W (p * W.prod id) = p * count_upto W (W.prod id) := by
-      have := hF W p 0
-      rw [Nat.add_zero] at this
-      have hz := count_upto_zero W
-      unfold count_upto at hz ⊢
-      rw [this]
-      push_cast
-      rw [hz]
-      ring
-    unfold share
-    rw [hprod, h1, h2]
-    unfold count_upto
-    push_cast
-    field_simp
+  have hshare := share_insert hF W p hp hpW hM
   -- above any point there is an old survivor (one more than a multiple of the cycle)
   have hex : ∀ q : ℕ, ∃ b, q + 1 ≤ b ∧ ∀ w ∈ W, ¬ w ∣ b := by
     intro q
-    refine ⟨W.prod id * (q + 1) + 1, Nat.le_succ_of_le (Nat.le_mul_of_pos_left _ hPpos), ?_⟩
-    intro w hw hdvd
-    have hwP : w ∣ W.prod id * (q + 1) :=
-      dvd_mul_of_dvd_left (Finset.dvd_prod_of_mem id hw) (q + 1)
-    have h1 : w ∣ 1 := (Nat.dvd_add_right hwP).mp hdvd
-    exact (hW w hw).one_lt.ne' (Nat.dvd_one.mp h1)
+    refine ⟨1 + (q + 1) * W.prod id, by nlinarith, ?_⟩
+    exact (RNS.SurvivorFacts.survives_add_mul_prod W 1 (q + 1)).mpr
+      (fun w hw => (hW w hw).not_dvd_one)
   -- now check the bound at every whole number `n`
-  unfold gap_bound
+  unfold discrepancy_bound
   intro n
-  show count_upto (insert p W) n - (n : ℚ) * share (insert p W) ≤ 2 * D - 1 / (p : ℚ) ∧
-    -(2 * D - 1 / (p : ℚ)) ≤ count_upto (insert p W) n - ((n : ℚ) + 1) * share (insert p W)
-  rw [hM n, hshare]
+  rw [count_upto_def, hM n, hshare]
   -- write `n = p * q + j` with `j < p`
   exact ⟨upper_side W p D hp hD hM hex n (n / p) (n % p) rfl (Nat.div_add_mod n p)
       (Nat.mod_lt n hp.pos),
     lower_side W p D hp hW hD hM n (n / p) (n % p) rfl (Nat.div_add_mod n p)
       (Nat.mod_lt n hp.pos)⟩
 
-end RNS.LargestGap
+end RNS.DiscrepancyBound
 
-#print axioms RNS.LargestGap.largest_gap_add_wheel_step
+#print axioms RNS.DiscrepancyBound.discrepancy_bound_insert_step

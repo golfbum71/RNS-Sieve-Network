@@ -3,7 +3,7 @@ Copyright (c) 2026 Geoffrey Fischer. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Geoffrey Fischer
 -/
-import RNSNetwork.Nodes.BrunPureSieve.Conclusions
+import RNSNetwork.Nodes.Sawtooth.Conclusions
 import RNSNetwork.Nodes.MertensThird.Conclusions
 import RNSNetwork.Nodes.SmallWheelSurvivors.Conclusions
 import Mathlib
@@ -12,7 +12,7 @@ import Mathlib
 # Proofs for SmallWheelSurvivors
 
 Imports claims only, never other nodes' proofs. Both claims are steps:
-`legendre_error` takes `BrunPureSieve.legendre_exact`, and
+`legendre_error` takes `Sawtooth.legendre_count`, and
 `small_wheel_survivors` takes `legendre_error` and `MertensThird.mertens_third_limit`,
 joined in `RNSSolutions/Assemble.lean`.
 
@@ -70,17 +70,12 @@ private theorem share_expand (W : Finset ℕ) (N : ℕ) :
   simp only [id]
   ring
 
-/-- The claim `legendre_error`, from `BrunPureSieve.legendre_exact` (the full signed sum is exact). -/
-theorem legendre_error_step (h : RNS.BrunPureSieve.legendre_exact) : legendre_error := by
+/-- The claim `legendre_error`, from `Sawtooth.legendre_count` (the full signed sum is exact). -/
+theorem legendre_error_step (h : RNS.Sawtooth.legendre_count) : legendre_error := by
   -- Take the wheels and N.
   intro W N hW
   -- The full signed sum (no truncation) counts the survivors exactly.
-  have hS := h W N W.card hW le_rfl
-  -- Truncating at "all sets" keeps every set.
-  have hfilter : W.powerset.filter (fun D => D.card ≤ W.card) = W.powerset :=
-    Finset.filter_true_of_mem (fun D hD => Finset.card_le_card (Finset.mem_powerset.mp hD))
-  unfold RNS.BrunPureSieve.truncated_count at hS
-  rw [hfilter] at hS
+  have hS := h W N hW
   -- So the survivor count is the signed sum of the rounded-down quotients, as real numbers.
   have hSR : ((survivors_upto W N).card : ℝ) =
       ∑ D ∈ W.powerset, (-1 : ℝ) ^ D.card * ((N / D.prod id : ℕ) : ℝ) := by

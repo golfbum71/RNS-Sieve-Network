@@ -165,3 +165,5 @@ history:
     note: "Mark UniformSubdivision as built: all five claims proved"
   - date: "2026-12-29"
     note: "Outside review: one_wheel_removed was the same statement as BuchstabIdentity.legendre_phi_recurrence (covered by another means), so it was dropped; uniform_subdivision, LehmerSplit and LargestGap now take Buchstab's claim. Meissel's identity with a test is proved once in RNSSolutions/Shared/SurvivorFacts.lean and gives both Buchstab's claim and the column form"
+  - date: "2026-12-29"
+    note: "Kept at p − 1 pieces (Geoffrey Fischer's call, original framing first): the outside review asked to widen uniform_subdivision to any k with p % k = 1, which is Lehmer's Theorem 4 and is the separate node LehmerSplit, built on this one"

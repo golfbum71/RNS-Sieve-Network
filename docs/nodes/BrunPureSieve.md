@@ -99,41 +99,6 @@ def bonferroni_odd : Prop :=
 
 **Proof:** `RNS.BrunPureSieve.bonferroni_odd_holds` in [`RNSSolutions/BrunPureSieve.lean`](../../RNSSolutions/BrunPureSieve.lean)
 
-<a id="legendre_exact"></a>
-### `legendre_exact`
-
-If you keep every set of wheels, inclusion-exclusion gives the number of survivors exactly (Legendre).
-
-Inclusion-exclusion over all sets of wheels gives the survivor count exactly (Legendre).
-
-**In mathematical notation:**
-
-For $`t \ge |W|`$:
-
-
-```math
-\Phi_W(N) = \Sigma_W(N, t)
-```
-
-```lean
-/-- In plain words: If you keep every set of wheels, inclusion-exclusion gives the number of
-survivors exactly (Legendre).
-
-**Going all the way is exact** (Legendre's identity). -/
-def legendre_exact : Prop :=
-  ∀ (W : Finset Nat) (N t : Nat), (∀ q ∈ W, q.Prime) → W.card ≤ t →
-    ((survivors_upto W N).card : ℤ) = truncated_count W N t
-```
-
-**Terms used:**
-
-- `survivors_upto` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The numbers from 1 to `N` that survive every wheel in `W`: none of the wheel sizes divides them.
-- `truncated_count` (this node) — Inclusion–exclusion stopped after the sets of at most `t` wheels: over the sets `D` of at most `t` wheels, plus or minus (by the parity of the size of `D`) the number of multiples of the product of `D` among 1 to `N`.
-
-**Rests on:** no other node (Mathlib and the Vocabulary only)
-
-**Proof:** `RNS.BrunPureSieve.legendre_exact_holds` in [`RNSSolutions/BrunPureSieve.lean`](../../RNSSolutions/BrunPureSieve.lean)
-
 <a id="bonferroni_even_fn"></a>
 ### `bonferroni_even_fn`
 
@@ -262,7 +227,7 @@ Published work this node rests on or relates to; each entry says how.
 
 Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
 
-- [`Sawtooth`](Sawtooth.md) — legendre_exact here is the same statement as Sawtooth.legendre_count, proved again independently (the overlap is recorded, not yet replaced by an arrow)
+- [`Sawtooth`](Sawtooth.md) — Legendre's count (going all the way is exact) is stated once, as Sawtooth.legendre_count; this node proves it a second way (legendre_count_pointwise, by expanding the sign of each position), recorded as a second justification there. Sawtooth's own proof adds wheels one at a time through BuchstabIdentity
 - [`SurvivorCount`](SurvivorCount.md) — the exact count that the truncations bracket
 - [`TuranCycle`](TuranCycle.md) — the other elementary sieve bound on the same positions
 - [`BrunTheorem`](BrunTheorem.md) — Brun's theorem, the first application of his sieve
@@ -283,7 +248,6 @@ How this node was found and built, including changes of approach that the final 
 
 - [`BrunTwinBound`](BrunTwinBound.md)
 - [`BrunHooley`](BrunHooley.md)
-- [`SmallWheelSurvivors`](SmallWheelSurvivors.md)
 
 ## Files
 

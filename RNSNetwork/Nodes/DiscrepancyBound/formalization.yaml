@@ -1,0 +1,88 @@
+# Node metadata, following the shape of IEANTN's formalization.yaml.
+# See docs/NODE_LIST.md for the plain-language list of all nodes.
+
+node:
+  id: DiscrepancyBound.v1
+  family: DiscrepancyBound
+  version: v1
+  order: 33
+  kind: paper
+  status: active
+  title: how far the survivor count strays from its share
+  description: >-
+    For prime wheels, the survivors up to a point and their proportional share (the point times the
+    share of survivors in one cycle) drift apart and back: between whole numbers the discrepancy falls at the
+    share's rate, and at a survivor it jumps up by one. Adding one new prime wheel at most doubles the
+    largest discrepancy, minus one over the new prime (Codecà and Nair 1998, Theorem 1(i)). The discrepancy bound is
+    stated at the whole numbers, at the top of each jump and just before the next whole number, which
+    is the same as a bound at every real point (not formalized; immediate, since the count is flat
+    between whole numbers while the share line rises). Proof: by Meissel's identity the new discrepancy at a point is
+    the old discrepancy there minus the old discrepancy at the point divided by the new prime; comparing with the
+    first survivor above, or the last one below, that point divided by the new prime gives two bounds,
+    and one of them always reaches the claimed one. As proved, differs from the plan: the bound is
+    proved in this discrete form directly, with no supremum over real fractions; the exact mean-square
+    formula (mean_square_gap, their Theorem 3(i)) needs integration of sawtooth products and stays
+    planned.
+  key_step: "Meissel's identity (the new count is the old count minus the old count at n/p) turns the new discrepancy at n into the old discrepancy at n minus the old discrepancy near n/p; comparing with the first old survivor past n/p (or the last one before it) bounds each side by 2D − 1/p."
+  notation: |
+    $W$ is a finite set of primes (the wheels), $|W|$ is how many there are, and $M = \prod_{q \in W} q$ is the cycle length.
+
+    $\Phi_W(x) = \#\{\,1 \le n \le x : q \nmid n \text{ for all } q \in W\,\}$ counts the survivors up to $x$.
+
+    $\rho_W = \Phi_W(M) / M$ is the share of the cycle that survives.
+
+    $D$ is a **discrepancy bound** for $W$ when, for every $n \ge 0$,
+
+    $$\begin{aligned} \Phi_W(n) - n\,\rho_W &\le D \\ \Phi_W(n) - (n+1)\,\rho_W &\ge -D \end{aligned}$$
+  improves: "Turns Meissel's identity (BuchstabIdentity's legendre_phi_recurrence) into a bound on how far the survivor count can stray from its share as wheels are added."
+conclusions:
+- id: discrepancy_bound_insert
+  declaration: RNS.DiscrepancyBound.discrepancy_bound_insert
+  summary: "If the discrepancy between the survivor count of some prime wheels and its share stays within a bound, then with one more prime wheel it stays within twice the bound minus one over the new prime."
+  plain: "If, for some set of prime wheels, the survivor count up to every point stays within D of its proportional share, then after adding one more prime wheel p it stays within 2D − 1/p."
+  math: |
+    For a prime $p \notin W$:
+
+    $$\begin{aligned} & D \text{ is a discrepancy bound for } W \\ &\quad \Longrightarrow \ 2D - \tfrac1p \ \text{ is one for } W \cup \{p\} \end{aligned}$$
+  imports:
+  - UniformSubdivision.v1.frozen_wheels_repeat
+  - BuchstabIdentity.v1.legendre_phi_recurrence
+  imports_status: identified
+  justifications:
+  - id: lean-proof
+    kind: lean-noncompliant
+    solution: RNSSolutions/DiscrepancyBound.lean
+    declaration: RNS.DiscrepancyBound.discrepancy_bound_insert_step
+    note: "Complete Lean step checked by `lake build RNSSolutions` (standard axioms only); the step takes its imports as named hypotheses, joined in Assemble.lean. Recorded as noncompliant only because no Comparator receipt exists yet."
+  designated: lean-proof
+planned:
+  rests_on:
+  - Sawtooth
+  claims:
+  - mean_square_gap
+  tier: "mean_square_gap: Tier 3: its proof integrates the squared discrepancy over the cycle (Codecà-Nair Theorem 4(v), via Franel's formula) and needs real integration."
+sources:
+- title: P. Codecà and M. Nair, Extremal values of Delta(x,N), Canad. Math. Bull. 41 (1998), 335-347
+  url: https://doi.org/10.4153/CMB-1998-046-3
+  relationship: Theorem 1(i); Theorem 3(i) for the mean square (read from the paper)
+related:
+
+# How the node was found and built (seeded from the commit log, 2026-12-12;
+# add changes of approach and dead ends by hand).
+history:
+  - date: "2026-12-08"
+    note: "DiscrepancyBound: adding a wheel at most doubles the largest gap, minus one over the new prime (draft)"
+  - date: "2026-12-08"
+    note: "DiscrepancyBound: cast the cycle length in share, fixes from the first build"
+  - date: "2026-12-08"
+    note: "DiscrepancyBound: name the quotient and remainder, witness and arithmetic fixes from the build"
+  - date: "2026-12-08"
+    note: "DiscrepancyBound: adding a wheel at most doubles the largest gap, minus one over the new prime, built clean (standard axioms)"
+  - date: "2026-12-08"
+    note: "DiscrepancyBound: node list, graph and wheel site regenerated"
+  - date: "2026-12-29"
+    note: "Meissel's identity now taken from BuchstabIdentity.legendre_phi_recurrence (UniformSubdivision.one_wheel_removed said the same and was dropped)"
+  - date: "2026-12-29"
+    note: "Outside review: gap_bound renamed discrepancy_bound and largest_gap_add_wheel renamed discrepancy_bound_insert (here gap means the distance between consecutive survivors; the bound is on the survivor count minus its share, Codecà and Nair's Delta). Same statements"
+  - date: "2026-12-29"
+    note: "Node renamed from LargestGap to DiscrepancyBound (Geoffrey Fischer's choice): in this network a gap is the distance between consecutive survivors (Jacobsthal's function), and this node bounds the survivor count minus its share. Same claims"

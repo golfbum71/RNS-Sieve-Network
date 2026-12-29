@@ -27,7 +27,7 @@ conclusions:
 
     $$\left|\ \Phi_W(N) - N \prod_{p \in W} \left(1 - \frac1p\right)\ \right| \le 2^{|W|}$$
   imports:
-  - BrunPureSieve.v1.legendre_exact
+  - Sawtooth.v1.legendre_count
   imports_status: identified
   justifications:
   - id: lean-proof

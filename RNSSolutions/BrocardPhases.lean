@@ -517,18 +517,14 @@ private lemma icc_split (φ : ℕ → Prop) [DecidablePred φ] (Y X : ℕ) (h : 
 /-- The claim `column_step_c`, from the track version of Legendre's count in `Sawtooth`. -/
 theorem column_step_c_step (h : RNS.Sawtooth.column_legendre_count) : column_step_c := by
   intro p P r hp h5 hpP hgap hr
-  -- The wheels are primes, and 2 and 3 are among them.
+  -- The wheels are primes.
   have hWp : ∀ q ∈ small_primes p, q.Prime := fun q hq => (Finset.mem_filter.mp hq).2
-  have h2 : 2 ∈ small_primes p :=
-    Finset.mem_filter.mpr ⟨Finset.mem_range.mpr (by omega), Nat.prime_two⟩
-  have h3 : 3 ∈ small_primes p :=
-    Finset.mem_filter.mpr ⟨Finset.mem_range.mpr (by omega), Nat.prime_three⟩
   have hlt : p ^ 2 < P ^ 2 := by gcongr
   have hle : p ^ 2 ≤ P ^ 2 - 1 := by omega
   -- The track count at P² − 1 and at p²,
   have hw := window_col_eq p P r hp hpP hgap
-  have hB := h (small_primes p) r (P ^ 2 - 1) hWp h2 h3 hr
-  have hA := h (small_primes p) r (p ^ 2) hWp h2 h3 hr
+  have hB := h (small_primes p) r (P ^ 2 - 1) hWp hr
+  have hA := h (small_primes p) r (p ^ 2) hWp hr
   -- their difference is the track's primes, as a signed sum over sets of the wheels from 5 on,
   have hZ : (column_primes p P r : ℤ) = ∑ S ∈ (wheels p).powerset,
       (-1 : ℤ) ^ S.card * (column_hits p P r (S.prod id) : ℤ) := by
