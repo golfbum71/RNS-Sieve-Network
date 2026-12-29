@@ -68,6 +68,7 @@ import RNSSolutions.BrocardWindowLength
 import RNSSolutions.HasseCurve
 import RNSSolutions.QuadraticCharSum
 import RNSSolutions.BirchTateRational
+import RNSSolutions.SmallDivisorPulse
 import RNSSolutions.TeamShift
 import RNSSolutions.ResidueReduction
 import RNSSolutions.FieldSizeTimes
@@ -762,6 +763,21 @@ theorem RNS.TeamShift.team_shift_step_holds : RNS.TeamShift.team_shift_step :=
 
 #print axioms RNS.TeamShift.team_shift_holds
 #print axioms RNS.TeamShift.team_shift_step_holds
+
+/-- `FieldSizeTimes` → `SmallDivisorPulse`: at time 1/j a speed not divisible by j is far enough. -/
+theorem RNS.SmallDivisorPulse.small_divisor_time_works_holds :
+    RNS.SmallDivisorPulse.small_divisor_time_works :=
+  RNS.SmallDivisorPulse.small_divisor_time_works_step RNS.FieldSizeTimes.field_size_far_iff_holds
+
+/-- The small numbers divide the product of a counterexample's speeds, with the claim above plugged
+in. -/
+theorem RNS.SmallDivisorPulse.counterexample_lcm_dvd_product_holds :
+    RNS.SmallDivisorPulse.counterexample_lcm_dvd_product :=
+  RNS.SmallDivisorPulse.counterexample_lcm_dvd_product_step
+    RNS.SmallDivisorPulse.small_divisor_time_works_holds
+
+#print axioms RNS.SmallDivisorPulse.small_divisor_time_works_holds
+#print axioms RNS.SmallDivisorPulse.counterexample_lcm_dvd_product_holds
 
 /-- `TeamShift`, `ModulusLift` → `ResidueReduction`: a passing residue check forces the wheel into every
 counterexample. Conditional only through the hypotheses inside the claim (the conjecture for

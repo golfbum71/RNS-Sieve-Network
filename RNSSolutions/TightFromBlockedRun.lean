@@ -313,28 +313,17 @@ theorem accelerated_even_holds : accelerated_even := by
   -- Let s = n − r.
   set s : ℤ := (n : ℤ) - r with hs
   have hs1 : 1 ≤ s := by omega
-  -- Some power of 2 is at least s.
-  have hex : ∃ k : ℕ, s ≤ 2 ^ k := by
-    refine ⟨s.toNat, ?_⟩
-    have h : s.toNat ≤ 2 ^ s.toNat := Nat.lt_two_pow_self.le
-    have h2 : ((s.toNat : ℕ) : ℤ) ≤ ((2 ^ s.toNat : ℕ) : ℤ) := by exact_mod_cast h
-    have hc : ((s.toNat : ℕ) : ℤ) = s := Int.toNat_of_nonneg (by omega)
-    push_cast at h2
-    linarith
-  classical
-  -- Take the smallest such power, 2^k.
-  obtain ⟨k, hk, hmin⟩ : ∃ k : ℕ, s ≤ 2 ^ k ∧ ∀ j : ℕ, j < k → ¬ s ≤ 2 ^ j :=
-    ⟨Nat.find hex, Nat.find_spec hex, fun j h => Nat.find_min hex h⟩
-  -- It is below 2s,
+  -- Take the largest power of 2 that is at most 2s − 1; doubling it goes past 2s − 1.
+  obtain ⟨t, ht⟩ : ∃ t : ℕ, (t : ℤ) = 2 * s - 1 := ⟨(2 * s - 1).toNat, Int.toNat_of_nonneg (by omega)⟩
+  obtain ⟨k, hk1, hk3⟩ : ∃ k : ℕ, 2 ^ k ≤ t ∧ t < 2 ^ (k + 1) :=
+    ⟨Nat.log 2 t, Nat.pow_log_le_self 2 (by omega), Nat.lt_pow_succ_log_self one_lt_two t⟩
   have hk2 : (2 : ℤ) ^ k ≤ 2 * s - 1 := by
-    cases k with
-    | zero =>
-      rw [pow_zero] at hk ⊢
-      omega
-    | succ k' =>
-      have h := not_le.mp (hmin k' (Nat.lt_succ_self k'))
-      rw [pow_succ]
-      linarith
+    rw [← ht]
+    exact_mod_cast hk1
+  have hk : s ≤ 2 ^ k := by
+    have h : (t : ℤ) < 2 ^ (k + 1) := by exact_mod_cast hk3
+    rw [pow_succ] at h
+    linarith
   -- so it lies in the blocked run from s to m s − 1.
   have hrange : 2 * s - 1 ≤ m * s - 1 := by nlinarith
   -- But a power of 2 shares no factor with an odd r. Contradiction.
@@ -400,10 +389,8 @@ private theorem coprime_speed {n r m q : ℤ} (hr2 : 2 ≤ r)
   have hbq : b = q + r * (-((q - (n - r)) / r)) := by rw [hb]; linarith
   -- That speed b still shares no factor with r,
   have hcop : IsCoprime b r := by
-    obtain ⟨s, t, hst⟩ := hq
-    refine ⟨s, t + s * ((q - (n - r)) / r), ?_⟩
     rw [hbq]
-    linear_combination hst
+    exact hq.add_mul_left_left _
   refine ⟨b, ?_, by linarith, ?_, ⟨-((q - (n - r)) / r), by rw [hbq]; ring⟩, hcop⟩
   -- so it is outside the blocked run,
   · by_contra hlt

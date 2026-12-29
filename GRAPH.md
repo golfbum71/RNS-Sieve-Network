@@ -8,7 +8,7 @@ For each claim the network records what it says, what other claims it rests
 on, and how it is justified. You can read off what any result depends on
 without opening a single proof.
 
-**Where things stand:** 132 of 147 nodes are built, holding 492 claims: 465 proved in Lean, 18 taken from outside sources proved in Lean in other projects and 9 cited from a published paper. They are joined by 248 arrows, each a Lean-checked step. Of the other 15 nodes, drawn dashed or purple, 6 are planned citations of published results; 6 are new work, stated or scoped but not yet proved; 3 are outside sources, proved in Lean in other projects and cited here.
+**Where things stand:** 132 of 147 nodes are built, holding 492 claims: 465 proved in Lean, 18 taken from outside sources proved in Lean in other projects and 9 cited from a published paper. They are joined by 249 arrows, each a Lean-checked step. Of the other 15 nodes, drawn dashed or purple, 6 are planned citations of published results; 6 are new work, stated or scoped but not yet proved; 3 are outside sources, proved in Lean in other projects and cited here.
 
 ## How to read the graph
 
@@ -2237,33 +2237,33 @@ graph LR
     c2["locked_never_separated"]
     c3["pile_up_frees_iff"]
   end
-  subgraph s2["<b>119. SmallDivisorPulse — every small number divides a speed of any counterexample</b>"]
-    c4["small_divisor_time_works"]
-    c5["counterexample_lcm_dvd_product"]
+  subgraph s2["<b>124. FieldSizeTimes — times with the number of runners as denominator</b>"]
+    c4["field_size_far_iff"]
+    c5["field_size_lonely_iff"]
+    c6["consecutive_field"]
   end
-  subgraph s3["<b>123. ModulusLift — a check passed at one cycle carries up to every multiple of it</b>"]
-    c6["far_scale"]
-    c7["good_lifts"]
-    c8["good_residues"]
-    c9["good_at_map_emod_of_dvd"]
-    c10["gcd_ne_one_of_dvd"]
+  subgraph s3["<b>119. SmallDivisorPulse — every small number divides a speed of any counterexample</b>"]
+    c7["small_divisor_time_works"]
+    c8["counterexample_lcm_dvd_product"]
   end
-  subgraph s4["<b>120. TeamShift — a team sharing a factor: shift the clock, the team stays put, the last runner moves</b>"]
-    c11["team_shift"]
-    c12["team_shift_step"]
+  subgraph s4["<b>123. ModulusLift — a check passed at one cycle carries up to every multiple of it</b>"]
+    c9["far_scale"]
+    c10["good_lifts"]
+    c11["good_residues"]
+    c12["good_at_map_emod_of_dvd"]
+    c13["gcd_ne_one_of_dvd"]
   end
-  subgraph s5["<b>121. ResidueReduction — only the remainders matter: a residue sieve for the lonely runner</b>"]
-    c13["far_emod"]
-    c14["residue_check_forces_divisor"]
-    c15["small_field_checks"]
+  subgraph s5["<b>120. TeamShift — a team sharing a factor: shift the clock, the team stays put, the last runner moves</b>"]
+    c14["team_shift"]
+    c15["team_shift_step"]
   end
-  subgraph s6["<b>122. LonelyRecords — the Lonely Runner Conjecture and its proved cases, up to fifteen runners (cited)</b>"]
+  subgraph s6["<b>121. ResidueReduction — only the remainders matter: a residue sieve for the lonely runner</b>"]
+    c16["far_emod"]
+    c17["residue_check_forces_divisor"]
+    c18["small_field_checks"]
+  end
+  subgraph s7["<b>122. LonelyRecords — the Lonely Runner Conjecture and its proved cases, up to fifteen runners (cited)</b>"]
     p1["<i>planned: cited from a paper</i>"]
-  end
-  subgraph s7["<b>124. FieldSizeTimes — times with the number of runners as denominator</b>"]
-    c16["field_size_far_iff"]
-    c17["field_size_lonely_iff"]
-    c18["consecutive_field"]
   end
   subgraph s8["<b>125. LonelyConnections — the Lonely Runner under other names (cited)</b>"]
     p2["<i>planned: cited from a paper</i>"]
@@ -2289,27 +2289,28 @@ graph LR
   o2{{"<i>open conjecture</i><br/>three_kinds_cover"}}
   o3{{"<i>open conjecture</i><br/>prime_field_prime_times"}}
   c4 ==> c5
-  c6 ==> c7
-  c7 ==> c9
-  c8 ==> c9
-  c6 ==> c11
+  c5 ==> c6
+  c4 ==> c7
+  c7 ==> c8
+  c9 ==> c10
+  c10 ==> c12
   c11 ==> c12
-  o1 -.-> c12
-  c11 ==> c14
-  c8 ==> c14
-  o1 -.-> c14
-  c16 ==> c17
-  c17 ==> c18
+  c9 ==> c14
+  c14 ==> c15
+  o1 -.-> c15
+  c14 ==> c17
+  c11 ==> c17
+  o1 -.-> c17
   c21 ==> c22
   c19 ==> c24
   c20 ==> c24
   c22 ==> c24
   c23 ==> c24
-  c16 ==> c24
-  c6 ==> c26
-  c6 ==> c27
+  c4 ==> c24
+  c9 ==> c26
+  c9 ==> c27
   o2 -.-> c27
-  c6 ==> c28
+  c9 ==> c28
   o3 -.-> c28
   classDef verified fill:#dafbe1,stroke:#1a7f37,color:#1f2328;
   classDef conditional_built fill:#dafbe1,stroke:#9a6700,color:#1f2328,stroke-width:2px;
@@ -2323,29 +2324,29 @@ graph LR
   classDef external fill:#fbefff,stroke:#8250df,color:#1f2328;
   classDef openconj fill:#fff8c5,stroke:#9a6700,color:#1f2328;
   classDef stub fill:#f6f8fa,stroke:#d0d7de,color:#57606a;
-  class c1,c2,c3,c4,c5,c6,c7,c8,c9,c10,c11,c13,c15,c16,c17,c18,c19,c20,c21,c22,c23,c24,c25,c26 verified;
-  class c12,c14,c27,c28 conditional_built;
+  class c1,c2,c3,c4,c5,c6,c7,c8,c9,c10,c11,c12,c13,c14,c16,c18,c19,c20,c21,c22,c23,c24,c25,c26 verified;
+  class c15,c17,c27,c28 conditional_built;
   class p1,p2,p3 cited;
   class o1,o2,o3 openconj;
   click c1 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/PileUpLock.md#pack_together_iff" _blank
   click c2 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/PileUpLock.md#locked_never_separated" _blank
   click c3 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/PileUpLock.md#pile_up_frees_iff" _blank
-  click c4 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/SmallDivisorPulse.md#small_divisor_time_works" _blank
-  click c5 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/SmallDivisorPulse.md#counterexample_lcm_dvd_product" _blank
-  click c6 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/ModulusLift.md#far_scale" _blank
-  click c7 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/ModulusLift.md#good_lifts" _blank
-  click c8 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/ModulusLift.md#good_residues" _blank
-  click c9 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/ModulusLift.md#good_at_map_emod_of_dvd" _blank
-  click c10 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/ModulusLift.md#gcd_ne_one_of_dvd" _blank
-  click c11 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/TeamShift.md#team_shift" _blank
-  click c12 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/TeamShift.md#team_shift_step" _blank
-  click c13 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/ResidueReduction.md#far_emod" _blank
-  click c14 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/ResidueReduction.md#residue_check_forces_divisor" _blank
-  click c15 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/ResidueReduction.md#small_field_checks" _blank
+  click c4 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/FieldSizeTimes.md#field_size_far_iff" _blank
+  click c5 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/FieldSizeTimes.md#field_size_lonely_iff" _blank
+  click c6 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/FieldSizeTimes.md#consecutive_field" _blank
+  click c7 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/SmallDivisorPulse.md#small_divisor_time_works" _blank
+  click c8 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/SmallDivisorPulse.md#counterexample_lcm_dvd_product" _blank
+  click c9 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/ModulusLift.md#far_scale" _blank
+  click c10 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/ModulusLift.md#good_lifts" _blank
+  click c11 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/ModulusLift.md#good_residues" _blank
+  click c12 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/ModulusLift.md#good_at_map_emod_of_dvd" _blank
+  click c13 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/ModulusLift.md#gcd_ne_one_of_dvd" _blank
+  click c14 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/TeamShift.md#team_shift" _blank
+  click c15 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/TeamShift.md#team_shift_step" _blank
+  click c16 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/ResidueReduction.md#far_emod" _blank
+  click c17 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/ResidueReduction.md#residue_check_forces_divisor" _blank
+  click c18 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/ResidueReduction.md#small_field_checks" _blank
   click p1 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/LonelyRecords.md" _blank
-  click c16 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/FieldSizeTimes.md#field_size_far_iff" _blank
-  click c17 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/FieldSizeTimes.md#field_size_lonely_iff" _blank
-  click c18 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/FieldSizeTimes.md#consecutive_field" _blank
   click p2 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/LonelyConnections.md" _blank
   click p3 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/JacobsthalTightness.md" _blank
   click c19 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/TightFromBlockedRun.md#consecutive_covered" _blank
@@ -2866,6 +2867,7 @@ The results nothing else builds on, each with everything beneath it.
 - [`PileUpLock.pile_up_frees_iff`](docs/nodes/PileUpLock.md#pile_up_frees_iff) — proved in Lean
 - [`SmallDivisorPulse.counterexample_lcm_dvd_product`](docs/nodes/SmallDivisorPulse.md#counterexample_lcm_dvd_product) — proved in Lean
   - [`SmallDivisorPulse.small_divisor_time_works`](docs/nodes/SmallDivisorPulse.md#small_divisor_time_works) — proved in Lean
+    - [`FieldSizeTimes.field_size_far_iff`](docs/nodes/FieldSizeTimes.md#field_size_far_iff) — proved in Lean
 - [`TeamShift.team_shift_step`](docs/nodes/TeamShift.md#team_shift_step) — proved in Lean, assuming open conjecture(s)
   - `lonely_runner_upto` — open conjecture, taken as a hypothesis
   - [`TeamShift.team_shift`](docs/nodes/TeamShift.md#team_shift) — proved in Lean
