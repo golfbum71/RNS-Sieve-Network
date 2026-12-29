@@ -19,6 +19,7 @@ import RNSNetwork.Nodes.GallagherLocal.Conclusions
 import RNSNetwork.Nodes.PileUpLock.Conclusions
 import RNSNetwork.Nodes.CollatzLaws.Conclusions
 import RNSSolutions.PrimeGapsBridge
+import RNSSolutions.Shared.WheelFacts
 
 /-!
 # Links between definitions that exist twice
@@ -34,8 +35,9 @@ Each link says where the two definitions agree and, where they differ, the
 case that tells them apart. A few small worked cases at the end pin down
 definitions that no claim ever exercised.
 
-This file is not a node and draws no arrows. It imports claims files, and one
-proof file, `RNSSolutions.PrimeGapsBridge`, whose admissibility link it reuses.
+This file is not a node and draws no arrows. It imports claims files, the shared
+routine facts, and one proof file, `RNSSolutions.PrimeGapsBridge`, whose
+admissibility link it reuses.
 -/
 
 namespace RNS.DefinitionLinks
@@ -43,12 +45,6 @@ namespace RNS.DefinitionLinks
 open Filter Topology
 
 /-! ## Mertens' third theorem: the Tau Ceti copy and the PNT+ copy -/
-
-/-- Mathlib's "primes up to `n`" is the network's wheel set below `n + 1`. -/
-theorem primesLE_eq_active_primes (n : ℕ) : Nat.primesLE n = active_primes (n + 1) := by
-  -- Mathlib's stated unfolding, then only the network's `active_primes` is unfolded.
-  rw [Nat.primesLE, Nat.primesBelow_eq_filter_range]
-  rfl
 
 /-- **Link.** The two copies of Mertens' third theorem are the same statement:
 `MertensTauCeti.mertens_third_limit` (Tau Ceti, over `Nat.primesLE ⌊x⌋₊`, with
@@ -58,7 +54,7 @@ theorem mertens_third_limit_iff_mertens_third :
     RNS.MertensTauCeti.mertens_third_limit ↔ RNS.MertensThird.mertens_third := by
   unfold RNS.MertensTauCeti.mertens_third_limit RNS.MertensThird.mertens_third
     RNS.MertensThird.survivor_share
-  simp only [one_div, primesLE_eq_active_primes]
+  simp only [one_div, RNS.WheelFacts.primesLE_eq_active_primes]
 
 /-! ## Admissibility: Tau Ceti's definition and the network's -/
 
@@ -74,7 +70,7 @@ theorem isAdmissible_iff_is_admissible (H : Finset ℕ) :
 /-- **Link.** Mathlib's primorial of `m` (the primes up to and including `m`)
 is the network's combined cycle for the wheels below `m + 1`. -/
 theorem primorial_eq_primorial_modulus (m : ℕ) : primorial m = primorial_modulus (m + 1) := by
-  rw [primorial_eq_prod_primesLE, primesLE_eq_active_primes]
+  rw [primorial_eq_prod_primesLE, RNS.WheelFacts.primesLE_eq_active_primes]
   -- Left: the product of the wheels below `m + 1`; right: the same product taken with `id`.
   rfl
 

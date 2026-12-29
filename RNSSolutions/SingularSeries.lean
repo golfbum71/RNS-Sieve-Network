@@ -7,7 +7,6 @@ import Mathlib.NumberTheory.SumPrimeReciprocals    -- `Nat.Primes.summable_rpow`
 import Mathlib.Analysis.SpecialFunctions.Log.Summable  -- `multipliable_one_add_of_summable`
 import Mathlib.Analysis.SpecialFunctions.Pow.Real      -- `Real.rpow_neg`, `Real.rpow_natCast`
 import Mathlib.Analysis.Normed.Group.InfiniteSum       -- `Summable.of_norm_bounded_eventually`
-import Mathlib.Topology.Order.OrderClosed              -- `ge_of_tendsto`
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Push                             -- `push Not`
 import RNSNetwork.Nodes.SurvivorCount.Conclusions
@@ -23,31 +22,17 @@ conclusions rest on no other node and are proved outright here. The fourth,
 `SurvivorCount.general_survivor_count`, taken as the hypothesis `h_gen`;
 `RNSSolutions/Assemble.lean` plugs in the finished proof.
 
-Tactic proofs: the convergence and positivity proofs are from the
-`HardyLittlewood` repository (already compiled on this Lean version), with
-names changed back to the `rns_sieve_6.lean` spelling and every helper made
-private. The local-density step is from `rns_sieve_6.lean`, Part B Step 4,
-with the survivor-count formula supplied by `h_gen`.
+Idea: once a wheel exceeds every offset, its factor differs from 1 by at most a
+constant over the wheel size squared, so the differences have a finite sum and
+the product converges. For an admissible pattern every factor is positive, and
+the product is e to the sum of their logarithms, so it is positive.
+
+Adapted from the `HardyLittlewood` repository and `rns_sieve_6.lean`, Part B.
 -/
 
 namespace RNS.SingularSeries
 
-/-- **Routine.** If every offset is below the wheel, the pattern covers exactly as many positions as
-it has offsets. -/
-private theorem w_eq_card_of_lt (T : Finset Nat) (p : Nat) (hT : ∀ t ∈ T, t < p) :
-    w T p = T.card := by
-  unfold w
-  -- Each offset is its own remainder,
-  have himg : T.image (fun t => t % p) = T := by
-    ext x
-    simp only [Finset.mem_image]
-    constructor
-    · rintro ⟨t, htT, rfl⟩
-      rwa [Nat.mod_eq_of_lt (hT t htT)]
-    · intro hx
-      exact ⟨x, hx, Nat.mod_eq_of_lt (hT x hx)⟩
-  -- so the covered positions are the offsets themselves.
-  rw [himg]
+open RNS.WheelFacts
 
 /-- **Step.** For an admissible pattern, every correction factor is positive. -/
 private theorem singular_series_factor_pos (T : Finset Nat) (hT : is_admissible T)
@@ -84,8 +69,8 @@ private theorem factor_eq_one_add (T : Finset Nat) (p : Nat) :
 
 /-- **Routine.**
 
-Core real-analysis lemma. Uses only `abs_le` + `mul_le_mul_of_nonneg_left`
-to avoid any risk of a renamed `abs_add`/`abs_mul` in this snapshot. -/
+The gap between (p − 1)^k and p^(k−1) (p − k), for k = m + 2, is at most
+(k − 1) k / 2 times p^(k−2). -/
 private lemma poly_gap_bound (p : ℝ) (hp1 : 1 ≤ p) :
     ∀ m : ℕ,
       |(p - 1) ^ (m + 2) - p ^ (m + 1) * (p - ((m : ℝ) + 2))|
@@ -283,11 +268,7 @@ private theorem delta_summable (T : Finset Nat) (hk : 1 ≤ T.card) :
   rw [norm_norm]
   exact hC (p:ℕ) p.2 hp_gt
 
-/-- **Step.**
-
-The infinite product defining the singular series actually converges
-(the limit is nonzero when the pattern is admissible, by `constant_pos_aux`) — not just its `1 + δ(p)` summands being small, but
-the product itself being well-defined. -/
+/-- **Step.** The infinite product defining the singular series converges. -/
 private theorem multipliable_aux (T : Finset Nat) (hk : 1 ≤ T.card) :
     Multipliable (fun p : Nat.Primes => singular_series_factor T p) := by
   -- A product of (1 + δ) converges when the δ's are absolutely summable,
@@ -301,107 +282,19 @@ private theorem multipliable_aux (T : Finset Nat) (hk : 1 ≤ T.card) :
   rw [heq]
   exact hM
 
-/-- **Routine.**
-
-Self-contained Weierstrass-type product bound: if every finite subset of `s`
-keeps `∑ |δ(p)|` under control, the product `∏ (1 + δ(p))` over `s` is bounded
-below by `1 - ∑ |δ(p)|`. Proved by induction. -/
-private lemma prod_one_add_ge_sub (δ : Nat.Primes → ℝ) (hpos : ∀ p, 0 < 1 + δ p)
-    (s : Finset Nat.Primes) (hbound : ∑ p ∈ s, |δ p| ≤ 1) :
-    1 - ∑ p ∈ s, |δ p| ≤ ∏ p ∈ s, (1 + δ p) := by
-  -- Build up the set.
-  induction s using Finset.induction with
-  -- Empty: 1 ≤ 1.
-  | empty => simp
-  -- Adding p: the new product is (1 + δ_p) × old product.
-  | @insert p s hp ih =>
-    rw [Finset.sum_insert hp] at hbound ⊢
-    rw [Finset.prod_insert hp]
-    -- All the needed signs:
-    have hab : (0:ℝ) ≤ |δ p| := abs_nonneg _
-    have hs_le : ∑ q ∈ s, |δ q| ≤ 1 := by linarith
-    have hsum_nonneg : (0:ℝ) ≤ ∑ q ∈ s, |δ q| :=
-      Finset.sum_nonneg (fun q _ => abs_nonneg (δ q))
-    -- the old product is at least 1 − (old sum) by induction;
-    have ihP := ih hs_le
-    have h1 : (0:ℝ) ≤ 1 + δ p := le_of_lt (hpos p)
-    have hfac_nonneg : (0:ℝ) ≤ 1 - ∑ q ∈ s, |δ q| := by linarith
-    have hle : -|δ p| ≤ δ p := neg_abs_le (δ p)
-    -- (1 + δ_p)(1 − old sum) ≥ 1 − |δ_p| − old sum, because δ_p ≥ −|δ_p|;
-    have hmul1 : -|δ p| * (1 - ∑ q ∈ s, |δ q|) ≤ δ p * (1 - ∑ q ∈ s, |δ q|) :=
-      mul_le_mul_of_nonneg_right hle hfac_nonneg
-    have hmul2 : (1 + δ p) * (1 - ∑ q ∈ s, |δ q|) ≤ (1 + δ p) * ∏ q ∈ s, (1 + δ q) :=
-      mul_le_mul_of_nonneg_left ihP h1
-    -- combine.
-    nlinarith [hmul1, hmul2, mul_nonneg hab hsum_nonneg]
-
 /-- **Key.**
 
 `hardy_littlewood_constant T` is strictly positive for admissible `T`. -/
 private theorem constant_pos_aux (T : Finset Nat) (hT : is_admissible T)
     (hk : 1 ≤ T.card) : 0 < hardy_littlewood_constant T := by
-  -- Write δ_p for the difference from 1.
-  set δ : Nat.Primes → ℝ := fun p => singular_series_delta T p with hδdef
-  -- Each 1 + δ_p is positive (admissible).
-  have hpos : ∀ p : Nat.Primes, 0 < 1 + δ p := by
-    intro p
-    have := singular_series_factor_pos T hT (p:ℕ) p.2
-    rwa [factor_eq_one_add T (p:ℕ)] at this
-  -- The sizes of the δ's are summable.
-  have hsummable : Summable (fun p : Nat.Primes => ‖δ p‖) := delta_summable T hk
-  -- So there is a finite set S₀ outside which any finite set of δ's has total size below 1/2.
-  obtain ⟨S₀, hS₀⟩ := summable_iff_vanishing_norm.mp hsummable (1/2 : ℝ) (by norm_num)
-  have hS₀tail : ∀ t : Finset Nat.Primes, Disjoint t S₀ → ∑ p ∈ t, |δ p| < 1/2 := by
-    intro t htdisj
-    have h := hS₀ t htdisj
-    have heq : ∑ p ∈ t, ‖δ p‖ = ∑ p ∈ t, |δ p| := by simp [Real.norm_eq_abs]
-    rw [heq] at h
-    rwa [Real.norm_eq_abs, abs_of_nonneg (Finset.sum_nonneg (fun p _ => abs_nonneg (δ p)))] at h
-  -- Let B be the product over S₀; it is positive.
-  set B := ∏ p ∈ S₀, (1 + δ p) with hBdef
-  have hB_pos : 0 < B := Finset.prod_pos (fun p _ => hpos p)
-  -- Let m = B/2, also positive.
-  set m : ℝ := B / 2 with hmdef
-  have hm_pos : 0 < m := by positivity
-  -- The full product converges to the constant,
-  have hHP : HasProd (fun p : Nat.Primes => singular_series_factor T p) (hardy_littlewood_constant T) :=
-    (multipliable_aux T hk).hasProd
-  -- written with 1 + δ,
-  have hHPδ : HasProd (fun p : Nat.Primes => 1 + δ p) (hardy_littlewood_constant T) := by
-    have heqf : (fun p : Nat.Primes => singular_series_factor T p)
-        = (fun p : Nat.Primes => 1 + δ p) := by
-      funext p; exact factor_eq_one_add T p
-    rwa [heqf] at hHP
-  -- meaning the finite products tend to it.
-  have hTendsto : Filter.Tendsto (fun s : Finset Nat.Primes => ∏ p ∈ s, (1 + δ p))
-      Filter.atTop (nhds (hardy_littlewood_constant T)) := by
-    unfold HasProd SummationFilter.unconditional at hHPδ
-    exact hHPδ
-  -- Every finite product containing S₀ is at least m:
-  have hev : ∀ᶠ s : Finset Nat.Primes in Filter.atTop, m ≤ ∏ p ∈ s, (1 + δ p) := by
-    rw [Filter.eventually_atTop]
-    refine ⟨S₀, fun s hs => ?_⟩
-    -- split it into S₀ and the rest,
-    have hsplit : s = S₀ ∪ (s \ S₀) := (Finset.union_sdiff_of_subset hs).symm
-    have hdisjoint : Disjoint S₀ (s \ S₀) := Finset.disjoint_sdiff
-    rw [hsplit, Finset.prod_union hdisjoint]
-    have htail_disj : Disjoint (s \ S₀) S₀ := hdisjoint.symm
-    -- the rest has total size below 1/2,
-    have htail_lt := hS₀tail (s \ S₀) htail_disj
-    have htail_le : ∑ p ∈ s \ S₀, |δ p| ≤ 1 := by linarith
-    -- so its product is at least 1/2 (lemma above),
-    have htail_bound := prod_one_add_ge_sub δ hpos (s \ S₀) htail_le
-    have htail_pos : 0 < ∏ p ∈ s \ S₀, (1 + δ p) := Finset.prod_pos (fun p _ => hpos p)
-    have hhalf : (1:ℝ)/2 ≤ ∏ p ∈ s \ S₀, (1 + δ p) := by linarith
-    -- and B × (at least 1/2) ≥ B/2 = m.
-    calc B / 2 = B * (1/2) := by ring
-      _ ≤ B * (∏ p ∈ s \ S₀, (1 + δ p)) := by
-          apply mul_le_mul_of_nonneg_left hhalf (le_of_lt hB_pos)
-      _ = (∏ p ∈ S₀, (1 + δ p)) * ∏ p ∈ s \ S₀, (1 + δ p) := by rw [hBdef]
-  -- So the limit is at least m > 0.
-  have hge : m ≤ hardy_littlewood_constant T := ge_of_tendsto hTendsto hev
-  linarith [hm_pos, hge]
-
+  -- The logarithms of the factors have a finite sum, since the differences from 1 do,
+  have hlog : Summable fun p : Nat.Primes => Real.log (singular_series_factor T p) :=
+    (Real.summable_log_one_add_of_summable (delta_summable T hk).of_norm).congr
+      fun p => by rw [factor_eq_one_add]
+  -- so the product of the factors, all positive, is e to that sum, which is positive.
+  rw [hardy_littlewood_constant,
+    ← Real.rexp_tsum_eq_tprod (fun p => singular_series_factor_pos T hT p p.2) hlog]
+  exact Real.exp_pos _
 
 /-! ## The conclusions that rest on no other node -/
 
@@ -468,7 +361,7 @@ theorem local_density_factorization_step
     rw [Nat.cast_prod]
     apply Finset.prod_congr rfl
     intro q hq
-    have hwlt : w T q < q := hT q (WheelFacts.prime_of_mem_active_primes hq)
+    have hwlt : w T q < q := hT q (prime_of_mem_active_primes hq)
     exact Nat.cast_sub hwlt.le
   -- The cycle is the product of the wheels.
   have hcast_den : (primorial_modulus limit : Real) = ∏ q ∈ active_primes limit, (q : Real) := by
@@ -479,7 +372,7 @@ theorem local_density_factorization_step
   rw [hcast_num, hcast_den, ← Finset.prod_div_distrib, ← Finset.prod_mul_distrib]
   apply Finset.prod_congr rfl
   intro q hq
-  exact local_density_factor_eq T hk q (WheelFacts.prime_of_mem_active_primes hq)
+  exact local_density_factor_eq T hk q (prime_of_mem_active_primes hq)
 
 end RNS.SingularSeries
 

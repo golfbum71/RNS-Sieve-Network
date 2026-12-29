@@ -146,7 +146,7 @@ Published work this node rests on or relates to; each entry says how.
 Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
 
 - [`ShareBounds`](ShareBounds.md) — the elementary bound on the same share (at most one over the logarithm), proved here
-- [`MertensTauCeti`](MertensTauCeti.md) — Tau Ceti proves the same limit (mertens_third_limit) and an error on the product itself within a constant over log squared x (mertens_third_uniform)
+- [`MertensTauCeti`](MertensTauCeti.md) — a second, independent source for the same limit (mertens_third_limit; the two are proved equivalent in DefinitionLinks), and an error on the product itself within a constant over log squared x (mertens_third_uniform)
 
 ## History
 

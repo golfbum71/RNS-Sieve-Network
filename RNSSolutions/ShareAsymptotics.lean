@@ -7,6 +7,7 @@ import RNSNetwork.Nodes.ShareAsymptotics.Conclusions
 import RNSNetwork.Nodes.SurvivorCount.Conclusions
 import RNSNetwork.Nodes.TwinShare.Conclusions
 import RNSNetwork.Nodes.SingularSeries.Conclusions
+import RNSSolutions.Shared.ShareFacts
 import Mathlib.Topology.Algebra.InfiniteSum.Basic       -- `Function.Injective.tprod_eq`
 import Mathlib.Analysis.SpecialFunctions.Log.Summable  -- `Real.multipliable_one_add_of_summable`
 import Mathlib.Analysis.PSeries                        -- `summable_one_div_nat_pow`
@@ -20,9 +21,6 @@ import Mathlib.Tactic.NormNum
 
 /-!
 # Proofs for ShareAsymptotics
-
-Built clean by `lake build RNSSolutions` on 2026-11-06; `#print axioms` shows only
-the standard three.
 
 Imports claims only. Five claims; four are steps, taking as named hypotheses
 `SurvivorCount`'s `general_survivor_count`, `TwinShare`'s two twin-share claims,
@@ -46,30 +44,7 @@ four over the prime squared), and Mertens gives the rest.
 namespace RNS.ShareAsymptotics
 
 open Filter Topology RNS.SurvivorCount RNS.TwinShare RNS.MertensThird RNS.SingularSeries
-
-/-- **Routine.** An active wheel is a prime below the limit. -/
-private theorem mem_active {limit q : Nat} (hq : q ∈ active_primes limit) :
-    q.Prime ∧ q < limit := by
-  have h := Finset.mem_filter.mp hq
-  exact ⟨h.2, Finset.mem_range.mp h.1⟩
-
-/-- **Routine.**
-
-The plain share is the product over the wheels of the wheel size minus 1
-over the wheel size (as in `ShareBounds`). -/
-private theorem share_eq_prod (hgen : general_survivor_count) (limit : Nat) :
-    ((wheel_survivors_gen {0} limit).card : Real) / (primorial_modulus limit : Real)
-      = ∏ q ∈ active_primes limit, (((q : Real) - 1) / q) := by
-  -- The single pattern covers one position per wheel.
-  have hw : ∀ q, w ({0} : Finset Nat) q = 1 := by intro q; simp [w]
-  -- Survivors: product of (q − 1); cycle: product of q.
-  rw [hgen {0} limit, primorial_modulus]
-  simp only [hw]
-  -- Divide factor by factor.
-  rw [Nat.cast_prod, Nat.cast_prod, ← Finset.prod_div_distrib]
-  refine Finset.prod_congr rfl (fun q hq => ?_)
-  rw [Nat.cast_sub (mem_active hq).1.one_le]
-  simp
+open RNS.WheelFacts RNS.ShareFacts
 
 /-- **Routine.**
 
@@ -81,7 +56,7 @@ private theorem prod_eq_survivor_share (n : ℕ) :
   rw [Nat.floor_natCast]
   -- Match factor by factor: (q − 1)/q = 1 − 1/q.
   refine Finset.prod_congr rfl fun q hq => ?_
-  have hq0 : (q : ℝ) ≠ 0 := by exact_mod_cast (mem_active hq).1.ne_zero
+  have hq0 : (q : ℝ) ≠ 0 := by exact_mod_cast (prime_of_mem_active_primes hq).ne_zero
   rw [sub_div, div_self hq0]
 
 /-- The claim `survivor_share_asymptotic`, from the survivor count and Mertens' third theorem. -/
@@ -166,18 +141,17 @@ theorem twin_share_asymptotic_step (hgen : general_survivor_count)
     ((wheel_survivors (n + 1)).card : ℝ) / (primorial_modulus (n + 1) : ℝ) *
       Real.log (n : ℝ) ^ 2
   -- The single pattern covers one position per wheel.
-  have hw : ∀ q, w ({0} : Finset Nat) q = 1 := by intro q; simp [w]
   -- The single-pattern survivor count is not zero.
   have hplain : ((wheel_survivors_gen {0} (n + 1)).card : ℝ) ≠ 0 := by
     rw [hgen {0} (n + 1)]
-    simp only [hw]
+    simp only [w_singleton_zero]
     exact_mod_cast (Finset.prod_ne_zero_iff.mpr fun q hq => by
-      have := (mem_active hq).1.two_le
+      have := (prime_of_mem_active_primes hq).two_le
       omega)
   -- The cycle is not zero.
   have hcycle : (primorial_modulus (n + 1) : ℝ) ≠ 0 := by
     unfold primorial_modulus
-    exact_mod_cast (Finset.prod_ne_zero_iff.mpr fun q hq => (mem_active hq).1.ne_zero)
+    exact_mod_cast (Finset.prod_ne_zero_iff.mpr fun q hq => (prime_of_mem_active_primes hq).ne_zero)
   -- Twin share = (twin survivors / single survivors) × (single share).
   have hT : ((wheel_survivors (n + 1)).card : ℝ) / (primorial_modulus (n + 1) : ℝ) =
       ((wheel_survivors (n + 1)).card : ℝ) / ((wheel_survivors_gen {0} (n + 1)).card : ℝ) *

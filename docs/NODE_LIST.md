@@ -73,10 +73,8 @@ like one over the wheel size squared, so the product over all wheels
 converges, and for an admissible pattern the result is strictly positive.
 The exact surviving fraction equals the correction product times the naive
 independent-blocking guess.
-- Lean: `delta_bound_of_large_prime`, `singular_series_delta_summable`,
-  `singular_series_multipliable`, `hardy_littlewood_constant_pos`
-  (Part B, Step 3); `rns_local_density_eq_singular_series_mul_naive`
-  (Part B, Step 4)
+- Lean: `delta_bound`, `factor_multipliable`, `hardy_littlewood_constant_pos`,
+  `local_density_factorization`
 - Rests on: `SurvivorCount` (local density only; the other claims rest on
   nothing)
 - Status: Clean; the same results are also packaged, Comparator-ready, in

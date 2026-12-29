@@ -27,6 +27,13 @@ and taken as a named hypothesis. The identity `product_identity` (blueprint
 `mertens_third` (share times logarithm tends to e to the minus Euler's
 constant), the form other nodes use, follows.
 
+`mertens_third` is the same statement as `MertensTauCeti.mertens_third_limit`, on
+purpose. Each outside-source node records what its own source gives: here the
+limit is proved from PNT+'s error bound, there it is copied from Tau Ceti and
+cited. So a result that rests on this limit has two independent sources, and
+`RNSSolutions/DefinitionLinks.lean` proves that either one can stand in for the
+other.
+
 Proof of the limit form: `RNSSolutions/MertensThird.lean`.
 Metadata: `formalization.yaml`.
 -/

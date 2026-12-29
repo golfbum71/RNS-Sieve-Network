@@ -7,6 +7,7 @@ import Mathlib.Topology.Algebra.InfiniteSum.Basic -- `tprod_congr`, `HasProd.tpr
 import Mathlib.Tactic.FinCases
 import RNSNetwork.Nodes.SingularSeries.Conclusions
 import RNSNetwork.Nodes.TwinConstant.Conclusions
+import RNSSolutions.Shared.WheelFacts
 
 /-!
 # Proof for TwinConstant
@@ -26,22 +27,7 @@ splitting the product at 2 gives the classical form.
 
 namespace RNS.TwinConstant
 
-/-- **Routine.** If every offset is below the wheel, the offsets are their own remainders, so the
-pattern covers as many positions as it has offsets. -/
-private theorem w_eq_card_of_lt (T : Finset Nat) (p : Nat) (hT : ∀ t ∈ T, t < p) :
-    w T p = T.card := by
-  unfold w
-  -- Each offset is its own remainder.
-  have himg : T.image (fun t => t % p) = T := by
-    ext x
-    simp only [Finset.mem_image]
-    constructor
-    · rintro ⟨t, htT, rfl⟩
-      rwa [Nat.mod_eq_of_lt (hT t htT)]
-    · intro hx
-      exact ⟨x, hx, Nat.mod_eq_of_lt (hT x hx)⟩
-  -- So the covered positions are the offsets themselves.
-  rw [himg]
+open RNS.WheelFacts
 
 /-- The wheel's factor minus 1, the part that differs from a wheel that blocks nothing. -/
 private noncomputable def singular_series_delta (T : Finset Nat) (p : Nat) : Real :=

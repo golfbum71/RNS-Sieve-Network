@@ -3,6 +3,7 @@ Copyright (c) 2026 Geoffrey Fischer. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Geoffrey Fischer
 -/
+import Mathlib.NumberTheory.PrimeCounting   -- `Nat.primesLE`
 import Mathlib.Data.Nat.ModEq              -- `Nat.ModEq.cancel_right_of_coprime`
 import RNSNetwork.Vocabulary
 
@@ -14,6 +15,9 @@ Small facts read straight off the shared definitions, kept once.
 * `mem_active_primes`: the active wheels are the primes below the limit.
 * `prime_of_mem_active_primes`: every active wheel is a prime.
 * `primorial_modulus_pos`: the combined cycle is positive.
+* `primesLE_eq_active_primes`: Mathlib's "primes up to n" are the wheels below n + 1.
+* `w_eq_card_of_lt`, `w_singleton_zero`: positions covered by a pattern whose
+  offsets are all below the wheel, and by the single offset 0.
 * `card_ap_offsets_le`: an evenly spaced run has at most as many offsets as terms.
 * `w_ap_offsets_of_dvd`: a wheel dividing the spacing of an evenly spaced run
   is covered at one position only.
@@ -38,6 +42,33 @@ theorem primorial_modulus_pos (limit : Nat) : 0 < primorial_modulus limit := by
   unfold primorial_modulus
   -- A product of positive numbers is positive; each wheel is a prime, hence positive.
   exact Finset.prod_pos fun q hq => (prime_of_mem_active_primes hq).pos
+
+/-- **Routine.** Mathlib's "primes up to `n`" is the network's wheel set below `n + 1`. -/
+theorem primesLE_eq_active_primes (n : ℕ) : Nat.primesLE n = active_primes (n + 1) := by
+  -- Mathlib's stated unfolding, then only the network's `active_primes` is unfolded.
+  rw [Nat.primesLE_eq_filter_range]
+  rfl
+
+/-- **Routine.** If every offset is below the wheel, the pattern covers exactly as many positions as
+it has offsets. -/
+theorem w_eq_card_of_lt (T : Finset Nat) (p : Nat) (hT : ∀ t ∈ T, t < p) :
+    w T p = T.card := by
+  unfold w
+  -- Each offset is its own remainder,
+  have himg : T.image (fun t => t % p) = T := by
+    ext x
+    simp only [Finset.mem_image]
+    constructor
+    · rintro ⟨t, htT, rfl⟩
+      rwa [Nat.mod_eq_of_lt (hT t htT)]
+    · intro hx
+      exact ⟨x, hx, Nat.mod_eq_of_lt (hT x hx)⟩
+  -- so the covered positions are the offsets themselves.
+  rw [himg]
+
+/-- **Routine.** The single offset 0 covers one position on every wheel. -/
+theorem w_singleton_zero (q : Nat) : w ({0} : Finset Nat) q = 1 := by
+  simp [w]
 
 /-- **Routine.** An evenly spaced run has at most as many different offsets as terms. -/
 theorem card_ap_offsets_le (d k : Nat) : (ap_offsets d k).card ≤ k := by
