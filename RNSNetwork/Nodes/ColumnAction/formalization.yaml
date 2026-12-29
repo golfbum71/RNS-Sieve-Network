@@ -1,0 +1,55 @@
+# Node metadata, following the shape of IEANTN's formalization.yaml.
+# See docs/NODE_LIST.md for the plain-language list of all nodes.
+
+node:
+  id: ColumnAction.v1
+  family: ColumnAction
+  version: v1
+  order: 25
+  kind: paper
+  status: active
+  title: how a wheel moves the columns
+  description: Multiplying by a number keeps the 6n-1 and 6n+1 columns in place if the number leaves
+    remainder 1 on division by 6, and swaps them if it leaves remainder 5; every prime above 3 is
+    such a number. It states the column rule by remainders. Proved directly from remainders;
+    ColumnStructure's columns_multiply states the same rule for products of two column entries,
+    while the remainder-1 part here covers every number. The two nodes are cross-referenced, and
+    no other node rests on this one.
+  key_step: "The remainder of a product on division by 6 is the product of the remainders (Nat.mul_mod); then 1 × anything stays put and 5 × 1 = 5, 5 × 5 = 25, which leaves 1."
+conclusions:
+- id: column_action
+  declaration: RNS.ColumnAction.column_action
+  summary: Multiplying by a number leaving remainder 1 on division by 6 keeps the column; by one
+    leaving remainder 5, swaps the 6n+1 and 6n-1 columns.
+  plain: "Multiplying a number by something one above a multiple of 6 leaves it in the same column; multiplying by something one below a multiple of 6 moves it to the other column (6n+1 to 6n−1 and back)."
+  math: |
+    For all whole numbers $p, n$:
+
+    $$p \equiv 1 \pmod 6 \ \Longrightarrow \ pn \equiv n \pmod 6$$
+
+    and if $p \equiv 5 \pmod 6$:
+
+    $$\begin{aligned} n \equiv 1 \pmod 6 &\ \Longrightarrow \ pn \equiv 5 \pmod 6 \\ n \equiv 5 \pmod 6 &\ \Longrightarrow \ pn \equiv 1 \pmod 6 \end{aligned}$$
+  imports: []
+  imports_status: none
+  justifications:
+  - id: lean-proof
+    kind: lean-noncompliant
+    solution: RNSSolutions/ColumnAction.lean
+    declaration: RNS.ColumnAction.column_action_holds
+    note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only
+      because no Comparator receipt exists yet.
+  designated: lean-proof
+sources:
+- title: "Modular arithmetic (Wikipedia)"
+  url: "https://en.wikipedia.org/wiki/Modular_arithmetic"
+  relationship: "remainders multiply, the standard fact behind how a wheel moves the columns; the column form is the network's own"
+related:
+- node: ColumnStructure
+  note: "columns_multiply states the same rule for products of two column entries (6n-1, 6n+1); the remainder-1 part here also covers numbers outside the columns; each is proved directly"
+
+# How the node was found and built (seeded from the commit log, 2026-12-12;
+# add changes of approach and dead ends by hand).
+history:
+  - date: "2026-11-05"
+    note: "Add Sawtooth, SurvivorSymmetry, ColumnAction, SpreadBounds (interval), TwinShare"

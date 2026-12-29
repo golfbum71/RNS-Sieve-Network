@@ -1,0 +1,68 @@
+# Node metadata, following the shape of IEANTN's formalization.yaml.
+# See docs/NODE_LIST.md for the plain-language list of all nodes.
+
+node:
+  id: CeilingOvershoot.v1
+  family: CeilingOvershoot
+  version: v1
+  order: 31
+  kind: paper
+  status: active
+  improves: ShieldCertificates shows that below the ceiling the survivors are exactly the primes; this
+    node shows that the wheel product does not count them correctly, overshooting by the factor twice e
+    to the minus Euler's constant.
+  title: the wheel product overshoots the primes by about 12%
+  description: With the wheels up to the square root of x, the survivors below x are 1 and the primes
+    above the wheels, but x times the survivor share, divided by the number of primes up to x, tends to
+    twice e to the minus Euler's constant, about 1.1229. The classical demonstration that sieve error
+    terms do not vanish once the wheels reach the square root. Numerically the ratio climbs slowly (0.91
+    at a thousand, 1.05 at ten million).
+  key_step: "Mertens' third theorem gives the survivor share at the square root as about e^(−γ) over log √x = 2e^(−γ)/log x, and the prime number theorem gives the prime count as about x/log x; dividing, the logs cancel."
+  notation: |
+    $V(y) = \prod_{p \le y} \left(1 - \frac1p\right)$, over primes $p$, is the share that survives the wheels up to $y$.
+
+    $\pi(x)$ is the number of primes up to $x$, and $\gamma$ is Euler's constant ($0.5772\ldots$).
+conclusions:
+- id: ceiling_overshoot
+  declaration: RNS.CeilingOvershoot.ceiling_overshoot
+  summary: With the wheels up to the square root, x times the survivor share over the prime count
+    tends to twice e to the minus Euler's constant.
+  plain: "The usual estimate of what survives sieving by every prime up to the square root of a point (the point times the surviving share) ends up about 12% above the true number of primes: the ratio tends to twice e to the minus Euler's constant, about 1.123."
+  math: |
+    $$\lim_{x \to \infty} \frac{x\, V(\sqrt{x})}{\pi(x)} = 2e^{-\gamma} = 1.1229\ldots$$
+  imports:
+  - MertensThird.v1.mertens_third_limit
+  - PrimeNumberTheorem.v1.prime_number_theorem
+  imports_status: identified
+  justifications:
+  - id: lean-proof
+    kind: lean-noncompliant
+    solution: RNSSolutions/CeilingOvershoot.lean
+    declaration: RNS.CeilingOvershoot.ceiling_overshoot_step
+    note: Lean step checked by `lake build RNSSolutions` (standard axioms only),
+      from its imports taken as named hypotheses. Recorded as noncompliant only because no Comparator
+      receipt exists yet.
+  designated: lean-proof
+sources:
+- title: "Mertens' theorems (Wikipedia)"
+  url: "https://en.wikipedia.org/wiki/Mertens%27_theorems"
+  relationship: "Mertens' third theorem, one of the two limits this node combines"
+- title: "Prime number theorem (Wikipedia)"
+  url: "https://en.wikipedia.org/wiki/Prime_number_theorem"
+  relationship: "the other limit; with the wheels up to the square root, their ratio gives twice e to the minus Euler's constant"
+- title: "Sieve theory (Wikipedia), accumulation of error terms"
+  url: "https://en.wikipedia.org/wiki/Sieve_theory"
+  relationship: "the phenomenon this node makes exact for the wheels"
+related:
+- node: AlmostPrimeWindow
+  note: "the parity obstruction, the other reason the wheels alone cannot count primes"
+- node: ShieldCertificates
+  note: "below the ceiling the survivors are exactly the primes"
+
+# How the node was found and built (seeded from the commit log, 2026-12-12;
+# add changes of approach and dead ends by hand).
+history:
+  - date: "2026-11-06"
+    note: "MertensThird, PrimeNumberTheorem stated; CeilingOvershoot step (draft)"
+  - date: "2026-11-06"
+    note: "MertensThird, CeilingOvershoot: built clean; docs and graph"

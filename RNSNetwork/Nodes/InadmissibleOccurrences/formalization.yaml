@@ -1,0 +1,71 @@
+# Node metadata, following the shape of IEANTN's formalization.yaml.
+# See docs/NODE_LIST.md for the plain-language list of all nodes.
+
+node:
+  id: InadmissibleOccurrences.v1
+  family: InadmissibleOccurrences
+  version: v1
+  order: 28
+  kind: paper
+  status: active
+  title: inadmissible patterns sit next to their blocking wheel
+  description: 'If an offset pattern covers every position on some wheel, every prime occurrence
+    of it contains that wheel''s prime (so, unformalized remark, it occurs only finitely often). Corollary: the prime-gap
+    block 2, 4, 2, 4, 2 occurs only at 5, 7, 11, 13, 17, 19. Proved directly from the definition
+    of w; Admissibility''s claims are not needed.'
+  key_step: "inadmissible_occurrence_contains_prime_holds: when the pattern fills the wheel, one member lands on the position that is a multiple of the prime, and a prime that is a multiple of p is p itself."
+  notation: |
+    $T$ is a pattern: any finite set of whole numbers $t \ge 0$ (the offsets).
+
+    $w_T(p) = \#\{\,t \bmod p : t \in T\,\}$ is the number of positions $T$ covers on the wheel of size $p$.
+conclusions:
+- id: inadmissible_occurrence_contains_prime
+  declaration: RNS.InadmissibleOccurrences.inadmissible_occurrence_contains_prime
+  summary: If a pattern covers every position on a prime's wheel, every all-prime occurrence has
+    that prime as a member.
+  plain: "If a pattern fills every position of some prime's wheel, then any place where the whole pattern is prime must have that prime itself as one of its members."
+  math: |
+    Let $p$ be a prime with $w_T(p) = p$, so $T$ covers the whole wheel. If $n + t$ is prime for every $t \in T$, then
+
+    $$n + t = p \ \text{ for some } t \in T$$
+  imports: []
+  imports_status: none
+  justifications:
+  - id: lean-proof
+    kind: lean-noncompliant
+    solution: RNSSolutions/InadmissibleOccurrences.lean
+    declaration: RNS.InadmissibleOccurrences.inadmissible_occurrence_contains_prime_holds
+    note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only
+      because no Comparator receipt exists yet.
+  designated: lean-proof
+- id: gap_block_24242_unique
+  declaration: RNS.InadmissibleOccurrences.gap_block_24242_unique
+  summary: The numbers at offsets 0, 2, 6, 8, 12, 14 are all prime only from the start 5.
+  plain: "The only place where six numbers spaced by gaps 2, 4, 2, 4, 2 are all prime is starting from 5 (5, 7, 11, 13, 17, 19)."
+  math: |
+    $$\begin{aligned} & n,\ n+2,\ n+6,\ n+8,\ n+12,\ n+14 \ \text{ all prime} \\ &\qquad \Longrightarrow \ n = 5 \end{aligned}$$
+  imports: []
+  imports_status: none
+  justifications:
+  - id: lean-proof
+    kind: lean-noncompliant
+    solution: RNSSolutions/InadmissibleOccurrences.lean
+    declaration: RNS.InadmissibleOccurrences.gap_block_24242_unique_holds
+    note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only
+      because no Comparator receipt exists yet.
+  designated: lean-proof
+sources:
+- title: DeepMind formal-conjectures, OeisA1223.conjecture (statement; proof hosted by Epoch AI)
+  url: https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/OEIS/1223.lean
+  relationship: "implies, mathematically, the negation of OeisA1223.conjecture (the link to its n-th-prime formulation is not formalized)"
+related:
+- node: Admissibility
+  note: "the other side of the same definition: there the patterns that pass every wheel, here the ones that fail one; proved directly from w, so Admissibility's claims are not needed"
+- node: AdmissibleTuplesTauCeti
+  note: "Tau Ceti proves the matching general fact: a pattern with infinitely many all-prime starting points is admissible (admissible_of_infinite_prime_translates)"
+
+# How the node was found and built (seeded from the commit log, 2026-12-12;
+# add changes of approach and dead ends by hand).
+history:
+  - date: "2026-11-05"
+    note: "Fix casts and a deprecated name; add column imbalance, LehmerExcess, InadmissibleOccurrences, ShareBounds"
