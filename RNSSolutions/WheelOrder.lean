@@ -4,6 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Geoffrey Fischer
 -/
 import Mathlib.Algebra.Order.BigOperators.GroupWithZero.List -- `List.prod_pos`
+import Mathlib.Data.Nat.GCD.BigOperators                      -- `Nat.coprime_list_prod_left_iff`
+import Mathlib.Data.Nat.Totient                               -- `Nat.totient_mul`
 import Mathlib.Tactic.Push                                    -- `push Not`
 import RNSNetwork.Nodes.WheelOrder.Conclusions
 
@@ -12,7 +14,8 @@ import RNSNetwork.Nodes.WheelOrder.Conclusions
 
 Rests on no other node. Tactic proofs are copied from `rns_sieve_6.lean`,
 Parts F and G; the only changes are an `unfold` of each stated claim, and
-private helpers.
+private helpers, and the count of open positions, which is Euler's function of
+the cycle (Mathlib's `Nat.totient`).
 -/
 
 namespace RNS.WheelOrder
@@ -128,174 +131,34 @@ private theorem card_multiples_avoid (p R : Nat) (hp : p.Prime) (rest : List Nat
   intro a b hab
   exact Nat.eq_of_mul_eq_mul_left hp.pos hab
 
-/-- The number of positions in one cycle of the wheels in `l` that no wheel of `l` divides. -/
-private def avoid_count (l : List Nat) : Nat :=
-  ((Finset.range l.prod).filter (fun x => ∀ q ∈ l, ¬ q ∣ x)).card
-
-/-- **Routine.** If s divides R, then s divides k exactly when it divides the remainder of k on R. -/
-private theorem dvd_mod_iff_dvd (s R k : Nat) (hsR : s ∣ R) : s ∣ (k % R) ↔ s ∣ k := by
-  -- k = R × (k / R) + (k mod R),
-  have hdm : R * (k / R) + k % R = k := Nat.div_add_mod k R
-  -- and s divides R × (k / R).
-  have hsdvd : s ∣ (R * (k / R)) := hsR.mul_right (k / R)
-  constructor
-  -- If s divides the remainder, it divides the sum.
-  · intro h
-    have hsum : s ∣ (R * (k / R) + k % R) := Nat.dvd_add hsdvd h
-    rwa [hdm] at hsum
-  -- If s divides k, it divides the remainder (the difference).
-  · intro h
-    rw [← hdm] at h
-    exact (Nat.dvd_add_right hsdvd).mp h
-
-/-- **Routine.** Every member of a list divides its product. -/
-private theorem mem_dvd_prod (l : List Nat) (q : Nat) (hq : q ∈ l) : q ∣ l.prod := by
-  -- Build up the list.
+/-- **Routine.** Euler's function of a product of distinct primes is the product of (prime − 1). -/
+private theorem totient_list_prod (l : List Nat) (hl : ∀ q ∈ l, q.Prime) (hnd : l.Nodup) :
+    Nat.totient l.prod = (l.map (· - 1)).prod := by
   induction l with
-  | nil => cases hq
-  | cons a t ih =>
-    -- The head divides the product directly; a later member divides the tail's product.
-    rw [List.prod_cons]
-    rcases List.mem_cons.mp hq with rfl | hqt
-    · exact Dvd.dvd.mul_right (dvd_refl q) t.prod
-    · exact (ih hqt).mul_left a
+  | nil => simp
+  | cons q rest ih =>
+    have hq : q.Prime := hl q List.mem_cons_self
+    have hrest : ∀ s ∈ rest, s.Prime := fun s hs => hl s (List.mem_cons_of_mem q hs)
+    obtain ⟨hqnr, hnd'⟩ := List.nodup_cons.mp hnd
+    -- The new prime shares no factor with the product of the others.
+    have hcop : q.Coprime rest.prod := Nat.coprime_list_prod_right_iff.mpr fun s hs =>
+      (Nat.coprime_primes hq (hrest s hs)).mpr fun h => hqnr (by rw [h]; exact hs)
+    rw [List.prod_cons, Nat.totient_mul hcop, Nat.totient_prime hq, List.map_cons, List.prod_cons,
+      ih hrest hnd']
 
 /-- **Key.** The open positions of a cycle of distinct prime wheels number the product of (wheel −
-1). -/
-private theorem avoid_count_eq_prod (l : List Nat) (hl : ∀ q ∈ l, q.Prime) (hnd : l.Nodup) :
-    avoid_count l = (l.map (· - 1)).prod := by
-  -- Add the wheels to the list one at a time.
-  induction l with
-  -- No wheels: the cycle is 1, with one open position.
-  | nil => simp [avoid_count]
-  -- Adding a wheel q to the front of the list `rest`.
-  | cons q rest ih =>
-    have hq_prime : q.Prime := hl q List.mem_cons_self
-    have hrest_prime : ∀ s ∈ rest, s.Prime := fun s hs => hl s (List.mem_cons_of_mem q hs)
-    have hqnr : q ∉ rest := (List.nodup_cons.mp hnd).1
-    have hnd_rest : rest.Nodup := (List.nodup_cons.mp hnd).2
-    -- By induction, the rest leave the product of (s − 1) open.
-    have ih' : avoid_count rest = (rest.map (· - 1)).prod := ih hrest_prime hnd_rest
-    -- Let R be the product of the rest; it is positive.
-    set R := rest.prod with hRdef
-    have hRpos : 0 < R := by
-      rw [hRdef]
-      exact List.prod_pos (fun s hs => (hrest_prime s hs).pos)
-    -- Let S be the open positions of the rest in one cycle of length R.
-    set S : Finset Nat := (Finset.range R).filter (fun j => ∀ s ∈ rest, ¬ s ∣ j) with hSdef
-    have hScard : S.card = avoid_count rest := by
-      rw [hSdef, hRdef]
-      rfl
-    -- All of them are below R.
-    have hSlt : ∀ r ∈ S, r < R := by
-      intro r hr
-      rw [hSdef, Finset.mem_filter, Finset.mem_range] at hr
-      exact hr.1
-    -- Copying the cycle R q times: the positions open for the rest number |S| × q.
-    have hblock := card_filter_mod_mul R q hRpos S hSlt
-    rw [hScard] at hblock
-    -- (Being open for the rest only depends on the position within R.)
-    have hpred_eq : (Finset.range (R * q)).filter (fun k => k % R ∈ S)
-        = (Finset.range (R * q)).filter (fun k => ∀ s ∈ rest, ¬ s ∣ k) := by
-      apply Finset.filter_congr
-      intro k _
-      rw [hSdef, Finset.mem_filter, Finset.mem_range]
-      constructor
-      · intro h s hs hsdvd
-        have hsR : s ∣ R := hRdef ▸ mem_dvd_prod rest s hs
-        exact h.2 s hs ((dvd_mod_iff_dvd s R k hsR).mpr hsdvd)
-      · intro h
-        refine ⟨Nat.mod_lt k hRpos, ?_⟩
-        intro s hs hsdvd
-        have hsR : s ∣ R := hRdef ▸ mem_dvd_prod rest s hs
-        exact h s hs ((dvd_mod_iff_dvd s R k hsR).mp hsdvd)
-    rw [hpred_eq] at hblock
-    -- So the positions below q R open for the rest number (open for rest) × q.
-    have hT1 : ((Finset.range (q * R)).filter (fun k => ∀ s ∈ rest, ¬ s ∣ k)).card
-        = avoid_count rest * q := by
-      rw [Nat.mul_comm q R]
-      exact hblock
-    -- Of those, the multiples of q number (open for rest) (step above).
-    have hmult : ((Finset.range (q * R)).filter (fun k => q ∣ k ∧ ∀ s ∈ rest, ¬ s ∣ k)).card
-        = avoid_count rest := by
-      rw [card_multiples_avoid q R hq_prime rest hrest_prime hqnr]
-      exact hScard
-    -- Split the positions open for the rest into multiples of q and the others.
-    have hsplit : (Finset.range (q * R)).filter (fun k => ∀ s ∈ rest, ¬ s ∣ k)
-        = ((Finset.range (q * R)).filter (fun k => q ∣ k ∧ ∀ s ∈ rest, ¬ s ∣ k))
-          ∪ ((Finset.range (q * R)).filter (fun k => ¬ q ∣ k ∧ ∀ s ∈ rest, ¬ s ∣ k)) := by
-      ext k
-      simp only [Finset.mem_filter, Finset.mem_union, Finset.mem_range]
-      constructor
-      · rintro ⟨hklt, havoid⟩
-        by_cases hqk : q ∣ k
-        · exact Or.inl ⟨hklt, hqk, havoid⟩
-        · exact Or.inr ⟨hklt, hqk, havoid⟩
-      · rintro (⟨hklt, _, havoid⟩ | ⟨hklt, _, havoid⟩) <;> exact ⟨hklt, havoid⟩
-    -- The two parts are disjoint.
-    have hdisjoint : Disjoint
-        ((Finset.range (q * R)).filter (fun k => q ∣ k ∧ ∀ s ∈ rest, ¬ s ∣ k))
-        ((Finset.range (q * R)).filter (fun k => ¬ q ∣ k ∧ ∀ s ∈ rest, ¬ s ∣ k)) := by
-      rw [Finset.disjoint_left]
-      intro a ha hb
-      simp only [Finset.mem_filter] at ha hb
-      exact hb.2.1 ha.2.1
-    -- So the counts add.
-    have hcardsum : ((Finset.range (q * R)).filter (fun k => ∀ s ∈ rest, ¬ s ∣ k)).card
-        = ((Finset.range (q * R)).filter (fun k => q ∣ k ∧ ∀ s ∈ rest, ¬ s ∣ k)).card
-          + ((Finset.range (q * R)).filter (fun k => ¬ q ∣ k ∧ ∀ s ∈ rest, ¬ s ∣ k)).card := by
-      rw [hsplit]
-      exact Finset.card_union_of_disjoint hdisjoint
-    -- The non-multiples of q that are open for the rest are exactly the positions open for all of q
-    -- :: rest.
-    have hfinal_set_eq : (Finset.range (q * R)).filter (fun k => ¬ q ∣ k ∧ ∀ s ∈ rest, ¬ s ∣ k)
-        = (Finset.range ((q :: rest).prod)).filter (fun k => ∀ t ∈ (q :: rest), ¬ t ∣ k) := by
-      have hprodeq : (q :: rest).prod = q * R := by
-        rw [List.prod_cons, hRdef]
-      rw [hprodeq]
-      ext k
-      simp only [Finset.mem_filter, Finset.mem_range, List.mem_cons]
-      constructor
-      · rintro ⟨hklt, hqk, havoid⟩
-        refine ⟨hklt, ?_⟩
-        intro t ht
-        rcases ht with rfl | htrest
-        · exact hqk
-        · exact havoid t htrest
-      · intro ⟨hklt, havoid⟩
-        refine ⟨hklt, havoid q (Or.inl rfl), ?_⟩
-        intro s hs
-        exact havoid s (Or.inr hs)
-    -- So the new open count is (open for rest) × q − (open for rest) = (open for rest) × (q − 1).
-    have hqcount : avoid_count (q :: rest)
-        = ((Finset.range (q * R)).filter (fun k => ¬ q ∣ k ∧ ∀ s ∈ rest, ¬ s ∣ k)).card := by
-      unfold avoid_count
-      rw [hfinal_set_eq]
-    -- Write q = q′ + 1.
-    obtain ⟨q', hq'⟩ : ∃ q', q = q' + 1 := ⟨q - 1, by have := hq_prime.two_le; omega⟩
-    have hXeq : ((Finset.range (q * R)).filter (fun k => ¬ q ∣ k ∧ ∀ s ∈ rest, ¬ s ∣ k)).card
-        = avoid_count rest * q' := by
-      have hd : avoid_count rest * q = avoid_count rest * q' + avoid_count rest := by
-        rw [hq']; ring
-      omega
-    rw [hqcount, hXeq]
-    -- And the product of (wheel − 1) gains the factor q − 1 = q′.
-    have hmap : (q :: rest).map (· - 1) = q' :: rest.map (· - 1) := by
-      simp [hq']
-    rw [hmap, List.prod_cons, ← ih']
-    ring
+1): they are the numbers sharing no factor with the cycle, which Euler's function counts. -/
+private theorem card_open_positions (l : List Nat) (hl : ∀ q ∈ l, q.Prime) (hnd : l.Nodup) :
+    ((Finset.range l.prod).filter (fun x => ∀ q ∈ l, ¬ q ∣ x)).card = (l.map (· - 1)).prod := by
+  rw [← totient_list_prod l hl hnd, Nat.totient_eq_card_coprime]
+  refine congrArg Finset.card (Finset.filter_congr fun x _ => ?_)
+  rw [Nat.coprime_list_prod_left_iff]
+  exact forall₂_congr fun q hq => ((hl q hq).coprime_iff_not_dvd).symm
 
-/-- The number of positions in the full cycle that the wheel p blocks for the first time (no earlier
-wheel divides them). -/
-private def new_wheel_count (before : List Nat) (p : Nat) (after : List Nat) : Nat :=
-  ((Finset.range ((before ++ p :: after).prod)).filter
-    (fun x => p ∣ x ∧ ∀ q ∈ before, ¬ q ∣ x)).card
-
-/-- **Step.** The first-time blocks of p are (earlier open positions) × (later sizes). -/
-private theorem wheel_marginal_new_formula_aux (before : List Nat) (p : Nat)
-    (after : List Nat) (hp : p.Prime) (hbefore_prime : ∀ q ∈ before, q.Prime)
-    (hbefore_nodup : before.Nodup) (hp_notin_before : p ∉ before) :
-    new_wheel_count before p after = (before.map (· - 1)).prod * after.prod := by
+/-- The claim `wheel_marginal_new_formula`: the first-time blocks of p are (earlier open positions) ×
+(later sizes). -/
+theorem wheel_marginal_new_formula_holds : wheel_marginal_new_formula := by
+  intro before p after hp hbefore_prime hbefore_nodup hp_notin_before
   -- Name the products: earlier wheels Mb, later wheels Ab, and M = Mb × p.
   set Mb := before.prod with hMbdef
   set Ab := after.prod with hAbdef
@@ -328,39 +191,27 @@ private theorem wheel_marginal_new_formula_aux (before : List Nat) (p : Nat)
     rw [hS'def, Finset.mem_filter, Finset.mem_range]
     constructor
     · intro h
-      refine ⟨(dvd_mod_iff_dvd p M k hpM).mp h.2.1, ?_⟩
+      refine ⟨(Nat.dvd_mod_iff hpM).mp h.2.1, ?_⟩
       intro q hq hqdvd
       have hqM : q ∣ M := by
-        rw [hMdef]; exact Dvd.dvd.mul_right (mem_dvd_prod before q hq) p
-      exact h.2.2 q hq ((dvd_mod_iff_dvd q M k hqM).mpr hqdvd)
+        rw [hMdef]; exact Dvd.dvd.mul_right (List.dvd_prod hq) p
+      exact h.2.2 q hq ((Nat.dvd_mod_iff hqM).mpr hqdvd)
     · intro h
-      refine ⟨Nat.mod_lt k hMpos, (dvd_mod_iff_dvd p M k hpM).mpr h.1, ?_⟩
+      refine ⟨Nat.mod_lt k hMpos, (Nat.dvd_mod_iff hpM).mpr h.1, ?_⟩
       intro q hq hqdvd
       have hqM : q ∣ M := by
-        rw [hMdef]; exact Dvd.dvd.mul_right (mem_dvd_prod before q hq) p
-      exact h.2 q hq ((dvd_mod_iff_dvd q M k hqM).mp hqdvd)
+        rw [hMdef]; exact Dvd.dvd.mul_right (List.dvd_prod hq) p
+      exact h.2 q hq ((Nat.dvd_mod_iff hqM).mp hqdvd)
   rw [hpred_eq] at hblock
   -- Within one cycle M = p × Mb, the first-time blocks of p are p times the open positions of the
   -- earlier wheels,
   have hS'card : S'.card = (before.map (· - 1)).prod := by
     have h := card_multiples_avoid p Mb hp before hbefore_prime hp_notin_before
     have hMeq : M = p * Mb := by rw [hMdef]; ring
-    have hrhs : ((Finset.range Mb).filter (fun j => ∀ q ∈ before, ¬ q ∣ j)).card
-        = avoid_count before := by
-      unfold avoid_count
-      rw [hMbdef]
-    rw [hS'def, hMeq, h, hrhs]
+    rw [hS'def, hMeq, h]
     -- which number the product of (wheel − 1) over the earlier wheels.
-    exact avoid_count_eq_prod before hbefore_prime hbefore_nodup
-  unfold new_wheel_count
+    exact card_open_positions before hbefore_prime hbefore_nodup
   rw [hprod_eq, hblock, hS'card]
-
-/-- The claim `wheel_marginal_new_formula`: it is exactly the step above. -/
-theorem wheel_marginal_new_formula_holds : wheel_marginal_new_formula := by
-  unfold wheel_marginal_new_formula
-  intro before p after hp hbefore_prime hbefore_nodup hp_notin_before
-  exact wheel_marginal_new_formula_aux before p after hp hbefore_prime hbefore_nodup
-    hp_notin_before
 
 /-! ## Part G: the last-digit wheel -/
 
