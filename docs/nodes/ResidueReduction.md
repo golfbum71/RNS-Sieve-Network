@@ -23,8 +23,8 @@ $`\mathrm{LR}(c)`$, the lonely runner statement up to $`c`$: every set of at mos
 
 ## Claims
 
-<a id="far_mod"></a>
-### `far_mod`
+<a id="far_emod"></a>
+### `far_emod`
 
 Whether a runner is at least one n-th of a lap from the start depends only on the remainder of its position for the denominator m.
 
@@ -45,7 +45,7 @@ the remainder of its position for the denominator m.
 
 **Only the remainder matters.** Being at least `1 / n` of a lap from the
 start at the point `y / m` depends only on the remainder of `y` for `m`. -/
-def far_mod : Prop :=
+def far_emod : Prop :=
   ∀ (n m : ℕ) (y : ℤ), far n m (y % (m : ℤ)) ↔ far n m y
 ```
 
@@ -55,7 +55,7 @@ def far_mod : Prop :=
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
-**Proof:** `RNS.ResidueReduction.far_mod_holds` in [`RNSSolutions/ResidueReduction.lean`](../../RNSSolutions/ResidueReduction.lean)
+**Proof:** `RNS.ResidueReduction.far_emod_holds` in [`RNSSolutions/ResidueReduction.lean`](../../RNSSolutions/ResidueReduction.lean)
 
 <a id="residue_check_forces_divisor"></a>
 ### `residue_check_forces_divisor`
@@ -96,7 +96,7 @@ def residue_check_forces_divisor : Prop :=
 - `residue_check` (this node) — The residue check for `k` moving runners and the wheel `p`.
 - `has_lonely_time` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The runner standing still has some lonely moment at a time that is a fraction.
 
-**Rests on:** [`TeamShift.team_shift`](TeamShift.md#team_shift)
+**Rests on:** [`TeamShift.team_shift`](TeamShift.md#team_shift), [`ModulusLift.good_residues`](ModulusLift.md#good_residues)
 
 **Open conjectures in its hypotheses (assumed, never claimed):** `lonely_runner_upto`
 
@@ -142,7 +142,7 @@ def small_field_checks : Prop :=
 
 ## Explanation
 
-Pick a wheel and a modulus equal to the number of runners times that wheel. At times that are fractions of that modulus, a speed and that speed plus the modulus look the same, so only the speeds' remainders matter (far_mod). The residue check: every list of remainders, as many as the moving runners, none a multiple of the wheel, and with every list-but-one sharing no factor with the modulus, has a lonely time with that denominator. If the check passes, every set of speeds with no common factor that is never lonely has a speed divisible by the wheel (residue_check_forces_divisor). Lists failing the sharing condition are handled by TeamShift, given the conjecture for one runner fewer, which is a named hypothesis inside the claim. Rosenfeld 2025, Lemma 6, the main lemma of the record proofs. For four runners the check passes for the wheels 2, 3, 7, 11 and 13, and for five runners it passes for 5, each by a kernel-checked pass over every list of remainders (small_field_checks); for four runners it fails for 5 (checked numerically, not in Lean). As proved, differs from the plan: Rosenfeld's Corollary 3 size bound is not done and stays planned; times are fractions, as in PileUpLock.
+Pick a wheel and a modulus equal to the number of runners times that wheel. At times that are fractions of that modulus, a speed and that speed plus the modulus look the same, so only the speeds' remainders matter (far_emod). The residue check: every list of remainders, as many as the moving runners, none a multiple of the wheel, and with every list-but-one sharing no factor with the modulus, has a lonely time with that denominator. If the check passes, every set of speeds with no common factor that is never lonely has a speed divisible by the wheel (residue_check_forces_divisor). Lists failing the sharing condition are handled by TeamShift, given the conjecture for one runner fewer, which is a named hypothesis inside the claim. Rosenfeld 2025, Lemma 6, the main lemma of the record proofs. For four runners the check passes for the wheels 2, 3, 7, 11 and 13, and for five runners it passes for 5, each by a kernel-checked pass over every list of remainders (small_field_checks); for four runners it fails for 5 (checked numerically, not in Lean). As proved, differs from the plan: Rosenfeld's Corollary 3 size bound is not done and stays planned; times are fractions, as in PileUpLock.
 
 **Key step:** Reduce every speed modulo (k + 1)p: only remainders matter for being far from the start, so if no speed is divisible by p the remainders satisfy the residue check's conditions, and the check hands back a lonely time.
 
@@ -170,6 +170,7 @@ How this node was found and built, including changes of approach that the final 
 - 2026-12-08: ResidueReduction: small_field_checks by kernel pass (draft)
 - 2026-12-08: ResidueReduction: small_field_checks over increasing lists only, to cut the kernel pass (draft)
 - 2026-12-08: ResidueReduction: small_field_checks, built clean (standard axioms)
+- 2026-12-29: far_mod renamed far_emod. The residue check is stated with ModulusLift's good_at, and the step back from remainders to speeds is ModulusLift's good_residues instead of a second proof of it (outside review)
 
 ## Files
 
