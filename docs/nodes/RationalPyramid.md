@@ -233,13 +233,13 @@ def pyramid_listed : Prop :=
 <a id="trail_closes_in"></a>
 ### `trail_closes_in`
 
-For any positive irrational number, the fractions on its trail get as close to it as you like and stay that close.
+For any number from 0 up, rational or not, the fractions on its trail get as close to it as you like and stay that close.
 
-The fractions on the Stern-Brocot trail of a positive irrational converge to it.
+The fractions on the Stern-Brocot trail of any number from 0 up converge to it.
 
 **In mathematical notation:**
 
-For every irrational $`x > 0`$:
+For every real $`x \ge 0`$:
 
 
 ```math
@@ -247,12 +247,12 @@ T_n(x) \to x \quad \text{as } n \to \infty
 ```
 
 ```lean
-/-- In plain words: For any positive irrational number, the fractions on its trail get as close to
-it as you like and stay that close.
+/-- In plain words: For any number from 0 up, rational or not, the fractions on its trail get as
+close to it as you like and stay that close.
 
 **The trail closes in.** -/
 def trail_closes_in : Prop :=
-  ∀ x : ℝ, 0 < x → Irrational x →
+  ∀ x : ℝ, 0 ≤ x →
     ∀ ε : ℝ, 0 < ε → ∃ N : Nat, ∀ n : Nat, N ≤ n → |x - (trail x n : ℝ)| < ε
 ```
 
@@ -267,13 +267,13 @@ def trail_closes_in : Prop :=
 <a id="turns_determine_number"></a>
 ### `turns_determine_number`
 
-Two positive irrational numbers whose trails make the same left and right turns forever are the same number.
+Two numbers from 0 up whose trails make the same left and right turns forever are the same number.
 
-Two positive irrationals whose walks turn left at exactly the same steps are equal.
+Two numbers from 0 up whose walks turn left at exactly the same steps are equal.
 
 **In mathematical notation:**
 
-For all irrational $`x, y > 0`$:
+For all real $`x, y \ge 0`$:
 
 
 ```math
@@ -281,12 +281,12 @@ For all irrational $`x, y > 0`$:
 ```
 
 ```lean
-/-- In plain words: Two positive irrational numbers whose trails make the same left and right turns
-forever are the same number.
+/-- In plain words: Two numbers from 0 up whose trails make the same left and right turns forever
+are the same number.
 
 **The turns belong to one number.** -/
 def turns_determine_number : Prop :=
-  ∀ x y : ℝ, 0 < x → Irrational x → 0 < y → Irrational y →
+  ∀ x y : ℝ, 0 ≤ x → 0 ≤ y →
     (∀ n : Nat, turns_left x n ↔ turns_left y n) → x = y
 ```
 
@@ -300,7 +300,7 @@ def turns_determine_number : Prop :=
 
 ## Explanation
 
-Rooms with none left over, then sizes of infinity. The reals from any point of the number line to any other, keeping the first end and leaving out the second, split into pairs, two to a room, as mirror images across the middle; the kept end and the lonely middle share one room. Measured from any fixed kept end, no room belongs to two starts; between any two points a mirror pair still tells where the middle is. In the pyramid of all fractions every spot is one start (the fraction in lowest terms) and one multiple; the repeats of each start never end though their set of values has one member. The pyramid fits on one path and the reals do not, yet each positive irrational has its own endless trail of fractions in the Stern-Brocot tree. The mathematics is classical (Cantor; Stern; Brocot; lowest terms; mirror images across a midpoint). The arrangement, reading the pairs and the pyramid by their starts, closing the pairing by giving the kept end and the middle one room, and pairing at any point of the number line are Geoffrey Fischer's; the tree and the Lean were supplied by Claude in a discussion with him on 2026-12-26. It stands alone: it uses no wheels and no other node, and nothing here is a statement about primes.
+Rooms with none left over, then sizes of infinity. The reals from any point of the number line to any other, keeping the first end and leaving out the second, split into pairs, two to a room, as mirror images across the middle; the kept end and the lonely middle share one room. Measured from any fixed kept end, no room belongs to two starts; between any two points a mirror pair still tells where the middle is. In the pyramid of all fractions every spot is one start (the fraction in lowest terms) and one multiple; the repeats of each start never end though their set of values has one member. The pyramid fits on one path and the reals do not, yet each number from 0 up has its own endless trail of fractions in the Stern-Brocot tree, closing in on it. The mathematics is classical (Cantor; Stern; Brocot; lowest terms; mirror images across a midpoint). The arrangement, reading the pairs and the pyramid by their starts, closing the pairing by giving the kept end and the middle one room, and pairing at any point of the number line are Geoffrey Fischer's; the tree and the Lean were supplied by Claude in a discussion with him on 2026-12-26. It stands alone: it uses no wheels and no other node, and nothing here is a statement about primes.
 
 **Key step:** straddles_walk and trail_close: the walk's two neighbors always enclose the number and their cross products differ by exactly 1, which, once the right neighbor is no longer 1/0, puts the number within one part in the bottom of the fraction being stood on.
 
@@ -322,6 +322,7 @@ How this node was found and built, including changes of approach that the final 
 - 2026-12-26: Removed the claim two_per_room (listing the 6n - 1 and 6n + 1 numbers one per room): no other claim used it, and it suggested a link to primes that is not there.
 - 2026-12-26: Geoffrey Fischer pointed out that the start need not be positive and the pairing works at any point of the number line. pairs_fill now covers any two different ends, room_has_one_start any start except 0, and pair_has_one_middle is new.
 - 2026-12-30: Tau Ceti tool review, round 1: room_has_one_start now holds for any fixed kept end (not only 0), following Geoffrey Fischer's own point that the pairing works anywhere on the number line; start_and_multiple and endless_skips drop an unused positive-bottom condition; renamed to meet the naming standard, intent unchanged: endless_skips -> endless_skips_one_value (with line_of_spots -> skips), trail_is_unique -> turns_determine_number; sizes-of-infinity wording limited to pyramid_listed.
+- 2026-12-30: Tau Ceti tool review, round 2, Geoffrey Fischer's choice: trail_closes_in and turns_determine_number widened from positive irrationals to every number from 0 up. A rational may land on its left neighbor and the walk then closes in from above; irrationality was only used to keep the number strictly above the left neighbor.
 
 ## Files
 
