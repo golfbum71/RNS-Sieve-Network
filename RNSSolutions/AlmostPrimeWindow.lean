@@ -95,7 +95,9 @@ theorem window_prime_iff_odd_factors_holds : window_prime_iff_odd_factors := by
     rcases Nat.lt_or_ge 1 n with hn | hn
     swap
     · exfalso
-      interval_cases n <;> simp at hodd
+      obtain rfl | rfl : n = 0 ∨ n = 1 := by omega
+      · simp at hodd
+      · simp at hodd
     rcases window_almost_prime_holds cutoff n hn hcube hfree with hp | hs
     -- Prime is what we want.
     · exact hp
