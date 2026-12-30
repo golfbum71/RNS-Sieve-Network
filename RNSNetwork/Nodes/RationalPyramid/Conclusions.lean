@@ -11,20 +11,21 @@ import RNSNetwork.Vocabulary
 /-!
 # RationalPyramid — rooms, pairs, the pyramid of fractions, and the trails to the reals
 
-Sizes of infinity by filling rooms with none left over. The real numbers from
-one point of the number line to another, keeping the first and leaving out the
-second, pair off two to a room as mirror images across the middle, with the
-kept end and the lonely middle sharing the last room (`pairs_fill`). Measured
-from 0 in either direction, no room belongs to two starts
+Rooms with none left over, then sizes of infinity. The real numbers from one
+point of the number line to another, keeping the first and leaving out the
+second, split into pairs, two to a room, as mirror images across the middle,
+with the kept end and the lonely middle sharing one room (`pairs_fill`).
+Measured from any fixed kept end, no room belongs to two starts
 (`room_has_one_start`); between any two points, a mirror pair still tells where
 the middle is (`pair_has_one_middle`). In the pyramid of all fractions every spot is one
-start and one multiple (`start_and_multiple`), the skipped spots of each start
-never end although their set of values has one member (`endless_skips`), and
-the whole pyramid fits on one path while the reals do not (`pyramid_listed`).
+start and one multiple (`start_and_multiple`), the skips of each start (its
+repeats) never end although their set of values has one member
+(`endless_skips_one_value`), and, comparing sizes of infinity, the whole
+pyramid fits on one path while the reals do not (`pyramid_listed`).
 The rationals still reach the reals: walking left or right through the
 Stern-Brocot tree, the trail of a positive irrational closes in on it
 (`trail_closes_in`), and no other positive irrational makes the same left and
-right turns (`trail_is_unique`).
+right turns (`turns_determine_number`).
 
 The sizes of infinity are Cantor's and the tree is Stern's and Brocot's. The
 arrangement, closing the pairing by giving the kept end and the middle one room,
@@ -61,16 +62,17 @@ def pairs_fill : Prop :=
     partner kept left_out (partner kept left_out x) = x ∧
     (x ≠ kept → x ≠ (kept + left_out) / 2 → x + partner kept left_out x = kept + left_out)
 
-/-- In plain words: Measure from 0 to any start except 0 itself, positive or negative; the same two
-numbers never share a room under two different starts, so a pair tells you the start it came from.
+/-- In plain words: Keep one end fixed anywhere on the number line and measure to any start other
+than that end; the same two numbers never share a room under two different starts, so a pair tells
+you the start it came from.
 
-**Every room has one start.** If a room on the stretch from 0 to one start
-holds the same two numbers as a room on the stretch from 0 to another, the
-starts are equal. -/
+**Every room has one start.** If a room on the stretch from a kept end to one
+start holds the same two numbers as a room on the stretch from the same kept
+end to another, the starts are equal. -/
 def room_has_one_start : Prop :=
-  ∀ start₁ start₂ : ℝ, start₁ ≠ 0 → start₂ ≠ 0 →
-    ∀ x ∈ stretch 0 start₁, ∀ y ∈ stretch 0 start₂,
-      ({x, partner 0 start₁ x} : Set ℝ) = {y, partner 0 start₂ y} → start₁ = start₂
+  ∀ kept start₁ start₂ : ℝ, start₁ ≠ kept → start₂ ≠ kept →
+    ∀ x ∈ stretch kept start₁, ∀ y ∈ stretch kept start₂,
+      ({x, partner kept start₁ x} : Set ℝ) = {y, partner kept start₂ y} → start₁ = start₂
 
 /-- In plain words: Take any two points on the number line and two numbers that are mirror images
 across their middle, not counting the room shared by the kept end and the middle; if the same two
@@ -87,27 +89,27 @@ def pair_has_one_middle : Prop :=
 /-- In plain words: Every spot in the pyramid of fractions comes from exactly one fraction in lowest
 terms and exactly one multiple of it.
 
-**One start, one multiple.** A top and a bottom, both positive, are a common
+**One start, one multiple.** A positive top and any bottom are a common
 multiple times a top and bottom with no shared factor, in exactly one way. -/
 def start_and_multiple : Prop :=
-  ∀ top bottom : Nat, 0 < top → 0 < bottom →
+  ∀ top bottom : Nat, 0 < top →
     ∃! t : Nat × Nat × Nat, 0 < t.2.2 ∧ Nat.Coprime t.1 t.2.1 ∧
       top = t.2.2 * t.1 ∧ bottom = t.2.2 * t.2.1
 
-/-- The spots of the pyramid holding a multiple of one fraction, such as 1/2,
-2/4, 3/6, ... -/
-def line_of_spots (top bottom : Nat) : Set (Nat × Nat) :=
+/-- The skips of a fraction: the spots of the pyramid holding it or one of its
+repeats, such as 1/2, 2/4, 3/6, ... -/
+def skips (top bottom : Nat) : Set (Nat × Nat) :=
   {s | ∃ k : Nat, 0 < k ∧ s = (k * top, k * bottom)}
 
 /-- In plain words: The repeats of any fraction in the pyramid never end, yet the set of their
 values has just one member.
 
-**Endless skips, one value.** The line of spots of any fraction is infinite,
-and the set of values on that line is the single value of the fraction. -/
-def endless_skips : Prop :=
-  ∀ top bottom : Nat, 0 < top → 0 < bottom →
-    (line_of_spots top bottom).Infinite ∧
-    {q : ℚ | ∃ s ∈ line_of_spots top bottom, q = (s.1 : ℚ) / (s.2 : ℚ)} =
+**Endless skips, one value.** The skips of a fraction with a positive top are
+infinite, and the set of their values is the single value of the fraction. -/
+def endless_skips_one_value : Prop :=
+  ∀ top bottom : Nat, 0 < top →
+    (skips top bottom).Infinite ∧
+    {q : ℚ | ∃ s ∈ skips top bottom, q = (s.1 : ℚ) / (s.2 : ℚ)} =
       {(top : ℚ) / (bottom : ℚ)}
 
 /-- In plain words: One path visits every spot of the pyramid, but every list of real numbers, one
@@ -171,7 +173,7 @@ def trail_closes_in : Prop :=
 forever are the same number.
 
 **The turns belong to one number.** -/
-def trail_is_unique : Prop :=
+def turns_determine_number : Prop :=
   ∀ x y : ℝ, 0 < x → Irrational x → 0 < y → Irrational y →
     (∀ n : Nat, turns_left x n ↔ turns_left y n) → x = y
 

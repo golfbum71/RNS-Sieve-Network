@@ -11,10 +11,10 @@ node:
   group: foundations
   title: "rooms, pairs, the pyramid of fractions, and the trails to the reals"
   description: >-
-    Sizes of infinity by filling rooms with none left over. The reals from any point
+    Rooms with none left over, then sizes of infinity. The reals from any point
     of the number line to any other, keeping the first end and leaving out the
-    second, pair off two to a room as mirror images across the middle; the kept end
-    and the lonely middle share the last room. Measured from 0 in either direction,
+    second, split into pairs, two to a room, as mirror images across the middle; the
+    kept end and the lonely middle share one room. Measured from any fixed kept end,
     no room belongs to two starts; between any two points a mirror pair still tells
     where the middle is. In the pyramid of all fractions every spot is one start (the
     fraction in lowest terms) and one multiple; the repeats of each start never end
@@ -55,12 +55,12 @@ conclusions:
     designated: lean-proof
   - id: room_has_one_start
     declaration: RNS.RationalPyramid.room_has_one_start
-    summary: "If a room on the stretch from 0 to one nonzero start holds the same two numbers as a room on the stretch from 0 to another, the two starts are equal."
-    plain: "Measure from 0 to any start except 0 itself, positive or negative; the same two numbers never share a room under two different starts, so a pair tells you the start it came from."
+    summary: "If a room on the stretch from a kept end to one start holds the same two numbers as a room on the stretch from the same kept end to another, the two starts are equal."
+    plain: "Keep one end fixed anywhere on the number line and measure to any start other than that end; the same two numbers never share a room under two different starts, so a pair tells you the start it came from."
     math: |
-      For all real $s, t \ne 0$, $x \in S(0, s)$ and $y \in S(0, t)$:
+      For all real $a$, $s, t \ne a$, $x \in S(a, s)$ and $y \in S(a, t)$:
 
-      $$\{x, P_{0,s}(x)\} = \{y, P_{0,t}(y)\} \implies s = t$$
+      $$\{x, P_{a,s}(x)\} = \{y, P_{a,t}(y)\} \implies s = t$$
     imports: []
     imports_status: none
     justifications:
@@ -92,7 +92,7 @@ conclusions:
     summary: "Every positive top and bottom is a multiple of a top and bottom with no shared factor, in exactly one way."
     plain: "Every spot in the pyramid of fractions comes from exactly one fraction in lowest terms and exactly one multiple of it."
     math: |
-      For all whole numbers $a, b \ge 1$ there is exactly one triple $(c, d, k)$ with
+      For all whole numbers $a \ge 1$ and $b \ge 0$ there is exactly one triple $(c, d, k)$ with
 
       $$k \ge 1, \quad \gcd(c, d) = 1, \quad a = kc, \quad b = kd$$
     imports: []
@@ -104,12 +104,12 @@ conclusions:
         declaration: RNS.RationalPyramid.start_and_multiple_holds
         note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet."
     designated: lean-proof
-  - id: endless_skips
-    declaration: RNS.RationalPyramid.endless_skips
-    summary: "The line of spots of any fraction is infinite, and the set of its values has the fraction as its only member."
+  - id: endless_skips_one_value
+    declaration: RNS.RationalPyramid.endless_skips_one_value
+    summary: "The skips of any fraction with a positive top are infinite, and the set of their values has the fraction as its only member."
     plain: "The repeats of any fraction in the pyramid never end, yet the set of their values has just one member."
     math: |
-      For all whole numbers $c, d \ge 1$, with $L = \{(kc, kd) : k \ge 1\}$:
+      For all whole numbers $c \ge 1$ and $d \ge 0$, with the skips $L = \{(kc, kd) : k \ge 1\}$:
 
       $$L \text{ is infinite}, \qquad \{\, a/b : (a, b) \in L \,\} = \{\, c/d \,\}$$
     imports: []
@@ -118,7 +118,7 @@ conclusions:
       - id: lean-proof
         kind: lean-noncompliant
         solution: RNSSolutions/RationalPyramid.lean
-        declaration: RNS.RationalPyramid.endless_skips_holds
+        declaration: RNS.RationalPyramid.endless_skips_one_value_holds
         note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet."
     designated: lean-proof
   - id: pyramid_listed
@@ -153,8 +153,8 @@ conclusions:
         declaration: RNS.RationalPyramid.trail_closes_in_holds
         note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet."
     designated: lean-proof
-  - id: trail_is_unique
-    declaration: RNS.RationalPyramid.trail_is_unique
+  - id: turns_determine_number
+    declaration: RNS.RationalPyramid.turns_determine_number
     summary: "Two positive irrationals whose walks turn left at exactly the same steps are equal."
     plain: "Two positive irrational numbers whose trails make the same left and right turns forever are the same number."
     math: |
@@ -167,7 +167,7 @@ conclusions:
       - id: lean-proof
         kind: lean-noncompliant
         solution: RNSSolutions/RationalPyramid.lean
-        declaration: RNS.RationalPyramid.trail_is_unique_holds
+        declaration: RNS.RationalPyramid.turns_determine_number_holds
         note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet."
     designated: lean-proof
 
@@ -180,7 +180,7 @@ sources:
     relationship: "the fractions can be listed (the first half of pyramid_listed) and have a unique lowest-terms form (start_and_multiple)"
   - title: "Stern-Brocot tree (Wikipedia)"
     url: "https://en.wikipedia.org/wiki/Stern%E2%80%93Brocot_tree"
-    relationship: "the tree and its walk, the cross-product rule and the closing in on a real number, proved here as trail_closes_in and trail_is_unique"
+    relationship: "the tree and its walk, the cross-product rule and the closing in on a real number, proved here as trail_closes_in and turns_determine_number"
   - title: "Hilbert's paradox of the Grand Hotel (Wikipedia)"
     url: "https://en.wikipedia.org/wiki/Hilbert%27s_paradox_of_the_Grand_Hotel"
     relationship: "the picture of rooms and guests"
@@ -193,3 +193,5 @@ history:
     note: "Removed the claim two_per_room (listing the 6n - 1 and 6n + 1 numbers one per room): no other claim used it, and it suggested a link to primes that is not there."
   - date: "2026-12-26"
     note: "Geoffrey Fischer pointed out that the start need not be positive and the pairing works at any point of the number line. pairs_fill now covers any two different ends, room_has_one_start any start except 0, and pair_has_one_middle is new."
+  - date: "2026-12-30"
+    note: "Tau Ceti tool review, round 1: room_has_one_start now holds for any fixed kept end (not only 0), following Geoffrey Fischer's own point that the pairing works anywhere on the number line; start_and_multiple and endless_skips drop an unused positive-bottom condition; renamed to meet the naming standard, intent unchanged: endless_skips -> endless_skips_one_value (with line_of_spots -> skips), trail_is_unique -> turns_determine_number; sizes-of-infinity wording limited to pyramid_listed."

@@ -260,10 +260,10 @@ graph LR
     c123["room_has_one_start"]
     c124["pair_has_one_middle"]
     c125["start_and_multiple"]
-    c126["endless_skips"]
+    c126["endless_skips_one_value"]
     c127["pyramid_listed"]
     c128["trail_closes_in"]
-    c129["trail_is_unique"]
+    c129["turns_determine_number"]
   end
   subgraph s23["4. Admissibility (in Patterns, admissibility and the Hardy-Littlewood constants)"]
     c130["ap_offsets_admissible_iff"]
@@ -526,10 +526,10 @@ graph LR
   click c123 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/RationalPyramid.md#room_has_one_start" _blank
   click c124 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/RationalPyramid.md#pair_has_one_middle" _blank
   click c125 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/RationalPyramid.md#start_and_multiple" _blank
-  click c126 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/RationalPyramid.md#endless_skips" _blank
+  click c126 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/RationalPyramid.md#endless_skips_one_value" _blank
   click c127 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/RationalPyramid.md#pyramid_listed" _blank
   click c128 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/RationalPyramid.md#trail_closes_in" _blank
-  click c129 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/RationalPyramid.md#trail_is_unique" _blank
+  click c129 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/RationalPyramid.md#turns_determine_number" _blank
 ```
 
 ### Patterns, admissibility and the Hardy-Littlewood constants
@@ -3077,10 +3077,10 @@ The results nothing else builds on, each with everything beneath it.
 - [`RationalPyramid.room_has_one_start`](docs/nodes/RationalPyramid.md#room_has_one_start) — proved in Lean
 - [`RationalPyramid.pair_has_one_middle`](docs/nodes/RationalPyramid.md#pair_has_one_middle) — proved in Lean
 - [`RationalPyramid.start_and_multiple`](docs/nodes/RationalPyramid.md#start_and_multiple) — proved in Lean
-- [`RationalPyramid.endless_skips`](docs/nodes/RationalPyramid.md#endless_skips) — proved in Lean
+- [`RationalPyramid.endless_skips_one_value`](docs/nodes/RationalPyramid.md#endless_skips_one_value) — proved in Lean
 - [`RationalPyramid.pyramid_listed`](docs/nodes/RationalPyramid.md#pyramid_listed) — proved in Lean
 - [`RationalPyramid.trail_closes_in`](docs/nodes/RationalPyramid.md#trail_closes_in) — proved in Lean
-- [`RationalPyramid.trail_is_unique`](docs/nodes/RationalPyramid.md#trail_is_unique) — proved in Lean
+- [`RationalPyramid.turns_determine_number`](docs/nodes/RationalPyramid.md#turns_determine_number) — proved in Lean
 - [`AdmissibleTuplesTauCeti.admissible_iff_card_image_mod_lt`](docs/nodes/AdmissibleTuplesTauCeti.md#admissible_iff_card_image_mod_lt) — outside source, proved in Lean in another project
 - [`AdmissibleTuplesTauCeti.admissible_of_infinite_prime_translates`](docs/nodes/AdmissibleTuplesTauCeti.md#admissible_of_infinite_prime_translates) — outside source, proved in Lean in another project
 - [`AdmissibleTuplesTauCeti.prime_tuples_infinite_twins`](docs/nodes/AdmissibleTuplesTauCeti.md#prime_tuples_infinite_twins) — outside source, proved in Lean in another project, assuming open conjecture(s)
@@ -3633,7 +3633,7 @@ Nodes that apply the RNS to published work: proven results, cited theorems, or s
 - [`RationalPyramid`](docs/nodes/RationalPyramid.md)
   - [Cantor's diagonal argument (Wikipedia)](https://en.wikipedia.org/wiki/Cantor%27s_diagonal_argument) — the reals cannot be listed (Cantor), the second half of pyramid_listed; proved here from Mathlib's count of the reals in an interval
   - [Rational number (Wikipedia)](https://en.wikipedia.org/wiki/Rational_number) — the fractions can be listed (the first half of pyramid_listed) and have a unique lowest-terms form (start_and_multiple)
-  - [Stern-Brocot tree (Wikipedia)](https://en.wikipedia.org/wiki/Stern%E2%80%93Brocot_tree) — the tree and its walk, the cross-product rule and the closing in on a real number, proved here as trail_closes_in and trail_is_unique
+  - [Stern-Brocot tree (Wikipedia)](https://en.wikipedia.org/wiki/Stern%E2%80%93Brocot_tree) — the tree and its walk, the cross-product rule and the closing in on a real number, proved here as trail_closes_in and turns_determine_number
   - [Hilbert's paradox of the Grand Hotel (Wikipedia)](https://en.wikipedia.org/wiki/Hilbert%27s_paradox_of_the_Grand_Hotel) — the picture of rooms and guests
 - [`AdmissibleTuplesTauCeti`](docs/nodes/AdmissibleTuplesTauCeti.md)
   - [Tau Ceti, Admissible/Tuples.lean (IsAdmissible, primeTranslates, PrimeTuplesConjecture)](https://github.com/TauCetiProject/TauCeti/blob/main-2026-12-25/TauCeti/NumberTheory/Admissible/Tuples.lean) — the Lean proofs of the first three claims, and the definitions copied here
