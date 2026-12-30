@@ -19,8 +19,8 @@ node:
     where the middle is. In the pyramid of all fractions every spot is one start (the
     fraction in lowest terms) and one multiple; the repeats of each start never end
     though their set of values has one member. The pyramid fits on one path and the
-    reals do not, yet each positive irrational has its own endless trail of fractions
-    in the Stern-Brocot tree. The mathematics is classical (Cantor; Stern; Brocot;
+    reals do not, yet each number from 0 up has its own endless trail of fractions
+    in the Stern-Brocot tree, closing in on it. The mathematics is classical (Cantor; Stern; Brocot;
     lowest terms; mirror images across a midpoint). The arrangement, reading the
     pairs and the pyramid by their starts, closing the pairing by giving the kept end
     and the middle one room, and pairing at any point of the number line are Geoffrey
@@ -138,10 +138,10 @@ conclusions:
     designated: lean-proof
   - id: trail_closes_in
     declaration: RNS.RationalPyramid.trail_closes_in
-    summary: "The fractions on the Stern-Brocot trail of a positive irrational converge to it."
-    plain: "For any positive irrational number, the fractions on its trail get as close to it as you like and stay that close."
+    summary: "The fractions on the Stern-Brocot trail of any number from 0 up converge to it."
+    plain: "For any number from 0 up, rational or not, the fractions on its trail get as close to it as you like and stay that close."
     math: |
-      For every irrational $x > 0$:
+      For every real $x \ge 0$:
 
       $$T_n(x) \to x \quad \text{as } n \to \infty$$
     imports: []
@@ -155,10 +155,10 @@ conclusions:
     designated: lean-proof
   - id: turns_determine_number
     declaration: RNS.RationalPyramid.turns_determine_number
-    summary: "Two positive irrationals whose walks turn left at exactly the same steps are equal."
-    plain: "Two positive irrational numbers whose trails make the same left and right turns forever are the same number."
+    summary: "Two numbers from 0 up whose walks turn left at exactly the same steps are equal."
+    plain: "Two numbers from 0 up whose trails make the same left and right turns forever are the same number."
     math: |
-      For all irrational $x, y > 0$:
+      For all real $x, y \ge 0$:
 
       $$\big(x < T_n(x) \iff y < T_n(y) \text{ for every } n\big) \implies x = y$$
     imports: []
@@ -195,3 +195,5 @@ history:
     note: "Geoffrey Fischer pointed out that the start need not be positive and the pairing works at any point of the number line. pairs_fill now covers any two different ends, room_has_one_start any start except 0, and pair_has_one_middle is new."
   - date: "2026-12-30"
     note: "Tau Ceti tool review, round 1: room_has_one_start now holds for any fixed kept end (not only 0), following Geoffrey Fischer's own point that the pairing works anywhere on the number line; start_and_multiple and endless_skips drop an unused positive-bottom condition; renamed to meet the naming standard, intent unchanged: endless_skips -> endless_skips_one_value (with line_of_spots -> skips), trail_is_unique -> turns_determine_number; sizes-of-infinity wording limited to pyramid_listed."
+  - date: "2026-12-30"
+    note: "Tau Ceti tool review, round 2, Geoffrey Fischer's choice: trail_closes_in and turns_determine_number widened from positive irrationals to every number from 0 up. A rational may land on its left neighbor and the walk then closes in from above; irrationality was only used to keep the number strictly above the left neighbor."

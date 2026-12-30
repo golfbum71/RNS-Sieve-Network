@@ -4,7 +4,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Geoffrey Fischer
 -/
 import Mathlib.Basic.Real.Basic
-import Mathlib.NumberTheory.Real.Irrational
 import Mathlib.Order.Interval.Set.UnorderedInterval
 import RNSNetwork.Vocabulary
 
@@ -23,8 +22,8 @@ repeats) never end although their set of values has one member
 (`endless_skips_one_value`), and, comparing sizes of infinity, the whole
 pyramid fits on one path while the reals do not (`pyramid_listed`).
 The rationals still reach the reals: walking left or right through the
-Stern-Brocot tree, the trail of a positive irrational closes in on it
-(`trail_closes_in`), and no other positive irrational makes the same left and
+Stern-Brocot tree, the trail of any number from 0 up closes in on it
+(`trail_closes_in`), and no other such number makes the same left and
 right turns (`turns_determine_number`).
 
 The sizes of infinity are Cantor's and the tree is Stern's and Brocot's. The
@@ -161,20 +160,20 @@ def turns_left (x : ℝ) (n : Nat) : Prop :=
 noncomputable def trail (x : ℝ) (n : Nat) : ℚ :=
   ((walk x n).standing_top : ℚ) / ((walk x n).standing_bottom : ℚ)
 
-/-- In plain words: For any positive irrational number, the fractions on its trail get as close to
-it as you like and stay that close.
+/-- In plain words: For any number from 0 up, rational or not, the fractions on its trail get as
+close to it as you like and stay that close.
 
 **The trail closes in.** -/
 def trail_closes_in : Prop :=
-  ∀ x : ℝ, 0 < x → Irrational x →
+  ∀ x : ℝ, 0 ≤ x →
     ∀ ε : ℝ, 0 < ε → ∃ N : Nat, ∀ n : Nat, N ≤ n → |x - (trail x n : ℝ)| < ε
 
-/-- In plain words: Two positive irrational numbers whose trails make the same left and right turns
-forever are the same number.
+/-- In plain words: Two numbers from 0 up whose trails make the same left and right turns forever
+are the same number.
 
 **The turns belong to one number.** -/
 def turns_determine_number : Prop :=
-  ∀ x y : ℝ, 0 < x → Irrational x → 0 < y → Irrational y →
+  ∀ x y : ℝ, 0 ≤ x → 0 ≤ y →
     (∀ n : Nat, turns_left x n ↔ turns_left y n) → x = y
 
 end RNS.RationalPyramid
