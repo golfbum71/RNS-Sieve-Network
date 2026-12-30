@@ -3,7 +3,6 @@ Copyright (c) 2026 Geoffrey Fischer. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Geoffrey Fischer
 -/
-import RNSSolutions.Wheel6
 import RNSSolutions.CRT
 import RNSSolutions.SquareRootShield
 import RNSSolutions.Admissibility
@@ -68,7 +67,6 @@ import RNSSolutions.UnitSquares24
 import RNSSolutions.BrocardWindowLength
 import RNSSolutions.HasseCurve
 import RNSSolutions.QuadraticCharSum
-import RNSSolutions.BirchTateRational
 import RNSSolutions.SmallDivisorPulse
 import RNSSolutions.TeamShift
 import RNSSolutions.ResidueReduction
@@ -778,15 +776,9 @@ theorem RNS.HasseCurve.hasse_bound_of_weil (h : RNS.StepanovWeil.weil_pattern_bo
     RNS.HasseCurve.hasse_bound :=
   RNS.HasseCurve.hasse_bound_step h
 
-/-- `UnitSquares24` → `BirchTateRational`: w₂ of the rationals is 24, and 24 times ζ(−1) is −2. -/
-theorem RNS.BirchTateRational.w2_times_zeta_holds : RNS.BirchTateRational.w2_times_zeta :=
-  RNS.BirchTateRational.w2_times_zeta_step RNS.UnitSquares24.units_square_one_iff_holds
-    RNS.BirchTateRational.zeta_neg_one_holds
-
 #print axioms RNS.BrocardWindowLength.window_length_mod_24_holds
 #print axioms RNS.HasseCurve.three_consecutive_point_count_holds
 #print axioms RNS.HasseCurve.hasse_bound_of_weil
-#print axioms RNS.BirchTateRational.w2_times_zeta_holds
 
 /-- `QuadraticCharSum` → `HasseCurve`: the second moment of Jacobsthal's sums. -/
 theorem RNS.HasseCurve.jacobsthal_second_moment_holds : RNS.HasseCurve.jacobsthal_second_moment :=
