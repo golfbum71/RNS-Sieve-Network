@@ -11,7 +11,6 @@ import RNSSolutions.ShieldCertificates
 import RNSSolutions.Infinitude
 import RNSSolutions.ColumnStructure
 import RNSSolutions.DirichletColumns
-import RNSSolutions.HardyLittlewood
 import RNSSolutions.HensleyRichards
 import RNSSolutions.LinearForms
 import RNSSolutions.GapConjectures
@@ -53,8 +52,6 @@ import RNSSolutions.BrunTwinCount
 import RNSSolutions.BrunTruncation
 import RNSSolutions.BrunTwinBound
 import RNSSolutions.MertensSecond
-import RNSSolutions.BrunAnalytic
-import RNSSolutions.BrunTheorem
 import RNSSolutions.BuchstabIdentity
 import RNSSolutions.ChenWeights
 import RNSSolutions.SmoothNumbers

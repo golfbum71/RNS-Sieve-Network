@@ -16,7 +16,6 @@ import RNSSolutions.ShieldCertificates
 import RNSSolutions.Infinitude
 import RNSSolutions.ColumnStructure
 import RNSSolutions.DirichletColumns
-import RNSSolutions.HardyLittlewood
 import RNSSolutions.HensleyRichards
 import RNSSolutions.LinearForms
 import RNSSolutions.GapConjectures
@@ -45,8 +44,6 @@ import RNSSolutions.BrunTwinCount
 import RNSSolutions.BrunTruncation
 import RNSSolutions.BrunTwinBound
 import RNSSolutions.MertensSecond
-import RNSSolutions.BrunAnalytic
-import RNSSolutions.BrunTheorem
 import RNSSolutions.RandomRotation
 import RNSSolutions.PolyaCutoff
 import RNSSolutions.MertensThird
@@ -180,10 +177,6 @@ theorem RNS.ColumnStructure.col_minus_has_minus_prime_factor_holds : RNS.ColumnS
 theorem RNS.ColumnStructure.col_minus_composite_has_proper_minus_factor_holds : RNS.ColumnStructure.col_minus_composite_has_proper_minus_factor :=
   RNS.ColumnStructure.col_minus_composite_has_proper_minus_factor_step RNS.Wheel6.prime_gt_three_is_candidate_holds
 
-/-- `SingularSeries`, `Admissibility` → `HardyLittlewood`. -/
-theorem RNS.HardyLittlewood.infinite_twin_primes_of_hardy_littlewood_conjecture_holds : RNS.HardyLittlewood.infinite_twin_primes_of_hardy_littlewood_conjecture :=
-  RNS.HardyLittlewood.infinite_twin_primes_of_hardy_littlewood_conjecture_step RNS.SingularSeries.hardy_littlewood_constant_pos_holds RNS.Admissibility.zero_two_admissible_holds
-
 /-- `Wheel6` → `SophieGermainWheel`. -/
 theorem RNS.SophieGermainWheel.sophie_germain_mod_six_holds : RNS.SophieGermainWheel.sophie_germain_mod_six :=
   RNS.SophieGermainWheel.sophie_germain_mod_six_step RNS.Wheel6.prime_gt_three_is_candidate_holds
@@ -224,7 +217,6 @@ theorem RNS.GapTracks.prime_gap_forbidden_two_from_six_plus_one_holds : RNS.GapT
 #print axioms RNS.ShieldCertificates.backward_ap_prime_run_forces_divisibility_holds
 #print axioms RNS.ColumnStructure.col_minus_has_minus_prime_factor_holds
 #print axioms RNS.ColumnStructure.col_minus_composite_has_proper_minus_factor_holds
-#print axioms RNS.HardyLittlewood.infinite_twin_primes_of_hardy_littlewood_conjecture_holds
 #print axioms RNS.SophieGermainWheel.sophie_germain_mod_six_holds
 #print axioms RNS.SophieGermainWheel.sophie_germain_last_digit_holds
 #print axioms RNS.GapTracks.twin_prime_mod_six_holds
@@ -492,31 +484,7 @@ theorem RNS.BrunTwinBound.twin_sifted_bound_holds : RNS.BrunTwinBound.twin_sifte
 
 #print axioms RNS.BrunTwinBound.twin_sifted_bound_holds
 
-/-- `SurvivorCount`, `ShareBounds` → `BrunAnalytic`: the twin product for the wheels below `L`. -/
-theorem RNS.BrunAnalytic.twin_product_bound_holds : RNS.BrunAnalytic.twin_product_bound :=
-  RNS.BrunAnalytic.twin_product_bound_step RNS.SurvivorCount.twin_survivor_count_holds
-    RNS.ShareBounds.twin_share_le_two_inv_log_sq_holds
 
-/-- `BrunTwinBound`, `BrunTruncation`, `MertensSecond` → `BrunAnalytic`: Brun's bound on the twin
-primes, with every arrow inside the network joined. The one remaining hypothesis is the outside claim
-`MertensSecond.mertens_second_remainder` (from PNT+). -/
-theorem RNS.BrunAnalytic.twin_prime_count_bound_of_mertens_second
-    (h : RNS.MertensSecond.mertens_second_remainder) : RNS.BrunAnalytic.twin_prime_count_bound :=
-  RNS.BrunAnalytic.twin_prime_count_bound_step RNS.BrunTwinBound.twin_sifted_bound_holds
-    RNS.BrunTwinBound.twin_count_le_sifted_holds RNS.BrunTruncation.esymm_power_bound_holds
-    RNS.BrunAnalytic.twin_product_bound_holds (RNS.MertensSecond.prime_reciprocal_upper_step h)
-
-#print axioms RNS.BrunAnalytic.twin_product_bound_holds
-#print axioms RNS.BrunAnalytic.twin_prime_count_bound_of_mertens_second
-
-/-- `PatternReciprocals`, `BrunAnalytic` → `BrunTheorem`: Brun's theorem, with every arrow inside the network joined. The
-one remaining hypothesis is the outside claim `MertensSecond.mertens_second_remainder` (from PNT+). -/
-theorem RNS.BrunTheorem.brun_theorem_of_mertens_second
-    (h : RNS.MertensSecond.mertens_second_remainder) : RNS.BrunTheorem.brun_theorem :=
-  RNS.BrunTheorem.brun_theorem_step RNS.PatternReciprocals.summable_of_count_bound_rpow_holds
-    (RNS.BrunAnalytic.twin_prime_count_bound_of_mertens_second h)
-
-#print axioms RNS.BrunTheorem.brun_theorem_of_mertens_second
 
 /-- `SurvivorCount` → `RandomRotation`: the survival chance under random rotations. -/
 theorem RNS.RandomRotation.survivor_share_eq_prod_holds :
