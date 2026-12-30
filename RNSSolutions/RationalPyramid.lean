@@ -24,7 +24,7 @@ exactly 1. Once both neighbors have real bottoms, that puts the number within
 one part in the bottom of the fraction being stood on, and the bottoms grow
 without end (`line_bottom_grows`). A rational number may land on its left
 neighbor; the walk then closes in on it from above. The trails from 0 up are
-the whole-line trails of numbers at least 0 (`line_walk_eq_embed`), so their
+the whole-line trails of numbers at least 0 (`line_walk_eq_toLine`), so their
 claims are read off the whole-line ones.
 -/
 
