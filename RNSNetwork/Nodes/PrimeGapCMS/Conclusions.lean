@@ -25,7 +25,10 @@ between x and x plus 22/25 of the square root of x times log x (cited).
 
 **A prime in every window of length 22/25 √x log x** (cited). If the
 Riemann hypothesis holds, every `x` from 4 on has a prime `q` with
-`x ≤ q ≤ x + 22/25 · √x · log x`. -/
+`x ≤ q ≤ x + 22/25 · √x · log x`. This is the forward interval of the source: Theorem 5 of
+arXiv:1708.04122 (Comment. Math. Helv. 94 (2019)) reads, assuming the Riemann hypothesis, that for
+`x ≥ 4` there is always a prime in the interval `[x, x + 22/25 √x log x]`; equivalently, the gap
+after each prime `p > 3` is at most `22/25 √p log p`. -/
 def cms_prime_gap : Prop :=
   RNS.AlpogeRH.riemann_hypothesis → ∀ x : ℝ, 4 ≤ x →
     ∃ q : ℕ, q.Prime ∧ x ≤ q ∧ (q : ℝ) ≤ x + 22 / 25 * Real.sqrt x * Real.log x
