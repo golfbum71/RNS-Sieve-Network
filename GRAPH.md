@@ -3182,7 +3182,7 @@ exactly the following, each recorded as such rather than claimed:
 - [`MaierMatrix.maier_irregularity`](docs/nodes/MaierMatrix.md#maier_irregularity) — H. Maier, Primes in short intervals, Michigan Math. J. 32 (1985), 221-225, Theorem 1 (limsup above 1 and liminf below 1 of the ratio)
 - [`StepanovWeil.weil_pattern_bound`](docs/nodes/StepanovWeil.md#weil_pattern_bound) — A. Weil, Sur les courbes algébriques et les variétés qui s'en déduisent (1948); elementary proof by S. A. Stepanov (1969), in the form of W. M. Schmidt, Equations over Finite Fields (1976), the bound on the character sum of a polynomial with distinct roots, by the degree minus 1 times the square root of the field size
 - [`VonKochBound.von_koch_bound`](docs/nodes/VonKochBound.md#von_koch_bound) — H. von Koch, Sur la distribution des nombres premiers, Acta Math. 24 (1901), 159-182, the error term of the prime count under the Riemann hypothesis
-- [`PrimeGapCMS.cms_prime_gap`](docs/nodes/PrimeGapCMS.md#cms_prime_gap) — E. Carneiro, M. B. Milinovich, K. Soundararajan, Fourier optimization and prime gaps, Comment. Math. Helv. 94 (2019), 533-568, Theorem 5
+- [`PrimeGapCMS.cms_prime_gap`](docs/nodes/PrimeGapCMS.md#cms_prime_gap) — E. Carneiro, M. B. Milinovich, K. Soundararajan, Fourier optimization and prime gaps, Comment. Math. Helv. 94 (2019), 533-568, Theorem 5, arXiv:1708.04122v2 page 4: 'Assume the Riemann hypothesis. Then, for x ≥ 4, there is always a prime number in the interval [x, x + 22/25 √x log x].'
 - [`LottPonagandla.lott_ponagandla_statement`](docs/nodes/LottPonagandla.md#lott_ponagandla_statement) — A. Lott and N. R. Ponagandla, Polynomial progressions in the generalized twin primes, arXiv:2505.17375 (2025, revised 2026), Corollary 1.2
 
 **Outside sources, proved in Lean elsewhere and cited here:**
@@ -3642,6 +3642,7 @@ Nodes that apply the RNS to published work: proven results, cited theorems, or s
 - [`PrimeGapCMS`](docs/nodes/PrimeGapCMS.md)
   - [Carneiro, Milinovich, Soundararajan, Fourier optimization and prime gaps (2019)](https://doi.org/10.4171/CMH/467) — the theorem this node cites
   - [arXiv version (1708.04122)](https://arxiv.org/abs/1708.04122) — open-access version of the same paper
+  - [The sequence of prime gaps is graphic (arXiv:2205.00580), Theorem 2.3](https://arxiv.org/abs/2205.00580) — states the cited theorem in the same forward form
 - [`TwinLift`](docs/nodes/TwinLift.md)
   - [Chinese remainder theorem (Wikipedia)](https://en.wikipedia.org/wiki/Chinese_remainder_theorem) — the q copies of a frozen position meet every reading of the new wheel exactly once
   - [Twin prime constant (Wikipedia, Twin prime: First Hardy-Littlewood conjecture)](https://en.wikipedia.org/wiki/Twin_prime#First_Hardy%E2%80%93Littlewood_conjecture) — the local factor (p - 2) for twin pairs on each wheel, classical (Brun 1919; Hardy and Littlewood 1923); the single-position lift is stated here

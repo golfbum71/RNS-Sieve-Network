@@ -33,8 +33,8 @@ conclusions:
   - id: paper
     kind: literature
     source: "E. Carneiro, M. B. Milinovich, K. Soundararajan, Fourier optimization and prime gaps, Comment. Math. Helv. 94 (2019), 533-568"
-    locator: "Theorem 5"
-    note: "Published theorem, cited. Not reproduced in Lean. Theorem 5 (arXiv:1708.04122v2) states the forward interval: assuming RH, for x ≥ 4 there is always a prime in [x, x + 22/25 √x log x]."
+    locator: "Theorem 5, arXiv:1708.04122v2 page 4: 'Assume the Riemann hypothesis. Then, for x ≥ 4, there is always a prime number in the interval [x, x + 22/25 √x log x].'"
+    note: "Published theorem, cited. Not reproduced in Lean. The interval is the forward one, starting at x. Cited in the same forward form as Carneiro–Milinovich–Soundararajan [Th. 1.5] in Theorem 2.3 of arXiv:2205.00580, and as the gap bound p_{n+1} < p_n + 22/25 √p_n log p_n (n ≥ 2) in Section 2 of arXiv:1804.02500 and of arXiv:2610.27830."
   designated: paper
 sources:
 - title: "Carneiro, Milinovich, Soundararajan, Fourier optimization and prime gaps (2019)"
@@ -43,6 +43,9 @@ sources:
 - title: "arXiv version (1708.04122)"
   url: "https://arxiv.org/abs/1708.04122"
   relationship: "open-access version of the same paper"
+- title: "The sequence of prime gaps is graphic (arXiv:2205.00580), Theorem 2.3"
+  url: "https://arxiv.org/abs/2205.00580"
+  relationship: "states the cited theorem in the same forward form"
 related:
 - node: AlpogeRH
   note: "the Riemann hypothesis this bound assumes"
@@ -56,3 +59,5 @@ related:
 history:
   - date: "2026-12-02"
     note: "AlpogeRH, PrimeGapCMS, BrocardPhases: the Riemann hypothesis as an outside source, the cited prime-gap bound, large-gap windows (draft)"
+  - date: "2026-12-30"
+    note: "Tau Ceti tool review (outside-1): a reviewer read Theorem 5 as the window below x; the paper states the window above x, [x, x + 22/25 √x log x]. The verbatim statement and page are now in the locator, with a second paper that cites it the same way; the claim is unchanged."
