@@ -32,9 +32,6 @@ import RNSSolutions.BonseCeiling
 import RNSSolutions.PillaiBrauer
 import RNSSolutions.PrimeGapsBridge
 import RNSSolutions.RamanujanSums
-import RNSSolutions.SophieGermainPowers
-import RNSSolutions.SophieGermainTheorem
-import RNSSolutions.GermainAuxiliary
 import RNSSolutions.GapCertificate
 import RNSSolutions.Schatunowsky
 import RNSSolutions.GermainCriterion
@@ -80,7 +77,6 @@ import RNSSolutions.BrocardPrediction
 import RNSSolutions.Schnirelmann
 import RNSSolutions.PatternReciprocals
 import RNSSolutions.PatternUpperBound
-import RNSSolutions.GermainReciprocals
 import RNSSolutions.EulerFactorZeros
 import RNSSolutions.OrbitalTrace
 import RNSSolutions.UnitSquares24

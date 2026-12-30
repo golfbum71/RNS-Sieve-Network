@@ -38,9 +38,6 @@ import RNSNetwork.Nodes.GallagherAverage.Conclusions
 import RNSNetwork.Nodes.PrimeGapsBridge.Conclusions
 import RNSNetwork.Nodes.RamanujanSums.Conclusions
 import RNSNetwork.Nodes.GapMoments.Conclusions
-import RNSNetwork.Nodes.SophieGermainPowers.Conclusions
-import RNSNetwork.Nodes.SophieGermainTheorem.Conclusions
-import RNSNetwork.Nodes.GermainAuxiliary.Conclusions
 import RNSNetwork.Nodes.GapCertificate.Conclusions
 import RNSNetwork.Nodes.Schatunowsky.Conclusions
 import RNSNetwork.Nodes.FortunateCeiling.Conclusions
@@ -85,7 +82,6 @@ import RNSNetwork.Nodes.BrocardPrediction.Conclusions
 import RNSNetwork.Nodes.Schnirelmann.Conclusions
 import RNSNetwork.Nodes.PatternReciprocals.Conclusions
 import RNSNetwork.Nodes.PatternUpperBound.Conclusions
-import RNSNetwork.Nodes.GermainReciprocals.Conclusions
 import RNSNetwork.Nodes.EulerFactorZeros.Conclusions
 import RNSNetwork.Nodes.OrbitalTrace.Conclusions
 import RNSNetwork.Nodes.UnitSquares24.Conclusions
