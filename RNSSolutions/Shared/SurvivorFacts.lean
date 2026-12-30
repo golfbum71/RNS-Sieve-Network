@@ -168,7 +168,7 @@ theorem lehmer_floor (M k t m b : Nat) (hab : k * m + b = M) (hb : b < k) :
   have e5 : (k * m + b) * t + m = k * (m * t) + b * t + m := by ring
   -- Two divisions to check.
   constructor
-  -- First: M(kt + 1)/k is M t + m, by checking it is between the two neighbouring multiples of k.
+  -- First: M(kt + 1)/k is M t + m, by checking it is between the two neighboring multiples of k.
   · apply Nat.div_eq_of_lt_le
     · have e1 : ((k * m + b) * t + m) * k = k * (k * (m * t)) + k * (b * t) + k * m := by ring
       rw [e1, e2]

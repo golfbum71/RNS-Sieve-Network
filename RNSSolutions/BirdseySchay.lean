@@ -49,7 +49,7 @@ Idea.
   Littlewood's is (corrected share × log p) × (π(x) log x / x) × (2 / constant),
   since log x = 2 log p; the factors tend to (constant/2) × 1 × (2/constant) = 1.
 * `hardy_littlewood_twin_of_birdsey_schay_heuristic`: every bound N lies between two
-  neighbouring prime squares a ≤ N < b. The twin count only grows, so the
+  neighboring prime squares a ≤ N < b. The twin count only grows, so the
   count over the prediction at N lies between its value at a times a/b and its
   value at b times b/a; both tend to 1 because b/a = (p'/p)² tends to 1.
 -/
@@ -121,7 +121,7 @@ theorem corrected_share_limit_step
   · simp [hB]
   · field_simp
 
-/-! ## Neighbouring primes -/
+/-! ## Neighboring primes -/
 
 /-- **Routine.** The inequality about real numbers behind the upper squeeze: for `r, L, L' > 0`
 with `L' ≤ L + (r − 1)` and `L − r L / L' > 0`, the ratio `r` is at most
@@ -145,7 +145,7 @@ private theorem ratio_le_upper {r L L' : ℝ} (hr : 0 < r) (hl : 0 < L) (hl' : 0
   rw [hform, le_div_iff₀ hn]
   exact hkey
 
-/-- **Step:** the prime number theorem gives the ratio of neighbouring primes
+/-- **Step:** the prime number theorem gives the ratio of neighboring primes
 tending to 1. -/
 theorem next_prime_ratio_step (h_pnt : RNS.PrimeNumberTheorem.prime_number_theorem) :
     next_prime_ratio := by
@@ -365,7 +365,7 @@ private theorem nratio_mono_bound (K : ℝ) (hK : 0 < K) (c : ℕ → ℝ) (hc :
     · exact mul_le_mul_of_nonneg_left haR hK.le
 
 /-- **The squeeze.** A growing count whose ratio to K·x/(log x)² tends to 1
-along a strictly increasing sequence with neighbouring ratio tending to 1 has
+along a strictly increasing sequence with neighboring ratio tending to 1 has
 that ratio tending to 1 along every bound. -/
 private theorem sandwich (K : ℝ) (hK : 0 < K) (c : ℕ → ℝ) (hc : Monotone c)
     (hc0 : ∀ x, 0 ≤ c x) (s : ℕ → ℕ) (hs : StrictMono s) (hs0 : 3 ≤ s 0)
@@ -410,7 +410,7 @@ private theorem sandwich (K : ℝ) (hK : 0 < K) (c : ℕ → ℝ) (hc : Monotone
     exact (nratio_mono_bound K hK c hc hc0 (le_trans hs0 (hs.monotone (Nat.zero_le _)))
       (hlow N hN) (hup N).le).2
 
-/-- **Step:** the count at the squares and the ratio of neighbouring primes give
+/-- **Step:** the count at the squares and the ratio of neighboring primes give
 the Hardy–Littlewood conjecture for twins from the heuristic. -/
 theorem hardy_littlewood_twin_of_birdsey_schay_heuristic_step
     (h_sq : twin_count_at_squares_of_birdsey_schay_heuristic)
@@ -447,7 +447,7 @@ theorem hardy_littlewood_twin_of_birdsey_schay_heuristic_step
   -- start at 4 ≥ 3,
   have hs0 : 3 ≤ (fun n => Nat.nth Nat.Prime n ^ 2) 0 := by
     simp only [Nat.nth_prime_zero_eq_two]; norm_num
-  -- and neighbouring squares have ratio tending to 1 (square the prime ratio).
+  -- and neighboring squares have ratio tending to 1 (square the prime ratio).
   have hratio : Tendsto (fun n => (((fun n => Nat.nth Nat.Prime n ^ 2) (n + 1) : ℕ) : ℝ) /
       (((fun n => Nat.nth Nat.Prime n ^ 2) n : ℕ) : ℝ)) atTop (𝓝 1) := by
     have h := h_r.pow 2

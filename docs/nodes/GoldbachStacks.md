@@ -16,7 +16,7 @@ A **stack** is an $`h \ge 1`$ with $`2h+1`$ prime. In the rail and distance rule
 
 **No gap:** every $`T \ge 2`$ is a sum of two stacks.
 
-**Frontier ahead:** if $`h < h'`$ are neighbouring stacks, every $`T`$ with $`2 \le T \le h'`$ is $`a + b`$ with stacks $`a, b \le h`$.
+**Frontier ahead:** if $`h < h'`$ are neighboring stacks, every $`T`$ with $`2 \le T \le h'`$ is $`a + b`$ with stacks $`a, b \le h`$.
 
 **Window no gap:** every $`T \ge 2`$ is $`a + b`$ with $`a, b \ge 1`$, where a prime $`p`$ with $`p^2 \le 2T+1`$ divides $`2a+1`$ only if $`p = 2a+1`$, and divides $`2b+1`$ only if $`p = 2b+1`$.
 
@@ -436,7 +436,7 @@ For two stacks in a row, every target of the later layer is the new mark (twice 
 
 **In mathematical notation:**
 
-For neighbouring stacks $`h < h'`$ and $`T \in \Lambda_{h'}`$:
+For neighboring stacks $`h < h'`$ and $`T \in \Lambda_{h'}`$:
 
 
 ```math

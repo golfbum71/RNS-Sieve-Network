@@ -359,11 +359,11 @@ e^γ/2 times the twin share for the wheels up to that prime (the product of
 square. The heuristic is open and stated only as the hypothesis of three claims.
 Proved without it: the corrected share times log q tends to half the twin-prime
 constant (`corrected_share_limit`, from `TwinShare` and `ShareAsymptotics`), and
-neighbouring primes have ratio tending to 1 (`next_prime_ratio`, from the prime
+neighboring primes have ratio tending to 1 (`next_prime_ratio`, from the prime
 number theorem). Proved from it: the twin count is Hardy and Littlewood's
 prediction at the prime squares (`twin_count_at_squares_of_birdsey_schay_heuristic`) and then at every
 bound (`hardy_littlewood_twin_of_birdsey_schay_heuristic`), by squeezing each bound
-between neighbouring prime squares. So the single Mertens correction lands
+between neighboring prime squares. So the single Mertens correction lands
 exactly on Hardy and Littlewood's constant. Joined to `HardyLittlewood`, the
 heuristic gives infinitely many twin primes
 (`infinite_twin_primes_of_birdsey_schay_heuristic`). Numerically, below 9973²: 438,192
@@ -1014,7 +1014,7 @@ Check here before searching again. Links pinned to a commit were current on
   over real fractions and neither the squarefree nor the above-1 hypothesis.
   The original plan was three sessions: (1) the largest gap as a maximum
   over survivor positions, proved equal to their supremum over real
-  fractions; (2) their inequalities (7) and (8) by the neighbouring-survivor
+  fractions; (2) their inequalities (7) and (8) by the neighboring-survivor
   argument; (3) the case split that gives Thm 1(i). Their identity (I) is
   `BuchstabIdentity.legendre_phi_recurrence` written as a gap.
 

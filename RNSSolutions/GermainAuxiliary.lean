@@ -28,7 +28,7 @@ the Sophie Germain wheel; the two Fermat cases rest on
 
 The proof of the general theorem is Sophie Germain's, with its two uses of
 the wheel of size `2p + 1` replaced by the two auxiliary conditions:
-"no neighbouring powers" makes the wheel block one of three `p`-th powers
+"no neighboring powers" makes the wheel block one of three `p`-th powers
 that sum to 0, and "`p` is not a power position" is contradicted at the end,
 where `p` is shown to sit at the `p`-th power of `α / c^(p-1)`.
 -/
@@ -121,10 +121,10 @@ private theorem wheel_not_unit {q : Nat} (hq : q.Prime) : ¬ IsUnit (q : Int) :=
   have := hq.two_le
   rcases Int.isUnit_iff.mp hu with h1 | h1 <;> omega
 
-/-- With no neighbouring powers on the wheel of size `q`, the wheel blocks one
+/-- With no neighboring powers on the wheel of size `q`, the wheel blocks one
 of three numbers whose `p`-th powers sum to a blocked position. -/
 private theorem blocked {p q : Nat} (hodd : Odd p) (hq : q.Prime)
-    (hnn : no_neighbouring_powers p q) {x y z : Int} (hs : (q : Int) ∣ x ^ p + y ^ p + z ^ p) :
+    (hnn : no_neighboring_powers p q) {x y z : Int} (hs : (q : Int) ∣ x ^ p + y ^ p + z ^ p) :
     (q : Int) ∣ x ∨ (q : Int) ∣ y ∨ (q : Int) ∣ z := by
   -- Positions on q form a field.
   have : Fact q.Prime := ⟨hq⟩
@@ -182,7 +182,7 @@ private theorem coprime_next {p : Nat} (hp : p.Prime) {x y z : Int}
 /-- The heart of the general proof, for pairwise coprime `x, y, z`, none
 divisible by `p`, with the wheel of size `q` blocking `x`. -/
 private theorem core {p q : Nat} (hp : p.Prime) (hodd : Odd p) (hq : q.Prime)
-    (hnn : no_neighbouring_powers p q) (hnpos : p_not_power_position p q) {x y z : Int}
+    (hnn : no_neighboring_powers p q) (hnpos : p_not_power_position p q) {x y z : Int}
     (h : x ^ p + y ^ p + z ^ p = 0) (hxy : IsCoprime x y) (hyz : IsCoprime y z)
     (hzx : IsCoprime z x) (hnp : ¬ (p : Int) ∣ x * y * z) (hqx : (q : Int) ∣ x) : False := by
   have : Fact q.Prime := ⟨hq⟩
@@ -383,7 +383,7 @@ theorem sophie_germain_wheel_auxiliary_step
     omega
   -- It is prime, and two conditions remain.
   refine ⟨hp, hq, ?_, ?_⟩
-  -- No neighbouring nonzero p-th powers: each is ±1, and two of them differ by 0 or ±2, never 1
+  -- No neighboring nonzero p-th powers: each is ±1, and two of them differ by 0 or ±2, never 1
   -- (since 3 ≠ 0 rules out −2 = 1).
   · intro a b ha hb hab
     have unit_pos : ∀ t : ZMod (2 * p + 1), t ≠ 0 → t ^ p = 1 ∨ t ^ p = -1 := by
@@ -411,7 +411,7 @@ theorem sophie_germain_wheel_auxiliary_step
 **The wheel of size 29 is auxiliary for 7**, by checking the wheel. -/
 theorem auxiliary_seven_holds : auxiliary_seven :=
   -- 7 and 29 are prime; the two wheel conditions are checked by the kernel over all 29 positions.
-  ⟨by norm_num, by norm_num, by unfold no_neighbouring_powers; decide +kernel,
+  ⟨by norm_num, by norm_num, by unfold no_neighboring_powers; decide +kernel,
     by unfold p_not_power_position; decide +kernel⟩
 
 /-- The claim `auxiliary_thirteen`.
@@ -419,7 +419,7 @@ theorem auxiliary_seven_holds : auxiliary_seven :=
 **The wheel of size 53 is auxiliary for 13**, by checking the wheel. -/
 theorem auxiliary_thirteen_holds : auxiliary_thirteen :=
   -- 13 and 53 are prime; the two wheel conditions are checked by the kernel over all 53 positions.
-  ⟨by norm_num, by norm_num, by unfold no_neighbouring_powers; decide +kernel,
+  ⟨by norm_num, by norm_num, by unfold no_neighboring_powers; decide +kernel,
     by unfold p_not_power_position; decide +kernel⟩
 
 /-- **Fermat's first case for 7**, from Fermat's first case for an auxiliary prime and the wheel

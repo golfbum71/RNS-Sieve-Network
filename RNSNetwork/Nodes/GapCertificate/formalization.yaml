@@ -77,8 +77,8 @@ conclusions:
 - id: de_polignac_gap_guess_false
   declaration: RNS.GapCertificate.de_polignac_gap_guess_false
   summary: de Polignac's 1849 guess (every even gap up to twice the second-largest wheel occurs) is
-    false; it fails for the neighbouring wheels 11 and 13.
-  plain: "De Polignac's 1849 guess, that every even gap up to twice the second-largest wheel appears, is false: it fails for the neighbouring wheels 11 and 13."
+    false; it fails for the neighboring wheels 11 and 13.
+  plain: "De Polignac's 1849 guess, that every even gap up to twice the second-largest wheel appears, is false: it fails for the neighboring wheels 11 and 13."
   math: |
     $$\text{de Polignac's gap guess is false}$$
   imports: []

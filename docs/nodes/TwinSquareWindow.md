@@ -8,7 +8,7 @@
 
 ## Notation
 
-$`p < q`$ are neighbouring numbers in this sense: $`q`$ is the first prime after $`p`$.
+$`p < q`$ are neighboring numbers in this sense: $`q`$ is the first prime after $`p`$.
 
 "Open to $`p`$" means divisible by no prime $`\le p`$.
 

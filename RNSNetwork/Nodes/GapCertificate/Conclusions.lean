@@ -17,9 +17,9 @@ from 2 to 22 except 20 (22 is the largest gap; that is checked numerically,
 not proved here). This settles two historical guesses at
 this cycle:
 
-* **de Polignac (1849)** guessed that, for two neighbouring wheels, every even
+* **de Polignac (1849)** guessed that, for two neighboring wheels, every even
   number up to twice the smaller one is a survivor gap of the cycle of wheels
-  up to the larger. For the neighbouring wheels 11 and 13 that predicts every
+  up to the larger. For the neighboring wheels 11 and 13 that predicts every
   even gap up to 22, and 20 is missing, so the guess is false
   (`de_polignac_gap_guess_false`).
 * **Erdős** (Oberwolfach, c. 1986; Erdős Problem 854) first expected every
@@ -65,7 +65,7 @@ by an explicit starting survivor.
 def survivor_gaps_30030_present : Prop :=
   ∀ g ∈ ({2, 4, 6, 8, 10, 12, 14, 16, 18, 22} : Finset Nat), survivor_gap 14 g
 
-/-- de Polignac's guess (1849), as recorded by Ziller (2020): for neighbouring
+/-- de Polignac's guess (1849), as recorded by Ziller (2020): for neighboring
 wheels, the smaller `r` and the larger `q`, every positive even number up to
 twice `r` is a survivor gap of the wheels up to `q` (bound `q + 1`). Stated
 here only to be refuted. -/
@@ -74,9 +74,9 @@ def de_polignac_gap_guess : Prop :=
     survivor_gap (q + 1) g
 
 /-- In plain words: De Polignac's 1849 guess, that every even gap up to twice the second-largest
-wheel appears, is false: it fails for the neighbouring wheels 11 and 13.
+wheel appears, is false: it fails for the neighboring wheels 11 and 13.
 
-**de Polignac's guess is false**: it fails for the neighbouring wheels 11
+**de Polignac's guess is false**: it fails for the neighboring wheels 11
 and 13. -/
 def de_polignac_gap_guess_false : Prop :=
   ¬ de_polignac_gap_guess

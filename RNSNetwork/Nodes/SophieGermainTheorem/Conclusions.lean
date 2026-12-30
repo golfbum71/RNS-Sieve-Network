@@ -16,7 +16,7 @@ odd `p` this is the "first case" of Fermat's Last Theorem for the exponent
 Where the RNS enters: everything rests on the wheel of size `2p + 1`, on
 which `p`-th powers sit at only three positions (node `SophieGermainPowers`).
 That makes the wheel auxiliary for `p` (node `GermainAuxiliary`): no two
-nonzero `p`-th powers are neighbours, and `p` itself is not a `p`-th power.
+nonzero `p`-th powers are neighbors, and `p` itself is not a `p`-th power.
 Germain's general theorem for an auxiliary wheel then gives the result for
 odd `p`; `p = 2` is a sum of three squares. This is the classical theorem in
 its traditional form, kept as its own node.

@@ -11,7 +11,7 @@ import RNSNetwork.Vocabulary
 Sophie Germain's own general form of her theorem. Fix an odd prime exponent
 `p` and look for a prime wheel size `q` with two properties:
 
-* **no neighbouring powers**: on the wheel of size `q`, no two positions
+* **no neighboring powers**: on the wheel of size `q`, no two positions
   reached by `p`-th powers of unblocked numbers sit next to each other
   (no `a^p = 1 + b^p` with `a, b` not at 0);
 * **`p` is not a power position**: the position of `p` itself on that wheel
@@ -39,9 +39,9 @@ Proof: `RNSSolutions/GermainAuxiliary.lean`. Metadata: `formalization.yaml`.
 
 namespace RNS.GermainAuxiliary
 
-/-- **No neighbouring powers** on the wheel of size `q`: no two `p`-th powers of
+/-- **No neighboring powers** on the wheel of size `q`: no two `p`-th powers of
 unblocked positions sit next to each other. -/
-def no_neighbouring_powers (p q : Nat) : Prop :=
+def no_neighboring_powers (p q : Nat) : Prop :=
   ∀ a b : ZMod q, a ≠ 0 → b ≠ 0 → a ^ p ≠ 1 + b ^ p
 
 /-- **`p` is not a power position** on the wheel of size `q`: no `p`-th power
@@ -51,7 +51,7 @@ def p_not_power_position (p q : Nat) : Prop :=
 
 /-- An **auxiliary prime** `q` for the exponent `p`. -/
 def auxiliary_prime (p q : Nat) : Prop :=
-  p.Prime ∧ q.Prime ∧ no_neighbouring_powers p q ∧ p_not_power_position p q
+  p.Prime ∧ q.Prime ∧ no_neighboring_powers p q ∧ p_not_power_position p q
 
 /-- In plain words: For an odd prime p, if the sum of the p-th powers of three integers sits where
 an auxiliary wheel blocks, the wheel blocks one of the three numbers themselves.
@@ -65,7 +65,7 @@ def auxiliary_blocks : Prop :=
     (q : Int) ∣ x ^ p + y ^ p + z ^ p → (q : Int) ∣ x ∨ (q : Int) ∣ y ∨ (q : Int) ∣ z
 
 /-- In plain words: For a prime p that has an auxiliary prime (a wheel on which no two nonzero p-th
-powers are neighbours and p itself is not a p-th power), any integer solution (positive, negative or
+powers are neighbors and p itself is not a p-th power), any integer solution (positive, negative or
 zero) of x^p + y^p + z^p = 0 has p dividing one of x, y, z.
 
 **Germain's general theorem.** For a prime `p` with an auxiliary prime `q`,
