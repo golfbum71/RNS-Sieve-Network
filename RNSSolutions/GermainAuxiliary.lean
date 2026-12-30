@@ -296,7 +296,7 @@ private theorem primitive_solution {p : Nat} (hp : p.Prime) {x y z : Int}
 
 /-- The claim `auxiliary_blocks`. -/
 theorem auxiliary_blocks_holds : auxiliary_blocks := by
-  intro p q hp2 ⟨hp, hq, hnn, -⟩ x y z hs
+  intro p q hp2 ⟨hp, hq, hnn, _⟩ x y z hs
   exact blocked (hp.eq_two_or_odd'.resolve_left hp2) hq hnn hs
 
 /-- **Key.**
