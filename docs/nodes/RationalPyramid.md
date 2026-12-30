@@ -60,30 +60,31 @@ def pairs_fill : Prop :=
 <a id="room_has_one_start"></a>
 ### `room_has_one_start`
 
-Measure from 0 to any start except 0 itself, positive or negative; the same two numbers never share a room under two different starts, so a pair tells you the start it came from.
+Keep one end fixed anywhere on the number line and measure to any start other than that end; the same two numbers never share a room under two different starts, so a pair tells you the start it came from.
 
-If a room on the stretch from 0 to one nonzero start holds the same two numbers as a room on the stretch from 0 to another, the two starts are equal.
+If a room on the stretch from a kept end to one start holds the same two numbers as a room on the stretch from the same kept end to another, the two starts are equal.
 
 **In mathematical notation:**
 
-For all real $`s, t \ne 0`$, $`x \in S(0, s)`$ and $`y \in S(0, t)`$:
+For all real $`a`$, $`s, t \ne a`$, $`x \in S(a, s)`$ and $`y \in S(a, t)`$:
 
 
 ```math
-\{x, P_{0,s}(x)\} = \{y, P_{0,t}(y)\} \implies s = t
+\{x, P_{a,s}(x)\} = \{y, P_{a,t}(y)\} \implies s = t
 ```
 
 ```lean
-/-- In plain words: Measure from 0 to any start except 0 itself, positive or negative; the same two
-numbers never share a room under two different starts, so a pair tells you the start it came from.
+/-- In plain words: Keep one end fixed anywhere on the number line and measure to any start other
+than that end; the same two numbers never share a room under two different starts, so a pair tells
+you the start it came from.
 
-**Every room has one start.** If a room on the stretch from 0 to one start
-holds the same two numbers as a room on the stretch from 0 to another, the
-starts are equal. -/
+**Every room has one start.** If a room on the stretch from a kept end to one
+start holds the same two numbers as a room on the stretch from the same kept
+end to another, the starts are equal. -/
 def room_has_one_start : Prop :=
-  ∀ start₁ start₂ : ℝ, start₁ ≠ 0 → start₂ ≠ 0 →
-    ∀ x ∈ stretch 0 start₁, ∀ y ∈ stretch 0 start₂,
-      ({x, partner 0 start₁ x} : Set ℝ) = {y, partner 0 start₂ y} → start₁ = start₂
+  ∀ kept start₁ start₂ : ℝ, start₁ ≠ kept → start₂ ≠ kept →
+    ∀ x ∈ stretch kept start₁, ∀ y ∈ stretch kept start₂,
+      ({x, partner kept start₁ x} : Set ℝ) = {y, partner kept start₂ y} → start₁ = start₂
 ```
 
 **Terms used:**
@@ -142,7 +143,7 @@ Every positive top and bottom is a multiple of a top and bottom with no shared f
 
 **In mathematical notation:**
 
-For all whole numbers $`a, b \ge 1`$ there is exactly one triple $`(c, d, k)`$ with
+For all whole numbers $`a \ge 1`$ and $`b \ge 0`$ there is exactly one triple $`(c, d, k)`$ with
 
 
 ```math
@@ -153,10 +154,10 @@ k \ge 1, \quad \gcd(c, d) = 1, \quad a = kc, \quad b = kd
 /-- In plain words: Every spot in the pyramid of fractions comes from exactly one fraction in lowest
 terms and exactly one multiple of it.
 
-**One start, one multiple.** A top and a bottom, both positive, are a common
+**One start, one multiple.** A positive top and any bottom are a common
 multiple times a top and bottom with no shared factor, in exactly one way. -/
 def start_and_multiple : Prop :=
-  ∀ top bottom : Nat, 0 < top → 0 < bottom →
+  ∀ top bottom : Nat, 0 < top →
     ∃! t : Nat × Nat × Nat, 0 < t.2.2 ∧ Nat.Coprime t.1 t.2.1 ∧
       top = t.2.2 * t.1 ∧ bottom = t.2.2 * t.2.1
 ```
@@ -165,16 +166,16 @@ def start_and_multiple : Prop :=
 
 **Proof:** `RNS.RationalPyramid.start_and_multiple_holds` in [`RNSSolutions/RationalPyramid.lean`](../../RNSSolutions/RationalPyramid.lean)
 
-<a id="endless_skips"></a>
-### `endless_skips`
+<a id="endless_skips_one_value"></a>
+### `endless_skips_one_value`
 
 The repeats of any fraction in the pyramid never end, yet the set of their values has just one member.
 
-The line of spots of any fraction is infinite, and the set of its values has the fraction as its only member.
+The skips of any fraction with a positive top are infinite, and the set of their values has the fraction as its only member.
 
 **In mathematical notation:**
 
-For all whole numbers $`c, d \ge 1`$, with $`L = \{(kc, kd) : k \ge 1\}`$:
+For all whole numbers $`c \ge 1`$ and $`d \ge 0`$, with the skips $`L = \{(kc, kd) : k \ge 1\}`$:
 
 
 ```math
@@ -185,22 +186,22 @@ L \text{ is infinite}, \qquad \{\, a/b : (a, b) \in L \,\} = \{\, c/d \,\}
 /-- In plain words: The repeats of any fraction in the pyramid never end, yet the set of their
 values has just one member.
 
-**Endless skips, one value.** The line of spots of any fraction is infinite,
-and the set of values on that line is the single value of the fraction. -/
-def endless_skips : Prop :=
-  ∀ top bottom : Nat, 0 < top → 0 < bottom →
-    (line_of_spots top bottom).Infinite ∧
-    {q : ℚ | ∃ s ∈ line_of_spots top bottom, q = (s.1 : ℚ) / (s.2 : ℚ)} =
+**Endless skips, one value.** The skips of a fraction with a positive top are
+infinite, and the set of their values is the single value of the fraction. -/
+def endless_skips_one_value : Prop :=
+  ∀ top bottom : Nat, 0 < top →
+    (skips top bottom).Infinite ∧
+    {q : ℚ | ∃ s ∈ skips top bottom, q = (s.1 : ℚ) / (s.2 : ℚ)} =
       {(top : ℚ) / (bottom : ℚ)}
 ```
 
 **Terms used:**
 
-- `line_of_spots` (this node) — The spots of the pyramid holding a multiple of one fraction, such as 1/2, 2/4, 3/6, ...
+- `skips` (this node) — The skips of a fraction: the spots of the pyramid holding it or one of its repeats, such as 1/2, 2/4, 3/6, ...
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
-**Proof:** `RNS.RationalPyramid.endless_skips_holds` in [`RNSSolutions/RationalPyramid.lean`](../../RNSSolutions/RationalPyramid.lean)
+**Proof:** `RNS.RationalPyramid.endless_skips_one_value_holds` in [`RNSSolutions/RationalPyramid.lean`](../../RNSSolutions/RationalPyramid.lean)
 
 <a id="pyramid_listed"></a>
 ### `pyramid_listed`
@@ -263,8 +264,8 @@ def trail_closes_in : Prop :=
 
 **Proof:** `RNS.RationalPyramid.trail_closes_in_holds` in [`RNSSolutions/RationalPyramid.lean`](../../RNSSolutions/RationalPyramid.lean)
 
-<a id="trail_is_unique"></a>
-### `trail_is_unique`
+<a id="turns_determine_number"></a>
+### `turns_determine_number`
 
 Two positive irrational numbers whose trails make the same left and right turns forever are the same number.
 
@@ -284,7 +285,7 @@ For all irrational $`x, y > 0`$:
 forever are the same number.
 
 **The turns belong to one number.** -/
-def trail_is_unique : Prop :=
+def turns_determine_number : Prop :=
   ∀ x y : ℝ, 0 < x → Irrational x → 0 < y → Irrational y →
     (∀ n : Nat, turns_left x n ↔ turns_left y n) → x = y
 ```
@@ -295,11 +296,11 @@ def trail_is_unique : Prop :=
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
-**Proof:** `RNS.RationalPyramid.trail_is_unique_holds` in [`RNSSolutions/RationalPyramid.lean`](../../RNSSolutions/RationalPyramid.lean)
+**Proof:** `RNS.RationalPyramid.turns_determine_number_holds` in [`RNSSolutions/RationalPyramid.lean`](../../RNSSolutions/RationalPyramid.lean)
 
 ## Explanation
 
-Sizes of infinity by filling rooms with none left over. The reals from any point of the number line to any other, keeping the first end and leaving out the second, pair off two to a room as mirror images across the middle; the kept end and the lonely middle share the last room. Measured from 0 in either direction, no room belongs to two starts; between any two points a mirror pair still tells where the middle is. In the pyramid of all fractions every spot is one start (the fraction in lowest terms) and one multiple; the repeats of each start never end though their set of values has one member. The pyramid fits on one path and the reals do not, yet each positive irrational has its own endless trail of fractions in the Stern-Brocot tree. The mathematics is classical (Cantor; Stern; Brocot; lowest terms; mirror images across a midpoint). The arrangement, reading the pairs and the pyramid by their starts, closing the pairing by giving the kept end and the middle one room, and pairing at any point of the number line are Geoffrey Fischer's; the tree and the Lean were supplied by Claude in a discussion with him on 2026-12-26. It stands alone: it uses no wheels and no other node, and nothing here is a statement about primes.
+Rooms with none left over, then sizes of infinity. The reals from any point of the number line to any other, keeping the first end and leaving out the second, split into pairs, two to a room, as mirror images across the middle; the kept end and the lonely middle share one room. Measured from any fixed kept end, no room belongs to two starts; between any two points a mirror pair still tells where the middle is. In the pyramid of all fractions every spot is one start (the fraction in lowest terms) and one multiple; the repeats of each start never end though their set of values has one member. The pyramid fits on one path and the reals do not, yet each positive irrational has its own endless trail of fractions in the Stern-Brocot tree. The mathematics is classical (Cantor; Stern; Brocot; lowest terms; mirror images across a midpoint). The arrangement, reading the pairs and the pyramid by their starts, closing the pairing by giving the kept end and the middle one room, and pairing at any point of the number line are Geoffrey Fischer's; the tree and the Lean were supplied by Claude in a discussion with him on 2026-12-26. It stands alone: it uses no wheels and no other node, and nothing here is a statement about primes.
 
 **Key step:** straddles_walk and trail_close: the walk's two neighbors always enclose the number and their cross products differ by exactly 1, which, once the right neighbor is no longer 1/0, puts the number within one part in the bottom of the fraction being stood on.
 
@@ -309,7 +310,7 @@ Published work this node rests on or relates to; each entry says how.
 
 - [Cantor's diagonal argument (Wikipedia)](https://en.wikipedia.org/wiki/Cantor%27s_diagonal_argument) — the reals cannot be listed (Cantor), the second half of pyramid_listed; proved here from Mathlib's count of the reals in an interval
 - [Rational number (Wikipedia)](https://en.wikipedia.org/wiki/Rational_number) — the fractions can be listed (the first half of pyramid_listed) and have a unique lowest-terms form (start_and_multiple)
-- [Stern-Brocot tree (Wikipedia)](https://en.wikipedia.org/wiki/Stern%E2%80%93Brocot_tree) — the tree and its walk, the cross-product rule and the closing in on a real number, proved here as trail_closes_in and trail_is_unique
+- [Stern-Brocot tree (Wikipedia)](https://en.wikipedia.org/wiki/Stern%E2%80%93Brocot_tree) — the tree and its walk, the cross-product rule and the closing in on a real number, proved here as trail_closes_in and turns_determine_number
 - [Hilbert's paradox of the Grand Hotel (Wikipedia)](https://en.wikipedia.org/wiki/Hilbert%27s_paradox_of_the_Grand_Hotel) — the picture of rooms and guests
 
 ## History
@@ -320,6 +321,7 @@ How this node was found and built, including changes of approach that the final 
 - 2026-12-26: Built clean on the first compile (standard axioms). An independent review then narrowed the wording to positive irrationals and to steps after the right neighbor leaves 1/0; no Lean statement changed.
 - 2026-12-26: Removed the claim two_per_room (listing the 6n - 1 and 6n + 1 numbers one per room): no other claim used it, and it suggested a link to primes that is not there.
 - 2026-12-26: Geoffrey Fischer pointed out that the start need not be positive and the pairing works at any point of the number line. pairs_fill now covers any two different ends, room_has_one_start any start except 0, and pair_has_one_middle is new.
+- 2026-12-30: Tau Ceti tool review, round 1: room_has_one_start now holds for any fixed kept end (not only 0), following Geoffrey Fischer's own point that the pairing works anywhere on the number line; start_and_multiple and endless_skips drop an unused positive-bottom condition; renamed to meet the naming standard, intent unchanged: endless_skips -> endless_skips_one_value (with line_of_spots -> skips), trail_is_unique -> turns_determine_number; sizes-of-infinity wording limited to pyramid_listed.
 
 ## Files
 

@@ -27,6 +27,11 @@ namespace RNS.RationalPyramid
 
 /-! ## Pairs -/
 
+/-- **Routine.** Membership in a stretch: between the ends and not the left-out end. -/
+private theorem mem_stretch {a b x : ℝ} : x ∈ stretch a b ↔ x ∈ Set.uIcc a b ∧ x ≠ b := by
+  unfold stretch
+  rw [Set.mem_diff, Set.mem_singleton_iff]
+
 /-- **Routine.** The partner of the kept end is the middle. -/
 private theorem partner_kept (a b : ℝ) : partner a b a = (a + b) / 2 := by
   unfold partner
@@ -49,27 +54,25 @@ private theorem partner_mirror {a b x : ℝ} (h0 : x ≠ a) (h1 : x ≠ (a + b) 
 
 /-- **Routine.** The middle is on the stretch. -/
 private theorem middle_mem {a b : ℝ} (h : a ≠ b) : (a + b) / 2 ∈ stretch a b := by
-  refine ⟨Set.mem_uIcc.mpr ?_, fun hm => h ?_⟩
+  refine mem_stretch.mpr ⟨Set.mem_uIcc.mpr ?_, fun hm => h ?_⟩
   -- It lies between the ends, whichever end is the larger,
   · rcases le_total a b with hab | hab
     · exact Or.inl ⟨by linarith, by linarith⟩
     · exact Or.inr ⟨by linarith, by linarith⟩
   -- and it is not the left-out end.
-  · have hm' : (a + b) / 2 = b := hm
-    linarith
+  · linarith
 
 /-- **Step.** The mirror image of a number on the stretch, other than the kept
 end, is on the stretch. -/
 private theorem mirror_mem {a b x : ℝ} (hx : x ∈ stretch a b) (h0 : x ≠ a) :
     a + b - x ∈ stretch a b := by
-  refine ⟨Set.mem_uIcc.mpr ?_, fun hm => h0 ?_⟩
+  refine mem_stretch.mpr ⟨Set.mem_uIcc.mpr ?_, fun hm => h0 ?_⟩
   -- Mirroring swaps the distances to the two ends,
-  · rcases Set.mem_uIcc.mp hx.1 with ⟨h1, h2⟩ | ⟨h1, h2⟩
+  · rcases Set.mem_uIcc.mp (mem_stretch.mp hx).1 with ⟨h1, h2⟩ | ⟨h1, h2⟩
     · exact Or.inl ⟨by linarith, by linarith⟩
     · exact Or.inr ⟨by linarith, by linarith⟩
   -- and only the kept end mirrors to the left-out end.
-  · have hm' : a + b - x = b := hm
-    linarith
+  · linarith
 
 /-- The claim `pairs_fill`. -/
 theorem pairs_fill_holds : pairs_fill := by
@@ -80,45 +83,45 @@ theorem pairs_fill_holds : pairs_fill := by
     exact ⟨middle_mem hab, middle_ne_kept hab, rfl, fun h => absurd rfl h⟩
   by_cases h1 : x = (a + b) / 2
   · rw [h1, partner_middle hab, partner_kept]
-    exact ⟨⟨Set.left_mem_uIcc, hab⟩, (middle_ne_kept hab).symm, rfl, fun _ h => absurd rfl h⟩
+    exact ⟨mem_stretch.mpr ⟨Set.left_mem_uIcc, hab⟩, (middle_ne_kept hab).symm, rfl, fun _ h => absurd rfl h⟩
   -- Otherwise the mirror image is again neither the kept end nor the middle.
-  have hxb : x ≠ b := hx.2
+  have hxb : x ≠ b := (mem_stretch.mp hx).2
   have h0' : a + b - x ≠ a := fun h => hxb (by linarith)
   have h1' : a + b - x ≠ (a + b) / 2 := fun h => h1 (by linarith)
   rw [partner_mirror h0 h1, partner_mirror h0' h1']
   exact ⟨mirror_mem hx h0, fun h => h1 (by linarith), by ring, fun _ _ => by ring⟩
 
 open Classical in
-/-- The start read back from the two numbers in a room: twice the other one if
-one of them is 0, and otherwise their sum. -/
-private noncomputable def start_of (a b : ℝ) : ℝ :=
-  if a = 0 then 2 * b else if b = 0 then 2 * a else a + b
+/-- The start read back from the two numbers in a room, for a kept end `a`: twice the other one,
+less `a`, if one of them is `a`, and otherwise their sum less `a`. -/
+private noncomputable def start_of (a u v : ℝ) : ℝ :=
+  if u = a then 2 * v - a else if v = a then 2 * u - a else u + v - a
 
 /-- **Routine.** The order of the two numbers does not matter. -/
-private theorem start_of_comm (a b : ℝ) : start_of a b = start_of b a := by
+private theorem start_of_comm (a u v : ℝ) : start_of a u v = start_of a v u := by
   unfold start_of
-  by_cases ha : a = 0 <;> by_cases hb : b = 0 <;> simp [ha, hb, add_comm]
+  by_cases hu : u = a <;> by_cases hv : v = a <;> simp [hu, hv, add_comm]
 
 /-- **Key.** The two numbers in a room give back its start. -/
-private theorem start_of_partner {start x : ℝ} (hs : start ≠ 0) (hx : x ∈ stretch 0 start) :
-    start_of x (partner 0 start x) = start := by
-  have hxs : x ≠ start := hx.2
+private theorem start_of_partner {a start x : ℝ} (hs : start ≠ a) (hx : x ∈ stretch a start) :
+    start_of a x (partner a start x) = start := by
+  have hxs : x ≠ start := (mem_stretch.mp hx).2
   unfold start_of
-  -- The room of 0 and the half gives twice the half.
-  by_cases h0 : x = 0
+  -- The room of the kept end and the middle gives twice the middle, less the kept end.
+  by_cases h0 : x = a
   · rw [if_pos h0, h0, partner_kept]
     ring
-  by_cases h1 : x = (0 + start) / 2
+  by_cases h1 : x = (a + start) / 2
   · rw [if_neg h0, h1, partner_middle hs.symm, if_pos rfl]
     ring
-  -- Any other room gives the sum, which is the start.
-  have h2 : 0 + start - x ≠ 0 := fun h => hxs (by linarith)
+  -- Any other room gives the sum less the kept end, which is the start.
+  have h2 : a + start - x ≠ a := fun h => hxs (by linarith)
   rw [if_neg h0, partner_mirror h0 h1, if_neg h2]
   ring
 
 /-- The claim `room_has_one_start`. -/
 theorem room_has_one_start_holds : room_has_one_start := by
-  intro r s hr hs x hx y hy hroom
+  intro a r s hr hs x hx y hy hroom
   -- Read each start back from its room; the rooms are equal, in one order or the other.
   have h1 := start_of_partner hr hx
   have h2 := start_of_partner hs hy
@@ -139,7 +142,7 @@ theorem pair_has_one_middle_holds : pair_has_one_middle := by
 
 /-- The claim `start_and_multiple`. -/
 theorem start_and_multiple_holds : start_and_multiple := by
-  intro a b ha hb
+  intro a b ha
   have hg : 0 < Nat.gcd a b := Nat.gcd_pos_of_pos_left b ha
   -- The multiple is the largest shared factor, and the start is what is left.
   refine ⟨(a / Nat.gcd a b, b / Nat.gcd a b, Nat.gcd a b),
@@ -154,9 +157,9 @@ theorem start_and_multiple_holds : start_and_multiple := by
   have hd : b / k = d := by rw [h2, Nat.mul_div_cancel_left d hk]
   rw [hgk, hc, hd]
 
-/-- The claim `endless_skips`. -/
-theorem endless_skips_holds : endless_skips := by
-  intro a b ha hb
+/-- The claim `endless_skips_one_value`. -/
+theorem endless_skips_one_value_holds : endless_skips_one_value := by
+  intro a b ha
   constructor
   -- Different multiples sit on different spots, so the line never ends.
   · apply Set.infinite_of_injective_forall_mem (f := fun k : Nat => ((k + 1) * a, (k + 1) * b))
@@ -171,12 +174,12 @@ theorem endless_skips_holds : endless_skips := by
     constructor
     · rintro ⟨s, ⟨k, hk, rfl⟩, rfl⟩
       have hk' : (k : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr hk.ne'
-      change ((k * a : Nat) : ℚ) / ((k * b : Nat) : ℚ) = (a : ℚ) / (b : ℚ)
+      rw [Set.mem_singleton_iff]
+      dsimp only
       rw [Nat.cast_mul, Nat.cast_mul, mul_div_mul_left _ _ hk']
     · intro hq
-      refine ⟨(1 * a, 1 * b), ⟨1, Nat.one_pos, rfl⟩, ?_⟩
-      rw [Nat.one_mul, Nat.one_mul]
-      exact hq
+      rw [Set.mem_singleton_iff] at hq
+      exact ⟨(a, b), ⟨1, Nat.one_pos, by rw [Nat.one_mul, Nat.one_mul]⟩, hq⟩
 
 /-- The claim `pyramid_listed`. -/
 theorem pyramid_listed_holds : pyramid_listed := by
@@ -203,6 +206,24 @@ private structure Straddles (x : ℝ) (s : Neighbors) : Prop where
   below : (s.left_top : ℝ) < x * (s.left_bottom : ℝ)
   above : x * (s.right_bottom : ℝ) < (s.right_top : ℝ)
   unit : s.right_top * s.left_bottom = s.left_top * s.right_bottom + 1
+
+/-- **Routine.** One step of the walk is a turn, left or right as the number says. -/
+private theorem walk_succ (x : ℝ) (n : Nat) :
+    walk x (n + 1) = (walk x n).take_turn (turns_left x n) := rfl
+
+/-- **Routine.** Going left, the fraction stood on becomes the right neighbor. -/
+private theorem take_turn_of_pos {s : Neighbors} {p : Prop} (h : p) :
+    s.take_turn p = ⟨s.left_top, s.left_bottom, s.left_top + s.right_top,
+      s.left_bottom + s.right_bottom⟩ := by
+  rw [Neighbors.take_turn, if_pos h]
+  rfl
+
+/-- **Routine.** Going right, the fraction stood on becomes the left neighbor. -/
+private theorem take_turn_of_neg {s : Neighbors} {p : Prop} (h : ¬ p) :
+    s.take_turn p = ⟨s.left_top + s.right_top, s.left_bottom + s.right_bottom, s.right_top,
+      s.right_bottom⟩ := by
+  rw [Neighbors.take_turn, if_neg h]
+  rfl
 
 /-- **Routine.** The left neighbor's bottom is never 0. -/
 private theorem left_bottom_pos {x : ℝ} {s : Neighbors} (h : Straddles x s) :
@@ -232,19 +253,21 @@ private theorem straddles_walk {x : ℝ} (h0 : 0 < x) (hx : Irrational x) :
   | n + 1 => by
     have ih := straddles_walk h0 hx n
     have hunit := ih.unit
-    change Straddles x ((walk x n).take_turn (turns_left x n))
-    by_cases h : turns_left x n
+    rw [walk_succ]
+    unfold turns_left Neighbors.standing_top Neighbors.standing_bottom
+    by_cases h : x * (((walk x n).left_bottom + (walk x n).right_bottom : Nat) : ℝ) <
+        (((walk x n).left_top + (walk x n).right_top : Nat) : ℝ)
     -- Going left, the fraction stood on becomes the right neighbor.
-    · rw [Neighbors.take_turn, if_pos h]
+    · rw [take_turn_of_pos h]
       refine ⟨ih.below, h, ?_⟩
-      dsimp only [Neighbors.standing_top, Neighbors.standing_bottom]
+      dsimp only
       rw [Nat.add_mul, Nat.mul_add]
       omega
     -- Going right, it becomes the left neighbor, and it is never the number itself.
     · have hbot : 0 < (walk x n).standing_bottom := Nat.add_pos_left (left_bottom_pos ih) _
-      rw [Neighbors.take_turn, if_neg h]
+      rw [take_turn_of_neg h]
       refine ⟨lt_of_le_of_ne (not_lt.mp h) (never_lands hx hbot), ih.above, ?_⟩
-      dsimp only [Neighbors.standing_top, Neighbors.standing_bottom]
+      dsimp only
       rw [Nat.add_mul, Nat.mul_add]
       omega
 
@@ -258,18 +281,16 @@ private theorem count_up {x : ℝ} (h0 : 0 < x) (hx : Irrational x) :
     have ih := count_up h0 hx n
     have hs := straddles_walk h0 hx n
     have hpos := left_bottom_pos hs
-    change ((walk x n).take_turn (turns_left x n)).right_bottom = 0 →
-      ((walk x n).take_turn (turns_left x n)).left_top = n + 1 ∧
-      ((walk x n).take_turn (turns_left x n)).left_bottom = 1
+    rw [walk_succ]
     by_cases h : turns_left x n
     -- A left turn gives the right neighbor a real bottom.
-    · rw [Neighbors.take_turn, if_pos h]
-      dsimp only [Neighbors.standing_top, Neighbors.standing_bottom]
+    · rw [take_turn_of_pos h]
+      dsimp only
       intro hz
       omega
     -- A right turn adds 1 to the left neighbor's top.
-    · rw [Neighbors.take_turn, if_neg h]
-      dsimp only [Neighbors.standing_top, Neighbors.standing_bottom]
+    · rw [take_turn_of_neg h]
+      dsimp only
       intro hz
       obtain ⟨h1, h2⟩ := ih hz
       have hu := hs.unit
@@ -301,15 +322,14 @@ private theorem bottom_grows {x : ℝ} (h0 : 0 < x) (hx : Irrational x) :
     have hle : x ≤ ((⌈x⌉₊ + k : Nat) : ℝ) :=
       le_trans (Nat.le_ceil x) (Nat.cast_le.mpr (Nat.le_add_right _ k))
     have h2 := right_bottom_pos h0 hx hle
-    change k + 1 + 2 ≤
-      ((walk x (⌈x⌉₊ + k)).take_turn (turns_left x (⌈x⌉₊ + k))).standing_bottom
+    rw [← Nat.add_assoc, walk_succ]
     unfold Neighbors.standing_bottom at ih
     -- Either turn adds one of the two neighbors' bottoms, each at least 1.
     by_cases h : turns_left x (⌈x⌉₊ + k)
-    · rw [Neighbors.take_turn, if_pos h]
+    · rw [take_turn_of_pos h]
       dsimp only [Neighbors.standing_bottom]
       omega
-    · rw [Neighbors.take_turn, if_neg h]
+    · rw [take_turn_of_neg h]
       dsimp only [Neighbors.standing_bottom]
       omega
 
@@ -368,8 +388,8 @@ private theorem same_walk {x y : ℝ} (h : ∀ n : Nat, turns_left x n ↔ turns
   | 0 => rfl
   | n + 1 => congrArg₂ Neighbors.take_turn (same_walk h n) (propext (h n))
 
-/-- The claim `trail_is_unique`. -/
-theorem trail_is_unique_holds : trail_is_unique := by
+/-- The claim `turns_determine_number`. -/
+theorem turns_determine_number_holds : turns_determine_number := by
   intro x y hx0 hx hy0 hy hturns
   by_contra hne
   -- If the numbers differed, take half the distance between them.
@@ -394,7 +414,7 @@ end RNS.RationalPyramid
 #print axioms RNS.RationalPyramid.room_has_one_start_holds
 #print axioms RNS.RationalPyramid.pair_has_one_middle_holds
 #print axioms RNS.RationalPyramid.start_and_multiple_holds
-#print axioms RNS.RationalPyramid.endless_skips_holds
+#print axioms RNS.RationalPyramid.endless_skips_one_value_holds
 #print axioms RNS.RationalPyramid.pyramid_listed_holds
 #print axioms RNS.RationalPyramid.trail_closes_in_holds
-#print axioms RNS.RationalPyramid.trail_is_unique_holds
+#print axioms RNS.RationalPyramid.turns_determine_number_holds
