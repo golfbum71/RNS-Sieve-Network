@@ -4,9 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Geoffrey Fischer
 -/
 import RNSSolutions.Wheel6
-import RNSSolutions.CRT
 import RNSSolutions.SquareRootShield
-import RNSSolutions.Admissibility
 import RNSSolutions.SurvivorCount
 import RNSSolutions.SingularSeries
 import RNSSolutions.TwinConstant
