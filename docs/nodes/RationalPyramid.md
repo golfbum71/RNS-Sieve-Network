@@ -391,7 +391,7 @@ The fractions on the whole-line Stern-Brocot trail of any real number converge t
 
 **In mathematical notation:**
 
-For every real $`x`$, with $`W_n(x)`$ the fraction stood on after $`n`$ steps of the walk that starts on $`0/1`$ between $`-1/0`$ and $`1/0`$:
+For every real $`x`$, with $`W_n(x)`$ the fraction stood on after the first turn at $`0/1`$ (between $`-1/0`$ and $`1/0`$) and $`n`$ more steps, so that $`W_0(x)`$ is $`-1/1`$ or $`1/1`$:
 
 
 ```math
@@ -409,7 +409,7 @@ def line_trail_closes_in : Prop :=
 
 **Terms used:**
 
-- `line_trail` (this node) — The fraction the whole-line walk stands on after a number of steps.
+- `line_trail` (this node) — The fraction the whole-line walk stands on after the first turn, at 0/1, and a number of further steps.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
