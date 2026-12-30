@@ -287,3 +287,5 @@ history:
     note: "Geoffrey Fischer's points, added as claims: any two stretches match one to one (stretches_match), the line is whole-numbered copies of one stretch whatever its length (line_in_copies), so one stretch matches the whole line (stretch_matches_line); and the whole-line walk from 0/1 between -1/0 and 1/0, which closes in on every real number, negatives included (line_trail_closes_in, line_turns_determine_number)."
   - date: "2026-12-30"
     note: "Tau Ceti tool review, round 5: pairs_fill and room_has_one_start drop the different-ends conditions, which already follow from a number lying on the stretch."
+  - date: "2026-12-30"
+    note: "Tau Ceti tool review, round 6: the trails from 0 up are now read off the whole-line walk (for a number at least 0 the whole-line walk turns right at 0/1 onto the walk from 0 up and then turns the same), instead of being proved a second time."
