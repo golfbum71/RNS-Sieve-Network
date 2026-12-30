@@ -493,7 +493,8 @@ theorem erdos_rankin_bound_step (hcov : erdos_rankin_cover) (hband : band_smooth
         linarith
     have hz1 : 1 ≤ z := by linarith [pow_nonneg hL1pos.le 20]
     have h2t : 2 * t ≤ Real.log z := by rw [hlogz]; linarith
-    have hb := hband (primes_in w zN) y z t hz1 ht0 h2t hW
+    have htz : t < Real.log z := by linarith
+    have hb := hband (primes_in w zN) y z t hz1 ht0 htz hW
     -- the sums over the middle wheels
     have hS1 : ∑ p ∈ primes_in w zN, 1 / (p : ℝ) ≤ L2 + B := by
       have hz2' : (2 : ℝ) ≤ z := by linarith [pow_nonneg hL1pos.le 20]

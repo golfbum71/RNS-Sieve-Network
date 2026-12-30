@@ -10,7 +10,7 @@ node:
   status: active
   title: few numbers are built only from mid-sized wheels
   description: >-
-    For prime wheels each at most z and at least 2e^t (with t positive, z at least 1 and 2t at most
+    For prime wheels each at most z and at least 2e^t (with t positive, z at least 1 and t below
     log z), the numbers up to Y
     built only from those wheels number at most Y times e to the (-(t / log z) log Y + the sum of 1/p
     + t e^t (1 + (log 4 + 4) / log z) + e^(2t) times the sum of 1/p^2). Rankin's trick at the
@@ -28,9 +28,9 @@ conclusions:
   declaration: RNS.BandSmoothCount.band_smooth_bound
   summary: The numbers up to Y built from wheels between 2e^t and z number at most Y times an explicit
     exponential with the saving -(t / log z) log Y.
-  plain: "For prime wheels each at most z and at least 2e^t (with t > 0, z ≥ 1 and 2t ≤ log z), the numbers up to Y built only from those wheels number at most Y times e to the (−(t/log z) log Y + the sum of 1/p + t e^t (1 + (log 4 + 4)/log z) + e^(2t) times the sum of 1/p²)."
+  plain: "For prime wheels each at most z and at least 2e^t (with t > 0, z ≥ 1 and t < log z), the numbers up to Y built only from those wheels number at most Y times e to the (−(t/log z) log Y + the sum of 1/p + t e^t (1 + (log 4 + 4)/log z) + e^(2t) times the sum of 1/p²)."
   math: |
-    If $1 \le z$, $0 < t$, $2t \le \log z$ and every $p \in W$ is a prime with $2e^t \le p \le z$, then
+    If $1 \le z$, $0 < t$, $t < \log z$ and every $p \in W$ is a prime with $2e^t \le p \le z$, then
 
     $$\#\{n \le Y : p \mid n \Rightarrow p \in W\} \le Y \exp\Bigl(-\frac{t}{\log z}\log Y + \sum_{p \in W}\frac1p + t e^t\Bigl(1 + \frac{\log 4 + 4}{\log z}\Bigr) + e^{2t}\sum_{p \in W}\frac1{p^2}\Bigr)$$
   imports:
@@ -65,3 +65,5 @@ history:
     note: "Built clean on the third GitHub build (standard axioms); fixes were a Mathlib name and a missing import in Assemble."
   - date: "2026-12-30"
     note: "Tau Ceti tool review (smooth-1, round 1): uses SmoothNumbers.factored_upto (renamed from smooth_upto); one closing step made deterministic."
+  - date: "2026-12-30"
+    note: "Tau Ceti tool review (smooth-1, round 3): band_smooth_bound now needs only t < log z (was 2t ≤ log z); the proof used it only to keep 1 − t/log z positive. ErdosRankinBound passes the weaker hypothesis."
