@@ -13,11 +13,10 @@ import Mathlib
 Imports claims only, never other nodes' proofs. Rests on no other node.
 
 Idea. Rankin: each counted number is at most `x`, so `x / n` to the power `α`
-is at least one; sum these. The sum of `n` to the minus `α` over the smooth
-numbers is at most the product over the wheels of the geometric series: add
-the wheels one at a time, and split each smooth number into the power of the
-new wheel it contains and the rest (unique by factorization), whose prime
-factors are the old wheels.
+is at least one; sum these. The sum of `n` to the minus `α` over all numbers
+built from the wheels (Mathlib's `Nat.factoredNumbers W`) is the product over
+the wheels of `(1 - p^(-α))⁻¹` (Mathlib's Euler product); every term is not
+negative, so the finite sum over `factored_upto W x` is at most that product.
 
 Lower bound: a set of distinct wheels has a product whose prime factors are
 exactly that set (Mathlib's `Nat.primeFactors_prod`), so different sets give

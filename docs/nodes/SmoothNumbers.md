@@ -128,7 +128,7 @@ The numbers up to x whose prime factors are all wheels up to y. Rankin's bound: 
 
 **What it adds:** ShareBounds expands the reciprocal of the survivor share over the numbers built from the wheels (the alpha = 1 case); this node bounds how many such numbers lie below x, from above (Rankin) and below, and gives their recurrence.
 
-**Key step:** sum_le_prod: every number built from the wheels splits uniquely into a power of the new wheel times a number built from the old ones, so the sum of n^(−α) is at most the geometric series in p^(−α) times the old sum; that is the product formula.
+**Key step:** sum_le_prod: the sum of n^(−α) over all numbers built from the wheels is the product of 1/(1 − p^(−α)) (Mathlib's Euler product over factoredNumbers); every term is not negative, so the sum over the numbers up to x is at most that product.
 
 ## Published sources
 
