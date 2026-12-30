@@ -21,13 +21,13 @@ $`x, y, z`$ are integers.
 <a id="auxiliary_blocks"></a>
 ### `auxiliary_blocks`
 
-For an odd prime p, if the sum of the p-th powers of three integers sits where an auxiliary wheel blocks, the wheel blocks one of the three numbers themselves.
+For an odd exponent p, if the sum of the p-th powers of three integers sits where a prime wheel with no two nonzero p-th powers as neighbors blocks, the wheel blocks one of the three numbers themselves.
 
-For an odd prime p, an auxiliary wheel that divides x^p + y^p + z^p divides one of x, y, z.
+For odd p, a prime wheel with no neighboring nonzero p-th powers that divides x^p + y^p + z^p divides one of x, y, z.
 
 **In mathematical notation:**
 
-If $`p \ne 2`$ has an auxiliary prime $`q`$:
+If $`p`$ is odd and $`q`$ is a prime on whose wheel no two nonzero $`p`$-th powers are neighbors:
 
 
 ```math
@@ -38,21 +38,23 @@ q \mid x^p + y^p + z^p \ \Longrightarrow \ q \mid x \ \text{ or } \ q \mid y \ \
 (For $`p = 2`$ it fails: $`1 + 1 + 1`$ on the wheel of size 3, which is auxiliary for 2.)
 
 ```lean
-/-- In plain words: For an odd prime p, if the sum of the p-th powers of three integers sits where
-an auxiliary wheel blocks, the wheel blocks one of the three numbers themselves.
+/-- In plain words: For an odd exponent p, if the sum of the p-th powers of three integers sits where
+a prime wheel with no two nonzero p-th powers as neighbors blocks, the wheel blocks one of the three
+numbers themselves.
 
-**An auxiliary wheel blocks one of three.** For an odd prime `p` with an
-auxiliary prime `q`, if `q` divides `x^p + y^p + z^p` then `q` divides one of
-`x`, `y`, `z`. (For `p = 2` this fails: `1 + 1 + 1` on the wheel of size 3,
-which is auxiliary for 2.) -/
+**A wheel without neighboring powers blocks one of three.** For an odd `p` and
+a prime `q` on whose wheel no two nonzero `p`-th powers are neighbors, if `q`
+divides `x^p + y^p + z^p` then `q` divides one of `x`, `y`, `z`. Only the first
+condition of an auxiliary prime is used. (For `p = 2` it fails: `1 + 1 + 1` on
+the wheel of size 3, which is auxiliary for 2.) -/
 def auxiliary_blocks : Prop :=
-  ∀ p q : Nat, p ≠ 2 → auxiliary_prime p q → ∀ x y z : Int,
+  ∀ p q : Nat, Odd p → q.Prime → no_neighboring_powers p q → ∀ x y z : Int,
     (q : Int) ∣ x ^ p + y ^ p + z ^ p → (q : Int) ∣ x ∨ (q : Int) ∣ y ∨ (q : Int) ∣ z
 ```
 
 **Terms used:**
 
-- `auxiliary_prime` (this node) — An auxiliary prime `q` for the exponent `p`.
+- `no_neighboring_powers` (this node) — No neighboring powers on the wheel of size `q`: no two `p`-th powers of unblocked positions sit next to each other.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
@@ -328,6 +330,7 @@ How this node was found and built, including changes of approach that the final 
 - 2026-11-05: Record GermainAuxiliary as built clean (2026-11-05)
 - 2026-12-30: Tau Ceti tool review: the blocking step is a claim of its own (auxiliary_blocks); Germain's general theorem and the Sophie Germain wheel claim drop an unneeded p != 2 (p = 2 is done directly); Fermat's first case from an auxiliary prime is proved once (fermat_first_case_of_auxiliary) and the 7, 13 and Sophie Germain cases come from it; three_powers_blocked moved here from SophieGermainPowers and now comes from the blocking step and the Sophie Germain wheel (Geoffrey Fischer's choice: derive it, keep the claim).
 - 2026-12-30: Renamed no_neighbouring_powers to no_neighboring_powers (American spelling in declaration names); meaning unchanged.
+- 2026-12-30: Tau Ceti tool review: auxiliary_blocks now assumes only what its proof uses (odd p, prime q, no neighboring powers), not the whole auxiliary-prime condition.
 
 ## Used by
 

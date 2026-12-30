@@ -21,8 +21,11 @@ namespace RNS.SophieGermainPowers
 
 /-- **Three positions for p-th powers**, proved. -/
 theorem pth_power_positions_holds : pth_power_positions := by
-  -- Take the primes p and 2p + 1, and any whole number t.
-  intro p hp hq t
+  -- Take p with 2p + 1 prime (so p is not 0, as 1 is not prime), and any whole number t.
+  intro p hq t
+  have hp0 : p ≠ 0 := by
+    rintro rfl
+    exact Nat.not_prime_one hq
   have : Fact (2 * p + 1).Prime := ⟨hq⟩
   -- Turn "the power, then reduce" into "reduce, then the power".
   push_cast
@@ -30,7 +33,7 @@ theorem pth_power_positions_holds : pth_power_positions := by
   by_cases ht : (t : ZMod (2 * p + 1)) = 0
   -- At 0: its p-th power is 0.
   · left
-    rw [ht, zero_pow hp.ne_zero]
+    rw [ht, zero_pow hp0]
   -- Elsewhere: its p-th power is 1 or −1, by Euler, since half of (the wheel minus one) is p.
   · right
     have h := ZMod.pow_div_two_eq_neg_one_or_one (2 * p + 1) ht

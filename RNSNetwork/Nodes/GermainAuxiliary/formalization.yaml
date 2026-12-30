@@ -26,10 +26,10 @@ node:
 conclusions:
 - id: auxiliary_blocks
   declaration: RNS.GermainAuxiliary.auxiliary_blocks
-  summary: For an odd prime p, an auxiliary wheel that divides x^p + y^p + z^p divides one of x, y, z.
-  plain: "For an odd prime p, if the sum of the p-th powers of three integers sits where an auxiliary wheel blocks, the wheel blocks one of the three numbers themselves."
+  summary: For odd p, a prime wheel with no neighboring nonzero p-th powers that divides x^p + y^p + z^p divides one of x, y, z.
+  plain: "For an odd exponent p, if the sum of the p-th powers of three integers sits where a prime wheel with no two nonzero p-th powers as neighbors blocks, the wheel blocks one of the three numbers themselves."
   math: |
-    If $p \ne 2$ has an auxiliary prime $q$:
+    If $p$ is odd and $q$ is a prime on whose wheel no two nonzero $p$-th powers are neighbors:
 
     $$q \mid x^p + y^p + z^p \ \Longrightarrow \ q \mid x \ \text{ or } \ q \mid y \ \text{ or } \ q \mid z$$
 
@@ -218,3 +218,5 @@ history:
     note: "Tau Ceti tool review: the blocking step is a claim of its own (auxiliary_blocks); Germain's general theorem and the Sophie Germain wheel claim drop an unneeded p != 2 (p = 2 is done directly); Fermat's first case from an auxiliary prime is proved once (fermat_first_case_of_auxiliary) and the 7, 13 and Sophie Germain cases come from it; three_powers_blocked moved here from SophieGermainPowers and now comes from the blocking step and the Sophie Germain wheel (Geoffrey Fischer's choice: derive it, keep the claim)."
   - date: "2026-12-30"
     note: "Renamed no_neighbouring_powers to no_neighboring_powers (American spelling in declaration names); meaning unchanged."
+  - date: "2026-12-30"
+    note: "Tau Ceti tool review: auxiliary_blocks now assumes only what its proof uses (odd p, prime q, no neighboring powers), not the whole auxiliary-prime condition."
