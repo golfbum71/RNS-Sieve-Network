@@ -119,8 +119,8 @@ theorem band_smooth_bound_step (hrk : rankin_upper) (hmf : mertens_first_upper) 
   rcases Nat.eq_zero_or_pos Y with hY | hY
   · -- nothing up to 0
     subst hY
-    have h0 : smooth_upto W 0 = ∅ := by
-      unfold smooth_upto
+    have h0 : factored_upto W 0 = ∅ := by
+      unfold factored_upto
       rw [Finset.filter_eq_empty_iff]
       intro n hn
       simp only [Finset.mem_Icc] at hn
@@ -163,10 +163,10 @@ theorem band_smooth_bound_step (hrk : rankin_upper) (hmf : mertens_first_upper) 
         mul_le_mul_of_nonneg_left hmert (mul_nonneg hη0.le (Real.exp_pos t).le)
       have e : η * Real.exp t * (Real.log z + (Real.log 4 + 4))
           = t * Real.exp t * (1 + (Real.log 4 + 4) / Real.log z) := by
-        rw [hηdef]; field_simp
-        try ring
+        rw [hηdef]
+        field_simp
       linarith
-    calc ((smooth_upto W Y).card : ℝ)
+    calc ((factored_upto W Y).card : ℝ)
         ≤ (Y : ℝ) ^ (1 - η) * ∏ p ∈ W, (1 - (p : ℝ) ^ (-(1 - η)))⁻¹ := hR
       _ ≤ (Y * Real.exp (-η * Real.log Y))
           * Real.exp (∑ p ∈ W, (1 / (p : ℝ) + η * Real.exp t * (Real.log p / p)

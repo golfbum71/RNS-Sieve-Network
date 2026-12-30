@@ -33,14 +33,14 @@ Y + the sum of 1/p + t e^t (1 + (log 4 + 4)/log z) + e^(2t) times the sum of 1/p
 def band_smooth_bound : Prop :=
   ∀ (W : Finset ℕ) (Y : ℕ) (z t : ℝ), 1 ≤ z → 0 < t → 2 * t ≤ Real.log z →
     (∀ p ∈ W, p.Prime ∧ (p : ℝ) ≤ z ∧ 2 * Real.exp t ≤ p) →
-    ((smooth_upto W Y).card : ℝ) ≤ Y * Real.exp (-(t / Real.log z) * Real.log Y
+    ((factored_upto W Y).card : ℝ) ≤ Y * Real.exp (-(t / Real.log z) * Real.log Y
       + ∑ p ∈ W, 1 / (p : ℝ) + t * Real.exp t * (1 + (Real.log 4 + 4) / Real.log z)
       + Real.exp (2 * t) * ∑ p ∈ W, 1 / (p : ℝ) ^ 2)
 ```
 
 **Terms used:**
 
-- `smooth_upto` ([`SmoothNumbers`](SmoothNumbers.md)) — The numbers from 1 to `x` all of whose prime factors are in `W`.
+- `factored_upto` ([`SmoothNumbers`](SmoothNumbers.md)) — The numbers from 1 to `x` all of whose prime factors are in `W` (Mathlib's `Nat.factoredNumbers W`, cut off at `x`).
 
 **Rests on:** [`SmoothNumbers.rankin_upper`](SmoothNumbers.md#rankin_upper), [`MertensFirstTauCeti.mertens_first_upper`](MertensFirstTauCeti.md#mertens_first_upper)
 
@@ -73,6 +73,7 @@ How this node was found and built, including changes of approach that the final 
 
 - 2026-12-27: BandSmoothCount: draft, for ErdosRankin stage 2.
 - 2026-12-27: Built clean on the third GitHub build (standard axioms); fixes were a Mathlib name and a missing import in Assemble.
+- 2026-12-30: Tau Ceti tool review (smooth-1, round 1): uses SmoothNumbers.factored_upto (renamed from smooth_upto); one closing step made deterministic.
 
 ## Used by
 

@@ -38,12 +38,12 @@ those wheels number at most x^α times the product over the wheels of 1/(1 − w
 **Rankin's bound.** -/
 def rankin_upper : Prop :=
   ∀ (W : Finset Nat) (x : Nat) (α : ℝ), (∀ p ∈ W, p.Prime) → 0 < α →
-    ((smooth_upto W x).card : ℝ) ≤ (x : ℝ) ^ α * ∏ p ∈ W, (1 - (p : ℝ) ^ (-α))⁻¹
+    ((factored_upto W x).card : ℝ) ≤ (x : ℝ) ^ α * ∏ p ∈ W, (1 - (p : ℝ) ^ (-α))⁻¹
 ```
 
 **Terms used:**
 
-- `smooth_upto` (this node) — The numbers from 1 to `x` all of whose prime factors are in `W`.
+- `factored_upto` (this node) — The numbers from 1 to `x` all of whose prime factors are in `W` (Mathlib's `Nat.factoredNumbers W`, cut off at `x`).
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
@@ -74,12 +74,12 @@ most `y` (with `y ≥ 1`) and `y ^ u ≤ x`, the smooth numbers up to `x` are at
 least the number of sets of at most `u` wheels. -/
 def smooth_count_lower : Prop :=
   ∀ (W : Finset Nat) (y u x : Nat), (∀ p ∈ W, p.Prime) → (∀ p ∈ W, p ≤ y) → 1 ≤ y →
-    y ^ u ≤ x → ∑ j ∈ Finset.range (u + 1), W.card.choose j ≤ (smooth_upto W x).card
+    y ^ u ≤ x → ∑ j ∈ Finset.range (u + 1), W.card.choose j ≤ (factored_upto W x).card
 ```
 
 **Terms used:**
 
-- `smooth_upto` (this node) — The numbers from 1 to `x` all of whose prime factors are in `W`.
+- `factored_upto` (this node) — The numbers from 1 to `x` all of whose prime factors are in `W` (Mathlib's `Nat.factoredNumbers W`, cut off at `x`).
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
@@ -110,13 +110,13 @@ numbers for `W` and `p` up to `x` are the smooth numbers for `W` up to `x`
 plus the smooth numbers for `W` and `p` up to `x / p`. -/
 def smooth_buchstab : Prop :=
   ∀ (W : Finset Nat) (p x : Nat), p.Prime → p ∉ W →
-    (smooth_upto (insert p W) x).card =
-      (smooth_upto W x).card + (smooth_upto (insert p W) (x / p)).card
+    (factored_upto (insert p W) x).card =
+      (factored_upto W x).card + (factored_upto (insert p W) (x / p)).card
 ```
 
 **Terms used:**
 
-- `smooth_upto` (this node) — The numbers from 1 to `x` all of whose prime factors are in `W`.
+- `factored_upto` (this node) — The numbers from 1 to `x` all of whose prime factors are in `W` (Mathlib's `Nat.factoredNumbers W`, cut off at `x`).
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
@@ -151,6 +151,7 @@ How this node was found and built, including changes of approach that the final 
 - 2026-11-08: Plan 11 nodes from Ford Ch. 5-9 and other sieve lecture notes
 - 2026-11-08: SmoothNumbers: Rankin's bound, lower bound, recurrence (draft)
 - 2026-12-29: Outside review: the count of sets of at most u wheels now uses the shared SurvivorFacts.sum_filter_card_le_eq (same argument as BrunPureSieve)
+- 2026-12-30: Tau Ceti tool review (smooth-1, round 1): smooth_upto renamed factored_upto (Mathlib calls numbers built from a given set of primes factoredNumbers; smooth means below a bound); Rankin's sum now comes from Mathlib's Euler product over factoredNumbers instead of a hand induction.
 
 ## Used by
 

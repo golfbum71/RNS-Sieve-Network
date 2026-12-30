@@ -63,3 +63,5 @@ history:
     note: "BandSmoothCount: draft, for ErdosRankin stage 2."
   - date: "2026-12-27"
     note: "Built clean on the third GitHub build (standard axioms); fixes were a Mathlib name and a missing import in Assemble."
+  - date: "2026-12-30"
+    note: "Tau Ceti tool review (smooth-1, round 1): uses SmoothNumbers.factored_upto (renamed from smooth_upto); one closing step made deterministic."
