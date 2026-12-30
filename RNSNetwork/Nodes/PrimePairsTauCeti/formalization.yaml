@@ -1,0 +1,79 @@
+# Node metadata, following the shape of IEANTN's formalization.yaml.
+# See docs/NODE_LIST.md for the plain-language list of all nodes.
+
+node:
+  id: PrimePairsTauCeti.v1
+  family: PrimePairsTauCeti
+  version: v1
+  order: 144
+  kind: external
+  status: active
+  title: prime pairs at any shift, uniformly (Tau Ceti)
+  description: 'Tau Ceti proves Selberg''s upper bound for prime pairs in one uniform statement: there
+    is one constant C such that, for every nonzero shift c and every bound x, the numbers n up to x with
+    n and |n - c| both prime number at most C times the shift''s correction factor (the product of (p
+    - 1)/(p - 2) over the odd primes dividing c) times x over log squared x. One statement covers twin
+    primes (shift 2), every even gap, and Goldbach pairs (shift N). The constant is shown only to exist.
+    The statement is copied here word for word as a named hypothesis.'
+  key_step: 'Outside source: word for word Tau Ceti''s exists_card_filter_prime_and_prime_sub_le_mul_div_log_sq
+    (SelbergSieve/Prime/Pairs.lean); nothing is proved here.'
+  notation: '$c$ is the shift, any nonzero integer; $x \ge 0$ is the bound.
+
+
+    $\mathfrak{S}(c) = \prod_{p \mid c,\ p \ne 2} \frac{p - 1}{p - 2}$ is the shift''s correction factor
+    (the same factor as this network''s GapConstant correction).
+
+    '
+conclusions:
+- id: prime_pairs_le
+  declaration: RNS.PrimePairsTauCeti.prime_pairs_le
+  summary: One constant bounds, for every nonzero shift c and every x ≥ 0, the n up to x with n and |n - c|
+    both prime by C times the shift's correction factor times x / log^2 x (outside source; word for word
+    Tau Ceti exists_card_filter_prime_and_prime_sub_le_mul_div_log_sq).
+  plain: there is one constant such that, for any nonzero shift c and any bound x of at least 0 you pick, the numbers
+    n up to x with n and |n - c| both prime number at most that constant times the shift's correction
+    factor times x over log squared x.
+  math: 'There is $C > 0$ such that for every integer $c \ne 0$ and every real $x \ge 0$:
+
+
+    $$\begin{aligned} &\#\{0 < n \le x : n,\ |n - c| \text{ prime}\} \\ &\qquad \le C\,\mathfrak{S}(c)\,\frac{x}{\log^2
+    x} \end{aligned}$$
+
+    '
+  imports: []
+  imports_status: none
+  justifications:
+  - id: outside-lean
+    kind: external
+    source: Tau Ceti, TauCeti.exists_card_filter_prime_and_prime_sub_le_mul_div_log_sq in TauCeti/NumberTheory/SelbergSieve/Prime/Pairs.lean,
+      tag main-2026-12-25 (commit f4d86a5ada6bf2f8ccef9ea25041e6aafa12a58b), Lean v4.38.0-rc2
+    locator: TauCeti.exists_card_filter_prime_and_prime_sub_le_mul_div_log_sq
+    note: 'Statement copied word for word. A text search of the file at that tag found no sorry, axiom
+      or native_decide (2026-12-26); Tau Ceti''s CI forbids sorry and any axiom beyond the standard three,
+      and the tag is security-audited. Not rebuilt here, so #print axioms has not been run on it from
+      this repository.'
+  designated: outside-lean
+related:
+- node: SelbergTwinRails
+  note: the same Selberg bound for twins, gaps and Goldbach pairs, proved here on the twin columns with
+    the explicit constant 40000 from N at least 5184^8; Tau Ceti's constant is only shown to exist, but
+    its one statement covers every shift and every x
+- node: GapPairs
+  note: its gap_pair_bound_ford is this bound for positive gaps and large N; Tau Ceti's covers every nonzero
+    shift and every x
+- node: GapConstant
+  note: its correction factor is the factor in this bound
+- node: Schnirelmann
+  note: its second moment of the Goldbach pair counts rests on a bound of this kind for Goldbach pairs
+    (shift N)
+sources:
+- title: Tau Ceti, SelbergSieve/Prime/Pairs.lean (exists_card_filter_prime_and_prime_sub_le_mul_div_log_sq)
+  url: https://github.com/TauCetiProject/TauCeti/blob/main-2026-12-25/TauCeti/NumberTheory/SelbergSieve/Prime/Pairs.lean
+  relationship: the Lean proof
+- title: K. Ford, Sieve Methods Lecture Notes, Spring 2023
+  url: https://mail.ford126.web.illinois.edu/sieve2023.pdf
+  relationship: Corollary 2.6 and Theorems 4.1 and 4.5, the bound proved
+history:
+- date: '2026-12-26'
+  note: Part of citing Tau Ceti's results as outside-source nodes linked into the wheel, after the AdmissibleTuplesTauCeti
+    pilot.

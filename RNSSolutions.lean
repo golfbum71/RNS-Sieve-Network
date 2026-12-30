@@ -1,3 +1,4 @@
+import RNSSolutions.Wheel6
 import RNSSolutions.CRT
 import RNSSolutions.SquareRootShield
 import RNSSolutions.Admissibility
@@ -87,6 +88,7 @@ import RNSSolutions.BrocardWindowLength
 import RNSSolutions.QuadraticCharSum
 import RNSSolutions.HasseCurve
 import RNSSolutions.VonKochBound
+import RNSSolutions.BirchTateRational
 import RNSSolutions.KanoldBound
 import RNSSolutions.PileUpLock
 import RNSSolutions.SmallDivisorPulse
