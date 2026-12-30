@@ -1,0 +1,76 @@
+# Node metadata, following the shape of IEANTN's formalization.yaml.
+# See docs/NODE_LIST.md for the plain-language list of all nodes.
+
+node:
+  id: SophieGermainTheorem.v1
+  family: SophieGermainTheorem
+  version: v1
+  order: 55
+  kind: paper
+  status: active
+  title: the first case of Fermat's Last Theorem for Sophie Germain primes
+  description: For a prime p with 2p+1 prime, any integer solution of x^p + y^p + z^p = 0 has p dividing
+    x y z; so for odd p, x^p + y^p = z^p has no solution with p dividing none of x, y, z. The proof runs
+    on the wheel of size 2p+1, using SophieGermainPowers twice.
+  key_step: "core: the wheel 2p + 1 sees p-th powers only at 0, ±1 (SophieGermainPowers), so it must divide one of x, y, z; the pairwise sums are then p-th powers, and reading the cofactor on that wheel puts p itself at 0 or ±1, which is impossible."
+  notation: |
+    $p$ is a prime with $2p+1$ also prime, and $x, y, z$ are integers.
+conclusions:
+- id: sophie_germain_theorem
+  declaration: RNS.SophieGermainTheorem.sophie_germain_theorem
+  summary: For a prime p with 2p+1 prime, any integer solution of x^p + y^p + z^p = 0 has p dividing
+    x y z.
+  plain: "If p and 2p + 1 are both prime and three integers (positive, negative or zero) satisfy x^p + y^p + z^p = 0, then p divides one of them."
+  math: |
+    $$x^p + y^p + z^p = 0 \ \Longrightarrow \ p \mid xyz$$
+  imports:
+  - GermainAuxiliary.v1.auxiliary_prime_theorem
+  - GermainAuxiliary.v1.sophie_germain_wheel_auxiliary
+  imports_status: identified
+  justifications:
+  - id: lean-proof
+    kind: lean-noncompliant
+    solution: RNSSolutions/SophieGermainTheorem.lean
+    declaration: RNS.SophieGermainTheorem.sophie_germain_theorem_step
+    assembled: RNSSolutions/Assemble.lean (RNS.SophieGermainTheorem.sophie_germain_theorem_holds)
+    note: Lean step, from its imports taken as named hypotheses, checked by the GitHub Actions build (lake build RNSSolutions, standard
+      axioms only, run 42039707999). Recorded as noncompliant only because no Comparator
+      receipt exists yet.
+  designated: lean-proof
+- id: fermat_first_case
+  declaration: RNS.SophieGermainTheorem.fermat_first_case
+  summary: For an odd prime p with 2p+1 prime, any integer solution of x^p + y^p = z^p has p dividing
+    x y z.
+  plain: "If p is an odd prime and 2p + 1 is also prime, then any integer solution of x^p + y^p = z^p has p dividing one of x, y, z (the first case of Fermat's Last Theorem for Sophie Germain primes)."
+  math: |
+    For $p \ne 2$:
+
+    $$x^p + y^p = z^p \ \Longrightarrow \ p \mid xyz$$
+  imports:
+  - SophieGermainTheorem.v1.sophie_germain_theorem
+  imports_status: identified
+  justifications:
+  - id: lean-proof
+    kind: lean-noncompliant
+    solution: RNSSolutions/SophieGermainTheorem.lean
+    declaration: RNS.SophieGermainTheorem.fermat_first_case_step
+    assembled: RNSSolutions/Assemble.lean (RNS.SophieGermainTheorem.fermat_first_case_holds)
+    note: Lean step, from its imports taken as named hypotheses, checked by the GitHub Actions build (lake build RNSSolutions, standard
+      axioms only, run 42039707999). Recorded as noncompliant only because no Comparator
+      receipt exists yet.
+  designated: lean-proof
+sources:
+- title: B. Ballenghien, Sophie Germain's Theorem (Isabelle Archive of Formal Proofs, 2025)
+  url: https://www.isa-afp.org/entries/Sophie_Germain.html
+  relationship: the same theorem formalized in Isabelle; no Lean formalization was found
+- title: Sophie Germain's theorem, worked case p = 5 (MathPages)
+  url: https://mathpages.com/home/kmath367/kmath367.htm
+  relationship: the classical argument followed here
+
+# How the node was found and built (seeded from the commit log, 2026-12-12;
+# add changes of approach and dead ends by hand).
+history:
+  - date: "2026-11-05"
+    note: "SophieGermainTheorem: fix sign, namespace and deprecations"
+  - date: "2026-12-30"
+    note: "Duplicate check before the Tau Ceti tool review: the proof of sophie_germain_theorem repeated GermainAuxiliary's proof of Germain's general theorem lemma for lemma. It now comes from auxiliary_prime_theorem and sophie_germain_wheel_auxiliary, with p = 2 handled directly; the claim is unchanged."
