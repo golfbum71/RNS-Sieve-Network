@@ -34,7 +34,7 @@ conclusions:
     kind: literature
     source: "E. Carneiro, M. B. Milinovich, K. Soundararajan, Fourier optimization and prime gaps, Comment. Math. Helv. 94 (2019), 533-568"
     locator: "Theorem 5"
-    note: "Published theorem, cited. Not reproduced in Lean."
+    note: "Published theorem, cited. Not reproduced in Lean. Theorem 5 (arXiv:1708.04122v2) states the forward interval: assuming RH, for x ≥ 4 there is always a prime in [x, x + 22/25 √x log x]."
   designated: paper
 sources:
 - title: "Carneiro, Milinovich, Soundararajan, Fourier optimization and prime gaps (2019)"
