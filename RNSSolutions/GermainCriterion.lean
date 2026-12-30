@@ -141,7 +141,7 @@ theorem two_wheel_split_of_remainders_step
         have : p + q ≡ 0 [MOD k] := by rw [Nat.ModEq, hneg, Nat.zero_mod]
         simpa using this.mul_left p
       have e2 : p * q + 1 ≡ p * q + p * p [MOD k] := Nat.ModEq.add_left _ hsq.symm
-      have e3 := e2.trans (by rw [show p * q + p * p = p * (p + q) by ring]; exact e1)
+      have e3 : p * q + 1 ≡ 0 [MOD k] := e2.trans (by rw [show p * q + p * p = p * (p + q) by ring]; exact e1)
       simpa [Nat.ModEq] using e3
     -- so X + W and Y + Z are multiples of k,
     have hXW : (X + W) % k = 0 := by
