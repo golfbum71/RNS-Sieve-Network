@@ -26,25 +26,13 @@ namespace RNS.PolyaCutoff
 
 open Filter Topology
 
-/-- The claim `polya_cutoff_share`, from `ShareAsymptotics.pattern_share_asymptotic` as a named
-hypothesis. -/
-theorem polya_cutoff_share_step (h : RNS.ShareAsymptotics.pattern_share_asymptotic) :
-    polya_cutoff_share := by
-  -- Take an admissible pattern with at least one offset.
-  intro T hT hk
-  -- ShareAsymptotics: sifting to N, the share times (log N)^k tends to the constant times c^k,
-  -- where c = e^(−γ).
-  have hlim := h T hT hk
-  -- c is positive.
-  have hc : 0 < Real.exp (-Real.eulerMascheroniConstant) := Real.exp_pos _
-  -- From here on, call it c.
-  generalize Real.exp (-Real.eulerMascheroniConstant) = c at hlim hc ⊢
+/-- **Routine.** For `c > 0`, with `N` the whole part of `x^c`, `log x / log N` tends to `1 / c`:
+`log N / log x` is squeezed between `c - log 2 / log x` and `c`. -/
+private theorem tendsto_log_div_log_floor_rpow {c : ℝ} (hc : 0 < c) :
+    Tendsto (fun x : ℕ => Real.log x / Real.log (⌊(x : ℝ) ^ c⌋₊ : ℕ)) atTop (𝓝 c⁻¹) := by
   -- x^c grows without bound as x does,
   have hpow : Tendsto (fun x : ℕ => (x : ℝ) ^ c) atTop atTop :=
     (tendsto_rpow_atTop hc).comp tendsto_natCast_atTop_atTop
-  -- so does the cut-off N = (whole part of x^c),
-  have hN : Tendsto (fun x : ℕ => ⌊(x : ℝ) ^ c⌋₊) atTop atTop :=
-    tendsto_nat_floor_atTop.comp hpow
   -- and so does log x.
   have hlog : Tendsto (fun x : ℕ => Real.log x) atTop atTop :=
     Real.tendsto_log_atTop.comp tendsto_natCast_atTop_atTop
@@ -94,11 +82,31 @@ theorem polya_cutoff_share_step (h : RNS.ShareAsymptotics.pattern_share_asymptot
       · calc Real.log (⌊(x : ℝ) ^ c⌋₊ : ℕ) ≤ Real.log ((x : ℝ) ^ c) :=
               Real.log_le_log (by exact_mod_cast hpos) (Nat.floor_le (by positivity))
           _ = c * Real.log x := Real.log_rpow (by linarith) c
-  -- `log x / log N → 1 / c`
-  have hinv : Tendsto (fun x : ℕ => Real.log x / Real.log (⌊(x : ℝ) ^ c⌋₊ : ℕ)) atTop (𝓝 c⁻¹) := by
-    -- Flip the ratio.
-    refine (hratio.inv₀ hc.ne').congr (fun x => ?_)
-    exact inv_div _ _
+  -- Flip the ratio: `log x / log N → 1 / c`.
+  refine (hratio.inv₀ hc.ne').congr (fun x => ?_)
+  exact inv_div _ _
+
+/-- The claim `polya_cutoff_share`, from `ShareAsymptotics.pattern_share_asymptotic` as a named
+hypothesis. -/
+theorem polya_cutoff_share_step (h : RNS.ShareAsymptotics.pattern_share_asymptotic) :
+    polya_cutoff_share := by
+  -- Take an admissible pattern with at least one offset.
+  intro T hT hk
+  -- ShareAsymptotics: sifting to N, the share times (log N)^k tends to the constant times c^k,
+  -- where c = e^(−γ).
+  have hlim := h T hT hk
+  -- c is positive.
+  have hc : 0 < Real.exp (-Real.eulerMascheroniConstant) := Real.exp_pos _
+  -- From here on, call it c.
+  generalize Real.exp (-Real.eulerMascheroniConstant) = c at hlim hc ⊢
+  -- x^c grows without bound as x does,
+  have hpow : Tendsto (fun x : ℕ => (x : ℝ) ^ c) atTop atTop :=
+    (tendsto_rpow_atTop hc).comp tendsto_natCast_atTop_atTop
+  -- so does the cut-off N = (whole part of x^c),
+  have hN : Tendsto (fun x : ℕ => ⌊(x : ℝ) ^ c⌋₊) atTop atTop :=
+    tendsto_nat_floor_atTop.comp hpow
+  -- and log x / log N tends to 1 / c.
+  have hinv := tendsto_log_div_log_floor_rpow hc
   -- Combine: (share × (log N)^k) × (log x / log N)^k tends to (constant × c^k) × (1/c)^k.
   have hcomp := (hlim.comp hN).mul (hinv.pow T.card)
   -- That limit is the constant itself.
@@ -118,7 +126,8 @@ theorem polya_cutoff_share_step (h : RNS.ShareAsymptotics.pattern_share_asymptot
     rw [← mul_pow]
     congr 1
     field_simp
-  -- The product written out ...
+  -- `hcomp` is about the composite `(f ∘ g) x`; `show` unfolds that composition (a definitional
+  -- step) and writes the product out ...
   show ((wheel_survivors_gen T (⌊(x : ℝ) ^ c⌋₊ + 1)).card : ℝ)
         / (primorial_modulus (⌊(x : ℝ) ^ c⌋₊ + 1) : ℝ) * Real.log (⌊(x : ℝ) ^ c⌋₊ : ℕ) ^ T.card
         * (Real.log x / Real.log (⌊(x : ℝ) ^ c⌋₊ : ℕ)) ^ T.card

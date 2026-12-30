@@ -26,9 +26,10 @@ The entry in row `r` and column `c` is `r P + c`.
   windows of that power of the logarithm in length hold, infinitely often,
   noticeably more primes than the length over the logarithm, and infinitely
   often noticeably fewer. Maier's proof counts the matrix by columns, using
-  the prime number theorem in progressions modulo `P`, and the number of
-  columns differs from its expected share by an oscillating factor (the
-  Buchstab function minus e to minus Euler's constant). Those analytic steps
+  the prime number theorem in progressions modulo `P`; the number of columns
+  is about `e^γ ω(u)` times its expected share, where `ω` is the Buchstab
+  function and `γ` Euler's constant, and `ω(u) − e^(−γ)` changes sign
+  infinitely often. Those analytic steps
   are not formalized.
 
 Proof of the first two: `RNSSolutions/MaierMatrix.lean`. Rests on no other

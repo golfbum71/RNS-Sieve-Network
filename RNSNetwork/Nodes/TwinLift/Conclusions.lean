@@ -9,8 +9,8 @@ import RNSNetwork.Vocabulary
 # TwinLift — every viable twin position survives the next wheel
 
 Freeze any set of wheels and pick a position on their combined cycle (length
-`M`) where a twin pair is not blocked. Adding the next wheel `q` (a prime of
-at least 5 that does not divide `M`) splits that position into `q` copies,
+`M`) where a twin pair is not blocked. Adding the next wheel `q` (an odd
+prime that does not divide `M`) splits that position into `q` copies,
 `r + k * M` for `k = 0, 1, …, q - 1`. Exactly two copies are blocked on the new
 wheel, one where the first number of the pair sits on its blocker and one
 where the second does (`twin_lift_two_blocked`), so exactly `q - 2` copies
@@ -27,16 +27,16 @@ Proof: `RNSSolutions/TwinLift.lean`. Metadata: `formalization.yaml`.
 
 namespace RNS.TwinLift
 
-/-- In plain words: When a new prime wheel q (5 or more) is added, the q copies of a frozen twin
+/-- In plain words: When a new odd prime wheel q is added, the q copies of a frozen twin
 position under the new wheel include exactly two, at different copies, where q blocks the twin
 pair.
 
-**Exactly two copies are blocked.** For a prime `q` of at least 5 that
+**Exactly two copies are blocked.** For an odd prime `q` that
 does not divide the frozen cycle length `M`, among the copies `r + k * M` with
 `k` below `q`, the new wheel blocks the pair (the copy or the copy plus 2) at
 exactly two values of `k`, and they are different. -/
 def twin_lift_two_blocked : Prop :=
-  ∀ q : Nat, q.Prime → 5 ≤ q → ∀ M r : Nat, ¬ q ∣ M →
+  ∀ q : Nat, q.Prime → q ≠ 2 → ∀ M r : Nat, ¬ q ∣ M →
     ∃ k₀ k₁ : Nat, k₀ < q ∧ k₁ < q ∧ k₀ ≠ k₁ ∧
       ∀ k : Nat, k < q →
         ((q ∣ r + k * M ∨ q ∣ r + k * M + 2) ↔ (k = k₀ ∨ k = k₁))
@@ -47,7 +47,7 @@ def twin_lift_two_blocked : Prop :=
 number of copies `r + k * M` (with `k` below `q`) at which the new wheel
 blocks neither number of the pair is `q - 2`. -/
 def twin_lift_count : Prop :=
-  ∀ q : Nat, q.Prime → 5 ≤ q → ∀ M r : Nat, ¬ q ∣ M →
+  ∀ q : Nat, q.Prime → q ≠ 2 → ∀ M r : Nat, ¬ q ∣ M →
     ((Finset.range q).filter
       (fun k => ¬ q ∣ r + k * M ∧ ¬ q ∣ r + k * M + 2)).card = q - 2
 

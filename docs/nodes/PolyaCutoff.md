@@ -98,6 +98,7 @@ How this node was found and built, including changes of approach that the final 
 
 - 2026-11-08: Plan 19 nodes from Ford's sieve notes, Ch. 1-4
 - 2026-11-08: PolyaCutoff: Polya's cutoff gives the Hardy-Littlewood constant exactly (draft)
+- 2026-12-30: Tau Ceti tool review (mid-1, round 1): the log-ratio limit is its own lemma; the closing show is explained.
 
 ## Files
 

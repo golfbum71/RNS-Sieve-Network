@@ -82,6 +82,8 @@ import RNSSolutions.CollatzLaws
 import RNSSolutions.BrocardPhases
 import RNSSolutions.DiscrepancyBound
 import RNSSolutions.TwinSquareWindow
+import RNSSolutions.PigeonholeWheel
+import RNSSolutions.TwinLift
 import RNSSolutions.BrunSharp
 import RNSSolutions.ErdosSmallGaps
 import RNSSolutions.PrimeNumberTheorem
@@ -1033,3 +1035,15 @@ theorem RNS.ThreeKindTimes.prime_times_step_holds : RNS.ThreeKindTimes.prime_tim
 #print axioms RNS.ThreeKindTimes.common_factor_reduction_holds
 #print axioms RNS.ThreeKindTimes.three_kinds_cover_step_holds
 #print axioms RNS.ThreeKindTimes.prime_times_step_holds
+
+/-- `PigeonholeWheel` → `TwinLift`: one closed copy for each number of the twin pair, so two. -/
+theorem RNS.TwinLift.twin_lift_two_blocked_holds : RNS.TwinLift.twin_lift_two_blocked :=
+  RNS.TwinLift.twin_lift_two_blocked_step RNS.PigeonholeWheel.one_closed_copy_holds
+
+#print axioms RNS.TwinLift.twin_lift_two_blocked_holds
+
+/-- `TwinLift` → `TwinLift`: two blocked copies, so `q - 2` open ones. -/
+theorem RNS.TwinLift.twin_lift_count_holds : RNS.TwinLift.twin_lift_count :=
+  RNS.TwinLift.twin_lift_count_step RNS.TwinLift.twin_lift_two_blocked_holds
+
+#print axioms RNS.TwinLift.twin_lift_count_holds

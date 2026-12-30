@@ -110,8 +110,8 @@ def traversal_covers : Prop :=
 
 **Proof:** `RNS.TraversalOrder.traversal_covers_holds` in [`RNSSolutions/TraversalOrder.lean`](../../RNSSolutions/TraversalOrder.lean)
 
-<a id="traversal_winding"></a>
-### `traversal_winding`
+<a id="traversal_stride_invertible"></a>
+### `traversal_stride_invertible`
 
 On a prime wheel, a spacing that is not a multiple of the wheel can be undone: some number of steps lands exactly one position further on (the number of rungs it takes to move the reading forward one notch).
 
@@ -133,14 +133,14 @@ reading forward one notch).
 
 **Inverse of the stride.** The stride has a multiplicative inverse on the
 wheel: the number of rungs it takes to move the reading forward one notch. -/
-def traversal_winding : Prop :=
+def traversal_stride_invertible : Prop :=
   ∀ (p : Nat), p.Prime → ∀ (step : ZMod p), step ≠ 0 →
     ∃ y : ZMod p, step * y = 1
 ```
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
-**Proof:** `RNS.TraversalOrder.traversal_winding_holds` in [`RNSSolutions/TraversalOrder.lean`](../../RNSSolutions/TraversalOrder.lean)
+**Proof:** `RNS.TraversalOrder.traversal_stride_invertible_holds` in [`RNSSolutions/TraversalOrder.lean`](../../RNSSolutions/TraversalOrder.lean)
 
 ## Explanation
 
@@ -158,6 +158,7 @@ Published work this node rests on or relates to; each entry says how.
 
 Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
 
+- [`PigeonholeWheel`](PigeonholeWheel.md) — lift_slot_bijective is the same one-for-one reading map, stated on the copies of a cycle (Fin) instead of the wheel's positions (ZMod); this node keeps the rotating-wheel form
 - [`UniformSubdivision`](UniformSubdivision.md) — counts the survivor set this node orders (the rungs, one step apart); this node adds the order the single wheel visits them in
 - [`Sawtooth`](Sawtooth.md) — name clash only: Sawtooth is Legendre's survivor-count-minus-share; this is the single-wheel visiting-order sawtooth
 - [`WheelOrder`](WheelOrder.md) — WheelOrder is the order wheels are brought in one at a time; this is the order one rotating wheel visits positions
@@ -172,6 +173,7 @@ How this node was found and built, including changes of approach that the final 
 - 2026-12-08: TraversalOrder: prove covers via Equiv.mulLeft₀ and infer the winding inverse, fixes the instance clashes
 - 2026-12-08: TraversalOrder: import Mathlib so the ZMod field instance is in scope for covers and winding
 - 2026-12-08: TraversalOrder: built clean (standard axioms); node list, graph, wheel site and family regenerated
+- 2026-12-30: Tau Ceti tool review (mid-1, round 1): traversal_winding renamed traversal_stride_invertible (it states the stride's inverse); traversal_covers and the inverse now come straight from Mathlib (Equiv.mulLeft₀, Equiv.addLeft, mul_inv_cancel₀); PigeonholeWheel.lift_slot_bijective noted as the same map on Fin.
 
 ## Files
 

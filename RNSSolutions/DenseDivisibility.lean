@@ -14,8 +14,8 @@ by bringing the wheels in one at a time (induction over the set of wheels):
 if the target is at most the product without the new wheel, the earlier
 factor still works; otherwise that whole earlier product is the factor,
 because the new wheel is at most the bound. Primality is not used, only that
-each wheel is at most the bound. The splitting claim is a step from the
-first claim.
+each wheel is at most the bound. The splitting claim needs only the
+definition: it holds for any densely divisible number.
 -/
 
 namespace RNS.DenseDivisibility
@@ -58,39 +58,33 @@ theorem densely_divisible_of_le (y : Nat) (hy : 0 < y) (s : Finset Nat) :
         -- which is at most bound × old product.
         _ ≤ y * ∏ p ∈ t, p := by gcongr
 
-/-- The claim `smooth_densely_divisible`.
+/-- The claim `squarefree_smooth_densely_divisible`.
 
 **Smooth cycles are densely divisible**, proved. -/
-theorem smooth_densely_divisible_holds : smooth_densely_divisible := by
+theorem squarefree_smooth_densely_divisible_holds : squarefree_smooth_densely_divisible := by
   intro y hy s hs
   -- The primes are at most the bound, so the lemma above applies.
   exact densely_divisible_of_le y hy s (fun p hp => (hs p hp).2)
 
 /-- The claim `densely_divisible_factor`.
 
-**Splitting the cycle**, as a step from `smooth_densely_divisible`: take
-the factor it gives; its cofactor then satisfies the two bounds by
-multiplying the factor's bounds through by the cofactor. -/
-theorem densely_divisible_factor_step (h : smooth_densely_divisible) :
-    densely_divisible_factor := by
-  -- Take the setup and a target.
-  intro y hy s hs R hR1 hRn
-  -- The claim above gives a factor `d` of the product, with cofactor `e`.
-  obtain ⟨d, ⟨e, he⟩, hdR, hRd⟩ := h y hy s hs R hR1 hRn
+**Splitting**, from the definition: take the factor it gives; its cofactor then satisfies the two
+bounds by multiplying the factor's bounds through by the cofactor. -/
+theorem densely_divisible_factor_holds : densely_divisible_factor := by
+  -- Take a densely divisible number and a target.
+  intro y n h R hR1 hRn
+  -- The definition gives a factor `d` of the number, with cofactor `e`.
+  obtain ⟨d, ⟨e, he⟩, hdR, hRd⟩ := h R hR1 hRn
   -- The factor and target satisfy the first two bounds already; two more for the cofactor.
   refine ⟨d, e, he.symm, hdR, hRd, ?_, ?_⟩
-  -- product = d × e ≤ target × e, since d ≤ target;
+  -- n = d × e ≤ target × e, since d ≤ target;
   · rw [he]
     exact Nat.mul_le_mul_right e hdR
-  -- target × e ≤ bound × d × e = bound × product, since target ≤ bound × d.
+  -- target × e ≤ bound × d × e = bound × n, since target ≤ bound × d.
   · rw [he, ← mul_assoc]
     exact Nat.mul_le_mul_right e hRd
 
-/-- The claim `densely_divisible_factor`, proved outright by plugging in the claim above. -/
-theorem densely_divisible_factor_holds : densely_divisible_factor :=
-  densely_divisible_factor_step smooth_densely_divisible_holds
-
 end RNS.DenseDivisibility
 
-#print axioms RNS.DenseDivisibility.smooth_densely_divisible_holds
+#print axioms RNS.DenseDivisibility.squarefree_smooth_densely_divisible_holds
 #print axioms RNS.DenseDivisibility.densely_divisible_factor_holds

@@ -82,8 +82,8 @@ conclusions:
     declaration: RNS.TraversalOrder.traversal_covers_holds
     note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet."
   designated: lean-proof
-- id: traversal_winding
-  declaration: RNS.TraversalOrder.traversal_winding
+- id: traversal_stride_invertible
+  declaration: RNS.TraversalOrder.traversal_stride_invertible
   summary: >-
     The stride has a multiplicative inverse on the wheel, the number of rungs it takes to move
     the reading forward one notch.
@@ -98,10 +98,12 @@ conclusions:
   - id: lean-proof
     kind: lean-noncompliant
     solution: RNSSolutions/TraversalOrder.lean
-    declaration: RNS.TraversalOrder.traversal_winding_holds
+    declaration: RNS.TraversalOrder.traversal_stride_invertible_holds
     note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet."
   designated: lean-proof
 related:
+- node: PigeonholeWheel
+  note: "lift_slot_bijective is the same one-for-one reading map, stated on the copies of a cycle (Fin) instead of the wheel's positions (ZMod); this node keeps the rotating-wheel form"
 - node: UniformSubdivision
   note: "counts the survivor set this node orders (the rungs, one step apart); this node adds the order the single wheel visits them in"
 - node: Sawtooth
@@ -128,3 +130,5 @@ history:
     note: "TraversalOrder: import Mathlib so the ZMod field instance is in scope for covers and winding"
   - date: "2026-12-08"
     note: "TraversalOrder: built clean (standard axioms); node list, graph, wheel site and family regenerated"
+  - date: "2026-12-30"
+    note: "Tau Ceti tool review (mid-1, round 1): traversal_winding renamed traversal_stride_invertible (it states the stride's inverse); traversal_covers and the inverse now come straight from Mathlib (Equiv.mulLeft₀, Equiv.addLeft, mul_inv_cancel₀); PigeonholeWheel.lift_slot_bijective noted as the same map on Fin."

@@ -63,3 +63,5 @@ history:
     note: "Plan 19 nodes from Ford's sieve notes, Ch. 1-4"
   - date: "2026-11-08"
     note: "PolyaCutoff: Polya's cutoff gives the Hardy-Littlewood constant exactly (draft)"
+  - date: "2026-12-30"
+    note: "Tau Ceti tool review (mid-1, round 1): the log-ratio limit is its own lemma; the closing show is explained."
