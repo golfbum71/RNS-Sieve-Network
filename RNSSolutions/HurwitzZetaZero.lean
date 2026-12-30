@@ -63,8 +63,8 @@ theorem hurwitz_zeta_at_zero_step (h_sin : sin_zeta_at_one) : hurwitz_zeta_at_ze
   have hπ : (Real.pi : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr Real.pi_ne_zero
   -- The Hurwitz zeta is its even part plus its odd part.
   unfold HurwitzZeta.hurwitzZeta
-  -- The even part at 0 is −1/2 (except at the point 0 of the circle), and the odd part is sinZeta
-  -- at 1 over π.
+  -- The even part at 0 is −1/2 at the point 0 of the circle and 0 elsewhere, and the odd part
+  -- is sinZeta at 1 over π.
   rw [hurwitzZetaEven_apply_zero, odd_at_zero]
   -- Two cases: x < 1 or x = 1.
   rcases hx1.lt_or_eq with hlt | rfl
@@ -211,6 +211,15 @@ private theorem logTerm_limit_eq {w l : ℂ} (hwn1 : ‖w‖ = 1) (hslit : 1 - w
     exact h2.mono_left nhdsWithin_le_nhds
   exact tendsto_nhds_unique (habel.congr' heq) hcont
 
+/-- The imaginary part of `e^(2πix)` to the `m` is `sin(2π x m)`. -/
+private theorem pow_exp_im (x : ℝ) (m : ℕ) :
+    ((Complex.exp (↑(2 * (Real.pi * x)) * Complex.I)) ^ m).im = Real.sin (2 * Real.pi * x * m) := by
+  rw [← Complex.exp_nat_mul]
+  have e : (m : ℂ) * (↑(2 * (Real.pi * x)) * Complex.I) = ↑(2 * Real.pi * x * m) * Complex.I := by
+    push_cast
+    ring
+  rw [e, Complex.exp_ofReal_mul_I_im]
+
 /-- The claim `sawtooth_partial_sums`. -/
 theorem sawtooth_partial_sums_holds : sawtooth_partial_sums := by
   -- Take x strictly between 0 and 1.
@@ -241,13 +250,8 @@ theorem sawtooth_partial_sums_holds : sawtooth_partial_sums := by
   -- Each term's imaginary part is sin(2πxi)/i.
   have hgi : ∀ i : ℕ, (logTerm w i).im = Real.sin (2 * Real.pi * x * i) / i := by
     intro i
-    have e : w ^ i = Complex.exp (↑(2 * Real.pi * x * i) * Complex.I) := by
-      rw [hw, ← Complex.exp_nat_mul]
-      congr 1
-      push_cast
-      ring
     unfold logTerm
-    rw [e, ← Complex.ofReal_natCast, Complex.div_ofReal_im, Complex.exp_ofReal_mul_I_im]
+    rw [hw, Complex.div_natCast_im, pow_exp_im]
   -- Take imaginary parts of the convergent series,
   have him := (Complex.continuous_im.tendsto l).comp hg
   rw [hval] at him
@@ -330,15 +334,6 @@ private theorem partial_sums_tendsto_integral {f : ℕ → ℂ} (hf : f 0 = 0) {
     · simpa [-neg_add_rev, neg_add'] using! isBigO_deriv_ofReal_cpow_const_atTop _
     · exact (hO.comp_tendsto tendsto_nat_floor_atTop).trans <|
         isEquivalent_nat_floor.isBigO.rpow hr (eventually_ge_atTop 0)
-
-/-- The imaginary part of `e^(2πix)` to the `m` is `sin(2π x m)`. -/
-private theorem pow_exp_im (x : ℝ) (m : ℕ) :
-    ((Complex.exp (↑(2 * (Real.pi * x)) * Complex.I)) ^ m).im = Real.sin (2 * Real.pi * x * m) := by
-  rw [← Complex.exp_nat_mul]
-  have e : (m : ℂ) * (↑(2 * (Real.pi * x)) * Complex.I) = ↑(2 * Real.pi * x * m) * Complex.I := by
-    push_cast
-    ring
-  rw [e, Complex.exp_ofReal_mul_I_im]
 
 /-- For `0 < x < 1` the partial sums of `sin(2π k x)` are bounded. -/
 private theorem sin_partial_bound (x : ℝ) (hx0 : 0 < x) (hx1 : x < 1) :
