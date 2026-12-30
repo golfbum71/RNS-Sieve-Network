@@ -11,6 +11,7 @@ import Mathlib.RingTheory.PrincipalIdealDomain                    -- `isCoprime_
 import Mathlib.Algebra.Ring.GeomSum                               -- `Commute.geom_sum₂_mul`
 import Mathlib.Data.Nat.Prime.Int                                 -- `Nat.prime_iff_prime_int`
 import Mathlib.FieldTheory.Finite.Basic                           -- remainders mod a prime form a field
+import Mathlib.NumberTheory.FLT.Basic  -- `dvd_c_of_prime_of_dvd_a_of_dvd_b_of_FLT`
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum.Prime                               -- `norm_num` proving small numbers prime
@@ -114,13 +115,6 @@ private theorem pair_powers {p : Nat} (hp : p.Prime) (hodd : Odd p) {y z w : Int
   -- Coprime factors of an odd p-th power are p-th powers.
   exact Int.eq_pow_of_mul_eq_pow_odd (sum_cofactor_coprime hp hyz hnd) hodd hfac
 
-/-- A prime wheel size is not a unit. -/
-private theorem wheel_not_unit {q : Nat} (hq : q.Prime) : ¬ IsUnit (q : Int) := by
-  intro hu
-  -- q is at least 2, so not ±1.
-  have := hq.two_le
-  rcases Int.isUnit_iff.mp hu with h1 | h1 <;> omega
-
 /-- With no neighboring powers on the wheel of size `q`, the wheel blocks one
 of three numbers whose `p`-th powers sum to a blocked position. -/
 private theorem blocked {p q : Nat} (hodd : Odd p) (hq : q.Prime)
@@ -168,16 +162,13 @@ private theorem not_dvd_root {p q : Nat} (hp : p.Prime) (hQ : ¬ IsUnit (q : Int
   exact hQ (hxw.isUnit_of_dvd' hqx hw)
 
 /-- In a solution of `x^p + y^p + z^p = 0` with `x, y` coprime and `y` not 0, `y, z` are coprime:
-a common prime would divide `x^p`, hence `x`. -/
-private theorem coprime_next {p : Nat} (hp : p.Prime) {x y z : Int}
+a common prime would divide `x` too (Mathlib `dvd_c_of_prime_of_dvd_a_of_dvd_b_of_FLT`). -/
+private theorem coprime_next {p : Nat} {x y z : Int}
     (h : x ^ p + y ^ p + z ^ p = 0) (hxy : IsCoprime x y) (hy0 : y ≠ 0) : IsCoprime y z := by
   apply isCoprime_of_prime_dvd (fun hh => hy0 hh.1)
   intro r hr h1 h2
-  have hrx : r ∣ x ^ p := by
-    have : x ^ p = -(y ^ p + z ^ p) := by linear_combination h
-    rw [this]
-    exact dvd_neg.mpr (dvd_add (dvd_pow h1 hp.ne_zero) (dvd_pow h2 hp.ne_zero))
-  exact hr.not_isUnit (hxy.isUnit_of_dvd' (hr.dvd_of_dvd_pow hrx) h1)
+  exact hr.not_isUnit (hxy.isUnit_of_dvd'
+    (dvd_c_of_prime_of_dvd_a_of_dvd_b_of_FLT hr h1 h2 (by linear_combination h)) h1)
 
 /-- The heart of the general proof, for pairwise coprime `x, y, z`, none
 divisible by `p`, with the wheel of size `q` blocking `x`. -/
@@ -191,7 +182,7 @@ private theorem core {p q : Nat} (hp : p.Prime) (hodd : Odd p) (hq : q.Prime)
   have hpy : ¬ (p : Int) ∣ y := fun hd => hnp (dvd_mul_of_dvd_left (dvd_mul_of_dvd_right hd x) z)
   have hpz : ¬ (p : Int) ∣ z := fun hd => hnp (dvd_mul_of_dvd_right hd (x * y))
   -- q is not a unit.
-  have hQ := wheel_not_unit hq
+  have hQ := (Nat.prime_iff_prime_int.mp hq).not_unit
   -- Each pairwise sum is a p-th power (y + z = a^p, z + x = b^p, x + y = c^p), and the cofactor of
   -- y + z is α^p.
   obtain ⟨⟨a, ha⟩, ⟨α, hα⟩⟩ := pair_powers hp hodd hyz
@@ -286,9 +277,9 @@ private theorem primitive_solution {p : Nat} (hp : p.Prime) {x y z : Int}
     rintro rfl
     exact hy0 (by simp)
   -- so y′, z′ are coprime, and z′, x′ the same way.
-  have hyz : IsCoprime y' z' := coprime_next hp h' hxy hy0'
+  have hyz : IsCoprime y' z' := coprime_next h' hxy hy0'
   have hzx : IsCoprime z' x' :=
-    (coprime_next hp (by linear_combination h') hxy.symm hx0').symm
+    (coprime_next (by linear_combination h') hxy.symm hx0').symm
   -- p divides none of x′, y′, z′.
   refine ⟨x', y', z', h', hxy, hyz, hzx, fun hd => hnp ?_⟩
   have := Dvd.dvd.mul_right hd ((g : Int) ^ 3)
