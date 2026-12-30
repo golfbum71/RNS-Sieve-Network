@@ -37,7 +37,8 @@ conclusions:
       123 (1986), 311-333
     locator: the bound for all positive powers, as stated in arXiv:1502.05062, inequality (1.2)
     note: Published theorem, cited; stated without the wrap-around gap, which only lowers the sum. Not
-      reproduced in Lean. Checked numerically for every set of wheels from the primes up to 13.
+      reproduced in Lean. Checked numerically on 2026-11-05 for every set of wheels from the primes
+      up to 13 at powers 1/2, 1, 2 and 3 (constant at most 2.1 there).
   designated: paper
 sources:
 - title: Distribution of squares modulo a composite number (arXiv:1502.05062), introduction
@@ -59,3 +60,5 @@ history:
     note: "Fix RamanujanSums build errors; cite BrunTwinSum and GapMoments"
   - date: "2026-11-05"
     note: "GapMoments: cast the cycle length from Nat, not compute it in Real"
+  - date: "2026-12-30"
+    note: "Tau Ceti tool review (outside-1, round 3): the numerical-check note moved from the module docstring to the justification note."

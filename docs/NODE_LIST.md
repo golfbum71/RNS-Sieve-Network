@@ -259,8 +259,7 @@ prime factors, counted with repetition. This is a proved weakening (preprint arX
 of Legendre's conjecture, which asks for a prime there.
 - Source: Dudek and Johnston, *Almost primes between all squares*,
   arXiv:2501.18048 (2025), Theorem 1.2
-- Lean (`dudek_johnston_rns.lean`): `dudek_johnston_statement` (stated),
-  `dudek_johnston_almost_primes_between_squares` (proof is `sorry`)
+- Lean: `dudek_johnston_statement` (stated; cited, no proof file)
 - Rests on: the paper
 - Status: Cited. The small cases check out by computation, but they use
   `native_decide`, which relies on the extra axiom `Lean.ofReduceBool`.

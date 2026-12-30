@@ -57,12 +57,14 @@ Every prime above 3 leaves remainder 1 or 5 on division by 6.
 Published work this node rests on or relates to; each entry says how.
 
 - [Primality test (Wikipedia), simple methods](https://en.wikipedia.org/wiki/Primality_test) — states that a prime above 3 leaves remainder 1 or 5 on division by 6, the fact this node proves
+- Geoffrey Fischer, rns_sieve_6.lean, Part A, Step 1 — the earlier single-file version whose proof this node's proof comes from (not in this repository)
 
 ## History
 
 How this node was found and built, including changes of approach that the final proof does not show.
 
 - 2026-11-03: Wheel6 node: claim, metadata, proof
+- 2026-12-30: Tau Ceti tool review (outside-1, round 3): pointers to the earlier single file moved out of the Lean docstrings into the source note.
 
 ## Used by
 
@@ -76,4 +78,3 @@ How this node was found and built, including changes of approach that the final 
 
 - Claims: [`Conclusions.lean`](../../RNSNetwork/Nodes/Wheel6/Conclusions.lean)
 - Metadata: [`formalization.yaml`](../../RNSNetwork/Nodes/Wheel6/formalization.yaml)
-- Original source file: rns_sieve_6.lean, Part A, Step 1

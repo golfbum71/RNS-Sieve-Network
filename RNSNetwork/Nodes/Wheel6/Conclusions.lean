@@ -14,9 +14,6 @@ one of the two columns 6n-1 and 6n+1.
 This file states the claim only. The proof lives in
 `RNSSolutions/Wheel6.lean`; what the claim rests on and how it is justified
 is recorded in `formalization.yaml` beside this file.
-
-Source of record: `rns_sieve_6.lean`, Part A, Step 1
-(`prime_gt_three_is_candidate`).
 -/
 
 namespace RNS.Wheel6

@@ -11,9 +11,9 @@ import RNSNetwork.Nodes.AlpogeRH.Conclusions
 Carneiro, Milinovich and Soundararajan (2019): if the Riemann hypothesis
 holds, then for every `x` from 4 on there is a prime from `x` up to `x` plus
 22/25 times the square root of `x` times the logarithm of `x`. Cited, not
-reproduced in Lean. With the Riemann hypothesis proved (`AlpogeRH`), the
-bound holds outright, but the step from the Riemann hypothesis to the bound
-is not formalized here.
+reproduced in Lean. The statement is conditional on the Riemann hypothesis;
+`AlpogeRH` records an outside claim of a proof, which is not checked in this
+repository.
 
 Metadata: `formalization.yaml`.
 -/
