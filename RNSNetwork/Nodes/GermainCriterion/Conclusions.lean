@@ -85,14 +85,14 @@ def character_transform : Prop :=
         (-1 : Int) ^ S.card * ((j.val * (W \ S).prod id % k : Nat) : Int) : Int)) : ℂ)
       = (∏ p ∈ W, (χ (p : ZMod k) - 1)) * ∑ i : ZMod k, χ⁻¹ i * (i.val : ℂ)
 
-/-- In plain words: For a nontrivial Dirichlet character ψ of modulus N other than 1, the sum of
-ψ(j) × j over the residues equals −N times the L-function of ψ at 0.
+/-- In plain words: For a nontrivial Dirichlet character ψ of modulus N, the sum of ψ(j) × j over
+the residues equals −N times the L-function of ψ at 0.
 
-**The weighted residue sum is a value of the L-function.** For a modulus
-`N` other than 1 and a nontrivial Dirichlet character `ψ` modulo `N`, the sum
+**The weighted residue sum is a value of the L-function.** For a
+nontrivial Dirichlet character `ψ` modulo `N`, the sum
 of each residue weighted by `ψ` equals `-N` times `L(ψ, 0)`. -/
 def weighted_sum_eq_LFunction_zero : Prop :=
-  ∀ (N : Nat) [NeZero N] (ψ : DirichletCharacter ℂ N), N ≠ 1 → ψ ≠ 1 →
+  ∀ (N : Nat) [NeZero N] (ψ : DirichletCharacter ℂ N), ψ ≠ 1 →
     ∑ j : ZMod N, ψ j * (j.val : ℂ) = -(N : ℂ) * DirichletCharacter.LFunction ψ 0
 
 /-- In plain words: For an odd Dirichlet character ψ, the sum of ψ(j) × j is nonzero exactly when

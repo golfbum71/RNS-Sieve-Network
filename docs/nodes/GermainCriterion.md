@@ -190,13 +190,13 @@ def character_transform : Prop :=
 <a id="weighted_sum_eq_lfunction_zero"></a>
 ### `weighted_sum_eq_LFunction_zero`
 
-For a nontrivial Dirichlet character ψ of modulus N other than 1, the sum of ψ(j) × j over the residues equals −N times the L-function of ψ at 0.
+For a nontrivial Dirichlet character ψ of modulus N, the sum of ψ(j) × j over the residues equals −N times the L-function of ψ at 0.
 
-For a nontrivial Dirichlet character of modulus N other than 1, the character-weighted residue sum equals minus N times the L-function at 0.
+For a nontrivial Dirichlet character of modulus N, the character-weighted residue sum equals minus N times the L-function at 0.
 
 **In mathematical notation:**
 
-For $`N \ne 1`$ and a character $`\psi`$ mod $`N`$ other than the trivial one:
+For a character $`\psi`$ mod $`N`$ other than the trivial one:
 
 
 ```math
@@ -204,14 +204,14 @@ For $`N \ne 1`$ and a character $`\psi`$ mod $`N`$ other than the trivial one:
 ```
 
 ```lean
-/-- In plain words: For a nontrivial Dirichlet character ψ of modulus N other than 1, the sum of
-ψ(j) × j over the residues equals −N times the L-function of ψ at 0.
+/-- In plain words: For a nontrivial Dirichlet character ψ of modulus N, the sum of ψ(j) × j over
+the residues equals −N times the L-function of ψ at 0.
 
-**The weighted residue sum is a value of the L-function.** For a modulus
-`N` other than 1 and a nontrivial Dirichlet character `ψ` modulo `N`, the sum
+**The weighted residue sum is a value of the L-function.** For a
+nontrivial Dirichlet character `ψ` modulo `N`, the sum
 of each residue weighted by `ψ` equals `-N` times `L(ψ, 0)`. -/
 def weighted_sum_eq_LFunction_zero : Prop :=
-  ∀ (N : Nat) [NeZero N] (ψ : DirichletCharacter ℂ N), N ≠ 1 → ψ ≠ 1 →
+  ∀ (N : Nat) [NeZero N] (ψ : DirichletCharacter ℂ N), ψ ≠ 1 →
     ∑ j : ZMod N, ψ j * (j.val : ℂ) = -(N : ℂ) * DirichletCharacter.LFunction ψ 0
 ```
 
@@ -377,9 +377,9 @@ def split_add_wheel : Prop :=
 <a id="split_fewer_parts"></a>
 ### `split_fewer_parts`
 
-An even split into k parts gives an even split into h parts for every h dividing k.
+If the signed remainder sum vanishes for k parts, it vanishes for every h dividing k (for prime wheels: an even split into k parts gives one into h parts).
 
-An even split into k parts gives an even split into h parts for every h dividing k (Germain's Proposition 2.1 (d)), in remainder form.
+If the signed remainder sum vanishes for k parts, it vanishes for every h dividing k (Germain's Proposition 2.1 (d)); for prime wheels, an even split into k parts gives one into h parts.
 
 **In mathematical notation:**
 
@@ -711,6 +711,7 @@ How this node was found and built, including changes of approach that the final 
 - 2026-11-06: GermainCriterion: Erdős's conjecture and Corollary 1.4 built clean; docs and graph
 - 2026-11-06: HurwitzZetaZero and GermainCriterion: fully proved from Mathlib; docs and graph
 - 2026-12-30: Tau Ceti tool review, round 1 (Geoffrey Fischer's choice: coprime for the three character steps, prime for the rest): character_transform, coprime_split_iff_characters and all_residues_split_iff_wheels assume each wheel coprime to k; split_add_wheel and split_remove_dividing_wheel drop q not in W, p not in W and W nonempty; split_iff_nondividing_wheels and the three two-wheel claims drop 0 < k; L(chi, 0) is not 0 from Mathlib's LFunction_eq_zero_iff_of_re_nonpos; duplicated helpers removed; docstrings say when the remainder form is the even split.
+- 2026-12-30: Tau Ceti tool review, round 2: weighted_sum_eq_LFunction_zero drops N not 1 (it follows from a nontrivial character); the even-character sum comes from Mathlib's value of L at 0 for even functions; the third two-wheel case is its own lemma; split_fewer_parts text says when it is the even split.
 
 ## Files
 

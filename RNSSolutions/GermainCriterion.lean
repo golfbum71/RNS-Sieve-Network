@@ -103,6 +103,67 @@ private theorem pair_mod_cases {X W k : Nat} (hX : X < k) (hW : W < k)
   · exfalso
     nlinarith
 
+/-- **The third case of Germain's Corollary 1.4.** If `p * p` leaves remainder 1 and `p + q` is a
+multiple of `k`, the four remainders of `a p q`, `a q`, `a p` and `a` cancel in pairs. -/
+private theorem pair_remainders_cancel_of_sq {p q k : Nat} (a : Nat) (hk : 0 < k)
+    (hsq : p * p % k = 1 % k) (hneg : (p + q) % k = 0) :
+    ((a * (p * q) % k : Nat) : Int) - ((a * q % k : Nat) : Int)
+      - ((a * p % k : Nat) : Int) + ((a % k : Nat) : Int) = 0 := by
+  set X := a * (p * q) % k with hXdef
+  set Y := a * q % k with hYdef
+  set Z := a * p % k with hZdef
+  set W := a % k with hWdef
+  have hX : X < k := Nat.mod_lt _ hk
+  have hY : Y < k := Nat.mod_lt _ hk
+  have hZ : Z < k := Nat.mod_lt _ hk
+  have hWk : W < k := Nat.mod_lt _ hk
+  -- `p q + 1` is a multiple of `k`: p q + 1 ≡ p q + p p = p (p + q) ≡ 0.
+  have hpq1 : (p * q + 1) % k = 0 := by
+    have e1 : p * (p + q) ≡ 0 [MOD k] := by
+      have : p + q ≡ 0 [MOD k] := by rw [Nat.ModEq, hneg, Nat.zero_mod]
+      simpa using this.mul_left p
+    have e2 : p * q + 1 ≡ p * q + p * p [MOD k] := Nat.ModEq.add_left _ hsq.symm
+    have e3 : p * q + 1 ≡ 0 [MOD k] := e2.trans (by rw [show p * q + p * p = p * (p + q) by ring]; exact e1)
+    simpa [Nat.ModEq] using e3
+  -- so X + W and Y + Z are multiples of k,
+  have hXW : (X + W) % k = 0 := by
+    rw [hXdef, hWdef, ← Nat.add_mod]
+    have e : a * (p * q) + a = a * (p * q + 1) := by ring
+    rw [e, Nat.mul_mod, hpq1, Nat.mul_zero, Nat.zero_mod]
+  have hYZ : (Y + Z) % k = 0 := by
+    rw [hYdef, hZdef, ← Nat.add_mod]
+    have e : a * q + a * p = a * (p + q) := by ring
+    rw [e, Nat.mul_mod, hneg, Nat.mul_zero, Nat.zero_mod]
+  -- `W = 0` exactly when `Z = 0`, since `p` shares no factor with `k`
+  have hWZ : W = 0 ↔ Z = 0 := by
+    constructor
+    · intro h
+      rw [hZdef, Nat.mul_mod, ← hWdef, h, Nat.zero_mul, Nat.zero_mod]
+    · intro h
+      have h2 : a * p * p % k = 0 := by
+        rw [Nat.mul_mod, ← hZdef, h, Nat.zero_mul, Nat.zero_mod]
+      have h3 : a * p * p % k = a % k := by
+        rw [Nat.mul_assoc]
+        exact mul_mod_of_mod_one hsq a
+      rw [hWdef, ← h3, h2]
+  -- Each pair adds up to 0 or to k; check the four combinations.
+  rcases pair_mod_cases hX hWk hXW with h1 | h1 <;>
+    rcases pair_mod_cases hY hZ hYZ with h2 | h2
+  · have : X = 0 := by omega
+    have : W = 0 := by omega
+    have : Y = 0 := by omega
+    have : Z = 0 := by omega
+    omega
+  · exfalso
+    have hW0 : W = 0 := by omega
+    have hZ0 := hWZ.mp hW0
+    omega
+  · exfalso
+    have hZ0 : Z = 0 := by omega
+    have hW0 := hWZ.mpr hZ0
+    omega
+  · omega
+
 /-- The claim `two_wheel_split_of_remainders`, from Sawtooth's remainder form of an even split. -/
 theorem two_wheel_split_of_remainders_step
     (h_cancel : RNS.Sawtooth.even_split_iff_remainders_cancel) :
@@ -125,62 +186,7 @@ theorem two_wheel_split_of_remainders_step
   · -- `q` leaves remainder 1: the same with the roles swapped.
     rw [mul_mod_of_mod_one h1 a, show a * (p * q) = a * p * q by ring, mul_mod_of_mod_one h1]
     ring
-  · -- `p * p` leaves remainder 1 and `p + q` is a multiple of `k`
-    -- the four remainders
-    set X := a * (p * q) % k with hXdef
-    set Y := a * q % k with hYdef
-    set Z := a * p % k with hZdef
-    set W := a % k with hWdef
-    have hX : X < k := Nat.mod_lt _ hk
-    have hY : Y < k := Nat.mod_lt _ hk
-    have hZ : Z < k := Nat.mod_lt _ hk
-    have hWk : W < k := Nat.mod_lt _ hk
-    -- `p q + 1` is a multiple of `k`: p q + 1 ≡ p q + p p = p (p + q) ≡ 0.
-    have hpq1 : (p * q + 1) % k = 0 := by
-      have e1 : p * (p + q) ≡ 0 [MOD k] := by
-        have : p + q ≡ 0 [MOD k] := by rw [Nat.ModEq, hneg, Nat.zero_mod]
-        simpa using this.mul_left p
-      have e2 : p * q + 1 ≡ p * q + p * p [MOD k] := Nat.ModEq.add_left _ hsq.symm
-      have e3 : p * q + 1 ≡ 0 [MOD k] := e2.trans (by rw [show p * q + p * p = p * (p + q) by ring]; exact e1)
-      simpa [Nat.ModEq] using e3
-    -- so X + W and Y + Z are multiples of k,
-    have hXW : (X + W) % k = 0 := by
-      rw [hXdef, hWdef, ← Nat.add_mod]
-      have e : a * (p * q) + a = a * (p * q + 1) := by ring
-      rw [e, Nat.mul_mod, hpq1, Nat.mul_zero, Nat.zero_mod]
-    have hYZ : (Y + Z) % k = 0 := by
-      rw [hYdef, hZdef, ← Nat.add_mod]
-      have e : a * q + a * p = a * (p + q) := by ring
-      rw [e, Nat.mul_mod, hneg, Nat.mul_zero, Nat.zero_mod]
-    -- `W = 0` exactly when `Z = 0`, since `p` shares no factor with `k`
-    have hWZ : W = 0 ↔ Z = 0 := by
-      constructor
-      · intro h
-        rw [hZdef, Nat.mul_mod, ← hWdef, h, Nat.zero_mul, Nat.zero_mod]
-      · intro h
-        have h2 : a * p * p % k = 0 := by
-          rw [Nat.mul_mod, ← hZdef, h, Nat.zero_mul, Nat.zero_mod]
-        have h3 : a * p * p % k = a % k := by
-          rw [Nat.mul_assoc]
-          exact mul_mod_of_mod_one hsq a
-        rw [hWdef, ← h3, h2]
-    -- Each pair adds up to 0 or to k; check the four combinations.
-    rcases pair_mod_cases hX hWk hXW with h1 | h1 <;>
-      rcases pair_mod_cases hY hZ hYZ with h2 | h2
-    · have : X = 0 := by omega
-      have : W = 0 := by omega
-      have : Y = 0 := by omega
-      have : Z = 0 := by omega
-      omega
-    · exfalso
-      have hW0 : W = 0 := by omega
-      have hZ0 := hWZ.mp hW0
-      omega
-    · exfalso
-      have hZ0 : Z = 0 := by omega
-      have hW0 := hWZ.mpr hZ0
-      omega
-    · omega
+  · exact pair_remainders_cancel_of_sq a hk hsq hneg
 
 /-! ## The analytic input: odd primitive characters -/
 
@@ -303,7 +309,8 @@ theorem character_transform_holds : character_transform := by
 theorem weighted_sum_eq_LFunction_zero_step
     (h_hz : RNS.HurwitzZetaZero.hurwitz_zeta_at_zero) :
     weighted_sum_eq_LFunction_zero := by
-  intro N _ ψ hN1 hψ
+  intro N _ ψ hψ
+  have hN1 : N ≠ 1 := fun h => hψ (DirichletCharacter.level_one' ψ h)
   have hNpos : (0 : ℝ) < N := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne N)
   have hN0 : (N : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr (NeZero.ne N)
   -- Each Hurwitz zeta value at 0 is 1/2 − j/N,
@@ -340,9 +347,9 @@ theorem odd_primitive_weighted_sum_ne_zero_step
     (h_hz : RNS.HurwitzZetaZero.hurwitz_zeta_at_zero) :
     odd_primitive_weighted_sum_ne_zero := by
   intro N _ χ hprim hodd
-  obtain ⟨hN1, hχ1⟩ := odd_level_and_nontrivial hodd
+  have hχ1 := (odd_level_and_nontrivial hodd).2
   have hN0 : (N : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr (NeZero.ne N)
-  rw [weighted_sum_eq_LFunction_zero_step h_hz N χ hN1 hχ1]
+  rw [weighted_sum_eq_LFunction_zero_step h_hz N χ hχ1]
   exact mul_ne_zero (neg_ne_zero.mpr hN0)
     (odd_primitive_LFunction_zero_ne_zero_holds N χ hprim hodd)
 
@@ -352,7 +359,7 @@ theorem odd_weighted_sum_ne_zero_iff_step
     odd_weighted_sum_ne_zero_iff := by
   intro k _ ψ hodd
   -- ψ is not on modulus 1 and is not trivial.
-  obtain ⟨hk1, hψ1⟩ := odd_level_and_nontrivial hodd
+  have hψ1 := (odd_level_and_nontrivial hodd).2
   have hk0 : (k : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr (NeZero.ne k)
   haveI : NeZero ψ.conductor := ⟨ψ.conductor_ne_zero⟩
   -- the primitive character behind `ψ` is odd and primitive
@@ -364,7 +371,7 @@ theorem odd_weighted_sum_ne_zero_iff_step
   rw [ψ.changeLevel_primitiveCharacter] at hL
   simp only [neg_zero, Complex.cpow_zero, mul_one] at hL
   -- The weighted sum is −k × L(primitive, 0) × product over primes of k of (1 − primitive(p)).
-  rw [weighted_sum_eq_LFunction_zero_step h_hz k ψ hk1 hψ1, hL]
+  rw [weighted_sum_eq_LFunction_zero_step h_hz k ψ hψ1, hL]
   -- Two directions.
   constructor
   -- If the primitive character is 1 at a prime of k, the product has a zero factor.
@@ -390,31 +397,15 @@ private theorem inv_even {k : Nat} {χ : DirichletCharacter ℂ k} (h : χ.Even)
   rw [MulChar.inv_apply_eq_inv', h]
   norm_num
 
-/-- For an even nontrivial character the weighted residue sum is 0: pairing each
-residue with its negative turns the sum into the modulus times the plain sum,
-minus itself. -/
-private theorem weightedSum_even_eq_zero {k : Nat} [NeZero k] (ψ : DirichletCharacter ℂ k)
+/-- For an even nontrivial character the weighted residue sum is 0: it is `-k` times
+`L(ψ, 0) = -ψ(0)/2` (Mathlib's value at 0 for even functions), and `ψ(0) = 0`. -/
+private theorem weightedSum_even_eq_zero (h_hz : RNS.HurwitzZetaZero.hurwitz_zeta_at_zero)
+    {k : Nat} [NeZero k] (ψ : DirichletCharacter ℂ k)
     (heven : ψ.Even) (hψ : ψ ≠ 1) : ∑ j : ZMod k, ψ j * (j.val : ℂ) = 0 := by
   have hk1 : k ≠ 1 := fun h => hψ (DirichletCharacter.level_one' ψ h)
-  have hs0 : ∑ j : ZMod k, ψ j = 0 := MulChar.sum_eq_zero_of_ne_one hψ
-  have hneg : ∑ j : ZMod k, ψ j * (j.val : ℂ) = ∑ j : ZMod k, ψ j * ((k : ℂ) - j.val) := by
-    rw [← Equiv.sum_comp (Equiv.neg (ZMod k)) (fun j : ZMod k => ψ j * (j.val : ℂ))]
-    refine Finset.sum_congr rfl (fun j _ => ?_)
-    simp only [Equiv.neg_apply]
-    rw [DirichletCharacter.Even.eval_neg ψ j heven]
-    by_cases hj : j = 0
-    · subst hj
-      rw [ψ.map_zero' hk1, zero_mul, zero_mul]
-    · rw [ZMod.neg_val, if_neg hj, Nat.cast_sub (ZMod.val_lt j).le]
-  have hsum : ∑ j : ZMod k, ψ j * ((k : ℂ) - j.val)
-      = (∑ j : ZMod k, ψ j) * k - ∑ j : ZMod k, ψ j * (j.val : ℂ) := by
-    rw [Finset.sum_mul, ← Finset.sum_sub_distrib]
-    exact Finset.sum_congr rfl (fun j _ => by ring)
-  rw [hsum, hs0, zero_mul, zero_sub] at hneg
-  have h2 : (2 : ℂ) * ∑ j : ZMod k, ψ j * (j.val : ℂ) = 0 := by linear_combination hneg
-  rcases mul_eq_zero.mp h2 with h | h
-  · norm_num at h
-  · exact h
+  rw [weighted_sum_eq_LFunction_zero_step h_hz k ψ hψ, DirichletCharacter.LFunction,
+    ZMod.LFunction_apply_zero_of_even heven.to_fun, ψ.map_zero' hk1]
+  simp
 
 /-- At a unit, the inverse character is the character at the inverse residue. -/
 private theorem inv_apply_unit {k : Nat} (χ : DirichletCharacter ℂ k) {j : ZMod k}
@@ -484,7 +475,7 @@ theorem coprime_split_iff_characters_step
             rw [← ZMod.coe_unitOfCoprime p (hW p hp)]
             exact Units.isUnit _
           rw [Finset.prod_eq_zero hp (by rw [h1, MulChar.one_apply hunit, sub_self]), zero_mul]
-        · rw [weightedSum_even_eq_zero χ⁻¹ (inv_even heven) (inv_ne_one.mpr h1), mul_zero]
+        · rw [weightedSum_even_eq_zero h_hz χ⁻¹ (inv_even heven) (inv_ne_one.mpr h1), mul_zero]
       · rcases hχ χ hodd with ⟨p, hp, hp1⟩ | ⟨p, hp, hp1⟩
         · rw [Finset.prod_eq_zero hp (by rw [hp1, sub_self]), zero_mul]
         · have hz : ∑ i : ZMod k, χ⁻¹ i * (i.val : ℂ) = 0 := by
