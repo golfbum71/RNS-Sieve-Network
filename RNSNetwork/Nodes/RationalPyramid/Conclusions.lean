@@ -85,13 +85,13 @@ def pair_has_one_middle : Prop :=
       ({x, partner kept₁ left_out₁ x} : Set ℝ) = {y, partner kept₂ left_out₂ y} →
         (kept₁ + left_out₁) / 2 = (kept₂ + left_out₂) / 2
 
-/-- In plain words: Every spot in the pyramid of fractions comes from exactly one fraction in lowest
+/-- In plain words: Every spot in the pyramid except 0 over 0 comes from exactly one start in lowest
 terms and exactly one multiple of it.
 
-**One start, one multiple.** A positive top and any bottom are a common
+**One start, one multiple.** A top and a bottom, not both 0, are a common
 multiple times a top and bottom with no shared factor, in exactly one way. -/
 def start_and_multiple : Prop :=
-  ∀ top bottom : Nat, 0 < top →
+  ∀ top bottom : Nat, top ≠ 0 ∨ bottom ≠ 0 →
     ∃! t : Nat × Nat × Nat, 0 < t.2.2 ∧ Nat.Coprime t.1 t.2.1 ∧
       top = t.2.2 * t.1 ∧ bottom = t.2.2 * t.2.1
 
@@ -100,13 +100,13 @@ repeats, such as 1/2, 2/4, 3/6, ... -/
 def skips (top bottom : Nat) : Set (Nat × Nat) :=
   {s | ∃ k : Nat, 0 < k ∧ s = (k * top, k * bottom)}
 
-/-- In plain words: The repeats of any fraction in the pyramid never end, yet the set of their
-values has just one member.
+/-- In plain words: The repeats of any fraction (any top over a positive bottom) never end, yet the
+set of their values has just one member.
 
-**Endless skips, one value.** The skips of a fraction with a positive top are
-infinite, and the set of their values is the single value of the fraction. -/
+**Endless skips, one value.** The skips of a fraction with a positive bottom
+are infinite, and the set of their values is the single value of the fraction. -/
 def endless_skips_one_value : Prop :=
-  ∀ top bottom : Nat, 0 < top →
+  ∀ top bottom : Nat, 0 < bottom →
     (skips top bottom).Infinite ∧
     {q : ℚ | ∃ s ∈ skips top bottom, q = (s.1 : ℚ) / (s.2 : ℚ)} =
       {(top : ℚ) / (bottom : ℚ)}
