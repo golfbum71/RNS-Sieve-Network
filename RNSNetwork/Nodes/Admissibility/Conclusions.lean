@@ -54,8 +54,8 @@ def zero_two_four_not_admissible : Prop :=
 
 /-- In plain words: An evenly spaced run of numbers, with the spacing and length you choose, is
 never ruled out by any wheel (passes the admissibility test) exactly when every prime up to the
-run's length divides the spacing. Whether runs of primes with such a nonzero spacing really go on
-forever is the open prime k-tuples conjecture.
+run's length divides the spacing. Whether such a run of primes occurs for infinitely many starting
+points, for an admissible nonzero spacing, is the open prime k-tuples conjecture.
 
 **The pattern form of the Lagrange–Waring condition.** The classical theorem is
 about increasing runs of actual primes and goes one way: the run forces the

@@ -127,7 +127,7 @@ def zero_two_four_not_admissible : Prop :=
 <a id="ap_offsets_admissible_iff"></a>
 ### `ap_offsets_admissible_iff`
 
-An evenly spaced run of numbers, with the spacing and length you choose, is never ruled out by any wheel (passes the admissibility test) exactly when every prime up to the run's length divides the spacing. Whether runs of primes with such a nonzero spacing really go on forever is the open prime k-tuples conjecture.
+An evenly spaced run of numbers, with the spacing and length you choose, is never ruled out by any wheel (passes the admissibility test) exactly when every prime up to the run's length divides the spacing. Whether such a run of primes occurs for infinitely many starting points, for an admissible nonzero spacing, is the open prime k-tuples conjecture.
 
 An evenly spaced run is admissible exactly when every prime up to its length divides the spacing (the pattern form of the Lagrange-Waring condition, both directions, any spacing).
 
@@ -143,8 +143,8 @@ For every spacing $`d \ge 0`$ and every length $`k \ge 0`$:
 ```lean
 /-- In plain words: An evenly spaced run of numbers, with the spacing and length you choose, is
 never ruled out by any wheel (passes the admissibility test) exactly when every prime up to the
-run's length divides the spacing. Whether runs of primes with such a nonzero spacing really go on
-forever is the open prime k-tuples conjecture.
+run's length divides the spacing. Whether such a run of primes occurs for infinitely many starting
+points, for an admissible nonzero spacing, is the open prime k-tuples conjecture.
 
 **The pattern form of the Lagrange–Waring condition.** The classical theorem is
 about increasing runs of actual primes and goes one way: the run forces the
@@ -193,6 +193,7 @@ How this node was found and built, including changes of approach that the final 
 - 2026-12-07: Tie the progression nodes together: Admissibility -> ShieldCertificates (re-applied on current main from progression-arrows)
 - 2026-12-28: Outside review: admissible_of_large_primes renamed admissible_of_small_primes (its hypothesis is about the small primes; statement unchanged); the texts now state the nonzero spacing
 - 2026-12-28: ap_offsets_admissible_iff strengthened: the nonzero-spacing condition was not needed and is gone; the texts now separate this pattern form from the classical theorem about primes
+- 2026-12-30: Tau Ceti tool review (foundations-3, round 1): the prime k-tuples sentence now says the conjecture is about infinitely many starting points, not one run going on forever.
 
 ## Used by
 
