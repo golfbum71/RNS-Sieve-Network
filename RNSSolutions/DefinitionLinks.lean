@@ -12,7 +12,6 @@ import RNSNetwork.Nodes.AdmissibleTuplesTauCeti.Conclusions
 import RNSNetwork.Nodes.BrunTwinCount.Conclusions
 import RNSNetwork.Nodes.BrocardPhases.Conclusions
 import RNSNetwork.Nodes.BrocardPrediction.Conclusions
-import RNSNetwork.Nodes.TwinSquareWindow.Conclusions
 import RNSNetwork.Nodes.TwinIndexForms.Conclusions
 import RNSNetwork.Nodes.GallagherLocal.Conclusions
 import RNSNetwork.Nodes.HensleyRichards.Conclusions
@@ -146,37 +145,6 @@ theorem wheels_eq_wheels_below (p : ℕ) :
     omega
   · rintro ⟨hr, hp, h5⟩
     exact ⟨by omega, by omega, hr, hp⟩
-
-/-! ## `TwinSquareWindow` against the Vocabulary and `TwinIndexForms` -/
-
-/-- **Link.** `open_upto p n` (no prime up to `p` divides `n`) is the
-negation of the Vocabulary's `legendre_blocked p n`. -/
-theorem open_upto_iff_not_blocked (p n : ℕ) :
-    RNS.TwinSquareWindow.open_upto p n ↔ ¬ legendre_blocked p n := by
-  unfold RNS.TwinSquareWindow.open_upto legendre_blocked
-  constructor
-  · rintro h ⟨q, hq, hqp, hd⟩
-    exact h q hq hqp hd
-  · intro h q hq hqp hd
-    exact h ⟨q, hq, hqp, hd⟩
-
-/-- **Link.** For a prime `p`, `next_prime_after p q` is the Vocabulary's
-`consecutive_primes p q`. (`next_prime_after` does not ask `p` to be prime;
-that is the only difference.) -/
-theorem next_prime_after_iff (p q : ℕ) (hp : p.Prime) :
-    RNS.TwinSquareWindow.next_prime_after p q ↔ consecutive_primes p q := by
-  unfold RNS.TwinSquareWindow.next_prime_after consecutive_primes
-  constructor
-  · rintro ⟨hq, hpq, h⟩
-    exact ⟨hp, hq, hpq, fun r hr h1 h2 => h r h1 h2 hr⟩
-  · rintro ⟨-, hq, hpq, h⟩
-    exact ⟨hq, hpq, fun r h1 h2 hr => h r hr h1 h2⟩
-
-/-- **Link.** The two copies of the twin prime conjecture, in
-`TwinSquareWindow` and `TwinIndexForms`, are the same statement. -/
-theorem twinSquareWindow_twin_prime_conjecture_iff_twinIndexForms :
-    RNS.TwinSquareWindow.twin_prime_conjecture ↔ RNS.TwinIndexForms.twin_prime_conjecture :=
-  Iff.rfl
 
 /-! ## Gallagher's one-wheel factor and the singular series factor -/
 

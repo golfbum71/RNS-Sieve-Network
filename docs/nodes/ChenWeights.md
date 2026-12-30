@@ -21,13 +21,13 @@ $`\tau(n)`$ is the number of ways to write $`n = p_1 p_2 p_3`$ with primes $`p_1
 <a id="chen_weight_le"></a>
 ### `chen_weight_le`
 
-For any cut-off and any number from 1 up to just below its cube, Chen's weight (1 minus half its small prime factors, minus half its splittings as small prime × two large primes, minus half its squared small prime factors) is at most 1 if the number has at most two prime factors, and at most 0 otherwise.
+For any cut-off and any number below its cube, Chen's weight (1 minus half its small prime factors, minus half its splittings as small prime × two large primes, minus half its squared small prime factors) is at most 1 if the number has at most two prime factors, and at most 0 otherwise.
 
 Below the cube of the cutoff, one minus half the wheel factors, half the wheel-times-two-large-primes splittings and half the squared wheel factors is at most the indicator of having at most two prime factors.
 
 **In mathematical notation:**
 
-For $`1 \le n < y^3`$:
+For $`n < y^3`$:
 
 
 ```math
@@ -35,18 +35,18 @@ For $`1 \le n < y^3`$:
 ```
 
 ```lean
-/-- In plain words: For any cut-off and any number from 1 up to just below its cube, Chen's weight (1
+/-- In plain words: For any cut-off and any number below its cube, Chen's weight (1
 minus half its small prime factors, minus half its splittings as small prime × two large primes,
 minus half its squared small prime factors) is at most 1 if the number has at most two prime
 factors, and at most 0 otherwise.
 
 **Chen's weight is at most the indicator of at most two prime factors.**
-For `1 ≤ n < y ^ 3`: one minus half the wheels dividing `n`, minus half the
+For `n < y ^ 3`: one minus half the wheels dividing `n`, minus half the
 ways of writing `n` as a wheel times two primes at least `y`, minus half the
 wheels whose square divides `n`, is at most 1 if `n` has at most two prime
 factors (with repetition) and at most 0 otherwise. -/
 def chen_weight_le : Prop :=
-  ∀ y n : Nat, 1 ≤ n → n < y ^ 3 →
+  ∀ y n : Nat, n < y ^ 3 →
     1 - ((small_factors y n).card : ℝ) / 2 - ((chen_triples y n).card : ℝ) / 2
         - ((small_square_factors y n).card : ℝ) / 2
       ≤ if ArithmeticFunction.cardFactors n ≤ 2 then (1 : ℝ) else 0
@@ -58,17 +58,17 @@ def chen_weight_le : Prop :=
 - `chen_triples` (this node) — The ways of writing `n` as a wheel (a prime below `y`) times two primes at least `y`, the smaller of the two first.
 - `small_square_factors` (this node) — The wheels (primes below `y`) whose square divides `n`.
 
-**Rests on:** no other node (Mathlib and the Vocabulary only)
+**Rests on:** [`AlmostPrimeWindow.window_almost_prime`](AlmostPrimeWindow.md#window_almost_prime)
 
-**Proof:** `RNS.ChenWeights.chen_weight_le_holds` in [`RNSSolutions/ChenWeights.lean`](../../RNSSolutions/ChenWeights.lean)
+**Proof:** `RNS.ChenWeights.chen_weight_le_step` in [`RNSSolutions/ChenWeights.lean`](../../RNSSolutions/ChenWeights.lean)
 
 ## Explanation
 
-For numbers between x to the 2/3 and x, being prime or a product of two primes is at least one, minus half the count of primes up to the cube root dividing it, minus half the count of its factorizations into three primes with only the first below the cube root, minus half the count of small primes whose square divides it. A finite inequality on factorizations; the weight Chen's theorem sieves with. Tao, Supplement 5, Lemma 11. As proved, differs from the plan: stated with a cutoff y in place of the cube root of x (wheels are the primes below y), and for every number from 1 up to just below y cubed, a wider range than Tao's numbers between x to the 2/3 and x; the weight is at most 1 when the number has at most two prime factors and at most 0 otherwise.
+For numbers between x to the 2/3 and x, having at most two prime factors (counted with repetition) is at least one, minus half the count of primes up to the cube root dividing it, minus half the count of its factorizations into three primes with only the first below the cube root, minus half the count of small primes whose square divides it. A finite inequality on factorizations; the weight Chen's theorem sieves with. Tao, Supplement 5, Lemma 11. As proved, differs from the plan: stated with a cutoff y in place of the cube root of x (wheels are the primes below y), and for every number below y cubed, a wider range than Tao's numbers between x to the 2/3 and x; the weight is at most 1 when the number has at most two prime factors and at most 0 otherwise.
 
 **What it adds:** AlmostPrimeWindow shows survivors below the cube of the cutoff have at most two prime factors; this node gives the weight that lets a sieve count them from below, including numbers with one wheel factor.
 
-**Key step:** cardFactors_le_two: a number below y³ whose prime factors are all at least y has at most two of them; so a number with three or more prime factors must have a small prime factor, and the case analysis shows the weight is then at most 0.
+**Key step:** AlmostPrimeWindow.window_almost_prime: a number above 1 and below y³ whose prime factors are all at least y is prime or a product of two primes; so a number with three or more prime factors must have a small prime factor, and the case analysis (exists_chen_triple for one small factor without its square) shows the weight is then at most 0.
 
 ## Published sources
 
@@ -80,7 +80,6 @@ Published work this node rests on or relates to; each entry says how.
 
 Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
 
-- [`AlmostPrimeWindow`](AlmostPrimeWindow.md) — survivors that are primes or semiprimes; the proof re-derives the needed form (at most two prime factors, all at least the cut-off, below its cube) as a private lemma, because window_almost_prime is stated for wheel-free numbers from the cut-off on and the weight works with prime-factor counts directly
 - [`LowerBoundSieve`](LowerBoundSieve.md) — the lower sieve these weights feed
 - [`ParityBarrier`](ParityBarrier.md) — why weights cannot remove the semiprimes
 
@@ -90,6 +89,7 @@ How this node was found and built, including changes of approach that the final 
 
 - 2026-11-08: Plan 11 nodes from Ford Ch. 5-9 and other sieve lecture notes
 - 2026-11-08: ChenWeights: Chen's weight below the cube of the cutoff (draft)
+- 2026-12-30: Tau Ceti tool review (mid-2, round 1): now a step from AlmostPrimeWindow.window_almost_prime (the private copy of the cube-window fact is gone); 1 ≤ n dropped (0 has no prime factors); the Chen-triple case is its own lemma and the two-prime split comes from the shared WheelFacts.split_below_cube; the docs say 'at most two prime factors' (1 included).
 
 ## Files
 

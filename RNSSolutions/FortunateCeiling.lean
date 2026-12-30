@@ -97,46 +97,13 @@ theorem composite_shift_at_least_ceiling_holds : composite_shift_at_least_ceilin
   -- so L² ≤ m.
   exact le_trans (Nat.mul_le_mul h1 h1) h2
 
-/-- The claim `composite_shift_semiprime_below_cube`. -/
+/-- The claim `composite_shift_semiprime_below_cube`: every prime factor of the shift is at least
+`L`, so below `L³` a composite shift is two primes (shared `WheelFacts.split_below_cube`). -/
 theorem composite_shift_semiprime_below_cube_holds : composite_shift_semiprime_below_cube := by
   intro L m hm hnp hP hcube
-  -- Let p be the smallest prime factor of m; it is at least L.
-  have hpP : m.minFac.Prime := Nat.minFac_prime (by omega)
-  have hpL : L ≤ m.minFac := minFac_ge L m hm hP
-  -- Write m = p × r.
-  obtain ⟨r, hr⟩ := Nat.minFac_dvd m
-  generalize m.minFac = p at hr hpP hpL
-  -- r is not 1 (m is composite),
-  have hr1 : r ≠ 1 := by
-    rintro rfl
-    exact hnp (by rw [hr, mul_one]; exact hpP)
-  -- nor 0.
-  have hr0 : r ≠ 0 := by
-    rintro rfl
-    rw [mul_zero] at hr
-    omega
-  -- r is prime:
-  have hrp : r.Prime := by
-    by_contra hrp
-    -- otherwise its smallest prime factor divides m,
-    have hdm : r.minFac ∣ m := by
-      rw [hr]
-      exact Dvd.dvd.mul_left (Nat.minFac_dvd r) p
-    -- so it is at least L,
-    have hL2 : L ≤ r.minFac := factor_ge L m hm hP _ (Nat.minFac_prime hr1) hdm
-    -- and its square is at most r,
-    have hsq : r.minFac ^ 2 ≤ r := Nat.minFac_sq_le_self (by omega) hrp
-    rw [pow_two] at hsq
-    -- so r ≥ L²,
-    have hLLr : L * L ≤ r := le_trans (Nat.mul_le_mul hL2 hL2) hsq
-    -- and m = p r ≥ L³. Contradiction.
-    have hbig : L * L * L ≤ m := by
-      rw [hr, mul_assoc]
-      exact Nat.mul_le_mul hpL hLLr
-    exact absurd hcube (not_lt.mpr hbig)
-  -- So m = p × r with both prime.
-  rw [hr]
-  exact Nat.Prime.mul_isAlmostPrime_two hpP hrp
+  obtain ⟨p, r, hp, hr, -, -, rfl⟩ :=
+    RNS.WheelFacts.split_below_cube hm hnp hcube (fun q hq hqm => factor_ge L m hm hP q hq hqm)
+  exact Nat.Prime.mul_isAlmostPrime_two hp hr
 
 /-- **Routine.**
 

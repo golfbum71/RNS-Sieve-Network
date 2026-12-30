@@ -78,7 +78,7 @@ parts, it still has one when the lap is cut into any multiple of that number.
 
 **Good at a cycle, good at every multiple.** -/
 def good_lifts : Prop :=
-  ∀ (n d d' : ℕ) (R : Multiset ℤ), 0 < d' → d ∣ d' → good_at n d R → good_at n d' R
+  ∀ (n d d' : ℕ) (R : Multiset ℤ), d ∣ d' → good_at n d R → good_at n d' R
 ```
 
 **Terms used:**
@@ -145,7 +145,7 @@ remainders of a list for the cycle `d` are good, so are its remainders for any
 multiple `d'` of `d`. Read backwards: a list that is bad at the larger cycle was already bad at
 the smaller. -/
 def good_at_map_emod_of_dvd : Prop :=
-  ∀ (n d d' : ℕ) (R : Multiset ℤ), 0 < d' → d ∣ d' →
+  ∀ (n d d' : ℕ) (R : Multiset ℤ), d ∣ d' →
     good_at n d (R.map (fun r => r % (d : ℤ))) → good_at n d' (R.map (fun r => r % (d' : ℤ)))
 ```
 
@@ -213,6 +213,7 @@ How this node was found and built, including changes of approach that the final 
 - 2026-11-23: ModulusLift, FieldSizeTimes: statements and proofs (draft); LonelyConnections, JacobsthalTightness planned (cited) with links to the Jacobsthal nodes
 - 2026-11-23: ModulusLift, FieldSizeTimes: built clean (standard axioms); node list and graph with LonelyConnections, JacobsthalTightness
 - 2026-12-28: Outside review: bad_lists_lift renamed good_at_map_emod_of_dvd and proper_lifts renamed gcd_ne_one_of_dvd, after what they conclude; statements unchanged
+- 2026-12-30: Tau Ceti tool review (mid-2, round 1): good_lifts and good_at_map_emod_of_dvd drop the condition that the multiple is positive (with no parts the step 0 is far for every runner).
 
 ## Used by
 
