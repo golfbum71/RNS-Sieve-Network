@@ -57,12 +57,12 @@ def larger_sieve : Prop :=
 /-- In plain words: If the set sits on at most G positions of every wheel, it has at most (total
 weight − log N) divided by (total weight / G − log N) members.
 
-**Few open positions on every wheel.** If `A` occupies at most `G ≥ 1`
+**Few open positions on every wheel.** If `A` occupies at most `G`
 positions on every wheel of `S` and the total weight over `G` exceeds
 `log N`, then `A` has at most (total weight − log N) / (total weight / G −
 log N) members. -/
 def larger_sieve_few : Prop :=
-  ∀ (A S : Finset Nat) (M N G : Nat), (∀ a ∈ A, M ≤ a ∧ a < M + N) → 1 ≤ G →
+  ∀ (A S : Finset Nat) (M N G : Nat), (∀ a ∈ A, M ≤ a ∧ a < M + N) →
     (∀ q ∈ S, classes A q ≤ G) →
     Real.log N < (∑ q ∈ S, ArithmeticFunction.vonMangoldt q) / G →
     (A.card : ℝ) ≤ (∑ q ∈ S, ArithmeticFunction.vonMangoldt q - Real.log N) /

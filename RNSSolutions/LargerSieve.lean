@@ -231,9 +231,13 @@ theorem larger_sieve_holds : larger_sieve := by
 
 /-- The claim `larger_sieve_few`, from `larger_sieve`. -/
 theorem larger_sieve_few_holds : larger_sieve_few := by
-  intro A S M N G hA hG hcl hden
-  -- G is at least 1.
-  have hG' : (1 : ℝ) ≤ G := by exact_mod_cast hG
+  intro A S M N G hA hcl hden
+  -- G is at least 1: with G = 0 the weight condition would say log N < 0.
+  have hG' : (1 : ℝ) ≤ G := by
+    rcases Nat.eq_zero_or_pos G with h0 | h0
+    · rw [h0, Nat.cast_zero, div_zero] at hden
+      exact absurd hden (not_lt.mpr (Real.log_natCast_nonneg N))
+    · exact_mod_cast h0
   have hGpos : (0 : ℝ) < G := by linarith
   -- The total weight is not negative,
   have hs1 : 0 ≤ ∑ q ∈ S, vonMangoldt q := Finset.sum_nonneg fun q _ => vonMangoldt_nonneg

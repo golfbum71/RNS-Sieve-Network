@@ -342,7 +342,7 @@ private theorem sum_pow_div_factorial_le_exp {I : Finset ℕ} {b : ℕ → ℕ} 
 
 /-- The claim `brun_hooley_order`, from `brun_hooley_bound_exp`. -/
 theorem brun_hooley_order_step (hexp : brun_hooley_bound_exp) : brun_hooley_order := by
-  intro I P b S val X g L v hb hinj hX hg hL hLs hv hvV
+  intro I P b S val X g L v hb hinj hX hg hLs hv hvV
   -- The exponential form of the bound.
   have h := hexp I P b S val X g hb hX hg
   -- The full survival product is not negative.
@@ -366,7 +366,14 @@ theorem brun_hooley_order_step (hexp : brun_hooley_bound_exp) : brun_hooley_orde
           div_le_div_of_nonneg_left hE0 hv (hvV i hi)
       _ ≤ (L ^ (b i + 1) / ((b i + 1).factorial : ℝ)) / v := div_le_div_of_nonneg_right h1 hv.le
   -- Different stopping points give different terms of the series for e^L.
-  have hsum := sum_pow_div_factorial_le_exp hL hinj
+  have hsum : ∑ i ∈ I, L ^ (b i + 1) / ((b i + 1).factorial : ℝ) ≤ Real.exp L := by
+    rcases I.eq_empty_or_nonempty with hI | ⟨i, hi⟩
+    -- (with no ranges the sum is 0;
+    · rw [hI, Finset.sum_empty]
+      exact (Real.exp_pos L).le
+    -- otherwise L is at least one range's total share, so L ≥ 0.)
+    · exact sum_pow_div_factorial_le_exp
+        (le_trans (Finset.sum_nonneg fun q hq => (hg i hi q hq).1) (hLs i hi)) hinj
   -- So the whole exponent is at most e^L / v,
   have hexpo : ∑ i ∈ I, ((∑ q ∈ P i, g q) ^ (b i + 1) / ((b i + 1).factorial : ℝ)) /
       ∏ q ∈ P i, (1 - g q) ≤ Real.exp L / v := by

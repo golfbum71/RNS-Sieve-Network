@@ -184,7 +184,7 @@ most L and each range's survival product is at least v, then the survivors are a
 the survival product times e^(e^L / v), plus the remainders.
 
 **Bounded ranges.** If the stopping points are distinct even numbers, each
-range's total share is at most `L` (with `L ≥ 0`), each range's product of
+range's total share is at most `L`, each range's product of
 one minus the shares is at least `v > 0`, and the shares are below 1, then the
 sifted positions are at most `X` times the product over all the ranges, times
 e to the power `e ^ L / v`, plus the absolute remainders. The factor depends
@@ -193,7 +193,7 @@ def brun_hooley_order : Prop :=
   ∀ (I : Finset ℕ) (P : ℕ → Finset ℕ) (b : ℕ → ℕ) (S : Finset ℕ) (val : ℕ → ℕ) (X : ℝ)
     (g : ℕ → ℝ) (L v : ℝ),
     (∀ i ∈ I, Even (b i)) → Set.InjOn b I → 0 ≤ X →
-    (∀ i ∈ I, ∀ q ∈ P i, 0 ≤ g q ∧ g q < 1) → 0 ≤ L → (∀ i ∈ I, ∑ q ∈ P i, g q ≤ L) →
+    (∀ i ∈ I, ∀ q ∈ P i, 0 ≤ g q ∧ g q < 1) → (∀ i ∈ I, ∑ q ∈ P i, g q ≤ L) →
     0 < v → (∀ i ∈ I, v ≤ ∏ q ∈ P i, (1 - g q)) →
     ((sifted_positions I P S val).card : ℝ) ≤
       X * (∏ i ∈ I, ∏ q ∈ P i, (1 - g q)) * Real.exp (Real.exp L / v) +
