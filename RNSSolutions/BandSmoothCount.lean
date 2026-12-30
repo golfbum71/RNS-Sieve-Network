@@ -20,7 +20,7 @@ import Mathlib.Tactic.FieldSimp
 Imports claims only. The step takes Rankin's bound and Mertens' first theorem
 as named hypotheses; the arrows are joined in `RNSSolutions/Assemble.lean`.
 
-With `η = t / log z` (at most one half), Rankin's bound at the exponent `1 − η`
+With `η = t / log z` (below 1), Rankin's bound at the exponent `1 − η`
 gives `Y^(1 − η)` times the product over the wheels of `1 / (1 − u_p)`, with
 `u_p = p^η / p`. Here `p^η = e^s` with `s = η log p` between 0 and `t`, so
 `p^η ≤ 1 + s e^t` and `u_p ≤ e^t / p ≤ 1/2`. For `u` between 0 and 1/2,
@@ -108,12 +108,11 @@ theorem band_smooth_bound_step (hrk : rankin_upper) (hmf : mertens_first_upper) 
   intro W Y z t hz1 ht htz hW
   have hlogz : 0 < Real.log z := by linarith
   have hlogne : Real.log z ≠ 0 := hlogz.ne'
-  -- η = t / log z, at most one half
+  -- η = t / log z, below 1
   obtain ⟨η, hηdef⟩ : ∃ η : ℝ, η = t / Real.log z := ⟨_, rfl⟩
   have hη0 : 0 < η := by rw [hηdef]; exact div_pos ht hlogz
   have hηz : η * Real.log z = t := by rw [hηdef]; exact div_mul_cancel₀ t hlogz.ne'
-  have hη12 : η ≤ 1 / 2 := by
-    rw [hηdef, div_le_iff₀ hlogz]; linarith
+  have hη1 : η < 1 := by rw [hηdef]; exact (div_lt_one hlogz).mpr htz
   have hα : 0 < 1 - η := by linarith
   have hR := hrk W Y (1 - η) (fun p hp => (hW p hp).1) hα
   rcases Nat.eq_zero_or_pos Y with hY | hY

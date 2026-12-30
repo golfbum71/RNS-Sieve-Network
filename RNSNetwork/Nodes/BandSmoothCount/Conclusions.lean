@@ -37,13 +37,13 @@ namespace RNS.BandSmoothCount
 
 open RNS.SmoothNumbers
 
-/-- In plain words: For prime wheels each at most z and at least 2e^t (with t > 0, z ≥ 1 and 2t ≤ log
+/-- In plain words: For prime wheels each at most z and at least 2e^t (with t > 0, z ≥ 1 and t < log
 z), the numbers up to Y built only from those wheels number at most Y times e to the (−(t/log z) log
 Y + the sum of 1/p + t e^t (1 + (log 4 + 4)/log z) + e^(2t) times the sum of 1/p²).
 
 **The count of numbers built from a band of wheels.** -/
 def band_smooth_bound : Prop :=
-  ∀ (W : Finset ℕ) (Y : ℕ) (z t : ℝ), 1 ≤ z → 0 < t → 2 * t ≤ Real.log z →
+  ∀ (W : Finset ℕ) (Y : ℕ) (z t : ℝ), 1 ≤ z → 0 < t → t < Real.log z →
     (∀ p ∈ W, p.Prime ∧ (p : ℝ) ≤ z ∧ 2 * Real.exp t ≤ p) →
     ((factored_upto W Y).card : ℝ) ≤ Y * Real.exp (-(t / Real.log z) * Real.log Y
       + ∑ p ∈ W, 1 / (p : ℝ) + t * Real.exp t * (1 + (Real.log 4 + 4) / Real.log z)

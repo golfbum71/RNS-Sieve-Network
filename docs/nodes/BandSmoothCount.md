@@ -11,13 +11,13 @@
 <a id="band_smooth_bound"></a>
 ### `band_smooth_bound`
 
-For prime wheels each at most z and at least 2e^t (with t > 0, z ≥ 1 and 2t ≤ log z), the numbers up to Y built only from those wheels number at most Y times e to the (−(t/log z) log Y + the sum of 1/p + t e^t (1 + (log 4 + 4)/log z) + e^(2t) times the sum of 1/p²).
+For prime wheels each at most z and at least 2e^t (with t > 0, z ≥ 1 and t < log z), the numbers up to Y built only from those wheels number at most Y times e to the (−(t/log z) log Y + the sum of 1/p + t e^t (1 + (log 4 + 4)/log z) + e^(2t) times the sum of 1/p²).
 
 The numbers up to Y built from wheels between 2e^t and z number at most Y times an explicit exponential with the saving -(t / log z) log Y.
 
 **In mathematical notation:**
 
-If $`1 \le z`$, $`0 < t`$, $`2t \le \log z`$ and every $`p \in W`$ is a prime with $`2e^t \le p \le z`$, then
+If $`1 \le z`$, $`0 < t`$, $`t < \log z`$ and every $`p \in W`$ is a prime with $`2e^t \le p \le z`$, then
 
 
 ```math
@@ -25,13 +25,13 @@ If $`1 \le z`$, $`0 < t`$, $`2t \le \log z`$ and every $`p \in W`$ is a prime wi
 ```
 
 ```lean
-/-- In plain words: For prime wheels each at most z and at least 2e^t (with t > 0, z ≥ 1 and 2t ≤ log
+/-- In plain words: For prime wheels each at most z and at least 2e^t (with t > 0, z ≥ 1 and t < log
 z), the numbers up to Y built only from those wheels number at most Y times e to the (−(t/log z) log
 Y + the sum of 1/p + t e^t (1 + (log 4 + 4)/log z) + e^(2t) times the sum of 1/p²).
 
 **The count of numbers built from a band of wheels.** -/
 def band_smooth_bound : Prop :=
-  ∀ (W : Finset ℕ) (Y : ℕ) (z t : ℝ), 1 ≤ z → 0 < t → 2 * t ≤ Real.log z →
+  ∀ (W : Finset ℕ) (Y : ℕ) (z t : ℝ), 1 ≤ z → 0 < t → t < Real.log z →
     (∀ p ∈ W, p.Prime ∧ (p : ℝ) ≤ z ∧ 2 * Real.exp t ≤ p) →
     ((factored_upto W Y).card : ℝ) ≤ Y * Real.exp (-(t / Real.log z) * Real.log Y
       + ∑ p ∈ W, 1 / (p : ℝ) + t * Real.exp t * (1 + (Real.log 4 + 4) / Real.log z)
@@ -48,7 +48,7 @@ def band_smooth_bound : Prop :=
 
 ## Explanation
 
-For prime wheels each at most z and at least 2e^t (with t positive, z at least 1 and 2t at most log z), the numbers up to Y built only from those wheels number at most Y times e to the (-(t / log z) log Y + the sum of 1/p + t e^t (1 + (log 4 + 4) / log z) + e^(2t) times the sum of 1/p^2). Rankin's trick at the exponent 1 - t / log z, made explicit with Mertens' first theorem. The count that stage 2 of ErdosRankin needs for the numbers built from the middle wheels.
+For prime wheels each at most z and at least 2e^t (with t positive, z at least 1 and t below log z), the numbers up to Y built only from those wheels number at most Y times e to the (-(t / log z) log Y + the sum of 1/p + t e^t (1 + (log 4 + 4) / log z) + e^(2t) times the sum of 1/p^2). Rankin's trick at the exponent 1 - t / log z, made explicit with Mertens' first theorem. The count that stage 2 of ErdosRankin needs for the numbers built from the middle wheels.
 
 **What it adds:** SmoothNumbers' Rankin bound leaves the Euler product unevaluated; this evaluates it, so the saving e^(-(t / log z) log Y) can be weighed against an explicit cost.
 
@@ -74,6 +74,7 @@ How this node was found and built, including changes of approach that the final 
 - 2026-12-27: BandSmoothCount: draft, for ErdosRankin stage 2.
 - 2026-12-27: Built clean on the third GitHub build (standard axioms); fixes were a Mathlib name and a missing import in Assemble.
 - 2026-12-30: Tau Ceti tool review (smooth-1, round 1): uses SmoothNumbers.factored_upto (renamed from smooth_upto); one closing step made deterministic.
+- 2026-12-30: Tau Ceti tool review (smooth-1, round 3): band_smooth_bound now needs only t < log z (was 2t ≤ log z); the proof used it only to keep 1 − t/log z positive. ErdosRankinBound passes the weaker hypothesis.
 
 ## Used by
 
