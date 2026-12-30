@@ -128,7 +128,7 @@ The Brun-Hooley bound (Ford Thm 2.3): survivors at most X times the product over
 
 **In mathematical notation:**
 
-If the $`q`$ are prime, every $`b_i`$ is even and $`0 \le g(q) \le 1`$:
+If every $`b_i`$ is even and $`0 \le g(q) \le 1`$:
 
 
 ```math
@@ -142,7 +142,7 @@ range's survival product plus a truncation error), plus the remainders of all th
 (Ford, Theorem 2.3).
 
 **The Brun–Hooley bound** (Ford, Theorem 2.3, before the exponential
-step). For prime wheels in ranges, even stopping points, `X ≥ 0` and shares
+step). For wheels in ranges (any whole numbers), even stopping points, `X ≥ 0` and shares
 between 0 and 1: the sifted positions are at most `X` times the product over
 the ranges of (the product of one minus the shares, plus the total share to
 the power `b i + 1` over `(b i + 1)!`), plus the absolute remainders of the
@@ -150,7 +150,7 @@ choices of at most `b i` wheels from each range. -/
 def brun_hooley_bound : Prop :=
   ∀ (I : Finset ℕ) (P : ℕ → Finset ℕ) (b : ℕ → ℕ) (S : Finset ℕ) (val : ℕ → ℕ) (X : ℝ)
     (g : ℕ → ℝ),
-    (∀ i ∈ I, Even (b i)) → (∀ i ∈ I, ∀ q ∈ P i, q.Prime) → 0 ≤ X →
+    (∀ i ∈ I, Even (b i)) → 0 ≤ X →
     (∀ i ∈ I, ∀ q ∈ P i, 0 ≤ g q ∧ g q ≤ 1) →
     ((sifted_positions I P S val).card : ℝ) ≤
       X * ∏ i ∈ I, (∏ q ∈ P i, (1 - g q) +
@@ -167,6 +167,54 @@ def brun_hooley_bound : Prop :=
 **Rests on:** [`BrunTruncation.truncation_error`](BrunTruncation.md#truncation_error), [`BrunTruncation.esymm_power_bound`](BrunTruncation.md#esymm_power_bound)
 
 **Proof:** `RNS.BrunHooley.brun_hooley_bound_step` in [`RNSSolutions/BrunHooley.lean`](../../RNSSolutions/BrunHooley.lean)
+
+<a id="brun_hooley_bound_primes"></a>
+### `brun_hooley_bound_primes`
+
+For prime wheels split into disjoint ranges, the Brun-Hooley bound holds with each choice's remainder being the remainder of one squarefree modulus, the product of the chosen wheels.
+
+Ford's form of the Brun-Hooley bound: prime wheels in disjoint ranges, each remainder read for one squarefree modulus.
+
+**In mathematical notation:**
+
+If the $`q`$ are prime, the ranges $`P_i`$ are disjoint, every $`b_i`$ is even and $`0 \le g(q) \le 1`$, then with $`d`$ the product of the chosen wheels and $`r_d = \#\{n \in S : d \mid \mathrm{val}(n)\} - X g(d)`$:
+
+
+```math
+\mathcal{S} \le X \prod_{i \in I} \left(V_i + \frac{G_i^{\,b_i+1}}{(b_i+1)!}\right) + \sum_{d} |r_d|
+```
+
+```lean
+/-- In plain words: For prime wheels in disjoint ranges, the Brun-Hooley bound holds with each
+remainder read for one squarefree modulus, the product of the chosen wheels (Ford's form of
+Theorem 2.3).
+
+**The Brun–Hooley bound for prime wheels** (Ford, Theorem 2.3 as stated).
+With prime wheels and disjoint ranges, each choice of at most `b i` wheels
+from each range has one squarefree modulus, the product of its wheels, and
+the bound holds with the remainders of those moduli: the count of positions
+whose value the modulus divides, minus `X` times the product of the shares. -/
+def brun_hooley_bound_primes : Prop :=
+  ∀ (I : Finset ℕ) (P : ℕ → Finset ℕ) (b : ℕ → ℕ) (S : Finset ℕ) (val : ℕ → ℕ) (X : ℝ)
+    (g : ℕ → ℝ),
+    (∀ i ∈ I, Even (b i)) → (∀ i ∈ I, ∀ q ∈ P i, q.Prime) →
+    (∀ i ∈ I, ∀ j ∈ I, i ≠ j → Disjoint (P i) (P j)) → 0 ≤ X →
+    (∀ i ∈ I, ∀ q ∈ P i, 0 ≤ g q ∧ g q ≤ 1) →
+    ((sifted_positions I P S val).card : ℝ) ≤
+      X * ∏ i ∈ I, (∏ q ∈ P i, (1 - g q) +
+        (∑ q ∈ P i, g q) ^ (b i + 1) / ((b i + 1).factorial : ℝ)) +
+      ∑ c ∈ I.pi (fun i => small_sets (P i) (b i)), |modulus_remainder I S val X g c|
+```
+
+**Terms used:**
+
+- `sifted_positions` (this node) — The positions of `S` whose values no wheel of any range divides.
+- `small_sets` (this node) — The sets of at most `b` wheels of `P`.
+- `modulus_remainder` (this node) — The remainder of a choice read per modulus: the number of positions of `S` whose values the choice's modulus divides, minus `X` times the product of the shares of the chosen wheels.
+
+**Rests on:** [`BrunHooley.brun_hooley_bound`](BrunHooley.md#brun_hooley_bound)
+
+**Proof:** `RNS.BrunHooley.brun_hooley_bound_primes_step` in [`RNSSolutions/BrunHooley.lean`](../../RNSSolutions/BrunHooley.lean)
 
 <a id="product_exp_bound"></a>
 ### `product_exp_bound`
@@ -209,7 +257,7 @@ The Brun-Hooley bound in exponential form: X times V times e to the sum of each 
 
 **In mathematical notation:**
 
-If the $`q`$ are prime, every $`b_i`$ is even and $`0 \le g(q) < 1`$:
+If every $`b_i`$ is even and $`0 \le g(q) < 1`$:
 
 
 ```math
@@ -229,7 +277,7 @@ divided by the range's product, plus the absolute remainders. -/
 def brun_hooley_bound_exp : Prop :=
   ∀ (I : Finset ℕ) (P : ℕ → Finset ℕ) (b : ℕ → ℕ) (S : Finset ℕ) (val : ℕ → ℕ) (X : ℝ)
     (g : ℕ → ℝ),
-    (∀ i ∈ I, Even (b i)) → (∀ i ∈ I, ∀ q ∈ P i, q.Prime) → 0 ≤ X →
+    (∀ i ∈ I, Even (b i)) → 0 ≤ X →
     (∀ i ∈ I, ∀ q ∈ P i, 0 ≤ g q ∧ g q < 1) →
     ((sifted_positions I P S val).card : ℝ) ≤
       X * (∏ i ∈ I, ∏ q ∈ P i, (1 - g q)) *
@@ -257,7 +305,7 @@ With distinct even stopping points, each range's total share at most L and produ
 
 **In mathematical notation:**
 
-Suppose the $`q`$ are prime, the $`b_i`$ are even and all different, and $`0 \le g(q) < 1`$. If $`v > 0`$ and $`\ell`$ satisfy $`G_i \le \ell`$ and $`V_i \ge v`$ for every group:
+Suppose the $`b_i`$ are even and all different, and $`0 \le g(q) < 1`$. If $`v > 0`$ and $`\ell`$ satisfy $`G_i \le \ell`$ and $`V_i \ge v`$ for every group:
 
 
 ```math
@@ -278,7 +326,7 @@ only on `L` and `v`, not on the number of ranges. -/
 def brun_hooley_order : Prop :=
   ∀ (I : Finset ℕ) (P : ℕ → Finset ℕ) (b : ℕ → ℕ) (S : Finset ℕ) (val : ℕ → ℕ) (X : ℝ)
     (g : ℕ → ℝ) (L v : ℝ),
-    (∀ i ∈ I, Even (b i)) → Set.InjOn b I → (∀ i ∈ I, ∀ q ∈ P i, q.Prime) → 0 ≤ X →
+    (∀ i ∈ I, Even (b i)) → Set.InjOn b I → 0 ≤ X →
     (∀ i ∈ I, ∀ q ∈ P i, 0 ≤ g q ∧ g q < 1) → (∀ i ∈ I, ∑ q ∈ P i, g q ≤ L) →
     0 < v → (∀ i ∈ I, v ≤ ∏ q ∈ P i, (1 - g q)) →
     ((sifted_positions I P S val).card : ℝ) ≤
@@ -371,6 +419,8 @@ How this node was found and built, including changes of approach that the final 
 - 2026-12-30: Review fix: dropped a hypothesis that follows from the others (L >= 0 in brun_hooley_order).
 - 2026-12-30: Review fix: the per-choice vs per-modulus remainder remark now says it holds for disjoint ranges of distinct primes.
 - 2026-12-30: Owner's decision (Geoffrey Fischer): the three bound claims are stated for prime wheels again, as everywhere in the RNS wheel. The proofs do not use primality (Bonferroni at one position is the shared SurvivorFacts lemma, so BrunPureSieve stays out), but dropping it loses the per-modulus reading of the remainders and invites qualifiers on every remark.
+- 2026-12-30: Review fixes: exponential step now uses Mathlib Real.prod_one_add_le_exp_sum; module docstring states when a choice remainder is a per-modulus remainder (disjoint ranges, distinct primes).
+- 2026-12-30: Owner's decision (Geoffrey Fischer): two forms. The three general bounds hold for any wheels; brun_hooley_bound_primes is Ford's own form, for prime wheels in disjoint ranges, with each remainder read for one squarefree modulus (where primality is used). Replaces the unused prime condition added earlier the same day.
 
 ## Used by
 

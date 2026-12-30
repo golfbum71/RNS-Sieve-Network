@@ -6,7 +6,7 @@
 
 ## Explanation
 
-If every wheel p up to X blocks f(p) positions, the survivors in a window of length N number at most (square root of N plus X) squared over Q, where Q sums, over squarefree products of the wheels up to X, the product of f(p) over p minus f(p). Q is the same sum as Selberg's J. Montgomery's arithmetic large sieve, from the analytic large sieve inequality.
+If every wheel p up to X blocks f(p) positions, the survivors in a window of length N number at most (square root of N plus X) squared over Q, where Q sums, over squarefree q up to X, the product over the wheels p dividing q of f(p) over (p minus f(p)). Q is the same sum as Selberg's J. Montgomery's arithmetic large sieve, from the analytic large sieve inequality.
 
 ## Published sources
 

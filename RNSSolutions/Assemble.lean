@@ -584,6 +584,13 @@ theorem RNS.BrunHooley.brun_hooley_bound_holds : RNS.BrunHooley.brun_hooley_boun
 
 #print axioms RNS.BrunHooley.brun_hooley_bound_holds
 
+/-- `BrunHooley.brun_hooley_bound` → `brun_hooley_bound_primes`: Ford's form, prime wheels in
+disjoint ranges with one modulus per choice. -/
+theorem RNS.BrunHooley.brun_hooley_bound_primes_holds : RNS.BrunHooley.brun_hooley_bound_primes :=
+  RNS.BrunHooley.brun_hooley_bound_primes_step RNS.BrunHooley.brun_hooley_bound_holds
+
+#print axioms RNS.BrunHooley.brun_hooley_bound_primes_holds
+
 /-- `BrunHooley.brun_hooley_bound` → `brun_hooley_bound_exp`: the Brun–Hooley bound, exponential form. -/
 theorem RNS.BrunHooley.brun_hooley_bound_exp_holds : RNS.BrunHooley.brun_hooley_bound_exp :=
   RNS.BrunHooley.brun_hooley_bound_exp_step RNS.BrunHooley.brun_hooley_bound_holds

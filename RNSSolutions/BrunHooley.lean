@@ -156,12 +156,11 @@ private theorem choice_sum_eq (I S : Finset ℕ) (val : ℕ → ℕ) (c : (i : �
 
 /-- The claim `brun_hooley_bound`, from the even-stopping Bonferroni bound at one position
 (shared `SurvivorFacts.ite_card_le_sum_neg_one_pow_of_even`) and the truncation error and power
-bound of `BrunTruncation`. The prime-wheel hypothesis is not used here: the claim keeps it because
-the RNS wheel's wheels are primes (see the module docstring of the claims). -/
+bound of `BrunTruncation`.-/
 theorem brun_hooley_bound_step (htr : RNS.BrunTruncation.truncation_error)
     (hpow : RNS.BrunTruncation.esymm_power_bound) : brun_hooley_bound := by
   -- Take the ranges, stopping points, positions S, values, total X and shares g.
-  intro I P b S val X g hb _hP hX hg
+  intro I P b S val X g hb hX hg
   -- the pointwise upper sieve for all the ranges, expanded over choices
   have hpt := pointwise_upper_sieve (P := P) hb
   -- summing over the positions: sign times multiple count
@@ -260,34 +259,86 @@ theorem brun_hooley_bound_step (htr : RNS.BrunTruncation.truncation_error)
 
 #print axioms RNS.BrunHooley.brun_hooley_bound_step
 
+/-! ## Ford's form: prime wheels, disjoint ranges, one modulus per choice -/
+
+/-- **Step.** For prime wheels in disjoint ranges, every chosen wheel divides `m` exactly when
+the choice's modulus does: the chosen wheels are distinct primes, so their product divides `m`
+when each of them does (Mathlib `Finset.prod_primes_dvd`). -/
+private theorem dvd_all_iff_modulus_dvd {I : Finset ℕ} {P : ℕ → Finset ℕ} {b : ℕ → ℕ}
+    (hP : ∀ i ∈ I, ∀ q ∈ P i, q.Prime) (hdis : ∀ i ∈ I, ∀ j ∈ I, i ≠ j → Disjoint (P i) (P j))
+    {c : (i : ℕ) → i ∈ I → Finset ℕ} (hc : c ∈ I.pi (fun i => small_sets (P i) (b i))) (m : ℕ) :
+    (∀ x ∈ I.attach, ∀ q ∈ c x.1 x.2, q ∣ m) ↔ choice_modulus I c ∣ m := by
+  -- Each chosen set lies in its range,
+  have hsub : ∀ x ∈ I.attach, c x.1 x.2 ⊆ P x.1 := by
+    intro x _
+    have h := Finset.mem_pi.mp hc x.1 x.2
+    unfold small_sets at h
+    exact Finset.mem_powerset.mp (Finset.mem_filter.mp h).1
+  -- so chosen sets from different ranges share no wheel,
+  have hpd : (↑I.attach : Set {x // x ∈ I}).PairwiseDisjoint (fun x => c x.1 x.2) := by
+    intro x hx y hy hxy
+    exact Finset.disjoint_of_subset_left (hsub x hx) (Finset.disjoint_of_subset_right (hsub y hy)
+      (hdis x.1 x.2 y.1 y.2 fun h => hxy (Subtype.ext h)))
+  -- and the modulus is the product over the union of the chosen sets.
+  unfold choice_modulus
+  rw [← Finset.prod_biUnion hpd]
+  constructor
+  · intro h
+    refine Finset.prod_primes_dvd m (fun a ha => ?_) (fun a ha => ?_)
+    · obtain ⟨x, hx, ha'⟩ := Finset.mem_biUnion.mp ha
+      exact Nat.prime_iff.mp (hP x.1 x.2 a (hsub x hx ha'))
+    · obtain ⟨x, hx, ha'⟩ := Finset.mem_biUnion.mp ha
+      exact h x hx a ha'
+  · intro h x hx q hq
+    exact dvd_trans (Finset.dvd_prod_of_mem _ (Finset.mem_biUnion.mpr ⟨x, hx, hq⟩)) h
+
+/-- The claim `brun_hooley_bound_primes`, from `brun_hooley_bound`: for prime wheels in disjoint
+ranges each choice's remainder is its modulus's remainder. -/
+theorem brun_hooley_bound_primes_step (hbound : brun_hooley_bound) : brun_hooley_bound_primes := by
+  intro I P b S val X g hb hP hdis hX hg
+  -- Each choice's remainder is the remainder of its modulus.
+  have hrem : ∀ c ∈ I.pi (fun i => small_sets (P i) (b i)),
+      |choice_remainder I S val X g c| = |modulus_remainder I S val X g c| := by
+    intro c hc
+    have hset : S.filter (fun n => ∀ x ∈ I.attach, ∀ q ∈ c x.1 x.2, q ∣ val n) =
+        S.filter (fun n => choice_modulus I c ∣ val n) := by
+      ext n
+      simp only [Finset.mem_filter]
+      exact and_congr_right fun _ => dvd_all_iff_modulus_dvd hP hdis hc (val n)
+    unfold choice_remainder modulus_remainder choice_count
+    rw [hset]
+  rw [← Finset.sum_congr rfl hrem]
+  exact hbound I P b S val X g hb hX hg
+
+#print axioms RNS.BrunHooley.brun_hooley_bound_primes_step
+
 /-! ## The exponential form (Ford, Theorem 2.3) -/
 
-/-- The claim `product_exp_bound`. -/
+/-- The claim `product_exp_bound`: factor out the products `V`, then Mathlib's
+`Real.prod_one_add_le_exp_sum` (a product of `1 + t` is at most `e` to the sum of the `t`). -/
 theorem product_exp_bound_holds : product_exp_bound := by
   intro I V E hV hE
-  -- Write e^(sum) as a product of e's, and compare factor by factor.
-  rw [Real.exp_sum, ← Finset.prod_mul_distrib]
-  apply Finset.prod_le_prod₀
-  -- Each right-hand factor is not negative.
-  · intro i hi
-    have h1 := hV i hi
-    have h2 := hE i hi
-    positivity
-  -- Each factor: V + E = V (1 + E/V) ≤ V e^(E/V), since 1 + t ≤ e^t.
-  · intro i hi
-    have hv := hV i hi
-    have hv0 : V i ≠ 0 := hv.ne'
-    have h1 : 1 + E i / V i ≤ Real.exp (E i / V i) := by
-      linarith [Real.add_one_le_exp (E i / V i)]
-    calc V i + E i = V i * (1 + E i / V i) := by
-          rw [mul_add, mul_one, mul_div_cancel₀ _ hv0]
-      _ ≤ V i * Real.exp (E i / V i) := mul_le_mul_of_nonneg_left h1 hv.le
+  -- V + E = V (1 + E/V) in every factor,
+  have hsplit : ∏ i ∈ I, (V i + E i) = (∏ i ∈ I, V i) * ∏ i ∈ I, (1 + E i / V i) := by
+    rw [← Finset.prod_mul_distrib]
+    refine Finset.prod_congr rfl fun i hi => ?_
+    rw [mul_add, mul_one, mul_div_cancel₀ _ (hV i hi).ne']
+  rw [hsplit]
+  refine mul_le_mul_of_nonneg_left ?_ (Finset.prod_nonneg fun i hi => (hV i hi).le)
+  -- and the product of the 1 + E/V is at most e to their sum (over the members of I, where
+  -- E/V is not negative).
+  have h := Real.prod_one_add_le_exp_sum I.attach (f := fun x => E x / V x)
+    (fun x => div_nonneg (hE x x.2) (hV x x.2).le)
+  calc ∏ i ∈ I, (1 + E i / V i) = ∏ x ∈ I.attach, (1 + E x / V x) :=
+        (Finset.prod_attach I fun i => 1 + E i / V i).symm
+    _ ≤ Real.exp (∑ x ∈ I.attach, E x / V x) := h
+    _ = Real.exp (∑ i ∈ I, E i / V i) := congrArg Real.exp (Finset.sum_attach I fun i => E i / V i)
 
 /-- The claim `brun_hooley_bound_exp`, from `brun_hooley_bound`. -/
 theorem brun_hooley_bound_exp_step (hbound : brun_hooley_bound) : brun_hooley_bound_exp := by
-  intro I P b S val X g hb hP hX hg
+  intro I P b S val X g hb hX hg
   -- The product form of the bound.
-  have h := hbound I P b S val X g hb hP hX fun i hi q hq => ⟨(hg i hi q hq).1, (hg i hi q hq).2.le⟩
+  have h := hbound I P b S val X g hb hX fun i hi q hq => ⟨(hg i hi q hq).1, (hg i hi q hq).2.le⟩
   -- Each survival product is positive (all shares are below 1).
   have hV : ∀ i ∈ I, 0 < ∏ q ∈ P i, (1 - g q) :=
     fun i hi => Finset.prod_pos (fun q hq => by linarith [(hg i hi q hq).2])
@@ -344,9 +395,9 @@ private theorem sum_pow_div_factorial_le_exp {I : Finset ℕ} {b : ℕ → ℕ} 
 
 /-- The claim `brun_hooley_order`, from `brun_hooley_bound_exp`. -/
 theorem brun_hooley_order_step (hexp : brun_hooley_bound_exp) : brun_hooley_order := by
-  intro I P b S val X g L v hb hinj hP hX hg hLs hv hvV
+  intro I P b S val X g L v hb hinj hX hg hLs hv hvV
   -- The exponential form of the bound.
-  have h := hexp I P b S val X g hb hP hX hg
+  have h := hexp I P b S val X g hb hX hg
   -- The full survival product is not negative.
   have hVpos : 0 ≤ ∏ i ∈ I, ∏ q ∈ P i, (1 - g q) :=
     Finset.prod_nonneg (fun i hi => Finset.prod_nonneg (fun q hq => by linarith [(hg i hi q hq).2]))
