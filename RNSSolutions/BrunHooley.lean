@@ -277,7 +277,10 @@ theorem product_exp_bound_holds : product_exp_bound := by
   -- E/V is not negative).
   have h := Real.prod_one_add_le_exp_sum I.attach (f := fun x => E x / V x)
     (fun x => div_nonneg (hE x x.2) (hV x x.2).le)
-  simpa only [Finset.prod_attach, Finset.sum_attach] using h
+  calc ∏ i ∈ I, (1 + E i / V i) = ∏ x ∈ I.attach, (1 + E x / V x) :=
+        (Finset.prod_attach I fun i => 1 + E i / V i).symm
+    _ ≤ Real.exp (∑ x ∈ I.attach, E x / V x) := h
+    _ = Real.exp (∑ i ∈ I, E i / V i) := congrArg Real.exp (Finset.sum_attach I fun i => E i / V i)
 
 /-- The claim `brun_hooley_bound_exp`, from `brun_hooley_bound`. -/
 theorem brun_hooley_bound_exp_step (hbound : brun_hooley_bound) : brun_hooley_bound_exp := by
