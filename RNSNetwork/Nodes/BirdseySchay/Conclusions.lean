@@ -27,7 +27,7 @@ node proves, without it:
 
 * the corrected twin share, times the logarithm of the largest wheel, tends to
   half the twin-prime constant (`corrected_share_limit`);
-* neighbouring primes have ratio tending to 1 (`next_prime_ratio`);
+* neighboring primes have ratio tending to 1 (`next_prime_ratio`);
 
 and, from it:
 
@@ -84,7 +84,7 @@ def corrected_share_limit : Prop :=
 
 /-- In plain words: The ratio of each prime to the one before it tends to 1.
 
-**Neighbouring primes have ratio tending to 1.** -/
+**Neighboring primes have ratio tending to 1.** -/
 def next_prime_ratio : Prop :=
   Filter.Tendsto (fun n => (Nat.nth Nat.Prime (n + 1) : ℝ) / Nat.nth Nat.Prime n)
     Filter.atTop (nhds 1)

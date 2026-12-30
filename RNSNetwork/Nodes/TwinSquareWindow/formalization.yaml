@@ -23,7 +23,7 @@ node:
     conjecture; it does not prove it.
   key_step: "open_below_next_square_step: below the next prime's square, any composite number would have a prime factor below that next prime, so at most the current prime; a number avoiding all of those must be prime (SquareRootShield)."
   notation: |
-    $p < q$ are neighbouring numbers in this sense: $q$ is the first prime after $p$.
+    $p < q$ are neighboring numbers in this sense: $q$ is the first prime after $p$.
 
     "Open to $p$" means divisible by no prime $\le p$.
 

@@ -68,7 +68,7 @@ theorem admissible_empty_pattern : is_admissible (∅ : Finset Nat) := by
   exact hp.pos
 
 /-- **Check.** The pattern {0, 1} covers both positions of the wheel of size 2, so it is not
-admissible; one of any two neighbouring numbers is even. It fails at the wheel of size 2 and at no
+admissible; one of any two neighboring numbers is even. It fails at the wheel of size 2 and at no
 other wheel, so a definition that skipped the wheel at 2 would accept it. A definition that asked
 for at most as many covered positions as the wheel has (instead of strictly fewer) would accept
 every pattern. -/
