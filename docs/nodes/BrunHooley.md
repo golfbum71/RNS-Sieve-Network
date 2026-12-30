@@ -128,7 +128,7 @@ The Brun-Hooley bound (Ford Thm 2.3): survivors at most X times the product over
 
 **In mathematical notation:**
 
-If every $`b_i`$ is even and $`0 \le g(q) \le 1`$:
+If the $`q`$ are prime, every $`b_i`$ is even and $`0 \le g(q) \le 1`$:
 
 
 ```math
@@ -142,7 +142,7 @@ range's survival product plus a truncation error), plus the remainders of all th
 (Ford, Theorem 2.3).
 
 **The Brun–Hooley bound** (Ford, Theorem 2.3, before the exponential
-step). For wheels in ranges (any whole numbers), even stopping points, `X ≥ 0` and shares
+step). For prime wheels in ranges, even stopping points, `X ≥ 0` and shares
 between 0 and 1: the sifted positions are at most `X` times the product over
 the ranges of (the product of one minus the shares, plus the total share to
 the power `b i + 1` over `(b i + 1)!`), plus the absolute remainders of the
@@ -150,7 +150,7 @@ choices of at most `b i` wheels from each range. -/
 def brun_hooley_bound : Prop :=
   ∀ (I : Finset ℕ) (P : ℕ → Finset ℕ) (b : ℕ → ℕ) (S : Finset ℕ) (val : ℕ → ℕ) (X : ℝ)
     (g : ℕ → ℝ),
-    (∀ i ∈ I, Even (b i)) → 0 ≤ X →
+    (∀ i ∈ I, Even (b i)) → (∀ i ∈ I, ∀ q ∈ P i, q.Prime) → 0 ≤ X →
     (∀ i ∈ I, ∀ q ∈ P i, 0 ≤ g q ∧ g q ≤ 1) →
     ((sifted_positions I P S val).card : ℝ) ≤
       X * ∏ i ∈ I, (∏ q ∈ P i, (1 - g q) +
@@ -209,7 +209,7 @@ The Brun-Hooley bound in exponential form: X times V times e to the sum of each 
 
 **In mathematical notation:**
 
-If every $`b_i`$ is even and $`0 \le g(q) < 1`$:
+If the $`q`$ are prime, every $`b_i`$ is even and $`0 \le g(q) < 1`$:
 
 
 ```math
@@ -229,7 +229,7 @@ divided by the range's product, plus the absolute remainders. -/
 def brun_hooley_bound_exp : Prop :=
   ∀ (I : Finset ℕ) (P : ℕ → Finset ℕ) (b : ℕ → ℕ) (S : Finset ℕ) (val : ℕ → ℕ) (X : ℝ)
     (g : ℕ → ℝ),
-    (∀ i ∈ I, Even (b i)) → 0 ≤ X →
+    (∀ i ∈ I, Even (b i)) → (∀ i ∈ I, ∀ q ∈ P i, q.Prime) → 0 ≤ X →
     (∀ i ∈ I, ∀ q ∈ P i, 0 ≤ g q ∧ g q < 1) →
     ((sifted_positions I P S val).card : ℝ) ≤
       X * (∏ i ∈ I, ∏ q ∈ P i, (1 - g q)) *
@@ -257,7 +257,7 @@ With distinct even stopping points, each range's total share at most L and produ
 
 **In mathematical notation:**
 
-Suppose the $`b_i`$ are even and all different, and $`0 \le g(q) < 1`$. If $`v > 0`$ and $`\ell`$ satisfy $`G_i \le \ell`$ and $`V_i \ge v`$ for every group:
+Suppose the $`q`$ are prime, the $`b_i`$ are even and all different, and $`0 \le g(q) < 1`$. If $`v > 0`$ and $`\ell`$ satisfy $`G_i \le \ell`$ and $`V_i \ge v`$ for every group:
 
 
 ```math
@@ -278,7 +278,7 @@ only on `L` and `v`, not on the number of ranges. -/
 def brun_hooley_order : Prop :=
   ∀ (I : Finset ℕ) (P : ℕ → Finset ℕ) (b : ℕ → ℕ) (S : Finset ℕ) (val : ℕ → ℕ) (X : ℝ)
     (g : ℕ → ℝ) (L v : ℝ),
-    (∀ i ∈ I, Even (b i)) → Set.InjOn b I → 0 ≤ X →
+    (∀ i ∈ I, Even (b i)) → Set.InjOn b I → (∀ i ∈ I, ∀ q ∈ P i, q.Prime) → 0 ≤ X →
     (∀ i ∈ I, ∀ q ∈ P i, 0 ≤ g q ∧ g q < 1) → (∀ i ∈ I, ∑ q ∈ P i, g q ≤ L) →
     0 < v → (∀ i ∈ I, v ≤ ∏ q ∈ P i, (1 - g q)) →
     ((sifted_positions I P S val).card : ℝ) ≤
@@ -370,6 +370,7 @@ How this node was found and built, including changes of approach that the final 
 - 2026-12-29: Review fixes: the three bound claims no longer assume prime wheels (Bonferroni at one position is the shared SurvivorFacts lemma, so BrunPureSieve is no longer imported); the exponential and order claims take the shares as one condition 0 <= g < 1. Ford's Theorem 2.4 with his concrete ranges (brun_hooley_ford) is still planned.
 - 2026-12-30: Review fix: dropped a hypothesis that follows from the others (L >= 0 in brun_hooley_order).
 - 2026-12-30: Review fix: the per-choice vs per-modulus remainder remark now says it holds for disjoint ranges of distinct primes.
+- 2026-12-30: Owner's decision (Geoffrey Fischer): the three bound claims are stated for prime wheels again, as everywhere in the RNS wheel. The proofs do not use primality (Bonferroni at one position is the shared SurvivorFacts lemma, so BrunPureSieve stays out), but dropping it loses the per-modulus reading of the remainders and invites qualifiers on every remark.
 
 ## Used by
 

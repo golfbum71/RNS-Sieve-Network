@@ -72,7 +72,7 @@ conclusions:
   summary: "The Brun-Hooley bound (Ford Thm 2.3): survivors at most X times the product over the ranges of (product of one minus the shares plus total share to the b+1 over (b+1)!), plus the absolute remainders of the choices."
   plain: "Splitting the wheels into ranges and stopping Brun's sieve at an even number of wheels in each range, the survivors are at most X times the product over the ranges of (the range's survival product plus a truncation error), plus the remainders of all the choices used (Ford, Theorem 2.3)."
   math: |
-    If every $b_i$ is even and $0 \le g(q) \le 1$:
+    If the $q$ are prime, every $b_i$ is even and $0 \le g(q) \le 1$:
 
     $$\mathcal{S} \le X \prod_{i \in I} \left(V_i + \frac{G_i^{\,b_i+1}}{(b_i+1)!}\right) + \mathcal{R}$$
   imports:
@@ -108,7 +108,7 @@ conclusions:
   summary: "The Brun-Hooley bound in exponential form: X times V times e to the sum of each range's error over its product, plus the remainders."
   plain: "The Brun-Hooley bound in exponential form: the survivors are at most X times the full survival product times e raised to the sum of each range's truncation error divided by its product, plus the remainders."
   math: |
-    If every $b_i$ is even and $0 \le g(q) < 1$:
+    If the $q$ are prime, every $b_i$ is even and $0 \le g(q) < 1$:
 
     $$\begin{aligned} \mathcal{S} \le\ & X \left(\prod_{i \in I} V_i\right) \exp\left(\sum_{i \in I} \frac{G_i^{\,b_i+1}}{(b_i+1)!\; V_i}\right) \\ & + \mathcal{R} \end{aligned}$$
   imports:
@@ -126,7 +126,7 @@ conclusions:
   summary: "With distinct even stopping points, each range's total share at most L and product at least v, the survivors are at most X V e^(e^L / v) plus the remainders."
   plain: "If the even stopping points are all different, each range's total share is at most L and each range's survival product is at least v, then the survivors are at most X times the survival product times e^(e^L / v), plus the remainders."
   math: |
-    Suppose the $b_i$ are even and all different, and $0 \le g(q) < 1$. If $v > 0$ and $\ell$ satisfy $G_i \le \ell$ and $V_i \ge v$ for every group:
+    Suppose the $q$ are prime, the $b_i$ are even and all different, and $0 \le g(q) < 1$. If $v > 0$ and $\ell$ satisfy $G_i \le \ell$ and $V_i \ge v$ for every group:
 
     $$\mathcal{S} \le X \left(\prod_{i \in I} V_i\right) \exp\left(\frac{e^{\ell}}{v}\right) + \mathcal{R}$$
   imports:
@@ -203,3 +203,5 @@ history:
     note: "Review fix: dropped a hypothesis that follows from the others (L >= 0 in brun_hooley_order)."
   - date: "2026-12-30"
     note: "Review fix: the per-choice vs per-modulus remainder remark now says it holds for disjoint ranges of distinct primes."
+  - date: "2026-12-30"
+    note: "Owner's decision (Geoffrey Fischer): the three bound claims are stated for prime wheels again, as everywhere in the RNS wheel. The proofs do not use primality (Bonferroni at one position is the shared SurvivorFacts lemma, so BrunPureSieve stays out), but dropping it loses the per-modulus reading of the remainders and invites qualifiers on every remark."
