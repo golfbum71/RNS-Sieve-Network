@@ -21,26 +21,8 @@ node:
 
     $w_T(p) = \#\{\,t \bmod p : t \in T\,\}$ is the number of positions $T$ covers on the wheel of size $p$.
 conclusions:
-- id: rotation_is_shift
-  declaration: RNS.RandomRotation.rotation_is_shift
-  summary: "Every choice of one position per active wheel is exactly one position of the combined cycle."
-  plain: "Picking one position on each wheel below the limit, in any way you like, always picks out exactly one position of the combined cycle."
-  math: |
-    For every choice of one remainder $s_q$ on each wheel $q < L$:
-
-    $$\begin{aligned} &\text{there is exactly one } n \bmod M \text{ with} \\ &\quad n \equiv s_q \pmod q \ \text{ for all } q < L \end{aligned}$$
-  imports:
-  - CRT.v1.crt_map_bijective
-  imports_status: identified
-  justifications:
-  - id: lean-proof
-    kind: lean-noncompliant
-    solution: RNSSolutions/RandomRotation.lean
-    declaration: RNS.RandomRotation.rotation_is_shift_step
-    note: "Lean step, from its imports taken as named hypotheses, checked by `lake build RNSSolutions` (standard axioms only); recorded as noncompliant only because no Comparator receipt exists yet. The step takes its imports as named hypotheses, joined in RNSSolutions/Assemble.lean."
-  designated: lean-proof
-- id: random_rotation_survival
-  declaration: RNS.RandomRotation.random_rotation_survival
+- id: survivor_share_eq_prod
+  declaration: RNS.RandomRotation.survivor_share_eq_prod
   summary: "The share of positions of the combined cycle where a pattern survives every wheel below the limit equals the product over those wheels of one minus (positions the pattern covers on that wheel) over the wheel size."
   plain: "For the wheels below a limit you choose, the share of the combined cycle where a pattern you choose survives every wheel is the product, over those wheels, of the share of each wheel's positions the pattern leaves free."
   math: |
@@ -54,7 +36,7 @@ conclusions:
   - id: lean-proof
     kind: lean-noncompliant
     solution: RNSSolutions/RandomRotation.lean
-    declaration: RNS.RandomRotation.random_rotation_survival_step
+    declaration: RNS.RandomRotation.survivor_share_eq_prod_step
     note: "Lean step, from its imports taken as named hypotheses, checked by `lake build RNSSolutions` (standard axioms only); recorded as noncompliant only because no Comparator receipt exists yet. The step takes its imports as named hypotheses, joined in RNSSolutions/Assemble.lean."
   designated: lean-proof
 sources:
@@ -68,6 +50,8 @@ sources:
   url: https://terrytao.wordpress.com/2015/01/04/254a-supplement-4-probabilistic-models-and-heuristics-for-the-primes-optional/
   relationship: Model 10, the modified Cramér model with the small primes sieved
 related:
+- node: CRT
+  note: "crt_map_bijective: each setting of the wheels is exactly one shift of the cycle, the reading of the share as a chance"
 - node: BlockingRuns
   note: a setting of the wheels is a shift of the cycle; blocked runs are the worst rotations
 - node: PolyaCutoff
@@ -80,3 +64,5 @@ history:
     note: "Plan 11 nodes from Ford Ch. 5-9 and other sieve lecture notes"
   - date: "2026-11-08"
     note: "RandomRotation: wheel settings are cycle shifts; random-rotation survival share (draft)"
+  - date: "2026-12-30"
+    note: "Tau Ceti tool review (small-2, round 1): rotation_is_shift removed as a claim (it was CRT.crt_map_bijective read through Mathlib's bijective_iff_existsUnique, covered by that claim; the module doc points to it); random_rotation_survival renamed survivor_share_eq_prod (it states the share as a product; the rotation reading stays in the docs)."

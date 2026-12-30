@@ -30,7 +30,7 @@ theorem window_length_mod_24_step (h : RNS.UnitSquares24.prime_sq_mod_24) :
   -- 24 divides the difference exactly when the two squares leave the same remainder on division by
   -- 24.
   apply (Nat.modEq_iff_dvd' hle).mp
-  show p ^ 2 % 24 = q ^ 2 % 24
+  unfold Nat.ModEq
   -- Both squares leave remainder 1.
   rw [h p hp h5, h q hq (by omega)]
 

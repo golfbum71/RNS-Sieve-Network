@@ -89,7 +89,6 @@ How this node was found and built, including changes of approach that the final 
 
 - [`SurvivorCount`](SurvivorCount.md)
 - [`BlockingRuns`](BlockingRuns.md)
-- [`RandomRotation`](RandomRotation.md)
 - [`GoldbachStacks`](GoldbachStacks.md)
 
 ## Files

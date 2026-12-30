@@ -34,22 +34,10 @@ private theorem w_lt_iff (T : Finset Nat) {p : Nat} (hp : 0 < p) :
   constructor
   -- If fewer than p are covered, some position is missed.
   · intro hlt
-    -- Suppose none were missed;
-    by_contra hne
-    -- then every position below p is covered,
-    have hall : ∀ a < p, ∃ h ∈ T, h % p = a := by
-      intro a ha
-      by_contra hno
-      exact hne ⟨a, ha, fun h hh e => hno ⟨h, hh, e⟩⟩
-    -- so the whole range sits inside the covered set,
-    have hsub : Finset.range p ⊆ T.image (fun t => t % p) := by
-      intro a ha
-      obtain ⟨h, hh, e⟩ := hall a (Finset.mem_range.mp ha)
-      exact Finset.mem_image.mpr ⟨h, hh, e⟩
-    -- so at least p are covered, contradicting "fewer than p".
-    have hle := Finset.card_le_card hsub
-    rw [Finset.card_range] at hle
-    omega
+    -- Fewer covered positions than the p positions below p: some position is not covered.
+    obtain ⟨a, ha, hn⟩ := Finset.exists_mem_notMem_of_card_lt_card
+      (s := T.image (fun t => t % p)) (t := Finset.range p) (by rwa [Finset.card_range])
+    exact ⟨a, Finset.mem_range.mp ha, fun h hh e => hn (Finset.mem_image.mpr ⟨h, hh, e⟩)⟩
   -- If position `a` is missed, then fewer than p are covered:
   · rintro ⟨a, ha, hno⟩
     -- `a` is not among the covered positions,
@@ -76,13 +64,13 @@ private theorem missed_class_iff (T : Finset Nat) {p : Nat} (hp : 0 < p) :
   -- A missed class `a` gives a missed position below p: the remainder of `a`.
   · rintro ⟨a, ha⟩
     refine ⟨a % p, Nat.mod_lt a hp, fun h hh e => ha h hh ?_⟩
-    show h % p = a % p
+    unfold Nat.ModEq
     exact e
   -- A missed position below p is itself a missed class.
   · rintro ⟨a, ha, hno⟩
     refine ⟨a, fun h hh hm => hno h hh ?_⟩
-    have e : h % p = a % p := hm
-    rwa [Nat.mod_eq_of_lt ha] at e
+    unfold Nat.ModEq at hm
+    rwa [Nat.mod_eq_of_lt ha] at hm
 
 /-- The claim `admissible_iff_primegaps`.
 
