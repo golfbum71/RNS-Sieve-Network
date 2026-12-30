@@ -110,6 +110,7 @@ import RNSSolutions.TwinLift
 import RNSSolutions.TwinIndexForms
 import RNSSolutions.FermatMersenneWheels
 import RNSSolutions.TwinSquareWindow
+import RNSSolutions.RationalPyramid
 import RNSSolutions.VocabularyChecks
 import RNSSolutions.BrunSharp
 import RNSSolutions.ErdosSmallGaps
