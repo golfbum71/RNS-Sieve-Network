@@ -856,7 +856,7 @@ graph LR
     c19["hurwitz_zeta_at_zero"]
     c20["sin_zeta_at_one"]
     c21["sawtooth_partial_sums"]
-    c22["sin_zeta_at_one_eq_series"]
+    c22["sawtooth_series_tendsto_sin_zeta"]
   end
   subgraph s9["<b>35. GermainCriterion — Germain's exact criterion for an even split</b>"]
     c23["two_wheel_split_of_remainders"]
@@ -983,7 +983,7 @@ graph LR
   click c19 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/HurwitzZetaZero.md#hurwitz_zeta_at_zero" _blank
   click c20 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/HurwitzZetaZero.md#sin_zeta_at_one" _blank
   click c21 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/HurwitzZetaZero.md#sawtooth_partial_sums" _blank
-  click c22 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/HurwitzZetaZero.md#sin_zeta_at_one_eq_series" _blank
+  click c22 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/HurwitzZetaZero.md#sawtooth_series_tendsto_sin_zeta" _blank
   click c23 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/GermainCriterion.md#two_wheel_split_of_remainders" _blank
   click c24 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/GermainCriterion.md#odd_primitive_lfunction_zero_ne_zero" _blank
   click c25 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/GermainCriterion.md#odd_primitive_weighted_sum_ne_zero" _blank
@@ -2642,7 +2642,7 @@ The results nothing else builds on, each with everything beneath it.
   - [`BonseCeiling.ceiling_inside_cycle`](docs/nodes/BonseCeiling.md#ceiling_inside_cycle) — proved in Lean
 - [`HurwitzZetaZero.sin_zeta_at_one`](docs/nodes/HurwitzZetaZero.md#sin_zeta_at_one) — proved in Lean
 - [`HurwitzZetaZero.sawtooth_partial_sums`](docs/nodes/HurwitzZetaZero.md#sawtooth_partial_sums) — proved in Lean
-- [`HurwitzZetaZero.sin_zeta_at_one_eq_series`](docs/nodes/HurwitzZetaZero.md#sin_zeta_at_one_eq_series) — proved in Lean
+- [`HurwitzZetaZero.sawtooth_series_tendsto_sin_zeta`](docs/nodes/HurwitzZetaZero.md#sawtooth_series_tendsto_sin_zeta) — proved in Lean
 - [`FortunateCeiling.shift_avoids_wheels`](docs/nodes/FortunateCeiling.md#shift_avoids_wheels) — proved in Lean
 - [`FortunateCeiling.shift_prime_below_ceiling`](docs/nodes/FortunateCeiling.md#shift_prime_below_ceiling) — proved in Lean
   - [`ShieldCertificates.window_prime_iff`](docs/nodes/ShieldCertificates.md#window_prime_iff) — proved in Lean

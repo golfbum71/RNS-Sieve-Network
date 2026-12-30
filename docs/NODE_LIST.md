@@ -621,7 +621,7 @@ could be offered to Mathlib.
 - Prior work: Apostol, Introduction to Analytic Number Theory (1976),
   Thm 12.13.
 - Lean: `hurwitz_zeta_at_zero`, `sin_zeta_at_one`, `sawtooth_partial_sums`,
-  `sin_zeta_at_one_eq_series`
+  `sawtooth_series_tendsto_sin_zeta`
 - Rests on: Mathlib only
 - Status: Clean. Proved; `#print axioms` shows only the standard three (GitHub
   Actions build, 2026-11-05).
