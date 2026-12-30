@@ -14,7 +14,8 @@ import RNSNetwork.Nodes.RationalPyramid.Conclusions
 /-!
 # Proofs for RationalPyramid
 
-Imports claims only; this node rests on no other node.
+Imports claims only; this node rests on no other node. The sizes of a stretch and of the line
+come from Mathlib (`Cardinal.mk_Ioo_real`, `Cardinal.mk_real`).
 
 The pairs and pyramid claims are short case checks. The trails turn on
 one invariant (`Straddles`): the number is at or above its left neighbor and
@@ -33,6 +34,12 @@ namespace RNS.RationalPyramid
 private theorem mem_stretch {a b x : ℝ} : x ∈ stretch a b ↔ x ∈ Set.uIcc a b ∧ x ≠ b := by
   unfold stretch
   rw [Set.mem_diff, Set.mem_singleton_iff]
+
+/-- **Routine.** A stretch with a number on it has two different ends. -/
+private theorem ne_of_mem_stretch {a b x : ℝ} (hx : x ∈ stretch a b) : a ≠ b := by
+  intro hab
+  rw [hab, mem_stretch, Set.uIcc_self, Set.mem_singleton_iff] at hx
+  exact hx.2 hx.1
 
 /-- **Routine.** The partner of the kept end is the middle. -/
 private theorem partner_kept (a b : ℝ) : partner a b a = (a + b) / 2 := by
@@ -78,7 +85,8 @@ private theorem mirror_mem {a b x : ℝ} (hx : x ∈ stretch a b) (h0 : x ≠ a)
 
 /-- The claim `pairs_fill`. -/
 theorem pairs_fill_holds : pairs_fill := by
-  intro a b hab x hx
+  intro a b x hx
+  have hab := ne_of_mem_stretch hx
   -- Three cases: the number is the kept end, the middle, or anything else.
   by_cases h0 : x = a
   · rw [h0, partner_kept, partner_middle hab]
@@ -124,7 +132,9 @@ private theorem start_of_partner {a start x : ℝ} (hs : start ≠ a) (hx : x �
 
 /-- The claim `room_has_one_start`. -/
 theorem room_has_one_start_holds : room_has_one_start := by
-  intro a r s hr hs x hx y hy hroom
+  intro a r s x hx y hy hroom
+  have hr := (ne_of_mem_stretch hx).symm
+  have hs := (ne_of_mem_stretch hy).symm
   -- Read each start back from its room; the rooms are equal, in one order or the other.
   have h1 := start_of_partner hr hx
   have h2 := start_of_partner hs hy
@@ -140,6 +150,53 @@ theorem pair_has_one_middle_holds : pair_has_one_middle := by
   -- A mirror pair adds to the sum of the ends, whichever number comes first.
   rw [partner_mirror hxa hxm, partner_mirror hyc hym] at hroom
   rcases Set.pair_eq_pair_iff.mp hroom with ⟨h1, h2⟩ | ⟨h1, h2⟩ <;> linarith
+
+/-! ## Stretches and the whole line -/
+
+/-- **Step.** Sliding to `c` and stretching by a positive factor `r` with `(b - a) r = d - c`
+matches the open stretch from `a` to `b` with the open stretch from `c` to `d`. -/
+private theorem slide_stretch_bijOn {a b c d r : ℝ} (hr : 0 < r) (h : (b - a) * r = d - c) :
+    Set.BijOn (fun x => c + (x - a) * r) (Set.Ioo a b) (Set.Ioo c d) := by
+  refine ⟨fun x hx => ?_, fun x _ y _ hxy => ?_, fun y hy => ?_⟩
+  -- Each number lands inside the second stretch,
+  · simp only [Set.mem_Ioo] at hx ⊢
+    have h1 : 0 < (x - a) * r := mul_pos (sub_pos.mpr hx.1) hr
+    have h2 : (x - a) * r < (b - a) * r := mul_lt_mul_of_pos_right (by linarith [hx.2]) hr
+    constructor <;> linarith
+  -- different numbers land on different numbers,
+  · have hxy' : c + (x - a) * r = c + (y - a) * r := hxy
+    have h := mul_right_cancel₀ hr.ne' (add_left_cancel hxy')
+    linarith
+  -- and every number of the second stretch is reached, from c + (y - c) / r.
+  · rw [Set.mem_Ioo] at hy
+    have h1 : 0 < (y - c) / r := div_pos (sub_pos.mpr hy.1) hr
+    have h2 : (y - c) / r < b - a := (div_lt_iff₀ hr).mpr (by linarith [hy.2])
+    refine ⟨a + (y - c) / r, Set.mem_Ioo.mpr ⟨by linarith, by linarith⟩, ?_⟩
+    have h3 : (a + (y - c) / r - a) * r = y - c := by
+      rw [show a + (y - c) / r - a = (y - c) / r by ring, div_mul_cancel₀ _ hr.ne']
+    show c + (a + (y - c) / r - a) * r = y
+    linarith
+
+/-- The claim `stretches_match`. -/
+theorem stretches_match_holds : stretches_match := by
+  intro a b c d hab hcd
+  have hba : b - a ≠ 0 := (sub_pos.mpr hab).ne'
+  exact slide_stretch_bijOn (div_pos (sub_pos.mpr hcd) (sub_pos.mpr hab))
+    (by rw [mul_div_assoc', mul_div_cancel_left₀ _ hba])
+
+/-- The claim `line_in_copies`: Mathlib's `existsUnique_sub_zsmul_mem_Ico`, read as copies. -/
+theorem line_in_copies_holds : line_in_copies := by
+  intro a L hL x
+  -- x lies in copy k exactly when x - k L lies in the first copy.
+  refine (existsUnique_congr fun k => ?_).mp (existsUnique_sub_zsmul_mem_Ico hL x a)
+  simp only [Set.mem_Ico, zsmul_eq_mul, add_mul, one_mul]
+  constructor <;> rintro ⟨h1, h2⟩ <;> constructor <;> linarith
+
+/-- The claim `stretch_matches_line`: a stretch and the line both have the size of the reals
+(Mathlib `Cardinal.mk_Ioo_real`, `Cardinal.mk_real`). -/
+theorem stretch_matches_line_holds : stretch_matches_line := by
+  intro a b hab
+  exact Cardinal.eq.mp (by rw [Cardinal.mk_Ioo_real hab, Cardinal.mk_real])
 
 /-! ## The pyramid -/
 
@@ -404,6 +461,254 @@ theorem turns_determine_number_holds : turns_determine_number := by
   have h3 := abs_sub_le x (trail y (N + M) : ℝ) y
   linarith
 
+/-! ## The whole-line trails -/
+
+/-- The number is at or above its left neighbor and strictly below its right
+one, and the neighbors' cross products differ by exactly 1. -/
+private structure LineStraddles (x : ℝ) (s : LineNeighbors) : Prop where
+  below : (s.left_top : ℝ) ≤ x * (s.left_bottom : ℝ)
+  above : x * (s.right_bottom : ℝ) < (s.right_top : ℝ)
+  unit : s.right_top * (s.left_bottom : ℤ) = s.left_top * (s.right_bottom : ℤ) + 1
+
+/-- **Routine.** One step of the whole-line walk is a turn, left or right as the number says. -/
+private theorem line_walk_succ (x : ℝ) (n : Nat) :
+    line_walk x (n + 1) = (line_walk x n).take_turn (line_turns_left x (n + 1)) := rfl
+
+/-- **Routine.** Going left, the fraction stood on becomes the right neighbor. -/
+private theorem line_take_turn_of_pos {s : LineNeighbors} {p : Prop} (h : p) :
+    s.take_turn p = ⟨s.left_top, s.left_bottom, s.standing_top, s.standing_bottom⟩ := by
+  rw [LineNeighbors.take_turn, if_pos h]
+
+/-- **Routine.** Going right, the fraction stood on becomes the left neighbor. -/
+private theorem line_take_turn_of_neg {s : LineNeighbors} {p : Prop} (h : ¬ p) :
+    s.take_turn p = ⟨s.standing_top, s.standing_bottom, s.right_top, s.right_bottom⟩ := by
+  rw [LineNeighbors.take_turn, if_neg h]
+
+/-- **Key.** The whole-line walk always straddles the number. -/
+private theorem line_straddles_walk (x : ℝ) : ∀ n : Nat, LineStraddles x (line_walk x n)
+  | 0 => by
+    by_cases h : x < 0
+    -- Below 0, the walk starts between -1/0 and 0/1,
+    · simp only [line_walk, if_pos h]
+      exact ⟨by simp, by simpa using h, by norm_num⟩
+    -- and otherwise between 0/1 and 1/0.
+    · simp only [line_walk, if_neg h]
+      exact ⟨by simpa using not_lt.mp h, by simp, by norm_num⟩
+  | n + 1 => by
+    have ih := line_straddles_walk x n
+    have hu := ih.unit
+    rw [line_walk_succ]
+    by_cases h : line_turns_left x (n + 1)
+    -- Going left, the fraction stood on becomes the right neighbor.
+    · have h' : x * ((line_walk x n).standing_bottom : ℝ) <
+          ((line_walk x n).standing_top : ℝ) := by simpa only [line_turns_left] using h
+      rw [line_take_turn_of_pos h]
+      refine ⟨ih.below, h', ?_⟩
+      dsimp only [LineNeighbors.standing_top, LineNeighbors.standing_bottom]
+      push_cast
+      linear_combination hu
+    -- Going right, it becomes the left neighbor, which is at most the number.
+    · have h' : ¬ x * ((line_walk x n).standing_bottom : ℝ) <
+          ((line_walk x n).standing_top : ℝ) := by simpa only [line_turns_left] using h
+      rw [line_take_turn_of_neg h]
+      refine ⟨not_lt.mp h', ih.above, ?_⟩
+      dsimp only [LineNeighbors.standing_top, LineNeighbors.standing_bottom]
+      push_cast
+      linear_combination hu
+
+/-- **Step.** While the right neighbor is still 1/0, the left neighbor counts the steps up. -/
+private theorem line_count_up (x : ℝ) :
+    ∀ n : Nat, (line_walk x n).right_bottom = 0 →
+      (line_walk x n).left_top = n ∧ (line_walk x n).left_bottom = 1
+  | 0 => by by_cases h : x < 0 <;> simp [line_walk, h]
+  | n + 1 => by
+    have ih := line_count_up x n
+    have hu := (line_straddles_walk x n).unit
+    rw [line_walk_succ]
+    by_cases h : line_turns_left x (n + 1)
+    -- A left turn gives the right neighbor a real bottom (both bottoms 0 is impossible).
+    · rw [line_take_turn_of_pos h]
+      dsimp only [LineNeighbors.standing_bottom]
+      intro hz
+      rw [show (line_walk x n).left_bottom = 0 by omega,
+        show (line_walk x n).right_bottom = 0 by omega] at hu
+      simp at hu
+    -- A right turn adds 1 to the left neighbor's top.
+    · rw [line_take_turn_of_neg h]
+      dsimp only [LineNeighbors.standing_top, LineNeighbors.standing_bottom]
+      intro hz
+      obtain ⟨h1, h2⟩ := ih hz
+      rw [hz, h2] at hu
+      simp at hu
+      refine ⟨?_, by omega⟩
+      omega
+
+/-- **Step.** While the left neighbor is still -1/0, the right neighbor counts the steps down. -/
+private theorem line_count_down (x : ℝ) :
+    ∀ n : Nat, (line_walk x n).left_bottom = 0 →
+      (line_walk x n).right_top = -n ∧ (line_walk x n).right_bottom = 1
+  | 0 => by by_cases h : x < 0 <;> simp [line_walk, h]
+  | n + 1 => by
+    have ih := line_count_down x n
+    have hu := (line_straddles_walk x n).unit
+    rw [line_walk_succ]
+    by_cases h : line_turns_left x (n + 1)
+    -- A left turn adds -1 to the right neighbor's top.
+    · rw [line_take_turn_of_pos h]
+      dsimp only [LineNeighbors.standing_top, LineNeighbors.standing_bottom]
+      intro hz
+      obtain ⟨h1, h2⟩ := ih hz
+      rw [hz, h2] at hu
+      simp at hu
+      refine ⟨?_, by omega⟩
+      omega
+    -- A right turn gives the left neighbor a real bottom (both bottoms 0 is impossible).
+    · rw [line_take_turn_of_neg h]
+      dsimp only [LineNeighbors.standing_bottom]
+      intro hz
+      rw [show (line_walk x n).left_bottom = 0 by omega,
+        show (line_walk x n).right_bottom = 0 by omega] at hu
+      simp at hu
+
+/-- **Step.** Once the steps have passed the number upward, the right neighbor has a real bottom. -/
+private theorem line_right_bottom_pos {x : ℝ} {n : Nat} (hn : x < (n : ℝ)) :
+    0 < (line_walk x n).right_bottom := by
+  by_contra hc
+  obtain ⟨h1, h2⟩ := line_count_up x n (by omega)
+  -- Otherwise the left neighbor would be n/1, which is above the number.
+  have hb := (line_straddles_walk x n).below
+  rw [h1, h2] at hb
+  push_cast at hb
+  linarith
+
+/-- **Step.** Once the steps have passed the number downward, the left neighbor has a real
+bottom. -/
+private theorem line_left_bottom_pos {x : ℝ} {n : Nat} (hn : -(n : ℝ) < x) :
+    0 < (line_walk x n).left_bottom := by
+  by_contra hc
+  obtain ⟨h1, h2⟩ := line_count_down x n (by omega)
+  -- Otherwise the right neighbor would be -n/1, which is below the number.
+  have hb := (line_straddles_walk x n).above
+  rw [h1, h2] at hb
+  push_cast at hb
+  linarith
+
+/-- **Routine.** The steps pass the number both ways from the step after the whole part of its
+size on. -/
+private theorem line_passed (x : ℝ) (k : Nat) :
+    x < ((⌈|x|⌉₊ + 1 + k : Nat) : ℝ) ∧ -((⌈|x|⌉₊ + 1 + k : Nat) : ℝ) < x := by
+  have h1 := Nat.le_ceil |x|
+  have h2 := le_abs_self x
+  have h3 := neg_le_abs x
+  have hk : (0 : ℝ) ≤ k := Nat.cast_nonneg k
+  push_cast
+  constructor <;> linarith
+
+/-- **Key.** From then on the bottoms grow by at least 1 at every step. -/
+private theorem line_bottom_grows (x : ℝ) :
+    ∀ k : Nat, k + 2 ≤ (line_walk x (⌈|x|⌉₊ + 1 + k)).standing_bottom
+  | 0 => by
+    have h1 := line_left_bottom_pos (line_passed x 0).2
+    have h2 := line_right_bottom_pos (line_passed x 0).1
+    unfold LineNeighbors.standing_bottom
+    omega
+  | k + 1 => by
+    have ih := line_bottom_grows x k
+    have h1 := line_left_bottom_pos (line_passed x k).2
+    have h2 := line_right_bottom_pos (line_passed x k).1
+    rw [← Nat.add_assoc, line_walk_succ]
+    unfold LineNeighbors.standing_bottom at ih
+    -- Either turn adds one of the two neighbors' bottoms, each at least 1.
+    by_cases h : line_turns_left x (⌈|x|⌉₊ + 1 + k + 1)
+    · rw [line_take_turn_of_pos h]
+      dsimp only [LineNeighbors.standing_bottom]
+      omega
+    · rw [line_take_turn_of_neg h]
+      dsimp only [LineNeighbors.standing_bottom]
+      omega
+
+/-- **Key.** Once both neighbors have real bottoms, the number is within one part in the bottom of
+the fraction being stood on. -/
+private theorem line_trail_close {x : ℝ} {s : LineNeighbors} (h : LineStraddles x s)
+    (hl0 : 0 < s.left_bottom) (hr : 0 < s.right_bottom) :
+    |x - (s.standing_top : ℝ) / (s.standing_bottom : ℝ)| ≤ 1 / (s.standing_bottom : ℝ) := by
+  have hl : (1 : ℝ) ≤ s.left_bottom := by exact_mod_cast hl0
+  have hr' : (1 : ℝ) ≤ s.right_bottom := by exact_mod_cast hr
+  have hu : (s.right_top : ℝ) * s.left_bottom = s.left_top * s.right_bottom + 1 := by
+    exact_mod_cast h.unit
+  -- The gaps to the two neighbors, multiplied out by the bottoms, are not negative
+  have hgl : 0 ≤ x * (s.left_bottom : ℝ) - s.left_top := sub_nonneg.mpr h.below
+  have hgr : 0 < (s.right_top : ℝ) - x * s.right_bottom := sub_pos.mpr h.above
+  have hB : (0 : ℝ) < (s.standing_bottom : ℝ) := by
+    unfold LineNeighbors.standing_bottom
+    push_cast
+    linarith
+  have heq : x - (s.standing_top : ℝ) / (s.standing_bottom : ℝ) =
+      (x * (s.standing_bottom : ℝ) - s.standing_top) / (s.standing_bottom : ℝ) := by
+    rw [sub_div, mul_div_cancel_right₀ _ hB.ne']
+  rw [heq, abs_div, abs_of_pos hB, div_le_div_iff_of_pos_right hB]
+  unfold LineNeighbors.standing_top LineNeighbors.standing_bottom
+  push_cast
+  -- and each is at most 1, because weighted by the bottoms they add to exactly 1.
+  have hl1 : x * (s.left_bottom : ℝ) - s.left_top ≤ 1 := by
+    nlinarith [mul_pos hgr (lt_of_lt_of_le one_pos hl), mul_nonneg hgl (sub_nonneg.mpr hr')]
+  have hr1 : (s.right_top : ℝ) - x * s.right_bottom ≤ 1 := by
+    nlinarith [mul_nonneg hgl (le_trans zero_le_one hr'), mul_nonneg hgr.le (sub_nonneg.mpr hl)]
+  rw [abs_le]
+  constructor <;> linarith
+
+/-- The claim `line_trail_closes_in`. -/
+theorem line_trail_closes_in_holds : line_trail_closes_in := by
+  intro x ε hε
+  -- Go far enough that one part in the bottom is smaller than the distance asked for.
+  obtain ⟨K, hK⟩ := exists_nat_one_div_lt hε
+  refine ⟨⌈|x|⌉₊ + 1 + K, fun n hn => ?_⟩
+  obtain ⟨k, rfl⟩ : ∃ k, n = ⌈|x|⌉₊ + 1 + k := ⟨n - (⌈|x|⌉₊ + 1), by omega⟩
+  have hclose := line_trail_close (line_straddles_walk x _)
+    (line_left_bottom_pos (line_passed x k).2) (line_right_bottom_pos (line_passed x k).1)
+  have hgrow : K + 1 ≤ (line_walk x (⌈|x|⌉₊ + 1 + k)).standing_bottom := by
+    have := line_bottom_grows x k
+    omega
+  have hgrow' : (K : ℝ) + 1 ≤ ((line_walk x (⌈|x|⌉₊ + 1 + k)).standing_bottom : ℝ) := by
+    exact_mod_cast hgrow
+  have hpart := one_div_le_one_div_of_le (by positivity : (0 : ℝ) < K + 1) hgrow'
+  unfold line_trail
+  rw [Rat.cast_div, Rat.cast_intCast, Rat.cast_natCast]
+  linarith
+
+/-- **Step.** The same turns give the same whole-line walk. -/
+private theorem same_line_walk {x y : ℝ}
+    (h : ∀ n : Nat, line_turns_left x n ↔ line_turns_left y n) :
+    ∀ n : Nat, line_walk x n = line_walk y n
+  | 0 => by
+    have h0 : x < 0 ↔ y < 0 := h 0
+    by_cases hx : x < 0
+    · simp only [line_walk, if_pos hx, if_pos (h0.mp hx)]
+    · simp only [line_walk, if_neg hx, if_neg (fun hy => hx (h0.mpr hy))]
+  | n + 1 => by
+    rw [line_walk_succ, line_walk_succ]
+    exact congrArg₂ LineNeighbors.take_turn (same_line_walk h n) (propext (h (n + 1)))
+
+/-- The claim `line_turns_determine_number`. -/
+theorem line_turns_determine_number_holds : line_turns_determine_number := by
+  intro x y hturns
+  by_contra hne
+  -- If the numbers differed, take half the distance between them.
+  have hd : 0 < |x - y| := abs_pos.mpr (sub_ne_zero.mpr hne)
+  obtain ⟨N, hN⟩ := line_trail_closes_in_holds x (|x - y| / 2) (half_pos hd)
+  obtain ⟨M, hM⟩ := line_trail_closes_in_holds y (|x - y| / 2) (half_pos hd)
+  -- Far enough along, the one shared trail is closer than that to both,
+  have h1 := hN (N + M) (Nat.le_add_right N M)
+  have h2 := hM (N + M) (Nat.le_add_left M N)
+  have hsame : line_trail x (N + M) = line_trail y (N + M) := by
+    unfold line_trail
+    rw [same_line_walk hturns]
+  rw [hsame] at h1
+  rw [abs_sub_comm] at h2
+  -- which is impossible.
+  have h3 := abs_sub_le x (line_trail y (N + M) : ℝ) y
+  linarith
+
 end RNS.RationalPyramid
 
 #print axioms RNS.RationalPyramid.pairs_fill_holds
@@ -414,3 +719,8 @@ end RNS.RationalPyramid
 #print axioms RNS.RationalPyramid.pyramid_listed_holds
 #print axioms RNS.RationalPyramid.trail_closes_in_holds
 #print axioms RNS.RationalPyramid.turns_determine_number_holds
+#print axioms RNS.RationalPyramid.stretches_match_holds
+#print axioms RNS.RationalPyramid.line_in_copies_holds
+#print axioms RNS.RationalPyramid.stretch_matches_line_holds
+#print axioms RNS.RationalPyramid.line_trail_closes_in_holds
+#print axioms RNS.RationalPyramid.line_turns_determine_number_holds
