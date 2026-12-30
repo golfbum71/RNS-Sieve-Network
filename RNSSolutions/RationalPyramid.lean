@@ -191,9 +191,8 @@ theorem pyramid_listed_holds : pyramid_listed := by
   · exact ⟨Nat.unpair, fun a b => ⟨Nat.pair a b, Nat.unpair_pair a b⟩⟩
   -- If a list caught every real between 0 and 1, those reals would be listable.
   · intro rooms
-    have hunc : ¬ (Set.Ioo (0 : ℝ) 1).Countable := by
-      rw [← Cardinal.le_aleph0_iff_set_countable, Cardinal.mk_Ioo_real zero_lt_one, not_le]
-      exact Cardinal.aleph0_lt_continuum
+    have hunc : ¬ (Set.Ioo (0 : ℝ) 1).Countable :=
+      fun h => not_lt.mpr (Real.Ioo_countable_iff.mp h) zero_lt_one
     by_contra h
     apply hunc
     refine (Set.countable_range rooms).mono ?_
