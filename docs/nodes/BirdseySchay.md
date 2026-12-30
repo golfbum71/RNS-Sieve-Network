@@ -67,7 +67,7 @@ def corrected_share_limit : Prop :=
 
 The ratio of each prime to the one before it tends to 1.
 
-The ratio of neighbouring primes tends to 1.
+The ratio of neighboring primes tends to 1.
 
 **In mathematical notation:**
 
@@ -78,7 +78,7 @@ The ratio of neighbouring primes tends to 1.
 ```lean
 /-- In plain words: The ratio of each prime to the one before it tends to 1.
 
-**Neighbouring primes have ratio tending to 1.** -/
+**Neighboring primes have ratio tending to 1.** -/
 def next_prime_ratio : Prop :=
   Filter.Tendsto (fun n => (Nat.nth Nat.Prime (n + 1) : ℝ) / Nat.nth Nat.Prime n)
     Filter.atTop (nhds 1)
@@ -203,11 +203,11 @@ def infinite_twin_primes_of_birdsey_schay_heuristic : Prop :=
 
 ## Explanation
 
-Birdsey and Schay's heuristic says the twin pairs below a prime's square are about e to the Euler constant over 2, times the twin share for the wheels up to that prime (the product of (wheel - 2)/(wheel - 1)), times the number of primes below the square. The heuristic is open and never claimed. Proved without it - the corrected share times the log tends to half the twin-prime constant, and neighbouring primes have ratio tending to 1. Proved from it - the twin count is asymptotically the Hardy-Littlewood prediction at the prime squares and then at every bound, so the heuristic implies the Hardy-Littlewood conjecture for twins (given the two facts proved without it, the heuristic is a restatement of that conjecture along the prime squares; the converse is not formalized), and with it infinitely many twin primes. Numerically, below the square of 9973 there are 438,192 twin pairs against the heuristic's 410,353 (ratio 1.068).
+Birdsey and Schay's heuristic says the twin pairs below a prime's square are about e to the Euler constant over 2, times the twin share for the wheels up to that prime (the product of (wheel - 2)/(wheel - 1)), times the number of primes below the square. The heuristic is open and never claimed. Proved without it - the corrected share times the log tends to half the twin-prime constant, and neighboring primes have ratio tending to 1. Proved from it - the twin count is asymptotically the Hardy-Littlewood prediction at the prime squares and then at every bound, so the heuristic implies the Hardy-Littlewood conjecture for twins (given the two facts proved without it, the heuristic is a restatement of that conjecture along the prime squares; the converse is not formalized), and with it infinitely many twin primes. Numerically, below the square of 9973 there are 438,192 twin pairs against the heuristic's 410,353 (ratio 1.068).
 
 **What it adds:** ShareAsymptotics gives the twin share of the whole cycle; this node shows that carrying it to the primes below the next prime's square with Birdsey and Schay's single Mertens correction, e to the Euler constant over 2, lands exactly on the Hardy-Littlewood count for twins.
 
-**Key step:** The squeeze lemma `sandwich`: a growing count whose ratio to the prediction tends to 1 along the prime squares also does so at every bound, because neighbouring prime squares have ratio tending to 1 and every bound sits between two of them.
+**Key step:** The squeeze lemma `sandwich`: a growing count whose ratio to the prediction tends to 1 along the prime squares also does so at every bound, because neighboring prime squares have ratio tending to 1 and every bound sits between two of them.
 
 ## Published sources
 

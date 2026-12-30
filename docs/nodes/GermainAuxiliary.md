@@ -61,7 +61,7 @@ def auxiliary_blocks : Prop :=
 <a id="auxiliary_prime_theorem"></a>
 ### `auxiliary_prime_theorem`
 
-For a prime p that has an auxiliary prime (a wheel on which no two nonzero p-th powers are neighbours and p itself is not a p-th power), any integer solution (positive, negative or zero) of x^p + y^p + z^p = 0 has p dividing one of x, y, z.
+For a prime p that has an auxiliary prime (a wheel on which no two nonzero p-th powers are neighbors and p itself is not a p-th power), any integer solution (positive, negative or zero) of x^p + y^p + z^p = 0 has p dividing one of x, y, z.
 
 For a prime p with an auxiliary prime, any integer solution of x^p + y^p + z^p = 0 has p dividing x y z.
 
@@ -76,7 +76,7 @@ x^p + y^p + z^p = 0 \ \Longrightarrow \ p \mid xyz
 
 ```lean
 /-- In plain words: For a prime p that has an auxiliary prime (a wheel on which no two nonzero p-th
-powers are neighbours and p itself is not a p-th power), any integer solution (positive, negative or
+powers are neighbors and p itself is not a p-th power), any integer solution (positive, negative or
 zero) of x^p + y^p + z^p = 0 has p dividing one of x, y, z.
 
 **Germain's general theorem.** For a prime `p` with an auxiliary prime `q`,
@@ -310,7 +310,7 @@ def three_powers_blocked : Prop :=
 
 If some prime wheel q has no two p-th powers of nonzero positions next to each other and does not have p at a p-th power position (an auxiliary prime), then x^p + y^p + z^p = 0 forces p to divide x y z. The wheel 2p+1 is auxiliary for Sophie Germain primes; the wheels 29 and 53, checked position by position, are auxiliary for 7 and 13, giving the first case of Fermat's Last Theorem for those exponents, which are not Sophie Germain primes.
 
-**Key step:** blocked (auxiliary_blocks): on an auxiliary wheel, three nonzero p-th powers cannot add to 0 (dividing by one of them would make two p-th powers neighbours), so the wheel divides one of x, y, z; then, by Sophie Germain's argument on the p-th roots of the pairwise sums, p would sit at a p-th power on that wheel, which the second condition forbids.
+**Key step:** blocked (auxiliary_blocks): on an auxiliary wheel, three nonzero p-th powers cannot add to 0 (dividing by one of them would make two p-th powers neighbors), so the wheel divides one of x, y, z; then, by Sophie Germain's argument on the p-th roots of the pairwise sums, p would sit at a p-th power on that wheel, which the second condition forbids.
 
 ## Published sources
 
@@ -327,6 +327,7 @@ How this node was found and built, including changes of approach that the final 
 - 2026-11-05: GermainAuxiliary: import norm_num's prime extension
 - 2026-11-05: Record GermainAuxiliary as built clean (2026-11-05)
 - 2026-12-30: Tau Ceti tool review: the blocking step is a claim of its own (auxiliary_blocks); Germain's general theorem and the Sophie Germain wheel claim drop an unneeded p != 2 (p = 2 is done directly); Fermat's first case from an auxiliary prime is proved once (fermat_first_case_of_auxiliary) and the 7, 13 and Sophie Germain cases come from it; three_powers_blocked moved here from SophieGermainPowers and now comes from the blocking step and the Sophie Germain wheel (Geoffrey Fischer's choice: derive it, keep the claim).
+- 2026-12-30: Renamed no_neighbouring_powers to no_neighboring_powers (American spelling in declaration names); meaning unchanged.
 
 ## Used by
 
