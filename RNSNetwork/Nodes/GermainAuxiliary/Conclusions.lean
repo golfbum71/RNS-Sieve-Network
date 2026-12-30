@@ -23,7 +23,7 @@ Fermat's Last Theorem holds for `p`.
 
 The wheel of size `2p + 1` is auxiliary whenever `p` is a Sophie Germain
 prime (node `SophieGermainPowers`: its `p`-th power positions are only 0, 1,
--1), which gives `SophieGermainTheorem`'s result for odd p (not assembled). But auxiliary wheels exist
+-1), which gives `SophieGermainTheorem`'s result for odd p (assembled there). But auxiliary wheels exist
 for other exponents too: 7 is not a Sophie Germain prime (15 is not prime),
 yet the wheel of size 29 is auxiliary for it, and the wheel of size 53 for
 13. Each is a finite check of one wheel, done here by Lean's kernel; it

@@ -36,7 +36,7 @@ def sophie_germain_theorem : Prop :=
     x ^ p + y ^ p + z ^ p = 0 → (p : Int) ∣ x * y * z
 ```
 
-**Rests on:** [`SophieGermainPowers.pth_power_positions`](SophieGermainPowers.md#pth_power_positions), [`SophieGermainPowers.three_powers_blocked`](SophieGermainPowers.md#three_powers_blocked)
+**Rests on:** [`GermainAuxiliary.auxiliary_prime_theorem`](GermainAuxiliary.md#auxiliary_prime_theorem), [`GermainAuxiliary.sophie_germain_wheel_auxiliary`](GermainAuxiliary.md#sophie_germain_wheel_auxiliary)
 
 **Proof:** `RNS.SophieGermainTheorem.sophie_germain_theorem_step` in [`RNSSolutions/SophieGermainTheorem.lean`](../../RNSSolutions/SophieGermainTheorem.lean); joined to its inputs in [`RNSSolutions/Assemble.lean`](../../RNSSolutions/Assemble.lean)
 
@@ -91,6 +91,7 @@ Published work this node rests on or relates to; each entry says how.
 How this node was found and built, including changes of approach that the final proof does not show.
 
 - 2026-11-05: SophieGermainTheorem: fix sign, namespace and deprecations
+- 2026-12-30: Duplicate check before the Tau Ceti tool review: the proof of sophie_germain_theorem repeated GermainAuxiliary's proof of Germain's general theorem lemma for lemma. It now comes from auxiliary_prime_theorem and sophie_germain_wheel_auxiliary, with p = 2 handled directly; the claim is unchanged.
 
 ## Used by
 

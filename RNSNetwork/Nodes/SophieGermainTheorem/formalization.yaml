@@ -24,8 +24,8 @@ conclusions:
   math: |
     $$x^p + y^p + z^p = 0 \ \Longrightarrow \ p \mid xyz$$
   imports:
-  - SophieGermainPowers.v1.pth_power_positions
-  - SophieGermainPowers.v1.three_powers_blocked
+  - GermainAuxiliary.v1.auxiliary_prime_theorem
+  - GermainAuxiliary.v1.sophie_germain_wheel_auxiliary
   imports_status: identified
   justifications:
   - id: lean-proof
@@ -72,3 +72,5 @@ sources:
 history:
   - date: "2026-11-05"
     note: "SophieGermainTheorem: fix sign, namespace and deprecations"
+  - date: "2026-12-30"
+    note: "Duplicate check before the Tau Ceti tool review: the proof of sophie_germain_theorem repeated GermainAuxiliary's proof of Germain's general theorem lemma for lemma. It now comes from auxiliary_prime_theorem and sophie_germain_wheel_auxiliary, with p = 2 handled directly; the claim is unchanged."

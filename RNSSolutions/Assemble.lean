@@ -330,22 +330,6 @@ theorem RNS.BlockingRuns.exists_blocked_run_iff_exists_survivor_gap_ge_holds :
 #print axioms RNS.BlockingRuns.blocked_run_is_shift_holds
 #print axioms RNS.BlockingRuns.exists_blocked_run_iff_exists_survivor_gap_ge_holds
 
-/-- `SophieGermainPowers` → `SophieGermainTheorem`. -/
-theorem RNS.SophieGermainTheorem.sophie_germain_theorem_holds :
-    RNS.SophieGermainTheorem.sophie_germain_theorem :=
-  RNS.SophieGermainTheorem.sophie_germain_theorem_step
-    RNS.SophieGermainPowers.pth_power_positions_holds
-    RNS.SophieGermainPowers.three_powers_blocked_holds
-
-/-- `SophieGermainTheorem`: Fermat's first case, from Sophie Germain's theorem. -/
-theorem RNS.SophieGermainTheorem.fermat_first_case_holds :
-    RNS.SophieGermainTheorem.fermat_first_case :=
-  RNS.SophieGermainTheorem.fermat_first_case_step
-    RNS.SophieGermainTheorem.sophie_germain_theorem_holds
-
-#print axioms RNS.SophieGermainTheorem.sophie_germain_theorem_holds
-#print axioms RNS.SophieGermainTheorem.fermat_first_case_holds
-
 /-- `SophieGermainPowers` → `GermainAuxiliary` (Sophie Germain wheels are auxiliary). -/
 theorem RNS.GermainAuxiliary.sophie_germain_wheel_auxiliary_holds :
     RNS.GermainAuxiliary.sophie_germain_wheel_auxiliary :=
@@ -367,6 +351,22 @@ theorem RNS.GermainAuxiliary.fermat_first_case_thirteen_holds :
 #print axioms RNS.GermainAuxiliary.sophie_germain_wheel_auxiliary_holds
 #print axioms RNS.GermainAuxiliary.fermat_first_case_seven_holds
 #print axioms RNS.GermainAuxiliary.fermat_first_case_thirteen_holds
+
+/-- `GermainAuxiliary` → `SophieGermainTheorem`. -/
+theorem RNS.SophieGermainTheorem.sophie_germain_theorem_holds :
+    RNS.SophieGermainTheorem.sophie_germain_theorem :=
+  RNS.SophieGermainTheorem.sophie_germain_theorem_step
+    RNS.GermainAuxiliary.auxiliary_prime_theorem_holds
+    RNS.GermainAuxiliary.sophie_germain_wheel_auxiliary_holds
+
+/-- `SophieGermainTheorem`: Fermat's first case, from Sophie Germain's theorem. -/
+theorem RNS.SophieGermainTheorem.fermat_first_case_holds :
+    RNS.SophieGermainTheorem.fermat_first_case :=
+  RNS.SophieGermainTheorem.fermat_first_case_step
+    RNS.SophieGermainTheorem.sophie_germain_theorem_holds
+
+#print axioms RNS.SophieGermainTheorem.sophie_germain_theorem_holds
+#print axioms RNS.SophieGermainTheorem.fermat_first_case_holds
 
 /-- `SurvivorSymmetry`: the counting form of the mirror, from the position form. -/
 theorem RNS.SurvivorSymmetry.survivor_count_reflection_holds :

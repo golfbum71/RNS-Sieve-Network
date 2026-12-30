@@ -219,6 +219,7 @@ How this node was found and built, including changes of approach that the final 
 
 ## Used by
 
+- [`SophieGermainTheorem`](SophieGermainTheorem.md)
 - [`GermainAuxiliary`](GermainAuxiliary.md)
 
 ## Files
