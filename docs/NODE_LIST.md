@@ -1474,7 +1474,7 @@ For any fixed width, each survivor column's share of the primes tends to one ove
 ### 115. `DenseDivisibility` — a cycle built from small wheels splits into two factors of any size
 A product of distinct wheels, each at most a bound, has a factor in every range from a target divided by the bound up to the target, so it splits into a factor near any wanted size times a cofactor. Polymath's dense divisibility; the property that lets smooth widths pass the square-root level in Zhang's method. Elementary: bring the wheels in one at a time, in any order; each grows the product by at most the bound.
 - Sources: [Polymath, arXiv 1402.0811](https://arxiv.org/abs/1402.0811); [Zhang, Ann. of Math. 179 (2014)](https://doi.org/10.4007/annals.2014.179.3.7)
-- Lean: `smooth_densely_divisible`, `densely_divisible_factor` (step from `smooth_densely_divisible`) (with `densely_divisible`) (`RNSSolutions/DenseDivisibility.lean`)
+- Lean: `squarefree_smooth_densely_divisible`, `densely_divisible_factor` (with `densely_divisible`) (`RNSSolutions/DenseDivisibility.lean`)
 - Rests on: nothing (related: `SmoothNumbers`, `CRT`)
 - Status: Done. Built on GitHub, standard axioms only.
 
@@ -1631,7 +1631,7 @@ Carneiro, Milinovich and Soundararajan (2019): if the Riemann hypothesis holds, 
 ### 136. `TraversalOrder` — the order one rotating wheel visits the survivors
 With every wheel frozen but one, the surviving positions are evenly spaced, one step apart, the step being the product of the frozen wheels (the set `UniformSubdivision` counts). Numbering survivors by size, rung j at base plus j times step: the rotating wheel's reading advances by a fixed step-mod-the-wheel each rung up, and the rungs themselves rise by a fixed step in size, so one fixed backward rotation walks the survivors from largest to smallest. When the step shares no factor with the wheel (it is a product of other wheels, so it never does), one full turn lands on every reading exactly once — a single closed cycle (the star polygon on the wheel with the stride as its step); the inverse of the stride is the number of rungs it takes to move the reading forward one notch. The visiting-order sawtooth, distinct from the `Sawtooth` node (Legendre's survivor-count-minus-share). Original to this network; the three-gap structure of the run lengths is noted as motivation only.
 - Sources: [Three-gap theorem](https://en.wikipedia.org/wiki/Three-gap_theorem) (motivation for the run lengths, not formalized)
-- Lean: `traversal_stride`, `traversal_monotone`, `traversal_covers`, `traversal_winding` (`RNSSolutions/TraversalOrder.lean`)
+- Lean: `traversal_stride`, `traversal_monotone`, `traversal_covers`, `traversal_stride_invertible` (`RNSSolutions/TraversalOrder.lean`)
 - Rests on: nothing (related: `UniformSubdivision`, `Sawtooth`, `WheelOrder`)
 - Status: Done. Built on GitHub, standard axioms only.
 
