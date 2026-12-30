@@ -1,0 +1,154 @@
+# Node metadata, following the shape of IEANTN's formalization.yaml.
+# See docs/NODE_LIST.md for the plain-language list of all nodes.
+
+node:
+  id: AdmissibleTuplesTauCeti.v1
+  family: AdmissibleTuplesTauCeti
+  version: v1
+  order: 143
+  kind: external
+  status: active
+  title: admissible patterns and the W-trick (Tau Ceti)
+  description: >-
+    Tau Ceti, the AI-written Lean library of the Tau Ceti project, proves the
+    basic facts about offset patterns that this network's Admissibility node
+    also proves, in Mathlib's language of residue classes instead of wheel
+    positions: a pattern needs checking only on the wheels no larger than its
+    number of offsets, and a pattern whose shifts are all prime infinitely
+    often must be admissible. It also states the prime k-tuples conjecture as
+    a named statement, proves that it gives infinitely many twin primes, and
+    proves the W-trick: an admissible pattern has, below any nonzero cycle
+    length m, a starting point at which every offset shares no factor with m. Its last fact is
+    the wheel center in Mathlib's words (Mathlib's primorial of m multiplies the primes up to and
+    including m, so it is primorial_modulus of m + 1): a number survives every wheel up to m
+    exactly when it shares no factor with the primorial of m. Definitions and
+    statements are copied here word for word as named hypotheses.
+  key_step: "Outside source: word for word Tau Ceti's Admissible/Tuples.lean, Admissible/WTrick.lean and Primorial.lean at tag main-2026-12-25; nothing is proved here."
+  notation: |
+    $H$ is a pattern: a finite set of whole numbers (the offsets), and $\#H$ is how many offsets it has.
+
+    $H$ is **admissible** (Tau Ceti's `IsAdmissible`) when every prime wheel $p$ has a position $a$ that no offset of $H$ lands on.
+
+    $\mathrm{primeTranslates}(H)$ is the set of starting points $n$ at which every $n + h$, $h \in H$, is prime.
+
+    $m\#$ is the primorial of $m$, the product of the primes up to $m$ (Mathlib's `primorial`).
+conclusions:
+- id: admissible_iff_card_image_mod_lt
+  declaration: RNS.AdmissibleTuplesTauCeti.admissible_iff_card_image_mod_lt
+  summary: "A pattern is admissible exactly when, on each prime wheel no larger than its number of offsets, the offsets cover fewer positions than the wheel has (outside source; word for word Tau Ceti isAdmissible_iff_card_image_mod_lt)."
+  plain: "for any pattern of offsets you pick, it is admissible exactly when, on each prime wheel no larger than the number of offsets, the offsets cover fewer positions than the wheel has."
+  math: |
+    For every pattern $H$:
+
+    $$\begin{aligned} &H \text{ admissible} \\ &\iff \#\{h \bmod p : h \in H\} < p \ \text{ for every prime } p \le \#H \end{aligned}$$
+  imports: []
+  imports_status: none
+  justifications:
+  - id: outside-lean
+    kind: external
+    source: "Tau Ceti, TauCeti.SieveMaynard.isAdmissible_iff_card_image_mod_lt in TauCeti/NumberTheory/Admissible/Tuples.lean, tag main-2026-12-25 (commit f4d86a5ada6bf2f8ccef9ea25041e6aafa12a58b), Lean v4.38.0-rc2"
+    locator: "TauCeti.SieveMaynard.isAdmissible_iff_card_image_mod_lt"
+    note: "Statement and the definition IsAdmissible copied word for word, with the section variable H written out. Tau Ceti's CI forbids sorry and any axiom beyond the standard three; a text search of Admissible/Tuples.lean and its Tau Ceti import Data/Nat/ModEq.lean at that tag found no sorry, axiom or native_decide (2026-12-26). Not rebuilt here, so #print axioms has not been run on it from this repository."
+  designated: outside-lean
+- id: admissible_of_infinite_prime_translates
+  declaration: RNS.AdmissibleTuplesTauCeti.admissible_of_infinite_prime_translates
+  summary: "A pattern whose shifts are all prime for infinitely many starting points is admissible (outside source; word for word Tau Ceti isAdmissible_of_infinite_primeTranslates)."
+  plain: "if a pattern you pick has infinitely many starting points at which all its offsets are prime, then the pattern is admissible."
+  math: |
+    For every pattern $H$:
+
+    $$\mathrm{primeTranslates}(H) \text{ infinite} \ \Longrightarrow \ H \text{ admissible}$$
+  imports: []
+  imports_status: none
+  justifications:
+  - id: outside-lean
+    kind: external
+    source: "Tau Ceti, TauCeti.SieveMaynard.isAdmissible_of_infinite_primeTranslates in TauCeti/NumberTheory/Admissible/Tuples.lean, tag main-2026-12-25 (commit f4d86a5ada6bf2f8ccef9ea25041e6aafa12a58b)"
+    locator: "TauCeti.SieveMaynard.isAdmissible_of_infinite_primeTranslates"
+    note: "Statement and the definitions IsAdmissible and primeTranslates copied word for word, with the section variable H written out. Same text search as the first claim (2026-12-26); not rebuilt here."
+  designated: outside-lean
+- id: prime_tuples_infinite_twins
+  declaration: RNS.AdmissibleTuplesTauCeti.prime_tuples_infinite_twins
+  summary: "If the prime k-tuples conjecture holds, there are infinitely many twin primes (outside source; word for word Tau Ceti PrimeTuplesConjecture.infinite_setOf_twin_prime)."
+  plain: "if the prime k-tuples conjecture holds, there are infinitely many twin primes."
+  math: |
+    $$\text{prime } k\text{-tuples conjecture} \ \Longrightarrow \ \{n : n,\ n+2 \text{ both prime}\} \text{ is infinite}$$
+  imports: []
+  imports_status: none
+  open_inputs: ["PrimeTuplesConjecture"]  # open: hypothesis of the claim, never claimed
+  justifications:
+  - id: outside-lean
+    kind: external
+    source: "Tau Ceti, TauCeti.SieveMaynard.PrimeTuplesConjecture.infinite_setOf_twin_prime in TauCeti/NumberTheory/Admissible/Tuples.lean, tag main-2026-12-25 (commit f4d86a5ada6bf2f8ccef9ea25041e6aafa12a58b)"
+    locator: "TauCeti.SieveMaynard.PrimeTuplesConjecture.infinite_setOf_twin_prime"
+    note: "Statement copied word for word, with the conjecture written as the hypothesis. Conditional: it proves nothing about twin primes unless the conjecture holds. Same text search as the first claim (2026-12-26); not rebuilt here."
+  designated: outside-lean
+- id: admissible_exists_coprime_shift
+  declaration: RNS.AdmissibleTuplesTauCeti.admissible_exists_coprime_shift
+  summary: "An admissible pattern has, below any nonzero cycle length m, a starting point at which every offset shares no factor with m: the W-trick (outside source; word for word Tau Ceti IsAdmissible.exists_lt_forall_coprime)."
+  plain: "for any admissible pattern you pick and any nonzero cycle length m you pick, some starting point below m makes every offset share no factor with m."
+  math: |
+    For every admissible pattern $H$ and every $m \ne 0$ there is $v < m$ with
+
+    $$\gcd(v + h,\ m) = 1 \quad \text{for every } h \in H$$
+  imports: []
+  imports_status: none
+  justifications:
+  - id: outside-lean
+    kind: external
+    source: "Tau Ceti, TauCeti.SieveMaynard.IsAdmissible.exists_lt_forall_coprime in TauCeti/NumberTheory/Admissible/WTrick.lean, tag main-2026-12-25 (commit f4d86a5ada6bf2f8ccef9ea25041e6aafa12a58b)"
+    locator: "TauCeti.SieveMaynard.IsAdmissible.exists_lt_forall_coprime"
+    note: "Statement copied word for word, with H and the admissibility hypothesis written out. Tau Ceti proves it with the Chinese Remainder Theorem over the prime factors of m. A text search of WTrick.lean and its Tau Ceti imports at that tag found no sorry, axiom or native_decide (2026-12-26); not rebuilt here."
+  designated: outside-lean
+- id: coprime_primorial_iff
+  declaration: RNS.AdmissibleTuplesTauCeti.coprime_primorial_iff
+  summary: "A number shares no factor with the primorial of m exactly when no prime wheel up to m blocks it (outside source; word for word Tau Ceti Nat.coprime_primorial_iff)."
+  plain: "for any number n and any bound m you pick, n shares no factor with the primorial of m exactly when no prime wheel up to m blocks n."
+  math: |
+    For all $n, m$:
+
+    $$\gcd(n,\ m\#) = 1 \iff p \nmid n \ \text{ for every prime } p \le m$$
+  imports: []
+  imports_status: none
+  justifications:
+  - id: outside-lean
+    kind: external
+    source: "Tau Ceti, Nat.coprime_primorial_iff in TauCeti/NumberTheory/Primorial.lean, tag main-2026-12-25 (commit f4d86a5ada6bf2f8ccef9ea25041e6aafa12a58b)"
+    locator: "Nat.coprime_primorial_iff"
+    note: "Statement copied word for word; primorial is Mathlib's. Primorial.lean imports only Mathlib, and a text search found no sorry, axiom or native_decide (2026-12-26); not rebuilt here."
+  designated: outside-lean
+open_statements:
+- id: PrimeTuplesConjecture
+  summary: "Every admissible pattern of offsets has infinitely many starting points at which all its offsets are prime (the prime k-tuples conjecture, as Tau Ceti states it)."
+related:
+- node: Admissibility
+  note: "the same objects in wheel language: its admissible_of_small_primes is the one-way form of admissible_iff_card_image_mod_lt here (wheel positions w_T(p) in place of Tau Ceti's residues h mod p); its Lagrange–Waring claim has no Tau Ceti counterpart"
+- node: HardyLittlewood
+  note: "the same step from a pattern conjecture to infinitely many twin primes: there from the Hardy-Littlewood conjecture for {0, 2}, here from the qualitative prime k-tuples conjecture"
+- node: InadmissibleOccurrences
+  note: "the other side of admissible_of_infinite_prime_translates: there a pattern that covers a whole wheel has every all-prime starting point pinned down, here such a pattern is shown to have only finitely many"
+- node: LottPonagandla
+  note: "its description explains the W-trick in words (freeze the small wheels at a position open for every offset); admissible_exists_coprime_shift is that step in Lean"
+- node: CRT
+  note: "admissible_exists_coprime_shift is proved in Tau Ceti by the Chinese Remainder Theorem, one open position per prime wheel combined into one starting point"
+sources:
+- title: Tau Ceti, Admissible/Tuples.lean (IsAdmissible, primeTranslates, PrimeTuplesConjecture)
+  url: https://github.com/TauCetiProject/TauCeti/blob/main-2026-12-25/TauCeti/NumberTheory/Admissible/Tuples.lean
+  relationship: the Lean proofs of the first three claims, and the definitions copied here
+- title: Tau Ceti, Admissible/WTrick.lean (the W-trick)
+  url: https://github.com/TauCetiProject/TauCeti/blob/main-2026-12-25/TauCeti/NumberTheory/Admissible/WTrick.lean
+  relationship: the Lean proof of admissible_exists_coprime_shift
+- title: Tau Ceti, Primorial.lean (coprimality to a primorial)
+  url: https://github.com/TauCetiProject/TauCeti/blob/main-2026-12-25/TauCeti/NumberTheory/Primorial.lean
+  relationship: the Lean proof of coprime_primorial_iff
+- title: Tau Ceti roadmap SieveMethodsAndPrimePatterns, section 4.1
+  url: https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/SieveMethodsAndPrimePatterns/README.md
+  relationship: the specification these Tau Ceti files implement
+- title: J. Maynard, Small gaps between primes, Ann. of Math. 181 (2015), section 1
+  url: https://doi.org/10.4007/annals.2015.181.1.7
+  relationship: the definition of admissible sets and the W-trick
+
+# How the node was found and built.
+history:
+  - date: "2026-12-26"
+    note: "Geo chose to cite Tau Ceti's results as outside-source nodes linked into the wheel, instead of copying their code; this is the pilot of five planned Tau Ceti nodes."

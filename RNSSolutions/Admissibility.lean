@@ -1,0 +1,120 @@
+/-
+Copyright (c) 2026 Geoffrey Fischer. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Geoffrey Fischer
+-/
+import Mathlib.Tactic.Push               -- `push Not`
+import Mathlib.Tactic.NormNum.Prime            -- `norm_num` proving small numbers prime
+import RNSNetwork.Nodes.Admissibility.Conclusions
+import RNSSolutions.Shared.WheelFacts
+
+/-!
+# Proofs for Admissibility
+
+Proves the four conclusions of `RNS.Admissibility`, adapted from
+`rns_sieve_6.lean` (Part B Step 1 and Part D).
+-/
+
+namespace RNS.Admissibility
+
+open RNS.WheelFacts
+
+/-- **Routine.** A pattern covers at most as many positions of a wheel as it has offsets: the
+covered positions are the offsets' remainders, and there can be no more remainders than offsets. -/
+private theorem w_le_card (T : Finset Nat) (p : Nat) : w T p ≤ T.card := by
+  -- `w` is the number of distinct remainders of the offsets on this wheel, the image of the offsets
+  -- under "remainder on division by the wheel".
+  unfold w
+  -- Taking an image never makes a finite set bigger.
+  exact Finset.card_image_le
+
+/-- **Key.** Only the small wheels matter: if every wheel no larger than the number of offsets keeps
+a free position, then every wheel does. -/
+private theorem admissible_of_small_primes_aux (T : Finset Nat) :
+    (∀ p, p.Prime → p ≤ T.card → w T p < p) → is_admissible T := by
+  -- Take any prime wheel. We must show the pattern leaves at least one of its positions free.
+  intro h p hp
+  -- Two cases: the wheel is small (no larger than the number of offsets) or large.
+  by_cases hle : p ≤ T.card
+  -- A small wheel keeps a free position by the hypothesis.
+  · exact h p hp hle
+  -- A large wheel has more positions than the pattern has offsets.
+  · push Not at hle
+    -- So the covered positions (at most the number of offsets) are fewer than the wheel's
+    -- positions.
+    exact lt_of_le_of_lt (w_le_card T p) hle
+
+/-- The claim `admissible_of_small_primes`: it is exactly the helper above. -/
+theorem admissible_of_small_primes_holds : admissible_of_small_primes := by
+  unfold admissible_of_small_primes
+  exact admissible_of_small_primes_aux
+
+/-- The claim `zero_two_admissible`: the twin pattern {0, 2} keeps a free position on every wheel. -/
+theorem zero_two_admissible_holds : zero_two_admissible := by
+  unfold zero_two_admissible
+  -- By the key step, only wheels no larger than 2 (the number of offsets) need checking.
+  apply admissible_of_small_primes_aux
+  intro p hp hle
+  -- The pattern {0, 2} has two offsets.
+  have hcard : ({0, 2} : Finset Nat).card = 2 := by decide
+  rw [hcard] at hle
+  -- The only prime no larger than 2 is 2 itself.
+  have hp2 : p = 2 := by
+    have := hp.two_le
+    omega
+  -- On the wheel of size 2 both offsets have remainder 0, so only one of its two positions is
+  -- covered; Lean checks this by computation.
+  subst hp2
+  decide
+
+/-- The claim `zero_two_four_not_admissible`: the pattern {0, 2, 4} covers every position of the
+wheel of size 3. -/
+theorem zero_two_four_not_admissible_holds : zero_two_four_not_admissible := by
+  unfold zero_two_four_not_admissible
+  -- Suppose, for contradiction, that the pattern were admissible.
+  intro h
+  -- Then the wheel of size 3 would keep a free position.
+  have h3 := h 3 (by norm_num)
+  -- But 0, 2 and 4 leave remainders 0, 2 and 1 on division by 3: all three positions are covered.
+  -- Lean checks this by computation, giving the contradiction.
+  exact absurd h3 (by decide)
+
+/-- The claim `ap_offsets_admissible_iff` (the pattern form of the Lagrange-Waring condition): an
+evenly spaced run is admissible exactly when every prime up to its length divides the spacing. -/
+theorem ap_offsets_admissible_iff_holds : ap_offsets_admissible_iff := by
+  unfold ap_offsets_admissible_iff
+  intro d k
+  -- Two directions.
+  constructor
+  -- First direction: admissible means every small prime divides the spacing.
+  · intro hadm p hp hpk
+    unfold is_admissible at hadm
+    -- If some small prime did not divide the spacing, the run would cover every position of that
+    -- wheel, contradicting admissibility.
+    by_contra hnd
+    have hw : w (ap_offsets d k) p = p :=
+      (w_ap_offsets_of_not_dvd hp hnd).trans (min_eq_right hpk)
+    have hlt := hadm p hp
+    omega
+  -- Second direction: if every small prime divides the spacing, the run is admissible.
+  · intro hall
+    -- By the key step, only wheels no larger than the run's length need checking.
+    apply admissible_of_small_primes_aux
+    intro p hp hple
+    -- The run has at most as many offsets as terms.
+    have hpk : p ≤ k := hple.trans (card_ap_offsets_le d k)
+    have h2 := hp.two_le
+    -- The run has at least one term, since the wheel (at least 2) is no larger than its length.
+    have hk1 : 1 ≤ k := by omega
+    -- This wheel divides the spacing, so the run covers only one of its positions, fewer than the
+    -- wheel's size.
+    have hdvd := hall p hp hpk
+    rw [w_ap_offsets_of_dvd hdvd hk1]
+    exact hp.one_lt
+
+end RNS.Admissibility
+
+#print axioms RNS.Admissibility.admissible_of_small_primes_holds
+#print axioms RNS.Admissibility.zero_two_admissible_holds
+#print axioms RNS.Admissibility.zero_two_four_not_admissible_holds
+#print axioms RNS.Admissibility.ap_offsets_admissible_iff_holds
