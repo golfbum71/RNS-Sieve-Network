@@ -7,6 +7,7 @@ import RNSSolutions.Wheel6
 import RNSSolutions.CRT
 import RNSSolutions.SquareRootShield
 import RNSSolutions.Admissibility
+import RNSSolutions.SurvivorCount
 import RNSSolutions.SingularSeries
 import RNSSolutions.TwinConstant
 import RNSSolutions.Pruning
@@ -80,6 +81,7 @@ import RNSSolutions.SmallCycles
 import RNSSolutions.CollatzLaws
 import RNSSolutions.BrocardPhases
 import RNSSolutions.DiscrepancyBound
+import RNSSolutions.TwinSquareWindow
 import RNSSolutions.PigeonholeWheel
 import RNSSolutions.TwinLift
 import RNSSolutions.BrunSharp
@@ -90,6 +92,7 @@ import RNSSolutions.SmoothNumbers
 import RNSSolutions.ErdosRankin
 import RNSSolutions.ErdosRankinBound
 import RNSSolutions.ThreeKindTimes
+import RNSSolutions.ModulusLift
 
 /-!
 # Assembling the network
@@ -103,6 +106,15 @@ finished proofs into a step's hypotheses, giving the conclusion outright.
 Each is one line, because all the mathematics is already in the step and in
 the upstream proof.
 -/
+
+/-- `CRT` → `SurvivorCount` (twin pattern). -/
+theorem RNS.SurvivorCount.twin_survivor_count_holds : RNS.SurvivorCount.twin_survivor_count :=
+  RNS.SurvivorCount.twin_survivor_count_step RNS.CRT.crt_map_bijective_holds
+
+/-- `CRT` → `SurvivorCount` (any pattern). -/
+theorem RNS.SurvivorCount.general_survivor_count_holds :
+    RNS.SurvivorCount.general_survivor_count :=
+  RNS.SurvivorCount.general_survivor_count_step RNS.CRT.crt_map_bijective_holds
 
 /-- `SurvivorCount` → `SingularSeries` (local density). -/
 theorem RNS.SingularSeries.local_density_factorization_holds :
@@ -198,6 +210,8 @@ theorem RNS.GapTracks.prime_gap_forbidden_four_from_six_minus_one_holds : RNS.Ga
 theorem RNS.GapTracks.prime_gap_forbidden_two_from_six_plus_one_holds : RNS.GapTracks.prime_gap_forbidden_two_from_six_plus_one :=
   RNS.GapTracks.prime_gap_forbidden_two_from_six_plus_one_step RNS.Wheel6.prime_gt_three_is_candidate_holds
 
+#print axioms RNS.SurvivorCount.twin_survivor_count_holds
+#print axioms RNS.SurvivorCount.general_survivor_count_holds
 #print axioms RNS.SingularSeries.local_density_factorization_holds
 #print axioms RNS.TwinConstant.twin_prime_constant_eq_classical_holds
 #print axioms RNS.Pruning.card_wheel_survivors_gen_ap_offsets_holds
@@ -947,6 +961,16 @@ theorem RNS.DiscrepancyBound.discrepancy_bound_insert_holds :
 
 #print axioms RNS.DiscrepancyBound.discrepancy_bound_insert_holds
 
+/-- `SquareRootShield` → `TwinSquareWindow`. -/
+theorem RNS.TwinSquareWindow.open_below_next_square_holds : RNS.TwinSquareWindow.open_below_next_square :=
+  RNS.TwinSquareWindow.open_below_next_square_step RNS.SquareRootShield.square_root_shield_holds
+
+/-- `SquareRootShield` → `TwinSquareWindow`. -/
+theorem RNS.TwinSquareWindow.twin_window_iff_holds : RNS.TwinSquareWindow.twin_window_iff :=
+  RNS.TwinSquareWindow.twin_window_iff_step RNS.SquareRootShield.square_root_shield_holds
+
+#print axioms RNS.TwinSquareWindow.open_below_next_square_holds
+#print axioms RNS.TwinSquareWindow.twin_window_iff_holds
 
 /-- `BrunTwinBound`, `BrunTruncation`, `BrunAnalytic`, `MertensSecond` → `BrunSharp`: Brun's twin
 bound with log log squared, with every arrow inside the network joined. The one remaining hypothesis

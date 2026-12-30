@@ -1,0 +1,145 @@
+# Node metadata, following the shape of IEANTN's formalization.yaml.
+# Lonely Runner family, added 2026-11-23. See docs/NODE_LIST.md.
+
+node:
+  id: ModulusLift.v1
+  family: ModulusLift
+  version: v1
+  order: 123
+  kind: paper
+  status: active
+  group: lonely
+  title: a check passed at one cycle carries up to every multiple of it
+  description: 'A list of speeds is good at a denominator when some time with that denominator is lonely.
+    A good time with one denominator is also good with any multiple of it (stretch the numerator by the
+    same factor), and whether a list is good depends only on the speeds'' remainders. So a list whose
+    remainders were good at a smaller cycle never needs checking at a larger cycle built on it (good_at_map_emod_of_dvd);
+    a number sharing a factor with the smaller cycle shares one with every multiple of it (gcd_ne_one_of_dvd),
+    the fact behind the lemma''s other half. Together these are the lifting facts behind Lemma 7, not the
+    lemma as stated. This is the same climb as rotating one more wheel into the combined cycle. Trakulthongchai
+    2026, Definition 6 and Lemma 7: the sieve on the modulus that took the record to nine and ten runners.'
+  key_step: "far_scale_holds: multiplying both the number of parts and the position by the same positive number multiplies every distance by it, so \"far\" is unchanged; everything else is bookkeeping on top."
+  notation: |
+    $\|x\|$ is the distance from $x$ to the nearest whole number.
+
+    $R$ is a finite list of integers. $R$ is **good at $d$** when some integer $t$ has
+
+    $$\left\| \frac{rt}{d} \right\| \ge \frac1n \ \text{ for every } r \in R$$
+
+    $R \bmod d$ is the list of remainders. Here $n, d \ge 1$.
+conclusions:
+- id: far_scale
+  declaration: RNS.ModulusLift.far_scale
+  summary: The point c times y of a lap cut into c times d parts is the same place as the point y of a
+    lap cut into d parts.
+  plain: "Cutting a lap into more parts (c times as many) and moving c times as far lands you in the same place, so being far from the start is unchanged."
+  math: |
+    For $c \ge 1$ and every integer $y$:
+
+    $$\left\| \frac{cy}{cd} \right\| \ge \frac1n \iff \left\| \frac{y}{d} \right\| \ge \frac1n$$
+  imports: []
+  imports_status: none
+  justifications:
+  - id: lean-proof
+    kind: lean-noncompliant
+    solution: RNSSolutions/ModulusLift.lean
+    declaration: RNS.ModulusLift.far_scale_holds
+    note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only).
+      Recorded as noncompliant only because no Comparator receipt exists yet.
+  designated: lean-proof
+- id: good_lifts
+  declaration: RNS.ModulusLift.good_lifts
+  summary: A list good at a denominator is good at every multiple of it.
+  plain: "If a list of speeds has a lonely time when the lap is cut into some number of parts, it still has one when the lap is cut into any multiple of that number."
+  math: |
+    For $d' \ge 1$ with $d \mid d'$:
+
+    $$R \text{ good at } d \ \Longrightarrow \ R \text{ good at } d'$$
+  imports:
+  - ModulusLift.v1.far_scale
+  imports_status: identified
+  justifications:
+  - id: lean-proof
+    kind: lean-noncompliant
+    solution: RNSSolutions/ModulusLift.lean
+    declaration: RNS.ModulusLift.good_lifts_step
+    note: Lean step checked by `lake build RNSSolutions` (standard axioms only), from its
+      imports taken as named hypotheses. Recorded as noncompliant only because no Comparator receipt exists
+      yet.
+  designated: lean-proof
+- id: good_residues
+  declaration: RNS.ModulusLift.good_residues
+  summary: Whether a list is good at a denominator depends only on the speeds' remainders for it.
+  plain: "Whether a list of speeds has a lonely time for a given number of parts depends only on each speed's remainder for that number."
+  math: |
+    $$R \bmod d \text{ good at } d \iff R \text{ good at } d$$
+  imports: []
+  imports_status: none
+  justifications:
+  - id: lean-proof
+    kind: lean-noncompliant
+    solution: RNSSolutions/ModulusLift.lean
+    declaration: RNS.ModulusLift.good_residues_holds
+    note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only).
+      Recorded as noncompliant only because no Comparator receipt exists yet.
+  designated: lean-proof
+- id: good_at_map_emod_of_dvd
+  declaration: RNS.ModulusLift.good_at_map_emod_of_dvd
+  summary: If a list's remainders for a cycle are good, so are its remainders for every multiple of that
+    cycle (the lonely-time half of Trakulthongchai's Lemma 7).
+  plain: "If the speeds' remainders for one cycle have a lonely time, then their remainders for any multiple of that cycle have one too (the lonely-time half of Trakulthongchai's Lemma 7; lonely here means at least one n-th of a lap from the start, with n chosen freely)."
+  math: |
+    For $d' \ge 1$ with $d \mid d'$:
+
+    $$R \bmod d \text{ good at } d \ \Longrightarrow \ R \bmod d' \text{ good at } d'$$
+  imports:
+  - ModulusLift.v1.good_lifts
+  - ModulusLift.v1.good_residues
+  imports_status: identified
+  justifications:
+  - id: lean-proof
+    kind: lean-noncompliant
+    solution: RNSSolutions/ModulusLift.lean
+    declaration: RNS.ModulusLift.good_at_map_emod_of_dvd_step
+    note: Lean step checked by `lake build RNSSolutions` (standard axioms only), from its
+      imports taken as named hypotheses. Recorded as noncompliant only because no Comparator receipt exists
+      yet.
+  designated: lean-proof
+- id: gcd_ne_one_of_dvd
+  declaration: RNS.ModulusLift.gcd_ne_one_of_dvd
+  summary: A number sharing a factor with a cycle shares one with every multiple of the cycle.
+  plain: "If a number shares a factor with a cycle length, it shares a factor with every multiple of that length."
+  math: |
+    For an integer $A$ and $d \mid d'$:
+
+    $$\gcd(A, d) \ne 1 \ \Longrightarrow \ \gcd(A, d') \ne 1$$
+  imports: []
+  imports_status: none
+  justifications:
+  - id: lean-proof
+    kind: lean-noncompliant
+    solution: RNSSolutions/ModulusLift.lean
+    declaration: RNS.ModulusLift.gcd_ne_one_of_dvd_holds
+    note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only).
+      Recorded as noncompliant only because no Comparator receipt exists yet.
+  designated: lean-proof
+sources:
+- title: T. Trakulthongchai, Nine and ten lonely runners, Electron. J. Combin. 33(2) (2026) P2.46, arXiv
+    2511.22427
+  url: https://arxiv.org/abs/2511.22427
+  relationship: "Definition 6 and Lemma 7; this node proves the two lifting facts behind Lemma 7 (the lonely-time half, and that a common factor with the cycle survives to its multiples), not the lemma as stated"
+related:
+- node: ResidueReduction
+  note: the check this sieve speeds up; Trakulthongchai climbs the modulus up to the number of runners
+- node: CRT
+  note: a larger cycle built on a smaller one, as when one more wheel rotates in
+
+# How the node was found and built (seeded from the commit log, 2026-12-12;
+# add changes of approach and dead ends by hand).
+history:
+  - date: "2026-11-23"
+    note: "ModulusLift, FieldSizeTimes: statements and proofs (draft); LonelyConnections, JacobsthalTightness planned (cited) with links to the Jacobsthal nodes"
+  - date: "2026-11-23"
+    note: "ModulusLift, FieldSizeTimes: built clean (standard axioms); node list and graph with LonelyConnections, JacobsthalTightness"
+  - date: "2026-12-28"
+    note: "Outside review: bad_lists_lift renamed good_at_map_emod_of_dvd and proper_lifts renamed gcd_ne_one_of_dvd, after what they conclude; statements unchanged"

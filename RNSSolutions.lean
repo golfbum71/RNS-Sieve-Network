@@ -2,6 +2,7 @@ import RNSSolutions.Wheel6
 import RNSSolutions.CRT
 import RNSSolutions.SquareRootShield
 import RNSSolutions.Admissibility
+import RNSSolutions.SurvivorCount
 import RNSSolutions.SingularSeries
 import RNSSolutions.TwinConstant
 import RNSSolutions.Pruning
@@ -40,6 +41,7 @@ import RNSSolutions.GermainCriterion
 import RNSSolutions.HurwitzZetaZero
 import RNSSolutions.FortunateCeiling
 import RNSSolutions.MenonIdentity
+import RNSSolutions.AlmostPrimeWindow
 import RNSSolutions.TuranCycle
 import RNSSolutions.BrunPureSieve
 import RNSSolutions.MertensThird
@@ -54,6 +56,7 @@ import RNSSolutions.MertensSecond
 import RNSSolutions.BrunAnalytic
 import RNSSolutions.BrunTheorem
 import RNSSolutions.BuchstabIdentity
+import RNSSolutions.ChenWeights
 import RNSSolutions.SmoothNumbers
 import RNSSolutions.BadWheels
 import RNSSolutions.RandomRotation
@@ -78,6 +81,7 @@ import RNSSolutions.Schnirelmann
 import RNSSolutions.PatternReciprocals
 import RNSSolutions.PatternUpperBound
 import RNSSolutions.GermainReciprocals
+import RNSSolutions.EulerFactorZeros
 import RNSSolutions.OrbitalTrace
 import RNSSolutions.UnitSquares24
 import RNSSolutions.BrocardWindowLength
@@ -90,6 +94,7 @@ import RNSSolutions.PileUpLock
 import RNSSolutions.SmallDivisorPulse
 import RNSSolutions.TeamShift
 import RNSSolutions.ResidueReduction
+import RNSSolutions.ModulusLift
 import RNSSolutions.FieldSizeTimes
 import RNSSolutions.TightFromBlockedRun
 import RNSSolutions.GoldbachStacks
@@ -104,6 +109,7 @@ import RNSSolutions.DiscrepancyBound
 import RNSSolutions.TwinLift
 import RNSSolutions.TwinIndexForms
 import RNSSolutions.FermatMersenneWheels
+import RNSSolutions.TwinSquareWindow
 import RNSSolutions.RationalPyramid
 import RNSSolutions.VocabularyChecks
 import RNSSolutions.BrunSharp
