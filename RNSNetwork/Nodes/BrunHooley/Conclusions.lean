@@ -35,8 +35,7 @@ number no wheel divides, and at least 0 at every other number.
 
 The wheels need not be primes and the ranges need not be disjoint.
 
-Proof: `RNSSolutions/BrunHooley.lean`. Rests on `BrunPureSieve` and
-`BrunTruncation`.
+Proof: `RNSSolutions/BrunHooley.lean`. Rests on `BrunTruncation`.
 Metadata: `formalization.yaml`.
 -/
 
