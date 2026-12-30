@@ -43,6 +43,8 @@ theorem survivor_share_eq_prod_step (h : RNS.SurvivorCount.general_survivor_coun
   have hq0 : (q : ℝ) ≠ 0 := by exact_mod_cast hqp.ne_zero
   -- (wheel − covered) is an honest subtraction, since covered is at most the wheel.
   rw [Nat.cast_sub (WheelFacts.w_le T hqp.pos)]
+  -- The cycle length's product is over `id` (`primorial_modulus`), so its factor reads `id q`.
+  simp only [id]
   -- (wheel − covered) / wheel = 1 − covered / wheel.
   rw [sub_div, div_self hq0]
 
