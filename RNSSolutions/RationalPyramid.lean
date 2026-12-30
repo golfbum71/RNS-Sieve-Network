@@ -159,25 +159,20 @@ theorem pair_has_one_middle_holds : pair_has_one_middle := by
 matches the open stretch from `a` to `b` with the open stretch from `c` to `d`. -/
 private theorem slide_stretch_bijOn {a b c d r : ℝ} (hr : 0 < r) (h : (b - a) * r = d - c) :
     Set.BijOn (fun x => c + (x - a) * r) (Set.Ioo a b) (Set.Ioo c d) := by
-  refine ⟨fun x hx => ?_, fun x _ y _ hxy => ?_, fun y hy => ?_⟩
-  -- Each number lands inside the second stretch,
-  · simp only [Set.mem_Ioo] at hx ⊢
-    have h1 : 0 < (x - a) * r := mul_pos (sub_pos.mpr hx.1) hr
-    have h2 : (x - a) * r < (b - a) * r := mul_lt_mul_of_pos_right (by linarith [hx.2]) hr
-    constructor <;> linarith
-  -- different numbers land on different numbers,
-  · have hxy' : c + (x - a) * r = c + (y - a) * r := hxy
-    have h := mul_right_cancel₀ hr.ne' (add_left_cancel hxy')
+  -- Different numbers land on different numbers,
+  have hinj : Set.InjOn (fun x => c + (x - a) * r) (Set.Ioo a b) := fun x _ y _ hxy => by
+    have hxy' : c + (x - a) * r = c + (y - a) * r := hxy
+    have h' := mul_right_cancel₀ hr.ne' (add_left_cancel hxy')
     linarith
-  -- and every number of the second stretch is reached, from c + (y - c) / r.
-  · rw [Set.mem_Ioo] at hy
-    have h1 : 0 < (y - c) / r := div_pos (sub_pos.mpr hy.1) hr
-    have h2 : (y - c) / r < b - a := (div_lt_iff₀ hr).mpr (by linarith [hy.2])
-    refine ⟨a + (y - c) / r, Set.mem_Ioo.mpr ⟨by linarith, by linarith⟩, ?_⟩
-    have h3 : (a + (y - c) / r - a) * r = y - c := by
-      rw [show a + (y - c) / r - a = (y - c) / r by ring, div_mul_cancel₀ _ hr.ne']
-    show c + (a + (y - c) / r - a) * r = y
-    linarith
+  -- and the stretch lands exactly on the other (Mathlib `Set.image_affine_Ioo`).
+  have himg : (fun x => c + (x - a) * r) '' Set.Ioo a b = Set.Ioo c d := by
+    have hf : (fun x => c + (x - a) * r) = (r * · + (c - a * r)) := by
+      funext x
+      ring
+    rw [hf, Set.image_affine_Ioo hr, show r * a + (c - a * r) = c by ring,
+      show r * b + (c - a * r) = d by linear_combination h]
+  rw [← himg]
+  exact hinj.bijOn_image
 
 /-- The claim `stretches_match`. -/
 theorem stretches_match_holds : stretches_match := by
