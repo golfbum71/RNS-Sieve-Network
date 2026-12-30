@@ -35,10 +35,10 @@ number no wheel divides, and at least 0 at every other number.
 
 For the expansion and Lemma 2.1 the wheels need not be primes and the
 ranges need not be disjoint. The three bound claims are stated for prime
-wheels, as everywhere in the RNS wheel. Their proofs do not use primality,
-but the reading of each choice's remainder as the remainder of one
-squarefree modulus does, and prime wheels are the form the wheel uses
-(an owner's decision, recorded in `formalization.yaml`).
+wheels, as everywhere in the RNS wheel; their proofs do not use primality.
+Each choice's remainder is the remainder of one squarefree modulus (the
+product of the chosen wheels) when the ranges are disjoint and the wheels
+are distinct primes.
 
 Proof: `RNSSolutions/BrunHooley.lean`. Rests on `BrunTruncation`.
 Metadata: `formalization.yaml`.

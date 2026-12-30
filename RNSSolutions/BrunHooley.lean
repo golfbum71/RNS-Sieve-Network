@@ -262,26 +262,22 @@ theorem brun_hooley_bound_step (htr : RNS.BrunTruncation.truncation_error)
 
 /-! ## The exponential form (Ford, Theorem 2.3) -/
 
-/-- The claim `product_exp_bound`. -/
+/-- The claim `product_exp_bound`: factor out the products `V`, then Mathlib's
+`Real.prod_one_add_le_exp_sum` (a product of `1 + t` is at most `e` to the sum of the `t`). -/
 theorem product_exp_bound_holds : product_exp_bound := by
   intro I V E hV hE
-  -- Write e^(sum) as a product of e's, and compare factor by factor.
-  rw [Real.exp_sum, ← Finset.prod_mul_distrib]
-  apply Finset.prod_le_prod₀
-  -- Each right-hand factor is not negative.
-  · intro i hi
-    have h1 := hV i hi
-    have h2 := hE i hi
-    positivity
-  -- Each factor: V + E = V (1 + E/V) ≤ V e^(E/V), since 1 + t ≤ e^t.
-  · intro i hi
-    have hv := hV i hi
-    have hv0 : V i ≠ 0 := hv.ne'
-    have h1 : 1 + E i / V i ≤ Real.exp (E i / V i) := by
-      linarith [Real.add_one_le_exp (E i / V i)]
-    calc V i + E i = V i * (1 + E i / V i) := by
-          rw [mul_add, mul_one, mul_div_cancel₀ _ hv0]
-      _ ≤ V i * Real.exp (E i / V i) := mul_le_mul_of_nonneg_left h1 hv.le
+  -- V + E = V (1 + E/V) in every factor,
+  have hsplit : ∏ i ∈ I, (V i + E i) = (∏ i ∈ I, V i) * ∏ i ∈ I, (1 + E i / V i) := by
+    rw [← Finset.prod_mul_distrib]
+    refine Finset.prod_congr rfl fun i hi => ?_
+    rw [mul_add, mul_one, mul_div_cancel₀ _ (hV i hi).ne']
+  rw [hsplit]
+  refine mul_le_mul_of_nonneg_left ?_ (Finset.prod_nonneg fun i hi => (hV i hi).le)
+  -- and the product of the 1 + E/V is at most e to their sum (over the members of I, where
+  -- E/V is not negative).
+  have h := Real.prod_one_add_le_exp_sum I.attach (f := fun x => E x / V x)
+    (fun x => div_nonneg (hE x x.2) (hV x x.2).le)
+  simpa only [Finset.prod_attach, Finset.sum_attach] using h
 
 /-- The claim `brun_hooley_bound_exp`, from `brun_hooley_bound`. -/
 theorem brun_hooley_bound_exp_step (hbound : brun_hooley_bound) : brun_hooley_bound_exp := by

@@ -205,3 +205,5 @@ history:
     note: "Review fix: the per-choice vs per-modulus remainder remark now says it holds for disjoint ranges of distinct primes."
   - date: "2026-12-30"
     note: "Owner's decision (Geoffrey Fischer): the three bound claims are stated for prime wheels again, as everywhere in the RNS wheel. The proofs do not use primality (Bonferroni at one position is the shared SurvivorFacts lemma, so BrunPureSieve stays out), but dropping it loses the per-modulus reading of the remainders and invites qualifiers on every remark."
+  - date: "2026-12-30"
+    note: "Review fixes: exponential step now uses Mathlib Real.prod_one_add_le_exp_sum; module docstring states when a choice remainder is a per-modulus remainder (disjoint ranges, distinct primes)."
