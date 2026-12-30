@@ -31,9 +31,9 @@ namespace RNS.SmoothNumbers
 
 /-- **Routine.** Being built from the wheels up to x: between 1 and x, with every prime factor among
 the wheels. -/
-private theorem mem_smooth {W : Finset Nat} {x n : Nat} :
-    n ∈ smooth_upto W x ↔ (1 ≤ n ∧ n ≤ x) ∧ n.primeFactors ⊆ W := by
-  simp only [smooth_upto, Finset.mem_filter, Finset.mem_Icc]
+private theorem mem_factored {W : Finset Nat} {x n : Nat} :
+    n ∈ factored_upto W x ↔ (1 ≤ n ∧ n ≤ x) ∧ n.primeFactors ⊆ W := by
+  simp only [factored_upto, Finset.mem_filter, Finset.mem_Icc]
 
 /-! ## The recurrence -/
 
@@ -44,14 +44,14 @@ theorem smooth_buchstab_holds : smooth_buchstab := by
   -- p is positive.
   have hp0 : 0 < p := hp.pos
   -- Split the numbers built from W ∪ {p} into those p divides and those it does not.
-  have hsplit : ((smooth_upto (insert p W) x).filter (fun n => p ∣ n)).card +
-      ((smooth_upto (insert p W) x).filter (fun n => ¬ p ∣ n)).card =
-        (smooth_upto (insert p W) x).card :=
+  have hsplit : ((factored_upto (insert p W) x).filter (fun n => p ∣ n)).card +
+      ((factored_upto (insert p W) x).filter (fun n => ¬ p ∣ n)).card =
+        (factored_upto (insert p W) x).card :=
     Finset.card_filter_add_card_filter_not _
   -- Those p does not divide are exactly the numbers built from W.
-  have h1 : (smooth_upto (insert p W) x).filter (fun n => ¬ p ∣ n) = smooth_upto W x := by
+  have h1 : (factored_upto (insert p W) x).filter (fun n => ¬ p ∣ n) = factored_upto W x := by
     ext n
-    simp only [Finset.mem_filter, mem_smooth]
+    simp only [Finset.mem_filter, mem_factored]
     constructor
     · rintro ⟨⟨hn, hsub⟩, hpn⟩
       refine ⟨hn, fun r hr => ?_⟩
@@ -64,12 +64,12 @@ theorem smooth_buchstab_holds : smooth_buchstab := by
       have hn1 := hn.1
       exact Nat.mem_primeFactors.mpr ⟨hp, hpn, by omega⟩
   -- Those p divides match the numbers built from W ∪ {p} up to x/p (divide by p / multiply by p):
-  have h2 : ((smooth_upto (insert p W) x).filter (fun n => p ∣ n)).card =
-      (smooth_upto (insert p W) (x / p)).card := by
+  have h2 : ((factored_upto (insert p W) x).filter (fun n => p ∣ n)).card =
+      (factored_upto (insert p W) (x / p)).card := by
     apply Finset.card_nbij' (fun n => n / p) (fun m => p * m)
     -- a multiple p m gives m, which is between 1 and x/p and built from the same wheels;
     · intro n hn
-      simp only [Finset.mem_coe, Finset.mem_filter, mem_smooth] at hn ⊢
+      simp only [Finset.mem_coe, Finset.mem_filter, mem_factored] at hn ⊢
       obtain ⟨⟨⟨hn1, hnx⟩, hsub⟩, hpn⟩ := hn
       obtain ⟨m, rfl⟩ := hpn
       rw [Nat.mul_div_cancel_left m hp0]
@@ -79,7 +79,7 @@ theorem smooth_buchstab_holds : smooth_buchstab := by
       exact fun r hr => hsub (Finset.mem_union_right _ hr)
     -- an m up to x/p gives p m, which is between 1 and x and still built from W ∪ {p};
     · intro m hm
-      simp only [Finset.mem_coe, Finset.mem_filter, mem_smooth] at hm ⊢
+      simp only [Finset.mem_coe, Finset.mem_filter, mem_factored] at hm ⊢
       obtain ⟨⟨hm1, hmx⟩, hsub⟩ := hm
       have hm0 : m ≠ 0 := by omega
       refine ⟨⟨⟨?_, ?_⟩, ?_⟩, dvd_mul_right p m⟩
@@ -125,8 +125,7 @@ theorem smooth_count_lower_holds : smooth_count_lower := by
     have hD' := Finset.mem_filter.mp (Finset.mem_coe.mp hD)
     have hDW : D ⊆ W := Finset.mem_powerset.mp hD'.1
     have hDp : ∀ p ∈ D, p.Prime := fun p hp => hW p (hDW hp)
-    show (∏ p ∈ D, p) ∈ smooth_upto W x
-    rw [mem_smooth]
+    rw [Finset.mem_coe, mem_factored]
     refine ⟨⟨?_, ?_⟩, ?_⟩
     -- it is at least 1 (no factor is 0),
     · exact Nat.one_le_iff_ne_zero.mpr
@@ -151,9 +150,6 @@ theorem smooth_count_lower_holds : smooth_count_lower := by
 
 /-! ## Rankin's bound -/
 
-/-- Split a number into the exponent of `p` in it and the part prime to `p`. -/
-private def splitP (p n : Nat) : Nat × Nat := (n.factorization p, n / p ^ n.factorization p)
-
 /-- **Routine.** For n between 1 and x, x^α × n^(−α) is at least 1. -/
 private theorem one_le_term {x n : Nat} {α : ℝ} (hα : 0 < α) (hn : 1 ≤ n) (hnx : n ≤ x) :
     (1 : ℝ) ≤ (x : ℝ) ^ α * (n : ℝ) ^ (-α) := by
@@ -167,109 +163,48 @@ private theorem one_le_term {x n : Nat} {α : ℝ} (hα : 0 < α) (hn : 1 ≤ n)
   rw [Real.rpow_neg hn0.le, ← div_eq_mul_inv, one_le_div hpos]
   exact hle
 
+/-- **Routine.** `n ↦ n^(−α)`, as a function that turns products into products. -/
+private noncomputable def rpowNeg (α : ℝ) : ℕ →* ℝ where
+  toFun n := (n : ℝ) ^ (-α)
+  map_one' := by simp
+  map_mul' a b := by
+    simp only [Nat.cast_mul]
+    exact Real.mul_rpow (Nat.cast_nonneg a) (Nat.cast_nonneg b)
+
+/-- **Routine.** What `rpowNeg` does to a number. -/
+private theorem rpowNeg_apply (α : ℝ) (n : ℕ) : rpowNeg α n = (n : ℝ) ^ (-α) := rfl
+
 /-- **Key.** Rankin's sum: the sum of n^(−α) over the numbers built from the wheels is at most the
-product of 1/(1 − p^(−α)). -/
+product of 1/(1 − p^(−α)). The whole sum over all numbers built from the wheels is that product
+(Mathlib's Euler product,
+`EulerProduct.summable_and_hasSum_factoredNumbers_prod_filter_prime_geometric`), and its terms are
+not negative. -/
 private theorem sum_le_prod (W : Finset Nat) (x : Nat) (α : ℝ) (hW : ∀ p ∈ W, p.Prime)
     (hα : 0 < α) :
-    ∑ n ∈ smooth_upto W x, (n : ℝ) ^ (-α) ≤ ∏ p ∈ W, (1 - (p : ℝ) ^ (-α))⁻¹ := by
-  -- Add the wheels one at a time.
-  induction W using Finset.induction_on with
-  -- No wheels: only n = 1 is built from no primes, and 1^(−α) = 1.
-  | empty =>
-    rw [Finset.prod_empty]
-    calc ∑ n ∈ smooth_upto ∅ x, (n : ℝ) ^ (-α)
-        ≤ ∑ n ∈ ({1} : Finset Nat), (n : ℝ) ^ (-α) := by
-          apply Finset.sum_le_sum_of_subset_of_nonneg
-          · intro n hn
-            rw [mem_smooth] at hn
-            obtain ⟨⟨hn1, _⟩, hsub⟩ := hn
-            rw [Finset.subset_empty, Nat.primeFactors_eq_empty] at hsub
-            rw [Finset.mem_singleton]
-            omega
-          · intro i _ _
-            exact Real.rpow_nonneg (Nat.cast_nonneg i) _
-      _ = 1 := by simp
-  -- Adding a prime p.
-  | insert p W hpW ih =>
-    have hp : p.Prime := hW p (Finset.mem_insert_self p W)
-    have hW' : ∀ q ∈ W, q.Prime := fun q hq => hW q (Finset.mem_insert_of_mem hq)
-    -- p > 1, so 0 ≤ p^(−α) < 1.
-    have hp1 : (1 : ℝ) < p := by exact_mod_cast hp.one_lt
-    have hr0 : 0 ≤ (p : ℝ) ^ (-α) := Real.rpow_nonneg (by positivity) _
-    have hr1 : (p : ℝ) ^ (-α) < 1 := Real.rpow_lt_one_of_one_lt_of_neg hp1 (by linarith)
-    -- Each number splits into (exponent of p, the part prime to p), which lands in a box: exponent
-    -- at most x, part built from the old wheels.
-    have hmaps : ∀ n ∈ smooth_upto (insert p W) x,
-        splitP p n ∈ Finset.range (x + 1) ×ˢ smooth_upto W x := by
-      intro n hn
-      rw [mem_smooth] at hn
-      obtain ⟨⟨hn1, hnx⟩, hsub⟩ := hn
-      have hn0 : n ≠ 0 := by omega
-      refine Finset.mem_product.mpr ⟨?_, ?_⟩
-      · show n.factorization p ∈ Finset.range (x + 1)
-        rw [Finset.mem_range]
-        have h1 : n.factorization p < p ^ n.factorization p := Nat.lt_pow_self hp.one_lt
-        have h2 : p ^ n.factorization p ≤ n := Nat.le_of_dvd (by omega) (Nat.ordProj_dvd n p)
-        omega
-      · show n / p ^ n.factorization p ∈ smooth_upto W x
-        rw [mem_smooth]
-        have hpos := Nat.ordCompl_pos p hn0
-        refine ⟨⟨hpos, le_trans (Nat.div_le_self _ _) hnx⟩, ?_⟩
-        intro r hr
-        have hr' := Nat.mem_primeFactors.mp hr
-        have hrn : r ∣ n := dvd_trans hr'.2.1 (Nat.ordCompl_dvd n p)
-        rcases Finset.mem_insert.mp (hsub (Nat.mem_primeFactors.mpr ⟨hr'.1, hrn, hn0⟩)) with h | h
-        · exact absurd hr'.2.1 (by rw [h]; exact Nat.not_dvd_ordCompl hp hn0)
-        · exact h
-    -- The split never merges two numbers (they can be rebuilt from it).
-    have hinj : Set.InjOn (splitP p) (smooth_upto (insert p W) x : Set Nat) := by
-      intro a _ b _ hab
-      have h1 : a.factorization p = b.factorization p := congrArg Prod.fst hab
-      have h2 : a / p ^ a.factorization p = b / p ^ b.factorization p := congrArg Prod.snd hab
-      calc a = p ^ a.factorization p * (a / p ^ a.factorization p) :=
-            (Nat.ordProj_mul_ordCompl_eq_self a p).symm
-        _ = p ^ b.factorization p * (b / p ^ b.factorization p) := by rw [h2, h1]
-        _ = b := Nat.ordProj_mul_ordCompl_eq_self b p
-    -- n^(−α) = (p^(−α))^(exponent) × (part)^(−α).
-    have hval : ∀ n ∈ smooth_upto (insert p W) x,
-        (n : ℝ) ^ (-α) = ((p : ℝ) ^ (-α)) ^ (splitP p n).1 * (((splitP p n).2 : Nat) : ℝ) ^ (-α) := by
-      intro n _
-      show (n : ℝ) ^ (-α) = ((p : ℝ) ^ (-α)) ^ n.factorization p *
-        (((n / p ^ n.factorization p : Nat)) : ℝ) ^ (-α)
-      conv_lhs => rw [← Nat.ordProj_mul_ordCompl_eq_self n p]
-      rw [Nat.cast_mul,
-        Real.mul_rpow (show (0 : ℝ) ≤ ((p ^ n.factorization p : Nat) : ℝ) by positivity)
-          (show (0 : ℝ) ≤ ((n / p ^ n.factorization p : Nat) : ℝ) by positivity),
-        Nat.cast_pow, ← Real.rpow_pow_comm (show (0 : ℝ) ≤ (p : ℝ) by positivity)]
-    -- Chain: the sum over the numbers is the sum over their splits,
-    calc ∑ n ∈ smooth_upto (insert p W) x, (n : ℝ) ^ (-α)
-        = ∑ t ∈ (smooth_upto (insert p W) x).image (splitP p),
-            ((p : ℝ) ^ (-α)) ^ t.1 * ((t.2 : Nat) : ℝ) ^ (-α) := by
-          rw [Finset.sum_image hinj]
-          exact Finset.sum_congr rfl hval
-      -- at most the sum over the whole box (terms not negative),
-      _ ≤ ∑ t ∈ Finset.range (x + 1) ×ˢ smooth_upto W x,
-            ((p : ℝ) ^ (-α)) ^ t.1 * ((t.2 : Nat) : ℝ) ^ (-α) := by
-          apply Finset.sum_le_sum_of_subset_of_nonneg
-          · intro t ht
-            obtain ⟨n, hn, rfl⟩ := Finset.mem_image.mp ht
-            exact hmaps n hn
-          · intro t _ _
-            exact mul_nonneg (pow_nonneg hr0 _) (Real.rpow_nonneg (Nat.cast_nonneg _) _)
-      -- which factors as (geometric sum) × (old sum),
-      _ = (∑ v ∈ Finset.range (x + 1), ((p : ℝ) ^ (-α)) ^ v) *
-            ∑ m ∈ smooth_upto W x, (m : ℝ) ^ (-α) := by
-          rw [Finset.sum_product, Finset.sum_mul_sum]
-      -- and each factor is at most its target: the geometric sum ≤ 1/(1 − p^(−α)), the old sum by
-      -- induction.
-      _ ≤ (1 - (p : ℝ) ^ (-α))⁻¹ * ∏ q ∈ W, (1 - (q : ℝ) ^ (-α))⁻¹ := by
-          refine mul_le_mul ?_ (ih hW') (Finset.sum_nonneg fun m _ =>
-            Real.rpow_nonneg (Nat.cast_nonneg m) _) (inv_nonneg.mpr (by linarith))
-          have hg : ∑ i ∈ Finset.Ico 0 (x + 1), ((p : ℝ) ^ (-α)) ^ i ≤
-              ((p : ℝ) ^ (-α)) ^ 0 / (1 - (p : ℝ) ^ (-α)) := geom_sum_Ico_le_of_lt_one hr0 hr1
-          rw [pow_zero, ← Finset.range_eq_Ico, one_div] at hg
-          exact hg
-      _ = ∏ q ∈ insert p W, (1 - (q : ℝ) ^ (-α))⁻¹ := (Finset.prod_insert hpW).symm
+    ∑ n ∈ factored_upto W x, (n : ℝ) ^ (-α) ≤ ∏ p ∈ W, (1 - (p : ℝ) ^ (-α))⁻¹ := by
+  -- p^(−α) is below 1 at every prime,
+  have hnorm : ∀ {p : ℕ}, p.Prime → ‖rpowNeg α p‖ < 1 := fun {p} hp => by
+    rw [rpowNeg_apply, Real.norm_of_nonneg (Real.rpow_nonneg (Nat.cast_nonneg p) _)]
+    exact Real.rpow_lt_one_of_one_lt_of_neg (by exact_mod_cast hp.one_lt) (by linarith)
+  -- so the terms over all numbers built from the wheels add up to the product (all wheels prime).
+  have hsum : HasSum ((Nat.factoredNumbers W).indicator (rpowNeg α))
+      (∏ p ∈ W with p.Prime, (1 - rpowNeg α p)⁻¹) :=
+    hasSum_subtype_iff_indicator.1
+      (EulerProduct.summable_and_hasSum_factoredNumbers_prod_filter_prime_geometric hnorm W).2
+  rw [Finset.filter_true_of_mem hW] at hsum
+  calc ∑ n ∈ factored_upto W x, (n : ℝ) ^ (-α)
+      -- Each number counted is built from the wheels,
+      = ∑ n ∈ factored_upto W x, (Nat.factoredNumbers W).indicator (rpowNeg α) n := by
+        refine Finset.sum_congr rfl fun n hn => ?_
+        rw [mem_factored] at hn
+        rw [Set.indicator_of_mem (Nat.mem_factoredNumbers_of_primeFactors_subset
+          (by omega) hn.2), rpowNeg_apply]
+    -- so the sum is part of the whole sum, whose terms are not negative.
+    _ ≤ ∏ p ∈ W, (1 - rpowNeg α p)⁻¹ :=
+        sum_le_hasSum _ (fun n _ => Set.indicator_nonneg (fun m _ => by
+          rw [rpowNeg_apply]
+          exact Real.rpow_nonneg (Nat.cast_nonneg m) _) n) hsum
+    _ = ∏ p ∈ W, (1 - (p : ℝ) ^ (-α))⁻¹ := by simp only [rpowNeg_apply]
 
 /-- The claim `rankin_upper` (Rankin). -/
 theorem rankin_upper_holds : rankin_upper := by
@@ -277,15 +212,15 @@ theorem rankin_upper_holds : rankin_upper := by
   -- x^α is not negative.
   have hxα : 0 ≤ (x : ℝ) ^ α := Real.rpow_nonneg (Nat.cast_nonneg x) α
   -- Count each number as 1,
-  calc ((smooth_upto W x).card : ℝ) = ∑ n ∈ smooth_upto W x, (1 : ℝ) := by simp
+  calc ((factored_upto W x).card : ℝ) = ∑ n ∈ factored_upto W x, (1 : ℝ) := by simp
     -- bound each 1 by x^α × n^(−α),
-    _ ≤ ∑ n ∈ smooth_upto W x, (x : ℝ) ^ α * (n : ℝ) ^ (-α) := by
+    _ ≤ ∑ n ∈ factored_upto W x, (x : ℝ) ^ α * (n : ℝ) ^ (-α) := by
         apply Finset.sum_le_sum
         intro n hn
-        rw [mem_smooth] at hn
+        rw [mem_factored] at hn
         exact one_le_term hα hn.1.1 hn.1.2
     -- pull out x^α,
-    _ = (x : ℝ) ^ α * ∑ n ∈ smooth_upto W x, (n : ℝ) ^ (-α) := by rw [Finset.mul_sum]
+    _ = (x : ℝ) ^ α * ∑ n ∈ factored_upto W x, (n : ℝ) ^ (-α) := by rw [Finset.mul_sum]
     -- and bound the sum by the product (lemma above).
     _ ≤ (x : ℝ) ^ α * ∏ p ∈ W, (1 - (p : ℝ) ^ (-α))⁻¹ :=
         mul_le_mul_of_nonneg_left (sum_le_prod W x α hW hα) hxα

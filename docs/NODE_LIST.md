@@ -1265,7 +1265,7 @@ for existing Lean; confirm with Loogle before starting.
 
 ### 90. `SmoothNumbers` — numbers built only from the wheels
 The numbers up to x whose prime factors are all wheels up to y. Rankin's bound: their count is at most x to a power alpha times the product over the wheels of one over one minus the wheel to the minus alpha, for any alpha between 0 and 1; at alpha = 1 that product is the reciprocal of the survivor share. A lower bound counts the products of the wheels directly, and a Buchstab-type identity removes the largest wheel. Ford Chapter 5. As proved, differs from the plan: the wheels may be any finite set of primes, not only all primes up to y. Rankin's bound holds for every positive alpha, not only alpha between 0 and 1. The lower bound is weaker than Ford's: it counts only products of distinct wheels, at most u of them where y to the u is at most x, whereas Ford counts products with repetition.
-- Lean: `rankin_upper`, `smooth_count_lower` (products of at most u distinct wheels), `smooth_buchstab` (with `smooth_upto`)
+- Lean: `rankin_upper`, `smooth_count_lower` (products of at most u distinct wheels), `smooth_buchstab` (with `factored_upto`)
 - Rests on: Mathlib only
 - Status: Clean. Proved; `#print axioms` shows only the standard three.
 

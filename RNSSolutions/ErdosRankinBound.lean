@@ -472,11 +472,11 @@ theorem erdos_rankin_bound_step (hcov : erdos_rankin_cover) (hband : band_smooth
     linarith
   -- the numbers built from the middle wheels: at most y / L1³ ≤ 0.01 x / L1
   have hsm : ((mid_smooth w zN x y).card : ℝ) ≤ 1 / 100 * x / L1 := by
-    have hsub : mid_smooth w zN x y ⊆ smooth_upto (primes_in w zN) y := by
+    have hsub : mid_smooth w zN x y ⊆ factored_upto (primes_in w zN) y := by
       intro n hn
       unfold mid_smooth at hn
       rw [Finset.mem_filter, Finset.mem_Ioc] at hn
-      unfold smooth_upto
+      unfold factored_upto
       rw [Finset.mem_filter, Finset.mem_Icc]
       refine ⟨⟨by omega, hn.1.2⟩, fun p hp => ?_⟩
       exact mem_primes_in.mpr ⟨(hn.2 p hp).1, (hn.2 p hp).2, Nat.prime_of_mem_primeFactors hp⟩
@@ -575,10 +575,10 @@ theorem erdos_rankin_bound_step (hcov : erdos_rankin_cover) (hband : band_smooth
       linarith
     have hexp : Real.exp (-(3 * L2)) = 1 / L1 ^ 3 := by
       rw [Real.exp_neg, show 3 * L2 = (3 : ℕ) * L2 by norm_num, Real.exp_nat_mul, heL2, one_div]
-    have hb2 : ((smooth_upto (primes_in w zN) y).card : ℝ) ≤ y * (1 / L1 ^ 3) := by
+    have hb2 : ((factored_upto (primes_in w zN) y).card : ℝ) ≤ y * (1 / L1 ^ 3) := by
       rw [← hexp]
       exact le_trans hb (mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr hE) (Nat.cast_nonneg _))
-    have hcardR : ((mid_smooth w zN x y).card : ℝ) ≤ (smooth_upto (primes_in w zN) y).card := by
+    have hcardR : ((mid_smooth w zN x y).card : ℝ) ≤ (factored_upto (primes_in w zN) y).card := by
       exact_mod_cast hcard
     have h5 : (y : ℝ) * (1 / L1 ^ 3) ≤ R * x * (1 / L1 ^ 3) :=
       mul_le_mul_of_nonneg_right hy2 (div_nonneg zero_le_one (pow_pos hL1pos 3).le)

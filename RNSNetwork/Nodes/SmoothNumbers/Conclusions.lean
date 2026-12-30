@@ -32,8 +32,9 @@ Metadata: `formalization.yaml`.
 
 namespace RNS.SmoothNumbers
 
-/-- The numbers from 1 to `x` all of whose prime factors are in `W`. -/
-def smooth_upto (W : Finset Nat) (x : Nat) : Finset Nat :=
+/-- The numbers from 1 to `x` all of whose prime factors are in `W` (Mathlib's
+`Nat.factoredNumbers W`, cut off at `x`). -/
+def factored_upto (W : Finset Nat) (x : Nat) : Finset Nat :=
   (Finset.Icc 1 x).filter (fun n => n.primeFactors ⊆ W)
 
 /-- In plain words: For any prime wheels and any positive α, the numbers up to x built only from
@@ -43,7 +44,7 @@ those wheels number at most x^α times the product over the wheels of 1/(1 − w
 **Rankin's bound.** -/
 def rankin_upper : Prop :=
   ∀ (W : Finset Nat) (x : Nat) (α : ℝ), (∀ p ∈ W, p.Prime) → 0 < α →
-    ((smooth_upto W x).card : ℝ) ≤ (x : ℝ) ^ α * ∏ p ∈ W, (1 - (p : ℝ) ^ (-α))⁻¹
+    ((factored_upto W x).card : ℝ) ≤ (x : ℝ) ^ α * ∏ p ∈ W, (1 - (p : ℝ) ^ (-α))⁻¹
 
 /-- In plain words: If every wheel is at most y and y^u is at most x, then there are at least as
 many numbers up to x built only from the wheels as there are sets of at most u wheels.
@@ -53,7 +54,7 @@ most `y` (with `y ≥ 1`) and `y ^ u ≤ x`, the smooth numbers up to `x` are at
 least the number of sets of at most `u` wheels. -/
 def smooth_count_lower : Prop :=
   ∀ (W : Finset Nat) (y u x : Nat), (∀ p ∈ W, p.Prime) → (∀ p ∈ W, p ≤ y) → 1 ≤ y →
-    y ^ u ≤ x → ∑ j ∈ Finset.range (u + 1), W.card.choose j ≤ (smooth_upto W x).card
+    y ^ u ≤ x → ∑ j ∈ Finset.range (u + 1), W.card.choose j ≤ (factored_upto W x).card
 
 /-- In plain words: Adding one more prime wheel p adds exactly the numbers built from the enlarged
 set of wheels up to x divided by p.
@@ -63,7 +64,7 @@ numbers for `W` and `p` up to `x` are the smooth numbers for `W` up to `x`
 plus the smooth numbers for `W` and `p` up to `x / p`. -/
 def smooth_buchstab : Prop :=
   ∀ (W : Finset Nat) (p x : Nat), p.Prime → p ∉ W →
-    (smooth_upto (insert p W) x).card =
-      (smooth_upto W x).card + (smooth_upto (insert p W) (x / p)).card
+    (factored_upto (insert p W) x).card =
+      (factored_upto W x).card + (factored_upto (insert p W) (x / p)).card
 
 end RNS.SmoothNumbers

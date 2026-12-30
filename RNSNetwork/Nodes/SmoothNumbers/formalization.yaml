@@ -91,3 +91,5 @@ history:
     note: "SmoothNumbers: Rankin's bound, lower bound, recurrence (draft)"
   - date: "2026-12-29"
     note: "Outside review: the count of sets of at most u wheels now uses the shared SurvivorFacts.sum_filter_card_le_eq (same argument as BrunPureSieve)"
+  - date: "2026-12-30"
+    note: "Tau Ceti tool review (smooth-1, round 1): smooth_upto renamed factored_upto (Mathlib calls numbers built from a given set of primes factoredNumbers; smooth means below a bound); Rankin's sum now comes from Mathlib's Euler product over factoredNumbers instead of a hand induction."

@@ -45,7 +45,7 @@ Y + the sum of 1/p + t e^t (1 + (log 4 + 4)/log z) + e^(2t) times the sum of 1/p
 def band_smooth_bound : Prop :=
   ∀ (W : Finset ℕ) (Y : ℕ) (z t : ℝ), 1 ≤ z → 0 < t → 2 * t ≤ Real.log z →
     (∀ p ∈ W, p.Prime ∧ (p : ℝ) ≤ z ∧ 2 * Real.exp t ≤ p) →
-    ((smooth_upto W Y).card : ℝ) ≤ Y * Real.exp (-(t / Real.log z) * Real.log Y
+    ((factored_upto W Y).card : ℝ) ≤ Y * Real.exp (-(t / Real.log z) * Real.log Y
       + ∑ p ∈ W, 1 / (p : ℝ) + t * Real.exp t * (1 + (Real.log 4 + 4) / Real.log z)
       + Real.exp (2 * t) * ∑ p ∈ W, 1 / (p : ℝ) ^ 2)
 
