@@ -52,6 +52,7 @@ import RNSNetwork.Nodes.PrimeNumberTheorem.Conclusions
 import RNSNetwork.Nodes.CeilingOvershoot.Conclusions
 import RNSNetwork.Nodes.ShareAsymptotics.Conclusions
 import RNSNetwork.Nodes.GermainCriterion.Conclusions
+import RNSNetwork.Nodes.HurwitzZetaZero.Conclusions
 import RNSNetwork.Nodes.BrunTwinCount.Conclusions
 import RNSNetwork.Nodes.BrunTruncation.Conclusions
 import RNSNetwork.Nodes.BrunTwinBound.Conclusions
@@ -89,7 +90,9 @@ import RNSNetwork.Nodes.EulerFactorZeros.Conclusions
 import RNSNetwork.Nodes.OrbitalTrace.Conclusions
 import RNSNetwork.Nodes.UnitSquares24.Conclusions
 import RNSNetwork.Nodes.BrocardWindowLength.Conclusions
+import RNSNetwork.Nodes.QuadraticCharSum.Conclusions
 import RNSNetwork.Nodes.StepanovWeil.Conclusions
+import RNSNetwork.Nodes.HasseCurve.Conclusions
 import RNSNetwork.Nodes.VonKochBound.Conclusions
 import RNSNetwork.Nodes.BirchTateRational.Conclusions
 import RNSNetwork.Nodes.PileUpLock.Conclusions

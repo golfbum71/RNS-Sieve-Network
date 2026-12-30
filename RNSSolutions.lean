@@ -38,6 +38,7 @@ import RNSSolutions.GermainAuxiliary
 import RNSSolutions.GapCertificate
 import RNSSolutions.Schatunowsky
 import RNSSolutions.GermainCriterion
+import RNSSolutions.HurwitzZetaZero
 import RNSSolutions.FortunateCeiling
 import RNSSolutions.MenonIdentity
 import RNSSolutions.AlmostPrimeWindow
@@ -84,6 +85,8 @@ import RNSSolutions.EulerFactorZeros
 import RNSSolutions.OrbitalTrace
 import RNSSolutions.UnitSquares24
 import RNSSolutions.BrocardWindowLength
+import RNSSolutions.QuadraticCharSum
+import RNSSolutions.HasseCurve
 import RNSSolutions.VonKochBound
 import RNSSolutions.BirchTateRational
 import RNSSolutions.KanoldBound

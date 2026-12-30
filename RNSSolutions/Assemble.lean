@@ -38,6 +38,7 @@ import RNSSolutions.GermainAuxiliary
 import RNSSolutions.BonseCeiling
 import RNSSolutions.Schatunowsky
 import RNSSolutions.GermainCriterion
+import RNSSolutions.HurwitzZetaZero
 import RNSSolutions.FortunateCeiling
 import RNSSolutions.BrunPureSieve
 import RNSSolutions.BrunTwinCount
@@ -65,6 +66,8 @@ import RNSSolutions.BadWheels
 import RNSSolutions.GermainReciprocals
 import RNSSolutions.UnitSquares24
 import RNSSolutions.BrocardWindowLength
+import RNSSolutions.HasseCurve
+import RNSSolutions.QuadraticCharSum
 import RNSSolutions.BirchTateRational
 import RNSSolutions.SmallDivisorPulse
 import RNSSolutions.TeamShift
@@ -764,14 +767,40 @@ theorem RNS.BrocardWindowLength.window_length_mod_24_holds :
     RNS.BrocardWindowLength.window_length_mod_24 :=
   RNS.BrocardWindowLength.window_length_mod_24_step RNS.UnitSquares24.prime_sq_mod_24_holds
 
+/-- `HasseCurve`: the supersingular count from the supersingular sum. -/
+theorem RNS.HasseCurve.three_consecutive_point_count_holds :
+    RNS.HasseCurve.three_consecutive_point_count :=
+  RNS.HasseCurve.three_consecutive_point_count_step RNS.HasseCurve.three_consecutive_sum_zero_holds
+
+/-- `StepanovWeil` → `HasseCurve`: Hasse's bound for three consecutive positions. Conditional:
+the one remaining hypothesis is the cited claim `StepanovWeil.weil_pattern_bound`. -/
+theorem RNS.HasseCurve.hasse_bound_of_weil (h : RNS.StepanovWeil.weil_pattern_bound) :
+    RNS.HasseCurve.hasse_bound :=
+  RNS.HasseCurve.hasse_bound_step h
+
 /-- `UnitSquares24` → `BirchTateRational`: w₂ of the rationals is 24, and 24 times ζ(−1) is −2. -/
 theorem RNS.BirchTateRational.w2_times_zeta_holds : RNS.BirchTateRational.w2_times_zeta :=
   RNS.BirchTateRational.w2_times_zeta_step RNS.UnitSquares24.units_square_one_iff_holds
     RNS.BirchTateRational.zeta_neg_one_holds
 
 #print axioms RNS.BrocardWindowLength.window_length_mod_24_holds
+#print axioms RNS.HasseCurve.three_consecutive_point_count_holds
+#print axioms RNS.HasseCurve.hasse_bound_of_weil
 #print axioms RNS.BirchTateRational.w2_times_zeta_holds
 
+/-- `QuadraticCharSum` → `HasseCurve`: the second moment of Jacobsthal's sums. -/
+theorem RNS.HasseCurve.jacobsthal_second_moment_holds : RNS.HasseCurve.jacobsthal_second_moment :=
+  RNS.HasseCurve.jacobsthal_second_moment_step RNS.QuadraticCharSum.pair_char_sum_distinct_holds
+    RNS.QuadraticCharSum.pair_char_sum_equal_holds
+
+/-- `HasseCurve`: Hasse's bound for three consecutive positions, unconditionally, from
+Jacobsthal's sums (no input from Weil). -/
+theorem RNS.HasseCurve.hasse_bound_holds : RNS.HasseCurve.hasse_bound :=
+  RNS.HasseCurve.hasse_bound_of_moment_step RNS.HasseCurve.jacobsthal_twist_holds
+    RNS.HasseCurve.jacobsthal_second_moment_holds
+
+#print axioms RNS.HasseCurve.jacobsthal_second_moment_holds
+#print axioms RNS.HasseCurve.hasse_bound_holds
 
 /-- `ModulusLift` → `TeamShift`: the team stays in place because stretching the lap moves nobody. -/
 theorem RNS.TeamShift.team_shift_holds : RNS.TeamShift.team_shift :=
