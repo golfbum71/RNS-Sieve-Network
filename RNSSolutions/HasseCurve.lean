@@ -77,12 +77,15 @@ theorem three_consecutive_point_count_step (h : three_consecutive_sum_zero) :
       | simpa using hc
   exact_mod_cast key
 
-/-- **Routine.** On the wheel 2, x(x + 1)(x + 2) is always 0, so the character sum is 0 and
-Hasse's bound holds. -/
+/-- **Routine.** On the wheel 2, x(x + 1)(x + 2) is always 0. -/
+theorem three_consecutive_mul_two (x : ZMod 2) : x * (x + 1) * (x + 2) = 0 := by
+  revert x
+  decide
+
+/-- **Routine.** On the wheel 2 the character sum is 0, so Hasse's bound holds. -/
 theorem hasse_bound_two [Fact (Nat.Prime 2)] :
     (∑ x : ZMod 2, quadraticChar (ZMod 2) (x * (x + 1) * (x + 2))) ^ 2 ≤ 4 * ((2 : ℕ) : ℤ) := by
-  have h0 : ∀ x : ZMod 2, x * (x + 1) * (x + 2) = 0 := by decide
-  simp only [h0, MulChar.map_zero, Finset.sum_const_zero]
+  simp only [three_consecutive_mul_two, MulChar.map_zero, Finset.sum_const_zero]
   norm_num
 
 /-- The claim `hasse_bound`, from the cited Weil bound for patterns
