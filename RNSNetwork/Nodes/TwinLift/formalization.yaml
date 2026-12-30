@@ -16,7 +16,7 @@ node:
     not blocked). Adding the next wheel q (an odd prime not
     dividing the cycle length) splits that position into q copies, one for each
     turn of the frozen cycle; exactly two copies are blocked on the new wheel and
-    exactly q - 2 stay open on the new wheel. Since q - 2 is at least 3, the unformalized consequence
+    exactly q - 2 stay open on the new wheel. Since q - 2 is at least 1 (the new wheel is odd), the unformalized consequence
     (each copy keeps the original readings on the frozen wheels, and the step repeats level after
     level) is that no viable twin position ever dies out: patterns nest inside patterns forever. This is
     the local half only; it does not show that a viable position lands on a
@@ -83,7 +83,7 @@ related:
   - node: SurvivorCount
     note: "the same (p - 2) twin factor, counted over a whole cycle instead of one lifted position; twin_lift_count re-derives this one-wheel count directly, through the copies, instead of importing local_survivor_count"
   - node: TraversalOrder
-    note: "the same copies r + k M, seen as the rotating wheel's star; here the two blocked readings are named, and the solving step that traversal_covers states is done again inline on purpose, for this case"
+    note: "the same copies r + k M, seen as the rotating wheel's star; the two blocked copies here come from PigeonholeWheel.one_closed_copy, the same one-for-one map that traversal_covers states on the wheel's positions"
   - node: Admissibility
     note: "a viable twin position exists at every level because the twin pattern is admissible"
   - node: HardyLittlewood

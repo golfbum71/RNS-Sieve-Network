@@ -14,7 +14,7 @@ prime that does not divide `M`) splits that position into `q` copies,
 `r + k * M` for `k = 0, 1, …, q - 1`. Exactly two copies are blocked on the new
 wheel, one where the first number of the pair sits on its blocker and one
 where the second does (`twin_lift_two_blocked`), so exactly `q - 2` copies
-stay open on the new wheel (`twin_lift_count`). Since `q - 2` is at least 3,
+stay open on the new wheel (`twin_lift_count`). Since `q - 2` is at least 1 (the new wheel is odd),
 the unformalized consequence (each copy keeps the frozen readings, and the step
 repeats at every level) is that no viable twin position ever dies out.
 

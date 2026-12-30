@@ -11,9 +11,9 @@ import RNSNetwork.Nodes.TraversalOrder.Conclusions
 
 Imports claims only, never other nodes' proofs. All four claims are proved
 directly: the stride and the monotone rungs are plain remainder and order
-arithmetic; covering and the winding number use that the rotating wheel is a
-prime, so its residues form a field in which the spacing is a nonzero (hence
-a unit).
+arithmetic; covering and the stride's inverse use that the rotating wheel is
+a prime, so its residues form a field in which the spacing is a nonzero
+residue, hence a unit.
 -/
 
 namespace RNS.TraversalOrder
