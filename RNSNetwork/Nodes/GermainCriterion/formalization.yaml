@@ -47,7 +47,7 @@ conclusions:
     add up to a multiple of k.
   plain: "For two different prime wheels p and q, the survivors split evenly into k equal parts if p leaves remainder 1 on division by k, or q does, or p² leaves remainder 1 and p + q is a multiple of k."
   math: |
-    Let $W = \{p, q\}$ with $p \ne q$ and $k \ge 1$. If one of
+    Let $W = \{p, q\}$ with $p \ne q$ (any $k$; for $k = 0$ neither side holds). If one of
 
     $$\begin{aligned} & p \equiv 1 \pmod k \\ & q \equiv 1 \pmod k \\ & p^2 \equiv 1 \ \text{ and } \ p + q \equiv 0 \pmod k \end{aligned}$$
 
@@ -113,9 +113,9 @@ conclusions:
   summary: Weighting Sawtooth's signed remainder sum by a conjugate Dirichlet character and adding over
     all residues gives the product over the wheels of (character at the wheel minus 1), times the
     character-weighted residue sum (Germain's (3.1), in remainder form).
-  plain: "Weighting Sawtooth's signed remainder sum by the inverse of a Dirichlet character and adding over all residues gives the product over the wheels of (χ(wheel) − 1), times the sum of χ⁻¹(j) × j."
+  plain: "For wheels sharing no factor with k, weighting Sawtooth's signed remainder sum by the inverse of a Dirichlet character and adding over all residues gives the product over the wheels of (χ(wheel) − 1), times the sum of χ⁻¹(j) × j."
   math: |
-    If no $p \in W$ divides $k$, then for every character $\chi$ mod $k$:
+    If every $p \in W$ is coprime to $k$ (for prime wheels: no $p \in W$ divides $k$), then for every character $\chi$ mod $k$:
 
     $$\begin{aligned} &\sum_{j=0}^{k-1} \bar\chi(j)\, R_{W,k}(j) \\ &\qquad = \prod_{p \in W} \bigl(\chi(p) - 1\bigr) \cdot \sum_{i=0}^{k-1} \bar\chi(i)\, i \end{aligned}$$
   imports: []
@@ -175,12 +175,12 @@ conclusions:
   designated: lean-proof
 - id: coprime_split_iff_characters
   declaration: RNS.GermainCriterion.coprime_split_iff_characters
-  summary: For prime wheels not dividing k, Sawtooth's signed remainder sum vanishes at every residue
+  summary: For wheels coprime to k, Sawtooth's signed remainder sum vanishes at every residue
     coprime to k exactly when every odd character mod k equals 1 at a wheel, or has its inverse's
     primitive character equal to 1 at a prime of k (Germain's Proposition 3.1).
-  plain: "For prime wheels not dividing k, the signed remainder sum is 0 at every residue coprime to k exactly when every odd character modulo k is 1 at some wheel, or its inverse's primitive character is 1 at some prime of k."
+  plain: "For wheels sharing no factor with k, the signed remainder sum is 0 at every residue coprime to k exactly when every odd character modulo k is 1 at some wheel, or its inverse's primitive character is 1 at some prime of k."
   math: |
-    Let $W$ be nonempty with no $p \in W$ dividing $k$. Then these are equivalent:
+    Let $W$ be nonempty with every $p \in W$ coprime to $k$. Then these are equivalent:
 
     (1) $R_{W,k}(j) = 0$ for every $j$ with $\gcd(j, k) = 1$;
 
@@ -202,11 +202,11 @@ conclusions:
   designated: lean-proof
 - id: all_residues_split_iff_wheels
   declaration: RNS.GermainCriterion.all_residues_split_iff_wheels
-  summary: For prime wheels not dividing k, Sawtooth's signed remainder sum vanishes at every starting
+  summary: For wheels coprime to k, Sawtooth's signed remainder sum vanishes at every starting
     residue exactly when every odd character mod k equals 1 at some wheel (Germain's Corollary 3.2).
-  plain: "For prime wheels not dividing k, the signed remainder sum is 0 at every starting residue exactly when every odd character modulo k equals 1 at some wheel."
+  plain: "For wheels sharing no factor with k, the signed remainder sum is 0 at every starting residue exactly when every odd character modulo k equals 1 at some wheel."
   math: |
-    Let $W$ be nonempty with no $p \in W$ dividing $k$. Then these are equivalent:
+    Let $W$ be nonempty with every $p \in W$ coprime to $k$. Then these are equivalent:
 
     (1) $R_{W,k}(a) = 0$ for every $a \ge 0$;
 
@@ -229,14 +229,14 @@ conclusions:
   designated: lean-proof
 - id: split_add_wheel
   declaration: RNS.GermainCriterion.split_add_wheel
-  summary: If the survivors of the wheels split evenly into k parts, so do the survivors with one more wheel added (Germain's Proposition 2.1 (c)), in remainder form.
-  plain: "If the survivors of some wheels split evenly into k parts, they still do after adding one more wheel."
+  summary: If the remainders of the wheels cancel for k parts, so do those with one more wheel added (Germain's Proposition 2.1 (c)); for prime wheels, an even split stays even.
+  plain: "If the signed remainder sum of some wheels vanishes for k parts, it still does after adding one more wheel (for prime wheels: an even split stays even)."
   math: |
-    For $q \notin W$:
+    For any $q$:
 
     $$\begin{aligned} & \text{the remainders cancel for } (W, k) \\ &\quad \Longrightarrow \ \text{they cancel for } (W \cup \{q\}, k) \end{aligned}$$
   imports: []
-  imports_status: identified
+  imports_status: none
   justifications:
   - id: lean-proof
     kind: lean-noncompliant
@@ -253,7 +253,7 @@ conclusions:
 
     $$\begin{aligned} & \text{the remainders cancel for } (W, k) \\ &\quad \Longrightarrow \ \text{they cancel for } (W, h) \end{aligned}$$
   imports: []
-  imports_status: identified
+  imports_status: none
   justifications:
   - id: lean-proof
     kind: lean-noncompliant
@@ -263,14 +263,14 @@ conclusions:
   designated: lean-proof
 - id: split_remove_dividing_wheel
   declaration: RNS.GermainCriterion.split_remove_dividing_wheel
-  summary: For prime wheels, removing a wheel that divides the number of parts keeps an even split, provided a wheel remains (Germain's Proposition 2.1 (e)), in remainder form.
-  plain: "For prime wheels, a wheel that divides the number of parts can be removed without breaking an even split, as long as some wheel remains."
+  summary: For prime wheels, removing a wheel that divides the number of parts keeps an even split (Germain's Proposition 2.1 (e)), in remainder form.
+  plain: "For prime wheels, a wheel that divides the number of parts can be removed without breaking an even split."
   math: |
-    For $W$ nonempty, $k \ge 1$ and a prime $p \notin W$ with $p \mid k$:
+    For $k \ge 1$ and a prime $p$ with $p \mid k$:
 
     $$\begin{aligned} & \text{the remainders cancel for } (W \cup \{p\}, k) \\ &\quad \Longrightarrow \ \text{they cancel for } (W, k) \end{aligned}$$
   imports: []
-  imports_status: identified
+  imports_status: none
   justifications:
   - id: lean-proof
     kind: lean-noncompliant
@@ -285,7 +285,7 @@ conclusions:
   math: |
     $$\begin{aligned} & \text{the remainders do not cancel for } (\{2\}, 2), \\ & \text{and no character mod } 2 \text{ is odd} \end{aligned}$$
   imports: []
-  imports_status: identified
+  imports_status: none
   justifications:
   - id: lean-proof
     kind: lean-noncompliant
@@ -298,11 +298,11 @@ conclusions:
   summary: For prime wheels with at least one not dividing k, the survivors split evenly into k parts exactly when the survivors of the wheels not dividing k do (Proposition 2.1 (c) and (e) applied one wheel at a time), in remainder form.
   plain: "For prime wheels with at least one not dividing k, the survivors split evenly into k parts exactly when the survivors of just the wheels not dividing k do."
   math: |
-    Let $k \ge 1$, and suppose some $p \in W$ does not divide $k$. Let $W'$ be the set of all $p \in W$ with $p \nmid k$. Then
+    Suppose some $p \in W$ does not divide $k$ (so $k \ge 1$). Let $W'$ be the set of all $p \in W$ with $p \nmid k$. Then
 
     $$\begin{aligned} & \text{the remainders cancel for } (W, k) \\ &\quad \iff \text{they cancel for } (W', k) \end{aligned}$$
   imports: []
-  imports_status: identified
+  imports_status: none
   justifications:
   - id: lean-proof
     kind: lean-noncompliant
@@ -339,7 +339,7 @@ conclusions:
 
     $$\begin{aligned} & \chi(u) = 1 \ \text{ for every odd } \chi \text{ mod } k \\ &\qquad \Longrightarrow \ u \equiv 1 \pmod k \end{aligned}$$
   imports: []
-  imports_status: identified
+  imports_status: none
   justifications:
   - id: lean-proof
     kind: lean-noncompliant
@@ -352,7 +352,7 @@ conclusions:
   summary: Erdős's conjecture on Lehmer's even split (Hall and Shiu 2002). If the survivors of two prime wheels split evenly into k parts, one wheel leaves remainder 1 on division by k, or the first wheel's square leaves remainder 1 and the two wheels add up to a multiple of k.
   plain: "If the survivors of two prime wheels p and q split evenly into k parts, then p leaves remainder 1 on division by k, or q does, or p² leaves remainder 1 and p + q is a multiple of k (Erdős's conjecture, proved by Hall and Shiu)."
   math: |
-    Let $W = \{p, q\}$ with $p \ne q$ and $k \ge 1$. If $W$ splits evenly into $k$ parts, then one of these holds:
+    Let $W = \{p, q\}$ with $p \ne q$ (any $k$; for $k = 0$ neither side holds). If $W$ splits evenly into $k$ parts, then one of these holds:
 
     $$\begin{aligned} & p \equiv 1 \pmod k \\ & q \equiv 1 \pmod k \\ & p^2 \equiv 1 \ \text{ and } \ p + q \equiv 0 \pmod k \end{aligned}$$
   imports:
@@ -372,7 +372,7 @@ conclusions:
   summary: Germain's Corollary 1.4. The survivors of two prime wheels split evenly into k parts exactly when one wheel leaves remainder 1 on division by k, or the first wheel's square leaves remainder 1 and the two wheels add up to a multiple of k.
   plain: "The survivors of two prime wheels p and q split evenly into k parts exactly when p leaves remainder 1 on division by k, or q does, or p² leaves remainder 1 and p + q is a multiple of k."
   math: |
-    Let $W = \{p, q\}$ with $p \ne q$ and $k \ge 1$. Then $W$ splits evenly into $k$ parts exactly when one of these holds:
+    Let $W = \{p, q\}$ with $p \ne q$ (any $k$; for $k = 0$ neither side holds). Then $W$ splits evenly into $k$ parts exactly when one of these holds:
 
     $$\begin{aligned} & p \equiv 1 \pmod k \\ & q \equiv 1 \pmod k \\ & p^2 \equiv 1 \ \text{ and } \ p + q \equiv 0 \pmod k \end{aligned}$$
   imports:
@@ -421,3 +421,5 @@ history:
     note: "GermainCriterion: Erdős's conjecture and Corollary 1.4 built clean; docs and graph"
   - date: "2026-11-06"
     note: "HurwitzZetaZero and GermainCriterion: fully proved from Mathlib; docs and graph"
+  - date: "2026-12-30"
+    note: "Tau Ceti tool review, round 1 (Geoffrey Fischer's choice: coprime for the three character steps, prime for the rest): character_transform, coprime_split_iff_characters and all_residues_split_iff_wheels assume each wheel coprime to k; split_add_wheel and split_remove_dividing_wheel drop q not in W, p not in W and W nonempty; split_iff_nondividing_wheels and the three two-wheel claims drop 0 < k; L(chi, 0) is not 0 from Mathlib's LFunction_eq_zero_iff_of_re_nonpos; duplicated helpers removed; docstrings say when the remainder form is the even split."

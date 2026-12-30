@@ -43,7 +43,7 @@ For two prime wheels, the survivors split evenly into k equal parts when one whe
 
 **In mathematical notation:**
 
-Let $`W = \{p, q\}`$ with $`p \ne q`$ and $`k \ge 1`$. If one of
+Let $`W = \{p, q\}`$ with $`p \ne q`$ (any $`k`$; for $`k = 0`$ neither side holds). If one of
 
 
 ```math
@@ -69,7 +69,7 @@ remainder 1 on division by `k`, or `p` times `p` leaves remainder 1 and `p`
 plus `q` is a multiple of `k`, then for every `a` the survivors up to `a`
 `k`-ths of the cycle are exactly `a` shares of the cycle's survivors. -/
 def two_wheel_split_of_remainders : Prop :=
-  ∀ p q k a : Nat, p.Prime → q.Prime → p ≠ q → 0 < k →
+  ∀ p q k a : Nat, p.Prime → q.Prime → p ≠ q →
     (p % k = 1 % k ∨ q % k = 1 % k ∨ ((p * p) % k = 1 % k ∧ (p + q) % k = 0)) →
     k * (survivors_upto {p, q} (a * ({p, q} : Finset Nat).prod id / k)).card
       = a * (survivors_upto {p, q} (({p, q} : Finset Nat).prod id)).card
@@ -104,8 +104,7 @@ L(0, \chi) \ne 0
 
 **An odd primitive character's L-function does not vanish at 0.** For a
 modulus `N` and an odd primitive Dirichlet character `χ` modulo `N`,
-`L(χ, 0) ≠ 0`. From Mathlib: the functional equation, the nonvanishing of
-`L(χ⁻¹, 1)`, and the root number and gamma factors being nonzero. -/
+`L(χ, 0) ≠ 0`. -/
 def odd_primitive_LFunction_zero_ne_zero : Prop :=
   ∀ (N : Nat) [NeZero N] (χ : DirichletCharacter ℂ N), χ.IsPrimitive → χ.Odd →
     DirichletCharacter.LFunction χ 0 ≠ 0
@@ -150,13 +149,13 @@ def odd_primitive_weighted_sum_ne_zero : Prop :=
 <a id="character_transform"></a>
 ### `character_transform`
 
-Weighting Sawtooth's signed remainder sum by the inverse of a Dirichlet character and adding over all residues gives the product over the wheels of (χ(wheel) − 1), times the sum of χ⁻¹(j) × j.
+For wheels sharing no factor with k, weighting Sawtooth's signed remainder sum by the inverse of a Dirichlet character and adding over all residues gives the product over the wheels of (χ(wheel) − 1), times the sum of χ⁻¹(j) × j.
 
 Weighting Sawtooth's signed remainder sum by a conjugate Dirichlet character and adding over all residues gives the product over the wheels of (character at the wheel minus 1), times the character-weighted residue sum (Germain's (3.1), in remainder form).
 
 **In mathematical notation:**
 
-If no $`p \in W`$ divides $`k`$, then for every character $`\chi`$ mod $`k`$:
+If every $`p \in W`$ is coprime to $`k`$ (for prime wheels: no $`p \in W`$ divides $`k`$), then for every character $`\chi`$ mod $`k`$:
 
 
 ```math
@@ -164,12 +163,13 @@ If no $`p \in W`$ divides $`k`$, then for every character $`\chi`$ mod $`k`$:
 ```
 
 ```lean
-/-- In plain words: Weighting Sawtooth's signed remainder sum by the inverse of a Dirichlet
-character and adding over all residues gives the product over the wheels of (χ(wheel) − 1),
-times the sum of χ⁻¹(j) × j.
+/-- In plain words: For wheels sharing no factor with k, weighting Sawtooth's signed remainder sum by
+the inverse of a Dirichlet character and adding over all residues gives the product over the wheels
+of (χ(wheel) − 1), times the sum of χ⁻¹(j) × j.
 
-**The character transform of the remainder sum.** Take prime wheels `W`,
-none dividing the number of parts `k`, and any Dirichlet character `χ` for
+**The character transform of the remainder sum.** Take wheels `W`, each
+sharing no factor with the number of parts `k` (for prime wheels: none
+dividing `k`), and any Dirichlet character `χ` for
 `k`. Weight `Sawtooth`'s signed remainder sum (with `a` the residue `j`) by the
 conjugate character `χ⁻¹ j` and add over all residues `j`. The result is the
 product over the wheels of `χ(wheel) - 1`, times the residue sum weighted by
@@ -177,7 +177,7 @@ product over the wheels of `χ(wheel) - 1`, times the residue sum weighted by
 needed. -/
 def character_transform : Prop :=
   ∀ (k : Nat) [NeZero k] (W : Finset Nat) (χ : DirichletCharacter ℂ k),
-    (∀ p ∈ W, p.Prime) → (∀ p ∈ W, ¬ p ∣ k) →
+    (∀ p ∈ W, Nat.Coprime p k) →
     ∑ j : ZMod k, χ⁻¹ j * (((∑ S ∈ W.powerset,
         (-1 : Int) ^ S.card * ((j.val * (W \ S).prod id % k : Nat) : Int) : Int)) : ℂ)
       = (∏ p ∈ W, (χ (p : ZMod k) - 1)) * ∑ i : ZMod k, χ⁻¹ i * (i.val : ℂ)
@@ -256,13 +256,13 @@ def odd_weighted_sum_ne_zero_iff : Prop :=
 <a id="coprime_split_iff_characters"></a>
 ### `coprime_split_iff_characters`
 
-For prime wheels not dividing k, the signed remainder sum is 0 at every residue coprime to k exactly when every odd character modulo k is 1 at some wheel, or its inverse's primitive character is 1 at some prime of k.
+For wheels sharing no factor with k, the signed remainder sum is 0 at every residue coprime to k exactly when every odd character modulo k is 1 at some wheel, or its inverse's primitive character is 1 at some prime of k.
 
-For prime wheels not dividing k, Sawtooth's signed remainder sum vanishes at every residue coprime to k exactly when every odd character mod k equals 1 at a wheel, or has its inverse's primitive character equal to 1 at a prime of k (Germain's Proposition 3.1).
+For wheels coprime to k, Sawtooth's signed remainder sum vanishes at every residue coprime to k exactly when every odd character mod k equals 1 at a wheel, or has its inverse's primitive character equal to 1 at a prime of k (Germain's Proposition 3.1).
 
 **In mathematical notation:**
 
-Let $`W`$ be nonempty with no $`p \in W`$ dividing $`k`$. Then these are equivalent:
+Let $`W`$ be nonempty with every $`p \in W`$ coprime to $`k`$. Then these are equivalent:
 
 (1) $`R_{W,k}(j) = 0`$ for every $`j`$ with $`\gcd(j, k) = 1`$;
 
@@ -274,19 +274,19 @@ Let $`W`$ be nonempty with no $`p \in W`$ dividing $`k`$. Then these are equival
 ```
 
 ```lean
-/-- In plain words: For prime wheels not dividing k, the signed remainder sum is 0 at every residue
-coprime to k exactly when every odd character modulo k is 1 at some wheel, or its inverse's
+/-- In plain words: For wheels sharing no factor with k, the signed remainder sum is 0 at every
+residue coprime to k exactly when every odd character modulo k is 1 at some wheel, or its inverse's
 primitive character is 1 at some prime of k.
 
 **Germain's Proposition 3.1, in remainder form.** For a nonempty set of
-prime wheels `W`, none dividing the number of parts `k`: `Sawtooth`'s signed
-remainder sum vanishes at every residue coprime to `k` (equivalently, by
-`Sawtooth`, the survivors split evenly there) exactly when every odd Dirichlet
+wheels `W`, each sharing no factor with the number of parts `k` (for prime
+wheels: none dividing `k`): `Sawtooth`'s signed remainder sum vanishes at
+every residue coprime to `k` (for prime wheels, by `Sawtooth`, the survivors
+split evenly there) exactly when every odd Dirichlet
 character `χ` modulo `k` either equals 1 at some wheel, or has the primitive
 character behind `χ⁻¹` equal to 1 at some prime dividing `k`. -/
 def coprime_split_iff_characters : Prop :=
-  ∀ (k : Nat) [NeZero k] (W : Finset Nat), W.Nonempty → (∀ p ∈ W, p.Prime) →
-    (∀ p ∈ W, ¬ p ∣ k) →
+  ∀ (k : Nat) [NeZero k] (W : Finset Nat), W.Nonempty → (∀ p ∈ W, Nat.Coprime p k) →
     ((∀ j : ZMod k, IsUnit j →
         ∑ S ∈ W.powerset, (-1 : Int) ^ S.card * ((j.val * (W \ S).prod id % k : Nat) : Int) = 0) ↔
       ∀ χ : DirichletCharacter ℂ k, χ.Odd →
@@ -301,13 +301,13 @@ def coprime_split_iff_characters : Prop :=
 <a id="all_residues_split_iff_wheels"></a>
 ### `all_residues_split_iff_wheels`
 
-For prime wheels not dividing k, the signed remainder sum is 0 at every starting residue exactly when every odd character modulo k equals 1 at some wheel.
+For wheels sharing no factor with k, the signed remainder sum is 0 at every starting residue exactly when every odd character modulo k equals 1 at some wheel.
 
-For prime wheels not dividing k, Sawtooth's signed remainder sum vanishes at every starting residue exactly when every odd character mod k equals 1 at some wheel (Germain's Corollary 3.2).
+For wheels coprime to k, Sawtooth's signed remainder sum vanishes at every starting residue exactly when every odd character mod k equals 1 at some wheel (Germain's Corollary 3.2).
 
 **In mathematical notation:**
 
-Let $`W`$ be nonempty with no $`p \in W`$ dividing $`k`$. Then these are equivalent:
+Let $`W`$ be nonempty with every $`p \in W`$ coprime to $`k`$. Then these are equivalent:
 
 (1) $`R_{W,k}(a) = 0`$ for every $`a \ge 0`$;
 
@@ -319,17 +319,17 @@ Let $`W`$ be nonempty with no $`p \in W`$ dividing $`k`$. Then these are equival
 ```
 
 ```lean
-/-- In plain words: For prime wheels not dividing k, the signed remainder sum is 0 at every starting
-residue exactly when every odd character modulo k equals 1 at some wheel.
+/-- In plain words: For wheels sharing no factor with k, the signed remainder sum is 0 at every
+starting residue exactly when every odd character modulo k equals 1 at some wheel.
 
 **Germain's Corollary 3.2, in remainder form: every residue, wheels only.**
-For a nonempty set of prime wheels `W`, none dividing the number of parts `k`:
-`Sawtooth`'s signed remainder sum vanishes at every starting residue (so, by
+For a nonempty set of wheels `W`, each sharing no factor with the number of
+parts `k` (for prime wheels: none dividing `k`): `Sawtooth`'s signed
+remainder sum vanishes at every starting residue (for prime wheels, by
 `Sawtooth`, the survivors split evenly whatever the residue) exactly when every
 odd Dirichlet character modulo `k` equals 1 at some wheel. -/
 def all_residues_split_iff_wheels : Prop :=
-  ∀ (k : Nat) [NeZero k] (W : Finset Nat), W.Nonempty → (∀ p ∈ W, p.Prime) →
-    (∀ p ∈ W, ¬ p ∣ k) →
+  ∀ (k : Nat) [NeZero k] (W : Finset Nat), W.Nonempty → (∀ p ∈ W, Nat.Coprime p k) →
     ((∀ a : Nat,
         ∑ S ∈ W.powerset, (-1 : Int) ^ S.card * ((a * (W \ S).prod id % k : Nat) : Int) = 0) ↔
       ∀ χ : DirichletCharacter ℂ k, χ.Odd → ∃ p ∈ W, χ (p : ZMod k) = 1)
@@ -342,13 +342,13 @@ def all_residues_split_iff_wheels : Prop :=
 <a id="split_add_wheel"></a>
 ### `split_add_wheel`
 
-If the survivors of some wheels split evenly into k parts, they still do after adding one more wheel.
+If the signed remainder sum of some wheels vanishes for k parts, it still does after adding one more wheel (for prime wheels: an even split stays even).
 
-If the survivors of the wheels split evenly into k parts, so do the survivors with one more wheel added (Germain's Proposition 2.1 (c)), in remainder form.
+If the remainders of the wheels cancel for k parts, so do those with one more wheel added (Germain's Proposition 2.1 (c)); for prime wheels, an even split stays even.
 
 **In mathematical notation:**
 
-For $`q \notin W`$:
+For any $`q`$:
 
 
 ```math
@@ -356,19 +356,19 @@ For $`q \notin W`$:
 ```
 
 ```lean
-/-- In plain words: If the survivors of some wheels split evenly into k parts, they still do after
-adding one more wheel.
+/-- In plain words: If the signed remainder sum of some wheels vanishes for k parts, it still does
+after adding one more wheel (for prime wheels: an even split stays even).
 
-**Adding a wheel keeps an even split** (Germain's Proposition 2.1 (c)). If
-the survivors of `W` split evenly into `k` parts, so do the survivors of `W`
-with one more wheel `q`. No primality is needed. -/
+**Adding a wheel keeps an even split** (Germain's Proposition 2.1 (c)), in
+remainder form. If the remainders of `W` cancel for `k` parts, so do those of
+`W` with one more wheel `q`. No primality is needed. -/
 def split_add_wheel : Prop :=
-  ∀ (W : Finset Nat) (k q : Nat), q ∉ W → remainders_cancel W k → remainders_cancel (insert q W) k
+  ∀ (W : Finset Nat) (k q : Nat), remainders_cancel W k → remainders_cancel (insert q W) k
 ```
 
 **Terms used:**
 
-- `remainders_cancel` (this node) — The survivors of the wheels `W` split evenly into `k` parts, in remainder form: `Sawtooth`'s signed remainder sum vanishes at every starting residue `a`.
+- `remainders_cancel` (this node) — The remainder form of an even split into `k` parts: `Sawtooth`'s signed remainder sum for the wheels `W` vanishes at every starting residue `a`.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
@@ -391,18 +391,19 @@ For $`k \ge 1`$ and $`h \mid k`$:
 ```
 
 ```lean
-/-- In plain words: An even split into k parts gives an even split into h parts for every h dividing
-k.
+/-- In plain words: Cancelling remainders for k parts gives cancelling remainders for h parts for
+every h dividing k (for prime wheels: an even split into k parts gives one into h parts).
 
-**Fewer parts** (Germain's Proposition 2.1 (d)). An even split into `k`
-parts gives an even split into `h` parts for every `h` dividing `k`. -/
+**Fewer parts** (Germain's Proposition 2.1 (d)), in remainder form.
+Cancellation for `k` parts gives cancellation for `h` parts for every `h`
+dividing `k`. -/
 def split_fewer_parts : Prop :=
   ∀ (W : Finset Nat) (k h : Nat), 0 < k → h ∣ k → remainders_cancel W k → remainders_cancel W h
 ```
 
 **Terms used:**
 
-- `remainders_cancel` (this node) — The survivors of the wheels `W` split evenly into `k` parts, in remainder form: `Sawtooth`'s signed remainder sum vanishes at every starting residue `a`.
+- `remainders_cancel` (this node) — The remainder form of an even split into `k` parts: `Sawtooth`'s signed remainder sum for the wheels `W` vanishes at every starting residue `a`.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
@@ -411,13 +412,13 @@ def split_fewer_parts : Prop :=
 <a id="split_remove_dividing_wheel"></a>
 ### `split_remove_dividing_wheel`
 
-For prime wheels, a wheel that divides the number of parts can be removed without breaking an even split, as long as some wheel remains.
+For prime wheels, a wheel that divides the number of parts can be removed without breaking an even split.
 
-For prime wheels, removing a wheel that divides the number of parts keeps an even split, provided a wheel remains (Germain's Proposition 2.1 (e)), in remainder form.
+For prime wheels, removing a wheel that divides the number of parts keeps an even split (Germain's Proposition 2.1 (e)), in remainder form.
 
 **In mathematical notation:**
 
-For $`W`$ nonempty, $`k \ge 1`$ and a prime $`p \notin W`$ with $`p \mid k`$:
+For $`k \ge 1`$ and a prime $`p`$ with $`p \mid k`$:
 
 
 ```math
@@ -426,20 +427,21 @@ For $`W`$ nonempty, $`k \ge 1`$ and a prime $`p \notin W`$ with $`p \mid k`$:
 
 ```lean
 /-- In plain words: For prime wheels, a wheel that divides the number of parts can be removed
-without breaking an even split, as long as some wheel remains.
+without breaking an even split.
 
 **Removing a wheel that divides the number of parts keeps an even split**
-(Germain's Proposition 2.1 (e)). For prime wheels `W`, a prime `p` not among
-them dividing the number of parts `k`, and `W` not empty: if the survivors of
-`W` with `p` added split evenly into `k` parts, so do the survivors of `W`. -/
+(Germain's Proposition 2.1 (e)). For prime wheels `W` and a prime `p`
+dividing the number of parts `k`: if the survivors of `W` with `p` added split
+evenly into `k` parts, so do the survivors of `W`. (With no other wheel the
+hypothesis never holds.) -/
 def split_remove_dividing_wheel : Prop :=
-  ∀ (W : Finset Nat) (k p : Nat), (∀ q ∈ W, q.Prime) → p.Prime → p ∉ W → W.Nonempty → 0 < k →
+  ∀ (W : Finset Nat) (k p : Nat), (∀ q ∈ W, q.Prime) → p.Prime → 0 < k →
     p ∣ k → remainders_cancel (insert p W) k → remainders_cancel W k
 ```
 
 **Terms used:**
 
-- `remainders_cancel` (this node) — The survivors of the wheels `W` split evenly into `k` parts, in remainder form: `Sawtooth`'s signed remainder sum vanishes at every starting residue `a`.
+- `remainders_cancel` (this node) — The remainder form of an even split into `k` parts: `Sawtooth`'s signed remainder sum for the wheels `W` vanishes at every starting residue `a`.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
@@ -475,7 +477,7 @@ def two_parts_exception : Prop :=
 
 **Terms used:**
 
-- `remainders_cancel` (this node) — The survivors of the wheels `W` split evenly into `k` parts, in remainder form: `Sawtooth`'s signed remainder sum vanishes at every starting residue `a`.
+- `remainders_cancel` (this node) — The remainder form of an even split into `k` parts: `Sawtooth`'s signed remainder sum for the wheels `W` vanishes at every starting residue `a`.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
@@ -490,7 +492,7 @@ For prime wheels with at least one not dividing k, the survivors split evenly in
 
 **In mathematical notation:**
 
-Let $`k \ge 1`$, and suppose some $`p \in W`$ does not divide $`k`$. Let $`W'`$ be the set of all $`p \in W`$ with $`p \nmid k`$. Then
+Suppose some $`p \in W`$ does not divide $`k`$ (so $`k \ge 1`$). Let $`W'`$ be the set of all $`p \in W`$ with $`p \nmid k`$. Then
 
 
 ```math
@@ -504,16 +506,15 @@ into k parts exactly when the survivors of just the wheels not dividing k do.
 **Only the wheels not dividing the number of parts matter.** For prime
 wheels `W`, at least one of them not dividing `k`: the survivors of `W` split
 evenly into `k` parts exactly when the survivors of the wheels of `W` that do
-not divide `k` do. (Remove the dividing wheels one at a time with
-Proposition 2.1 (e); put them back with (c).) -/
+not divide `k` do. -/
 def split_iff_nondividing_wheels : Prop :=
-  ∀ (W : Finset Nat) (k : Nat), 0 < k → (∀ p ∈ W, p.Prime) → (∃ p ∈ W, ¬ p ∣ k) →
+  ∀ (W : Finset Nat) (k : Nat), (∀ p ∈ W, p.Prime) → (∃ p ∈ W, ¬ p ∣ k) →
     (remainders_cancel W k ↔ remainders_cancel (W.filter (fun p => ¬ p ∣ k)) k)
 ```
 
 **Terms used:**
 
-- `remainders_cancel` (this node) — The survivors of the wheels `W` split evenly into `k` parts, in remainder form: `Sawtooth`'s signed remainder sum vanishes at every starting residue `a`.
+- `remainders_cancel` (this node) — The remainder form of an even split into `k` parts: `Sawtooth`'s signed remainder sum for the wheels `W` vanishes at every starting residue `a`.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
@@ -582,8 +583,7 @@ residue 1.
 
 **Character separation through odd characters.** For a residue `u` that is
 a unit modulo `k`: if every odd Dirichlet character modulo `k` equals 1 at `u`,
-then `u` is 1. (Every even character is a fixed odd one times an odd one; and
-modulo 1 or 2, where no odd character exists, the only unit is 1.) -/
+then `u` is 1. -/
 def eq_one_of_odd_characters : Prop :=
   ∀ (k : Nat) [NeZero k] (u : ZMod k), IsUnit u →
     (∀ χ : DirichletCharacter ℂ k, χ.Odd → χ u = 1) → u = 1
@@ -602,7 +602,7 @@ Erdős's conjecture on Lehmer's even split (Hall and Shiu 2002). If the survivor
 
 **In mathematical notation:**
 
-Let $`W = \{p, q\}`$ with $`p \ne q`$ and $`k \ge 1`$. If $`W`$ splits evenly into $`k`$ parts, then one of these holds:
+Let $`W = \{p, q\}`$ with $`p \ne q`$ (any $`k`$; for $`k = 0`$ neither side holds). If $`W`$ splits evenly into $`k`$ parts, then one of these holds:
 
 
 ```math
@@ -621,7 +621,7 @@ split evenly into `k` parts, then `p` or `q` leaves remainder 1 on division by
 `k`, or `p` times `p` leaves remainder 1 and `p` plus `q` is a multiple of
 `k`. -/
 def two_wheel_remainders_of_split : Prop :=
-  ∀ p q k : Nat, p.Prime → q.Prime → p ≠ q → 0 < k →
+  ∀ p q k : Nat, p.Prime → q.Prime → p ≠ q →
     (∀ a : Nat, k * (survivors_upto {p, q} (a * ({p, q} : Finset Nat).prod id / k)).card
       = a * (survivors_upto {p, q} (({p, q} : Finset Nat).prod id)).card) →
     (p % k = 1 % k ∨ q % k = 1 % k ∨ ((p * p) % k = 1 % k ∧ (p + q) % k = 0))
@@ -644,7 +644,7 @@ Germain's Corollary 1.4. The survivors of two prime wheels split evenly into k p
 
 **In mathematical notation:**
 
-Let $`W = \{p, q\}`$ with $`p \ne q`$ and $`k \ge 1`$. Then $`W`$ splits evenly into $`k`$ parts exactly when one of these holds:
+Let $`W = \{p, q\}`$ with $`p \ne q`$ (any $`k`$; for $`k = 0`$ neither side holds). Then $`W`$ splits evenly into $`k`$ parts exactly when one of these holds:
 
 
 ```math
@@ -662,7 +662,7 @@ survivors split evenly into `k` parts exactly when `p` or `q` leaves remainder
 1 on division by `k`, or `p` times `p` leaves remainder 1 and `p` plus `q` is a
 multiple of `k`. -/
 def two_wheel_split_iff : Prop :=
-  ∀ p q k : Nat, p.Prime → q.Prime → p ≠ q → 0 < k →
+  ∀ p q k : Nat, p.Prime → q.Prime → p ≠ q →
     ((∀ a : Nat, k * (survivors_upto {p, q} (a * ({p, q} : Finset Nat).prod id / k)).card
       = a * (survivors_upto {p, q} (({p, q} : Finset Nat).prod id)).card) ↔
     (p % k = 1 % k ∨ q % k = 1 % k ∨ ((p * p) % k = 1 % k ∧ (p + q) % k = 0)))
@@ -710,6 +710,7 @@ How this node was found and built, including changes of approach that the final 
 - 2026-11-06: GermainCriterion: Erdős's conjecture and Germain's Corollary 1.4 (draft)
 - 2026-11-06: GermainCriterion: Erdős's conjecture and Corollary 1.4 built clean; docs and graph
 - 2026-11-06: HurwitzZetaZero and GermainCriterion: fully proved from Mathlib; docs and graph
+- 2026-12-30: Tau Ceti tool review, round 1 (Geoffrey Fischer's choice: coprime for the three character steps, prime for the rest): character_transform, coprime_split_iff_characters and all_residues_split_iff_wheels assume each wheel coprime to k; split_add_wheel and split_remove_dividing_wheel drop q not in W, p not in W and W nonempty; split_iff_nondividing_wheels and the three two-wheel claims drop 0 < k; L(chi, 0) is not 0 from Mathlib's LFunction_eq_zero_iff_of_re_nonpos; duplicated helpers removed; docstrings say when the remainder form is the even split.
 
 ## Files
 
