@@ -23,7 +23,8 @@ Fermat's Last Theorem holds for `p`.
 
 The wheel of size `2p + 1` is auxiliary whenever `p` is a Sophie Germain
 prime (node `SophieGermainPowers`: its `p`-th power positions are only 0, 1,
--1), which gives `SophieGermainTheorem`'s result for odd p (assembled there). But auxiliary wheels exist
+-1), which gives `SophieGermainTheorem`'s result (assembled there), and with it
+the wheel's blocking of one of three numbers (`three_powers_blocked`). But auxiliary wheels exist
 for other exponents too: 7 is not a Sophie Germain prime (15 is not prime),
 yet the wheel of size 29 is auxiliary for it, and the wheel of size 53 for
 13. Each is a finite check of one wheel, done here by Lean's kernel; it
@@ -52,24 +53,57 @@ def p_not_power_position (p q : Nat) : Prop :=
 def auxiliary_prime (p q : Nat) : Prop :=
   p.Prime ∧ q.Prime ∧ no_neighbouring_powers p q ∧ p_not_power_position p q
 
-/-- In plain words: For an odd prime p that has an auxiliary prime (a wheel on which no two nonzero p-th
+/-- In plain words: For an odd prime p, if the sum of the p-th powers of three integers sits where
+an auxiliary wheel blocks, the wheel blocks one of the three numbers themselves.
+
+**An auxiliary wheel blocks one of three.** For an odd prime `p` with an
+auxiliary prime `q`, if `q` divides `x^p + y^p + z^p` then `q` divides one of
+`x`, `y`, `z`. (For `p = 2` this fails: `1 + 1 + 1` on the wheel of size 3,
+which is auxiliary for 2.) -/
+def auxiliary_blocks : Prop :=
+  ∀ p q : Nat, p ≠ 2 → auxiliary_prime p q → ∀ x y z : Int,
+    (q : Int) ∣ x ^ p + y ^ p + z ^ p → (q : Int) ∣ x ∨ (q : Int) ∣ y ∨ (q : Int) ∣ z
+
+/-- In plain words: For a prime p that has an auxiliary prime (a wheel on which no two nonzero p-th
 powers are neighbours and p itself is not a p-th power), any integer solution (positive, negative or
 zero) of x^p + y^p + z^p = 0 has p dividing one of x, y, z.
 
-**Germain's general theorem.** For an odd prime `p` with an auxiliary
-prime `q`, any integer solution of `x^p + y^p + z^p = 0` has `p` dividing
-`x y z`. -/
+**Germain's general theorem.** For a prime `p` with an auxiliary prime `q`,
+any integer solution of `x^p + y^p + z^p = 0` has `p` dividing `x y z`. -/
 def auxiliary_prime_theorem : Prop :=
-  ∀ p q : Nat, p ≠ 2 → auxiliary_prime p q → ∀ x y z : Int,
+  ∀ p q : Nat, auxiliary_prime p q → ∀ x y z : Int,
     x ^ p + y ^ p + z ^ p = 0 → (p : Int) ∣ x * y * z
 
-/-- In plain words: For an odd Sophie Germain prime p, the wheel of size 2p + 1 is an auxiliary
-prime for p.
+/-- In plain words: For an odd prime p that has an auxiliary prime, any integer solution of
+x^p + y^p = z^p has p dividing one of x, y, z: the first case of Fermat's Last Theorem for p.
 
-**Sophie Germain primes give auxiliary primes.** For an odd prime `p` with
+**Fermat's first case from an auxiliary prime.** For an odd prime `p` with an
+auxiliary prime `q`, any integer solution of `x^p + y^p = z^p` has `p`
+dividing `x y z`. (It holds for `p = 2` as well, since a leg of a
+Pythagorean triple is even, but not by Germain's argument.) -/
+def fermat_first_case_of_auxiliary : Prop :=
+  ∀ p q : Nat, p ≠ 2 → auxiliary_prime p q → ∀ x y z : Int,
+    x ^ p + y ^ p = z ^ p → (p : Int) ∣ x * y * z
+
+/-- In plain words: For a Sophie Germain prime p, the wheel of size 2p + 1 is an auxiliary prime for
+p.
+
+**Sophie Germain primes give auxiliary primes.** For a prime `p` with
 `2p + 1` prime, the wheel of size `2p + 1` is auxiliary for `p`. -/
 def sophie_germain_wheel_auxiliary : Prop :=
-  ∀ p : Nat, p.Prime → p ≠ 2 → (2 * p + 1).Prime → auxiliary_prime p (2 * p + 1)
+  ∀ p : Nat, p.Prime → (2 * p + 1).Prime → auxiliary_prime p (2 * p + 1)
+
+/-- In plain words: When p and 2p + 1 are both prime and the wheel of size 2p + 1 divides x^p + y^p
++ z^p, it must divide one of x, y or z.
+
+**Three p-th powers: the wheel blocks one.** For a prime `p` with `2p + 1`
+prime, if the wheel of size `2p + 1` divides `x^p + y^p + z^p`, it divides one
+of `x`, `y`, `z`. -/
+def three_powers_blocked : Prop :=
+  ∀ p : Nat, p.Prime → (2 * p + 1).Prime → ∀ x y z : Int,
+    ((2 * p + 1 : Nat) : Int) ∣ x ^ p + y ^ p + z ^ p →
+      ((2 * p + 1 : Nat) : Int) ∣ x ∨ ((2 * p + 1 : Nat) : Int) ∣ y ∨
+        ((2 * p + 1 : Nat) : Int) ∣ z
 
 /-- In plain words: The wheel of size 29 is an auxiliary prime for 7 (checked position by position).
 

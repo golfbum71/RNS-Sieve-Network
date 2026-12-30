@@ -45,45 +45,11 @@ def pth_power_positions : Prop :=
 
 **Proof:** `RNS.SophieGermainPowers.pth_power_positions_holds` in [`RNSSolutions/SophieGermainPowers.lean`](../../RNSSolutions/SophieGermainPowers.lean)
 
-<a id="three_powers_blocked"></a>
-### `three_powers_blocked`
-
-When p and 2p + 1 are both prime and the wheel of size 2p + 1 divides x^p + y^p + z^p, it must divide one of x, y or z.
-
-If the wheel of size 2p+1 divides x^p + y^p + z^p, it divides one of x, y, z.
-
-**In mathematical notation:**
-
-For all integers $`x, y, z`$:
-
-
-```math
-q \mid x^p + y^p + z^p \ \Longrightarrow \ q \mid x \ \text{ or } \ q \mid y \ \text{ or } \ q \mid z
-```
-
-```lean
-/-- In plain words: When p and 2p + 1 are both prime and the wheel of size 2p + 1 divides x^p + y^p
-+ z^p, it must divide one of x, y or z.
-
-**Three p-th powers: the wheel blocks one.** For a prime `p` with `2p + 1`
-prime, if the wheel of size `2p + 1` divides `x^p + y^p + z^p`, it divides one
-of `x`, `y`, `z`. -/
-def three_powers_blocked : Prop :=
-  ∀ p : Nat, p.Prime → (2 * p + 1).Prime → ∀ x y z : Int,
-    ((2 * p + 1 : Nat) : Int) ∣ x ^ p + y ^ p + z ^ p →
-      ((2 * p + 1 : Nat) : Int) ∣ x ∨ ((2 * p + 1 : Nat) : Int) ∣ y ∨
-        ((2 * p + 1 : Nat) : Int) ∣ z
-```
-
-**Rests on:** no other node (Mathlib and the Vocabulary only)
-
-**Proof:** `RNS.SophieGermainPowers.three_powers_blocked_holds` in [`RNSSolutions/SophieGermainPowers.lean`](../../RNSSolutions/SophieGermainPowers.lean)
-
 ## Explanation
 
-For a Sophie Germain prime p, every p-th power sits at position 0, 1 or -1 on the wheel of size 2p+1 (Fermat's little theorem). So if the wheel blocks a sum of three p-th powers, it blocks one of the three numbers. The two wheel facts behind Sophie Germain's theorem.
+For a Sophie Germain prime p, every p-th power sits at position 0, 1 or -1 on the wheel of size 2p+1 (Euler's criterion, from Fermat's little theorem). This makes the wheel of size 2p+1 an auxiliary prime for p (GermainAuxiliary), the wheel fact behind Sophie Germain's theorem.
 
-**Key step:** pow_cases: by Fermat's little theorem a nonzero position raised to the 2p-th power is 1, so its p-th power squares to 1 and is 1 or −1. Three numbers each 1 or −1 never add to 0 on a wheel bigger than 3.
+**Key step:** Euler's criterion (Mathlib ZMod.pow_div_two_eq_neg_one_or_one): a nonzero position raised to half of (the wheel minus one), which is p, is 1 or −1.
 
 ## Published sources
 
@@ -99,6 +65,7 @@ How this node was found and built, including changes of approach that the final 
 - 2026-11-05: Draft Sophie Germain's theorem on the wheel of size 2p+1
 - 2026-11-05: SophieGermainTheorem: fix sign, namespace and deprecations
 - 2026-11-05: Record Sophie Germain's theorem as built clean (2026-11-05)
+- 2026-12-30: Tau Ceti tool review: three_powers_blocked moved to GermainAuxiliary, where it now comes from Germain's general blocking step and the wheel of size 2p + 1 being auxiliary (Geoffrey Fischer's choice: derive it, keep the claim). pth_power_positions uses Mathlib's Euler criterion instead of a re-derivation.
 
 ## Used by
 

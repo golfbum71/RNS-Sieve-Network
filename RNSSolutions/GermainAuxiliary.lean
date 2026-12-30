@@ -11,18 +11,20 @@ import Mathlib.RingTheory.PrincipalIdealDomain                    -- `isCoprime_
 import Mathlib.Algebra.Ring.GeomSum                               -- `Commute.geom_sum₂_mul`
 import Mathlib.Data.Nat.Prime.Int                                 -- `Nat.prime_iff_prime_int`
 import Mathlib.FieldTheory.Finite.Basic                           -- remainders mod a prime form a field
+import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum.Prime                               -- `norm_num` proving small numbers prime
 
 /-!
 # Proofs for GermainAuxiliary
 
-Imports claims only, never other nodes' proofs. `auxiliary_prime_theorem`
-and the two wheel certificates rest on no other node;
-`sophie_germain_wheel_auxiliary` rests on `SophieGermainPowers`; the two
-Fermat cases rest on the general theorem and a certificate. The steps are
-joined in `RNSSolutions/Assemble.lean`. The first helpers repeat those in
-`RNSSolutions/SophieGermainTheorem.lean`.
+Imports claims only, never other nodes' proofs. `auxiliary_blocks`,
+`auxiliary_prime_theorem`, `fermat_first_case_of_auxiliary` and the two wheel
+certificates rest on no other node; `sophie_germain_wheel_auxiliary` rests on
+`SophieGermainPowers`; `three_powers_blocked` rests on the blocking step and
+the Sophie Germain wheel; the two Fermat cases rest on
+`fermat_first_case_of_auxiliary` and a certificate. The steps are joined in
+`RNSSolutions/Assemble.lean`.
 
 The proof of the general theorem is Sophie Germain's, with its two uses of
 the wheel of size `2p + 1` replaced by the two auxiliary conditions:
@@ -49,19 +51,10 @@ private theorem factor {p : Nat} (hodd : Odd p) (y z : Int) :
 /-- Modulo `y + z`, the cofactor is `p · y^(p-1)`. -/
 private theorem sum_cofactor_cong (y z : Int) (p : Nat) :
     y + z ∣ sum_cofactor y z p - (p : Int) * y ^ (p - 1) := by
-  -- Each term y^i × y^(p − 1 − i) is y^(p − 1), and there are p of them.
-  have hsplit : ∑ i ∈ Finset.range p, y ^ i * y ^ (p - 1 - i) = (p : Int) * y ^ (p - 1) := by
-    calc ∑ i ∈ Finset.range p, y ^ i * y ^ (p - 1 - i)
-        = ∑ _i ∈ Finset.range p, y ^ (p - 1) := by
-          refine Finset.sum_congr rfl fun i hi => ?_
-          rw [← pow_add]
-          congr 1
-          have := Finset.mem_range.mp hi
-          omega
-      _ = (p : Int) * y ^ (p - 1) := by simp
+  -- p · y^(p − 1) is the sum of the p terms y^i × y^(p − 1 − i) (Mathlib `geom_sum₂_self`);
+  -- subtract term by term: y + z divides (−z)^k − y^k for every k.
   unfold sum_cofactor
-  -- Subtract term by term: y + z divides (−z)^k − y^k for every k.
-  rw [← hsplit, ← Finset.sum_sub_distrib]
+  rw [← geom_sum₂_self y p, ← Finset.sum_sub_distrib]
   apply Finset.dvd_sum
   intro i _
   have hd : y + z ∣ (-z) ^ (p - 1 - i) - y ^ (p - 1 - i) := by
@@ -160,6 +153,32 @@ private theorem blocked {p q : Nat} (hodd : Odd p) (hq : q.Prime)
   rw [mul_pow, mul_pow, hodd.neg_pow, inv_pow, hX, neg_neg, add_mul, mul_inv_cancel₀ hZ,
     add_comm]
 
+/-- A wheel that blocks `x` but neither `x` nor `w` together does not block a `p`-th root of
+`x + w`. -/
+private theorem not_dvd_root {p q : Nat} (hp : p.Prime) (hQ : ¬ IsUnit (q : Int)) {x w t : Int}
+    (hqx : (q : Int) ∣ x) (hxw : IsCoprime x w) (ht : x + w = t ^ p) : ¬ (q : Int) ∣ t := by
+  intro hd
+  -- Otherwise q divides x + w, and so w, which x, w coprime forbids.
+  have h1 : (q : Int) ∣ x + w := by
+    rw [ht]
+    exact dvd_pow hd hp.ne_zero
+  have hw : (q : Int) ∣ w := by
+    have := dvd_sub h1 hqx
+    simpa using this
+  exact hQ (hxw.isUnit_of_dvd' hqx hw)
+
+/-- In a solution of `x^p + y^p + z^p = 0` with `x, y` coprime and `y` not 0, `y, z` are coprime:
+a common prime would divide `x^p`, hence `x`. -/
+private theorem coprime_next {p : Nat} (hp : p.Prime) {x y z : Int}
+    (h : x ^ p + y ^ p + z ^ p = 0) (hxy : IsCoprime x y) (hy0 : y ≠ 0) : IsCoprime y z := by
+  apply isCoprime_of_prime_dvd (fun hh => hy0 hh.1)
+  intro r hr h1 h2
+  have hrx : r ∣ x ^ p := by
+    have : x ^ p = -(y ^ p + z ^ p) := by linear_combination h
+    rw [this]
+    exact dvd_neg.mpr (dvd_add (dvd_pow h1 hp.ne_zero) (dvd_pow h2 hp.ne_zero))
+  exact hr.not_isUnit (hxy.isUnit_of_dvd' (hr.dvd_of_dvd_pow hrx) h1)
+
 /-- The heart of the general proof, for pairwise coprime `x, y, z`, none
 divisible by `p`, with the wheel of size `q` blocking `x`. -/
 private theorem core {p q : Nat} (hp : p.Prime) (hodd : Odd p) (hq : q.Prime)
@@ -191,26 +210,9 @@ private theorem core {p q : Nat} (hp : p.Prime) (hodd : Odd p) (hq : q.Prime)
   have hQsum : (q : Int) ∣ c ^ p + b ^ p + (-a) ^ p := by
     rw [hsum2]
     exact dvd_mul_of_dvd_right hqx 2
-  -- q does not divide c (else it would divide y, but x, y are coprime);
-  have hQc : ¬ (q : Int) ∣ c := by
-    intro hd
-    have h1 : (q : Int) ∣ x + y := by
-      rw [hc]
-      exact dvd_pow hd hp.ne_zero
-    have hQy : (q : Int) ∣ y := by
-      have := dvd_sub h1 hqx
-      simpa using this
-    exact hQ (hxy.isUnit_of_dvd' hqx hQy)
-  -- nor b (else it would divide z).
-  have hQb : ¬ (q : Int) ∣ b := by
-    intro hd
-    have h1 : (q : Int) ∣ z + x := by
-      rw [hb]
-      exact dvd_pow hd hp.ne_zero
-    have hQz : (q : Int) ∣ z := by
-      have := dvd_sub h1 hqx
-      simpa using this
-    exact hQ (hzx.isUnit_of_dvd' hQz hqx)
+  -- q does not divide c (else it would divide y, but x, y are coprime), nor b (else z).
+  have hQc : ¬ (q : Int) ∣ c := not_dvd_root hp hQ hqx hxy hc
+  have hQb : ¬ (q : Int) ∣ b := not_dvd_root hp hQ hqx hzx.symm (by rw [add_comm]; exact hb)
   -- So q divides a (blocking rule above),
   have hQa : (q : Int) ∣ a := by
     rcases blocked hodd hq hnn hQsum with h1 | h1 | h1
@@ -245,16 +247,12 @@ private theorem core {p q : Nat} (hp : p.Prime) (hodd : Odd p) (hq : q.Prime)
   rw [mul_pow, inv_pow, ← pow_mul, mul_comm (p - 1) p, pow_mul, e2, e1, mul_assoc,
     mul_inv_cancel₀ (pow_ne_zero _ hy0), mul_one]
 
-/-- **Key.**
-
-**Germain's general theorem**, proved. -/
-theorem auxiliary_prime_theorem_holds : auxiliary_prime_theorem := by
-  -- Take an odd prime p with auxiliary prime q, and a solution.
-  intro p q hp2 ⟨hp, hq, hnn, hnpos⟩ x y z h
-  -- p is odd.
-  have hodd : Odd p := hp.eq_two_or_odd'.resolve_left hp2
-  -- Suppose p divides none of x, y, z.
-  by_contra hnp
+/-- **Step.** A solution of `x^p + y^p + z^p = 0` with `p` dividing none of `x, y, z` gives a
+pairwise coprime one with the same property: divide out the common factor. -/
+private theorem primitive_solution {p : Nat} (hp : p.Prime) {x y z : Int}
+    (h : x ^ p + y ^ p + z ^ p = 0) (hnp : ¬ (p : Int) ∣ x * y * z) :
+    ∃ x' y' z' : Int, x' ^ p + y' ^ p + z' ^ p = 0 ∧ IsCoprime x' y' ∧ IsCoprime y' z' ∧
+      IsCoprime z' x' ∧ ¬ (p : Int) ∣ x' * y' * z' := by
   -- x is not 0,
   have hx0 : x ≠ 0 := by
     rintro rfl
@@ -287,41 +285,54 @@ theorem auxiliary_prime_theorem_holds : auxiliary_prime_theorem := by
   have hy0' : y' ≠ 0 := by
     rintro rfl
     exact hy0 (by simp)
-  -- y′ and z′ are coprime: a common prime would divide x′^p.
-  have hyz : IsCoprime y' z' := by
-    apply isCoprime_of_prime_dvd (fun hh => hy0' hh.1)
-    intro r hr h1 h2
-    have hrx : r ∣ x' ^ p := by
-      have : x' ^ p = -(y' ^ p + z' ^ p) := by linear_combination h'
-      rw [this]
-      exact dvd_neg.mpr (dvd_add (dvd_pow h1 hp.ne_zero) (dvd_pow h2 hp.ne_zero))
-    exact hr.not_isUnit (hxy.isUnit_of_dvd' (hr.dvd_of_dvd_pow hrx) h1)
-  -- z′ and x′ are coprime, the same way.
-  have hzx : IsCoprime z' x' := by
-    apply isCoprime_of_prime_dvd (fun hh => hx0' hh.2)
-    intro r hr h1 h2
-    have hry : r ∣ y' ^ p := by
-      have : y' ^ p = -(x' ^ p + z' ^ p) := by linear_combination h'
-      rw [this]
-      exact dvd_neg.mpr (dvd_add (dvd_pow h2 hp.ne_zero) (dvd_pow h1 hp.ne_zero))
-    exact hr.not_isUnit (hxy.isUnit_of_dvd' h2 (hr.dvd_of_dvd_pow hry))
+  -- so y′, z′ are coprime, and z′, x′ the same way.
+  have hyz : IsCoprime y' z' := coprime_next hp h' hxy hy0'
+  have hzx : IsCoprime z' x' :=
+    (coprime_next hp (by linear_combination h') hxy.symm hx0').symm
   -- p divides none of x′, y′, z′.
-  have hnp' : ¬ (p : Int) ∣ x' * y' * z' := by
-    intro hd
-    apply hnp
-    have := Dvd.dvd.mul_right hd ((g : Int) ^ 3)
-    rwa [show x' * y' * z' * (g : Int) ^ 3 = x' * g * (y' * g) * (g * z') by ring] at this
-  -- q divides the sum (it is 0),
+  refine ⟨x', y', z', h', hxy, hyz, hzx, fun hd => hnp ?_⟩
+  have := Dvd.dvd.mul_right hd ((g : Int) ^ 3)
+  rwa [show x' * y' * z' * (g : Int) ^ 3 = x' * g * (y' * g) * (g * z') by ring] at this
+
+/-- The claim `auxiliary_blocks`. -/
+theorem auxiliary_blocks_holds : auxiliary_blocks := by
+  intro p q hp2 ⟨hp, hq, hnn, -⟩ x y z hs
+  exact blocked (hp.eq_two_or_odd'.resolve_left hp2) hq hnn hs
+
+/-- **Key.**
+
+**Germain's general theorem**, proved. -/
+theorem auxiliary_prime_theorem_holds : auxiliary_prime_theorem := by
+  -- Take a prime p with auxiliary prime q, and a solution.
+  intro p q ⟨hp, hq, hnn, hnpos⟩ x y z h
+  rcases hp.eq_two_or_odd' with rfl | hodd
+  -- p = 2: a sum of three squares is 0 only when all three are 0.
+  · have hx : x ^ 2 = 0 := by nlinarith [sq_nonneg x, sq_nonneg y, sq_nonneg z]
+    rw [(pow_eq_zero_iff two_ne_zero).mp hx]
+    simp
+  -- p odd: suppose p divides none of x, y, z, and pass to a pairwise coprime solution.
+  by_contra hnp
+  obtain ⟨x', y', z', h', hxy, hyz, hzx, hnp'⟩ := primitive_solution hp h hnp
+  -- q divides the sum (it is 0), so it divides one of them; apply the core with that one in front.
   have hQsum : (q : Int) ∣ x' ^ p + y' ^ p + z' ^ p := by
     rw [h']
     exact dvd_zero _
-  -- so it divides one of them; apply the core with that one in front.
   rcases blocked hodd hq hnn hQsum with hq1 | hq1 | hq1
   · exact core hp hodd hq hnn hnpos h' hxy hyz hzx hnp' hq1
   · exact core hp hodd hq hnn hnpos (by linear_combination h') hyz hzx hxy
       (by rwa [show y' * z' * x' = x' * y' * z' by ring]) hq1
   · exact core hp hodd hq hnn hnpos (by linear_combination h') hzx hxy hyz
       (by rwa [show z' * x' * y' = x' * y' * z' by ring]) hq1
+
+/-- The claim `fermat_first_case_of_auxiliary`: Germain's theorem applied to `x, y, -z`. -/
+theorem fermat_first_case_of_auxiliary_holds : fermat_first_case_of_auxiliary := by
+  intro p q hp2 haux x y z h
+  -- p is odd, so (−z)^p = −z^p and x^p + y^p + (−z)^p = 0.
+  have hodd : Odd p := haux.1.eq_two_or_odd'.resolve_left hp2
+  have hp := auxiliary_prime_theorem_holds p q haux x y (-z)
+    (by rw [hodd.neg_pow]; linear_combination h)
+  -- p divides x × y × (−z), hence x × y × z.
+  rwa [show x * y * -z = -(x * y * z) by ring, dvd_neg] at hp
 
 /-- **Routine.**
 
@@ -354,8 +365,8 @@ private theorem p_position {p : Nat} (hp : p.Prime) [Fact (2 * p + 1).Prime] :
 of `p`-th powers on the wheel of size `2p + 1`. -/
 theorem sophie_germain_wheel_auxiliary_step
     (hpos : RNS.SophieGermainPowers.pth_power_positions) : sophie_germain_wheel_auxiliary := by
-  -- Take an odd Sophie Germain prime p.
-  intro p hp hp2 hq
+  -- Take a Sophie Germain prime p.
+  intro p hp hq
   have : Fact (2 * p + 1).Prime := ⟨hq⟩
   -- Every p-th power on the wheel is 0, 1 or −1 (SophieGermainPowers).
   have hpos' : ∀ a : ZMod (2 * p + 1), a ^ p = 0 ∨ a ^ p = 1 ∨ a ^ p = -1 := by
@@ -411,29 +422,41 @@ theorem auxiliary_thirteen_holds : auxiliary_thirteen :=
   ⟨by norm_num, by norm_num, by unfold no_neighbouring_powers; decide +kernel,
     by unfold p_not_power_position; decide +kernel⟩
 
-/-- **Fermat's first case for 7**, from the general theorem and the wheel of
-size 29. -/
-theorem fermat_first_case_seven_step (hthm : auxiliary_prime_theorem)
+/-- **Fermat's first case for 7**, from Fermat's first case for an auxiliary prime and the wheel
+of size 29. -/
+theorem fermat_first_case_seven_step (hferm : fermat_first_case_of_auxiliary)
     (hcert : auxiliary_seven) : fermat_first_case_seven := by
   intro x y z h
-  -- Apply the general theorem to x, y, −z (7 is odd, so (−z)^7 = −z^7).
-  have h7 := hthm 7 29 (by norm_num) hcert x y (-z)
-    (by rw [Odd.neg_pow ⟨3, by norm_num⟩]; linear_combination h)
-  -- 7 divides x × y × (−z), hence x × y × z.
-  rw [show x * y * -z = -(x * y * z) by ring, dvd_neg] at h7
-  exact_mod_cast h7
+  exact_mod_cast hferm 7 29 (by norm_num) hcert x y z h
 
-/-- **Fermat's first case for 13**, from the general theorem and the wheel of
-size 53. -/
-theorem fermat_first_case_thirteen_step (hthm : auxiliary_prime_theorem)
+/-- **Fermat's first case for 13**, from Fermat's first case for an auxiliary prime and the wheel
+of size 53. -/
+theorem fermat_first_case_thirteen_step (hferm : fermat_first_case_of_auxiliary)
     (hcert : auxiliary_thirteen) : fermat_first_case_thirteen := by
   intro x y z h
-  -- Apply the general theorem to x, y, −z (13 is odd).
-  have h13 := hthm 13 53 (by norm_num) hcert x y (-z)
-    (by rw [Odd.neg_pow ⟨6, by norm_num⟩]; linear_combination h)
-  -- 13 divides x × y × (−z), hence x × y × z.
-  rw [show x * y * -z = -(x * y * z) by ring, dvd_neg] at h13
-  exact_mod_cast h13
+  exact_mod_cast hferm 13 53 (by norm_num) hcert x y z h
+
+/-- **Three p-th powers: the wheel blocks one**, from the blocking step and the wheel of size
+`2p + 1` being auxiliary; for `p = 2` the wheel of size 5 is checked directly. -/
+theorem three_powers_blocked_step (hblk : auxiliary_blocks)
+    (haux : sophie_germain_wheel_auxiliary) : three_powers_blocked := by
+  intro p hp hq x y z hs
+  rcases hp.eq_two_or_odd' with rfl | hodd
+  -- p = 2: on the wheel of size 5 the nonzero squares sit at 1 and 4; no three of them add to 0.
+  · norm_num at hs ⊢
+    have key : ∀ a b c : ZMod 5, a ^ 2 + b ^ 2 + c ^ 2 = 0 → a = 0 ∨ b = 0 ∨ c = 0 := by decide
+    have hs' := (ZMod.intCast_zmod_eq_zero_iff_dvd (x ^ 2 + y ^ 2 + z ^ 2) 5).mpr
+      (by exact_mod_cast hs)
+    push_cast at hs'
+    rcases key _ _ _ hs' with h | h | h
+    · exact Or.inl (by exact_mod_cast (ZMod.intCast_zmod_eq_zero_iff_dvd x 5).mp h)
+    · exact Or.inr (Or.inl (by exact_mod_cast (ZMod.intCast_zmod_eq_zero_iff_dvd y 5).mp h))
+    · exact Or.inr (Or.inr (by exact_mod_cast (ZMod.intCast_zmod_eq_zero_iff_dvd z 5).mp h))
+  -- p odd: the wheel is auxiliary, and an auxiliary wheel blocks one of the three.
+  · have hp2 : p ≠ 2 := by
+      rintro rfl
+      exact Nat.not_odd_iff_even.mpr even_two hodd
+    exact hblk p (2 * p + 1) hp2 (haux p hp hq) x y z hs
 
 end RNS.GermainAuxiliary
 
@@ -443,3 +466,6 @@ end RNS.GermainAuxiliary
 #print axioms RNS.GermainAuxiliary.auxiliary_thirteen_holds
 #print axioms RNS.GermainAuxiliary.fermat_first_case_seven_step
 #print axioms RNS.GermainAuxiliary.fermat_first_case_thirteen_step
+#print axioms RNS.GermainAuxiliary.auxiliary_blocks_holds
+#print axioms RNS.GermainAuxiliary.fermat_first_case_of_auxiliary_holds
+#print axioms RNS.GermainAuxiliary.three_powers_blocked_step

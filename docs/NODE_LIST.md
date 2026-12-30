@@ -557,9 +557,10 @@ from a primary source, so it is left out rather than stated wrongly.
 
 ### 54. `SophieGermainPowers` — on the wheel of size 2p+1, p-th powers have three positions
 For a Sophie Germain prime p, every p-th power sits at position 0, 1 or -1 on
-the wheel of size 2p+1 (Fermat's little theorem); so if that wheel blocks a
-sum of three p-th powers, it blocks one of the three numbers.
-- Lean: `pth_power_positions`, `three_powers_blocked`
+the wheel of size 2p+1 (Euler's criterion); this makes that wheel an auxiliary
+prime for p (GermainAuxiliary), where the blocking of one of three numbers is
+now `three_powers_blocked`.
+- Lean: `pth_power_positions`
 - Rests on: Vocabulary only
 - Status: Clean. Proved; `#print axioms` shows only the standard three (GitHub
   Actions build, 2026-11-05).
@@ -567,12 +568,12 @@ sum of three p-th powers, it blocks one of the three numbers.
 ### 55. `SophieGermainTheorem` — Fermat's first case for Sophie Germain primes
 For a prime p with 2p+1 prime, x^p + y^p + z^p = 0 forces p to divide x y z;
 for odd p, x^p + y^p = z^p has no solution with p dividing none of x, y, z.
-The proof uses the wheel of size 2p+1 twice: on x, y, z, and on the p-th roots
-of the pairwise sums y+z, z+x, x+y.
+Both come from Germain's general theorem (GermainAuxiliary) on the wheel of
+size 2p+1, which is auxiliary for p.
 - Prior work: Sophie Germain (about 1823); formalized in Isabelle by
   Ballenghien (2025). No Lean formalization found.
 - Lean: `sophie_germain_theorem`, `fermat_first_case`
-- Rests on: `SophieGermainPowers` (both claims)
+- Rests on: `GermainAuxiliary` (the general theorem, its Fermat form, and the Sophie Germain wheel)
 - Status: Clean. Proved; `#print axioms` shows only the standard three (GitHub
   Actions build, 2026-11-05).
 
@@ -585,10 +586,11 @@ position by Lean's kernel, are auxiliary for 7 and 13, which are not Sophie
 Germain primes, giving the first case of Fermat's Last Theorem for 7 and 13.
 - Prior work: Sophie Germain (Legendre, 1823); formalized in Isabelle by
   Ballenghien (2025).
-- Lean: `auxiliary_prime_theorem`, `sophie_germain_wheel_auxiliary`,
-  `auxiliary_seven`, `auxiliary_thirteen`, `fermat_first_case_seven`,
-  `fermat_first_case_thirteen`
-- Rests on: `SophieGermainPowers` (for the Sophie Germain link)
+- Lean: `auxiliary_blocks`, `auxiliary_prime_theorem`,
+  `fermat_first_case_of_auxiliary`, `sophie_germain_wheel_auxiliary`,
+  `three_powers_blocked`, `auxiliary_seven`, `auxiliary_thirteen`,
+  `fermat_first_case_seven`, `fermat_first_case_thirteen`
+- Rests on: `SophieGermainPowers` (for the Sophie Germain wheel)
 - Status: Clean. Proved; `#print axioms` shows only the standard three (GitHub
   Actions build, 2026-11-05).
 

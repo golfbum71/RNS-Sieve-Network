@@ -36,13 +36,13 @@ times N divided by the square of log N.
 Germain primes up to `N` number at most a constant times N / log² N. -/
 def germain_count_le : Prop :=
   ∃ C N₀ : ℝ, ∀ N : ℕ, N₀ ≤ (N : ℝ) →
-    (RNS.PatternReciprocals.position_count germain N : ℝ) ≤ C * N / Real.log N ^ 2
+    (RNS.PatternReciprocals.position_count RNS.sophie_germain N : ℝ) ≤ C * N / Real.log N ^ 2
 ```
 
 **Terms used:**
 
 - `position_count` ([`PatternReciprocals`](PatternReciprocals.md)) — The positions from 1 to `N` with the property `P`.
-- `germain` (this node) — The Sophie Germain condition at a position: the position and twice it plus one are both prime.
+- `sophie_germain` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — A Sophie Germain prime: a prime whose double plus one is also prime.
 
 **Rests on:** [`PatternUpperBound.pattern_count_le`](PatternUpperBound.md#pattern_count_le), [`BadWheels.blocked_le_card`](BadWheels.md#blocked_le_card), [`BadWheels.blocked_eq_card_iff`](BadWheels.md#blocked_eq_card_iff)
 
@@ -66,13 +66,13 @@ The reciprocals of the Sophie Germain primes add up to a finite total.
 
 **The reciprocals add up to a finite total.** -/
 def germain_reciprocal_summable : Prop :=
-  Summable (RNS.PatternReciprocals.reciprocal_of germain)
+  Summable (RNS.PatternReciprocals.reciprocal_of RNS.sophie_germain)
 ```
 
 **Terms used:**
 
 - `reciprocal_of` ([`PatternReciprocals`](PatternReciprocals.md)) — One over the position when it has the property `P`, and zero otherwise (also zero at position 0).
-- `germain` (this node) — The Sophie Germain condition at a position: the position and twice it plus one are both prime.
+- `sophie_germain` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — A Sophie Germain prime: a prime whose double plus one is also prime.
 
 **Rests on:** [`PatternReciprocals.summable_of_count_bound_rpow`](PatternReciprocals.md#summable_of_count_bound_rpow), [`GermainReciprocals.germain_count_le`](GermainReciprocals.md#germain_count_le)
 
@@ -80,7 +80,7 @@ def germain_reciprocal_summable : Prop :=
 
 ## Explanation
 
-Primes p with 2p + 1 also prime number at most a constant times N over log N squared from some start on, so the sum of their reciprocals is finite. The Sophie Germain pair is the pattern of the two linear forms n and 2n + 1; on every wheel from 3 up they block two different positions (0, and half of the wheel minus one), so no odd wheel is bad and the bad factor of PatternUpperBound is 1. The reciprocal sum then follows from the general fact of PatternReciprocals. As proved, differs from the plan: no arrow from LinearForms is drawn (the pattern is written directly in the encoding of BadWheels, which LinearForms shares).
+Primes p with 2p + 1 also prime number at most a constant times N over log N squared from some start on, so the sum of their reciprocals is finite. The Sophie Germain pair is the pattern of the two linear forms n and 2n + 1; on every wheel from 3 up they block two different positions (0, and half of (the wheel minus one), that is (q - 1)/2), so no odd wheel is bad and the bad factor of PatternUpperBound is 1. The reciprocal sum then follows from the general fact of PatternReciprocals. As proved, differs from the plan: no arrow from LinearForms is drawn; the pattern is LinearForms' definition sophieGermainSystem, in the encoding of BadWheels, and no LinearForms claim is used.
 
 **What it adds:** SophieGermainWheel says where Sophie Germain primes can sit on the wheel; this node bounds how many there are and shows their reciprocals add up to a finite total.
 
@@ -97,7 +97,7 @@ Published work this node rests on or relates to; each entry says how.
 Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
 
 - [`SophieGermainWheel`](SophieGermainWheel.md) — where Sophie Germain primes can sit on the wheel
-- [`SophieGermainTheorem`](SophieGermainTheorem.md) — Sophie Germain primes in the conditional Hardy-Littlewood setting
+- [`SophieGermainTheorem`](SophieGermainTheorem.md) — Sophie Germain primes give the first case of Fermat's Last Theorem
 - [`LinearForms`](LinearForms.md) — the same encoding of a form as a pair of numbers
 
 ## History
@@ -108,6 +108,7 @@ How this node was found and built, including changes of approach that the final 
 - 2026-11-15: GermainReciprocals: Sophie Germain count and reciprocal sum (draft); GapPairs: Ford's first-power form (draft), Assemble lines
 - 2026-11-15: GermainReciprocals: compare the counts member by member, fix from the first build
 - 2026-11-15: PatternUpperBound, GermainReciprocals, GapPairs (Ford's first-power form): built clean (standard axioms); node list and graph
+- 2026-12-30: Tau Ceti tool review: the claims use the network's sophie_germain (Vocabulary) and LinearForms' sophieGermainSystem instead of copies; two blocked-position lemmas are now private or replaced by Mathlib's Finset.one_lt_card.
 
 ## Used by
 

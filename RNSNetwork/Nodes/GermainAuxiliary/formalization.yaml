@@ -14,7 +14,7 @@ node:
     x y z. The wheel 2p+1 is auxiliary for Sophie Germain primes; the wheels 29 and 53, checked
     position by position, are auxiliary for 7 and 13, giving the first case of Fermat's Last Theorem
     for those exponents, which are not Sophie Germain primes.
-  key_step: "blocked: on an auxiliary wheel, three nonzero p-th powers cannot add to 0 (dividing by one of them would make two p-th powers neighbours), so the wheel divides one of x, y, z; then, as in SophieGermainTheorem, p would sit at a p-th power on that wheel, which the second condition forbids."
+  key_step: "blocked (auxiliary_blocks): on an auxiliary wheel, three nonzero p-th powers cannot add to 0 (dividing by one of them would make two p-th powers neighbours), so the wheel divides one of x, y, z; then, by Sophie Germain's argument on the p-th roots of the pairwise sums, p would sit at a p-th power on that wheel, which the second condition forbids."
   notation: |
     $q$ is an **auxiliary prime** for $p$ when both are prime and
 
@@ -24,12 +24,31 @@ node:
 
     $x, y, z$ are integers.
 conclusions:
-- id: auxiliary_prime_theorem
-  declaration: RNS.GermainAuxiliary.auxiliary_prime_theorem
-  summary: For an odd prime p with an auxiliary prime, any integer solution of x^p + y^p + z^p = 0 has p dividing x y z.
-  plain: "For an odd prime p that has an auxiliary prime (a wheel on which no two nonzero p-th powers are neighbours and p itself is not a p-th power), any integer solution (positive, negative or zero) of x^p + y^p + z^p = 0 has p dividing one of x, y, z."
+- id: auxiliary_blocks
+  declaration: RNS.GermainAuxiliary.auxiliary_blocks
+  summary: For an odd prime p, an auxiliary wheel that divides x^p + y^p + z^p divides one of x, y, z.
+  plain: "For an odd prime p, if the sum of the p-th powers of three integers sits where an auxiliary wheel blocks, the wheel blocks one of the three numbers themselves."
   math: |
     If $p \ne 2$ has an auxiliary prime $q$:
+
+    $$q \mid x^p + y^p + z^p \ \Longrightarrow \ q \mid x \ \text{ or } \ q \mid y \ \text{ or } \ q \mid z$$
+
+    (For $p = 2$ it fails: $1 + 1 + 1$ on the wheel of size 3, which is auxiliary for 2.)
+  imports: []
+  imports_status: none
+  justifications:
+  - id: lean-proof
+    kind: lean-noncompliant
+    solution: RNSSolutions/GermainAuxiliary.lean
+    declaration: RNS.GermainAuxiliary.auxiliary_blocks_holds
+    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet."
+  designated: lean-proof
+- id: auxiliary_prime_theorem
+  declaration: RNS.GermainAuxiliary.auxiliary_prime_theorem
+  summary: For a prime p with an auxiliary prime, any integer solution of x^p + y^p + z^p = 0 has p dividing x y z.
+  plain: "For a prime p that has an auxiliary prime (a wheel on which no two nonzero p-th powers are neighbours and p itself is not a p-th power), any integer solution (positive, negative or zero) of x^p + y^p + z^p = 0 has p dividing one of x, y, z."
+  math: |
+    If $p$ has an auxiliary prime $q$:
 
     $$x^p + y^p + z^p = 0 \ \Longrightarrow \ p \mid xyz$$
   imports: []
@@ -43,12 +62,30 @@ conclusions:
       axioms only, run 42046642073). Recorded as noncompliant only because no Comparator
       receipt exists yet.
   designated: lean-proof
+- id: fermat_first_case_of_auxiliary
+  declaration: RNS.GermainAuxiliary.fermat_first_case_of_auxiliary
+  summary: For an odd prime p with an auxiliary prime, any integer solution of x^p + y^p = z^p has p dividing x y z.
+  plain: "For an odd prime p that has an auxiliary prime, any integer solution of x^p + y^p = z^p has p dividing one of x, y, z: the first case of Fermat's Last Theorem for p."
+  math: |
+    If $p \ne 2$ has an auxiliary prime $q$:
+
+    $$x^p + y^p = z^p \ \Longrightarrow \ p \mid xyz$$
+  imports:
+  - GermainAuxiliary.v1.auxiliary_prime_theorem
+  imports_status: identified
+  justifications:
+  - id: lean-proof
+    kind: lean-noncompliant
+    solution: RNSSolutions/GermainAuxiliary.lean
+    declaration: RNS.GermainAuxiliary.fermat_first_case_of_auxiliary_holds
+    note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet."
+  designated: lean-proof
 - id: sophie_germain_wheel_auxiliary
   declaration: RNS.GermainAuxiliary.sophie_germain_wheel_auxiliary
-  summary: For an odd Sophie Germain prime p, the wheel of size 2p+1 is auxiliary for p.
-  plain: "For an odd Sophie Germain prime p, the wheel of size 2p + 1 is an auxiliary prime for p."
+  summary: For a Sophie Germain prime p, the wheel of size 2p+1 is auxiliary for p.
+  plain: "For a Sophie Germain prime p, the wheel of size 2p + 1 is an auxiliary prime for p."
   math: |
-    For a prime $p \ne 2$ with $2p+1$ prime:
+    For a prime $p$ with $2p+1$ prime:
 
     $$2p + 1 \text{ is an auxiliary prime for } p$$
   imports:
@@ -105,7 +142,7 @@ conclusions:
   math: |
     $$x^7 + y^7 = z^7 \ \Longrightarrow \ 7 \mid xyz$$
   imports:
-  - GermainAuxiliary.v1.auxiliary_prime_theorem
+  - GermainAuxiliary.v1.fermat_first_case_of_auxiliary
   - GermainAuxiliary.v1.auxiliary_seven
   imports_status: identified
   justifications:
@@ -125,7 +162,7 @@ conclusions:
   math: |
     $$x^{13} + y^{13} = z^{13} \ \Longrightarrow \ 13 \mid xyz$$
   imports:
-  - GermainAuxiliary.v1.auxiliary_prime_theorem
+  - GermainAuxiliary.v1.fermat_first_case_of_auxiliary
   - GermainAuxiliary.v1.auxiliary_thirteen
   imports_status: identified
   justifications:
@@ -137,6 +174,26 @@ conclusions:
     note: Lean step, from its imports taken as named hypotheses, checked by the GitHub Actions build (lake build RNSSolutions, standard
       axioms only, run 42046642073). Recorded as noncompliant only because no Comparator
       receipt exists yet.
+  designated: lean-proof
+- id: three_powers_blocked
+  declaration: RNS.GermainAuxiliary.three_powers_blocked
+  summary: If the wheel of size 2p+1 divides x^p + y^p + z^p, it divides one of x, y, z.
+  plain: "When p and 2p + 1 are both prime and the wheel of size 2p + 1 divides x^p + y^p + z^p, it must divide one of x, y or z."
+  math: |
+    For a prime $p$ with $q = 2p+1$ prime and all integers $x, y, z$:
+
+    $$q \mid x^p + y^p + z^p \ \Longrightarrow \ q \mid x \ \text{ or } \ q \mid y \ \text{ or } \ q \mid z$$
+  imports:
+  - GermainAuxiliary.v1.auxiliary_blocks
+  - GermainAuxiliary.v1.sophie_germain_wheel_auxiliary
+  imports_status: identified
+  justifications:
+  - id: lean-proof
+    kind: lean-noncompliant
+    solution: RNSSolutions/GermainAuxiliary.lean
+    assembled: RNSSolutions/Assemble.lean (RNS.GermainAuxiliary.three_powers_blocked_holds)
+    declaration: RNS.GermainAuxiliary.three_powers_blocked_step
+    note: "Lean step, from its imports taken as named hypotheses, checked by `lake build RNSSolutions` (standard axioms only); recorded as noncompliant only because no Comparator receipt exists yet. The step takes its imports as named hypotheses, joined in RNSSolutions/Assemble.lean."
   designated: lean-proof
 sources:
 - title: B. Ballenghien, Sophie Germain's Theorem (Isabelle Archive of Formal Proofs, 2025), section 5,
@@ -157,3 +214,5 @@ history:
     note: "GermainAuxiliary: import norm_num's prime extension"
   - date: "2026-11-05"
     note: "Record GermainAuxiliary as built clean (2026-11-05)"
+  - date: "2026-12-30"
+    note: "Tau Ceti tool review: the blocking step is a claim of its own (auxiliary_blocks); Germain's general theorem and the Sophie Germain wheel claim drop an unneeded p != 2 (p = 2 is done directly); Fermat's first case from an auxiliary prime is proved once (fermat_first_case_of_auxiliary) and the 7, 13 and Sophie Germain cases come from it; three_powers_blocked moved here from SophieGermainPowers and now comes from the blocking step and the Sophie Germain wheel (Geoffrey Fischer's choice: derive it, keep the claim)."

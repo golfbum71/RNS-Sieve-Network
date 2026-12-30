@@ -340,17 +340,26 @@ theorem RNS.GermainAuxiliary.sophie_germain_wheel_auxiliary_holds :
 theorem RNS.GermainAuxiliary.fermat_first_case_seven_holds :
     RNS.GermainAuxiliary.fermat_first_case_seven :=
   RNS.GermainAuxiliary.fermat_first_case_seven_step
-    RNS.GermainAuxiliary.auxiliary_prime_theorem_holds RNS.GermainAuxiliary.auxiliary_seven_holds
+    RNS.GermainAuxiliary.fermat_first_case_of_auxiliary_holds RNS.GermainAuxiliary.auxiliary_seven_holds
 
 /-- `GermainAuxiliary`: Fermat's first case for 13, from the wheel of size 53. -/
 theorem RNS.GermainAuxiliary.fermat_first_case_thirteen_holds :
     RNS.GermainAuxiliary.fermat_first_case_thirteen :=
   RNS.GermainAuxiliary.fermat_first_case_thirteen_step
-    RNS.GermainAuxiliary.auxiliary_prime_theorem_holds RNS.GermainAuxiliary.auxiliary_thirteen_holds
+    RNS.GermainAuxiliary.fermat_first_case_of_auxiliary_holds
+    RNS.GermainAuxiliary.auxiliary_thirteen_holds
 
 #print axioms RNS.GermainAuxiliary.sophie_germain_wheel_auxiliary_holds
 #print axioms RNS.GermainAuxiliary.fermat_first_case_seven_holds
+/-- `GermainAuxiliary`: the wheel of size 2p + 1 blocks one of three, from the blocking step and the
+Sophie Germain wheel. -/
+theorem RNS.GermainAuxiliary.three_powers_blocked_holds :
+    RNS.GermainAuxiliary.three_powers_blocked :=
+  RNS.GermainAuxiliary.three_powers_blocked_step RNS.GermainAuxiliary.auxiliary_blocks_holds
+    RNS.GermainAuxiliary.sophie_germain_wheel_auxiliary_holds
+
 #print axioms RNS.GermainAuxiliary.fermat_first_case_thirteen_holds
+#print axioms RNS.GermainAuxiliary.three_powers_blocked_holds
 
 /-- `GermainAuxiliary` → `SophieGermainTheorem`. -/
 theorem RNS.SophieGermainTheorem.sophie_germain_theorem_holds :
@@ -359,11 +368,12 @@ theorem RNS.SophieGermainTheorem.sophie_germain_theorem_holds :
     RNS.GermainAuxiliary.auxiliary_prime_theorem_holds
     RNS.GermainAuxiliary.sophie_germain_wheel_auxiliary_holds
 
-/-- `SophieGermainTheorem`: Fermat's first case, from Sophie Germain's theorem. -/
+/-- `GermainAuxiliary` → `SophieGermainTheorem`: Fermat's first case for Sophie Germain primes. -/
 theorem RNS.SophieGermainTheorem.fermat_first_case_holds :
     RNS.SophieGermainTheorem.fermat_first_case :=
   RNS.SophieGermainTheorem.fermat_first_case_step
-    RNS.SophieGermainTheorem.sophie_germain_theorem_holds
+    RNS.GermainAuxiliary.fermat_first_case_of_auxiliary_holds
+    RNS.GermainAuxiliary.sophie_germain_wheel_auxiliary_holds
 
 #print axioms RNS.SophieGermainTheorem.sophie_germain_theorem_holds
 #print axioms RNS.SophieGermainTheorem.fermat_first_case_holds
