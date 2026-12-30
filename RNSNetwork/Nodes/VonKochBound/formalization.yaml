@@ -9,8 +9,8 @@ node:
   kind: paper
   status: active
   title: "the Riemann hypothesis as an error term, against the Brocard window"
-  description: "Von Koch (1901): if the Riemann hypothesis holds, the number of primes up to x is within a constant times the square root of x times the logarithm of x of the logarithmic integral (cited; the Riemann hypothesis is the hypothesis, proved in Lean by Alpöge in 2026, see AlpogeRH). The proved claim compares sizes: past e⁴, the square root of x times the logarithm of x (von Koch's form with constant 1; with a constant c the crossing moves to e^(4/c)) is larger than four times the square root of x, which is about the guaranteed Brocard window length (BrocardWindowLength). A count of primes in the window is at most its length, so an error larger than the length can say nothing about it. It only compares two sizes. It does not show that the Riemann hypothesis fails to imply Brocard's conjecture; it is the size reason to expect the von Koch error term alone to be too coarse to settle it."
-  key_step: "Past e to the fourth the logarithm is bigger than 4, so multiplying the positive square root by the logarithm beats multiplying it by 4."
+  description: "Von Koch (1901): if the Riemann hypothesis holds, the number of primes up to x is within a constant times the square root of x times the logarithm of x of the offset logarithmic integral (cited; the Riemann hypothesis is the hypothesis; AlpogeRH records an outside claim of a proof, not checked here). The proved claim compares sizes: for any positive constant C, past e^(4/C), C times the square root of x times the logarithm of x (von Koch's form) is larger than four times the square root of x, which is about the guaranteed Brocard window length (BrocardWindowLength). A count of primes in the window is at most its length, so an error larger than the length can say nothing about it. It only compares two sizes. It does not show that the Riemann hypothesis fails to imply Brocard's conjecture; it is the size reason to expect the von Koch error term alone to be too coarse to settle it."
+  key_step: "Past e^(4/C), C times the logarithm is bigger than 4, so multiplying the positive square root by C times the logarithm beats multiplying it by 4."
   notation: |
     $\pi(x)$ is the number of primes up to $x$, and $\operatorname{Li}(x) = \int_2^x \frac{dt}{\log t}$.
 conclusions:
@@ -31,21 +31,21 @@ conclusions:
     locator: "the error term of the prime count under the Riemann hypothesis"
     note: "Published theorem, cited. Not reproduced in Lean. The logarithmic integral is taken from 2; the offset changes only the constant."
   designated: paper
-- id: error_exceeds_window
-  declaration: RNS.VonKochBound.error_exceeds_window
-  summary: "Past e⁴, four times √x is smaller than √x log x."
-  plain: "Once a number is bigger than e to the fourth (about 54.6), four times its square root is smaller than its square root times its logarithm."
+- id: four_mul_sqrt_lt_const_mul_sqrt_mul_log
+  declaration: RNS.VonKochBound.four_mul_sqrt_lt_const_mul_sqrt_mul_log
+  summary: "For any constant C > 0, past e^(4/C), four times √x is smaller than C √x log x (von Koch's error term outgrows the Brocard window)."
+  plain: "For any positive constant C, once a number is bigger than e to the power 4/C, four times its square root is smaller than C times its square root times its logarithm (with C = 1: past e to the fourth, about 54.6)."
   math: |
-    For every real $x > e^4$:
+    For every real $C > 0$ and every real $x > e^{4/C}$:
 
-    $$4\sqrt{x} < \sqrt{x}\, \log x$$
+    $$4\sqrt{x} < C\sqrt{x}\, \log x$$
   imports: []
   imports_status: none
   justifications:
   - id: lean-proof
     kind: lean-noncompliant
     solution: RNSSolutions/VonKochBound.lean
-    declaration: RNS.VonKochBound.error_exceeds_window_holds
+    declaration: RNS.VonKochBound.four_mul_sqrt_lt_const_mul_sqrt_mul_log_holds
     note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet."
   designated: lean-proof
 sources:
@@ -54,7 +54,7 @@ sources:
   relationship: "states von Koch's equivalence"
 related:
 - node: AlpogeRH
-  note: "the Riemann hypothesis, proved in Lean by Alpöge (2026), outside source; the hypothesis of von_koch_bound is this node's claim"
+  note: "the Riemann hypothesis, an outside claim of a proof (Alpöge, 2026), not checked here; the hypothesis of von_koch_bound is this node's claim"
 - node: PrimeGapCMS
   note: "the sharper explicit prime-gap bound from the same hypothesis"
 - node: PrimeNumberTheorem
@@ -73,3 +73,5 @@ history:
     note: "VonKochBound: import the prime count, fix from the first build; metadata for the new nodes"
   - date: "2026-11-22"
     note: "UnitSquares24, BrocardWindowLength, QuadraticCharSum, HasseCurve, VonKochBound, BirchTateRational, GapConjectures (Brocard from Oppermann): built clean (standard axioms); StepanovWeil cited; node list and graph"
+  - date: "2026-12-30"
+    note: "Tau Ceti tool review (small-2, round 1): error_exceeds_window renamed four_mul_sqrt_lt_const_mul_sqrt_mul_log and strengthened to every positive constant C (past e^(4/C)), the form von Koch's bound needs; log_integral renamed offset_log_integral; the local riemann_hypothesis wrapper removed (von_koch_bound assumes AlpogeRH's claim directly)."

@@ -81,3 +81,5 @@ history:
     note: "Add Sawtooth, SurvivorSymmetry, ColumnAction, SpreadBounds (interval), TwinShare"
   - date: "2026-11-05"
     note: "SurvivorSymmetry: draft the counting form of the mirror (Legendre)"
+  - date: "2026-12-30"
+    note: "Tau Ceti tool review (small-2, round 1): the two reflection comments now describe the direction each step proves."

@@ -61,3 +61,5 @@ history:
     note: "Draft PrimeGapsBridge: network admissibility equals PrimeGapsLib's"
   - date: "2026-11-05"
     note: "PrimeGapsBridge built clean; draft RamanujanSums"
+  - date: "2026-12-30"
+    note: "Tau Ceti tool review (small-2, round 1): the missed-position step uses Mathlib's Finset.exists_mem_notMem_of_card_lt_card; Nat.ModEq unfolded explicitly."

@@ -107,6 +107,7 @@ How this node was found and built, including changes of approach that the final 
 
 - 2026-11-05: Add Sawtooth, SurvivorSymmetry, ColumnAction, SpreadBounds (interval), TwinShare
 - 2026-11-05: SurvivorSymmetry: draft the counting form of the mirror (Legendre)
+- 2026-12-30: Tau Ceti tool review (small-2, round 1): the two reflection comments now describe the direction each step proves.
 
 ## Used by
 

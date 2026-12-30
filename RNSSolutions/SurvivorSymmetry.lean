@@ -55,12 +55,12 @@ theorem survivor_count_reflection_step (hrefl : survivor_reflection) :
   -- Part 2: reflecting matches the survivors after t with the survivors up to (cycle − t − 1). Four
   -- checks.
   · apply Finset.card_nbij' (fun j => W.prod id - j) (fun k => W.prod id - k)
-    -- A survivor after t reflects to a survivor up to cycle − t − 1.
+    -- A survivor up to cycle − t − 1 reflects to a survivor after t.
     · intro j hj
       simp only [Finset.mem_coe, survivors_upto, Finset.mem_filter, Finset.mem_Icc] at hj ⊢
       obtain ⟨⟨h1, h2⟩, h3⟩ := hj
       exact ⟨⟨⟨by omega, by omega⟩, (hrefl W j (by omega)).mp h3⟩, by omega⟩
-    -- A survivor up to cycle − t − 1 reflects to a survivor after t ...
+    -- A survivor after t reflects to a survivor up to cycle − t − 1 ...
     · intro k hk
       simp only [Finset.mem_coe, survivors_upto, Finset.mem_filter, Finset.mem_Icc] at hk ⊢
       obtain ⟨⟨⟨h1, h2⟩, h3⟩, h4⟩ := hk

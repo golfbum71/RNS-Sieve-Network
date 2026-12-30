@@ -3,7 +3,6 @@ Copyright (c) 2026 Geoffrey Fischer. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Geoffrey Fischer
 -/
-import RNSNetwork.Nodes.CRT.Conclusions
 import RNSNetwork.Nodes.SurvivorCount.Conclusions
 import RNSNetwork.Nodes.RandomRotation.Conclusions
 import RNSSolutions.Shared.WheelFacts
@@ -12,11 +11,11 @@ import Mathlib
 /-!
 # Proofs for RandomRotation
 
-Imports claims only, never other nodes' proofs. Both claims are steps: they
-take `CRT.crt_map_bijective` and `SurvivorCount.general_survivor_count` as
-named hypotheses, joined in `RNSSolutions/Assemble.lean`.
+Imports claims only, never other nodes' proofs. The claim is a step: it takes
+`SurvivorCount.general_survivor_count` as a named hypothesis, joined in
+`RNSSolutions/Assemble.lean`.
 
-Idea. A bijection has exactly one preimage for every value. For the share:
+Idea. For the share:
 the surviving shifts number the product of the wheel size minus `w`
 (`general_survivor_count`), the cycle length is the product of the wheel
 sizes, and a product of quotients is the quotient of the products. On each
@@ -26,15 +25,10 @@ subtraction is exact.
 
 namespace RNS.RandomRotation
 
-/-- The claim `rotation_is_shift`, from the Chinese Remainder Theorem (`CRT.crt_map_bijective`): a
-one-for-one map hits every target exactly once. -/
-theorem rotation_is_shift_step (h : RNS.CRT.crt_map_bijective) : rotation_is_shift :=
-  fun limit s => (h limit).existsUnique s
-
-/-- The claim `random_rotation_survival`, from the general survivor count
+/-- The claim `survivor_share_eq_prod`, from the general survivor count
 (`SurvivorCount.general_survivor_count`). -/
-theorem random_rotation_survival_step (h : RNS.SurvivorCount.general_survivor_count) :
-    random_rotation_survival := by
+theorem survivor_share_eq_prod_step (h : RNS.SurvivorCount.general_survivor_count) :
+    survivor_share_eq_prod := by
   intro T limit
   -- The survivor count is the product over the wheels of (wheel − covered positions).
   rw [h T limit]
@@ -49,11 +43,9 @@ theorem random_rotation_survival_step (h : RNS.SurvivorCount.general_survivor_co
   have hq0 : (q : ℝ) ≠ 0 := by exact_mod_cast hqp.ne_zero
   -- (wheel − covered) is an honest subtraction, since covered is at most the wheel.
   rw [Nat.cast_sub (WheelFacts.w_le T hqp.pos)]
-  try simp only [id]
   -- (wheel − covered) / wheel = 1 − covered / wheel.
   rw [sub_div, div_self hq0]
 
-#print axioms RNS.RandomRotation.rotation_is_shift_step
-#print axioms RNS.RandomRotation.random_rotation_survival_step
+#print axioms RNS.RandomRotation.survivor_share_eq_prod_step
 
 end RNS.RandomRotation
