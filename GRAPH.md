@@ -8,7 +8,7 @@ For each claim the network records what it says, what other claims it rests
 on, and how it is justified. You can read off what any result depends on
 without opening a single proof.
 
-**Where things stand:** 132 of 147 nodes are built, holding 490 claims: 463 proved in Lean, 18 taken from outside sources proved in Lean in other projects and 9 cited from a published paper. They are joined by 257 arrows, each a Lean-checked step. Of the other 15 nodes, drawn dashed or purple, 6 are planned citations of published results; 6 are new work, stated or scoped but not yet proved; 3 are outside sources, proved in Lean in other projects and cited here.
+**Where things stand:** 132 of 147 nodes are built, holding 490 claims: 463 proved in Lean, 18 taken from outside sources proved in Lean in other projects and 9 cited from a published paper. They are joined by 258 arrows, each a Lean-checked step. Of the other 15 nodes, drawn dashed or purple, 6 are planned citations of published results; 6 are new work, stated or scoped but not yet proved; 3 are outside sources, proved in Lean in other projects and cited here.
 
 ## How to read the graph
 
@@ -311,9 +311,12 @@ graph LR
     c151["rail_rule"]
     c152["distance_rule"]
   end
-  subgraph s34["141. TwinSquareWindow (in Patterns, admissibility and the Hardy-Littlewood constants)"]
-    c153["open_below_next_square"]
-    c154["twin_window_iff"]
+  subgraph s34["137. TwinLift (in Patterns, admissibility and the Hardy-Littlewood constants)"]
+    c153["twin_lift_two_blocked"]
+  end
+  subgraph s35["141. TwinSquareWindow (in Patterns, admissibility and the Hardy-Littlewood constants)"]
+    c154["open_below_next_square"]
+    c155["twin_window_iff"]
   end
   c2 ==> c4
   c2 ==> c6
@@ -366,8 +369,9 @@ graph LR
   c99 ==> c113
   c100 ==> c113
   c99 ==> c116
-  c3 ==> c153
+  c53 ==> c153
   c3 ==> c154
+  c3 ==> c155
   classDef verified fill:#dafbe1,stroke:#1a7f37,color:#1f2328;
   classDef conditional_built fill:#dafbe1,stroke:#9a6700,color:#1f2328,stroke-width:2px;
   classDef cited_built fill:#ddf4ff,stroke:#0969da,color:#1f2328;
@@ -380,7 +384,7 @@ graph LR
   classDef external fill:#fbefff,stroke:#8250df,color:#1f2328;
   classDef openconj fill:#fff8c5,stroke:#9a6700,color:#1f2328;
   classDef stub fill:#f6f8fa,stroke:#d0d7de,color:#57606a;
-  class c1,c2,c3,c4,c5,c6,c7,c8,c9,c10,c11,c12,c13,c14,c15,c16,c17,c18,c19,c20,c21,c22,c23,c24,c25,c26,c27,c28,c29,c30,c31,c32,c33,c34,c35,c36,c37,c38,c39,c40,c41,c42,c43,c44,c45,c46,c47,c48,c49,c50,c51,c52,c53,c54,c55,c56,c57,c58,c59,c60,c61,c62,c63,c64,c65,c66,c67,c68,c69,c70,c71,c72,c73,c74,c75,c76,c77,c78,c79,c80,c81,c82,c83,c84,c85,c86,c87,c88,c89,c90,c91,c92,c93,c94,c95,c96,c97,c98,c99,c100,c101,c102,c103,c104,c105,c106,c107,c108,c109,c110,c111,c112,c113,c114,c115,c116,c117,c118,c119,c120,c121,c122,c123,c124,c125,c126,c127,c128,c129,c130,c131,c132,c133,c134,c135,c136,c137,c138,c139,c140,c141,c142,c143,c144,c145,c146,c147,c148,c149,c150,c151,c152,c153,c154 verified;
+  class c1,c2,c3,c4,c5,c6,c7,c8,c9,c10,c11,c12,c13,c14,c15,c16,c17,c18,c19,c20,c21,c22,c23,c24,c25,c26,c27,c28,c29,c30,c31,c32,c33,c34,c35,c36,c37,c38,c39,c40,c41,c42,c43,c44,c45,c46,c47,c48,c49,c50,c51,c52,c53,c54,c55,c56,c57,c58,c59,c60,c61,c62,c63,c64,c65,c66,c67,c68,c69,c70,c71,c72,c73,c74,c75,c76,c77,c78,c79,c80,c81,c82,c83,c84,c85,c86,c87,c88,c89,c90,c91,c92,c93,c94,c95,c96,c97,c98,c99,c100,c101,c102,c103,c104,c105,c106,c107,c108,c109,c110,c111,c112,c113,c114,c115,c116,c117,c118,c119,c120,c121,c122,c123,c124,c125,c126,c127,c128,c129,c130,c131,c132,c133,c134,c135,c136,c137,c138,c139,c140,c141,c142,c143,c144,c145,c146,c147,c148,c149,c150,c151,c152,c153,c154,c155 verified;
   class p1 stub;
   click c1 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/Wheel6.md#prime_gt_three_is_candidate" _blank
   click c2 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/CRT.md#crt_map_bijective" _blank
@@ -519,11 +523,12 @@ graph LR
   click c115 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/CollatzLaws.md#three_pow_period" _blank
   click c116 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/CollatzLaws.md#run_periodic" _blank
   click c117 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/CollatzLaws.md#ternary_zeros_two_pow" _blank
+  click c153 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/TwinLift.md#twin_lift_two_blocked" _blank
   click c118 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/TwinIndexForms.md#balanced_product" _blank
   click c119 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/TwinIndexForms.md#twin_index_iff" _blank
   click c120 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/TwinIndexForms.md#twin_conjecture_iff" _blank
-  click c153 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/TwinSquareWindow.md#open_below_next_square" _blank
-  click c154 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/TwinSquareWindow.md#twin_window_iff" _blank
+  click c154 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/TwinSquareWindow.md#open_below_next_square" _blank
+  click c155 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/TwinSquareWindow.md#twin_window_iff" _blank
   click c121 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/RationalPyramid.md#pairs_fill" _blank
   click c122 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/RationalPyramid.md#room_has_one_start" _blank
   click c123 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/RationalPyramid.md#pair_has_one_middle" _blank
@@ -666,6 +671,9 @@ graph LR
   subgraph s29["78. GermainReciprocals (in Sophie Germain primes)"]
     c62["germain_count_le"]
   end
+  subgraph s30["102. PigeonholeWheel (in Foundations)"]
+    c63["one_closed_copy"]
+  end
   o1{{"<i>open conjecture</i><br/>hardy_littlewood_conjecture"}}
   o2{{"<i>open conjecture</i><br/>prime_tuples_conjecture"}}
   o3{{"<i>open conjecture</i><br/>second_hardy_littlewood_conjecture"}}
@@ -725,6 +733,8 @@ graph LR
   c25 ==> c62
   c26 ==> c62
   o6 -.-> c36
+  c63 ==> c38
+  c38 ==> c39
   c48 ==> c41
   c48 ==> c42
   o7 -.-> c45
@@ -740,7 +750,7 @@ graph LR
   classDef external fill:#fbefff,stroke:#8250df,color:#1f2328;
   classDef openconj fill:#fff8c5,stroke:#9a6700,color:#1f2328;
   classDef stub fill:#f6f8fa,stroke:#d0d7de,color:#57606a;
-  class c1,c2,c3,c4,c5,c6,c7,c8,c9,c12,c14,c15,c16,c17,c18,c19,c24,c25,c26,c27,c28,c29,c30,c31,c32,c33,c34,c35,c37,c38,c39,c41,c42,c48,c49,c50,c51,c52,c53,c54,c55,c56,c57,c58,c59,c60,c61,c62 verified;
+  class c1,c2,c3,c4,c5,c6,c7,c8,c9,c12,c14,c15,c16,c17,c18,c19,c24,c25,c26,c27,c28,c29,c30,c31,c32,c33,c34,c35,c37,c38,c39,c41,c42,c48,c49,c50,c51,c52,c53,c54,c55,c56,c57,c58,c59,c60,c61,c62,c63 verified;
   class c10,c11,c13,c20,c21,c22,c36 conditional_built;
   class c23,c40 cited_built;
   class c43,c44,c45,c46,c47 external;
@@ -799,6 +809,7 @@ graph LR
   click c35 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/PolynomialPatterns.md#sq_add_one_admissible" _blank
   click c36 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/PolynomialPatterns.md#landau_of_bateman_horn" _blank
   click c37 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/GallagherLocal.md#one_wheel_average" _blank
+  click c63 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/PigeonholeWheel.md#one_closed_copy" _blank
   click c38 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/TwinLift.md#twin_lift_two_blocked" _blank
   click c39 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/TwinLift.md#twin_lift_count" _blank
   click c40 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/LottPonagandla.md#lott_ponagandla_statement" _blank
@@ -890,7 +901,7 @@ graph LR
     c46["traversal_stride"]
     c47["traversal_monotone"]
     c48["traversal_covers"]
-    c49["traversal_winding"]
+    c49["traversal_stride_invertible"]
   end
   subgraph s14["<b>98. MaierMatrix — short windows with too many and too few primes</b>"]
     c50["maier_column_identity"]
@@ -1007,7 +1018,7 @@ graph LR
   click c46 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/TraversalOrder.md#traversal_stride" _blank
   click c47 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/TraversalOrder.md#traversal_monotone" _blank
   click c48 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/TraversalOrder.md#traversal_covers" _blank
-  click c49 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/TraversalOrder.md#traversal_winding" _blank
+  click c49 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/TraversalOrder.md#traversal_stride_invertible" _blank
   click c55 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/SmallWheelSurvivors.md#legendre_error" _blank
   click c50 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/MaierMatrix.md#maier_column_identity" _blank
   click c51 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/MaierMatrix.md#maier_row_count" _blank
@@ -2224,7 +2235,7 @@ graph LR
     p1["<i>planned: cited from a paper</i>"]
   end
   subgraph s2["<b>115. DenseDivisibility — a cycle built from small wheels splits into two factors of any size</b>"]
-    c1["smooth_densely_divisible"]
+    c1["squarefree_smooth_densely_divisible"]
     c2["densely_divisible_factor"]
   end
   subgraph s3["<b>116. LevelOfDistribution — level of distribution: Bombieri-Vinogradov and the Elliott-Halberstam conjecture</b>"]
@@ -2233,7 +2244,6 @@ graph LR
   subgraph s4["<b>117. SmoothLevel — past the square root for cycles built from small wheels</b>"]
     p3["<i>planned: cited from a paper</i>"]
   end
-  c1 ==> c2
   s3 -.-> s4
   s2 -.-> s4
   classDef verified fill:#dafbe1,stroke:#1a7f37,color:#1f2328;
@@ -2251,7 +2261,7 @@ graph LR
   class c1,c2 verified;
   class p1,p2,p3 cited;
   click p1 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/ProgressionPNT.md" _blank
-  click c1 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/DenseDivisibility.md#smooth_densely_divisible" _blank
+  click c1 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/DenseDivisibility.md#squarefree_smooth_densely_divisible" _blank
   click c2 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/DenseDivisibility.md#densely_divisible_factor" _blank
   click p2 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/LevelOfDistribution.md" _blank
   click p3 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/SmoothLevel.md" _blank
@@ -2850,7 +2860,7 @@ The results nothing else builds on, each with everything beneath it.
 - [`TraversalOrder.traversal_stride`](docs/nodes/TraversalOrder.md#traversal_stride) — proved in Lean
 - [`TraversalOrder.traversal_monotone`](docs/nodes/TraversalOrder.md#traversal_monotone) — proved in Lean
 - [`TraversalOrder.traversal_covers`](docs/nodes/TraversalOrder.md#traversal_covers) — proved in Lean
-- [`TraversalOrder.traversal_winding`](docs/nodes/TraversalOrder.md#traversal_winding) — proved in Lean
+- [`TraversalOrder.traversal_stride_invertible`](docs/nodes/TraversalOrder.md#traversal_stride_invertible) — proved in Lean
 - [`SmallWheelSurvivors.small_wheel_survivors`](docs/nodes/SmallWheelSurvivors.md#small_wheel_survivors) — proved in Lean
   - [`SmallWheelSurvivors.legendre_error`](docs/nodes/SmallWheelSurvivors.md#legendre_error) — proved in Lean
     - [`Sawtooth.legendre_count`](docs/nodes/Sawtooth.md#legendre_count) — proved in Lean
@@ -2882,7 +2892,6 @@ The results nothing else builds on, each with everything beneath it.
 - [`GallagherLocal.one_wheel_average`](docs/nodes/GallagherLocal.md#one_wheel_average) — proved in Lean
 - [`ChenWeights.chen_weight_le`](docs/nodes/ChenWeights.md#chen_weight_le) — proved in Lean
 - [`SelbergBound.bounding_sum_pos`](docs/nodes/SelbergBound.md#bounding_sum_pos) — proved in Lean
-- [`PigeonholeWheel.one_closed_copy`](docs/nodes/PigeonholeWheel.md#one_closed_copy) — proved in Lean
 - [`PigeonholeWheel.open_copies`](docs/nodes/PigeonholeWheel.md#open_copies) — proved in Lean
 - [`PigeonholeWheel.two_survivors_persist`](docs/nodes/PigeonholeWheel.md#two_survivors_persist) — proved in Lean
 - [`PigeonholeWheel.pigeonhole_primes_unbounded`](docs/nodes/PigeonholeWheel.md#pigeonhole_primes_unbounded) — proved in Lean
@@ -2920,8 +2929,8 @@ The results nothing else builds on, each with everything beneath it.
 - [`BirchTateRational.w2_times_zeta`](docs/nodes/BirchTateRational.md#w2_times_zeta) — proved in Lean
   - [`UnitSquares24.units_square_one_iff`](docs/nodes/UnitSquares24.md#units_square_one_iff) — proved in Lean
   - [`BirchTateRational.zeta_neg_one`](docs/nodes/BirchTateRational.md#zeta_neg_one) — proved in Lean
+- [`DenseDivisibility.squarefree_smooth_densely_divisible`](docs/nodes/DenseDivisibility.md#squarefree_smooth_densely_divisible) — proved in Lean
 - [`DenseDivisibility.densely_divisible_factor`](docs/nodes/DenseDivisibility.md#densely_divisible_factor) — proved in Lean
-  - [`DenseDivisibility.smooth_densely_divisible`](docs/nodes/DenseDivisibility.md#smooth_densely_divisible) — proved in Lean
 - [`PileUpLock.pack_together_iff`](docs/nodes/PileUpLock.md#pack_together_iff) — proved in Lean
 - [`PileUpLock.locked_never_separated`](docs/nodes/PileUpLock.md#locked_never_separated) — proved in Lean
 - [`PileUpLock.pile_up_frees_iff`](docs/nodes/PileUpLock.md#pile_up_frees_iff) — proved in Lean
@@ -3076,8 +3085,9 @@ The results nothing else builds on, each with everything beneath it.
 - [`BrocardPhases.brocard_at_iff_columns`](docs/nodes/BrocardPhases.md#brocard_at_iff_columns) — proved in Lean
   - [`Sawtooth.column_legendre_count`](docs/nodes/Sawtooth.md#column_legendre_count) — proved in Lean
     - [`BuchstabIdentity.weighted_legendre`](docs/nodes/BuchstabIdentity.md#weighted_legendre) — proved in Lean
-- [`TwinLift.twin_lift_two_blocked`](docs/nodes/TwinLift.md#twin_lift_two_blocked) — proved in Lean
 - [`TwinLift.twin_lift_count`](docs/nodes/TwinLift.md#twin_lift_count) — proved in Lean
+  - [`TwinLift.twin_lift_two_blocked`](docs/nodes/TwinLift.md#twin_lift_two_blocked) — proved in Lean
+    - [`PigeonholeWheel.one_closed_copy`](docs/nodes/PigeonholeWheel.md#one_closed_copy) — proved in Lean
 - [`TwinIndexForms.balanced_product`](docs/nodes/TwinIndexForms.md#balanced_product) — proved in Lean
 - [`TwinIndexForms.twin_index_iff`](docs/nodes/TwinIndexForms.md#twin_index_iff) — proved in Lean
 - [`TwinIndexForms.twin_conjecture_iff`](docs/nodes/TwinIndexForms.md#twin_conjecture_iff) — proved in Lean

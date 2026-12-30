@@ -13,7 +13,7 @@ node:
   description: >-
     Freeze any set of wheels and take a position on their combined cycle (any
     position; the claims need no condition on it, the interesting case is one where the twin pair is
-    not blocked). Adding the next wheel q (a prime of at least 5 not
+    not blocked). Adding the next wheel q (an odd prime not
     dividing the cycle length) splits that position into q copies, one for each
     turn of the frozen cycle; exactly two copies are blocked on the new wheel and
     exactly q - 2 stay open on the new wheel. Since q - 2 is at least 3, the unformalized consequence
@@ -24,9 +24,9 @@ node:
     infinitely many twin primes. The fact behind it is the Chinese Remainder
     Theorem with the twin factor q - 2 of Brun and Hardy-Littlewood; stating it
     as the lift of one frozen position to the next wheel is this network's.
-  key_step: "twin_lift_two_blocked_holds: on the new prime wheel the cycle step M is invertible, so \"q divides r + kM\" pins down exactly one copy k, and \"q divides r + kM + 2\" pins down exactly one other; they differ because 2 is not 0 on a wheel of 5 or more."
+  key_step: "twin_lift_two_blocked_step: PigeonholeWheel's one closed copy, applied to the position and to the position plus 2, pins down exactly one copy k for each; they differ because an odd wheel does not divide 2."
   notation: |
-    $q \ge 5$ is a prime with $q \nmid M$. The $q$ lifts of $r$ are the numbers $n_k = r + kM$ for $0 \le k < q$.
+    $q$ is an odd prime with $q \nmid M$. The $q$ lifts of $r$ are the numbers $n_k = r + kM$ for $0 \le k < q$.
   improves: >-
     SurvivorCount counts the twin survivors of a whole cycle as a product of
     (p - 2) factors; this node follows a single frozen position up one wheel and
@@ -36,19 +36,20 @@ conclusions:
   - id: twin_lift_two_blocked
     declaration: RNS.TwinLift.twin_lift_two_blocked
     summary: "Of the q copies of a frozen position, the new wheel q blocks the twin pair at exactly two, and they are different copies."
-    plain: "When a new prime wheel q (5 or more) is added, the q copies of a frozen twin position under the new wheel include exactly two, at different copies, where q blocks the twin pair."
+    plain: "When a new odd prime wheel q is added, the q copies of a frozen twin position under the new wheel include exactly two, at different copies, where q blocks the twin pair."
     math: |
       For every $r \ge 0$ there are two different positions $k_0, k_1 < q$ with, for $0 \le k < q$:
 
       $$\begin{aligned} & q \mid n_k \ \text{ or } \ q \mid n_k + 2 \\ &\quad \iff k = k_0 \ \text{ or } \ k = k_1 \end{aligned}$$
-    imports: []
-    imports_status: none
+    imports:
+      - PigeonholeWheel.v1.one_closed_copy
+    imports_status: identified
     justifications:
       - id: lean-proof
         kind: lean-noncompliant
         solution: RNSSolutions/TwinLift.lean
-        declaration: RNS.TwinLift.twin_lift_two_blocked_holds
-        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet."
+        declaration: RNS.TwinLift.twin_lift_two_blocked_step
+        note: "Lean step checked by `lake build RNSSolutions` (standard axioms only), from its imports taken as named hypotheses, joined in RNSSolutions/Assemble.lean. Recorded as noncompliant only because no Comparator receipt exists yet."
     designated: lean-proof
   - id: twin_lift_count
     declaration: RNS.TwinLift.twin_lift_count
@@ -58,14 +59,15 @@ conclusions:
       For every $r \ge 0$:
 
       $$\#\{\,0 \le k < q : q \nmid n_k \text{ and } q \nmid n_k + 2\,\} = q - 2$$
-    imports: []
-    imports_status: none
+    imports:
+      - TwinLift.v1.twin_lift_two_blocked
+    imports_status: identified
     justifications:
       - id: lean-proof
         kind: lean-noncompliant
         solution: RNSSolutions/TwinLift.lean
-        declaration: RNS.TwinLift.twin_lift_count_holds
-        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet."
+        declaration: RNS.TwinLift.twin_lift_count_step
+        note: "Lean step checked by `lake build RNSSolutions` (standard axioms only), from its imports taken as named hypotheses, joined in RNSSolutions/Assemble.lean. Recorded as noncompliant only because no Comparator receipt exists yet."
     designated: lean-proof
 
 sources:
@@ -76,6 +78,8 @@ sources:
     url: "https://en.wikipedia.org/wiki/Twin_prime#First_Hardy%E2%80%93Littlewood_conjecture"
     relationship: "the local factor (p - 2) for twin pairs on each wheel, classical (Brun 1919; Hardy and Littlewood 1923); the single-position lift is stated here"
 related:
+  - node: PigeonholeWheel
+    note: "one_closed_copy: the new wheel blocks exactly one copy of any position; the twin lift applies it twice"
   - node: SurvivorCount
     note: "the same (p - 2) twin factor, counted over a whole cycle instead of one lifted position; twin_lift_count re-derives this one-wheel count directly, through the copies, instead of importing local_survivor_count"
   - node: TraversalOrder
@@ -94,3 +98,5 @@ history:
     note: "TwinLift: sign in the distinctness step and the copy rewrite, fixes from the first build"
   - date: "2026-12-10"
     note: "TwinLift, TwinIndexForms, FermatMersenneWheels built clean (standard axioms); LottPonagandla cited; node list, graph and wheel site regenerated"
+  - date: "2026-12-30"
+    note: "Tau Ceti tool review (mid-1, round 1): both claims need only an odd new wheel (was at least 5; the proof uses only that the wheel does not divide 2); the two blocked copies now come from PigeonholeWheel.one_closed_copy, applied to the position and to the position plus 2, instead of a separate inverse computation."

@@ -174,6 +174,10 @@ How this node was found and built, including changes of approach that the final 
 - 2026-11-10: Add PigeonholeWheel node: one pigeon per wheel
 - 2026-11-10: PigeonholeWheel: mark claims proved after clean build
 
+## Used by
+
+- [`TwinLift`](TwinLift.md)
+
 ## Files
 
 - Claims: [`Conclusions.lean`](../../RNSNetwork/Nodes/PigeonholeWheel/Conclusions.lean)

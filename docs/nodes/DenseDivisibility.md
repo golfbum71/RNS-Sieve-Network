@@ -20,8 +20,8 @@ Below, $`y \ge 1`$ and $`n`$ is a product of different primes, each at most $`y`
 
 ## Claims
 
-<a id="smooth_densely_divisible"></a>
-### `smooth_densely_divisible`
+<a id="squarefree_smooth_densely_divisible"></a>
+### `squarefree_smooth_densely_divisible`
 
 If you multiply together different primes, each at most some bound you choose, then for any target from 1 up to the product there is a factor of the product at most the target but at least the target divided by the bound.
 
@@ -39,30 +39,32 @@ then for any target from 1 up to the product there is a factor of the product at
 but at least the target divided by the bound.
 
 **Smooth cycles are densely divisible.** A product of distinct prime wheels,
-each at most the bound `y` (with `y` positive), is densely divisible at `y`. -/
-def smooth_densely_divisible : Prop :=
+each at most the bound `y` (with `y` positive), is densely divisible at `y`.
+This is the squarefree case; Polymath's Lemma 2.10 covers every `y`-smooth
+number. -/
+def squarefree_smooth_densely_divisible : Prop :=
   ∀ (y : Nat), 0 < y → ∀ (s : Finset Nat), (∀ p ∈ s, p.Prime ∧ p ≤ y) →
     densely_divisible y (∏ p ∈ s, p)
 ```
 
 **Terms used:**
 
-- `densely_divisible` (this node) — Dense divisibility at bound `y`.
+- `densely_divisible` (this node) — Dense divisibility at bound `y`, single level, whole-number targets.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
-**Proof:** `RNS.DenseDivisibility.smooth_densely_divisible_holds` in [`RNSSolutions/DenseDivisibility.lean`](../../RNSSolutions/DenseDivisibility.lean)
+**Proof:** `RNS.DenseDivisibility.squarefree_smooth_densely_divisible_holds` in [`RNSSolutions/DenseDivisibility.lean`](../../RNSSolutions/DenseDivisibility.lean)
 
 <a id="densely_divisible_factor"></a>
 ### `densely_divisible_factor`
 
-Such a product of small primes can be split into two factors, one close to any target you choose (within a factor of the bound) and the other making up the rest.
+A densely divisible number (such as a product of small primes) can be split into two factors, one close to any target you choose (within a factor of the bound) and the other making up the rest.
 
-Such a product splits as a factor between the target over the bound and the target, times a cofactor between the product over the target and the bound times that.
+A densely divisible number splits as a factor between the target over the bound and the target, times a cofactor between the number over the target and the bound times that.
 
 **In mathematical notation:**
 
-For every whole number $`R`$ with $`1 \le R \le n`$ there are $`d, e`$ with $`de = n`$ and
+If $`n`$ is $`y`$-densely divisible, then for every whole number $`R`$ with $`1 \le R \le n`$ there are $`d, e`$ with $`de = n`$ and
 
 
 ```math
@@ -70,23 +72,27 @@ For every whole number $`R`$ with $`1 \le R \le n`$ there are $`d, e`$ with $`de
 ```
 
 ```lean
-/-- In plain words: Such a product of small primes can be split into two factors, one close to any
-target you choose (within a factor of the bound) and the other making up the rest.
+/-- In plain words: A densely divisible number (such as a product of small primes) can be split into
+two factors, one close to any target you choose (within a factor of the bound) and the other making
+up the rest.
 
-**Splitting the cycle.** For a product of distinct prime wheels at most `y`
-and any target `R` from 1 up to the cycle, the cycle is `d * e` with `d`
-between `R / y` and `R`, and the cofactor `e` between the cycle over `R` and
-`y` times that. -/
+**Splitting.** For a number `n` densely divisible at `y` and any target `R`
+from 1 up to `n`, `n` is `d * e` with `d` between `R / y` and `R`, and the
+cofactor `e` between `n` over `R` and `y` times that. With
+`squarefree_smooth_densely_divisible` this splits every cycle of prime wheels
+at most `y`. -/
 def densely_divisible_factor : Prop :=
-  ∀ (y : Nat), 0 < y → ∀ (s : Finset Nat), (∀ p ∈ s, p.Prime ∧ p ≤ y) →
-    ∀ R : Nat, 1 ≤ R → R ≤ ∏ p ∈ s, p →
-      ∃ d e : Nat, d * e = ∏ p ∈ s, p ∧ d ≤ R ∧ R ≤ y * d ∧
-        ∏ p ∈ s, p ≤ R * e ∧ R * e ≤ y * ∏ p ∈ s, p
+  ∀ (y n : Nat), densely_divisible y n → ∀ R : Nat, 1 ≤ R → R ≤ n →
+    ∃ d e : Nat, d * e = n ∧ d ≤ R ∧ R ≤ y * d ∧ n ≤ R * e ∧ R * e ≤ y * n
 ```
 
-**Rests on:** [`DenseDivisibility.smooth_densely_divisible`](DenseDivisibility.md#smooth_densely_divisible)
+**Terms used:**
 
-**Proof:** `RNS.DenseDivisibility.densely_divisible_factor_step` in [`RNSSolutions/DenseDivisibility.lean`](../../RNSSolutions/DenseDivisibility.lean)
+- `densely_divisible` (this node) — Dense divisibility at bound `y`, single level, whole-number targets.
+
+**Rests on:** no other node (Mathlib and the Vocabulary only)
+
+**Proof:** `RNS.DenseDivisibility.densely_divisible_factor_holds` in [`RNSSolutions/DenseDivisibility.lean`](../../RNSSolutions/DenseDivisibility.lean)
 
 ## Explanation
 
@@ -118,10 +124,10 @@ How this node was found and built, including changes of approach that the final 
 - 2026-12-08: DenseDivisibility: smooth cycles are densely divisible, splitting step (draft)
 - 2026-12-08: DenseDivisibility: fix the empty case, fixes from the first build
 - 2026-12-08: DenseDivisibility: dense divisibility of smooth cycles and the splitting, built clean (standard axioms)
+- 2026-12-30: Tau Ceti tool review (mid-1, round 1), Geoffrey Fischer's choices: smooth_densely_divisible renamed squarefree_smooth_densely_divisible and kept on cycles of distinct prime wheels (Polymath's Lemma 2.10 covers every y-smooth number); densely_divisible_factor widened to any densely divisible number; the docs say this is the single-level, whole-number-target case of Polymath's dense divisibility, which is stronger.
 
 ## Used by
 
-- [`DenseDivisibility`](DenseDivisibility.md)
 - [`SmoothLevel`](SmoothLevel.md)
 
 ## Files

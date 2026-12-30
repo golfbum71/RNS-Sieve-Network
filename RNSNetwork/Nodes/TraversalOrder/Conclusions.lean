@@ -23,7 +23,7 @@ rotating wheel (it is a product of other wheels, so it never does), one full
 turn lands on every reading exactly once (`traversal_covers`): the visit is a
 single closed cycle (the star polygon with the stride as its step); the
 inverse of the stride is the number of rungs it takes to move the reading
-forward one notch (`traversal_winding`). `traversal_covers` is stated on wheel
+forward one notch (`traversal_stride_invertible`). `traversal_covers` is stated on wheel
 positions (the remainder of the rung number).
 
 The node named `Sawtooth` in this network is a different object — Legendre's
@@ -73,7 +73,7 @@ reading forward one notch).
 
 **Inverse of the stride.** The stride has a multiplicative inverse on the
 wheel: the number of rungs it takes to move the reading forward one notch. -/
-def traversal_winding : Prop :=
+def traversal_stride_invertible : Prop :=
   ∀ (p : Nat), p.Prime → ∀ (step : ZMod p), step ≠ 0 →
     ∃ y : ZMod p, step * y = 1
 

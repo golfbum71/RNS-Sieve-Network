@@ -132,7 +132,7 @@ def maier_irregularity : Prop :=
 
 ## Explanation
 
-Maier's matrix: rows are windows of length (log x) to a power A, columns are the positions coprime to a product P of wheels from a middle range. Counting primes by rows and by columns must agree, but the number of columns differs from the length times the share of P by a factor that oscillates (the Buchstab function minus e to minus Euler's constant). So some windows hold noticeably more primes than average and some fewer. The column count is finite and wheel-native; the prime counts in progressions modulo P are used in Maier's proof and not stated here. As proved, differs from the plan: the double count is proved, plus an added claim, maier_row_count: from the first row on, a row's prime entries are exactly the primes of its window. Maier's theorem itself (maier_irregularity) is cited from Maier 1985, not proved, as planned. The oscillation of the column count (Buchstab's identity for the wheels of a middle range, Soundararajan's Exercise 11) is not stated, so the planned arrows from SpreadBounds and BuchstabIdentity are not drawn.
+Maier's matrix: rows are windows of length (log x) to a power A, columns are the positions coprime to a product P of wheels from a middle range. Counting primes by rows and by columns must agree, but the number of columns differs from the length times the share of P by a factor of about e^γ ω(u), where ω is the Buchstab function and γ Euler's constant; ω(u) − e^(−γ) changes sign infinitely often, so the factor oscillates around 1. So some windows hold noticeably more primes than average and some fewer. The column count is finite and wheel-native; the prime counts in progressions modulo P are used in Maier's proof and not stated here. As proved, differs from the plan: the double count is proved, plus an added claim, maier_row_count: from the first row on, a row's prime entries are exactly the primes of its window. Maier's theorem itself (maier_irregularity) is cited from Maier 1985, not proved, as planned. The oscillation of the column count (Buchstab's identity for the wheels of a middle range, Soundararajan's Exercise 11) is not stated, so the planned arrows from SpreadBounds and BuchstabIdentity are not drawn.
 
 **What it adds:** UniformSubdivision compares survivor counts with their share over whole cycles, and SpreadBounds compares two stretches of equal length; this node states the double count and the row count of Maier's matrix; the short-window comparison with SpreadBounds that decides the oscillation is planned and not drawn.
 
@@ -157,6 +157,7 @@ How this node was found and built, including changes of approach that the final 
 
 - 2026-11-08: Plan 11 nodes from Ford Ch. 5-9 and other sieve lecture notes
 - 2026-11-09: Next five: SieveDataLimits, PolynomialPatterns, BrunTitchmarshPNT + RailBrunTitchmarsh, BrunHooley, MaierMatrix (draft)
+- 2026-12-30: Tau Ceti tool review (mid-1, round 1): the column factor is described as about e^γ ω(u), with ω(u) − e^(−γ) changing sign infinitely often.
 
 ## Files
 

@@ -8,14 +8,14 @@
 
 ## Notation
 
-$`q \ge 5`$ is a prime with $`q \nmid M`$. The $`q`$ lifts of $`r`$ are the numbers $`n_k = r + kM`$ for $`0 \le k < q`$.
+$`q`$ is an odd prime with $`q \nmid M`$. The $`q`$ lifts of $`r`$ are the numbers $`n_k = r + kM`$ for $`0 \le k < q`$.
 
 ## Claims
 
 <a id="twin_lift_two_blocked"></a>
 ### `twin_lift_two_blocked`
 
-When a new prime wheel q (5 or more) is added, the q copies of a frozen twin position under the new wheel include exactly two, at different copies, where q blocks the twin pair.
+When a new odd prime wheel q is added, the q copies of a frozen twin position under the new wheel include exactly two, at different copies, where q blocks the twin pair.
 
 Of the q copies of a frozen position, the new wheel q blocks the twin pair at exactly two, and they are different copies.
 
@@ -29,24 +29,24 @@ For every $`r \ge 0`$ there are two different positions $`k_0, k_1 < q`$ with, f
 ```
 
 ```lean
-/-- In plain words: When a new prime wheel q (5 or more) is added, the q copies of a frozen twin
+/-- In plain words: When a new odd prime wheel q is added, the q copies of a frozen twin
 position under the new wheel include exactly two, at different copies, where q blocks the twin
 pair.
 
-**Exactly two copies are blocked.** For a prime `q` of at least 5 that
+**Exactly two copies are blocked.** For an odd prime `q` that
 does not divide the frozen cycle length `M`, among the copies `r + k * M` with
 `k` below `q`, the new wheel blocks the pair (the copy or the copy plus 2) at
 exactly two values of `k`, and they are different. -/
 def twin_lift_two_blocked : Prop :=
-  ∀ q : Nat, q.Prime → 5 ≤ q → ∀ M r : Nat, ¬ q ∣ M →
+  ∀ q : Nat, q.Prime → q ≠ 2 → ∀ M r : Nat, ¬ q ∣ M →
     ∃ k₀ k₁ : Nat, k₀ < q ∧ k₁ < q ∧ k₀ ≠ k₁ ∧
       ∀ k : Nat, k < q →
         ((q ∣ r + k * M ∨ q ∣ r + k * M + 2) ↔ (k = k₀ ∨ k = k₁))
 ```
 
-**Rests on:** no other node (Mathlib and the Vocabulary only)
+**Rests on:** [`PigeonholeWheel.one_closed_copy`](PigeonholeWheel.md#one_closed_copy)
 
-**Proof:** `RNS.TwinLift.twin_lift_two_blocked_holds` in [`RNSSolutions/TwinLift.lean`](../../RNSSolutions/TwinLift.lean)
+**Proof:** `RNS.TwinLift.twin_lift_two_blocked_step` in [`RNSSolutions/TwinLift.lean`](../../RNSSolutions/TwinLift.lean)
 
 <a id="twin_lift_count"></a>
 ### `twin_lift_count`
@@ -71,22 +71,22 @@ For every $`r \ge 0`$:
 number of copies `r + k * M` (with `k` below `q`) at which the new wheel
 blocks neither number of the pair is `q - 2`. -/
 def twin_lift_count : Prop :=
-  ∀ q : Nat, q.Prime → 5 ≤ q → ∀ M r : Nat, ¬ q ∣ M →
+  ∀ q : Nat, q.Prime → q ≠ 2 → ∀ M r : Nat, ¬ q ∣ M →
     ((Finset.range q).filter
       (fun k => ¬ q ∣ r + k * M ∧ ¬ q ∣ r + k * M + 2)).card = q - 2
 ```
 
-**Rests on:** no other node (Mathlib and the Vocabulary only)
+**Rests on:** [`TwinLift.twin_lift_two_blocked`](TwinLift.md#twin_lift_two_blocked)
 
-**Proof:** `RNS.TwinLift.twin_lift_count_holds` in [`RNSSolutions/TwinLift.lean`](../../RNSSolutions/TwinLift.lean)
+**Proof:** `RNS.TwinLift.twin_lift_count_step` in [`RNSSolutions/TwinLift.lean`](../../RNSSolutions/TwinLift.lean)
 
 ## Explanation
 
-Freeze any set of wheels and take a position on their combined cycle (any position; the claims need no condition on it, the interesting case is one where the twin pair is not blocked). Adding the next wheel q (a prime of at least 5 not dividing the cycle length) splits that position into q copies, one for each turn of the frozen cycle; exactly two copies are blocked on the new wheel and exactly q - 2 stay open on the new wheel. Since q - 2 is at least 3, the unformalized consequence (each copy keeps the original readings on the frozen wheels, and the step repeats level after level) is that no viable twin position ever dies out: patterns nest inside patterns forever. This is the local half only; it does not show that a viable position lands on a number whose larger wheels are also clear, so it does not by itself give infinitely many twin primes. The fact behind it is the Chinese Remainder Theorem with the twin factor q - 2 of Brun and Hardy-Littlewood; stating it as the lift of one frozen position to the next wheel is this network's.
+Freeze any set of wheels and take a position on their combined cycle (any position; the claims need no condition on it, the interesting case is one where the twin pair is not blocked). Adding the next wheel q (an odd prime not dividing the cycle length) splits that position into q copies, one for each turn of the frozen cycle; exactly two copies are blocked on the new wheel and exactly q - 2 stay open on the new wheel. Since q - 2 is at least 3, the unformalized consequence (each copy keeps the original readings on the frozen wheels, and the step repeats level after level) is that no viable twin position ever dies out: patterns nest inside patterns forever. This is the local half only; it does not show that a viable position lands on a number whose larger wheels are also clear, so it does not by itself give infinitely many twin primes. The fact behind it is the Chinese Remainder Theorem with the twin factor q - 2 of Brun and Hardy-Littlewood; stating it as the lift of one frozen position to the next wheel is this network's.
 
 **What it adds:** SurvivorCount counts the twin survivors of a whole cycle as a product of (p - 2) factors; this node follows a single frozen position up one wheel and shows exactly which two of its copies the new wheel removes.
 
-**Key step:** twin_lift_two_blocked_holds: on the new prime wheel the cycle step M is invertible, so "q divides r + kM" pins down exactly one copy k, and "q divides r + kM + 2" pins down exactly one other; they differ because 2 is not 0 on a wheel of 5 or more.
+**Key step:** twin_lift_two_blocked_step: PigeonholeWheel's one closed copy, applied to the position and to the position plus 2, pins down exactly one copy k for each; they differ because an odd wheel does not divide 2.
 
 ## Published sources
 
@@ -99,6 +99,7 @@ Published work this node rests on or relates to; each entry says how.
 
 Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
 
+- [`PigeonholeWheel`](PigeonholeWheel.md) — one_closed_copy: the new wheel blocks exactly one copy of any position; the twin lift applies it twice
 - [`SurvivorCount`](SurvivorCount.md) — the same (p - 2) twin factor, counted over a whole cycle instead of one lifted position; twin_lift_count re-derives this one-wheel count directly, through the copies, instead of importing local_survivor_count
 - [`TraversalOrder`](TraversalOrder.md) — the same copies r + k M, seen as the rotating wheel's star; here the two blocked readings are named, and the solving step that traversal_covers states is done again inline on purpose, for this case
 - [`Admissibility`](Admissibility.md) — a viable twin position exists at every level because the twin pattern is admissible
@@ -111,6 +112,11 @@ How this node was found and built, including changes of approach that the final 
 - 2026-12-09: TwinLift: a viable twin position splits into q - 2 viable copies on the next wheel (draft)
 - 2026-12-09: TwinLift: sign in the distinctness step and the copy rewrite, fixes from the first build
 - 2026-12-10: TwinLift, TwinIndexForms, FermatMersenneWheels built clean (standard axioms); LottPonagandla cited; node list, graph and wheel site regenerated
+- 2026-12-30: Tau Ceti tool review (mid-1, round 1): both claims need only an odd new wheel (was at least 5; the proof uses only that the wheel does not divide 2); the two blocked copies now come from PigeonholeWheel.one_closed_copy, applied to the position and to the position plus 2, instead of a separate inverse computation.
+
+## Used by
+
+- [`TwinLift`](TwinLift.md)
 
 ## Files
 
