@@ -19,7 +19,8 @@ position of the cycle of the small wheels that blocks neither `n` nor `n + b`,
 and steps by multiples of that cycle, so every frozen wheel stays put. The
 larger wheels are handled by averaging (a pseudorandom majorant built from
 Maynard's sieve weights, then transference), not wheel by wheel. That is the
-frozen-wheel picture of `TwinLift` carried into a published theorem; the
+frozen-wheel picture of `TwinLift` carried into a theorem of a preprint
+(arXiv:2505.17375); the
 averaging step is where the paper leaves the wheel picture.
 
 **This node is cited, not proved in Lean.** The statement below is precise;

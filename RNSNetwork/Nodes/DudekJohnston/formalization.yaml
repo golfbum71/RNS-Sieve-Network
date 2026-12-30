@@ -42,7 +42,7 @@ sources:
   - title: "dudek_johnston_rns.lean"
     authors: ["Geoffrey Fischer"]
     type: "lean-file"
-    relationship: formalizes
+    relationship: "the earlier single-file version this node was split from (not in this repository)"
   - title: "Almost primes between all squares"
     authors: ["Adrian W. Dudek", "Daniel R. Johnston"]
     type: "paper"
@@ -58,3 +58,5 @@ related:
 history:
   - date: "2026-11-04"
     note: "First batch of 20 nodes split out of dudek_johnston_rns.lean; claims, proofs and Assemble lines written together (commit: All 20 nodes, Assemble, regenerated graph)"
+  - date: "2026-12-30"
+    note: "Tau Ceti tool review (outside-1, round 3): primeOmega removed; the claim uses Mathlib's ArithmeticFunction.cardFactors directly (the link lemma in DefinitionLinks is gone); the pointer to the earlier single file is kept only as a source note."

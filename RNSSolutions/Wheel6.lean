@@ -8,9 +8,7 @@ import RNSNetwork.Nodes.Wheel6.Conclusions
 /-!
 # Proof for Wheel6
 
-Proves `RNS.Wheel6.prime_gt_three_is_candidate`. The tactic proof is copied
-unchanged from `prime_gt_three_is_candidate` in `rns_sieve_6.lean`, Part A,
-Step 1, after unfolding the stated claim.
+Proves `RNS.Wheel6.prime_gt_three_is_candidate`.
 
 Idea: a prime above 3 is divisible by neither 2 nor 3 (either would force it
 to equal that small prime), and the only remainders on division by 6 that

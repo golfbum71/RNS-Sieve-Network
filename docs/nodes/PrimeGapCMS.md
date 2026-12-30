@@ -49,7 +49,7 @@ def cms_prime_gap : Prop :=
 
 ## Explanation
 
-Carneiro, Milinovich and Soundararajan (2019): if the Riemann hypothesis holds, then for every x from 4 on there is a prime between x and x plus 22/25 times the square root of x times the logarithm of x. Their proof is Fourier analysis on the zeros of the zeta function, not wheel counting. Cited, not reproduced in Lean; with the Riemann hypothesis now proved (AlpogeRH) the bound holds outright, but the step from the hypothesis to the bound is not formalized here.
+Carneiro, Milinovich and Soundararajan (2019): if the Riemann hypothesis holds, then for every x from 4 on there is a prime between x and x plus 22/25 times the square root of x times the logarithm of x. Their proof is Fourier analysis on the zeros of the zeta function, not wheel counting. Cited, not reproduced in Lean. The statement is conditional on the Riemann hypothesis; AlpogeRH records an outside claim of a proof, which is not checked in this repository.
 
 **Key step:** Cited; recorded as a statement with its source, with the Riemann hypothesis as a named hypothesis, not proved in Lean here.
 
@@ -75,6 +75,7 @@ How this node was found and built, including changes of approach that the final 
 
 - 2026-12-02: AlpogeRH, PrimeGapCMS, BrocardPhases: the Riemann hypothesis as an outside source, the cited prime-gap bound, large-gap windows (draft)
 - 2026-12-30: Tau Ceti tool review (outside-1): a reviewer read Theorem 5 as the window below x; the paper states the window above x, [x, x + 22/25 √x log x]. The verbatim statement and page are now in the locator, with a second paper that cites it the same way; the claim is unchanged.
+- 2026-12-30: Tau Ceti tool review (outside-1, round 3): the docs say the bound is conditional on the Riemann hypothesis and that AlpogeRH records an outside claim not checked here.
 
 ## Used by
 

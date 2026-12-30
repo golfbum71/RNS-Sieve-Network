@@ -24,8 +24,6 @@ that one term only makes the sum smaller, so this follows from their theorem.
 
 Cited, not proved in Lean. Its proof needs exponential-sum estimates for the
 survivor pattern (node `RamanujanSums` holds the basic evaluation).
-Checked numerically on 2026-11-05 for every set of wheels from the primes up
-to 13 at powers 1/2, 1, 2 and 3 (constant at most 2.1 there).
 
 Metadata: `formalization.yaml`.
 -/

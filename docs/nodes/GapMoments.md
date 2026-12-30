@@ -82,6 +82,7 @@ How this node was found and built, including changes of approach that the final 
 
 - 2026-11-05: Fix RamanujanSums build errors; cite BrunTwinSum and GapMoments
 - 2026-11-05: GapMoments: cast the cycle length from Nat, not compute it in Real
+- 2026-12-30: Tau Ceti tool review (outside-1, round 3): the numerical-check note moved from the module docstring to the justification note.
 
 ## Files
 

@@ -34,14 +34,10 @@ factors (cited).
 
 **Dudek–Johnston, Theorem 1.2** (cited): for every n from 1 on, some number
 strictly between n² and (n + 1)² has at most four prime factors, counted with
-repetition. -/
+repetition (Mathlib's `ArithmeticFunction.cardFactors`, written Ω). -/
 def dudek_johnston_statement : Prop :=
-  ∀ n : Nat, 1 ≤ n → ∃ a, n ^ 2 < a ∧ a < (n + 1) ^ 2 ∧ primeOmega a ≤ 4
+  ∀ n : Nat, 1 ≤ n → ∃ a, n ^ 2 < a ∧ a < (n + 1) ^ 2 ∧ ArithmeticFunction.cardFactors a ≤ 4
 ```
-
-**Terms used:**
-
-- `primeOmega` (this node) — The number of prime factors of a number, counted with repetition.
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
@@ -57,6 +53,7 @@ Between every two consecutive squares there is a number with at most four prime 
 
 Published work this node rests on or relates to; each entry says how.
 
+- Geoffrey Fischer, dudek_johnston_rns.lean — the earlier single-file version this node was split from (not in this repository)
 - Adrian W. Dudek, Daniel R. Johnston, [Almost primes between all squares](https://arxiv.org/abs/2501.18048) — Theorem 1.2, cited (not proved in Lean)
 
 ## Related nodes
@@ -70,9 +67,9 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 How this node was found and built, including changes of approach that the final proof does not show.
 
 - 2026-11-04: First batch of 20 nodes split out of dudek_johnston_rns.lean; claims, proofs and Assemble lines written together (commit: All 20 nodes, Assemble, regenerated graph)
+- 2026-12-30: Tau Ceti tool review (outside-1, round 3): primeOmega removed; the claim uses Mathlib's ArithmeticFunction.cardFactors directly (the link lemma in DefinitionLinks is gone); the pointer to the earlier single file is kept only as a source note.
 
 ## Files
 
 - Claims: [`Conclusions.lean`](../../RNSNetwork/Nodes/DudekJohnston/Conclusions.lean)
 - Metadata: [`formalization.yaml`](../../RNSNetwork/Nodes/DudekJohnston/formalization.yaml)
-- Original source file: dudek_johnston_rns.lean

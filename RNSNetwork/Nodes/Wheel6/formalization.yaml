@@ -45,10 +45,12 @@ sources:
   - title: "rns_sieve_6.lean, Part A, Step 1"
     authors: ["Geoffrey Fischer"]
     type: "lean-file"
-    relationship: formalizes
+    relationship: "the earlier single-file version whose proof this node's proof comes from (not in this repository)"
 
 # How the node was found and built (seeded from the commit log, 2026-12-12;
 # add changes of approach and dead ends by hand).
 history:
   - date: "2026-11-03"
     note: "Wheel6 node: claim, metadata, proof"
+  - date: "2026-12-30"
+    note: "Tau Ceti tool review (outside-1, round 3): pointers to the earlier single file moved out of the Lean docstrings into the source note."
