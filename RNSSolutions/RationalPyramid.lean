@@ -83,7 +83,8 @@ theorem pairs_fill_holds : pairs_fill := by
     exact ⟨middle_mem hab, middle_ne_kept hab, rfl, fun h => absurd rfl h⟩
   by_cases h1 : x = (a + b) / 2
   · rw [h1, partner_middle hab, partner_kept]
-    exact ⟨mem_stretch.mpr ⟨Set.left_mem_uIcc, hab⟩, (middle_ne_kept hab).symm, rfl, fun _ h => absurd rfl h⟩
+    exact ⟨mem_stretch.mpr ⟨Set.left_mem_uIcc, hab⟩, (middle_ne_kept hab).symm, rfl,
+      fun _ h => absurd rfl h⟩
   -- Otherwise the mirror image is again neither the kept end nor the middle.
   have hxb : x ≠ b := (mem_stretch.mp hx).2
   have h0' : a + b - x ≠ a := fun h => hxb (by linarith)
