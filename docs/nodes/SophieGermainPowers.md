@@ -15,13 +15,13 @@ $`p`$ is a prime with $`q = 2p+1`$ also prime.
 <a id="pth_power_positions"></a>
 ### `pth_power_positions`
 
-When p and 2p + 1 are both prime, any integer raised to the p-th power lands on just three positions of the wheel of size 2p + 1: 0, 1 or −1.
+When 2p + 1 is prime, any integer raised to the p-th power lands on just three positions of the wheel of size 2p + 1: 0, 1 or −1.
 
 On the wheel of size 2p+1, every p-th power sits at position 0, 1 or -1.
 
 **In mathematical notation:**
 
-For every integer $`t`$:
+For every whole number $`p`$ with $`2p+1`$ prime and every integer $`t`$:
 
 
 ```math
@@ -29,14 +29,15 @@ t^p \equiv 0,\ 1 \text{ or } -1 \pmod q
 ```
 
 ```lean
-/-- In plain words: When p and 2p + 1 are both prime, any integer raised to the p-th power lands on just
-three positions of the wheel of size 2p + 1: 0, 1 or −1.
+/-- In plain words: When 2p + 1 is prime, any integer raised to the p-th power lands on just three
+positions of the wheel of size 2p + 1: 0, 1 or −1. (In the network p is a Sophie Germain prime;
+the wheel's primality is all the count needs.)
 
-**Three positions for p-th powers.** For a prime `p` with `2p + 1` prime,
-every integer's `p`-th power sits at position 0, 1 or -1 on the wheel of size
-`2p + 1`. -/
+**Three positions for p-th powers.** For a whole number `p` with `2p + 1`
+prime, every integer's `p`-th power sits at position 0, 1 or -1 on the wheel of
+size `2p + 1`. -/
 def pth_power_positions : Prop :=
-  ∀ p : Nat, p.Prime → (2 * p + 1).Prime → ∀ t : Int,
+  ∀ p : Nat, (2 * p + 1).Prime → ∀ t : Int,
     ((t ^ p : Int) : ZMod (2 * p + 1)) = 0 ∨ ((t ^ p : Int) : ZMod (2 * p + 1)) = 1 ∨
       ((t ^ p : Int) : ZMod (2 * p + 1)) = -1
 ```
@@ -66,6 +67,7 @@ How this node was found and built, including changes of approach that the final 
 - 2026-11-05: SophieGermainTheorem: fix sign, namespace and deprecations
 - 2026-11-05: Record Sophie Germain's theorem as built clean (2026-11-05)
 - 2026-12-30: Tau Ceti tool review: three_powers_blocked moved to GermainAuxiliary, where it now comes from Germain's general blocking step and the wheel of size 2p + 1 being auxiliary (Geoffrey Fischer's choice: derive it, keep the claim). pth_power_positions uses Mathlib's Euler criterion instead of a re-derivation.
+- 2026-12-30: Tau Ceti tool review: pth_power_positions drops p prime; it needs only the wheel 2p + 1 to be prime (Euler's criterion). The wheel stays prime.
 
 ## Used by
 
