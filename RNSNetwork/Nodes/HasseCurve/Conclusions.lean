@@ -17,10 +17,10 @@ product.
 
 When the wheel size leaves remainder 3 on dividing by 4, the character sum is
 exactly 0 and the curve has exactly `p` points with both coordinates on the
-wheel (the supersingular case). For every odd prime wheel, the square of the
-character sum is at most 4 times the wheel size: Hasse's bound (1933), proved
-here unconditionally from Jacobsthal's sums; the route from Weil's bound for
-three offsets (node `StepanovWeil`) is kept as a second justification.
+wheel (the supersingular case). For every prime wheel, the square of the
+character sum is at most 4 times the wheel size: Hasse's bound (1933), from
+Jacobsthal's sums, and also from Weil's bound for three offsets (node
+`StepanovWeil`).
 
 Proof: `RNSSolutions/HasseCurve.lean`. Metadata: `formalization.yaml`.
 -/
@@ -43,22 +43,21 @@ def three_consecutive_sum_zero : Prop :=
 point at infinity.
 
 **The supersingular count.** On a prime wheel whose size leaves remainder 3
-on dividing by 4, the pairs of positions with the second squared equal to the
-product of three consecutive positions starting at the first number exactly the
-wheel size. -/
+on dividing by 4, the number of pairs `(x, y)` with `y² = x(x + 1)(x + 2)` is
+exactly the wheel size `p`. -/
 def three_consecutive_point_count : Prop :=
   ∀ (p : ℕ) [Fact p.Prime], p % 4 = 3 →
     (Finset.univ.filter (fun q : ZMod p × ZMod p =>
       q.2 ^ 2 = q.1 * (q.1 + 1) * (q.1 + 2))).card = p
 
-/-- In plain words: On every odd prime wheel, the character sum of the product of three consecutive
+/-- In plain words: On every prime wheel, the character sum of the product of three consecutive
 positions, squared, is at most four times the wheel size (Hasse's bound for this curve).
 
-**Hasse's bound.** On every odd prime wheel, the square of the character
+**Hasse's bound.** On every prime wheel, the square of the character
 sum of the product of three consecutive positions is at most 4 times the wheel
-size. -/
+size (on the wheel 2 the sum is 0). -/
 def hasse_bound : Prop :=
-  ∀ (p : ℕ) [Fact p.Prime], p ≠ 2 →
+  ∀ (p : ℕ) [Fact p.Prime],
     (∑ x : ZMod p, quadraticChar (ZMod p) (x * (x + 1) * (x + 2))) ^ 2 ≤ 4 * (p : ℤ)
 
 end RNS.HasseCurve

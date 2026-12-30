@@ -66,8 +66,7 @@ input 1 equals π × (1/2 − x), the sum of the sawtooth wave's Fourier series.
 
 **The sawtooth's Fourier series at 1.** For `0 < x < 1`, Mathlib's
 `sinZeta x`, the continuation of `∑ sin(2π n x) / nˢ`, equals `π (1/2 - x)` at
-1. Proved here from `sawtooth_partial_sums` and the node's claim
-`sin_zeta_at_one_eq_series`. -/
+1. -/
 def sin_zeta_at_one : Prop :=
   ∀ x : ℝ, 0 < x → x < 1 →
     HurwitzZeta.sinZeta (x : UnitAddCircle) 1 = (Real.pi : ℂ) * (1 / 2 - (x : ℂ))
@@ -110,8 +109,8 @@ def sawtooth_partial_sums : Prop :=
 
 **Proof:** `RNS.HurwitzZetaZero.sawtooth_partial_sums_holds` in [`RNSSolutions/HurwitzZetaZero.lean`](../../RNSSolutions/HurwitzZetaZero.lean)
 
-<a id="sin_zeta_at_one_eq_series"></a>
-### `sin_zeta_at_one_eq_series`
+<a id="sawtooth_series_tendsto_sin_zeta"></a>
+### `sawtooth_series_tendsto_sin_zeta`
 
 For any x strictly between 0 and 1, those partial sums tend to Mathlib's sine zeta function at 1, even though Mathlib only has that series where it converges absolutely.
 
@@ -134,7 +133,7 @@ zeta function at 1, even though Mathlib only has that series where it converges 
 partial sums of `∑ sin(2π n x) / n` tend to Mathlib's `sinZeta x` at 1. Mathlib
 gives the series for `sinZeta` only where it converges absolutely (`s > 1`);
 this carries it to the edge, where it converges only conditionally. -/
-def sin_zeta_at_one_eq_series : Prop :=
+def sawtooth_series_tendsto_sin_zeta : Prop :=
   ∀ x : ℝ, 0 < x → x < 1 →
     Filter.Tendsto
       (fun N : ℕ => ∑ n ∈ Finset.range N, (Real.sin (2 * Real.pi * x * n) : ℂ) / (n : ℂ))
@@ -143,7 +142,7 @@ def sin_zeta_at_one_eq_series : Prop :=
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
-**Proof:** `RNS.HurwitzZetaZero.sin_zeta_at_one_eq_series_holds` in [`RNSSolutions/HurwitzZetaZero.lean`](../../RNSSolutions/HurwitzZetaZero.lean)
+**Proof:** `RNS.HurwitzZetaZero.sawtooth_series_tendsto_sin_zeta_holds` in [`RNSSolutions/HurwitzZetaZero.lean`](../../RNSSolutions/HurwitzZetaZero.lean)
 
 ## Explanation
 
@@ -170,6 +169,7 @@ How this node was found and built, including changes of approach that the final 
 - 2026-11-06: HurwitzZetaZero: sinZeta at 1 is the sum of its series (draft)
 - 2026-11-06: HurwitzZetaZero: name the function in the measurability step
 - 2026-11-06: HurwitzZetaZero and GermainCriterion: fully proved from Mathlib; docs and graph
+- 2026-12-30: Tau Ceti tool review (characters-1, round 1): sin_zeta_at_one_eq_series renamed sawtooth_series_tendsto_sin_zeta (it is a limit, not an equality); the unit-circle facts, Dirichlet's test, Abel's limit and the dominated-convergence step are separate lemmas; proof outlines moved out of the claim docstrings.
 
 ## Used by
 

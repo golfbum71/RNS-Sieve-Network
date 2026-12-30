@@ -93,10 +93,10 @@ conclusions:
   designated: lean-proof
 - id: hasse_bound
   declaration: RNS.HasseCurve.hasse_bound
-  summary: "On every odd prime wheel, the squared character sum of the product of three consecutive positions is at most four times the wheel size."
-  plain: "On every odd prime wheel, the character sum of the product of three consecutive positions, squared, is at most four times the wheel size (Hasse's bound for this curve)."
+  summary: "On every prime wheel, the squared character sum of the product of three consecutive positions is at most four times the wheel size."
+  plain: "On every prime wheel, the character sum of the product of three consecutive positions, squared, is at most four times the wheel size (Hasse's bound for this curve)."
   math: |
-    For $p \ne 2$:
+    For every prime $p$:
 
     $$\left(\ \sum_{x \bmod p} \left(\frac{x(x+1)(x+2)}{p}\right)\right)^2 \le 4p$$
   imports:
@@ -143,3 +143,5 @@ history:
     note: "HasseCurve: Jacobsthal's sums, the twist by a square, the second moment and Hasse's bound without Weil (draft)"
   - date: "2026-11-22"
     note: "HasseCurve: Jacobsthal's sums, the second moment and Hasse's bound without Weil, built clean (standard axioms); node list and graph"
+  - date: "2026-12-30"
+    note: "Tau Ceti tool review (characters-1, round 1): hasse_bound holds on the wheel 2 too (the product is always 0 there), so the odd-wheel condition is dropped; the point count uses Mathlib's quadraticChar_card_sqrts_comp; the shared counting and character-sum lemmas moved to RNSSolutions/Shared/QuadraticCharFacts.lean and the helpers are named for their conclusions; the moment proof is split into lemmas."
