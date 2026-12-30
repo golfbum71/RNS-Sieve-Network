@@ -90,14 +90,15 @@ end RNS.BrunHooley
 
 /-! ## The Brun–Hooley bound (Ford, Theorem 2.3)
 
-Sift a finite set of positions `S`, each carrying a value `val n`, by prime
-wheels split into ranges `P i` (`i` in `I`). In range `i` use Brun's sieve
+Sift a finite set of positions `S`, each carrying a value `val n`, by
+wheels (any whole numbers) split into ranges `P i` (`i` in `I`). In range `i` use Brun's sieve
 stopped after the sets of at most `b i` wheels, with `b i` even. Write each
 multiple count as `X` times a product of shares `g q` over the chosen wheels,
 plus a remainder. Then the survivors are at most `X` times, over the ranges,
 the product of one minus the shares plus the total share to the power
 `b i + 1` over its factorial, plus the remainders of all choices of at most
-`b i` wheels from each range. -/
+`b i` wheels from each range. The form for prime wheels in disjoint ranges,
+with one squarefree modulus per choice, is `brun_hooley_bound_primes`. -/
 
 namespace RNS.BrunHooley
 
