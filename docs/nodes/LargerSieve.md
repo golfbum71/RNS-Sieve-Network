@@ -67,7 +67,7 @@ If every wheel leaves at most G positions open, the set has at most (total weigh
 
 **In mathematical notation:**
 
-If $`\nu(q) \le G`$ for every $`q \in Q`$, with $`G \ge 1`$, and $`\frac1G \sum_{q \in Q} \Lambda(q) > \log N`$:
+If $`\nu(q) \le G`$ for every $`q \in Q`$ and $`\frac1G \sum_{q \in Q} \Lambda(q) > \log N`$:
 
 
 ```math
@@ -78,12 +78,12 @@ If $`\nu(q) \le G`$ for every $`q \in Q`$, with $`G \ge 1`$, and $`\frac1G \sum_
 /-- In plain words: If the set sits on at most G positions of every wheel, it has at most (total
 weight − log N) divided by (total weight / G − log N) members.
 
-**Few open positions on every wheel.** If `A` occupies at most `G ≥ 1`
+**Few open positions on every wheel.** If `A` occupies at most `G`
 positions on every wheel of `S` and the total weight over `G` exceeds
 `log N`, then `A` has at most (total weight − log N) / (total weight / G −
 log N) members. -/
 def larger_sieve_few : Prop :=
-  ∀ (A S : Finset Nat) (M N G : Nat), (∀ a ∈ A, M ≤ a ∧ a < M + N) → 1 ≤ G →
+  ∀ (A S : Finset Nat) (M N G : Nat), (∀ a ∈ A, M ≤ a ∧ a < M + N) →
     (∀ q ∈ S, classes A q ≤ G) →
     Real.log N < (∑ q ∈ S, ArithmeticFunction.vonMangoldt q) / G →
     (A.card : ℝ) ≤ (∑ q ∈ S, ArithmeticFunction.vonMangoldt q - Real.log N) /
@@ -124,6 +124,7 @@ How this node was found and built, including changes of approach that the final 
 - 2026-11-08: Plan 11 nodes from Ford Ch. 5-9 and other sieve lecture notes
 - 2026-11-08: LargerSieve: Gallagher's larger sieve and the few-positions corollary (draft)
 - 2026-11-08: GapConstant: avoid rewriting through Nat.Primes; LargerSieve: push Not
+- 2026-12-30: Review fix: dropped a hypothesis that follows from the others (G >= 1 in larger_sieve_few).
 
 ## Files
 
