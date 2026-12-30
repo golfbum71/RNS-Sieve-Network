@@ -37,32 +37,32 @@ def wheel_free (cutoff n : Nat) : Prop := ∀ q ∈ active_primes cutoff, ¬ q �
 /-- In plain words: Between the cut-off and its cube, any number that no prime below the cut-off
 divides is either prime or the product of exactly two primes.
 
-**Prime or semiprime below the cube.** From the cutoff (at least 2) up to
-just below its cube, a number no wheel divides is prime or a product of
-exactly two primes. -/
+**Prime or semiprime below the cube.** Above 1 and below the cube of the
+cutoff, a number no wheel divides is prime or a product of exactly two primes.
+(Such a number is at least the cutoff: its smallest prime factor is.) -/
 def window_almost_prime : Prop :=
-  ∀ cutoff n : Nat, 2 ≤ cutoff → cutoff ≤ n → n < cutoff * cutoff * cutoff →
+  ∀ cutoff n : Nat, 1 < n → n < cutoff * cutoff * cutoff →
     wheel_free cutoff n → n.Prime ∨ n.IsSemiprime
 
 /-- In plain words: In that window, the survivors that are not prime are exactly the products of two
 primes that are each at least the cut-off.
 
-**The composite survivors of the window.** From the cutoff (at least 2) up
-to just below its cube, a number is a composite that no wheel divides exactly
-when it is a product of two primes that are each at least the cutoff. -/
+**The composite survivors of the window.** Above 1 and below the cube of
+the cutoff, a number is a composite that no wheel divides exactly when it is a
+product of two primes that are each at least the cutoff. -/
 def window_composite_iff : Prop :=
-  ∀ cutoff n : Nat, 2 ≤ cutoff → cutoff ≤ n → n < cutoff * cutoff * cutoff →
+  ∀ cutoff n : Nat, 1 < n → n < cutoff * cutoff * cutoff →
     ((wheel_free cutoff n ∧ ¬ n.Prime) ↔
       ∃ p r : Nat, p.Prime ∧ r.Prime ∧ cutoff ≤ p ∧ cutoff ≤ r ∧ n = p * r)
 
 /-- In plain words: In that window, a survivor is prime exactly when it has an odd number of prime
 factors counted with repetition.
 
-**Where parity bites.** From the cutoff (at least 2) up to just below its
-cube, a number no wheel divides is prime exactly when its number of prime
-factors, counted with multiplicity, is odd. -/
+**Where parity bites.** Below the cube of the cutoff, a number no wheel
+divides is prime exactly when its number of prime factors, counted with
+multiplicity, is odd. -/
 def window_prime_iff_odd_factors : Prop :=
-  ∀ cutoff n : Nat, 2 ≤ cutoff → cutoff ≤ n → n < cutoff * cutoff * cutoff →
+  ∀ cutoff n : Nat, n < cutoff * cutoff * cutoff →
     wheel_free cutoff n → (n.Prime ↔ Odd (ArithmeticFunction.cardFactors n))
 
 end RNS.AlmostPrimeWindow

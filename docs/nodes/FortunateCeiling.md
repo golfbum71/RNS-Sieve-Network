@@ -531,6 +531,7 @@ How this node was found and built, including changes of approach that the final 
 - 2026-11-06: FortunateCeiling: Fortune's conjecture and OEIS A038771 from the ceiling (draft)
 - 2026-11-06: FortunateCeiling: fix two omega goals (explicit types)
 - 2026-11-06: FortunateCeiling: built clean; docs and graph
+- 2026-12-30: Tau Ceti tool review (mid-2, round 1): composite_shift_semiprime_below_cube uses the shared WheelFacts.split_below_cube (the same split as AlmostPrimeWindow and ChenWeights).
 
 ## Files
 

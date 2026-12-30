@@ -84,6 +84,8 @@ import RNSSolutions.DiscrepancyBound
 import RNSSolutions.TwinSquareWindow
 import RNSSolutions.PigeonholeWheel
 import RNSSolutions.TwinLift
+import RNSSolutions.AlmostPrimeWindow
+import RNSSolutions.ChenWeights
 import RNSSolutions.BrunSharp
 import RNSSolutions.ErdosSmallGaps
 import RNSSolutions.PrimeNumberTheorem
@@ -1047,3 +1049,10 @@ theorem RNS.TwinLift.twin_lift_count_holds : RNS.TwinLift.twin_lift_count :=
   RNS.TwinLift.twin_lift_count_step RNS.TwinLift.twin_lift_two_blocked_holds
 
 #print axioms RNS.TwinLift.twin_lift_count_holds
+
+/-- `AlmostPrimeWindow` → `ChenWeights`: below the cube, no small factor means at most two prime
+factors. -/
+theorem RNS.ChenWeights.chen_weight_le_holds : RNS.ChenWeights.chen_weight_le :=
+  RNS.ChenWeights.chen_weight_le_step RNS.AlmostPrimeWindow.window_almost_prime_holds
+
+#print axioms RNS.ChenWeights.chen_weight_le_holds

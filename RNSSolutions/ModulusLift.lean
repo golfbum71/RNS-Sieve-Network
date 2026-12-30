@@ -53,7 +53,12 @@ theorem far_scale_holds : far_scale := by
 /-- The claim `good_lifts`, from `far_scale`. -/
 theorem good_lifts_step (h : far_scale) : good_lifts := by
   -- A good time at `d` parts is some step `t` that puts every runner far away.
-  intro n d d' R hd' hdd ⟨t, ht⟩
+  intro n d d' R hdd ⟨t, ht⟩
+  -- With no parts (`d' = 0`) the step 0 works: every runner is at the start, which counts as far.
+  rcases Nat.eq_zero_or_pos d' with rfl | hd'
+  · refine ⟨0, fun r _ => ?_⟩
+    unfold far
+    simp
   -- Write the multiple as d × e.
   obtain ⟨e, rfl⟩ := hdd
   -- e is positive.
@@ -92,12 +97,12 @@ theorem good_residues_holds : good_residues := by
 /-- The claim `good_at_map_emod_of_dvd`, from `good_lifts` and `good_residues`. -/
 theorem good_at_map_emod_of_dvd_step (hL : good_lifts) (hR : good_residues) :
     good_at_map_emod_of_dvd := by
-  intro n d d' R hd' hdd hgood
+  intro n d d' R hdd hgood
   -- Replace the remainders by the speeds themselves (only remainders matter),
   rw [hR n d R] at hgood
   rw [hR n d' R]
   -- then lift from the cycle to its multiple.
-  exact hL n d d' R hd' hdd hgood
+  exact hL n d d' R hdd hgood
 
 /-- The claim `good_at_map_emod_of_dvd`, proved outright by plugging in the two claims above. -/
 theorem good_at_map_emod_of_dvd_holds : good_at_map_emod_of_dvd :=

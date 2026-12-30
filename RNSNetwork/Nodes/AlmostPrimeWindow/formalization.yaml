@@ -28,9 +28,9 @@ node:
 conclusions:
 - id: window_almost_prime
   declaration: RNS.AlmostPrimeWindow.window_almost_prime
-  summary: From the cutoff up to its cube, a number no wheel divides is a prime or a product of two
+  summary: Above 1 and below the cube of the cutoff, a number no wheel divides is a prime or a product of two
     primes.
-  plain: "Between the cut-off and its cube, any number that no prime below the cut-off divides is either prime or the product of exactly two primes."
+  plain: "Above 1 and below the cube of the cut-off, any number that no prime below the cut-off divides is either prime or the product of exactly two primes."
   math: |
     $$n \text{ wheel-free} \ \Longrightarrow \ n \text{ is a prime or a semiprime}$$
   imports: []
@@ -99,3 +99,5 @@ history:
     note: "AlmostPrimeWindow: survivors between the cutoff and its cube (draft)"
   - date: "2026-11-06"
     note: "AlmostPrimeWindow: built clean; docs and graph"
+  - date: "2026-12-30"
+    note: "Tau Ceti tool review (mid-2, round 1): the three claims need only n above 1 (the last none), not cutoff ≥ 2 and n ≥ cutoff (a wheel-free n above 1 is at least the cutoff); the two-prime split is the shared WheelFacts.split_below_cube, also used by FortunateCeiling and ChenWeights."

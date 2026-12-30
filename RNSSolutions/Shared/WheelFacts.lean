@@ -201,4 +201,46 @@ theorem w_ap_offsets_of_not_dvd {d k p : Nat} (hp : p.Prime) (hnd : ¬ p ∣ d) 
           Finset.card_le_card
             (Finset.image_subset_image (Finset.range_subset_range.mpr (min_le_left k p)))
 
+/-- **Key.** A composite number below `L³` whose prime factors are all at least `L` is its smallest
+prime factor times one more prime, both at least `L`, the smaller first. (If the cofactor were
+composite it would be at least `L²`, and the number at least `L³`.) Shared by `AlmostPrimeWindow`,
+`FortunateCeiling` and `ChenWeights`. -/
+theorem split_below_cube {L n : Nat} (hn : 1 < n) (hnp : ¬ n.Prime) (hcube : n < L * L * L)
+    (hge : ∀ q, q.Prime → q ∣ n → L ≤ q) :
+    ∃ p r : Nat, p.Prime ∧ r.Prime ∧ L ≤ p ∧ p ≤ r ∧ n = p * r := by
+  -- Let p be the smallest prime factor of n; it is at least L, and at most every prime factor.
+  have hpP : n.minFac.Prime := Nat.minFac_prime (by omega)
+  have hpL : L ≤ n.minFac := hge _ hpP (Nat.minFac_dvd n)
+  have hple : ∀ q, q.Prime → q ∣ n → n.minFac ≤ q :=
+    fun q hq hqn => Nat.minFac_le_of_dvd hq.two_le hqn
+  -- Write n = p × r.
+  obtain ⟨r, hr⟩ := Nat.minFac_dvd n
+  generalize n.minFac = p at hr hpP hpL hple
+  -- r is not 1 (n is not prime) and not 0 (n is above 1).
+  have hr1 : r ≠ 1 := by
+    rintro rfl
+    exact hnp (by rw [hr, mul_one]; exact hpP)
+  have hr0 : r ≠ 0 := by
+    rintro rfl
+    rw [mul_zero] at hr
+    omega
+  -- r divides n.
+  have hrn : r ∣ n := ⟨p, by rw [hr, Nat.mul_comm]⟩
+  -- r is prime:
+  have hrp : r.Prime := by
+    -- otherwise its smallest prime factor divides n, so is at least L,
+    by_contra hrp
+    have hdm : r.minFac ∣ n := (Nat.minFac_dvd r).trans hrn
+    have hL2 : L ≤ r.minFac := hge _ (Nat.minFac_prime hr1) hdm
+    -- its square is at most r, so r is at least L²,
+    have hsq : r.minFac ^ 2 ≤ r := Nat.minFac_sq_le_self (by omega) hrp
+    rw [pow_two] at hsq
+    have hLLr : L * L ≤ r := le_trans (Nat.mul_le_mul hL2 hL2) hsq
+    -- and then n = p × r is at least L³. Contradiction.
+    have hbig : L * L * L ≤ n := by
+      rw [hr, Nat.mul_comm (L * L) L]
+      exact Nat.mul_le_mul hpL hLLr
+    omega
+  exact ⟨p, r, hpP, hrp, hpL, hple r hrp hrn, hr⟩
+
 end RNS.WheelFacts

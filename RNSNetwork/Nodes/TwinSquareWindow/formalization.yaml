@@ -18,8 +18,7 @@ node:
     open on every wheel up to p; each twin pair picks its own p, the largest prime
     whose square is at most the pair's top. An elementary consequence of the
     square-root test for primality (the sieve of Eratosthenes); no published source
-    for the equivalence in this form was found. The wheel wording was introduced by
-    Claude in a discussion with Geoffrey Fischer on 2026-12-09. It restates the
+    for the equivalence in this form was found. It restates the
     conjecture; it does not prove it.
   key_step: "open_below_next_square_step: below the next prime's square, any composite number would have a prime factor below that next prime, so at most the current prime; a number avoiding all of those must be prime (SquareRootShield)."
   notation: |
@@ -71,12 +70,6 @@ conclusions:
         note: "Lean proof of the step from the imported claim, taken as a named hypothesis; assembled and checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet. Uses Bertrand's postulate from Mathlib."
     designated: lean-proof
 
-open_statements:
-  - id: twin_prime_conjecture
-    summary: "Twin primes exist beyond every bound."
-    math: |
-      $$\text{for every } N \text{ there is } t \ge N \text{ with } t,\ t+2 \text{ both prime}$$
-
 sources:
   - title: "Sieve of Eratosthenes (Wikipedia)"
     url: "https://en.wikipedia.org/wiki/Sieve_of_Eratosthenes"
@@ -90,7 +83,7 @@ related:
   - node: TwinLift
     note: "viable twin positions survive every wheel; this node says which ones are twin primes: those landing below the next prime's square"
   - node: TwinIndexForms
-    note: "a second exact restatement of the twin prime conjecture, in index form"
+    note: "a second exact restatement of the twin prime conjecture, in index form; twin_window_iff uses its twin_prime_conjecture"
   - node: HardyLittlewood
     note: "the twin prime conjecture and its quantitative form"
 
@@ -103,3 +96,5 @@ history:
     note: "TwinSquareWindow: case split and the window predicate, fixes from the first build"
   - date: "2026-12-10"
     note: "TwinSquareWindow: built clean (standard axioms); node list, graph and wheel site regenerated"
+  - date: "2026-12-30"
+    note: "Tau Ceti tool review (mid-2, round 1): the wheel wording was introduced by Claude in a discussion with Geoffrey Fischer on 2026-12-09 (moved here from the description). The node's own next_prime_after, open_upto and twin_prime_conjecture are replaced by the Vocabulary's consecutive_primes and legendre_blocked and by TwinIndexForms.twin_prime_conjecture (open_below_next_square now takes p prime, as consecutive primes); the window choice is its own lemma; the link lemmas in DefinitionLinks are gone."

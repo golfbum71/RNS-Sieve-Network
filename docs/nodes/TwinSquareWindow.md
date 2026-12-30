@@ -36,18 +36,18 @@ n \text{ is open to } p \ \Longrightarrow \ n \text{ is prime}
 /-- In plain words: Between a prime and the square of the next prime, any number that no prime up to
 the first prime divides is itself prime.
 
-**Open below the next square means prime.** If `q` is the next prime after
-`p`, a number from 2 up, above `p` and below `q²`, open on every wheel up to
-`p`, is prime. -/
+**Open below the next square means prime.** If `p` and `q` are consecutive
+primes, a number from 2 up, above `p` and below `q²`, that no prime up to `p`
+divides, is prime. -/
 def open_below_next_square : Prop :=
-  ∀ p q n : Nat, next_prime_after p q → 2 ≤ n → p < n → n < q * q →
-    open_upto p n → n.Prime
+  ∀ p q n : Nat, consecutive_primes p q → 2 ≤ n → p < n → n < q * q →
+    ¬ legendre_blocked p n → n.Prime
 ```
 
 **Terms used:**
 
-- `next_prime_after` (this node) — `q` is the next prime after `p`: prime, above `p`, with no prime between.
-- `open_upto` (this node) — `n` is open on every wheel up to `p`: no prime up to `p` divides it.
+- `consecutive_primes` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — Two primes with no prime strictly between them.
+- `legendre_blocked` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — A number is blocked by the wheels up to `n` when one of the primes at or below `n` divides it.
 
 **Rests on:** [`SquareRootShield.square_root_shield`](SquareRootShield.md#square_root_shield)
 
@@ -72,46 +72,25 @@ prime has a twin pair between itself and the square of the next prime, with neit
 divisible by any prime up to it.
 
 **Twin primes as open pairs in the window.** The twin prime conjecture
-holds exactly when, beyond every bound, some prime `p` has an open twin pair
-between `p` and the next prime's square. -/
+(`TwinIndexForms.twin_prime_conjecture`) holds exactly when, beyond every
+bound, some prime `p` has an open twin pair between `p` and the next prime's
+square. -/
 def twin_window_iff : Prop :=
-  twin_prime_conjecture ↔ ∀ N : Nat, ∃ p : Nat, N ≤ p ∧ p.Prime ∧ twin_in_window p
+  RNS.TwinIndexForms.twin_prime_conjecture ↔ ∀ N : Nat, ∃ p : Nat, N ≤ p ∧ twin_in_window p
 ```
 
 **Terms used:**
 
-- `twin_prime_conjecture` (this node) — The twin prime conjecture: twin pairs beyond every bound.
-- `twin_in_window` (this node) — A pair `n, n + 2` above `p` and below the next prime's square, both open on every wheel up to `p`.
+- `twin_prime_conjecture` ([`TwinIndexForms`](TwinIndexForms.md)) — The twin prime conjecture: twin pairs beyond every bound.
+- `twin_in_window` (this node) — For a prime `p`, a pair `n, n + 2` above `p` and below the next prime's square, neither divisible by any prime up to `p`.
 
 **Rests on:** [`SquareRootShield.square_root_shield`](SquareRootShield.md#square_root_shield)
 
 **Proof:** `RNS.TwinSquareWindow.twin_window_iff_step` in [`RNSSolutions/TwinSquareWindow.lean`](../../RNSSolutions/TwinSquareWindow.lean); joined to its inputs in [`RNSSolutions/Assemble.lean`](../../RNSSolutions/Assemble.lean)
 
-## Open statements (stated, never claimed)
-
-Written out exactly in `Conclusions.lean` so the claims above can refer to them; nothing here is proved.
-
-<a id="twin_prime_conjecture"></a>
-### `twin_prime_conjecture` (open)
-
-Twin primes exist beyond every bound.
-
-**In mathematical notation:**
-
-```math
-\text{for every } N \text{ there is } t \ge N \text{ with } t,\ t+2 \text{ both prime}
-```
-
-```lean
-/-- The twin prime conjecture: twin pairs beyond every bound. Stated, never
-claimed. -/
-def twin_prime_conjecture : Prop :=
-  ∀ N : Nat, ∃ t : Nat, N ≤ t ∧ t.Prime ∧ (t + 2).Prime
-```
-
 ## Explanation
 
-Freeze the wheels up to a prime p and let q be the next prime. Between p and q² a composite number always carries one of the frozen wheels, so a number there that no frozen wheel blocks is prime. Hence the twin prime conjecture says exactly that, for infinitely many p, some pair n, n + 2 lies between p and q² with both numbers open on every wheel up to p; each twin pair picks its own p, the largest prime whose square is at most the pair's top. An elementary consequence of the square-root test for primality (the sieve of Eratosthenes); no published source for the equivalence in this form was found. The wheel wording was introduced by Claude in a discussion with Geoffrey Fischer on 2026-12-09. It restates the conjecture; it does not prove it.
+Freeze the wheels up to a prime p and let q be the next prime. Between p and q² a composite number always carries one of the frozen wheels, so a number there that no frozen wheel blocks is prime. Hence the twin prime conjecture says exactly that, for infinitely many p, some pair n, n + 2 lies between p and q² with both numbers open on every wheel up to p; each twin pair picks its own p, the largest prime whose square is at most the pair's top. An elementary consequence of the square-root test for primality (the sieve of Eratosthenes); no published source for the equivalence in this form was found. It restates the conjecture; it does not prove it.
 
 **What it adds:** SquareRootShield certifies one number at a time; this node turns it into the window where the frozen wheels alone decide primality, and states the twin prime conjecture as a statement about that window.
 
@@ -130,7 +109,7 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 
 - [`BirdseySchay`](BirdseySchay.md) — counts twin pairs below the prime squares (a heuristic); this node is the qualitative equivalence with no counting
 - [`TwinLift`](TwinLift.md) — viable twin positions survive every wheel; this node says which ones are twin primes: those landing below the next prime's square
-- [`TwinIndexForms`](TwinIndexForms.md) — a second exact restatement of the twin prime conjecture, in index form
+- [`TwinIndexForms`](TwinIndexForms.md) — a second exact restatement of the twin prime conjecture, in index form; twin_window_iff uses its twin_prime_conjecture
 - [`HardyLittlewood`](HardyLittlewood.md) — the twin prime conjecture and its quantitative form
 
 ## History
@@ -140,6 +119,7 @@ How this node was found and built, including changes of approach that the final 
 - 2026-12-10: TwinSquareWindow: twin prime conjecture as open pairs below the next prime's square, from SquareRootShield (draft)
 - 2026-12-10: TwinSquareWindow: case split and the window predicate, fixes from the first build
 - 2026-12-10: TwinSquareWindow: built clean (standard axioms); node list, graph and wheel site regenerated
+- 2026-12-30: Tau Ceti tool review (mid-2, round 1): the wheel wording was introduced by Claude in a discussion with Geoffrey Fischer on 2026-12-09 (moved here from the description). The node's own next_prime_after, open_upto and twin_prime_conjecture are replaced by the Vocabulary's consecutive_primes and legendre_blocked and by TwinIndexForms.twin_prime_conjecture (open_below_next_square now takes p prime, as consecutive primes); the window choice is its own lemma; the link lemmas in DefinitionLinks are gone.
 
 ## Files
 

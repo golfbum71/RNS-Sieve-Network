@@ -93,3 +93,5 @@ history:
     note: "EulerFactorZeros, OrbitalTrace: zeros of one wheel's Euler factor, no common zero for two wheels, the trace on a wheel's loop by Poisson summation and its vanishing below the wheel (draft)"
   - date: "2026-11-21"
     note: "EulerFactorZeros, OrbitalTrace: no common zero for two wheels, the trace on a wheel's loop vanishes below the wheel, built clean (standard axioms); node list and graph"
+  - date: "2026-12-30"
+    note: "Tau Ceti tool review (mid-2, round 1): kept for prime wheels by Geoffrey Fischer's choice (the Euler factors of zeta); the docstring notes the same zeros hold for any p > 1."

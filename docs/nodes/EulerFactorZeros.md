@@ -30,7 +30,10 @@ For a prime p, the Euler factor 1 - p^(-s) vanishes exactly at the whole multipl
 exactly at whole-number multiples of 2πi divided by log p.
 
 **The zeros of one wheel's Euler factor.** For a prime `p`, the Euler
-factor `1 - p^(-s)` vanishes exactly at the whole multiples of `2πi / log p`. -/
+factor `1 - p^(-s)` vanishes exactly at the whole multiples of `2πi / log p`.
+Stated for prime wheels on purpose (Geoffrey Fischer's choice): these are the
+factors of the zeta function's Euler product. The same zeros hold for any
+whole number `p > 1`; the proof uses only `p ≠ 0` and `log p ≠ 0`. -/
 def euler_factor_zeros : Prop :=
   ∀ p : ℕ, p.Prime → ∀ s : ℂ,
     (1 : ℂ) - (p : ℂ) ^ (-s) = 0 ↔
@@ -133,6 +136,7 @@ How this node was found and built, including changes of approach that the final 
 
 - 2026-11-21: EulerFactorZeros, OrbitalTrace: zeros of one wheel's Euler factor, no common zero for two wheels, the trace on a wheel's loop by Poisson summation and its vanishing below the wheel (draft)
 - 2026-11-21: EulerFactorZeros, OrbitalTrace: no common zero for two wheels, the trace on a wheel's loop vanishes below the wheel, built clean (standard axioms); node list and graph
+- 2026-12-30: Tau Ceti tool review (mid-2, round 1): kept for prime wheels by Geoffrey Fischer's choice (the Euler factors of zeta); the docstring notes the same zeros hold for any p > 1.
 
 ## Files
 

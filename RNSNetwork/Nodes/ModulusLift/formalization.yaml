@@ -143,3 +143,5 @@ history:
     note: "ModulusLift, FieldSizeTimes: built clean (standard axioms); node list and graph with LonelyConnections, JacobsthalTightness"
   - date: "2026-12-28"
     note: "Outside review: bad_lists_lift renamed good_at_map_emod_of_dvd and proper_lifts renamed gcd_ne_one_of_dvd, after what they conclude; statements unchanged"
+  - date: "2026-12-30"
+    note: "Tau Ceti tool review (mid-2, round 1): good_lifts and good_at_map_emod_of_dvd drop the condition that the multiple is positive (with no parts the step 0 is far for every runner)."
