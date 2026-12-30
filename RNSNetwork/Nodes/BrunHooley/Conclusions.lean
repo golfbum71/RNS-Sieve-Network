@@ -33,12 +33,13 @@ number no wheel divides, and at least 0 at every other number.
 * **The product is an upper sieve.** The combined sieve sum is at least 1 at
   every number that no wheel of any range divides, and at least 0 elsewhere.
 
-For the expansion and Lemma 2.1 the wheels need not be primes and the
-ranges need not be disjoint. The three bound claims are stated for prime
-wheels, as everywhere in the RNS wheel; their proofs do not use primality.
-Each choice's remainder is the remainder of one squarefree modulus (the
-product of the chosen wheels) when the ranges are disjoint and the wheels
-are distinct primes.
+In the expansion, Lemma 2.1 and the three general bounds the wheels need
+not be primes and the ranges need not be disjoint (in the RNS wheel they
+are primes). `brun_hooley_bound_primes` is Ford's own form: prime wheels in
+disjoint ranges, where each choice's remainder is the remainder of one
+squarefree modulus, the product of the chosen wheels. Primality is used
+there: a product of distinct primes divides a number exactly when each of
+them does.
 
 Proof: `RNSSolutions/BrunHooley.lean`. Rests on `BrunTruncation`.
 Metadata: `formalization.yaml`.
@@ -127,7 +128,7 @@ range's survival product plus a truncation error), plus the remainders of all th
 (Ford, Theorem 2.3).
 
 **The Brun–Hooley bound** (Ford, Theorem 2.3, before the exponential
-step). For prime wheels in ranges, even stopping points, `X ≥ 0` and shares
+step). For wheels in ranges (any whole numbers), even stopping points, `X ≥ 0` and shares
 between 0 and 1: the sifted positions are at most `X` times the product over
 the ranges of (the product of one minus the shares, plus the total share to
 the power `b i + 1` over `(b i + 1)!`), plus the absolute remainders of the
@@ -135,12 +136,44 @@ choices of at most `b i` wheels from each range. -/
 def brun_hooley_bound : Prop :=
   ∀ (I : Finset ℕ) (P : ℕ → Finset ℕ) (b : ℕ → ℕ) (S : Finset ℕ) (val : ℕ → ℕ) (X : ℝ)
     (g : ℕ → ℝ),
-    (∀ i ∈ I, Even (b i)) → (∀ i ∈ I, ∀ q ∈ P i, q.Prime) → 0 ≤ X →
+    (∀ i ∈ I, Even (b i)) → 0 ≤ X →
     (∀ i ∈ I, ∀ q ∈ P i, 0 ≤ g q ∧ g q ≤ 1) →
     ((sifted_positions I P S val).card : ℝ) ≤
       X * ∏ i ∈ I, (∏ q ∈ P i, (1 - g q) +
         (∑ q ∈ P i, g q) ^ (b i + 1) / ((b i + 1).factorial : ℝ)) +
       ∑ c ∈ I.pi (fun i => small_sets (P i) (b i)), |choice_remainder I S val X g c|
+
+/-- The modulus of a choice: the product of all the chosen wheels. -/
+def choice_modulus (I : Finset ℕ) (c : (i : ℕ) → i ∈ I → Finset ℕ) : ℕ :=
+  ∏ x ∈ I.attach, ∏ q ∈ c x.1 x.2, q
+
+/-- The remainder of a choice read per modulus: the number of positions of `S`
+whose values the choice's modulus divides, minus `X` times the product of the
+shares of the chosen wheels. -/
+noncomputable def modulus_remainder (I : Finset ℕ) (S : Finset ℕ) (val : ℕ → ℕ) (X : ℝ)
+    (g : ℕ → ℝ) (c : (i : ℕ) → i ∈ I → Finset ℕ) : ℝ :=
+  ((S.filter (fun n => choice_modulus I c ∣ val n)).card : ℝ) -
+    X * ∏ x ∈ I.attach, ∏ q ∈ c x.1 x.2, g q
+
+/-- In plain words: For prime wheels in disjoint ranges, the Brun-Hooley bound holds with each
+remainder read for one squarefree modulus, the product of the chosen wheels (Ford's form of
+Theorem 2.3).
+
+**The Brun–Hooley bound for prime wheels** (Ford, Theorem 2.3 as stated).
+With prime wheels and disjoint ranges, each choice of at most `b i` wheels
+from each range has one squarefree modulus, the product of its wheels, and
+the bound holds with the remainders of those moduli: the count of positions
+whose value the modulus divides, minus `X` times the product of the shares. -/
+def brun_hooley_bound_primes : Prop :=
+  ∀ (I : Finset ℕ) (P : ℕ → Finset ℕ) (b : ℕ → ℕ) (S : Finset ℕ) (val : ℕ → ℕ) (X : ℝ)
+    (g : ℕ → ℝ),
+    (∀ i ∈ I, Even (b i)) → (∀ i ∈ I, ∀ q ∈ P i, q.Prime) →
+    (∀ i ∈ I, ∀ j ∈ I, i ≠ j → Disjoint (P i) (P j)) → 0 ≤ X →
+    (∀ i ∈ I, ∀ q ∈ P i, 0 ≤ g q ∧ g q ≤ 1) →
+    ((sifted_positions I P S val).card : ℝ) ≤
+      X * ∏ i ∈ I, (∏ q ∈ P i, (1 - g q) +
+        (∑ q ∈ P i, g q) ^ (b i + 1) / ((b i + 1).factorial : ℝ)) +
+      ∑ c ∈ I.pi (fun i => small_sets (P i) (b i)), |modulus_remainder I S val X g c|
 
 end RNS.BrunHooley
 
@@ -170,7 +203,7 @@ divided by the range's product, plus the absolute remainders. -/
 def brun_hooley_bound_exp : Prop :=
   ∀ (I : Finset ℕ) (P : ℕ → Finset ℕ) (b : ℕ → ℕ) (S : Finset ℕ) (val : ℕ → ℕ) (X : ℝ)
     (g : ℕ → ℝ),
-    (∀ i ∈ I, Even (b i)) → (∀ i ∈ I, ∀ q ∈ P i, q.Prime) → 0 ≤ X →
+    (∀ i ∈ I, Even (b i)) → 0 ≤ X →
     (∀ i ∈ I, ∀ q ∈ P i, 0 ≤ g q ∧ g q < 1) →
     ((sifted_positions I P S val).card : ℝ) ≤
       X * (∏ i ∈ I, ∏ q ∈ P i, (1 - g q)) *
@@ -197,7 +230,7 @@ only on `L` and `v`, not on the number of ranges. -/
 def brun_hooley_order : Prop :=
   ∀ (I : Finset ℕ) (P : ℕ → Finset ℕ) (b : ℕ → ℕ) (S : Finset ℕ) (val : ℕ → ℕ) (X : ℝ)
     (g : ℕ → ℝ) (L v : ℝ),
-    (∀ i ∈ I, Even (b i)) → Set.InjOn b I → (∀ i ∈ I, ∀ q ∈ P i, q.Prime) → 0 ≤ X →
+    (∀ i ∈ I, Even (b i)) → Set.InjOn b I → 0 ≤ X →
     (∀ i ∈ I, ∀ q ∈ P i, 0 ≤ g q ∧ g q < 1) → (∀ i ∈ I, ∑ q ∈ P i, g q ≤ L) →
     0 < v → (∀ i ∈ I, v ≤ ∏ q ∈ P i, (1 - g q)) →
     ((sifted_positions I P S val).card : ℝ) ≤
