@@ -66,7 +66,7 @@ middle.
 a different number, and has the first number as its own partner; apart from the
 kept end and the middle, the two add to the sum of the ends. -/
 def pairs_fill : Prop :=
-  ∀ kept left_out : ℝ, kept ≠ left_out → ∀ x ∈ stretch kept left_out,
+  ∀ kept left_out : ℝ, ∀ x ∈ stretch kept left_out,
     partner kept left_out x ∈ stretch kept left_out ∧ partner kept left_out x ≠ x ∧
     partner kept left_out (partner kept left_out x) = x ∧
     (x ≠ kept → x ≠ (kept + left_out) / 2 → x + partner kept left_out x = kept + left_out)
@@ -79,7 +79,7 @@ you the start it came from.
 start holds the same two numbers as a room on the stretch from the same kept
 end to another, the starts are equal. -/
 def room_has_one_start : Prop :=
-  ∀ kept start₁ start₂ : ℝ, start₁ ≠ kept → start₂ ≠ kept →
+  ∀ kept start₁ start₂ : ℝ,
     ∀ x ∈ stretch kept start₁, ∀ y ∈ stretch kept start₂,
       ({x, partner kept start₁ x} : Set ℝ) = {y, partner kept start₂ y} → start₁ = start₂
 

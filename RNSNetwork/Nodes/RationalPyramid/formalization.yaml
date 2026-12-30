@@ -44,7 +44,7 @@ conclusions:
     summary: "For any two different ends, sending a number to its partner pairs off the reals from the kept end to the left-out end two to a room, adding to the sum of the ends except for the kept end with the middle."
     plain: "Pick any two different points on the number line, keep one and leave out the other; the real numbers from one to the other pair off exactly two to a room with none left over, and every pair adds to the two ends added together, except the room shared by the kept end and the middle."
     math: |
-      For all real $a \ne b$ and every $x \in S(a, b)$:
+      For all real $a, b$ and every $x \in S(a, b)$ (a stretch with a number on it has $a \ne b$):
 
       $$\begin{aligned} & P_{a,b}(x) \in S(a, b), \quad P_{a,b}(x) \ne x, \quad P_{a,b}(P_{a,b}(x)) = x, \\ & x + P_{a,b}(x) = a + b \text{ unless } x = a \text{ or } x = \tfrac{a+b}{2} \end{aligned}$$
     imports: []
@@ -61,7 +61,7 @@ conclusions:
     summary: "If a room on the stretch from a kept end to one start holds the same two numbers as a room on the stretch from the same kept end to another, the two starts are equal."
     plain: "Keep one end fixed anywhere on the number line and measure to any start other than that end; the same two numbers never share a room under two different starts, so a pair tells you the start it came from."
     math: |
-      For all real $a$, $s, t \ne a$, $x \in S(a, s)$ and $y \in S(a, t)$:
+      For all real $a$, $s$, $t$, $x \in S(a, s)$ and $y \in S(a, t)$:
 
       $$\{x, P_{a,s}(x)\} = \{y, P_{a,t}(y)\} \implies s = t$$
     imports: []
@@ -285,3 +285,5 @@ history:
     note: "Tau Ceti tool review, round 4: start_and_multiple now needs only that top and bottom are not both 0; endless_skips_one_value now needs a positive bottom (any top), so every value it names is a real fraction rather than Lean's x/0 = 0."
   - date: "2026-12-30"
     note: "Geoffrey Fischer's points, added as claims: any two stretches match one to one (stretches_match), the line is whole-numbered copies of one stretch whatever its length (line_in_copies), so one stretch matches the whole line (stretch_matches_line); and the whole-line walk from 0/1 between -1/0 and 1/0, which closes in on every real number, negatives included (line_trail_closes_in, line_turns_determine_number)."
+  - date: "2026-12-30"
+    note: "Tau Ceti tool review, round 5: pairs_fill and room_has_one_start drop the different-ends conditions, which already follow from a number lying on the stretch."

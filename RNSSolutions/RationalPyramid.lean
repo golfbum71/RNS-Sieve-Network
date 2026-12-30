@@ -35,6 +35,12 @@ private theorem mem_stretch {a b x : ℝ} : x ∈ stretch a b ↔ x ∈ Set.uIcc
   unfold stretch
   rw [Set.mem_diff, Set.mem_singleton_iff]
 
+/-- **Routine.** A stretch with a number on it has two different ends. -/
+private theorem ne_of_mem_stretch {a b x : ℝ} (hx : x ∈ stretch a b) : a ≠ b := by
+  intro hab
+  rw [hab, mem_stretch, Set.uIcc_self, Set.mem_singleton_iff] at hx
+  exact hx.2 hx.1
+
 /-- **Routine.** The partner of the kept end is the middle. -/
 private theorem partner_kept (a b : ℝ) : partner a b a = (a + b) / 2 := by
   unfold partner
@@ -79,7 +85,8 @@ private theorem mirror_mem {a b x : ℝ} (hx : x ∈ stretch a b) (h0 : x ≠ a)
 
 /-- The claim `pairs_fill`. -/
 theorem pairs_fill_holds : pairs_fill := by
-  intro a b hab x hx
+  intro a b x hx
+  have hab := ne_of_mem_stretch hx
   -- Three cases: the number is the kept end, the middle, or anything else.
   by_cases h0 : x = a
   · rw [h0, partner_kept, partner_middle hab]
@@ -125,7 +132,9 @@ private theorem start_of_partner {a start x : ℝ} (hs : start ≠ a) (hx : x �
 
 /-- The claim `room_has_one_start`. -/
 theorem room_has_one_start_holds : room_has_one_start := by
-  intro a r s hr hs x hx y hy hroom
+  intro a r s x hx y hy hroom
+  have hr := (ne_of_mem_stretch hx).symm
+  have hs := (ne_of_mem_stretch hy).symm
   -- Read each start back from its room; the rooms are equal, in one order or the other.
   have h1 := start_of_partner hr hx
   have h2 := start_of_partner hs hy

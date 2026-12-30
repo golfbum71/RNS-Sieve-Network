@@ -25,7 +25,7 @@ For any two different ends, sending a number to its partner pairs off the reals 
 
 **In mathematical notation:**
 
-For all real $`a \ne b`$ and every $`x \in S(a, b)`$:
+For all real $`a, b`$ and every $`x \in S(a, b)`$ (a stretch with a number on it has $`a \ne b`$):
 
 
 ```math
@@ -42,7 +42,7 @@ middle.
 a different number, and has the first number as its own partner; apart from the
 kept end and the middle, the two add to the sum of the ends. -/
 def pairs_fill : Prop :=
-  ∀ kept left_out : ℝ, kept ≠ left_out → ∀ x ∈ stretch kept left_out,
+  ∀ kept left_out : ℝ, ∀ x ∈ stretch kept left_out,
     partner kept left_out x ∈ stretch kept left_out ∧ partner kept left_out x ≠ x ∧
     partner kept left_out (partner kept left_out x) = x ∧
     (x ≠ kept → x ≠ (kept + left_out) / 2 → x + partner kept left_out x = kept + left_out)
@@ -66,7 +66,7 @@ If a room on the stretch from a kept end to one start holds the same two numbers
 
 **In mathematical notation:**
 
-For all real $`a`$, $`s, t \ne a`$, $`x \in S(a, s)`$ and $`y \in S(a, t)`$:
+For all real $`a`$, $`s`$, $`t`$, $`x \in S(a, s)`$ and $`y \in S(a, t)`$:
 
 
 ```math
@@ -82,7 +82,7 @@ you the start it came from.
 start holds the same two numbers as a room on the stretch from the same kept
 end to another, the starts are equal. -/
 def room_has_one_start : Prop :=
-  ∀ kept start₁ start₂ : ℝ, start₁ ≠ kept → start₂ ≠ kept →
+  ∀ kept start₁ start₂ : ℝ,
     ∀ x ∈ stretch kept start₁, ∀ y ∈ stretch kept start₂,
       ({x, partner kept start₁ x} : Set ℝ) = {y, partner kept start₂ y} → start₁ = start₂
 ```
@@ -475,6 +475,7 @@ How this node was found and built, including changes of approach that the final 
 - 2026-12-30: Tau Ceti tool review, round 2, Geoffrey Fischer's choice: trail_closes_in and turns_determine_number widened from positive irrationals to every number from 0 up. A rational may land on its left neighbor and the walk then closes in from above; irrationality was only used to keep the number strictly above the left neighbor.
 - 2026-12-30: Tau Ceti tool review, round 4: start_and_multiple now needs only that top and bottom are not both 0; endless_skips_one_value now needs a positive bottom (any top), so every value it names is a real fraction rather than Lean's x/0 = 0.
 - 2026-12-30: Geoffrey Fischer's points, added as claims: any two stretches match one to one (stretches_match), the line is whole-numbered copies of one stretch whatever its length (line_in_copies), so one stretch matches the whole line (stretch_matches_line); and the whole-line walk from 0/1 between -1/0 and 1/0, which closes in on every real number, negatives included (line_trail_closes_in, line_turns_determine_number).
+- 2026-12-30: Tau Ceti tool review, round 5: pairs_fill and room_has_one_start drop the different-ends conditions, which already follow from a number lying on the stretch.
 
 ## Files
 
