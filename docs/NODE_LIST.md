@@ -1721,7 +1721,7 @@ Tau Ceti proves Mertens' first theorem with an explicit constant: for every x at
 - Status: Outside source, proved in Lean in Tau Ceti (no sorry, no axiom by text search); taken as a named hypothesis.
 
 ### 150. `BandSmoothCount` — few numbers are built only from mid-sized wheels
-For prime wheels each at most z and at least 2e^t (with t positive, z at least 1 and 2t at most log z), the numbers up to Y built only from those wheels number at most Y times e to the (−(t/log z) log Y + the sum of 1/p + t e^t (1 + (log 4 + 4)/log z) + e^(2t) times the sum of 1/p²). Rankin's trick at the exponent 1 − t/log z, made explicit: on each wheel the factor 1/(1 − p^(t/log z − 1)) is at most e to the (1/p + (t/log z) e^t log p/p + e^(2t)/p²), and Mertens' first theorem adds up the middle terms. The count stage 2 of ErdosRankin needs for the numbers built from the middle wheels.
+For prime wheels each at most z and at least 2e^t (with t positive, z at least 1 and t below log z), the numbers up to Y built only from those wheels number at most Y times e to the (−(t/log z) log Y + the sum of 1/p + t e^t (1 + (log 4 + 4)/log z) + e^(2t) times the sum of 1/p²). Rankin's trick at the exponent 1 − t/log z, made explicit: on each wheel the factor 1/(1 − p^(t/log z − 1)) is at most e to the (1/p + (t/log z) e^t log p/p + e^(2t)/p²), and Mertens' first theorem adds up the middle terms. The count stage 2 of ErdosRankin needs for the numbers built from the middle wheels.
 - Lean: `band_smooth_bound`; joined to the Tau Ceti outside claim as `band_smooth_bound_of_mertens_first`
 - Rests on: `SmoothNumbers`, `MertensFirstTauCeti`
 - Status: Clean. Proved; `#print axioms` shows only the standard three.
