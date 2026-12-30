@@ -40,7 +40,7 @@ theorem sophie_germain_theorem_step (hthm : RNS.GermainAuxiliary.auxiliary_prime
   -- p odd: the wheel of size 2p + 1 is auxiliary for p, so Germain's general theorem applies.
   · have hp2 : p ≠ 2 := by
       rintro rfl
-      norm_num at hodd
+      exact Nat.not_odd_iff_even.mpr even_two hodd
     exact hthm p (2 * p + 1) hp2 (haux p hp hp2 hq) x y z h
 
 /-- **Fermat's first case for Sophie Germain primes**, from Sophie Germain's
