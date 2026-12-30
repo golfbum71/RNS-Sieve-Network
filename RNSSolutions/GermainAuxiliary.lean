@@ -296,8 +296,8 @@ private theorem primitive_solution {p : Nat} (hp : p.Prime) {x y z : Int}
 
 /-- The claim `auxiliary_blocks`. -/
 theorem auxiliary_blocks_holds : auxiliary_blocks := by
-  intro p q hp2 ⟨hp, hq, hnn, _⟩ x y z hs
-  exact blocked (hp.eq_two_or_odd'.resolve_left hp2) hq hnn hs
+  intro p q hodd hq hnn x y z hs
+  exact blocked hodd hq hnn hs
 
 /-- **Key.**
 
@@ -371,7 +371,7 @@ theorem sophie_germain_wheel_auxiliary_step
   -- Every p-th power on the wheel is 0, 1 or −1 (SophieGermainPowers).
   have hpos' : ∀ a : ZMod (2 * p + 1), a ^ p = 0 ∨ a ^ p = 1 ∨ a ^ p = -1 := by
     intro a
-    have := hpos p hp hq (ZMod.cast a : Int)
+    have := hpos p hq (ZMod.cast a : Int)
     simpa [ZMod.intCast_zmod_cast] using this
   -- 3 is not 0 on the wheel (2p + 1 ≥ 5).
   have h2 := hp.two_le
@@ -452,11 +452,10 @@ theorem three_powers_blocked_step (hblk : auxiliary_blocks)
     · exact Or.inl (by exact_mod_cast (ZMod.intCast_zmod_eq_zero_iff_dvd x 5).mp h)
     · exact Or.inr (Or.inl (by exact_mod_cast (ZMod.intCast_zmod_eq_zero_iff_dvd y 5).mp h))
     · exact Or.inr (Or.inr (by exact_mod_cast (ZMod.intCast_zmod_eq_zero_iff_dvd z 5).mp h))
-  -- p odd: the wheel is auxiliary, and an auxiliary wheel blocks one of the three.
-  · have hp2 : p ≠ 2 := by
-      rintro rfl
-      exact Nat.not_odd_iff_even.mpr even_two hodd
-    exact hblk p (2 * p + 1) hp2 (haux p hp hq) x y z hs
+  -- p odd: the wheel is auxiliary, so no two nonzero p-th powers are neighbors on it, and such a
+  -- wheel blocks one of the three.
+  · have h := haux p hp hq
+    exact hblk p (2 * p + 1) hodd h.2.1 h.2.2.1 x y z hs
 
 end RNS.GermainAuxiliary
 

@@ -53,15 +53,17 @@ def p_not_power_position (p q : Nat) : Prop :=
 def auxiliary_prime (p q : Nat) : Prop :=
   p.Prime ∧ q.Prime ∧ no_neighboring_powers p q ∧ p_not_power_position p q
 
-/-- In plain words: For an odd prime p, if the sum of the p-th powers of three integers sits where
-an auxiliary wheel blocks, the wheel blocks one of the three numbers themselves.
+/-- In plain words: For an odd exponent p, if the sum of the p-th powers of three integers sits where
+a prime wheel with no two nonzero p-th powers as neighbors blocks, the wheel blocks one of the three
+numbers themselves.
 
-**An auxiliary wheel blocks one of three.** For an odd prime `p` with an
-auxiliary prime `q`, if `q` divides `x^p + y^p + z^p` then `q` divides one of
-`x`, `y`, `z`. (For `p = 2` this fails: `1 + 1 + 1` on the wheel of size 3,
-which is auxiliary for 2.) -/
+**A wheel without neighboring powers blocks one of three.** For an odd `p` and
+a prime `q` on whose wheel no two nonzero `p`-th powers are neighbors, if `q`
+divides `x^p + y^p + z^p` then `q` divides one of `x`, `y`, `z`. Only the first
+condition of an auxiliary prime is used. (For `p = 2` it fails: `1 + 1 + 1` on
+the wheel of size 3, which is auxiliary for 2.) -/
 def auxiliary_blocks : Prop :=
-  ∀ p q : Nat, p ≠ 2 → auxiliary_prime p q → ∀ x y z : Int,
+  ∀ p q : Nat, Odd p → q.Prime → no_neighboring_powers p q → ∀ x y z : Int,
     (q : Int) ∣ x ^ p + y ^ p + z ^ p → (q : Int) ∣ x ∨ (q : Int) ∣ y ∨ (q : Int) ∣ z
 
 /-- In plain words: For a prime p that has an auxiliary prime (a wheel on which no two nonzero p-th
