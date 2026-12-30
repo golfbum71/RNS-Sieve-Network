@@ -45,7 +45,7 @@ def cms_prime_gap : Prop :=
 
 **Rests on:** no other node (Mathlib and the Vocabulary only)
 
-**Justification:** cited — E. Carneiro, M. B. Milinovich, K. Soundararajan, Fourier optimization and prime gaps, Comment. Math. Helv. 94 (2019), 533-568, Theorem 5. Not proved in Lean.
+**Justification:** cited — E. Carneiro, M. B. Milinovich, K. Soundararajan, Fourier optimization and prime gaps, Comment. Math. Helv. 94 (2019), 533-568, Theorem 5, arXiv:1708.04122v2 page 4: 'Assume the Riemann hypothesis. Then, for x ≥ 4, there is always a prime number in the interval [x, x + 22/25 √x log x].'. Not proved in Lean.
 
 ## Explanation
 
@@ -59,6 +59,7 @@ Published work this node rests on or relates to; each entry says how.
 
 - [Carneiro, Milinovich, Soundararajan, Fourier optimization and prime gaps (2019)](https://doi.org/10.4171/CMH/467) — the theorem this node cites
 - [arXiv version (1708.04122)](https://arxiv.org/abs/1708.04122) — open-access version of the same paper
+- [The sequence of prime gaps is graphic (arXiv:2205.00580), Theorem 2.3](https://arxiv.org/abs/2205.00580) — states the cited theorem in the same forward form
 
 ## Related nodes
 
@@ -73,6 +74,7 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 How this node was found and built, including changes of approach that the final proof does not show.
 
 - 2026-12-02: AlpogeRH, PrimeGapCMS, BrocardPhases: the Riemann hypothesis as an outside source, the cited prime-gap bound, large-gap windows (draft)
+- 2026-12-30: Tau Ceti tool review (outside-1): a reviewer read Theorem 5 as the window below x; the paper states the window above x, [x, x + 22/25 √x log x]. The verbatim statement and page are now in the locator, with a second paper that cites it the same way; the claim is unchanged.
 
 ## Used by
 
