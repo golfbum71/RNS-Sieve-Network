@@ -154,8 +154,8 @@ private theorem choice_sum_eq (I S : Finset ℕ) (val : ℕ → ℕ) (c : (i : �
   unfold choice_count
   rw [Finset.sum_congr rfl h1, ← Finset.sum_filter, Finset.sum_const, nsmul_eq_mul, mul_comm]
 
-/-- The claim `brun_hooley_bound`, from the even-stopping Bonferroni bound in `BrunPureSieve` and
-the truncation error and power bound of `BrunTruncation`. -/
+/-- The claim `brun_hooley_bound`, from the even-stopping Bonferroni bound at one position
+(shared `SurvivorFacts.ite_card_le_sum_neg_one_pow_of_even`) and the truncation error and power bound of `BrunTruncation`. -/
 theorem brun_hooley_bound_step (htr : RNS.BrunTruncation.truncation_error)
     (hpow : RNS.BrunTruncation.esymm_power_bound) : brun_hooley_bound := by
   -- Take the ranges, stopping points, positions S, values, total X and shares g.
