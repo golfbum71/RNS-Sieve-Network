@@ -12,6 +12,7 @@ import RNSNetwork.Nodes.ShieldCertificates.Conclusions
 import RNSNetwork.Nodes.Infinitude.Conclusions
 import RNSNetwork.Nodes.ColumnStructure.Conclusions
 import RNSNetwork.Nodes.DirichletColumns.Conclusions
+import RNSNetwork.Nodes.HardyLittlewood.Conclusions
 import RNSNetwork.Nodes.HensleyRichards.Conclusions
 import RNSNetwork.Nodes.LinearForms.Conclusions
 import RNSNetwork.Nodes.GapConjectures.Conclusions
@@ -56,6 +57,8 @@ import RNSNetwork.Nodes.BrunTwinCount.Conclusions
 import RNSNetwork.Nodes.BrunTruncation.Conclusions
 import RNSNetwork.Nodes.BrunTwinBound.Conclusions
 import RNSNetwork.Nodes.MertensSecond.Conclusions
+import RNSNetwork.Nodes.BrunAnalytic.Conclusions
+import RNSNetwork.Nodes.BrunTheorem.Conclusions
 import RNSNetwork.Nodes.BuchstabIdentity.Conclusions
 import RNSNetwork.Nodes.ChenWeights.Conclusions
 import RNSNetwork.Nodes.SmoothNumbers.Conclusions

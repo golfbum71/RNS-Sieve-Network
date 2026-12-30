@@ -1,0 +1,73 @@
+# Node metadata, following the shape of IEANTN's formalization.yaml.
+# See docs/NODE_LIST.md for the plain-language list of all nodes.
+
+node:
+  id: HardyLittlewood.v1
+  family: HardyLittlewood
+  version: v1
+  order: 14
+  kind: paper
+  status: active
+  title: "the conjecture, and what it would give"
+  description: >-
+    The prime-pattern count is stated to grow like the constant times the
+    number divided by its logarithm raised to the number of offsets. Proved:
+    if that holds for the twin pattern, there are infinitely many twin primes.
+  key_step: "tendsto_hardy_littlewood_main_term_atTop: the predicted count, a positive constant times N over (log N)^k with k the number of offsets (squared for the twin pattern), grows without bound; a count that matches it cannot stay below a fixed finite number."
+  notation: |
+    **The Hardy–Littlewood conjecture** for an admissible pattern $T$ with $k = |T|$ offsets says that, as $N \to \infty$,
+
+    $$\#\{\,n < N : n + t \text{ prime for all } t \in T\,\} \ \sim \ \mathfrak{S}(T)\, \frac{N}{(\log N)^k}$$
+
+    where $\mathfrak{S}(T)$ is the product of the wheel correction factors of `SingularSeries`, and $\sim$ means the ratio tends to $1$.
+
+    The Lean statement is written for every pattern, as Hardy and Littlewood's formula is; only admissible patterns are meant. For an inadmissible pattern such as $\{0, 2, 4\}$ the prediction is $0$ while the count stays at $1$, so the statement is false there.
+
+conclusions:
+  - id: infinite_twin_primes_of_hardy_littlewood_conjecture
+    declaration: RNS.HardyLittlewood.infinite_twin_primes_of_hardy_littlewood_conjecture
+    summary: "If the Hardy-Littlewood conjecture holds for the twin pattern, there are infinitely many twin primes."
+    plain: "If the Hardy-Littlewood prediction for twin primes is true, there are infinitely many twin primes."
+    math: |
+      $$\begin{aligned} & \text{the conjecture for } T = \{0, 2\} \\ &\qquad \Longrightarrow \ \text{infinitely many primes } n \text{ with } n+2 \text{ prime} \end{aligned}$$
+    imports: 
+      - SingularSeries.v1.hardy_littlewood_constant_pos
+      - Admissibility.v1.zero_two_admissible
+    imports_status: identified
+    open_inputs: ["hardy_littlewood_conjecture"]  # open conjectures: hypotheses of the claim, never claimed
+    justifications:
+      - id: lean-proof
+        kind: lean-noncompliant
+        solution: RNSSolutions/HardyLittlewood.lean
+        declaration: RNS.HardyLittlewood.infinite_twin_primes_of_hardy_littlewood_conjecture_step
+        assembled: RNSSolutions/Assemble.lean (RNS.HardyLittlewood.infinite_twin_primes_of_hardy_littlewood_conjecture_holds)
+        note: >-
+          Lean proof of the step from the imported claims, taken as named
+          hypotheses; the proof file imports claims only, never proofs. Recorded as noncompliant only because no Comparator
+          receipt exists yet.
+    designated: lean-proof
+
+related:
+- node: AdmissibleTuplesTauCeti
+  note: "the same step from a pattern conjecture to infinitely many twin primes, in Tau Ceti from the qualitative prime k-tuples conjecture; here from the Hardy-Littlewood count for {0, 2}"
+sources:
+  - title: "golfbum71/HardyLittlewood, twinPrimeConjectureImpliesInfiniteTwinPrimes"
+    authors: ["Geoffrey Fischer"]
+    type: "lean-file"
+    url: "https://github.com/golfbum71/HardyLittlewood/tree/403c0fb30dd82e37345ac207c3a802bf01688f6b"
+    relationship: "the tactic proof, adapted here with the positivity and admissibility facts taken as named hypotheses"
+  - title: "rns_sieve_6.lean, Part B Step 5 and Lemma 3"
+    authors: ["Geoffrey Fischer"]
+    type: "lean-file"
+    relationship: formalizes
+  - title: "Some problems of 'Partitio numerorum'; III: On the expression of a number as a sum of primes, Acta Math. 44 (1923), 1-70"
+    authors: ["G. H. Hardy", "J. E. Littlewood"]
+    type: "paper"
+    url: "https://archive.ymsc.tsinghua.edu.cn/pacm_paperurl/20170108203038474495327"
+    relationship: "Theorem X1, p. 61, eqs. (5.663)-(5.664) (a consequence of their Hypothesis X) — the prime k-tuple conjecture and its constant, stated here. They write the main term with the integral of 1/(log u)^m from 2 to x; here it is N/(log N)^k, which has the same asymptotics, so the conjecture is the same statement"
+
+# How the node was found and built (seeded from the commit log, 2026-12-23;
+# add changes of approach and dead ends by hand).
+history:
+  - date: "2026-11-04"
+    note: "First batch of 20 nodes split out of rns_sieve_6.lean, Part B Step 5 and Lemma 3; claims, proofs and Assemble lines written together (commit: All 20 nodes, Assemble, regenerated graph)"
