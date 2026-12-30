@@ -134,6 +134,90 @@ def pair_has_one_middle : Prop :=
 
 **Proof:** `RNS.RationalPyramid.pair_has_one_middle_holds` in [`RNSSolutions/RationalPyramid.lean`](../../RNSSolutions/RationalPyramid.lean)
 
+<a id="stretches_match"></a>
+### `stretches_match`
+
+Any two stretches of the number line, long or short, match one to one with none left over: stretch and slide one onto the other.
+
+Sliding and stretching matches any open stretch of the line one to one with any other.
+
+**In mathematical notation:**
+
+For all real $`a < b`$ and $`c < d`$, the map $`x \mapsto c + (x - a)\frac{d - c}{b - a}`$ is one to one from $`(a, b)`$ onto $`(c, d)`$.
+
+```lean
+/-- In plain words: Any two stretches of the number line, long or short, match one to one with none
+left over: stretch and slide one onto the other.
+
+**Every stretch matches every other.** Sliding and stretching the open stretch
+from `a` to `b` onto the open stretch from `c` to `d` matches each number of
+the first with exactly one number of the second. -/
+def stretches_match : Prop :=
+  ∀ a b c d : ℝ, a < b → c < d →
+    Set.BijOn (fun x => c + (x - a) * ((d - c) / (b - a))) (Set.Ioo a b) (Set.Ioo c d)
+```
+
+**Rests on:** no other node (Mathlib and the Vocabulary only)
+
+**Proof:** `RNS.RationalPyramid.stretches_match_holds` in [`RNSSolutions/RationalPyramid.lean`](../../RNSSolutions/RationalPyramid.lean)
+
+<a id="line_in_copies"></a>
+### `line_in_copies`
+
+Lay copies of one stretch end to end along the whole number line, in both directions; every number lies in exactly one copy, and the copies are numbered by the whole numbers, whatever the length of the stretch.
+
+Every number lies in exactly one whole-numbered copy of a stretch of any fixed length.
+
+**In mathematical notation:**
+
+For all real $`a`$, $`L > 0`$ and $`x`$ there is exactly one integer $`k`$ with
+
+
+```math
+a + kL \le x < a + (k + 1)L
+```
+
+```lean
+/-- In plain words: Lay copies of one stretch end to end along the whole number line, in both
+directions; every number lies in exactly one copy, and the copies are numbered by the whole numbers
+(positive, negative and 0), whatever the length of the stretch.
+
+**The line is whole-numbered copies of one stretch.** For a start `a` and a
+length `L > 0`, every number lies in exactly one copy `[a + k L, a + (k + 1) L)`,
+`k` an integer. -/
+def line_in_copies : Prop :=
+  ∀ a L : ℝ, 0 < L → ∀ x : ℝ,
+    ∃! k : ℤ, x ∈ Set.Ico (a + (k : ℝ) * L) (a + ((k : ℝ) + 1) * L)
+```
+
+**Rests on:** no other node (Mathlib and the Vocabulary only)
+
+**Proof:** `RNS.RationalPyramid.line_in_copies_holds` in [`RNSSolutions/RationalPyramid.lean`](../../RNSSolutions/RationalPyramid.lean)
+
+<a id="stretch_matches_line"></a>
+### `stretch_matches_line`
+
+Any stretch of the number line, however short, matches the whole line one to one with none left over.
+
+Any open stretch of the line matches the whole line one to one.
+
+**In mathematical notation:**
+
+For all real $`a < b`$ there is a one-to-one match of $`(a, b)`$ onto $`\mathbb{R}`$.
+
+```lean
+/-- In plain words: Any stretch of the number line, however short, matches the whole line one to
+one with none left over.
+
+**A stretch matches the whole line.** -/
+def stretch_matches_line : Prop :=
+  ∀ a b : ℝ, a < b → Nonempty (Set.Ioo a b ≃ ℝ)
+```
+
+**Rests on:** no other node (Mathlib and the Vocabulary only)
+
+**Proof:** `RNS.RationalPyramid.stretch_matches_line_holds` in [`RNSSolutions/RationalPyramid.lean`](../../RNSSolutions/RationalPyramid.lean)
+
 <a id="start_and_multiple"></a>
 ### `start_and_multiple`
 
@@ -298,9 +382,75 @@ def turns_determine_number : Prop :=
 
 **Proof:** `RNS.RationalPyramid.turns_determine_number_holds` in [`RNSSolutions/RationalPyramid.lean`](../../RNSSolutions/RationalPyramid.lean)
 
+<a id="line_trail_closes_in"></a>
+### `line_trail_closes_in`
+
+For any real number at all, negative, zero or positive, rational or not, the fractions on its whole-line trail get as close to it as you like and stay that close.
+
+The fractions on the whole-line Stern-Brocot trail of any real number converge to it.
+
+**In mathematical notation:**
+
+For every real $`x`$, with $`W_n(x)`$ the fraction stood on after $`n`$ steps of the walk that starts on $`0/1`$ between $`-1/0`$ and $`1/0`$:
+
+
+```math
+W_n(x) \to x \quad \text{as } n \to \infty
+```
+
+```lean
+/-- In plain words: For any real number at all, negative, zero or positive, rational or not, the
+fractions on its whole-line trail get as close to it as you like and stay that close.
+
+**The whole-line trail closes in.** -/
+def line_trail_closes_in : Prop :=
+  ∀ x : ℝ, ∀ ε : ℝ, 0 < ε → ∃ N : Nat, ∀ n : Nat, N ≤ n → |x - (line_trail x n : ℝ)| < ε
+```
+
+**Terms used:**
+
+- `line_trail` (this node) — The fraction the whole-line walk stands on after a number of steps.
+
+**Rests on:** no other node (Mathlib and the Vocabulary only)
+
+**Proof:** `RNS.RationalPyramid.line_trail_closes_in_holds` in [`RNSSolutions/RationalPyramid.lean`](../../RNSSolutions/RationalPyramid.lean)
+
+<a id="line_turns_determine_number"></a>
+### `line_turns_determine_number`
+
+Two real numbers whose whole-line walks make the same left and right turns forever are the same number.
+
+Two real numbers whose whole-line walks turn left at exactly the same steps are equal.
+
+**In mathematical notation:**
+
+For all real $`x, y`$:
+
+
+```math
+\big(x \text{ and } y \text{ turn left at the same steps of the whole-line walk}\big) \implies x = y
+```
+
+```lean
+/-- In plain words: Two real numbers whose whole-line walks make the same left and right turns
+forever are the same number.
+
+**The whole-line turns belong to one number.** -/
+def line_turns_determine_number : Prop :=
+  ∀ x y : ℝ, (∀ n : Nat, line_turns_left x n ↔ line_turns_left y n) → x = y
+```
+
+**Terms used:**
+
+- `line_turns_left` (this node) — The number turns left at a step of its whole-line walk: at step 0 it is compared with 0/1, at every later step with the fraction stood on.
+
+**Rests on:** no other node (Mathlib and the Vocabulary only)
+
+**Proof:** `RNS.RationalPyramid.line_turns_determine_number_holds` in [`RNSSolutions/RationalPyramid.lean`](../../RNSSolutions/RationalPyramid.lean)
+
 ## Explanation
 
-Rooms with none left over, then sizes of infinity. The reals from any point of the number line to any other, keeping the first end and leaving out the second, split into pairs, two to a room, as mirror images across the middle; the kept end and the lonely middle share one room. Measured from any fixed kept end, no room belongs to two starts; between any two points a mirror pair still tells where the middle is. In the pyramid of all fractions every spot is one start (the fraction in lowest terms) and one multiple; the repeats of each start never end though their set of values has one member. The pyramid fits on one path and the reals do not, yet each number from 0 up has its own endless trail of fractions in the Stern-Brocot tree, closing in on it. The mathematics is classical (Cantor; Stern; Brocot; lowest terms; mirror images across a midpoint). The arrangement, reading the pairs and the pyramid by their starts, closing the pairing by giving the kept end and the middle one room, and pairing at any point of the number line are Geoffrey Fischer's; the tree and the Lean were supplied by Claude in a discussion with him on 2026-12-26. It stands alone: it uses no wheels and no other node, and nothing here is a statement about primes.
+Rooms with none left over, then sizes of infinity. The reals from any point of the number line to any other, keeping the first end and leaving out the second, split into pairs, two to a room, as mirror images across the middle; the kept end and the lonely middle share one room. Measured from any fixed kept end, no room belongs to two starts; between any two points a mirror pair still tells where the middle is. In the pyramid of all fractions every spot is one start (the fraction in lowest terms) and one multiple; the repeats of each start never end though their set of values has one member. The pyramid fits on one path and the reals do not, yet each number from 0 up has its own endless trail of fractions in the Stern-Brocot tree, closing in on it; started on 0/1 between -1/0 and 1/0, the whole-line walk does the same for every real number. Any two stretches of the line match one to one, the line is whole-numbered copies of one stretch, and so one stretch matches the whole line. The mathematics is classical (Cantor; Stern; Brocot; lowest terms; mirror images across a midpoint). The arrangement, reading the pairs and the pyramid by their starts, closing the pairing by giving the kept end and the middle one room, and pairing at any point of the number line are Geoffrey Fischer's; the tree and the Lean were supplied by Claude in a discussion with him on 2026-12-26. It stands alone: it uses no wheels and no other node, and nothing here is a statement about primes.
 
 **Key step:** straddles_walk and trail_close: the walk's two neighbors always enclose the number and their cross products differ by exactly 1, which, once the right neighbor is no longer 1/0, puts the number within one part in the bottom of the fraction being stood on.
 
@@ -324,6 +474,7 @@ How this node was found and built, including changes of approach that the final 
 - 2026-12-30: Tau Ceti tool review, round 1: room_has_one_start now holds for any fixed kept end (not only 0), following Geoffrey Fischer's own point that the pairing works anywhere on the number line; start_and_multiple and endless_skips drop an unused positive-bottom condition; renamed to meet the naming standard, intent unchanged: endless_skips -> endless_skips_one_value (with line_of_spots -> skips), trail_is_unique -> turns_determine_number; sizes-of-infinity wording limited to pyramid_listed.
 - 2026-12-30: Tau Ceti tool review, round 2, Geoffrey Fischer's choice: trail_closes_in and turns_determine_number widened from positive irrationals to every number from 0 up. A rational may land on its left neighbor and the walk then closes in from above; irrationality was only used to keep the number strictly above the left neighbor.
 - 2026-12-30: Tau Ceti tool review, round 4: start_and_multiple now needs only that top and bottom are not both 0; endless_skips_one_value now needs a positive bottom (any top), so every value it names is a real fraction rather than Lean's x/0 = 0.
+- 2026-12-30: Geoffrey Fischer's points, added as claims: any two stretches match one to one (stretches_match), the line is whole-numbered copies of one stretch whatever its length (line_in_copies), so one stretch matches the whole line (stretch_matches_line); and the whole-line walk from 0/1 between -1/0 and 1/0, which closes in on every real number, negatives included (line_trail_closes_in, line_turns_determine_number).
 
 ## Files
 
