@@ -137,13 +137,13 @@ def pair_has_one_middle : Prop :=
 <a id="start_and_multiple"></a>
 ### `start_and_multiple`
 
-Every spot in the pyramid of fractions comes from exactly one fraction in lowest terms and exactly one multiple of it.
+Every spot in the pyramid except 0 over 0 comes from exactly one start in lowest terms and exactly one multiple of it.
 
-Every positive top and bottom is a multiple of a top and bottom with no shared factor, in exactly one way.
+Every top and bottom, not both 0, is a multiple of a top and bottom with no shared factor, in exactly one way.
 
 **In mathematical notation:**
 
-For all whole numbers $`a \ge 1`$ and $`b \ge 0`$ there is exactly one triple $`(c, d, k)`$ with
+For all whole numbers $`a, b`$, not both 0, there is exactly one triple $`(c, d, k)`$ with
 
 
 ```math
@@ -151,13 +151,13 @@ k \ge 1, \quad \gcd(c, d) = 1, \quad a = kc, \quad b = kd
 ```
 
 ```lean
-/-- In plain words: Every spot in the pyramid of fractions comes from exactly one fraction in lowest
+/-- In plain words: Every spot in the pyramid except 0 over 0 comes from exactly one start in lowest
 terms and exactly one multiple of it.
 
-**One start, one multiple.** A positive top and any bottom are a common
+**One start, one multiple.** A top and a bottom, not both 0, are a common
 multiple times a top and bottom with no shared factor, in exactly one way. -/
 def start_and_multiple : Prop :=
-  ∀ top bottom : Nat, 0 < top →
+  ∀ top bottom : Nat, top ≠ 0 ∨ bottom ≠ 0 →
     ∃! t : Nat × Nat × Nat, 0 < t.2.2 ∧ Nat.Coprime t.1 t.2.1 ∧
       top = t.2.2 * t.1 ∧ bottom = t.2.2 * t.2.1
 ```
@@ -169,13 +169,13 @@ def start_and_multiple : Prop :=
 <a id="endless_skips_one_value"></a>
 ### `endless_skips_one_value`
 
-The repeats of any fraction in the pyramid never end, yet the set of their values has just one member.
+The repeats of any fraction (any top over a positive bottom) never end, yet the set of their values has just one member.
 
-The skips of any fraction with a positive top are infinite, and the set of their values has the fraction as its only member.
+The skips of any fraction with a positive bottom are infinite, and the set of their values has the fraction as its only member.
 
 **In mathematical notation:**
 
-For all whole numbers $`c \ge 1`$ and $`d \ge 0`$, with the skips $`L = \{(kc, kd) : k \ge 1\}`$:
+For all whole numbers $`c \ge 0`$ and $`d \ge 1`$, with the skips $`L = \{(kc, kd) : k \ge 1\}`$:
 
 
 ```math
@@ -183,13 +183,13 @@ L \text{ is infinite}, \qquad \{\, a/b : (a, b) \in L \,\} = \{\, c/d \,\}
 ```
 
 ```lean
-/-- In plain words: The repeats of any fraction in the pyramid never end, yet the set of their
-values has just one member.
+/-- In plain words: The repeats of any fraction (any top over a positive bottom) never end, yet the
+set of their values has just one member.
 
-**Endless skips, one value.** The skips of a fraction with a positive top are
-infinite, and the set of their values is the single value of the fraction. -/
+**Endless skips, one value.** The skips of a fraction with a positive bottom
+are infinite, and the set of their values is the single value of the fraction. -/
 def endless_skips_one_value : Prop :=
-  ∀ top bottom : Nat, 0 < top →
+  ∀ top bottom : Nat, 0 < bottom →
     (skips top bottom).Infinite ∧
     {q : ℚ | ∃ s ∈ skips top bottom, q = (s.1 : ℚ) / (s.2 : ℚ)} =
       {(top : ℚ) / (bottom : ℚ)}
@@ -323,6 +323,7 @@ How this node was found and built, including changes of approach that the final 
 - 2026-12-26: Geoffrey Fischer pointed out that the start need not be positive and the pairing works at any point of the number line. pairs_fill now covers any two different ends, room_has_one_start any start except 0, and pair_has_one_middle is new.
 - 2026-12-30: Tau Ceti tool review, round 1: room_has_one_start now holds for any fixed kept end (not only 0), following Geoffrey Fischer's own point that the pairing works anywhere on the number line; start_and_multiple and endless_skips drop an unused positive-bottom condition; renamed to meet the naming standard, intent unchanged: endless_skips -> endless_skips_one_value (with line_of_spots -> skips), trail_is_unique -> turns_determine_number; sizes-of-infinity wording limited to pyramid_listed.
 - 2026-12-30: Tau Ceti tool review, round 2, Geoffrey Fischer's choice: trail_closes_in and turns_determine_number widened from positive irrationals to every number from 0 up. A rational may land on its left neighbor and the walk then closes in from above; irrationality was only used to keep the number strictly above the left neighbor.
+- 2026-12-30: Tau Ceti tool review, round 4: start_and_multiple now needs only that top and bottom are not both 0; endless_skips_one_value now needs a positive bottom (any top), so every value it names is a real fraction rather than Lean's x/0 = 0.
 
 ## Files
 
