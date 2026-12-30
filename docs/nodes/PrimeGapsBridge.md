@@ -77,6 +77,7 @@ How this node was found and built, including changes of approach that the final 
 
 - 2026-11-05: Draft PrimeGapsBridge: network admissibility equals PrimeGapsLib's
 - 2026-11-05: PrimeGapsBridge built clean; draft RamanujanSums
+- 2026-12-30: Tau Ceti tool review (small-2, round 1): the missed-position step uses Mathlib's Finset.exists_mem_notMem_of_card_lt_card; Nat.ModEq unfolded explicitly.
 
 ## Files
 

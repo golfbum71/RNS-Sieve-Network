@@ -18,46 +18,8 @@ $`w_T(p) = \#\{\,t \bmod p : t \in T\,\}`$ is the number of positions $`T`$ cove
 
 ## Claims
 
-<a id="rotation_is_shift"></a>
-### `rotation_is_shift`
-
-Picking one position on each wheel below the limit, in any way you like, always picks out exactly one position of the combined cycle.
-
-Every choice of one position per active wheel is exactly one position of the combined cycle.
-
-**In mathematical notation:**
-
-For every choice of one remainder $`s_q`$ on each wheel $`q < L`$:
-
-
-```math
-\begin{aligned} &\text{there is exactly one } n \bmod M \text{ with} \\ &\quad n \equiv s_q \pmod q \ \text{ for all } q < L \end{aligned}
-```
-
-```lean
-/-- In plain words: Picking one position on each wheel below the limit, in any way you like, always
-picks out exactly one position of the combined cycle.
-
-**A setting of the wheels is a shift of the cycle.** For every choice of
-a position on each active wheel there is exactly one position of the combined
-cycle reading as that choice. -/
-def rotation_is_shift : Prop :=
-  ∀ (limit : Nat) (s : ∀ q : active_primes limit, ZMod (q : Nat)),
-    ∃! n : ZMod (primorial_modulus limit), crt_map limit n = s
-```
-
-**Terms used:**
-
-- `active_primes` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The wheels in use: every prime below `limit`.
-- `primorial_modulus` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — The length of the combined cycle of all active wheels: the product of every prime below `limit` (the primorial).
-- `crt_map` ([Vocabulary](../../RNSNetwork/Vocabulary.lean)) — Reading one position of the combined cycle as one position on each individual wheel: a remainder modulo the primorial is sent to its remainder modulo each active prime.
-
-**Rests on:** [`CRT.crt_map_bijective`](CRT.md#crt_map_bijective)
-
-**Proof:** `RNS.RandomRotation.rotation_is_shift_step` in [`RNSSolutions/RandomRotation.lean`](../../RNSSolutions/RandomRotation.lean)
-
-<a id="random_rotation_survival"></a>
-### `random_rotation_survival`
+<a id="survivor_share_eq_prod"></a>
+### `survivor_share_eq_prod`
 
 For the wheels below a limit you choose, the share of the combined cycle where a pattern you choose survives every wheel is the product, over those wheels, of the share of each wheel's positions the pattern leaves free.
 
@@ -81,7 +43,7 @@ wheel's positions the pattern leaves free.
 under which every member of the pattern `T` survives every active wheel, as a
 share of the cycle length, equal the product over the active wheels of one
 minus `w T q` over `q`. -/
-def random_rotation_survival : Prop :=
+def survivor_share_eq_prod : Prop :=
   ∀ (T : Finset Nat) (limit : Nat),
     ((wheel_survivors_gen T limit).card : ℝ) / (primorial_modulus limit : ℝ) =
       ∏ q ∈ active_primes limit, (1 - (w T q : ℝ) / (q : ℝ))
@@ -96,7 +58,7 @@ def random_rotation_survival : Prop :=
 
 **Rests on:** [`SurvivorCount.general_survivor_count`](SurvivorCount.md#general_survivor_count)
 
-**Proof:** `RNS.RandomRotation.random_rotation_survival_step` in [`RNSSolutions/RandomRotation.lean`](../../RNSSolutions/RandomRotation.lean)
+**Proof:** `RNS.RandomRotation.survivor_share_eq_prod_step` in [`RNSSolutions/RandomRotation.lean`](../../RNSSolutions/RandomRotation.lean)
 
 ## Explanation
 
@@ -118,6 +80,7 @@ Published work this node rests on or relates to; each entry says how.
 
 Connected in content but not by an arrow (no claim here takes theirs as a hypothesis); each entry says how.
 
+- [`CRT`](CRT.md) — crt_map_bijective: each setting of the wheels is exactly one shift of the cycle, the reading of the share as a chance
 - [`BlockingRuns`](BlockingRuns.md) — a setting of the wheels is a shift of the cycle; blocked runs are the worst rotations
 - [`PolyaCutoff`](PolyaCutoff.md) — the Banks-Ford-Tao model sifts at Polya's cutoff
 
@@ -127,6 +90,7 @@ How this node was found and built, including changes of approach that the final 
 
 - 2026-11-08: Plan 11 nodes from Ford Ch. 5-9 and other sieve lecture notes
 - 2026-11-08: RandomRotation: wheel settings are cycle shifts; random-rotation survival share (draft)
+- 2026-12-30: Tau Ceti tool review (small-2, round 1): rotation_is_shift removed as a claim (it was CRT.crt_map_bijective read through Mathlib's bijective_iff_existsUnique, covered by that claim; the module doc points to it); random_rotation_survival renamed survivor_share_eq_prod (it states the share as a product; the rotation reading stays in the docs).
 
 ## Files
 

@@ -1270,7 +1270,7 @@ The numbers up to x whose prime factors are all wheels up to y. Rankin's bound: 
 
 ### 91. `RandomRotation` — rotating every wheel at random
 Turn each wheel to a position chosen uniformly at random, independently. The chance that every member of a given finite set of positions survives equals the product over the wheels of one minus the number of distinct positions the set occupies on that wheel over the wheel size: exactly the pattern's survivor share. By the Chinese Remainder Theorem each choice of rotations is a shift of the whole cycle, so this is a count of shifts. The random-sieve model of Banks, Ford and Tao and the starting point of the large-gap construction (Ford Lemma 8.4). As proved: matches the plan; the survival share is stated for the wheels below the limit, as the share of the cycle surviving the pattern.
-- Lean: `rotation_is_shift`, `random_rotation_survival`
+- Lean: `survivor_share_eq_prod`
 - Rests on: `CRT`, `SurvivorCount`
 - Status: Clean. Proved; `#print axioms` shows only the standard three.
 
@@ -1408,7 +1408,7 @@ For an offset pattern with no two members on the same position of an odd prime w
 ### 112. `VonKochBound` — the Riemann hypothesis as an error term, against the Brocard window
 Von Koch (1901): on the Riemann hypothesis, the prime count is within a constant times √x log x of the logarithmic integral (cited; the Riemann hypothesis is now proved in Lean by Alpöge, 2026, see `AlpogeRH`). Proved: past e⁴, √x log x exceeds four times √x, the guaranteed Brocard window length in the same units. This compares sizes only; it does not show that the Riemann hypothesis fails to imply Brocard.
 - Sources: [Riemann hypothesis](https://en.wikipedia.org/wiki/Riemann_hypothesis); von Koch, Acta Math. 24 (1901)
-- Lean: `von_koch_bound` (cited), `error_exceeds_window_holds` (`RNSSolutions/VonKochBound.lean`)
+- Lean: `von_koch_bound` (cited), `four_mul_sqrt_lt_const_mul_sqrt_mul_log_holds` (`RNSSolutions/VonKochBound.lean`)
 - Rests on: nothing (related: `PrimeNumberTheorem`, `BrocardWindowLength`, `GapConjectures`)
 - Status: Size comparison clean (2026-11-22); von Koch's bound cited.
 
