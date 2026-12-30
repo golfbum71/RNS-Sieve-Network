@@ -24,7 +24,8 @@ pyramid fits on one path while the reals do not (`pyramid_listed`).
 The rationals still reach the reals: walking left or right through the
 Stern-Brocot tree, the trail of any number from 0 up closes in on it
 (`trail_closes_in`), and no other such number makes the same left and
-right turns (`turns_determine_number`). Started on 0/1 between -1/0 and 1/0,
+right turns (`turns_determine_number`). Started on 0/1 between -1/0 and 1/0
+(its first turn at 0/1 comes before step 0),
 the whole-line walk does the same for every real number, negative ones
 included (`line_trail_closes_in`, `line_turns_determine_number`).
 
@@ -241,8 +242,10 @@ noncomputable def LineNeighbors.take_turn (s : LineNeighbors) (go_left : Prop) :
 open Classical in
 /-- The walk toward any real number on the whole line: start standing on 0/1,
 between -1/0 and 1/0, and turn left when the number is below the fraction
-being stood on. The first turn, at 0/1, picks the side; after that the rule is
-the same as for `walk`. -/
+being stood on. Step 0 is the position after that first turn, which picks the
+side: standing on -1/1, between -1/0 and 0/1, for a number below 0, and on
+1/1, between 0/1 and 1/0, otherwise. After that the rule is the same as for
+`walk`. -/
 noncomputable def line_walk (x : ℝ) : Nat → LineNeighbors
   | 0 => if x < 0 then ⟨-1, 0, 0, 1⟩ else ⟨0, 1, 1, 0⟩
   | n + 1 => (line_walk x n).take_turn
@@ -254,7 +257,8 @@ def line_turns_left (x : ℝ) : Nat → Prop
   | 0 => x < 0
   | n + 1 => x * ((line_walk x n).standing_bottom : ℝ) < ((line_walk x n).standing_top : ℝ)
 
-/-- The fraction the whole-line walk stands on after a number of steps. -/
+/-- The fraction the whole-line walk stands on after the first turn, at 0/1, and a number of
+further steps. -/
 noncomputable def line_trail (x : ℝ) (n : Nat) : ℚ :=
   ((line_walk x n).standing_top : ℚ) / ((line_walk x n).standing_bottom : ℚ)
 

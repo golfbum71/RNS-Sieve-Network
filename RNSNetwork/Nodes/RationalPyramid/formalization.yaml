@@ -225,7 +225,7 @@ conclusions:
     summary: "The fractions on the whole-line Stern-Brocot trail of any real number converge to it."
     plain: "For any real number at all, negative, zero or positive, rational or not, the fractions on its whole-line trail get as close to it as you like and stay that close."
     math: |
-      For every real $x$, with $W_n(x)$ the fraction stood on after $n$ steps of the walk that starts on $0/1$ between $-1/0$ and $1/0$:
+      For every real $x$, with $W_n(x)$ the fraction stood on after the first turn at $0/1$ (between $-1/0$ and $1/0$) and $n$ more steps, so that $W_0(x)$ is $-1/1$ or $1/1$:
 
       $$W_n(x) \to x \quad \text{as } n \to \infty$$
     imports: []
