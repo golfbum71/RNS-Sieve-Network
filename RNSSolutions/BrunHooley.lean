@@ -155,11 +155,13 @@ private theorem choice_sum_eq (I S : Finset ℕ) (val : ℕ → ℕ) (c : (i : �
   rw [Finset.sum_congr rfl h1, ← Finset.sum_filter, Finset.sum_const, nsmul_eq_mul, mul_comm]
 
 /-- The claim `brun_hooley_bound`, from the even-stopping Bonferroni bound at one position
-(shared `SurvivorFacts.ite_card_le_sum_neg_one_pow_of_even`) and the truncation error and power bound of `BrunTruncation`. -/
+(shared `SurvivorFacts.ite_card_le_sum_neg_one_pow_of_even`) and the truncation error and power
+bound of `BrunTruncation`. The prime-wheel hypothesis is not used here: the claim keeps it because
+the RNS wheel's wheels are primes (see the module docstring of the claims). -/
 theorem brun_hooley_bound_step (htr : RNS.BrunTruncation.truncation_error)
     (hpow : RNS.BrunTruncation.esymm_power_bound) : brun_hooley_bound := by
   -- Take the ranges, stopping points, positions S, values, total X and shares g.
-  intro I P b S val X g hb hX hg
+  intro I P b S val X g hb _hP hX hg
   -- the pointwise upper sieve for all the ranges, expanded over choices
   have hpt := pointwise_upper_sieve (P := P) hb
   -- summing over the positions: sign times multiple count
@@ -283,9 +285,9 @@ theorem product_exp_bound_holds : product_exp_bound := by
 
 /-- The claim `brun_hooley_bound_exp`, from `brun_hooley_bound`. -/
 theorem brun_hooley_bound_exp_step (hbound : brun_hooley_bound) : brun_hooley_bound_exp := by
-  intro I P b S val X g hb hX hg
+  intro I P b S val X g hb hP hX hg
   -- The product form of the bound.
-  have h := hbound I P b S val X g hb hX fun i hi q hq => ⟨(hg i hi q hq).1, (hg i hi q hq).2.le⟩
+  have h := hbound I P b S val X g hb hP hX fun i hi q hq => ⟨(hg i hi q hq).1, (hg i hi q hq).2.le⟩
   -- Each survival product is positive (all shares are below 1).
   have hV : ∀ i ∈ I, 0 < ∏ q ∈ P i, (1 - g q) :=
     fun i hi => Finset.prod_pos (fun q hq => by linarith [(hg i hi q hq).2])
@@ -342,9 +344,9 @@ private theorem sum_pow_div_factorial_le_exp {I : Finset ℕ} {b : ℕ → ℕ} 
 
 /-- The claim `brun_hooley_order`, from `brun_hooley_bound_exp`. -/
 theorem brun_hooley_order_step (hexp : brun_hooley_bound_exp) : brun_hooley_order := by
-  intro I P b S val X g L v hb hinj hX hg hLs hv hvV
+  intro I P b S val X g L v hb hinj hP hX hg hLs hv hvV
   -- The exponential form of the bound.
-  have h := hexp I P b S val X g hb hX hg
+  have h := hexp I P b S val X g hb hP hX hg
   -- The full survival product is not negative.
   have hVpos : 0 ≤ ∏ i ∈ I, ∏ q ∈ P i, (1 - g q) :=
     Finset.prod_nonneg (fun i hi => Finset.prod_nonneg (fun q hq => by linarith [(hg i hi q hq).2]))
