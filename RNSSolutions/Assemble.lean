@@ -36,7 +36,6 @@ import RNSSolutions.SophieGermainPowers
 import RNSSolutions.SophieGermainTheorem
 import RNSSolutions.GermainAuxiliary
 import RNSSolutions.BonseCeiling
-import RNSSolutions.Schatunowsky
 import RNSSolutions.GermainCriterion
 import RNSSolutions.HurwitzZetaZero
 import RNSSolutions.FortunateCeiling
@@ -48,7 +47,6 @@ import RNSSolutions.MertensSecond
 import RNSSolutions.BrunAnalytic
 import RNSSolutions.BrunTheorem
 import RNSSolutions.RandomRotation
-import RNSSolutions.PolyaCutoff
 import RNSSolutions.MertensThird
 import RNSSolutions.ShareAsymptotics
 import RNSSolutions.GapConstant
@@ -386,11 +384,6 @@ theorem RNS.SurvivorSymmetry.survivor_count_reflection_holds :
 
 #print axioms RNS.SurvivorSymmetry.survivor_count_reflection_holds
 
-/-- `BonseCeiling` → `Schatunowsky`: 30 is the largest number whose survivors are all prime. -/
-theorem RNS.Schatunowsky.schatunowsky_bound_holds : RNS.Schatunowsky.schatunowsky_bound :=
-  RNS.Schatunowsky.schatunowsky_bound_step RNS.BonseCeiling.ceiling_inside_cycle_holds
-
-#print axioms RNS.Schatunowsky.schatunowsky_bound_holds
 
 /-- `Sawtooth` → `GermainCriterion`: the two-wheel even split, sufficient direction. -/
 theorem RNS.GermainCriterion.two_wheel_split_of_remainders_holds :
@@ -525,16 +518,6 @@ theorem RNS.RandomRotation.survivor_share_eq_prod_holds :
 
 #print axioms RNS.RandomRotation.survivor_share_eq_prod_holds
 
-/-- `ShareAsymptotics` → `PolyaCutoff`: at Pólya's cutoff the share gives the Hardy–Littlewood
-constant with no correction. The remaining hypothesis is the outside claim
-`MertensThird.mertens_third_remainder` (from PNT+), through `ShareAsymptotics`. -/
-theorem RNS.PolyaCutoff.polya_cutoff_share_of_mertens_third
-    (h : RNS.MertensThird.mertens_third_remainder) : RNS.PolyaCutoff.polya_cutoff_share :=
-  RNS.PolyaCutoff.polya_cutoff_share_step
-    (RNS.ShareAsymptotics.pattern_share_asymptotic_step RNS.SingularSeries.local_density_factorization_holds
-      RNS.SingularSeries.factor_multipliable_holds (RNS.MertensThird.mertens_third_limit_step h))
-
-#print axioms RNS.PolyaCutoff.polya_cutoff_share_of_mertens_third
 
 /-- `SingularSeries` → `GapConstant`: the constant for any even gap. -/
 theorem RNS.GapConstant.gap_constant_eq_twin_mul_holds : RNS.GapConstant.gap_constant_eq_twin_mul :=

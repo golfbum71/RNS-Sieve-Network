@@ -36,7 +36,6 @@ import RNSSolutions.SophieGermainPowers
 import RNSSolutions.SophieGermainTheorem
 import RNSSolutions.GermainAuxiliary
 import RNSSolutions.GapCertificate
-import RNSSolutions.Schatunowsky
 import RNSSolutions.GermainCriterion
 import RNSSolutions.HurwitzZetaZero
 import RNSSolutions.FortunateCeiling
@@ -60,7 +59,6 @@ import RNSSolutions.ChenWeights
 import RNSSolutions.SmoothNumbers
 import RNSSolutions.BadWheels
 import RNSSolutions.RandomRotation
-import RNSSolutions.PolyaCutoff
 import RNSSolutions.GapConstant
 import RNSSolutions.LargerSieve
 import RNSSolutions.SmallWheelSurvivors
@@ -69,7 +67,6 @@ import RNSSolutions.SieveDataLimits
 import RNSSolutions.PolynomialPatterns
 import RNSSolutions.RailBrunTitchmarsh
 import RNSSolutions.BrunHooley
-import RNSSolutions.MaierMatrix
 import RNSSolutions.BirdseySchay
 import RNSSolutions.SelbergBound
 import RNSSolutions.SelbergTwinRails
@@ -103,10 +100,7 @@ import RNSSolutions.TerrasStoppingTime
 import RNSSolutions.SmallCycles
 import RNSSolutions.CollatzLaws
 import RNSSolutions.BrocardPhases
-import RNSSolutions.TraversalOrder
-import RNSSolutions.DenseDivisibility
 import RNSSolutions.DiscrepancyBound
-import RNSSolutions.TwinLift
 import RNSSolutions.TwinIndexForms
 import RNSSolutions.FermatMersenneWheels
 import RNSSolutions.TwinSquareWindow
