@@ -1,0 +1,83 @@
+# Node metadata, following the shape of IEANTN's formalization.yaml.
+# See docs/NODE_LIST.md for the plain-language list of all nodes.
+
+node:
+  id: SurvivorSymmetry.v1
+  family: SurvivorSymmetry
+  version: v1
+  order: 23
+  kind: paper
+  status: active
+  title: survivors are mirror-symmetric
+  description: "Within one cycle (a position at most the cycle length), a position survives the
+    wheels exactly when its reflection in the combined cycle survives. Counting form (Legendre's
+    mirror for phi(x, a)): for a non-empty set of wheels and a point before the end of the cycle, the
+    survivors up to the point and up to its mirror point together number one full cycle's survivors."
+  key_step: "survivor_reflection_holds: every wheel divides the cycle length, so, for a position at most the cycle length, a wheel divides the position exactly when it divides the cycle length minus that position."
+  notation: |
+    $W$ is a finite set of whole numbers (the wheel sizes), and $M = \prod_{q \in W} q$ is the cycle length.
+
+    $\Phi_W(x) = \#\{\,1 \le n \le x : q \nmid n \text{ for all } q \in W\,\}$ counts the survivors up to $x$.
+
+    Proved here for any wheel sizes; this is Lehmer's and Legendre's statement when the wheels are distinct primes (then "no wheel divides it" is the same as "shares no factor with the cycle length").
+conclusions:
+- id: survivor_reflection
+  declaration: RNS.SurvivorSymmetry.survivor_reflection
+  summary: A position at or below the cycle length survives exactly when the cycle length minus the
+    position survives.
+  plain: "Within one full cycle of the wheels, a position survives exactly when its mirror image (the cycle length minus the position) survives."
+  math: |
+    For $0 \le k \le M$:
+
+    $$\begin{aligned} & q \nmid k \ \text{ for all } q \in W \\ &\quad \iff q \nmid M - k \ \text{ for all } q \in W \end{aligned}$$
+  imports: []
+  imports_status: none
+  justifications:
+  - id: lean-proof
+    kind: lean-noncompliant
+    solution: RNSSolutions/SurvivorSymmetry.lean
+    declaration: RNS.SurvivorSymmetry.survivor_reflection_holds
+    note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only
+      because no Comparator receipt exists yet.
+  designated: lean-proof
+- id: survivor_count_reflection
+  declaration: RNS.SurvivorSymmetry.survivor_count_reflection
+  summary: For nonempty wheels and a point t before the end of the cycle, the survivors up to t and up to
+    the cycle length minus t minus 1 together number one full cycle's survivors.
+  plain: "For a nonempty set of wheels and any point before the end of the cycle, the survivors up to that point and the survivors up to its mirror point together make up exactly one cycle's worth of survivors."
+  math: |
+    If $W$ is not empty and $0 \le t < M$:
+
+    $$\Phi_W(t) + \Phi_W(M - t - 1) = \Phi_W(M)$$
+  imports:
+  - SurvivorSymmetry.v1.survivor_reflection
+  imports_status: identified
+  justifications:
+  - id: lean-proof
+    kind: lean-noncompliant
+    solution: RNSSolutions/SurvivorSymmetry.lean
+    declaration: RNS.SurvivorSymmetry.survivor_count_reflection_step
+    assembled: RNSSolutions/Assemble.lean (RNS.SurvivorSymmetry.survivor_count_reflection_holds)
+    note: Lean proof of the step from the position-by-position mirror, checked by the GitHub Actions
+      build (standard axioms only, run 42061420167). Checked numerically beforehand on
+      44,628 cases. Recorded as noncompliant only because no Comparator receipt exists yet.
+  designated: lean-proof
+sources:
+- title: Legendre's formula (MathWorld), the identity phi(t, k) = phi(m_k) - phi(m_k - t - 1, k)
+  url: https://mathworld.wolfram.com/LegendresFormula.html
+  relationship: the counting form, as Legendre's mirror identity for phi(x, a)
+- title: D. H. Lehmer, The distribution of totatives, Canad. J. Math. 7 (1955), 347-357
+  url: https://www.cambridge.org/core/services/aop-cambridge-core/content/view/A1B6054448396406512E4ECE51DC6ADD/S0008414X00030467a.pdf/distribution_of_totatives.pdf
+  relationship: Theorem 1
+- title: G. F. Grob and M. Schmitt, Cycles and Patterns in the Sieve of Eratosthenes, arXiv:1905.03117,
+    Theorem 2
+  url: https://arxiv.org/abs/1905.03117
+  relationship: restates it
+
+# How the node was found and built (seeded from the commit log, 2026-12-12;
+# add changes of approach and dead ends by hand).
+history:
+  - date: "2026-11-05"
+    note: "Add Sawtooth, SurvivorSymmetry, ColumnAction, SpreadBounds (interval), TwinShare"
+  - date: "2026-11-05"
+    note: "SurvivorSymmetry: draft the counting form of the mirror (Legendre)"

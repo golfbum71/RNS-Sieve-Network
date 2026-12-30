@@ -26,6 +26,7 @@ import RNSSolutions.UniformSubdivision
 import RNSSolutions.BuchstabIdentity
 import RNSSolutions.LehmerSplit
 import RNSSolutions.Sawtooth
+import RNSSolutions.SurvivorSymmetry
 import RNSSolutions.SpreadBounds
 import RNSSolutions.TwinShare
 import RNSSolutions.LehmerExcess
@@ -46,6 +47,7 @@ import RNSSolutions.BrunTwinBound
 import RNSSolutions.MertensSecond
 import RNSSolutions.BrunAnalytic
 import RNSSolutions.BrunTheorem
+import RNSSolutions.RandomRotation
 import RNSSolutions.PolyaCutoff
 import RNSSolutions.MertensThird
 import RNSSolutions.ShareAsymptotics
@@ -62,6 +64,8 @@ import RNSSolutions.PatternReciprocals
 import RNSSolutions.PatternUpperBound
 import RNSSolutions.BadWheels
 import RNSSolutions.GermainReciprocals
+import RNSSolutions.UnitSquares24
+import RNSSolutions.BrocardWindowLength
 import RNSSolutions.HasseCurve
 import RNSSolutions.QuadraticCharSum
 import RNSSolutions.BirchTateRational
@@ -374,6 +378,13 @@ theorem RNS.SophieGermainTheorem.fermat_first_case_holds :
 #print axioms RNS.SophieGermainTheorem.sophie_germain_theorem_holds
 #print axioms RNS.SophieGermainTheorem.fermat_first_case_holds
 
+/-- `SurvivorSymmetry`: the counting form of the mirror, from the position form. -/
+theorem RNS.SurvivorSymmetry.survivor_count_reflection_holds :
+    RNS.SurvivorSymmetry.survivor_count_reflection :=
+  RNS.SurvivorSymmetry.survivor_count_reflection_step
+    RNS.SurvivorSymmetry.survivor_reflection_holds
+
+#print axioms RNS.SurvivorSymmetry.survivor_count_reflection_holds
 
 /-- `BonseCeiling` → `Schatunowsky`: 30 is the largest number whose survivors are all prime. -/
 theorem RNS.Schatunowsky.schatunowsky_bound_holds : RNS.Schatunowsky.schatunowsky_bound :=
@@ -507,7 +518,18 @@ theorem RNS.BrunTheorem.brun_theorem_of_mertens_second
 
 #print axioms RNS.BrunTheorem.brun_theorem_of_mertens_second
 
+/-- `CRT` → `RandomRotation`: a setting of the wheels is a shift of the cycle. -/
+theorem RNS.RandomRotation.rotation_is_shift_holds : RNS.RandomRotation.rotation_is_shift :=
+  RNS.RandomRotation.rotation_is_shift_step RNS.CRT.crt_map_bijective_holds
 
+#print axioms RNS.RandomRotation.rotation_is_shift_holds
+
+/-- `SurvivorCount` → `RandomRotation`: the survival chance under random rotations. -/
+theorem RNS.RandomRotation.random_rotation_survival_holds :
+    RNS.RandomRotation.random_rotation_survival :=
+  RNS.RandomRotation.random_rotation_survival_step RNS.SurvivorCount.general_survivor_count_holds
+
+#print axioms RNS.RandomRotation.random_rotation_survival_holds
 
 /-- `ShareAsymptotics` → `PolyaCutoff`: at Pólya's cutoff the share gives the Hardy–Littlewood
 constant with no correction. The remaining hypothesis is the outside claim
@@ -740,6 +762,11 @@ theorem RNS.GapPairs.gap_pair_bound_ford_totient_holds : RNS.GapPairs.gap_pair_b
 #print axioms RNS.GapPairs.gap_pair_bound_ford_holds
 #print axioms RNS.GapPairs.gap_pair_bound_ford_totient_holds
 
+/-- `UnitSquares24` → `BrocardWindowLength`: the window between two prime squares is a multiple of 24. -/
+theorem RNS.BrocardWindowLength.window_length_mod_24_holds :
+    RNS.BrocardWindowLength.window_length_mod_24 :=
+  RNS.BrocardWindowLength.window_length_mod_24_step RNS.UnitSquares24.prime_sq_mod_24_holds
+
 /-- `HasseCurve`: the supersingular count from the supersingular sum. -/
 theorem RNS.HasseCurve.three_consecutive_point_count_holds :
     RNS.HasseCurve.three_consecutive_point_count :=
@@ -756,6 +783,7 @@ theorem RNS.BirchTateRational.w2_times_zeta_holds : RNS.BirchTateRational.w2_tim
   RNS.BirchTateRational.w2_times_zeta_step RNS.UnitSquares24.units_square_one_iff_holds
     RNS.BirchTateRational.zeta_neg_one_holds
 
+#print axioms RNS.BrocardWindowLength.window_length_mod_24_holds
 #print axioms RNS.HasseCurve.three_consecutive_point_count_holds
 #print axioms RNS.HasseCurve.hasse_bound_of_weil
 #print axioms RNS.BirchTateRational.w2_times_zeta_holds
