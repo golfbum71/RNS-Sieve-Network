@@ -3207,6 +3207,7 @@ Nodes that apply the RNS to published work: proven results, cited theorems, or s
 
 - [`Wheel6`](docs/nodes/Wheel6.md)
   - [Primality test (Wikipedia), simple methods](https://en.wikipedia.org/wiki/Primality_test) — states that a prime above 3 leaves remainder 1 or 5 on division by 6, the fact this node proves
+  - Geoffrey Fischer, rns_sieve_6.lean, Part A, Step 1 — the earlier single-file version whose proof this node's proof comes from (not in this repository)
 - [`CRT`](docs/nodes/CRT.md)
   - [Chinese remainder theorem (Wikipedia)](https://en.wikipedia.org/wiki/Chinese_remainder_theorem) — the classical theorem this node restates for the wheels: one position in the combined cycle is the same as one position on each wheel
 - [`SquareRootShield`](docs/nodes/SquareRootShield.md)
@@ -3261,6 +3262,7 @@ Nodes that apply the RNS to published work: proven results, cited theorems, or s
   - [Cousin prime (Wikipedia)](https://en.wikipedia.org/wiki/Cousin_prime) — cousin primes, the gap-4 case
   - [Sexy prime (Wikipedia)](https://en.wikipedia.org/wiki/Sexy_prime) — sexy primes, the gap-6 case
 - [`DudekJohnston`](docs/nodes/DudekJohnston.md)
+  - Geoffrey Fischer, dudek_johnston_rns.lean — the earlier single-file version this node was split from (not in this repository)
   - Adrian W. Dudek, Daniel R. Johnston, [Almost primes between all squares](https://arxiv.org/abs/2501.18048) — Theorem 1.2, cited (not proved in Lean)
 - [`UniformSubdivision`](docs/nodes/UniformSubdivision.md)
   - D. H. Lehmer, [The distribution of totatives, Canad. J. Math. 7 (1955), 347-357, Theorem 4](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/A1B6054448396406512E4ECE51DC6ADD/S0008414X00030467a.pdf/distribution_of_totatives.pdf) — whole-count form is a special case

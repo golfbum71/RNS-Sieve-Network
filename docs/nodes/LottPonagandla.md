@@ -73,6 +73,7 @@ Connected in content but not by an arrow (no claim here takes theirs as a hypoth
 How this node was found and built, including changes of approach that the final proof does not show.
 
 - 2026-12-09: LottPonagandla: polynomial progressions in the generalized twin primes, cited outside node
+- 2026-12-30: Tau Ceti tool review (outside-1, round 3): the source is called a preprint.
 
 ## Files
 

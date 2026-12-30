@@ -10,7 +10,6 @@ import RNSNetwork.Nodes.MertensTauCeti.Conclusions
 import RNSNetwork.Nodes.MertensThird.Conclusions
 import RNSNetwork.Nodes.AdmissibleTuplesTauCeti.Conclusions
 import RNSNetwork.Nodes.BrunTwinCount.Conclusions
-import RNSNetwork.Nodes.DudekJohnston.Conclusions
 import RNSNetwork.Nodes.BrocardPhases.Conclusions
 import RNSNetwork.Nodes.BrocardPrediction.Conclusions
 import RNSNetwork.Nodes.TwinSquareWindow.Conclusions
@@ -122,15 +121,6 @@ theorem twin_rho_eq_shift_rho_two_iff (D : Finset ℕ) :
     exact Finset.prod_congr rfl fun p hp => key p fun e => h1 (e ▸ hp)
 
 -- For prime wheels the two counts agree: `BrunSieveFacts.twin_rho_eq_shift_rho`.
-
-/-! ## Counting prime factors with repeats -/
-
-/-- **Link.** `DudekJohnston.primeOmega` is Mathlib's `cardFactors`
-(the number of prime factors counted with repeats). -/
-theorem primeOmega_eq_cardFactors (n : ℕ) :
-    RNS.DudekJohnston.primeOmega n = ArithmeticFunction.cardFactors n := by
-  rw [ArithmeticFunction.cardFactors_apply]
-  rfl
 
 /-! ## The wheel sets of the Brocard nodes -/
 
