@@ -85,7 +85,7 @@ conclusions:
   - id: ap_offsets_admissible_iff
     declaration: RNS.Admissibility.ap_offsets_admissible_iff
     summary: "An evenly spaced run is admissible exactly when every prime up to its length divides the spacing (the pattern form of the Lagrange-Waring condition, both directions, any spacing)."
-    plain: "An evenly spaced run of numbers, with the spacing and length you choose, is never ruled out by any wheel (passes the admissibility test) exactly when every prime up to the run's length divides the spacing. Whether runs of primes with such a nonzero spacing really go on forever is the open prime k-tuples conjecture."
+    plain: "An evenly spaced run of numbers, with the spacing and length you choose, is never ruled out by any wheel (passes the admissibility test) exactly when every prime up to the run's length divides the spacing. Whether such a run of primes occurs for infinitely many starting points, for an admissible nonzero spacing, is the open prime k-tuples conjecture."
     math: |
       For every spacing $d \ge 0$ and every length $k \ge 0$:
 
@@ -130,3 +130,5 @@ history:
     note: "Outside review: admissible_of_large_primes renamed admissible_of_small_primes (its hypothesis is about the small primes; statement unchanged); the texts now state the nonzero spacing"
   - date: "2026-12-28"
     note: "ap_offsets_admissible_iff strengthened: the nonzero-spacing condition was not needed and is gone; the texts now separate this pattern form from the classical theorem about primes"
+  - date: "2026-12-30"
+    note: "Tau Ceti tool review (foundations-3, round 1): the prime k-tuples sentence now says the conjecture is about infinitely many starting points, not one run going on forever."
