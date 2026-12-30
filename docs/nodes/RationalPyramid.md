@@ -476,6 +476,7 @@ How this node was found and built, including changes of approach that the final 
 - 2026-12-30: Tau Ceti tool review, round 4: start_and_multiple now needs only that top and bottom are not both 0; endless_skips_one_value now needs a positive bottom (any top), so every value it names is a real fraction rather than Lean's x/0 = 0.
 - 2026-12-30: Geoffrey Fischer's points, added as claims: any two stretches match one to one (stretches_match), the line is whole-numbered copies of one stretch whatever its length (line_in_copies), so one stretch matches the whole line (stretch_matches_line); and the whole-line walk from 0/1 between -1/0 and 1/0, which closes in on every real number, negatives included (line_trail_closes_in, line_turns_determine_number).
 - 2026-12-30: Tau Ceti tool review, round 5: pairs_fill and room_has_one_start drop the different-ends conditions, which already follow from a number lying on the stretch.
+- 2026-12-30: Tau Ceti tool review, round 6: the trails from 0 up are now read off the whole-line walk (for a number at least 0 the whole-line walk turns right at 0/1 onto the walk from 0 up and then turns the same), instead of being proved a second time.
 
 ## Files
 
