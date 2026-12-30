@@ -1,0 +1,93 @@
+# Node metadata, following the shape of IEANTN's formalization.yaml.
+# See docs/NODE_LIST.md for the plain-language list of all nodes.
+
+node:
+  id: Schatunowsky.v1
+  family: Schatunowsky
+  version: v1
+  order: 57
+  kind: paper
+  status: active
+  improves: BonseCeiling shows the ceiling sits inside one cycle from four wheels on; this node turns
+    that into a classification, using the ceiling to force the wheels and Bonse to cap the number.
+  title: 30 is the largest number whose survivors are all prime
+  description: Treat a number as a cycle; its survivors are the numbers below it sharing no factor
+    with it. For 30 every survivor other than 1 is prime, and no larger number has this property
+    (Schatunowsky, 1893). The ceiling forces the wheels; Bonse's inequality then caps the number.
+  key_step: "ceiling_forces_wheels_holds: if a small prime p did not divide N, then p × p would be below N, share no factor with N, and not be prime. So N must be a multiple of all those primes, and Bonse's inequality makes that product too big past 30."
+  notation: |
+    $N$ has **all survivors prime** when every $m$ with $1 < m < N$ and $\gcd(m, N) = 1$ is prime.
+conclusions:
+- id: ceiling_forces_wheels
+  declaration: RNS.Schatunowsky.ceiling_forces_wheels
+  summary: If every survivor of a number is prime, every prime whose square lies below the number
+    divides it.
+  plain: "If every number below N that shares no factor with N is prime, then every prime whose square is below N must divide N."
+  math: |
+    If $N$ has all survivors prime, then for every prime $p$:
+
+    $$p^2 < N \ \Longrightarrow \ p \mid N$$
+  imports: []
+  imports_status: none
+  justifications:
+  - id: lean-proof
+    kind: lean-noncompliant
+    solution: RNSSolutions/Schatunowsky.lean
+    declaration: RNS.Schatunowsky.ceiling_forces_wheels_holds
+    note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet.
+  designated: lean-proof
+- id: thirty_survivors_all_prime
+  declaration: RNS.Schatunowsky.thirty_survivors_all_prime
+  summary: Every survivor of 30 other than 1 is prime.
+  plain: "Every number below 30 that shares no factor with 30, other than 1, is prime."
+  math: |
+    $$1 < m < 30,\ \gcd(m, 30) = 1 \ \Longrightarrow \ m \text{ is prime}$$
+  imports: []
+  imports_status: none
+  justifications:
+  - id: lean-proof
+    kind: lean-noncompliant
+    solution: RNSSolutions/Schatunowsky.lean
+    declaration: RNS.Schatunowsky.thirty_survivors_all_prime_holds
+    note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet.
+  designated: lean-proof
+- id: schatunowsky_bound
+  declaration: RNS.Schatunowsky.schatunowsky_bound
+  summary: A number whose survivors are all prime is at most 30 (Schatunowsky's theorem).
+  plain: "30 is the biggest number for which every smaller number sharing no factor with it (other than 1) is prime (Schatunowsky's theorem)."
+  math: |
+    $$N \text{ has all survivors prime} \ \Longrightarrow \ N \le 30$$
+  imports:
+  - BonseCeiling.v1.ceiling_inside_cycle
+  imports_status: identified
+  justifications:
+  - id: lean-proof
+    kind: lean-noncompliant
+    solution: RNSSolutions/Schatunowsky.lean
+    declaration: RNS.Schatunowsky.schatunowsky_bound_step
+    assembled: RNSSolutions/Assemble.lean (RNS.Schatunowsky.schatunowsky_bound_holds)
+    note: Lean proof of the step from the imported claim, taken as a named hypothesis; the proof
+      file imports claims only, never proofs. Built clean (standard axioms only). Recorded
+      as noncompliant only because no Comparator receipt exists yet.
+  designated: lean-proof
+sources:
+- title: Schatunowsky's Theorem (ProofWiki), after S. O. Shatunovsky (1893)
+  url: https://proofwiki.org/wiki/Schatunowsky's_Theorem
+  relationship: the theorem this node proves; the classical proof uses the same ceiling argument
+- title: V. Pambuccian, Schatunowsky's theorem, Bonse's inequality, and Chebyshev's theorem in weak
+    fragments of Peano arithmetic, Math. Log. Quart. 61 (2015)
+  url: https://doi.org/10.1002/malq.201400064
+  relationship: shows Schatunowsky follows from Bonse's inequality, the route taken here
+- title: H. King and V. Pambuccian, Generalized Schatunowsky theorem in a weak arithmetic (2025)
+  url: https://arxiv.org/abs/2506.08256
+  relationship: the generalization (Kaneko–Nakai) for survivors of the wheels above a fixed prime
+
+# How the node was found and built (seeded from the commit log, 2026-12-12;
+# add changes of approach and dead ends by hand).
+history:
+  - date: "2026-11-05"
+    note: "Draft Schatunowsky: 30 is the largest number whose survivors are all prime"
+  - date: "2026-11-05"
+    note: "Schatunowsky: rule out non-survivors before deciding primality"
+  - date: "2026-11-05"
+    note: "Record Schatunowsky as built clean (2026-11-05)"
