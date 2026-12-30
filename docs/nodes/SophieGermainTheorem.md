@@ -69,15 +69,15 @@ def fermat_first_case : Prop :=
     x ^ p + y ^ p = z ^ p → (p : Int) ∣ x * y * z
 ```
 
-**Rests on:** [`SophieGermainTheorem.sophie_germain_theorem`](SophieGermainTheorem.md#sophie_germain_theorem)
+**Rests on:** [`GermainAuxiliary.fermat_first_case_of_auxiliary`](GermainAuxiliary.md#fermat_first_case_of_auxiliary), [`GermainAuxiliary.sophie_germain_wheel_auxiliary`](GermainAuxiliary.md#sophie_germain_wheel_auxiliary)
 
 **Proof:** `RNS.SophieGermainTheorem.fermat_first_case_step` in [`RNSSolutions/SophieGermainTheorem.lean`](../../RNSSolutions/SophieGermainTheorem.lean); joined to its inputs in [`RNSSolutions/Assemble.lean`](../../RNSSolutions/Assemble.lean)
 
 ## Explanation
 
-For a prime p with 2p+1 prime, any integer solution of x^p + y^p + z^p = 0 has p dividing x y z; so for odd p, x^p + y^p = z^p has no solution with p dividing none of x, y, z. The proof runs on the wheel of size 2p+1, using SophieGermainPowers twice.
+For a prime p with 2p+1 prime, any integer solution of x^p + y^p + z^p = 0 has p dividing x y z; so for odd p, x^p + y^p = z^p has no solution with p dividing none of x, y, z. The classical theorem in its traditional form. The wheel of size 2p+1 is auxiliary for p (GermainAuxiliary, from the three p-th power positions of SophieGermainPowers), and Germain's general theorem for an auxiliary wheel gives both statements.
 
-**Key step:** core: the wheel 2p + 1 sees p-th powers only at 0, ±1 (SophieGermainPowers), so it must divide one of x, y, z; the pairwise sums are then p-th powers, and reading the cofactor on that wheel puts p itself at 0 or ±1, which is impossible.
+**Key step:** The wheel 2p + 1 sees p-th powers only at 0, ±1 (SophieGermainPowers), so it is auxiliary for p (GermainAuxiliary.sophie_germain_wheel_auxiliary); Germain's general theorem (GermainAuxiliary.auxiliary_prime_theorem) and its Fermat form (fermat_first_case_of_auxiliary) then apply to that wheel.
 
 ## Published sources
 
@@ -92,10 +92,7 @@ How this node was found and built, including changes of approach that the final 
 
 - 2026-11-05: SophieGermainTheorem: fix sign, namespace and deprecations
 - 2026-12-30: Duplicate check before the Tau Ceti tool review: the proof of sophie_germain_theorem repeated GermainAuxiliary's proof of Germain's general theorem lemma for lemma. It now comes from auxiliary_prime_theorem and sophie_germain_wheel_auxiliary, with p = 2 handled directly; the claim is unchanged.
-
-## Used by
-
-- [`SophieGermainTheorem`](SophieGermainTheorem.md)
+- 2026-12-30: Tau Ceti tool review: fermat_first_case now comes from GermainAuxiliary.fermat_first_case_of_auxiliary and the Sophie Germain wheel, the same reduction used for 7 and 13.
 
 ## Files
 

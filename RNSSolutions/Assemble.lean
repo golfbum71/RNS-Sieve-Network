@@ -32,6 +32,9 @@ import RNSSolutions.TwinShare
 import RNSSolutions.LehmerExcess
 import RNSSolutions.ShareBounds
 import RNSSolutions.BlockingRuns
+import RNSSolutions.SophieGermainPowers
+import RNSSolutions.SophieGermainTheorem
+import RNSSolutions.GermainAuxiliary
 import RNSSolutions.BonseCeiling
 import RNSSolutions.Schatunowsky
 import RNSSolutions.GermainCriterion
@@ -60,6 +63,7 @@ import RNSSolutions.Schnirelmann
 import RNSSolutions.PatternReciprocals
 import RNSSolutions.PatternUpperBound
 import RNSSolutions.BadWheels
+import RNSSolutions.GermainReciprocals
 import RNSSolutions.UnitSquares24
 import RNSSolutions.BrocardWindowLength
 import RNSSolutions.HasseCurve
@@ -326,7 +330,53 @@ theorem RNS.BlockingRuns.exists_blocked_run_iff_exists_survivor_gap_ge_holds :
 #print axioms RNS.BlockingRuns.blocked_run_is_shift_holds
 #print axioms RNS.BlockingRuns.exists_blocked_run_iff_exists_survivor_gap_ge_holds
 
+/-- `SophieGermainPowers` → `GermainAuxiliary` (Sophie Germain wheels are auxiliary). -/
+theorem RNS.GermainAuxiliary.sophie_germain_wheel_auxiliary_holds :
+    RNS.GermainAuxiliary.sophie_germain_wheel_auxiliary :=
+  RNS.GermainAuxiliary.sophie_germain_wheel_auxiliary_step
+    RNS.SophieGermainPowers.pth_power_positions_holds
 
+/-- `GermainAuxiliary`: Fermat's first case for 7, from the wheel of size 29. -/
+theorem RNS.GermainAuxiliary.fermat_first_case_seven_holds :
+    RNS.GermainAuxiliary.fermat_first_case_seven :=
+  RNS.GermainAuxiliary.fermat_first_case_seven_step
+    RNS.GermainAuxiliary.fermat_first_case_of_auxiliary_holds RNS.GermainAuxiliary.auxiliary_seven_holds
+
+/-- `GermainAuxiliary`: Fermat's first case for 13, from the wheel of size 53. -/
+theorem RNS.GermainAuxiliary.fermat_first_case_thirteen_holds :
+    RNS.GermainAuxiliary.fermat_first_case_thirteen :=
+  RNS.GermainAuxiliary.fermat_first_case_thirteen_step
+    RNS.GermainAuxiliary.fermat_first_case_of_auxiliary_holds
+    RNS.GermainAuxiliary.auxiliary_thirteen_holds
+
+#print axioms RNS.GermainAuxiliary.sophie_germain_wheel_auxiliary_holds
+#print axioms RNS.GermainAuxiliary.fermat_first_case_seven_holds
+/-- `GermainAuxiliary`: the wheel of size 2p + 1 blocks one of three, from the blocking step and the
+Sophie Germain wheel. -/
+theorem RNS.GermainAuxiliary.three_powers_blocked_holds :
+    RNS.GermainAuxiliary.three_powers_blocked :=
+  RNS.GermainAuxiliary.three_powers_blocked_step RNS.GermainAuxiliary.auxiliary_blocks_holds
+    RNS.GermainAuxiliary.sophie_germain_wheel_auxiliary_holds
+
+#print axioms RNS.GermainAuxiliary.fermat_first_case_thirteen_holds
+#print axioms RNS.GermainAuxiliary.three_powers_blocked_holds
+
+/-- `GermainAuxiliary` → `SophieGermainTheorem`. -/
+theorem RNS.SophieGermainTheorem.sophie_germain_theorem_holds :
+    RNS.SophieGermainTheorem.sophie_germain_theorem :=
+  RNS.SophieGermainTheorem.sophie_germain_theorem_step
+    RNS.GermainAuxiliary.auxiliary_prime_theorem_holds
+    RNS.GermainAuxiliary.sophie_germain_wheel_auxiliary_holds
+
+/-- `GermainAuxiliary` → `SophieGermainTheorem`: Fermat's first case for Sophie Germain primes. -/
+theorem RNS.SophieGermainTheorem.fermat_first_case_holds :
+    RNS.SophieGermainTheorem.fermat_first_case :=
+  RNS.SophieGermainTheorem.fermat_first_case_step
+    RNS.GermainAuxiliary.fermat_first_case_of_auxiliary_holds
+    RNS.GermainAuxiliary.sophie_germain_wheel_auxiliary_holds
+
+#print axioms RNS.SophieGermainTheorem.sophie_germain_theorem_holds
+#print axioms RNS.SophieGermainTheorem.fermat_first_case_holds
 
 /-- `SurvivorSymmetry`: the counting form of the mirror, from the position form. -/
 theorem RNS.SurvivorSymmetry.survivor_count_reflection_holds :
@@ -684,6 +734,19 @@ theorem RNS.PatternUpperBound.pattern_count_le_holds :
 #print axioms RNS.PatternUpperBound.pattern_selberg_sum_lower_holds
 #print axioms RNS.PatternUpperBound.pattern_count_le_holds
 
+/-- `PatternUpperBound`, `BadWheels` → `GermainReciprocals`: the Sophie Germain count. -/
+theorem RNS.GermainReciprocals.germain_count_le_holds :
+    RNS.GermainReciprocals.germain_count_le :=
+  RNS.GermainReciprocals.germain_count_le_step RNS.PatternUpperBound.pattern_count_le_holds
+    RNS.BadWheels.blocked_le_card_holds RNS.BadWheels.blocked_eq_card_iff_holds
+
+/-- `PatternReciprocals` → `GermainReciprocals`: the Sophie Germain reciprocals add up. -/
+theorem RNS.GermainReciprocals.germain_reciprocal_summable_holds :
+    RNS.GermainReciprocals.germain_reciprocal_summable :=
+  RNS.GermainReciprocals.germain_reciprocal_summable_step
+    RNS.PatternReciprocals.summable_of_count_bound_rpow_holds
+    RNS.GermainReciprocals.germain_count_le_holds
+
 /-- `PatternUpperBound`, `BadWheels` → `GapPairs`: pairs at any gap by the gap's own correction. -/
 theorem RNS.GapPairs.gap_pair_bound_ford_holds : RNS.GapPairs.gap_pair_bound_ford :=
   RNS.GapPairs.gap_pair_bound_ford_step RNS.PatternUpperBound.pattern_count_le_holds
@@ -694,6 +757,8 @@ theorem RNS.GapPairs.gap_pair_bound_ford_totient_holds : RNS.GapPairs.gap_pair_b
   RNS.GapPairs.gap_pair_bound_ford_totient_step RNS.GapPairs.gap_pair_bound_ford_holds
     RNS.GapPairs.correction_le_two_totient_ratio_holds
 
+#print axioms RNS.GermainReciprocals.germain_count_le_holds
+#print axioms RNS.GermainReciprocals.germain_reciprocal_summable_holds
 #print axioms RNS.GapPairs.gap_pair_bound_ford_holds
 #print axioms RNS.GapPairs.gap_pair_bound_ford_totient_holds
 

@@ -18,12 +18,12 @@ $`x, y, z`$ are integers.
 
 ## Claims
 
-<a id="auxiliary_prime_theorem"></a>
-### `auxiliary_prime_theorem`
+<a id="auxiliary_blocks"></a>
+### `auxiliary_blocks`
 
-For an odd prime p that has an auxiliary prime (a wheel on which no two nonzero p-th powers are neighbours and p itself is not a p-th power), any integer solution (positive, negative or zero) of x^p + y^p + z^p = 0 has p dividing one of x, y, z.
+For an odd prime p, if the sum of the p-th powers of three integers sits where an auxiliary wheel blocks, the wheel blocks one of the three numbers themselves.
 
-For an odd prime p with an auxiliary prime, any integer solution of x^p + y^p + z^p = 0 has p dividing x y z.
+For an odd prime p, an auxiliary wheel that divides x^p + y^p + z^p divides one of x, y, z.
 
 **In mathematical notation:**
 
@@ -31,19 +31,58 @@ If $`p \ne 2`$ has an auxiliary prime $`q`$:
 
 
 ```math
+q \mid x^p + y^p + z^p \ \Longrightarrow \ q \mid x \ \text{ or } \ q \mid y \ \text{ or } \ q \mid z
+```
+
+
+(For $`p = 2`$ it fails: $`1 + 1 + 1`$ on the wheel of size 3, which is auxiliary for 2.)
+
+```lean
+/-- In plain words: For an odd prime p, if the sum of the p-th powers of three integers sits where
+an auxiliary wheel blocks, the wheel blocks one of the three numbers themselves.
+
+**An auxiliary wheel blocks one of three.** For an odd prime `p` with an
+auxiliary prime `q`, if `q` divides `x^p + y^p + z^p` then `q` divides one of
+`x`, `y`, `z`. (For `p = 2` this fails: `1 + 1 + 1` on the wheel of size 3,
+which is auxiliary for 2.) -/
+def auxiliary_blocks : Prop :=
+  ∀ p q : Nat, p ≠ 2 → auxiliary_prime p q → ∀ x y z : Int,
+    (q : Int) ∣ x ^ p + y ^ p + z ^ p → (q : Int) ∣ x ∨ (q : Int) ∣ y ∨ (q : Int) ∣ z
+```
+
+**Terms used:**
+
+- `auxiliary_prime` (this node) — An auxiliary prime `q` for the exponent `p`.
+
+**Rests on:** no other node (Mathlib and the Vocabulary only)
+
+**Proof:** `RNS.GermainAuxiliary.auxiliary_blocks_holds` in [`RNSSolutions/GermainAuxiliary.lean`](../../RNSSolutions/GermainAuxiliary.lean)
+
+<a id="auxiliary_prime_theorem"></a>
+### `auxiliary_prime_theorem`
+
+For a prime p that has an auxiliary prime (a wheel on which no two nonzero p-th powers are neighbours and p itself is not a p-th power), any integer solution (positive, negative or zero) of x^p + y^p + z^p = 0 has p dividing one of x, y, z.
+
+For a prime p with an auxiliary prime, any integer solution of x^p + y^p + z^p = 0 has p dividing x y z.
+
+**In mathematical notation:**
+
+If $`p`$ has an auxiliary prime $`q`$:
+
+
+```math
 x^p + y^p + z^p = 0 \ \Longrightarrow \ p \mid xyz
 ```
 
 ```lean
-/-- In plain words: For an odd prime p that has an auxiliary prime (a wheel on which no two nonzero p-th
+/-- In plain words: For a prime p that has an auxiliary prime (a wheel on which no two nonzero p-th
 powers are neighbours and p itself is not a p-th power), any integer solution (positive, negative or
 zero) of x^p + y^p + z^p = 0 has p dividing one of x, y, z.
 
-**Germain's general theorem.** For an odd prime `p` with an auxiliary
-prime `q`, any integer solution of `x^p + y^p + z^p = 0` has `p` dividing
-`x y z`. -/
+**Germain's general theorem.** For a prime `p` with an auxiliary prime `q`,
+any integer solution of `x^p + y^p + z^p = 0` has `p` dividing `x y z`. -/
 def auxiliary_prime_theorem : Prop :=
-  ∀ p q : Nat, p ≠ 2 → auxiliary_prime p q → ∀ x y z : Int,
+  ∀ p q : Nat, auxiliary_prime p q → ∀ x y z : Int,
     x ^ p + y ^ p + z ^ p = 0 → (p : Int) ∣ x * y * z
 ```
 
@@ -55,16 +94,53 @@ def auxiliary_prime_theorem : Prop :=
 
 **Proof:** `RNS.GermainAuxiliary.auxiliary_prime_theorem_holds` in [`RNSSolutions/GermainAuxiliary.lean`](../../RNSSolutions/GermainAuxiliary.lean)
 
-<a id="sophie_germain_wheel_auxiliary"></a>
-### `sophie_germain_wheel_auxiliary`
+<a id="fermat_first_case_of_auxiliary"></a>
+### `fermat_first_case_of_auxiliary`
 
-For an odd Sophie Germain prime p, the wheel of size 2p + 1 is an auxiliary prime for p.
+For an odd prime p that has an auxiliary prime, any integer solution of x^p + y^p = z^p has p dividing one of x, y, z: the first case of Fermat's Last Theorem for p.
 
-For an odd Sophie Germain prime p, the wheel of size 2p+1 is auxiliary for p.
+For an odd prime p with an auxiliary prime, any integer solution of x^p + y^p = z^p has p dividing x y z.
 
 **In mathematical notation:**
 
-For a prime $`p \ne 2`$ with $`2p+1`$ prime:
+If $`p \ne 2`$ has an auxiliary prime $`q`$:
+
+
+```math
+x^p + y^p = z^p \ \Longrightarrow \ p \mid xyz
+```
+
+```lean
+/-- In plain words: For an odd prime p that has an auxiliary prime, any integer solution of
+x^p + y^p = z^p has p dividing one of x, y, z: the first case of Fermat's Last Theorem for p.
+
+**Fermat's first case from an auxiliary prime.** For an odd prime `p` with an
+auxiliary prime `q`, any integer solution of `x^p + y^p = z^p` has `p`
+dividing `x y z`. (It holds for `p = 2` as well, since a leg of a
+Pythagorean triple is even, but not by Germain's argument.) -/
+def fermat_first_case_of_auxiliary : Prop :=
+  ∀ p q : Nat, p ≠ 2 → auxiliary_prime p q → ∀ x y z : Int,
+    x ^ p + y ^ p = z ^ p → (p : Int) ∣ x * y * z
+```
+
+**Terms used:**
+
+- `auxiliary_prime` (this node) — An auxiliary prime `q` for the exponent `p`.
+
+**Rests on:** [`GermainAuxiliary.auxiliary_prime_theorem`](GermainAuxiliary.md#auxiliary_prime_theorem)
+
+**Proof:** `RNS.GermainAuxiliary.fermat_first_case_of_auxiliary_holds` in [`RNSSolutions/GermainAuxiliary.lean`](../../RNSSolutions/GermainAuxiliary.lean)
+
+<a id="sophie_germain_wheel_auxiliary"></a>
+### `sophie_germain_wheel_auxiliary`
+
+For a Sophie Germain prime p, the wheel of size 2p + 1 is an auxiliary prime for p.
+
+For a Sophie Germain prime p, the wheel of size 2p+1 is auxiliary for p.
+
+**In mathematical notation:**
+
+For a prime $`p`$ with $`2p+1`$ prime:
 
 
 ```math
@@ -72,13 +148,13 @@ For a prime $`p \ne 2`$ with $`2p+1`$ prime:
 ```
 
 ```lean
-/-- In plain words: For an odd Sophie Germain prime p, the wheel of size 2p + 1 is an auxiliary
-prime for p.
+/-- In plain words: For a Sophie Germain prime p, the wheel of size 2p + 1 is an auxiliary prime for
+p.
 
-**Sophie Germain primes give auxiliary primes.** For an odd prime `p` with
+**Sophie Germain primes give auxiliary primes.** For a prime `p` with
 `2p + 1` prime, the wheel of size `2p + 1` is auxiliary for `p`. -/
 def sophie_germain_wheel_auxiliary : Prop :=
-  ∀ p : Nat, p.Prime → p ≠ 2 → (2 * p + 1).Prime → auxiliary_prime p (2 * p + 1)
+  ∀ p : Nat, p.Prime → (2 * p + 1).Prime → auxiliary_prime p (2 * p + 1)
 ```
 
 **Terms used:**
@@ -167,7 +243,7 @@ def fermat_first_case_seven : Prop :=
   ∀ x y z : Int, x ^ 7 + y ^ 7 = z ^ 7 → (7 : Int) ∣ x * y * z
 ```
 
-**Rests on:** [`GermainAuxiliary.auxiliary_prime_theorem`](GermainAuxiliary.md#auxiliary_prime_theorem), [`GermainAuxiliary.auxiliary_seven`](GermainAuxiliary.md#auxiliary_seven)
+**Rests on:** [`GermainAuxiliary.fermat_first_case_of_auxiliary`](GermainAuxiliary.md#fermat_first_case_of_auxiliary), [`GermainAuxiliary.auxiliary_seven`](GermainAuxiliary.md#auxiliary_seven)
 
 **Proof:** `RNS.GermainAuxiliary.fermat_first_case_seven_step` in [`RNSSolutions/GermainAuxiliary.lean`](../../RNSSolutions/GermainAuxiliary.lean); joined to its inputs in [`RNSSolutions/Assemble.lean`](../../RNSSolutions/Assemble.lean)
 
@@ -192,15 +268,49 @@ def fermat_first_case_thirteen : Prop :=
   ∀ x y z : Int, x ^ 13 + y ^ 13 = z ^ 13 → (13 : Int) ∣ x * y * z
 ```
 
-**Rests on:** [`GermainAuxiliary.auxiliary_prime_theorem`](GermainAuxiliary.md#auxiliary_prime_theorem), [`GermainAuxiliary.auxiliary_thirteen`](GermainAuxiliary.md#auxiliary_thirteen)
+**Rests on:** [`GermainAuxiliary.fermat_first_case_of_auxiliary`](GermainAuxiliary.md#fermat_first_case_of_auxiliary), [`GermainAuxiliary.auxiliary_thirteen`](GermainAuxiliary.md#auxiliary_thirteen)
 
 **Proof:** `RNS.GermainAuxiliary.fermat_first_case_thirteen_step` in [`RNSSolutions/GermainAuxiliary.lean`](../../RNSSolutions/GermainAuxiliary.lean); joined to its inputs in [`RNSSolutions/Assemble.lean`](../../RNSSolutions/Assemble.lean)
+
+<a id="three_powers_blocked"></a>
+### `three_powers_blocked`
+
+When p and 2p + 1 are both prime and the wheel of size 2p + 1 divides x^p + y^p + z^p, it must divide one of x, y or z.
+
+If the wheel of size 2p+1 divides x^p + y^p + z^p, it divides one of x, y, z.
+
+**In mathematical notation:**
+
+For a prime $`p`$ with $`q = 2p+1`$ prime and all integers $`x, y, z`$:
+
+
+```math
+q \mid x^p + y^p + z^p \ \Longrightarrow \ q \mid x \ \text{ or } \ q \mid y \ \text{ or } \ q \mid z
+```
+
+```lean
+/-- In plain words: When p and 2p + 1 are both prime and the wheel of size 2p + 1 divides x^p + y^p
++ z^p, it must divide one of x, y or z.
+
+**Three p-th powers: the wheel blocks one.** For a prime `p` with `2p + 1`
+prime, if the wheel of size `2p + 1` divides `x^p + y^p + z^p`, it divides one
+of `x`, `y`, `z`. -/
+def three_powers_blocked : Prop :=
+  ∀ p : Nat, p.Prime → (2 * p + 1).Prime → ∀ x y z : Int,
+    ((2 * p + 1 : Nat) : Int) ∣ x ^ p + y ^ p + z ^ p →
+      ((2 * p + 1 : Nat) : Int) ∣ x ∨ ((2 * p + 1 : Nat) : Int) ∣ y ∨
+        ((2 * p + 1 : Nat) : Int) ∣ z
+```
+
+**Rests on:** [`GermainAuxiliary.auxiliary_blocks`](GermainAuxiliary.md#auxiliary_blocks), [`GermainAuxiliary.sophie_germain_wheel_auxiliary`](GermainAuxiliary.md#sophie_germain_wheel_auxiliary)
+
+**Proof:** `RNS.GermainAuxiliary.three_powers_blocked_step` in [`RNSSolutions/GermainAuxiliary.lean`](../../RNSSolutions/GermainAuxiliary.lean); joined to its inputs in [`RNSSolutions/Assemble.lean`](../../RNSSolutions/Assemble.lean)
 
 ## Explanation
 
 If some prime wheel q has no two p-th powers of nonzero positions next to each other and does not have p at a p-th power position (an auxiliary prime), then x^p + y^p + z^p = 0 forces p to divide x y z. The wheel 2p+1 is auxiliary for Sophie Germain primes; the wheels 29 and 53, checked position by position, are auxiliary for 7 and 13, giving the first case of Fermat's Last Theorem for those exponents, which are not Sophie Germain primes.
 
-**Key step:** blocked: on an auxiliary wheel, three nonzero p-th powers cannot add to 0 (dividing by one of them would make two p-th powers neighbours), so the wheel divides one of x, y, z; then, as in SophieGermainTheorem, p would sit at a p-th power on that wheel, which the second condition forbids.
+**Key step:** blocked (auxiliary_blocks): on an auxiliary wheel, three nonzero p-th powers cannot add to 0 (dividing by one of them would make two p-th powers neighbours), so the wheel divides one of x, y, z; then, by Sophie Germain's argument on the p-th roots of the pairwise sums, p would sit at a p-th power on that wheel, which the second condition forbids.
 
 ## Published sources
 
@@ -216,6 +326,7 @@ How this node was found and built, including changes of approach that the final 
 - 2026-11-05: Draft GermainAuxiliary: Sophie Germain's theorem with any auxiliary wheel
 - 2026-11-05: GermainAuxiliary: import norm_num's prime extension
 - 2026-11-05: Record GermainAuxiliary as built clean (2026-11-05)
+- 2026-12-30: Tau Ceti tool review: the blocking step is a claim of its own (auxiliary_blocks); Germain's general theorem and the Sophie Germain wheel claim drop an unneeded p != 2 (p = 2 is done directly); Fermat's first case from an auxiliary prime is proved once (fermat_first_case_of_auxiliary) and the 7, 13 and Sophie Germain cases come from it; three_powers_blocked moved here from SophieGermainPowers and now comes from the blocking step and the Sophie Germain wheel (Geoffrey Fischer's choice: derive it, keep the claim).
 
 ## Used by
 
