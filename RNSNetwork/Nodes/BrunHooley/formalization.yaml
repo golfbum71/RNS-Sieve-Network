@@ -126,7 +126,7 @@ conclusions:
   summary: "With distinct even stopping points, each range's total share at most L and product at least v, the survivors are at most X V e^(e^L / v) plus the remainders."
   plain: "If the even stopping points are all different, each range's total share is at most L and each range's survival product is at least v, then the survivors are at most X times the survival product times e^(e^L / v), plus the remainders."
   math: |
-    Suppose the $b_i$ are even and all different, and $0 \le g(q) < 1$. If $\ell \ge 0$ and $v > 0$ satisfy $G_i \le \ell$ and $V_i \ge v$ for every group:
+    Suppose the $b_i$ are even and all different, and $0 \le g(q) < 1$. If $v > 0$ and $\ell$ satisfy $G_i \le \ell$ and $V_i \ge v$ for every group:
 
     $$\mathcal{S} \le X \left(\prod_{i \in I} V_i\right) \exp\left(\frac{e^{\ell}}{v}\right) + \mathcal{R}$$
   imports:
@@ -199,3 +199,5 @@ history:
     note: "BrunHooley: metadata, node list, regenerated graph"
   - date: "2026-12-29"
     note: "Review fixes: the three bound claims no longer assume prime wheels (Bonferroni at one position is the shared SurvivorFacts lemma, so BrunPureSieve is no longer imported); the exponential and order claims take the shares as one condition 0 <= g < 1. Ford's Theorem 2.4 with his concrete ranges (brun_hooley_ford) is still planned."
+  - date: "2026-12-30"
+    note: "Review fix: dropped a hypothesis that follows from the others (L >= 0 in brun_hooley_order)."

@@ -40,7 +40,7 @@ conclusions:
   summary: "If every wheel leaves at most G positions open, the set has at most (total weight - log N)/(total weight/G - log N) members."
   plain: "If the set sits on at most G positions of every wheel, it has at most (total weight − log N) divided by (total weight / G − log N) members."
   math: |
-    If $\nu(q) \le G$ for every $q \in Q$, with $G \ge 1$, and $\frac1G \sum_{q \in Q} \Lambda(q) > \log N$:
+    If $\nu(q) \le G$ for every $q \in Q$ and $\frac1G \sum_{q \in Q} \Lambda(q) > \log N$:
 
     $$|A| \le \frac{\displaystyle\sum_{q \in Q} \Lambda(q) - \log N}{\displaystyle\frac1G \sum_{q \in Q} \Lambda(q) - \log N}$$
   imports: []
@@ -71,3 +71,5 @@ history:
     note: "LargerSieve: Gallagher's larger sieve and the few-positions corollary (draft)"
   - date: "2026-11-08"
     note: "GapConstant: avoid rewriting through Nat.Primes; LargerSieve: push Not"
+  - date: "2026-12-30"
+    note: "Review fix: dropped a hypothesis that follows from the others (G >= 1 in larger_sieve_few)."
