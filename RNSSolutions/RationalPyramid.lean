@@ -192,7 +192,7 @@ theorem pyramid_listed_holds : pyramid_listed := by
   -- If a list caught every real between 0 and 1, those reals would be listable.
   · intro rooms
     have hunc : ¬ (Set.Ioo (0 : ℝ) 1).Countable :=
-      fun h => not_lt.mpr (Real.Ioo_countable_iff.mp h) zero_lt_one
+      fun h => not_lt.mpr (Cardinal.Real.Ioo_countable_iff.mp h) zero_lt_one
     by_contra h
     apply hunc
     refine (Set.countable_range rooms).mono ?_
