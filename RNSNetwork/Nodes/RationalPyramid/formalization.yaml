@@ -30,7 +30,7 @@ node:
     Fischer's; the tree and the Lean were supplied by Claude in a discussion with him
     on 2026-12-26. It stands alone: it uses no wheels and no other node, and nothing
     here is a statement about primes.
-  key_step: "straddles_walk and trail_close: the walk's two neighbors always enclose the number and their cross products differ by exactly 1, which, once the right neighbor is no longer 1/0, puts the number within one part in the bottom of the fraction being stood on."
+  key_step: "line_straddles_walk and line_trail_close: the whole-line walk's two neighbors always enclose the number (at or above the left one, strictly below the right one) and their cross products differ by exactly 1, which, once both neighbors have positive bottoms (neither is -1/0 or 1/0), puts the number within one part in the bottom of the fraction being stood on. The walk from 0 up is the whole-line walk of a number at least 0 (line_walk_eq_toLine)."
   notation: |
     $S(a, b)$ is the **stretch** from the kept end $a$ to the left-out end $b$, in either direction: every real between them, with $a$ in and $b$ out.
 

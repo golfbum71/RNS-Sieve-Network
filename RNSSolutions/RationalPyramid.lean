@@ -276,6 +276,9 @@ private structure LineStraddles (x : ℝ) (s : LineNeighbors) : Prop where
 private theorem line_walk_succ (x : ℝ) (n : Nat) :
     line_walk x (n + 1) = (line_walk x n).take_turn (line_turns_left x (n + 1)) := rfl
 
+/-- **Routine.** At step 0 the number turns left exactly when it is below 0/1. -/
+private theorem line_turns_left_zero (x : ℝ) : line_turns_left x 0 ↔ x < 0 := Iff.rfl
+
 /-- **Routine.** Going left, the fraction stood on becomes the right neighbor. -/
 private theorem line_take_turn_of_pos {s : LineNeighbors} {p : Prop} (h : p) :
     s.take_turn p = ⟨s.left_top, s.left_bottom, s.standing_top, s.standing_bottom⟩ := by
@@ -334,14 +337,15 @@ private theorem line_count_up (x : ℝ) :
       intro hz
       rw [show (line_walk x n).left_bottom = 0 by omega,
         show (line_walk x n).right_bottom = 0 by omega] at hu
-      simp at hu
+      simp only [Nat.cast_zero, mul_zero] at hu
+      omega
     -- A right turn adds 1 to the left neighbor's top.
     · rw [line_take_turn_of_neg h]
       dsimp only [LineNeighbors.standing_top, LineNeighbors.standing_bottom]
       intro hz
       obtain ⟨h1, h2⟩ := ih hz
       rw [hz, h2] at hu
-      simp at hu
+      simp only [Nat.cast_zero, Nat.cast_one, mul_zero, mul_one, zero_add] at hu
       refine ⟨?_, by omega⟩
       omega
 
@@ -361,7 +365,7 @@ private theorem line_count_down (x : ℝ) :
       intro hz
       obtain ⟨h1, h2⟩ := ih hz
       rw [hz, h2] at hu
-      simp at hu
+      simp only [Nat.cast_zero, Nat.cast_one, mul_zero, mul_one, zero_add] at hu
       refine ⟨?_, by omega⟩
       omega
     -- A right turn gives the left neighbor a real bottom (both bottoms 0 is impossible).
@@ -370,7 +374,8 @@ private theorem line_count_down (x : ℝ) :
       intro hz
       rw [show (line_walk x n).left_bottom = 0 by omega,
         show (line_walk x n).right_bottom = 0 by omega] at hu
-      simp at hu
+      simp only [Nat.cast_zero, mul_zero] at hu
+      omega
 
 /-- **Step.** Once the steps have passed the number upward, the right neighbor has a real bottom. -/
 private theorem line_right_bottom_pos {x : ℝ} {n : Nat} (hn : x < (n : ℝ)) :
@@ -483,7 +488,8 @@ private theorem same_line_walk {x y : ℝ}
     (h : ∀ n : Nat, line_turns_left x n ↔ line_turns_left y n) :
     ∀ n : Nat, line_walk x n = line_walk y n
   | 0 => by
-    have h0 : x < 0 ↔ y < 0 := h 0
+    have h0 : x < 0 ↔ y < 0 :=
+      (line_turns_left_zero x).symm.trans ((h 0).trans (line_turns_left_zero y))
     by_cases hx : x < 0
     · simp only [line_walk, if_pos hx, if_pos (h0.mp hx)]
     · simp only [line_walk, if_neg hx, if_neg (fun hy => hx (h0.mpr hy))]
@@ -595,7 +601,7 @@ theorem turns_determine_number_holds : turns_determine_number := by
   cases n with
   -- At 0/1 neither number turns left,
   | zero =>
-    show x < 0 ↔ y < 0
+    rw [line_turns_left_zero, line_turns_left_zero]
     exact ⟨fun h => absurd h (not_lt.mpr hx0), fun h => absurd h (not_lt.mpr hy0)⟩
   -- and later turns are the turns of the walks from 0 up.
   | succ n => exact (turns_left_iff_line hx0 n).symm.trans ((hturns n).trans
