@@ -10,9 +10,9 @@ node:
   status: active
   title: on the wheel of size 2p+1, p-th powers have three positions
   description: For a Sophie Germain prime p, every p-th power sits at position 0, 1 or -1 on the wheel of
-    size 2p+1 (Fermat's little theorem). So if the wheel blocks a sum of three p-th powers, it blocks one
-    of the three numbers. The two wheel facts behind Sophie Germain's theorem.
-  key_step: "pow_cases: by Fermat's little theorem a nonzero position raised to the 2p-th power is 1, so its p-th power squares to 1 and is 1 or −1. Three numbers each 1 or −1 never add to 0 on a wheel bigger than 3."
+    size 2p+1 (Euler's criterion, from Fermat's little theorem). This makes the wheel of size 2p+1 an
+    auxiliary prime for p (GermainAuxiliary), the wheel fact behind Sophie Germain's theorem.
+  key_step: "Euler's criterion (Mathlib ZMod.pow_div_two_eq_neg_one_or_one): a nonzero position raised to half of (the wheel minus one), which is p, is 1 or −1."
   notation: |
     $p$ is a prime with $q = 2p+1$ also prime.
 conclusions:
@@ -35,25 +35,6 @@ conclusions:
       axioms only, run 42039707999). Recorded as noncompliant only because no Comparator
       receipt exists yet.
   designated: lean-proof
-- id: three_powers_blocked
-  declaration: RNS.SophieGermainPowers.three_powers_blocked
-  summary: If the wheel of size 2p+1 divides x^p + y^p + z^p, it divides one of x, y, z.
-  plain: "When p and 2p + 1 are both prime and the wheel of size 2p + 1 divides x^p + y^p + z^p, it must divide one of x, y or z."
-  math: |
-    For all integers $x, y, z$:
-
-    $$q \mid x^p + y^p + z^p \ \Longrightarrow \ q \mid x \ \text{ or } \ q \mid y \ \text{ or } \ q \mid z$$
-  imports: []
-  imports_status: none
-  justifications:
-  - id: lean-proof
-    kind: lean-noncompliant
-    solution: RNSSolutions/SophieGermainPowers.lean
-    declaration: RNS.SophieGermainPowers.three_powers_blocked_holds
-    note: Complete Lean proof checked by the GitHub Actions build (lake build RNSSolutions, standard
-      axioms only, run 42039707999). Recorded as noncompliant only because no Comparator
-      receipt exists yet.
-  designated: lean-proof
 sources:
 - title: B. Ballenghien, Sophie Germain's Theorem (Isabelle Archive of Formal Proofs, 2025)
   url: https://www.isa-afp.org/entries/Sophie_Germain.html
@@ -71,3 +52,5 @@ history:
     note: "SophieGermainTheorem: fix sign, namespace and deprecations"
   - date: "2026-11-05"
     note: "Record Sophie Germain's theorem as built clean (2026-11-05)"
+  - date: "2026-12-30"
+    note: "Tau Ceti tool review: three_powers_blocked moved to GermainAuxiliary, where it now comes from Germain's general blocking step and the wheel of size 2p + 1 being auxiliary (Geoffrey Fischer's choice: derive it, keep the claim). pth_power_positions uses Mathlib's Euler criterion instead of a re-derivation."

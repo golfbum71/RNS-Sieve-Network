@@ -8,7 +8,7 @@ For each claim the network records what it says, what other claims it rests
 on, and how it is justified. You can read off what any result depends on
 without opening a single proof.
 
-**Where things stand:** 132 of 147 nodes are built, holding 489 claims: 462 proved in Lean, 18 taken from outside sources proved in Lean in other projects and 9 cited from a published paper. They are joined by 254 arrows, each a Lean-checked step. Of the other 15 nodes, drawn dashed or purple, 6 are planned citations of published results; 6 are new work, stated or scoped but not yet proved; 3 are outside sources, proved in Lean in other projects and cited here.
+**Where things stand:** 132 of 147 nodes are built, holding 491 claims: 464 proved in Lean, 18 taken from outside sources proved in Lean in other projects and 9 cited from a published paper. They are joined by 258 arrows, each a Lean-checked step. Of the other 15 nodes, drawn dashed or purple, 6 are planned citations of published results; 6 are new work, stated or scoped but not yet proved; 3 are outside sources, proved in Lean in other projects and cited here.
 
 ## How to read the graph
 
@@ -1441,55 +1441,61 @@ graph LR
   end
   subgraph s2["<b>54. SophieGermainPowers — on the wheel of size 2p+1, p-th powers have three positions</b>"]
     c4["pth_power_positions"]
-    c5["three_powers_blocked"]
   end
   subgraph s3["<b>56. GermainAuxiliary — Sophie Germain's theorem with any suitable wheel</b>"]
+    c5["auxiliary_blocks"]
     c6["auxiliary_prime_theorem"]
-    c7["sophie_germain_wheel_auxiliary"]
-    c8["auxiliary_seven"]
-    c9["auxiliary_thirteen"]
-    c10["fermat_first_case_seven"]
-    c11["fermat_first_case_thirteen"]
+    c7["fermat_first_case_of_auxiliary"]
+    c8["sophie_germain_wheel_auxiliary"]
+    c9["auxiliary_seven"]
+    c10["auxiliary_thirteen"]
+    c11["fermat_first_case_seven"]
+    c12["fermat_first_case_thirteen"]
+    c13["three_powers_blocked"]
   end
   subgraph s4["<b>55. SophieGermainTheorem — the first case of Fermat's Last Theorem for Sophie Germain primes</b>"]
-    c12["sophie_germain_theorem"]
-    c13["fermat_first_case"]
+    c14["sophie_germain_theorem"]
+    c15["fermat_first_case"]
   end
   subgraph s5["<b>78. GermainReciprocals — the Sophie Germain primes' reciprocals add up to a finite total</b>"]
-    c14["germain_count_le"]
-    c15["germain_reciprocal_summable"]
+    c16["germain_count_le"]
+    c17["germain_reciprocal_summable"]
   end
   subgraph s6["1. Wheel6 (in Foundations)"]
-    c16["prime_gt_three_is_candidate"]
+    c18["prime_gt_three_is_candidate"]
   end
   subgraph s7["9. WheelOrder (in Foundations)"]
-    c17["prime_gt_five_digit_ok"]
+    c19["prime_gt_five_digit_ok"]
   end
   subgraph s8["73. BadWheels (in Patterns, admissibility and the Hardy-Littlewood constants)"]
-    c18["blocked_le_card"]
-    c19["blocked_eq_card_iff"]
+    c20["blocked_le_card"]
+    c21["blocked_eq_card_iff"]
   end
   subgraph s9["75. PatternUpperBound (in Sieve methods)"]
-    c20["pattern_count_le"]
+    c22["pattern_count_le"]
   end
   subgraph s10["77. PatternReciprocals (in Sieve methods)"]
-    c21["summable_of_count_bound_rpow"]
+    c23["summable_of_count_bound_rpow"]
   end
-  c16 ==> c1
-  c17 ==> c3
-  c4 ==> c7
-  c6 ==> c10
-  c8 ==> c10
-  c6 ==> c11
+  c18 ==> c1
+  c19 ==> c3
+  c6 ==> c7
+  c4 ==> c8
+  c7 ==> c11
   c9 ==> c11
-  c6 ==> c12
   c7 ==> c12
-  c12 ==> c13
-  c20 ==> c14
-  c18 ==> c14
-  c19 ==> c14
-  c21 ==> c15
-  c14 ==> c15
+  c10 ==> c12
+  c5 ==> c13
+  c8 ==> c13
+  c6 ==> c14
+  c8 ==> c14
+  c7 ==> c15
+  c8 ==> c15
+  c22 ==> c16
+  c20 ==> c16
+  c21 ==> c16
+  c23 ==> c17
+  c16 ==> c17
   classDef verified fill:#dafbe1,stroke:#1a7f37,color:#1f2328;
   classDef conditional_built fill:#dafbe1,stroke:#9a6700,color:#1f2328,stroke-width:2px;
   classDef cited_built fill:#ddf4ff,stroke:#0969da,color:#1f2328;
@@ -1502,28 +1508,30 @@ graph LR
   classDef external fill:#fbefff,stroke:#8250df,color:#1f2328;
   classDef openconj fill:#fff8c5,stroke:#9a6700,color:#1f2328;
   classDef stub fill:#f6f8fa,stroke:#d0d7de,color:#57606a;
-  class c1,c2,c3,c4,c5,c6,c7,c8,c9,c10,c11,c12,c13,c14,c15,c16,c17,c18,c19,c20,c21 verified;
-  click c16 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/Wheel6.md#prime_gt_three_is_candidate" _blank
-  click c17 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/WheelOrder.md#prime_gt_five_digit_ok" _blank
+  class c1,c2,c3,c4,c5,c6,c7,c8,c9,c10,c11,c12,c13,c14,c15,c16,c17,c18,c19,c20,c21,c22,c23 verified;
+  click c18 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/Wheel6.md#prime_gt_three_is_candidate" _blank
+  click c19 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/WheelOrder.md#prime_gt_five_digit_ok" _blank
   click c1 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/SophieGermainWheel.md#sophie_germain_mod_six" _blank
   click c2 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/SophieGermainWheel.md#sophie_germain_not_ends_in_seven" _blank
   click c3 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/SophieGermainWheel.md#sophie_germain_last_digit" _blank
   click c4 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/SophieGermainPowers.md#pth_power_positions" _blank
-  click c5 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/SophieGermainPowers.md#three_powers_blocked" _blank
+  click c5 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/GermainAuxiliary.md#auxiliary_blocks" _blank
   click c6 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/GermainAuxiliary.md#auxiliary_prime_theorem" _blank
-  click c7 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/GermainAuxiliary.md#sophie_germain_wheel_auxiliary" _blank
-  click c8 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/GermainAuxiliary.md#auxiliary_seven" _blank
-  click c9 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/GermainAuxiliary.md#auxiliary_thirteen" _blank
-  click c10 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/GermainAuxiliary.md#fermat_first_case_seven" _blank
-  click c11 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/GermainAuxiliary.md#fermat_first_case_thirteen" _blank
-  click c12 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/SophieGermainTheorem.md#sophie_germain_theorem" _blank
-  click c13 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/SophieGermainTheorem.md#fermat_first_case" _blank
-  click c18 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/BadWheels.md#blocked_le_card" _blank
-  click c19 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/BadWheels.md#blocked_eq_card_iff" _blank
-  click c20 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/PatternUpperBound.md#pattern_count_le" _blank
-  click c21 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/PatternReciprocals.md#summable_of_count_bound_rpow" _blank
-  click c14 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/GermainReciprocals.md#germain_count_le" _blank
-  click c15 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/GermainReciprocals.md#germain_reciprocal_summable" _blank
+  click c7 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/GermainAuxiliary.md#fermat_first_case_of_auxiliary" _blank
+  click c8 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/GermainAuxiliary.md#sophie_germain_wheel_auxiliary" _blank
+  click c9 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/GermainAuxiliary.md#auxiliary_seven" _blank
+  click c10 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/GermainAuxiliary.md#auxiliary_thirteen" _blank
+  click c11 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/GermainAuxiliary.md#fermat_first_case_seven" _blank
+  click c12 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/GermainAuxiliary.md#fermat_first_case_thirteen" _blank
+  click c13 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/GermainAuxiliary.md#three_powers_blocked" _blank
+  click c14 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/SophieGermainTheorem.md#sophie_germain_theorem" _blank
+  click c15 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/SophieGermainTheorem.md#fermat_first_case" _blank
+  click c20 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/BadWheels.md#blocked_le_card" _blank
+  click c21 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/BadWheels.md#blocked_eq_card_iff" _blank
+  click c22 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/PatternUpperBound.md#pattern_count_le" _blank
+  click c23 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/PatternReciprocals.md#summable_of_count_bound_rpow" _blank
+  click c16 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/GermainReciprocals.md#germain_count_le" _blank
+  click c17 href "https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/nodes/GermainReciprocals.md#germain_reciprocal_summable" _blank
 ```
 
 ### Survivor shares and analytic inputs
@@ -2607,18 +2615,27 @@ The results nothing else builds on, each with everything beneath it.
 - [`PrimeGapsBridge.admissible_iff_primegaps`](docs/nodes/PrimeGapsBridge.md#admissible_iff_primegaps) — proved in Lean
 - [`RamanujanSums.ramanujan_wheel_product`](docs/nodes/RamanujanSums.md#ramanujan_wheel_product) — proved in Lean
 - [`GapMoments.gap_moment_bound`](docs/nodes/GapMoments.md#gap_moment_bound) — cited
-- [`SophieGermainPowers.three_powers_blocked`](docs/nodes/SophieGermainPowers.md#three_powers_blocked) — proved in Lean
-- [`SophieGermainTheorem.fermat_first_case`](docs/nodes/SophieGermainTheorem.md#fermat_first_case) — proved in Lean
-  - [`SophieGermainTheorem.sophie_germain_theorem`](docs/nodes/SophieGermainTheorem.md#sophie_germain_theorem) — proved in Lean
-    - [`GermainAuxiliary.auxiliary_prime_theorem`](docs/nodes/GermainAuxiliary.md#auxiliary_prime_theorem) — proved in Lean
-    - [`GermainAuxiliary.sophie_germain_wheel_auxiliary`](docs/nodes/GermainAuxiliary.md#sophie_germain_wheel_auxiliary) — proved in Lean
-      - [`SophieGermainPowers.pth_power_positions`](docs/nodes/SophieGermainPowers.md#pth_power_positions) — proved in Lean
-- [`GermainAuxiliary.fermat_first_case_seven`](docs/nodes/GermainAuxiliary.md#fermat_first_case_seven) — proved in Lean
+- [`SophieGermainTheorem.sophie_germain_theorem`](docs/nodes/SophieGermainTheorem.md#sophie_germain_theorem) — proved in Lean
   - [`GermainAuxiliary.auxiliary_prime_theorem`](docs/nodes/GermainAuxiliary.md#auxiliary_prime_theorem) — proved in Lean
+  - [`GermainAuxiliary.sophie_germain_wheel_auxiliary`](docs/nodes/GermainAuxiliary.md#sophie_germain_wheel_auxiliary) — proved in Lean
+    - [`SophieGermainPowers.pth_power_positions`](docs/nodes/SophieGermainPowers.md#pth_power_positions) — proved in Lean
+- [`SophieGermainTheorem.fermat_first_case`](docs/nodes/SophieGermainTheorem.md#fermat_first_case) — proved in Lean
+  - [`GermainAuxiliary.fermat_first_case_of_auxiliary`](docs/nodes/GermainAuxiliary.md#fermat_first_case_of_auxiliary) — proved in Lean
+    - [`GermainAuxiliary.auxiliary_prime_theorem`](docs/nodes/GermainAuxiliary.md#auxiliary_prime_theorem) — proved in Lean
+  - [`GermainAuxiliary.sophie_germain_wheel_auxiliary`](docs/nodes/GermainAuxiliary.md#sophie_germain_wheel_auxiliary) — proved in Lean
+    - [`SophieGermainPowers.pth_power_positions`](docs/nodes/SophieGermainPowers.md#pth_power_positions) — proved in Lean
+- [`GermainAuxiliary.fermat_first_case_seven`](docs/nodes/GermainAuxiliary.md#fermat_first_case_seven) — proved in Lean
+  - [`GermainAuxiliary.fermat_first_case_of_auxiliary`](docs/nodes/GermainAuxiliary.md#fermat_first_case_of_auxiliary) — proved in Lean
+    - [`GermainAuxiliary.auxiliary_prime_theorem`](docs/nodes/GermainAuxiliary.md#auxiliary_prime_theorem) — proved in Lean
   - [`GermainAuxiliary.auxiliary_seven`](docs/nodes/GermainAuxiliary.md#auxiliary_seven) — proved in Lean
 - [`GermainAuxiliary.fermat_first_case_thirteen`](docs/nodes/GermainAuxiliary.md#fermat_first_case_thirteen) — proved in Lean
-  - [`GermainAuxiliary.auxiliary_prime_theorem`](docs/nodes/GermainAuxiliary.md#auxiliary_prime_theorem) — proved in Lean
+  - [`GermainAuxiliary.fermat_first_case_of_auxiliary`](docs/nodes/GermainAuxiliary.md#fermat_first_case_of_auxiliary) — proved in Lean
+    - [`GermainAuxiliary.auxiliary_prime_theorem`](docs/nodes/GermainAuxiliary.md#auxiliary_prime_theorem) — proved in Lean
   - [`GermainAuxiliary.auxiliary_thirteen`](docs/nodes/GermainAuxiliary.md#auxiliary_thirteen) — proved in Lean
+- [`GermainAuxiliary.three_powers_blocked`](docs/nodes/GermainAuxiliary.md#three_powers_blocked) — proved in Lean
+  - [`GermainAuxiliary.auxiliary_blocks`](docs/nodes/GermainAuxiliary.md#auxiliary_blocks) — proved in Lean
+  - [`GermainAuxiliary.sophie_germain_wheel_auxiliary`](docs/nodes/GermainAuxiliary.md#sophie_germain_wheel_auxiliary) — proved in Lean
+    - [`SophieGermainPowers.pth_power_positions`](docs/nodes/SophieGermainPowers.md#pth_power_positions) — proved in Lean
 - [`Schatunowsky.ceiling_forces_wheels`](docs/nodes/Schatunowsky.md#ceiling_forces_wheels) — proved in Lean
 - [`Schatunowsky.thirty_survivors_all_prime`](docs/nodes/Schatunowsky.md#thirty_survivors_all_prime) — proved in Lean
 - [`Schatunowsky.schatunowsky_bound`](docs/nodes/Schatunowsky.md#schatunowsky_bound) — proved in Lean

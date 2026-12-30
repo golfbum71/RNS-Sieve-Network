@@ -15,14 +15,12 @@ only three of the wheel's positions: 0 (when the wheel blocks the number),
 reason is Fermat's little theorem: a number the wheel does not block, raised
 to the power `2p`, is back at position 1, so its `p`-th power squares to 1.
 
-Consequence: three `p`-th powers whose sum the wheel blocks cannot all sit at
-1 or -1, since the sums of three of those are 3, 1, -1 or -3, and the wheel
-(of size at least 5) blocks none of them. So the wheel blocks one of the
-three numbers themselves.
-
-These are the two wheel facts behind Sophie Germain's theorem (node
-`SophieGermainTheorem`), where they are used twice: once on a solution of
-x^p + y^p + z^p = 0, and once on the p-th roots of its pairwise sums.
+This is the wheel fact behind Sophie Germain's theorem: it makes the wheel
+of size `2p + 1` an auxiliary prime for `p` (node `GermainAuxiliary`,
+`sophie_germain_wheel_auxiliary`), and Germain's general theorem does the
+rest (node `SophieGermainTheorem`). The consequence that the wheel blocks
+one of three numbers whose `p`-th powers it blocks the sum of is
+`GermainAuxiliary.three_powers_blocked`.
 
 Proof: `RNSSolutions/SophieGermainPowers.lean`. Metadata: `formalization.yaml`.
 -/
@@ -39,17 +37,5 @@ def pth_power_positions : Prop :=
   ∀ p : Nat, p.Prime → (2 * p + 1).Prime → ∀ t : Int,
     ((t ^ p : Int) : ZMod (2 * p + 1)) = 0 ∨ ((t ^ p : Int) : ZMod (2 * p + 1)) = 1 ∨
       ((t ^ p : Int) : ZMod (2 * p + 1)) = -1
-
-/-- In plain words: When p and 2p + 1 are both prime and the wheel of size 2p + 1 divides x^p + y^p
-+ z^p, it must divide one of x, y or z.
-
-**Three p-th powers: the wheel blocks one.** For a prime `p` with `2p + 1`
-prime, if the wheel of size `2p + 1` divides `x^p + y^p + z^p`, it divides one
-of `x`, `y`, `z`. -/
-def three_powers_blocked : Prop :=
-  ∀ p : Nat, p.Prime → (2 * p + 1).Prime → ∀ x y z : Int,
-    ((2 * p + 1 : Nat) : Int) ∣ x ^ p + y ^ p + z ^ p →
-      ((2 * p + 1 : Nat) : Int) ∣ x ∨ ((2 * p + 1 : Nat) : Int) ∣ y ∨
-        ((2 * p + 1 : Nat) : Int) ∣ z
 
 end RNS.SophieGermainPowers

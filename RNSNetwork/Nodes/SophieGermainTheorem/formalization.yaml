@@ -10,9 +10,11 @@ node:
   status: active
   title: the first case of Fermat's Last Theorem for Sophie Germain primes
   description: For a prime p with 2p+1 prime, any integer solution of x^p + y^p + z^p = 0 has p dividing
-    x y z; so for odd p, x^p + y^p = z^p has no solution with p dividing none of x, y, z. The proof runs
-    on the wheel of size 2p+1, using SophieGermainPowers twice.
-  key_step: "core: the wheel 2p + 1 sees p-th powers only at 0, ±1 (SophieGermainPowers), so it must divide one of x, y, z; the pairwise sums are then p-th powers, and reading the cofactor on that wheel puts p itself at 0 or ±1, which is impossible."
+    x y z; so for odd p, x^p + y^p = z^p has no solution with p dividing none of x, y, z. The classical
+    theorem in its traditional form. The wheel of size 2p+1 is auxiliary for p (GermainAuxiliary, from
+    the three p-th power positions of SophieGermainPowers), and Germain's general theorem for an
+    auxiliary wheel gives both statements.
+  key_step: "The wheel 2p + 1 sees p-th powers only at 0, ±1 (SophieGermainPowers), so it is auxiliary for p (GermainAuxiliary.sophie_germain_wheel_auxiliary); Germain's general theorem (GermainAuxiliary.auxiliary_prime_theorem) and its Fermat form (fermat_first_case_of_auxiliary) then apply to that wheel."
   notation: |
     $p$ is a prime with $2p+1$ also prime, and $x, y, z$ are integers.
 conclusions:
@@ -47,7 +49,8 @@ conclusions:
 
     $$x^p + y^p = z^p \ \Longrightarrow \ p \mid xyz$$
   imports:
-  - SophieGermainTheorem.v1.sophie_germain_theorem
+  - GermainAuxiliary.v1.fermat_first_case_of_auxiliary
+  - GermainAuxiliary.v1.sophie_germain_wheel_auxiliary
   imports_status: identified
   justifications:
   - id: lean-proof
@@ -74,3 +77,5 @@ history:
     note: "SophieGermainTheorem: fix sign, namespace and deprecations"
   - date: "2026-12-30"
     note: "Duplicate check before the Tau Ceti tool review: the proof of sophie_germain_theorem repeated GermainAuxiliary's proof of Germain's general theorem lemma for lemma. It now comes from auxiliary_prime_theorem and sophie_germain_wheel_auxiliary, with p = 2 handled directly; the claim is unchanged."
+  - date: "2026-12-30"
+    note: "Tau Ceti tool review: fermat_first_case now comes from GermainAuxiliary.fermat_first_case_of_auxiliary and the Sophie Germain wheel, the same reduction used for 7 and 13."
