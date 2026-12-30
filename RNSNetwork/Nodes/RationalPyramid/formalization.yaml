@@ -89,10 +89,10 @@ conclusions:
     designated: lean-proof
   - id: start_and_multiple
     declaration: RNS.RationalPyramid.start_and_multiple
-    summary: "Every positive top and bottom is a multiple of a top and bottom with no shared factor, in exactly one way."
-    plain: "Every spot in the pyramid of fractions comes from exactly one fraction in lowest terms and exactly one multiple of it."
+    summary: "Every top and bottom, not both 0, is a multiple of a top and bottom with no shared factor, in exactly one way."
+    plain: "Every spot in the pyramid except 0 over 0 comes from exactly one start in lowest terms and exactly one multiple of it."
     math: |
-      For all whole numbers $a \ge 1$ and $b \ge 0$ there is exactly one triple $(c, d, k)$ with
+      For all whole numbers $a, b$, not both 0, there is exactly one triple $(c, d, k)$ with
 
       $$k \ge 1, \quad \gcd(c, d) = 1, \quad a = kc, \quad b = kd$$
     imports: []
@@ -106,10 +106,10 @@ conclusions:
     designated: lean-proof
   - id: endless_skips_one_value
     declaration: RNS.RationalPyramid.endless_skips_one_value
-    summary: "The skips of any fraction with a positive top are infinite, and the set of their values has the fraction as its only member."
-    plain: "The repeats of any fraction in the pyramid never end, yet the set of their values has just one member."
+    summary: "The skips of any fraction with a positive bottom are infinite, and the set of their values has the fraction as its only member."
+    plain: "The repeats of any fraction (any top over a positive bottom) never end, yet the set of their values has just one member."
     math: |
-      For all whole numbers $c \ge 1$ and $d \ge 0$, with the skips $L = \{(kc, kd) : k \ge 1\}$:
+      For all whole numbers $c \ge 0$ and $d \ge 1$, with the skips $L = \{(kc, kd) : k \ge 1\}$:
 
       $$L \text{ is infinite}, \qquad \{\, a/b : (a, b) \in L \,\} = \{\, c/d \,\}$$
     imports: []
@@ -197,3 +197,5 @@ history:
     note: "Tau Ceti tool review, round 1: room_has_one_start now holds for any fixed kept end (not only 0), following Geoffrey Fischer's own point that the pairing works anywhere on the number line; start_and_multiple and endless_skips drop an unused positive-bottom condition; renamed to meet the naming standard, intent unchanged: endless_skips -> endless_skips_one_value (with line_of_spots -> skips), trail_is_unique -> turns_determine_number; sizes-of-infinity wording limited to pyramid_listed."
   - date: "2026-12-30"
     note: "Tau Ceti tool review, round 2, Geoffrey Fischer's choice: trail_closes_in and turns_determine_number widened from positive irrationals to every number from 0 up. A rational may land on its left neighbor and the walk then closes in from above; irrationality was only used to keep the number strictly above the left neighbor."
+  - date: "2026-12-30"
+    note: "Tau Ceti tool review, round 4: start_and_multiple now needs only that top and bottom are not both 0; endless_skips_one_value now needs a positive bottom (any top), so every value it names is a real fraction rather than Lean's x/0 = 0."

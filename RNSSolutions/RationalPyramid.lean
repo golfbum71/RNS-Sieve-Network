@@ -145,8 +145,12 @@ theorem pair_has_one_middle_holds : pair_has_one_middle := by
 
 /-- The claim `start_and_multiple`. -/
 theorem start_and_multiple_holds : start_and_multiple := by
-  intro a b ha
-  have hg : 0 < Nat.gcd a b := Nat.gcd_pos_of_pos_left b ha
+  intro a b hab
+  -- The largest shared factor is positive, as top and bottom are not both 0.
+  have hg : 0 < Nat.gcd a b := by
+    rcases hab with h | h
+    · exact Nat.gcd_pos_of_pos_left b (Nat.pos_of_ne_zero h)
+    · exact Nat.gcd_pos_of_pos_right a (Nat.pos_of_ne_zero h)
   -- The multiple is the largest shared factor, and the start is what is left.
   refine ⟨(a / Nat.gcd a b, b / Nat.gcd a b, Nat.gcd a b),
     ⟨hg, Nat.coprime_div_gcd_div_gcd hg, (Nat.mul_div_cancel' (Nat.gcd_dvd_left a b)).symm,
@@ -162,13 +166,13 @@ theorem start_and_multiple_holds : start_and_multiple := by
 
 /-- The claim `endless_skips_one_value`. -/
 theorem endless_skips_one_value_holds : endless_skips_one_value := by
-  intro a b ha
+  intro a b hb
   constructor
   -- Different multiples sit on different spots, so the line never ends.
   · apply Set.infinite_of_injective_forall_mem (f := fun k : Nat => ((k + 1) * a, (k + 1) * b))
     · intro i j h
-      have h1 : (i + 1) * a = (j + 1) * a := congrArg Prod.fst h
-      have h2 : i + 1 = j + 1 := Nat.eq_of_mul_eq_mul_right ha h1
+      have h1 : (i + 1) * b = (j + 1) * b := congrArg Prod.snd h
+      have h2 : i + 1 = j + 1 := Nat.eq_of_mul_eq_mul_right hb h1
       omega
     · intro k
       exact ⟨k + 1, Nat.succ_pos k, rfl⟩
