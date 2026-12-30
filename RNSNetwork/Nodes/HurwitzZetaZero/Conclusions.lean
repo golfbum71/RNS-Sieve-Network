@@ -20,7 +20,7 @@ matching Fourier series converges only conditionally. The value at 0 is proved
 here (`hurwitz_zeta_at_zero`) from the sawtooth's Fourier series as Mathlib's
 `sinZeta` at 1 (`sin_zeta_at_one`). That in turn is proved from the sum of the
 series (`sawtooth_partial_sums`, by Abel's limit theorem) and
-`sin_zeta_at_one_eq_series`: `sinZeta` at 1 is the sum of its series (by Abel
+`sawtooth_series_tendsto_sin_zeta`: `sinZeta` at 1 is the sum of its series (by Abel
 summation and dominated convergence). Everything here rests on Mathlib alone. The even part of the
 Hurwitz zeta function at 0 is in Mathlib, and the odd part is `sinZeta` at 1
 divided by π, by Mathlib's functional equation.
@@ -42,8 +42,7 @@ input 1 equals π × (1/2 − x), the sum of the sawtooth wave's Fourier series.
 
 **The sawtooth's Fourier series at 1.** For `0 < x < 1`, Mathlib's
 `sinZeta x`, the continuation of `∑ sin(2π n x) / nˢ`, equals `π (1/2 - x)` at
-1. Proved here from `sawtooth_partial_sums` and the node's claim
-`sin_zeta_at_one_eq_series`. -/
+1. -/
 def sin_zeta_at_one : Prop :=
   ∀ x : ℝ, 0 < x → x < 1 →
     HurwitzZeta.sinZeta (x : UnitAddCircle) 1 = (Real.pi : ℂ) * (1 / 2 - (x : ℂ))
@@ -66,7 +65,7 @@ zeta function at 1, even though Mathlib only has that series where it converges 
 partial sums of `∑ sin(2π n x) / n` tend to Mathlib's `sinZeta x` at 1. Mathlib
 gives the series for `sinZeta` only where it converges absolutely (`s > 1`);
 this carries it to the edge, where it converges only conditionally. -/
-def sin_zeta_at_one_eq_series : Prop :=
+def sawtooth_series_tendsto_sin_zeta : Prop :=
   ∀ x : ℝ, 0 < x → x < 1 →
     Filter.Tendsto
       (fun N : ℕ => ∑ n ∈ Finset.range N, (Real.sin (2 * Real.pi * x * n) : ℂ) / (n : ℂ))

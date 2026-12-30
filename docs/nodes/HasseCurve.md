@@ -74,9 +74,8 @@ For $`p \equiv 3 \pmod 4`$:
 point at infinity.
 
 **The supersingular count.** On a prime wheel whose size leaves remainder 3
-on dividing by 4, the pairs of positions with the second squared equal to the
-product of three consecutive positions starting at the first number exactly the
-wheel size. -/
+on dividing by 4, the number of pairs `(x, y)` with `y² = x(x + 1)(x + 2)` is
+exactly the wheel size `p`. -/
 def three_consecutive_point_count : Prop :=
   ∀ (p : ℕ) [Fact p.Prime], p % 4 = 3 →
     (Finset.univ.filter (fun q : ZMod p × ZMod p =>
@@ -162,13 +161,13 @@ def jacobsthal_second_moment : Prop :=
 <a id="hasse_bound"></a>
 ### `hasse_bound`
 
-On every odd prime wheel, the character sum of the product of three consecutive positions, squared, is at most four times the wheel size (Hasse's bound for this curve).
+On every prime wheel, the character sum of the product of three consecutive positions, squared, is at most four times the wheel size (Hasse's bound for this curve).
 
-On every odd prime wheel, the squared character sum of the product of three consecutive positions is at most four times the wheel size.
+On every prime wheel, the squared character sum of the product of three consecutive positions is at most four times the wheel size.
 
 **In mathematical notation:**
 
-For $`p \ne 2`$:
+For every prime $`p`$:
 
 
 ```math
@@ -176,14 +175,14 @@ For $`p \ne 2`$:
 ```
 
 ```lean
-/-- In plain words: On every odd prime wheel, the character sum of the product of three consecutive
+/-- In plain words: On every prime wheel, the character sum of the product of three consecutive
 positions, squared, is at most four times the wheel size (Hasse's bound for this curve).
 
-**Hasse's bound.** On every odd prime wheel, the square of the character
+**Hasse's bound.** On every prime wheel, the square of the character
 sum of the product of three consecutive positions is at most 4 times the wheel
-size. -/
+size (on the wheel 2 the sum is 0). -/
 def hasse_bound : Prop :=
-  ∀ (p : ℕ) [Fact p.Prime], p ≠ 2 →
+  ∀ (p : ℕ) [Fact p.Prime],
     (∑ x : ZMod p, quadraticChar (ZMod p) (x * (x + 1) * (x + 2))) ^ 2 ≤ 4 * (p : ℤ)
 ```
 
@@ -222,6 +221,7 @@ How this node was found and built, including changes of approach that the final 
 - 2026-11-22: UnitSquares24, BrocardWindowLength, QuadraticCharSum, HasseCurve, VonKochBound, BirchTateRational, GapConjectures (Brocard from Oppermann): built clean (standard axioms); StepanovWeil cited; node list and graph
 - 2026-11-22: HasseCurve: Jacobsthal's sums, the twist by a square, the second moment and Hasse's bound without Weil (draft)
 - 2026-11-22: HasseCurve: Jacobsthal's sums, the second moment and Hasse's bound without Weil, built clean (standard axioms); node list and graph
+- 2026-12-30: Tau Ceti tool review (characters-1, round 1): hasse_bound holds on the wheel 2 too (the product is always 0 there), so the odd-wheel condition is dropped; the point count uses Mathlib's quadraticChar_card_sqrts_comp; the shared counting and character-sum lemmas moved to RNSSolutions/Shared/QuadraticCharFacts.lean and the helpers are named for their conclusions; the moment proof is split into lemmas.
 
 ## Used by
 

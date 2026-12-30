@@ -136,6 +136,7 @@ How this node was found and built, including changes of approach that the final 
 - 2026-11-22: UnitSquares24, BrocardWindowLength, QuadraticCharSum, StepanovWeil, HasseCurve, VonKochBound, BirchTateRational; GapConjectures: Brocard from Oppermann (draft)
 - 2026-11-22: QuadraticCharSum: name the factor for map_mul, drop an empty simp, fixes from the second build
 - 2026-11-22: UnitSquares24, BrocardWindowLength, QuadraticCharSum, HasseCurve, VonKochBound, BirchTateRational, GapConjectures (Brocard from Oppermann): built clean (standard axioms); StepanovWeil cited; node list and graph
+- 2026-12-30: Tau Ceti tool review (characters-1, round 1): the general finite-field lemmas moved to RNSSolutions/Shared/QuadraticCharFacts.lean (shared with HasseCurve) and are named for their conclusions.
 
 ## Used by
 

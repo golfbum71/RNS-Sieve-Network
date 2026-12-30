@@ -62,7 +62,7 @@ conclusions:
     solution: RNSSolutions/HurwitzZetaZero.lean
     declaration: RNS.HurwitzZetaZero.sin_zeta_at_one_step
     assembled: RNSSolutions/HurwitzZetaZero.lean (RNS.HurwitzZetaZero.sin_zeta_at_one_holds)
-    note: Lean proof built clean 2026-11-05 (standard axioms only). From sawtooth_partial_sums and the node's claim sin_zeta_at_one_eq_series, by uniqueness of limits.
+    note: Lean proof built clean 2026-11-05 (standard axioms only). From sawtooth_partial_sums and the node's claim sawtooth_series_tendsto_sin_zeta, by uniqueness of limits.
   - id: paper
     kind: literature
     source: A. Zygmund, Trigonometric Series, Cambridge University Press (1959), Chapter I
@@ -86,8 +86,8 @@ conclusions:
     declaration: RNS.HurwitzZetaZero.sawtooth_partial_sums_holds
     note: Lean proof built clean 2026-11-05 (standard axioms only). Dirichlet's test for convergence, Abel's limit theorem on the series for -log(1 - z) at z = e^(2πix) (Mathlib's AbelLimit and hasSum_taylorSeries_neg_log), and the argument of 1 - e^(2πix).
   designated: lean-proof
-- id: sin_zeta_at_one_eq_series
-  declaration: RNS.HurwitzZetaZero.sin_zeta_at_one_eq_series
+- id: sawtooth_series_tendsto_sin_zeta
+  declaration: RNS.HurwitzZetaZero.sawtooth_series_tendsto_sin_zeta
   summary: For 0 < x < 1, the partial sums of the sawtooth series tend to Mathlib's sinZeta x at 1. Mathlib has the series for sinZeta only where it converges absolutely.
   plain: "For any x strictly between 0 and 1, those partial sums tend to Mathlib's sine zeta function at 1, even though Mathlib only has that series where it converges absolutely."
   math: |
@@ -100,7 +100,7 @@ conclusions:
   - id: lean-proof
     kind: lean-noncompliant
     solution: RNSSolutions/HurwitzZetaZero.lean
-    declaration: RNS.HurwitzZetaZero.sin_zeta_at_one_eq_series_holds
+    declaration: RNS.HurwitzZetaZero.sawtooth_series_tendsto_sin_zeta_holds
     note: Lean proof built clean 2026-11-05 (standard axioms only). Abel summation at s = 1 (the argument of Mathlib's LSeries_eq_mul_integral, which needs no absolute convergence) makes the partial sums tend to G(1), with G(s) the integral from 1 to infinity of the bounded partial-sum function times t^(-s-1). For real s > 1 Mathlib gives sinZeta x s = s G(s); letting s fall to 1, sinZeta is continuous (it is entire) and s G(s) is continuous by dominated convergence.
   designated: lean-proof
 sources:
@@ -130,3 +130,5 @@ history:
     note: "HurwitzZetaZero: name the function in the measurability step"
   - date: "2026-11-06"
     note: "HurwitzZetaZero and GermainCriterion: fully proved from Mathlib; docs and graph"
+  - date: "2026-12-30"
+    note: "Tau Ceti tool review (characters-1, round 1): sin_zeta_at_one_eq_series renamed sawtooth_series_tendsto_sin_zeta (it is a limit, not an equality); the unit-circle facts, Dirichlet's test, Abel's limit and the dominated-convergence step are separate lemmas; proof outlines moved out of the claim docstrings."
