@@ -50,7 +50,7 @@ parts, it still has one when the lap is cut into any multiple of that number.
 
 **Good at a cycle, good at every multiple.** -/
 def good_lifts : Prop :=
-  ∀ (n d d' : ℕ) (R : Multiset ℤ), 0 < d' → d ∣ d' → good_at n d R → good_at n d' R
+  ∀ (n d d' : ℕ) (R : Multiset ℤ), d ∣ d' → good_at n d R → good_at n d' R
 
 /-- In plain words: Whether a list of speeds has a lonely time for a given number of parts depends
 only on each speed's remainder for that number.
@@ -68,7 +68,7 @@ remainders of a list for the cycle `d` are good, so are its remainders for any
 multiple `d'` of `d`. Read backwards: a list that is bad at the larger cycle was already bad at
 the smaller. -/
 def good_at_map_emod_of_dvd : Prop :=
-  ∀ (n d d' : ℕ) (R : Multiset ℤ), 0 < d' → d ∣ d' →
+  ∀ (n d d' : ℕ) (R : Multiset ℤ), d ∣ d' →
     good_at n d (R.map (fun r => r % (d : ℤ))) → good_at n d' (R.map (fun r => r % (d' : ℤ)))
 
 /-- In plain words: If a number shares a factor with a cycle length, it shares a factor with every

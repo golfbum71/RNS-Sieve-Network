@@ -20,8 +20,8 @@ Open below the square: a prime factor at most the square root of `n` is either
 a frozen wheel (ruled out) or at least `q`, whose square is above `n`.
 Forward direction of the equivalence: a twin pair `t, t + 2` far out picks `p`,
 the largest prime whose square is at most `t + 2` (Mathlib's `findGreatest`),
-and `q`, the least prime above `p`; Bertrand's postulate puts a prime above the
-bound below `√(t + 2)`, so `p` is beyond the bound too.
+and `q`, the least prime above `p` (`window_of_le`); Bertrand's postulate puts
+a prime above the bound below `√(t + 2)`, so `p` is beyond the bound too.
 -/
 
 namespace RNS.TwinSquareWindow
@@ -29,9 +29,9 @@ namespace RNS.TwinSquareWindow
 /-- The claim `open_below_next_square`, from `SquareRootShield.square_root_shield`. -/
 theorem open_below_next_square_step
     (h_shield : RNS.SquareRootShield.square_root_shield) : open_below_next_square := by
-  -- Take the prime p, the next prime q, and a number n between p and q² that no prime up to p
+  -- Take consecutive primes p and q, and a number n between p and q² that no prime up to p
   -- divides.
-  rintro p q n ⟨hq, hpq, hgap⟩ hn2 hpn hnq hopen
+  rintro p q n ⟨-, -, -, hgap⟩ hn2 hpn hnq hopen
   -- By the square-root shield, n is prime unless some prime w at most √n properly divides it.
   rw [h_shield n n hn2 le_rfl]
   -- Suppose such a w existed.
@@ -41,7 +41,7 @@ theorem open_below_next_square_step
   -- If w is bigger than p, it is at least q (no primes lie strictly between p and q);
   · have hwq : q ≤ w := by
       by_contra hc
-      exact hgap w h (by omega) hw
+      exact hgap w hw h (by omega)
     -- but w × w is at most n,
     have h1 : w * w ≤ n := Nat.le_sqrt.mp hwle
     -- and q × q is at most w × w,
@@ -49,12 +49,47 @@ theorem open_below_next_square_step
     -- so q² ≤ n, contradicting n < q².
     omega
   -- If w is at most p, it cannot divide n, by assumption.
-  · exact hopen w hw h hwn
+  · exact hopen ⟨w, hw, h, hwn⟩
+
+/-- **Key.** Above the square of a prime `r`, every number `m` has a window: consecutive primes
+`p`, `q` with `r ≤ p`, `p² ≤ m < q²` (`p` the largest prime whose square is at most `m`). -/
+private theorem window_of_le {r m : Nat} (hr : r.Prime) (hrm : r * r ≤ m) :
+    ∃ p q : Nat, consecutive_primes p q ∧ r ≤ p ∧ p * p ≤ m ∧ m < q * q := by
+  classical
+  -- Look at the primes whose square is at most m.
+  set P : Nat → Prop := fun w => w.Prime ∧ w * w ≤ m with hP
+  -- r is one of them.
+  have hPr : P r := ⟨hr, hrm⟩
+  have hrle : r ≤ m := le_trans (Nat.le_mul_self r) hrm
+  -- Let p be the largest such prime.
+  set p := Nat.findGreatest P m with hpdef
+  -- p is such a prime, at least r.
+  have hpP : P p := Nat.findGreatest_spec hrle hPr
+  have hrp : r ≤ p := Nat.le_findGreatest hrle hPr
+  -- There is a prime after p;
+  have hex : ∃ s, p < s ∧ s.Prime := by
+    obtain ⟨s, hs, hsp⟩ := Nat.exists_infinite_primes (p + 1)
+    exact ⟨s, by omega, hsp⟩
+  -- let q be the first one.
+  set q := Nat.find hex with hqdef
+  have hqspec : p < q ∧ q.Prime := Nat.find_spec hex
+  -- No prime lies strictly between p and q.
+  have hgap : ∀ s, s.Prime → p < s → s < q → False := by
+    intro s hs h1 h2
+    have := Nat.find_min' hex ⟨h1, hs⟩
+    omega
+  -- q² is beyond m, since p was the largest prime with square at most m.
+  have hqq : m < q * q := by
+    by_contra hc
+    have hqle : q ≤ m := le_trans (Nat.le_mul_self q) (by omega)
+    have hPq : P q := ⟨hqspec.2, by omega⟩
+    have := Nat.le_findGreatest hqle hPq
+    omega
+  exact ⟨p, q, ⟨hpP.1, hqspec.2, hqspec.1, hgap⟩, hrp, hpP.2, hqq⟩
 
 /-- The claim `twin_window_iff`, from `SquareRootShield.square_root_shield`. -/
 theorem twin_window_iff_step
     (h_shield : RNS.SquareRootShield.square_root_shield) : twin_window_iff := by
-  classical
   -- Keep the lemma above at hand.
   have hopen := open_below_next_square_step h_shield
   -- Two directions.
@@ -65,65 +100,32 @@ theorem twin_window_iff_step
     obtain ⟨r, hr, hNr, _⟩ := Nat.exists_prime_lt_and_le_two_mul (N + 1) (by omega)
     -- Take a twin pair t, t + 2 beyond r².
     obtain ⟨t, hrt, ht, ht2⟩ := htpc (r * r)
-    -- r is at least 2,
+    -- r is at least 2, so r² is at least 2r.
     have hr2 : 2 ≤ r := hr.two_le
-    -- so r² is at least 2r.
     have hrr : 2 * r ≤ r * r := Nat.mul_le_mul_right r hr2
-    -- Look at the primes whose square is at most t + 2.
-    set P : Nat → Prop := fun w => w.Prime ∧ w * w ≤ t + 2 with hP
-    -- r is one of them.
-    have hPr : P r := ⟨hr, by omega⟩
-    have hrle : r ≤ t + 2 := by omega
-    -- Let p be the largest such prime.
-    set p := Nat.findGreatest P (t + 2) with hpdef
-    -- p is such a prime ...
-    have hpP : P p := Nat.findGreatest_spec hrle hPr
-    -- ... at least r, hence at least N,
-    have hrp : r ≤ p := Nat.le_findGreatest hrle hPr
-    have hp : p.Prime := hpP.1
-    have hpp : p * p ≤ t + 2 := hpP.2
-    -- There is a prime after p;
-    have hex : ∃ s, p < s ∧ s.Prime := by
-      obtain ⟨s, hs, hsp⟩ := Nat.exists_infinite_primes (p + 1)
-      exact ⟨s, by omega, hsp⟩
-    -- let q be the first one.
-    set q := Nat.find hex with hqdef
-    have hqspec : p < q ∧ q.Prime := Nat.find_spec hex
-    -- No prime lies strictly between p and q.
-    have hgap : ∀ s, p < s → s < q → ¬ s.Prime := by
-      intro s h1 h2 hs
-      have := Nat.find_min' hex ⟨h1, hs⟩
-      omega
-    -- q² is beyond t + 2, since p was the largest prime with square at most t + 2.
-    have hqq : t + 2 < q * q := by
-      by_contra hc
-      have hqle : q ≤ t + 2 := by
-        have : q ≤ q * q := Nat.le_mul_self q
-        omega
-      have hPq : P q := ⟨hqspec.2, by omega⟩
-      have := Nat.le_findGreatest hqle hPq
-      omega
+    -- The window of t + 2: consecutive primes p, q with r ≤ p and p² ≤ t + 2 < q².
+    obtain ⟨p, q, hcons, hrp, hpp, hqq⟩ := window_of_le hr (show r * r ≤ t + 2 by omega)
     -- p is at least 2, so p² is at least 2p, and so p is below t.
-    have hp2 : 2 ≤ p := hp.two_le
+    have hp2 : 2 ≤ p := hcons.1.two_le
     have hpp2 : 2 * p ≤ p * p := Nat.mul_le_mul_right p hp2
     have hpt : p < t := by omega
-    -- So p, q and the pair t, t + 2 fit the window; check both members avoid the primes up to p.
-    refine ⟨p, by omega, hp, q, t, ⟨hqspec.2, hqspec.1, hgap⟩, hpt, hqq, ?_, ?_⟩
+    -- So p, q and the pair t, t + 2 fit the window; check no prime up to p divides either member.
+    refine ⟨p, by omega, q, t, hcons, hpt, hqq, ?_, ?_⟩
     -- t is prime, so its only prime divisor is t itself, which is bigger than p.
-    · intro w hw hwp hwd
+    · rintro ⟨w, hw, hwp, hwd⟩
       rcases ht.eq_one_or_self_of_dvd w hwd with h | h
       · exact hw.one_lt.ne' h
       · omega
     -- Likewise for t + 2.
-    · intro w hw hwp hwd
+    · rintro ⟨w, hw, hwp, hwd⟩
       rcases ht2.eq_one_or_self_of_dvd w hwd with h | h
       · exact hw.one_lt.ne' h
       · omega
   -- Second direction: a twin pair in a window past every N gives twin primes past every N.
   · intro hwin N
     -- Take the window for N.
-    obtain ⟨p, hNp, hp, q, n, hnext, hpn, hnq, ho1, ho2⟩ := hwin N
-    have hp2 : 2 ≤ p := hp.two_le
+    obtain ⟨p, hNp, q, n, hnext, hpn, hnq, ho1, ho2⟩ := hwin N
+    have hp2 : 2 ≤ p := hnext.1.two_le
     -- The pair's members avoid the primes up to p and lie below q², so both are prime (lemma
     -- above).
     refine ⟨n, by omega, ?_, ?_⟩
