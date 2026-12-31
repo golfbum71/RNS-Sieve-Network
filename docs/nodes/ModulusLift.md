@@ -18,7 +18,7 @@ $`R`$ is a finite list of integers. $`R`$ is **good at $`d`$** when some integer
 ```
 
 
-$`R \bmod d`$ is the list of remainders. Here $`n, d \ge 1`$.
+$`R \bmod d`$ is the list of remainders. For $`d = 0`$, `far` uses Lean's remainder by 0 ($`y \bmod 0 = y`$), so position 0 always counts as far.
 
 ## Claims
 
@@ -65,7 +65,7 @@ A list good at a denominator is good at every multiple of it.
 
 **In mathematical notation:**
 
-For $`d' \ge 1`$ with $`d \mid d'`$:
+For $`d \mid d'`$:
 
 
 ```math
@@ -128,7 +128,7 @@ If a list's remainders for a cycle are good, so are its remainders for every mul
 
 **In mathematical notation:**
 
-For $`d' \ge 1`$ with $`d \mid d'`$:
+For $`d \mid d'`$:
 
 
 ```math

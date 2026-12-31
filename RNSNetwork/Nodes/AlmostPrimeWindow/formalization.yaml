@@ -13,7 +13,7 @@ node:
     two primes. It generalises FortunateCeiling's cube claim from numbers added to the cycle to every
     number, and records that in this window primality of a survivor is the parity of its prime-factor count.
   title: survivors between the cutoff and its cube are primes or semiprimes
-  description: Take the wheels below a cutoff. From the cutoff up to its cube, a number that no wheel
+  description: Take the wheels below a cutoff. Above 1 and below the cube of the cutoff, a number that no wheel
     divides is a prime or a product of exactly two primes, and the composite ones are exactly the
     products of two primes each at least the cutoff. This is the elementary cube-root analogue of the
     almost-prime step in sieve theory (compare Chen's theorem). In the window, a survivor is prime exactly when its number of prime factors is odd, which
@@ -24,7 +24,7 @@ node:
 
     $\Omega(n)$ is the number of prime factors of $n$, counted with repeats. A semiprime has $\Omega(n) = 2$.
 
-    All three claims are for $c \ge 2$ and $c \le n < c^3$.
+    The first two claims are for $1 < n < c^3$; the third for every $n < c^3$.
 conclusions:
 - id: window_almost_prime
   declaration: RNS.AlmostPrimeWindow.window_almost_prime

@@ -34,9 +34,8 @@ exactly at whole-number multiples of 2πi divided by log p.
 
 **The zeros of one wheel's Euler factor.** For a prime `p`, the Euler
 factor `1 - p^(-s)` vanishes exactly at the whole multiples of `2πi / log p`.
-Stated for prime wheels on purpose (Geoffrey Fischer's choice): these are the
-factors of the zeta function's Euler product. The same zeros hold for any
-whole number `p > 1`; the proof uses only `p ≠ 0` and `log p ≠ 0`. -/
+These are the factors of the zeta function's Euler product; the same zeros
+hold for any natural number `p > 1`. -/
 def euler_factor_zeros : Prop :=
   ∀ p : ℕ, p.Prime → ∀ s : ℂ,
     (1 : ℂ) - (p : ℂ) ^ (-s) = 0 ↔
