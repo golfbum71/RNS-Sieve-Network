@@ -26,7 +26,7 @@ node:
 
     $$\left\| \frac{rt}{d} \right\| \ge \frac1n \ \text{ for every } r \in R$$
 
-    $R \bmod d$ is the list of remainders. Here $n, d \ge 1$.
+    $R \bmod d$ is the list of remainders. For $d = 0$, `far` uses Lean's remainder by 0 ($y \bmod 0 = y$), so position 0 always counts as far.
 conclusions:
 - id: far_scale
   declaration: RNS.ModulusLift.far_scale
@@ -52,7 +52,7 @@ conclusions:
   summary: A list good at a denominator is good at every multiple of it.
   plain: "If a list of speeds has a lonely time when the lap is cut into some number of parts, it still has one when the lap is cut into any multiple of that number."
   math: |
-    For $d' \ge 1$ with $d \mid d'$:
+    For $d \mid d'$:
 
     $$R \text{ good at } d \ \Longrightarrow \ R \text{ good at } d'$$
   imports:
@@ -89,7 +89,7 @@ conclusions:
     cycle (the lonely-time half of Trakulthongchai's Lemma 7).
   plain: "If the speeds' remainders for one cycle have a lonely time, then their remainders for any multiple of that cycle have one too (the lonely-time half of Trakulthongchai's Lemma 7; lonely here means at least one n-th of a lap from the start, with n chosen freely)."
   math: |
-    For $d' \ge 1$ with $d \mid d'$:
+    For $d \mid d'$:
 
     $$R \bmod d \text{ good at } d \ \Longrightarrow \ R \bmod d' \text{ good at } d'$$
   imports:
