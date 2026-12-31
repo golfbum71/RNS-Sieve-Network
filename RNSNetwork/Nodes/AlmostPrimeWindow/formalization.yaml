@@ -1,0 +1,103 @@
+# Node metadata, following the shape of IEANTN's formalization.yaml.
+# See docs/NODE_LIST.md for the plain-language list of all nodes.
+
+node:
+  id: AlmostPrimeWindow.v1
+  family: AlmostPrimeWindow
+  version: v1
+  order: 60
+  kind: paper
+  status: active
+  improves: ShieldCertificates shows that from the cutoff up to its square a survivor of the wheels is
+    prime; this node goes one step further, up to the cube, where a survivor is a prime or a product of
+    two primes. It generalises FortunateCeiling's cube claim from numbers added to the cycle to every
+    number, and records that in this window primality of a survivor is the parity of its prime-factor count.
+  title: survivors between the cutoff and its cube are primes or semiprimes
+  description: Take the wheels below a cutoff. Above 1 and below the cube of the cutoff, a number that no wheel
+    divides is a prime or a product of exactly two primes, and the composite ones are exactly the
+    products of two primes each at least the cutoff. This is the elementary cube-root analogue of the
+    almost-prime step in sieve theory (compare Chen's theorem). In the window, a survivor is prime exactly when its number of prime factors is odd, which
+    is where the parity problem sits for the wheels.
+  key_step: "composite_split: every prime factor of a survivor is at least the cut-off, so three of them would already reach the cube; a composite survivor below the cube therefore has exactly two."
+  notation: |
+    $c$ is the cutoff. A number is **wheel-free** when no prime $q < c$ divides it.
+
+    $\Omega(n)$ is the number of prime factors of $n$, counted with repeats. A semiprime has $\Omega(n) = 2$.
+
+    The first two claims are for $1 < n < c^3$; the third for every $n < c^3$.
+conclusions:
+- id: window_almost_prime
+  declaration: RNS.AlmostPrimeWindow.window_almost_prime
+  summary: Above 1 and below the cube of the cutoff, a number no wheel divides is a prime or a product of two
+    primes.
+  plain: "Above 1 and below the cube of the cut-off, any number that no prime below the cut-off divides is either prime or the product of exactly two primes."
+  math: |
+    $$n \text{ wheel-free} \ \Longrightarrow \ n \text{ is a prime or a semiprime}$$
+  imports: []
+  imports_status: none
+  justifications:
+  - id: lean-proof
+    kind: lean-noncompliant
+    solution: RNSSolutions/AlmostPrimeWindow.lean
+    declaration: RNS.AlmostPrimeWindow.window_almost_prime_holds
+    note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet.
+  designated: lean-proof
+- id: window_composite_iff
+  declaration: RNS.AlmostPrimeWindow.window_composite_iff
+  summary: In that window, the composite survivors are exactly the products of two primes each at least
+    the cutoff.
+  plain: "In that window, the survivors that are not prime are exactly the products of two primes that are each at least the cut-off."
+  math: |
+    $$\begin{aligned} & n \text{ is wheel-free and not prime} \\ &\quad \iff n = p\,r \ \text{ for some primes } p, r \ge c \end{aligned}$$
+  imports: []
+  imports_status: none
+  justifications:
+  - id: lean-proof
+    kind: lean-noncompliant
+    solution: RNSSolutions/AlmostPrimeWindow.lean
+    declaration: RNS.AlmostPrimeWindow.window_composite_iff_holds
+    note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet.
+  designated: lean-proof
+- id: window_prime_iff_odd_factors
+  declaration: RNS.AlmostPrimeWindow.window_prime_iff_odd_factors
+  summary: In that window, a survivor is prime exactly when its number of prime factors (with
+    multiplicity) is odd.
+  plain: "In that window, a survivor is prime exactly when it has an odd number of prime factors counted with repetition."
+  math: |
+    If $n$ is wheel-free:
+
+    $$n \text{ is prime} \iff \Omega(n) \text{ is odd}$$
+  imports: []
+  imports_status: none
+  justifications:
+  - id: lean-proof
+    kind: lean-noncompliant
+    solution: RNSSolutions/AlmostPrimeWindow.lean
+    declaration: RNS.AlmostPrimeWindow.window_prime_iff_odd_factors_holds
+    note: Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet.
+  designated: lean-proof
+sources:
+- title: Sieve theory (Wikipedia), almost primes, Chen's theorem and the parity problem
+  url: https://en.wikipedia.org/wiki/Sieve_theory
+  relationship: the setting; the window is the elementary step behind sifting at the cube root
+- title: Chen's theorem (Wikipedia)
+  url: https://en.wikipedia.org/wiki/Chen%27s_theorem
+  relationship: the theorem whose almost-prime conclusion this window echoes in elementary form
+- title: T. Tao, Open question - the parity problem in sieve theory (2007)
+  url: https://terrytao.wordpress.com/2007/06/05/open-question-the-parity-problem-in-sieve-theory/
+  relationship: the parity problem that the third claim locates for the wheels
+related:
+- node: ShieldCertificates
+  note: "the square window; this node is the cube window"
+- node: FortunateCeiling
+  note: "its cube claim is the special case of a number added to the cycle"
+
+# How the node was found and built (seeded from the commit log, 2026-12-12;
+# add changes of approach and dead ends by hand).
+history:
+  - date: "2026-11-06"
+    note: "AlmostPrimeWindow: survivors between the cutoff and its cube (draft)"
+  - date: "2026-11-06"
+    note: "AlmostPrimeWindow: built clean; docs and graph"
+  - date: "2026-12-30"
+    note: "Tau Ceti tool review (mid-2, round 1): the three claims need only n above 1 (the last none), not cutoff ≥ 2 and n ≥ cutoff (a wheel-free n above 1 is at least the cutoff); the two-prime split is the shared WheelFacts.split_below_cube, also used by FortunateCeiling and ChenWeights."
