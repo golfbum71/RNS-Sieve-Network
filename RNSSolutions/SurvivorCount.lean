@@ -50,10 +50,10 @@ private theorem card_image_neg_cast (T : Finset Nat) (p : Nat) :
   -- So the count is the number of remainders, which is what `w` counts.
   rw [hrem, Finset.card_image_of_injOn hinj, w]
 
-/-- **Step.** On one wheel, the positions blocked by a pattern are the negatives of the offsets, and
-there are exactly as many of them as the pattern covers. -/
-private theorem local_survivors_gen_card (T : Finset Nat) (p : Nat) (hp : p.Prime) :
-    (local_survivors_gen T p hp).card = p - w T p := by
+/-- Survivors on one wheel: rests on no other node. On one wheel, the positions blocked by a pattern
+are the negatives of the offsets, and there are exactly as many of them as the pattern covers. -/
+theorem local_survivor_count_holds : local_survivor_count := by
+  intro T p hp
   have : NeZero p := ⟨hp.pos.ne'⟩
   -- The blocked positions are those n where n + t = 0 for some offset t, that is, n = −t.
   have hforbid_eq : Finset.univ.filter (fun n : ZMod p => ∃ t ∈ T, n + (t : ZMod p) = 0)
@@ -75,12 +75,6 @@ private theorem local_survivors_gen_card (T : Finset Nat) (p : Nat) (hp : p.Prim
   -- So the survivors number wheel − (covered positions).
   rw [hcompl, hforbid_eq, Finset.card_sdiff, Finset.inter_univ, card_image_neg_cast,
     Finset.card_univ, ZMod.card]
-
-/-- Survivors on one wheel: rests on no other node. -/
-theorem local_survivor_count_holds : local_survivor_count := by
-  -- This is exactly the lemma above.
-  unfold local_survivor_count
-  exact local_survivors_gen_card
 
 /-- **Key.** Survivors of the whole cycle match one-for-one with choices of a surviving position on
 each wheel, so their number is the product of the per-wheel counts. -/
@@ -114,7 +108,7 @@ theorem general_survivor_count_step (h_crt : RNS.CRT.crt_map_bijective) :
   apply Finset.prod_congr rfl
   intro q _
   -- Each wheel contributes wheel − (covered positions).
-  exact local_survivors_gen_card T q.1 (prime_of_mem_active_primes q.2)
+  exact local_survivor_count_holds T q.1 (prime_of_mem_active_primes q.2)
 
 /-! ## The twin pattern, a special case -/
 
