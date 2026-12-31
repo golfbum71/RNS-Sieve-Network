@@ -59,17 +59,18 @@ conclusions:
     plain: "If the four-survivor bound holds (at least four numbers in the stretch of length 4p + 4 above p² escape every prime up to p), then at least four primes lie between the squares of any two consecutive primes from 3 on."
     math: |
       $$\begin{aligned} & \mathbf{F}(p) \text{ for all primes } p \ge 3 \\ &\qquad \Longrightarrow \ \text{Brocard's conjecture} \end{aligned}$$
-    imports: []
-    imports_status: none
+    imports:
+      - TwinSquareWindow.v1.open_below_next_square
+    imports_status: identified
     open_inputs: ["four_survivors_bound"]  # open conjectures: hypotheses of the claim, never claimed
     justifications:
       - id: lean-proof
         kind: lean-noncompliant
         solution: RNSSolutions/GapConjectures.lean
-        declaration: RNS.GapConjectures.brocard_of_four_survivors_holds
+        declaration: RNS.GapConjectures.brocard_of_four_survivors_step
         note: >-
-          Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator
-          receipt exists yet.
+          Lean step checked by `lake build RNSSolutions` (standard axioms only), from its import taken as a named hypothesis, joined in
+          RNSSolutions/Assemble.lean. Recorded as noncompliant only because no Comparator receipt exists yet.
     designated: lean-proof
   - id: oppermann_of_bound
     declaration: RNS.GapConjectures.oppermann_of_bound
@@ -196,3 +197,5 @@ history:
     note: "The three survivor bounds were first stated for every window of their length; those forms are false (see notation), which made the three claims resting on them empty. They are now stated at the windows the proofs use"
   - date: "2026-12-29"
     note: "Outside review: the survivor bounds renamed legendre_window_bound, four_survivors_bound and oppermann_window_bound (a _holds name means a proved claim here, and Jacobsthal's bound is a different, false statement), with legendre_of_jacobsthal renamed legendre_of_window_bound; the composite-number argument proved once, from Mathlib's Nat.minFac_sq_le_self"
+  - date: "2026-12-30"
+    note: "Tau Ceti tool review (mid-2, round 3): brocard_of_four_survivors is now a step from TwinSquareWindow.open_below_next_square (its private copy, composite_in_prime_gap_is_blocked, is gone)."

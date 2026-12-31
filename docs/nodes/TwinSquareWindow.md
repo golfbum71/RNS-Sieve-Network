@@ -19,13 +19,13 @@ $`p < q`$ are neighboring numbers in this sense: $`q`$ is the first prime after 
 <a id="open_below_next_square"></a>
 ### `open_below_next_square`
 
-Between a prime and the square of the next prime, any number that no prime up to the first prime divides is itself prime.
+Below the square of the next prime, any number from 2 up that no prime up to the first prime divides is itself prime (such a number is above the first prime).
 
-A number above p and below the next prime's square, open on every wheel up to p, is prime.
+A number from 2 up and below the next prime's square, open on every wheel up to p, is prime.
 
 **In mathematical notation:**
 
-For $`n \ge 2`$ with $`p < n < q^2`$:
+For $`2 \le n < q^2`$:
 
 
 ```math
@@ -37,10 +37,10 @@ n \text{ is open to } p \ \Longrightarrow \ n \text{ is prime}
 the first prime divides is itself prime.
 
 **Open below the next square means prime.** If `p` and `q` are consecutive
-primes, a number from 2 up, above `p` and below `q²`, that no prime up to `p`
-divides, is prime. -/
+primes, a number from 2 up and below `q²` that no prime up to `p` divides is
+prime. (Such a number is above `p`: its smallest prime factor is.) -/
 def open_below_next_square : Prop :=
-  ∀ p q n : Nat, consecutive_primes p q → 2 ≤ n → p < n → n < q * q →
+  ∀ p q n : Nat, consecutive_primes p q → 2 ≤ n → n < q * q →
     ¬ legendre_blocked p n → n.Prime
 ```
 
@@ -120,6 +120,11 @@ How this node was found and built, including changes of approach that the final 
 - 2026-12-10: TwinSquareWindow: case split and the window predicate, fixes from the first build
 - 2026-12-10: TwinSquareWindow: built clean (standard axioms); node list, graph and wheel site regenerated
 - 2026-12-30: Tau Ceti tool review (mid-2, round 1): the wheel wording was introduced by Claude in a discussion with Geoffrey Fischer on 2026-12-09 (moved here from the description). The node's own next_prime_after, open_upto and twin_prime_conjecture are replaced by the Vocabulary's consecutive_primes and legendre_blocked and by TwinIndexForms.twin_prime_conjecture (open_below_next_square now takes p prime, as consecutive primes); the window choice is its own lemma; the link lemmas in DefinitionLinks are gone.
+- 2026-12-30: Tau Ceti tool review (mid-2, round 3): open_below_next_square drops 'above p' (a number from 2 up that no prime up to p divides is automatically above p); GapConjectures' Brocard step now takes this claim instead of its own copy.
+
+## Used by
+
+- [`GapConjectures`](GapConjectures.md)
 
 ## Files
 
