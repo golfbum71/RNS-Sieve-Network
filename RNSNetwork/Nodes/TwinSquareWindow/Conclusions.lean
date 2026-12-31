@@ -35,10 +35,10 @@ namespace RNS.TwinSquareWindow
 the first prime divides is itself prime.
 
 **Open below the next square means prime.** If `p` and `q` are consecutive
-primes, a number from 2 up, above `p` and below `q²`, that no prime up to `p`
-divides, is prime. -/
+primes, a number from 2 up and below `q²` that no prime up to `p` divides is
+prime. (Such a number is above `p`: its smallest prime factor is.) -/
 def open_below_next_square : Prop :=
-  ∀ p q n : Nat, consecutive_primes p q → 2 ≤ n → p < n → n < q * q →
+  ∀ p q n : Nat, consecutive_primes p q → 2 ≤ n → n < q * q →
     ¬ legendre_blocked p n → n.Prime
 
 /-- For a prime `p`, a pair `n, n + 2` above `p` and below the next prime's square, neither
