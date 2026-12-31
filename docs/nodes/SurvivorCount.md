@@ -149,6 +149,7 @@ How this node was found and built, including changes of approach that the final 
 
 - 2026-11-03: Counting layer: SurvivorCount, SingularSeries, TwinConstant, Assemble
 - 2026-12-28: Outside review: the twin count is now derived from the general count as the pattern {0, 2}, in place of its own copy of the proof; statements unchanged
+- 2026-12-30: Tau Ceti tool review (mid-2, round 4): the private copy of local_survivor_count is gone; its proof is the claim's proof.
 
 ## Used by
 
