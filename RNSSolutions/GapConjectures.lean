@@ -6,11 +6,13 @@ Authors: Geoffrey Fischer
 import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.Push               -- `push Not`
 import RNSNetwork.Nodes.GapConjectures.Conclusions
+import RNSNetwork.Nodes.TwinSquareWindow.Conclusions
 
 /-!
 # Proofs for GapConjectures
 
-Rests on no other node. Parts 1–5 follow `rns_open_conjectures.lean`, Parts 1–5,
+Part 2 rests on `TwinSquareWindow.open_below_next_square`, taken as a named
+hypothesis and joined in `RNSSolutions/Assemble.lean`. Parts 1–5 follow `rns_open_conjectures.lean`, Parts 1–5,
 with `brocard_blocked` written as the identical `legendre_blocked`; Part 6
 (Brocard from Oppermann) is new here, not from the source. Classical decidability is opened file-wide,
 exactly as in the source and in this node's `Conclusions.lean`.
@@ -55,26 +57,10 @@ theorem legendre_of_window_bound_holds : legendre_of_window_bound := by
 
 /-! ## Part 2: Brocard from the four-survivor bound -/
 
-/-- **Key.** A composite number from p² up to below q² (p, q consecutive primes) is divisible by a
-prime at most p: the Key lemma gives a prime factor at most q − 1, and no prime lies strictly
-between p and q. -/
-private theorem composite_in_prime_gap_is_blocked (p q y : Nat) (hpq : consecutive_primes p q)
-    (hy1 : p ^ 2 ≤ y) (hy2 : y < q ^ 2) (hcomp : ¬ y.Prime) :
-    legendre_blocked p y := by
-  obtain ⟨hp_prime, hq_prime, hpq_lt, hnone⟩ := hpq
-  have hy0 : 2 ≤ y := by
-    have := Nat.pow_le_pow_left hp_prime.two_le 2
-    linarith
-  have hq1 : q - 1 + 1 = q := by have := hq_prime.two_le; omega
-  obtain ⟨r, hr, hrle, hrdvd⟩ :=
-    composite_below_succ_sq_is_blocked (q - 1) y hy0 (by rw [hq1]; exact hy2) hcomp
-  refine ⟨r, hr, ?_, hrdvd⟩
-  by_contra hcon
-  push Not at hcon
-  exact hnone r hr hcon (by omega)
-
-/-- The claim `brocard_of_four_survivors`. -/
-theorem brocard_of_four_survivors_holds : brocard_of_four_survivors := by
+/-- The claim `brocard_of_four_survivors`, from `TwinSquareWindow.open_below_next_square`: a number
+from p² up to below q² that no prime up to p divides is prime. -/
+theorem brocard_of_four_survivors_step
+    (h_open : RNS.TwinSquareWindow.open_below_next_square) : brocard_of_four_survivors := by
   unfold brocard_of_four_survivors brocard_conjecture
   -- Take consecutive primes p < q with p ≥ 3.
   intro H p q hpq hp3
@@ -95,18 +81,16 @@ theorem brocard_of_four_survivors_holds : brocard_of_four_survivors := by
     have heq : (p + 2) ^ 2 = p ^ 2 + 4 * p + 4 := by ring
     rw [heq] at hqsq
     omega
-  -- Every unblocked number in the stretch of length 4p + 4 above p² is a prime below q² (the Key
-  -- lemma above).
+  -- Every unblocked number in the stretch of length 4p + 4 above p² is a prime below q²
+  -- (`open_below_next_square`).
   have hsub : (Finset.Ico (p ^ 2) (p ^ 2 + (4 * p + 4))).filter (fun y => ¬ legendre_blocked p y)
       ⊆ (Finset.Ico (p ^ 2) (q ^ 2)).filter Nat.Prime := by
     intro y hy
     simp only [Finset.mem_filter, Finset.mem_Ico] at hy ⊢
     obtain ⟨⟨hy1, hy2⟩, hynb⟩ := hy
     have hy2' : y < q ^ 2 := by omega
-    refine ⟨⟨hy1, hy2'⟩, ?_⟩
-    by_contra hcomp
-    exact hynb (composite_in_prime_gap_is_blocked p q y ⟨hp_prime, hq_prime, hpq_lt, hnone⟩
-      hy1 hy2' hcomp)
+    refine ⟨⟨hy1, hy2'⟩, h_open p q y ⟨hp_prime, hq_prime, hpq_lt, hnone⟩
+      (by nlinarith [hp_prime.two_le]) (by rw [← pow_two]; exact hy2') hynb⟩
   -- The four-survivor bound gives at least four of them.
   have h4 := H p hp_prime hp3
   exact le_trans h4 (Finset.card_le_card hsub)
@@ -344,7 +328,7 @@ theorem legendre_of_oppermann_holds : legendre_of_oppermann := by
 end RNS.GapConjectures
 
 #print axioms RNS.GapConjectures.legendre_of_window_bound_holds
-#print axioms RNS.GapConjectures.brocard_of_four_survivors_holds
+#print axioms RNS.GapConjectures.brocard_of_four_survivors_step
 #print axioms RNS.GapConjectures.oppermann_of_bound_holds
 #print axioms RNS.GapConjectures.andrica_of_oppermann_holds
 #print axioms RNS.GapConjectures.legendre_of_oppermann_holds

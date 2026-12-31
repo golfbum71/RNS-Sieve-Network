@@ -89,11 +89,11 @@ def brocard_of_four_survivors : Prop :=
 - `four_survivors_bound` (this node) — The survivor bound behind Brocard (open): the window of length 4p + 4 starting at p² holds at least 4 numbers that no prime up to p divides.
 - `brocard_conjecture` (this node) — Brocard's conjecture (open): between the squares of two consecutive primes from 3 on there are at least 4 primes.
 
-**Rests on:** no other node (Mathlib and the Vocabulary only)
+**Rests on:** [`TwinSquareWindow.open_below_next_square`](TwinSquareWindow.md#open_below_next_square)
 
 **Open conjectures in its hypotheses (assumed, never claimed):** `four_survivors_bound`
 
-**Proof:** `RNS.GapConjectures.brocard_of_four_survivors_holds` in [`RNSSolutions/GapConjectures.lean`](../../RNSSolutions/GapConjectures.lean)
+**Proof:** `RNS.GapConjectures.brocard_of_four_survivors_step` in [`RNSSolutions/GapConjectures.lean`](../../RNSSolutions/GapConjectures.lean)
 
 <a id="oppermann_of_bound"></a>
 ### `oppermann_of_bound`
@@ -270,6 +270,7 @@ How this node was found and built, including changes of approach that the final 
 - 2026-11-22: UnitSquares24, BrocardWindowLength, QuadraticCharSum, HasseCurve, VonKochBound, BirchTateRational, GapConjectures (Brocard from Oppermann): built clean (standard axioms); StepanovWeil cited; node list and graph
 - 2026-12-27: The three survivor bounds were first stated for every window of their length; those forms are false (see notation), which made the three claims resting on them empty. They are now stated at the windows the proofs use
 - 2026-12-29: Outside review: the survivor bounds renamed legendre_window_bound, four_survivors_bound and oppermann_window_bound (a _holds name means a proved claim here, and Jacobsthal's bound is a different, false statement), with legendre_of_jacobsthal renamed legendre_of_window_bound; the composite-number argument proved once, from Mathlib's Nat.minFac_sq_le_self
+- 2026-12-30: Tau Ceti tool review (mid-2, round 3): brocard_of_four_survivors is now a step from TwinSquareWindow.open_below_next_square (its private copy, composite_in_prime_gap_is_blocked, is gone).
 
 ## Files
 

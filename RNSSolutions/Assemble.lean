@@ -1056,3 +1056,12 @@ theorem RNS.ChenWeights.chen_weight_le_holds : RNS.ChenWeights.chen_weight_le :=
   RNS.ChenWeights.chen_weight_le_step RNS.AlmostPrimeWindow.window_almost_prime_holds
 
 #print axioms RNS.ChenWeights.chen_weight_le_holds
+
+/-- `TwinSquareWindow` → `GapConjectures`: below the next prime's square, an unblocked number is
+prime, so four unblocked numbers above p² give four primes before q². -/
+theorem RNS.GapConjectures.brocard_of_four_survivors_holds :
+    RNS.GapConjectures.brocard_of_four_survivors :=
+  RNS.GapConjectures.brocard_of_four_survivors_step
+    RNS.TwinSquareWindow.open_below_next_square_holds
+
+#print axioms RNS.GapConjectures.brocard_of_four_survivors_holds

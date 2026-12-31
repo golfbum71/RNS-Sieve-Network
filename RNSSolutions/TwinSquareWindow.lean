@@ -29,9 +29,9 @@ namespace RNS.TwinSquareWindow
 /-- The claim `open_below_next_square`, from `SquareRootShield.square_root_shield`. -/
 theorem open_below_next_square_step
     (h_shield : RNS.SquareRootShield.square_root_shield) : open_below_next_square := by
-  -- Take consecutive primes p and q, and a number n between p and q² that no prime up to p
+  -- Take consecutive primes p and q, and a number n from 2 up and below q² that no prime up to p
   -- divides.
-  rintro p q n ⟨-, -, -, hgap⟩ hn2 hpn hnq hopen
+  rintro p q n ⟨-, -, -, hgap⟩ hn2 hnq hopen
   -- By the square-root shield, n is prime unless some prime w at most √n properly divides it.
   rw [h_shield n n hn2 le_rfl]
   -- Suppose such a w existed.
@@ -129,7 +129,7 @@ theorem twin_window_iff_step
     -- The pair's members avoid the primes up to p and lie below q², so both are prime (lemma
     -- above).
     refine ⟨n, by omega, ?_, ?_⟩
-    · exact hopen p q n hnext (by omega) hpn (by omega) ho1
-    · exact hopen p q (n + 2) hnext (by omega) (by omega) hnq ho2
+    · exact hopen p q n hnext (by omega) (by omega) ho1
+    · exact hopen p q (n + 2) hnext (by omega) hnq ho2
 
 end RNS.TwinSquareWindow

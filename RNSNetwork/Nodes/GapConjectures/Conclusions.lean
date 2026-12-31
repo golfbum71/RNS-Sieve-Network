@@ -19,8 +19,8 @@ Brocard's each have two independent routes.
 **Every conjecture and survivor bound here is open.** They are stated below
 and appear only as hypotheses of the claims.
 
-Proof: `RNSSolutions/GapConjectures.lean`; rests on no other node. Metadata:
-`formalization.yaml`.
+Proof: `RNSSolutions/GapConjectures.lean`; the Brocard step rests on
+`TwinSquareWindow` (`open_below_next_square`). Metadata: `formalization.yaml`.
 
 Source of record: `rns_open_conjectures.lean`, Parts 1–5; Brocard from
 Oppermann (`brocard_of_oppermann`) is new here, not from the source. The source's

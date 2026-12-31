@@ -35,10 +35,10 @@ node:
 conclusions:
   - id: open_below_next_square
     declaration: RNS.TwinSquareWindow.open_below_next_square
-    summary: "A number above p and below the next prime's square, open on every wheel up to p, is prime."
-    plain: "Between a prime and the square of the next prime, any number that no prime up to the first prime divides is itself prime."
+    summary: "A number from 2 up and below the next prime's square, open on every wheel up to p, is prime."
+    plain: "Below the square of the next prime, any number from 2 up that no prime up to the first prime divides is itself prime (such a number is above the first prime)."
     math: |
-      For $n \ge 2$ with $p < n < q^2$:
+      For $2 \le n < q^2$:
 
       $$n \text{ is open to } p \ \Longrightarrow \ n \text{ is prime}$$
     imports:
@@ -98,3 +98,5 @@ history:
     note: "TwinSquareWindow: built clean (standard axioms); node list, graph and wheel site regenerated"
   - date: "2026-12-30"
     note: "Tau Ceti tool review (mid-2, round 1): the wheel wording was introduced by Claude in a discussion with Geoffrey Fischer on 2026-12-09 (moved here from the description). The node's own next_prime_after, open_upto and twin_prime_conjecture are replaced by the Vocabulary's consecutive_primes and legendre_blocked and by TwinIndexForms.twin_prime_conjecture (open_below_next_square now takes p prime, as consecutive primes); the window choice is its own lemma; the link lemmas in DefinitionLinks are gone."
+  - date: "2026-12-30"
+    note: "Tau Ceti tool review (mid-2, round 3): open_below_next_square drops 'above p' (a number from 2 up that no prime up to p divides is automatically above p); GapConjectures' Brocard step now takes this claim instead of its own copy."
