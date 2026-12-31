@@ -28,6 +28,9 @@ Status: complete, built on GitHub with the standard axioms only (2026-11-30).
   and adding `2^i` times an even number does not change the parity after `i` steps.
 * `ternary_zeros_two_pow_holds` (added 2026-12-27): the 3-count of (2^e + 2)/3 equals the
   3-count of e − 1.
+* `ladder_remainders_holds` (added 2026-12-31): three times a rung plus one is `4^i` times a
+  fixed number with no factor 3, and by lifting the exponent `4^d − 1` has one more factor 3
+  than `d`, so the first `3^j` rungs have `3^j` different remainders.
 -/
 
 namespace RNS.CollatzLaws
@@ -249,6 +252,93 @@ theorem ternary_zeros_two_pow_holds : ternary_zeros_two_pow := by
     show (2 + 1 : Nat) = 3 from rfl, Nat.Prime.multiplicity_self, Nat.add_sub_cancel]
   omega
 
+/-- **Routine.** The rungs of the ladder `x ↦ 4x + 1` in closed form: three times a rung, plus
+one, is `4^i` times (three times the start, plus one). -/
+private theorem ladder_closed (u i : Nat) :
+    3 * (fun x : Nat => 4 * x + 1)^[i] u + 1 = 4 ^ i * (3 * u + 1) := by
+  induction i with
+  | zero => simp
+  | succ i ih =>
+    rw [Function.iterate_succ_apply']
+    -- r is the rung before; one more rung is 4r + 1.
+    generalize (fun x : Nat => 4 * x + 1)^[i] u = r at ih ⊢
+    show 3 * (4 * r + 1) + 1 = 4 ^ (i + 1) * (3 * u + 1)
+    calc 3 * (4 * r + 1) + 1 = 4 * (3 * r + 1) := by ring
+      _ = 4 * (4 ^ i * (3 * u + 1)) := by rw [ih]
+      _ = 4 ^ (i + 1) * (3 * u + 1) := by rw [pow_succ]; ring
+
+/-- **Key.** If `3^(j+1)` divides `4^d − 1` with `d` not zero, then `3^j` divides `d`: by lifting
+the exponent, `4^d − 1` has exactly one more factor 3 than `d` has. -/
+private theorem three_pow_dvd_of_four_pow (j d : Nat) (hd : d ≠ 0)
+    (h : 3 ^ (j + 1) ∣ 4 ^ d - 1) : 3 ^ j ∣ d := by
+  -- Lifting the exponent: the 3-count of 4^d − 1^d is the 3-count of 4 − 1 plus that of d.
+  have hm := Nat.multiplicity_pow_sub_pow (p := 3) ⟨1, rfl⟩ (by norm_num : 1 < 4)
+    (by norm_num : 3 ∣ 4 - 1) (by norm_num : ¬ 3 ∣ 4) hd
+  rw [one_pow, show (4 - 1 : Nat) = 3 from rfl, Nat.Prime.multiplicity_self] at hm
+  -- 4^d − 1 is positive, so its 3-count is finite and at least j + 1.
+  have hpos : 0 < 4 ^ d - 1 := by
+    have : 4 ≤ 4 ^ d := Nat.le_self_pow hd 4
+    omega
+  have hfin : FiniteMultiplicity 3 (4 ^ d - 1) :=
+    Nat.finiteMultiplicity_iff.mpr ⟨by norm_num, hpos⟩
+  have hle := hfin.le_multiplicity_of_pow_dvd h
+  -- So d has at least j factors 3.
+  exact pow_dvd_of_le_multiplicity (by omega)
+
+/-- The claim `ladder_remainders`. Two rungs `a < b` below `3^j` with the same remainder would
+give `3^(j+1)` dividing `(4^(b−a) − 1) · (3 · rung + 1)`; the second factor has no 3 in it, so
+`3^j` divides `b − a` (`three_pow_dvd_of_four_pow`), which is too small. So the first `3^j` rungs
+have different remainders, and since there are exactly `3^j` remainders, each one is taken. -/
+theorem ladder_remainders_holds : ladder_remainders := by
+  intro j u r hr
+  -- Different rungs below 3^j have different remainders.
+  have inj : ∀ a b : Nat, a < 3 ^ j → b < 3 ^ j →
+      (fun x : Nat => 4 * x + 1)^[a] u % 3 ^ j = (fun x : Nat => 4 * x + 1)^[b] u % 3 ^ j →
+      a = b := by
+    intro a b ha hb h
+    wlog hab : a ≤ b generalizing a b
+    · exact (this b a hb ha h.symm (by omega)).symm
+    obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le hab
+    rcases Nat.eq_zero_or_pos d with hd | hd
+    · omega
+    exfalso
+    have hrel : 3 * (fun x : Nat => 4 * x + 1)^[a + d] u + 1 =
+        4 ^ d * (3 * (fun x : Nat => 4 * x + 1)^[a] u + 1) := by
+      rw [ladder_closed, ladder_closed, pow_add]
+      ring
+    generalize (fun x : Nat => 4 * x + 1)^[a] u = ra at h hrel
+    generalize (fun x : Nat => 4 * x + 1)^[a + d] u = rb at h hrel
+    -- The later rung is at least the earlier one.
+    have hge : 3 * ra + 1 ≤ 3 * rb + 1 := by
+      rw [hrel]
+      exact Nat.le_mul_of_pos_left _ (by positivity)
+    have hab' : ra ≤ rb := by omega
+    -- 3^j divides their difference, so 3^(j+1) divides three times it.
+    have hdiff : 3 ^ j ∣ rb - ra := Nat.dvd_of_mod_eq_zero (Nat.sub_mod_eq_zero_of_mod_eq h.symm)
+    have h3 : 3 ^ (j + 1) ∣ 3 * (rb - ra) := by
+      rw [pow_succ, mul_comm (3 ^ j) 3]
+      exact Nat.mul_dvd_mul_left 3 hdiff
+    -- Three times the difference is (4^d − 1)(3 · earlier rung + 1).
+    have hprod : (4 ^ d - 1) * (3 * ra + 1) = 3 * (rb - ra) := by
+      rw [Nat.sub_mul, one_mul, ← hrel]
+      omega
+    rw [← hprod] at h3
+    -- 3 · rung + 1 has no factor 3, so 3^(j+1) divides 4^d − 1.
+    have hcop : Nat.Coprime (3 ^ (j + 1)) (3 * ra + 1) :=
+      Nat.Coprime.pow_left (j + 1) ((Nat.Prime.coprime_iff_not_dvd Nat.prime_three).mpr (by omega))
+    have h4 : 3 ^ (j + 1) ∣ 4 ^ d - 1 := hcop.dvd_of_dvd_mul_right h3
+    -- Then 3^j divides d, but 0 < d < 3^j.
+    have := Nat.le_of_dvd hd (three_pow_dvd_of_four_pow j d (by omega) h4)
+    omega
+  -- The map from the first 3^j rungs to the 3^j remainders is one-to-one, so it is onto.
+  let g : Fin (3 ^ j) → Fin (3 ^ j) := fun i =>
+    ⟨(fun x : Nat => 4 * x + 1)^[i.1] u % 3 ^ j, Nat.mod_lt _ (by positivity)⟩
+  have hg : Function.Injective g := fun a b hab =>
+    Fin.ext (inj a.1 b.1 a.2 b.2 (congrArg Fin.val hab))
+  obtain ⟨i, hi⟩ := (Finite.injective_iff_surjective.mp hg) ⟨r, hr⟩
+  have hi' : (fun x : Nat => 4 * x + 1)^[i.1] u % 3 ^ j = r := congrArg Fin.val hi
+  exact ⟨i.1, ⟨i.2, hi'⟩, fun k hk => inj k i.1 hk.1 i.2 (hk.2.trans hi'.symm)⟩
+
 end RNS.CollatzLaws
 
 #print axioms RNS.CollatzLaws.same_quotient_step
@@ -256,3 +346,4 @@ end RNS.CollatzLaws
 #print axioms RNS.CollatzLaws.three_pow_period_holds
 #print axioms RNS.CollatzLaws.run_periodic_step
 #print axioms RNS.CollatzLaws.ternary_zeros_two_pow_holds
+#print axioms RNS.CollatzLaws.ladder_remainders_holds

@@ -20,7 +20,9 @@ node:
     on division by 2^(j+3)), so what follows a run is periodic in the run length.
     The mirror law, powers of 2 against powers of 3: for even e, 2^e + 2 ends in
     one more base-3 zero than e - 1 does (Lemma 1 of KokunoYumeto's all-even note,
-    added 2026-12-27).
+    added 2026-12-27). Ladder remainders (added 2026-12-31): the ladder u, 4u + 1,
+    16u + 5, ... of numbers reaching a target by one odd step takes every remainder
+    on division by 3^j exactly once in any 3^j consecutive rungs (notes section 55).
   key_step: "below_window: a start below 2^k ends below 3^(number of odd steps) after k steps; combined with CollatzHub's carry law (the top part of a number just gets multiplied by 3 per odd step), the top part survives as the whole quotient."
   notation: |
     **The shortcut map** is $S(x) = x/2$ for even $x$ and $S(x) = (3x+1)/2$ for odd $x$; $S^k$ applies it $k$ times.
@@ -126,6 +128,26 @@ conclusions:
         note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only). Recorded as noncompliant only because no Comparator receipt exists yet."
     designated: lean-proof
 
+  - id: ladder_remainders
+    declaration: RNS.CollatzLaws.ladder_remainders
+    summary: "Any 3^j consecutive rungs of the ladder u, 4u + 1, 16u + 5, ... take every remainder on division by 3^j exactly once."
+    plain: "Climb the ladder u, 4u + 1, 16u + 5, 64u + 21, ... (each rung four times the one before, plus one). The first 3^j rungs land on every remainder on division by 3^j exactly once."
+    math: |
+      Let $L(x) = 4x + 1$. For every $j \ge 0$, every $u \ge 0$ and every $r < 3^j$ there is exactly one $i < 3^j$ with
+
+      $$L^i(u) \equiv r \pmod{3^j}$$
+
+      The proof: $3L^i(u) + 1 = 4^i(3u + 1)$, and $\nu_3(4^d - 1) = 1 + \nu_3(d)$ (lifting the exponent).
+    imports: []
+    imports_status: none
+    justifications:
+      - id: lean-proof
+        kind: lean-draft
+        solution: RNSSolutions/CollatzLaws.lean
+        declaration: RNS.CollatzLaws.ladder_remainders_holds
+        note: "Draft, waiting for the GitHub build."
+    designated: lean-proof
+
 related:
 - node: CollatzHub
   note: "its one-digit step, carry law and ending law are the inputs"
@@ -140,6 +162,13 @@ sources:
     url: "https://github.com/KokunoYumeto/collatz-workbench/blob/main/collatz_reconstruction/research_program/all_even_join_extension_20260916/note.md"
     relationship: "states and proves ternary_zeros_two_pow (its Lemma 1), which places each of its families of shared-future pairs on its base-3 layer; the Lean proof here uses Mathlib's lifting-the-exponent lemma instead of the note's cubing argument"
 
+  - title: "Applegate and Lagarias, The distribution of 3x+1 trees, Experimental Mathematics 4 (1995)"
+    url: "https://projecteuclid.org/euclid.em/1062621078"
+    relationship: "use the ladders of predecessors and the remainders they visit modulo powers of 3 (ladder_remainders); the statement and Lean proof here are this project's"
+  - title: "Lech Mazur, Positive Lower Density of Collatz Predecessors (ProofAtlas, September 2026)"
+    url: "https://proofatlas.ai/"
+    relationship: "chooses seeds on the ladder 7 · 4^k by the remainders it visits modulo powers of 3; ladder_remainders states that fact exactly"
+
 # How the node was found and built (seeded from the commit log, 2026-12-12;
 # add changes of approach and dead ends by hand).
 history:
@@ -151,3 +180,5 @@ history:
     note: "CollatzLaws: build date in local time (Nov 30), section 52 heading to match"
   - date: "2026-12-27"
     note: "CollatzLaws: base-3 zeros of 2^e + 2 (Lemma 1 of KokunoYumeto's all-even note), built clean (standard axioms)"
+  - date: "2026-12-31"
+    note: "CollatzLaws: ladder remainders, the ladder x -> 4x + 1 takes every remainder modulo 3^j once per 3^j rungs (draft)"

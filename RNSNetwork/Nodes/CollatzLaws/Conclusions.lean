@@ -92,4 +92,16 @@ as `ν₃((2^e + 2)/3) = ν₃(e − 1)`.) -/
 def ternary_zeros_two_pow : Prop :=
   ∀ e : Nat, Even e → 2 ≤ e → multiplicity 3 (2 ^ e + 2) = multiplicity 3 (e - 1) + 1
 
+/-- In plain words: Climb the ladder u, 4u + 1, 16u + 5, 64u + 21, … (each rung four times the one
+before, plus one). Any 3^j rungs in a row land on every remainder on division by 3^j exactly once.
+
+**Ladder remainders** (notes section 55). For every `j` and every starting rung `u`, each
+remainder `r` below `3^j` is taken by exactly one of the first `3^j` rungs of the ladder
+`x ↦ 4x + 1`. (These ladders are the numbers that reach a target by one odd step and a run of
+halvings, notes sections 5 and 53; Applegate and Lagarias (1995) and Mazur (2026) use the fact
+that they visit every remainder modulo `3^j`.) -/
+def ladder_remainders : Prop :=
+  ∀ j u r : Nat, r < 3 ^ j →
+    ∃! i, i < 3 ^ j ∧ (fun x : Nat => 4 * x + 1)^[i] u % 3 ^ j = r
+
 end RNS.CollatzLaws
