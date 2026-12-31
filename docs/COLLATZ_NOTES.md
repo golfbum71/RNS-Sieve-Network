@@ -1070,3 +1070,39 @@ Label: parts (1) and (2) **proved** (Lean: `predecessors_complete`, `ladder_entr
 3. **What happens (measured).** Of the climbing numbers below 300,000 not already on a smaller path, 1,090 are joined by a smaller number during their climb: 1,068 at the first step (970 through 4v + 1, 98 through 16v + 5), 21 at the second step and 1 at the third (all through 16v + 5 or 64v + 21, never 4v + 1). Joining on the way up is a first-step event, and (2) is why.
 
 As a settling rule: a climbing x whose first step 3x + 1 is reached from a smaller number is settled; whether that happens is the question of whether 4x + 1 (or 16x + 5, …) lies on a smaller number's path, one ladder step up.
+
+## 54. The paradoxical trips through runs and drops (Dec 31)
+
+Labels as marked. Scripts: `scripts/collatz/paradox_runs.py` (a few seconds) and `scripts/collatz/paradox_backward.py` (about a second). One-digit step throughout (odd x to (3x + 1)/2, even x to x/2). A trip of j steps with q odd steps from n is paradoxical when 3^q < 2^j and the number reached is at least n (section 40). Rozier and Terracol (Discrete Mathematics 349 (2026), 115167) list all 593 below about 2.8 × 10^19; 588 of them have more than 8 steps (the long trips), and 5 have 8 steps.
+
+**What was already known.** Rozier and Terracol write the number reached as n × 3^q/2^j × the product of (1 + 1/(3x)) over the odd values x visited, and note that every trip in their table passes through 103 (through 11 when j = 8). They do not say why. Section 40 recorded that the long trips all run through 137, 206, 103, 155, 233 on the path of 27.
+
+**The run push law (proved; checked on every run from odd starts below 200,000).** A run of i odd steps from an odd x that ends in at least i binary 1s lands exactly on
+
+(3/2)^i × x × (1 + (1 − (2/3)^i) / x).
+
+This is the run formula of section 2 written as a push: without the +1s the run would land on (3/2)^i × x, and the +1s lift it by the factor 1 + (1 − (2/3)^i)/x, about 1/x, closer to it the longer the run. Halvings add nothing. So a trip's whole push is a product over its runs, and the trip is paradoxical exactly when that product makes up the gap between 2^j and 3^q.
+
+**The push sits at the bottom of a run (proved, same law).** A path that joins a run partway gets only what is left of it: the 13-run from 103 is worth 0.00683 joined at 103, 0.00358 joined at 155 and 0.00143 joined at 233; the run from 31 (length 5) is worth 0.02801 at 31 and 0.01707 at 47.
+
+**The stretch is a run join (exact).** 91 + 1 = 2^2 × 23, so 91 → 137 → 206 is the run 2^2 · 23 − 1 → 3^2 · 23 − 1; 206 halves to 103; and 103 + 1 = 2^3 × 13, so 103 → 155 → 233 → 350 is the run 2^3 · 13 − 1 → 3^3 · 13 − 1, whose top ends in at least three ternary 2s (section 26). The five numbers are the tail of the 23-run and the start of the 13-run.
+
+**Every long trip of up to 92 steps passes through the stretch (proved by a finite check that does not rely on Rozier and Terracol's search).** The smallest odd value m on a paradoxical trip satisfies (1 + 1/(3m))^q ≥ 2^j/3^q, since each +1 is worth at most that factor; over every (j, q) with 3^q < 2^j and j from 9 to 92 this gives m ≤ 1192. The trip's end lies on m's path and is at least its start, so the start is at most the highest value on the path of some odd m up to 1192, which is 125,252. Every start up to 125,252 was followed for 92 steps: the paradoxical trips of 9 to 92 steps are exactly the 588, and every one contains 137, 206, 103, 155, 233. Rozier and Terracol show there are none with 93 to 301,993 steps below 2.8 × 10^19, so within their range this covers all of them. Nothing here rules out a different stretch doing the same job for much longer trips far out.
+
+**Why the stretch and not another (measured).** No single run carries a trip: the 13-run supplies 9% to 59% of what a trip needs (median 27%), and removing it breaks only 52 of the 588 trips (removing the run from 31 breaks 65). On average 84% of a trip's push comes from runs on 27's own path, and for 518 of the 588 those runs alone are enough. 27's path carries the densest string of small-cofactor runs below the bound: 27 (cofactor 7), 31 (cofactor 1, length 5), 91 (23), 103 (13), 175 (11), 167 (21), 319 (5, length 6), and so on. A paradoxical trip rides enough of that string from near its bottom. The near misses show the margin: 651 joins at 155 (halfway up the 13-run, missing the 23-run) and lands on 650, short by 1; 2313 joins at 206 (all of the 13-run, none of the 23-run) and lands on 2308, short by 5; the closest trip that never touches 27's path, from 14,879, lands on 14,762. This step holds by a small margin over a finite range, not by a law.
+
+**Joining from above (exact).** Of the 588 long trips, 585 join 27's path by halving down from twice the joining point: at 47 from 94 (182 trips), 182 from 364 (134), 41 from 82 (117), 62 from 124 (87), 71 from 142 (21), 137 from 274 (16), 107 from 214 (12), 27 from 54 (7), 161 from 322 (7) and 242 from 484 (2); the other 3 start on the path (91, 121, 242). Section 53 is the reason: an odd point after the first step of a climb has one way in, the halving from its double.
+
+**The backward rebuild (proved by a finite check).** Walking backward from every point of 27's path through the numbers off the path that reach it (2y always, and (2y − 1)/3 when that is a whole odd number), and testing every start up to 4616 against every later end on the path, gives exactly the same 588 trips as the forward search. A start up to 4616 never climbs above 4,076,810 before it joins the path, so that cap makes the walk complete. The 588 come from 213 different (joining point, descent pattern) pairs; each pair fixes the start exactly (section 41), within 2.4% of the joining point × 2^(steps)/3^(odd steps) of its descent. Split each trip at its joining point: the descent's bare drop (steps × log 2 minus odd steps × log 3) always exceeds the bare climb along 27's path that follows, by between 0.0115 and 0.0771, and the push of the descent's runs and the path's runs together makes up exactly that difference. This restates the paradox condition in two parts; what is new is that the parts are a descent from above and a ride along one fixed path.
+
+## 55. Ladder remainders (Dec 31)
+
+Label: **proved** (Lean: `ladder_remainders` in node `CollatzLaws`); checked by `scripts/collatz/ladder_remainders.py`.
+
+**The ladder.** The numbers that reach a target by one odd step and a run of halvings form a ladder in which each rung is four times the one before, plus one (sections 5 and 53: v, 4v + 1, 16v + 5, 64v + 21, …). Above 7 it is 9, 37, 149, 597, 2389, 9557, …, the numbers that jump to 7 × 4^k.
+
+**Every remainder once (proved).** Any 3^j consecutive rungs of the ladder x → 4x + 1 take every remainder on division by 3^j exactly once. Above 7, on division by 9: 0, 1, 5, 3, 4, 8, 6, 7, 2, then 0 again.
+
+**Proof.** Three times a rung, plus one, is 4^i × (three times the start, plus one), and the second factor has no factor 3. So two rungs i apart share a remainder on division by 3^j exactly when 3^(j+1) divides 4^i − 1. By lifting the exponent, 4^i − 1 has exactly one more factor 3 than i has, so that happens exactly when 3^j divides i.
+
+**Where it is used.** Applegate and Lagarias (Experimental Mathematics 4 (1995)) use these ladders and their remainders modulo powers of 3, and Mazur's 2026 proof that every target not divisible by 3 is reached by a positive share of all numbers chooses its seeds on the ladder above the target by the remainder they land on (the "Proof by Construction" video of 31 December 2026 explains this with the ladder above 7). The statement and the Lean proof here are this project's.

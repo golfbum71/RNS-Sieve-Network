@@ -131,7 +131,7 @@ conclusions:
   - id: ladder_remainders
     declaration: RNS.CollatzLaws.ladder_remainders
     summary: "Any 3^j consecutive rungs of the ladder u, 4u + 1, 16u + 5, ... take every remainder on division by 3^j exactly once."
-    plain: "Climb the ladder u, 4u + 1, 16u + 5, 64u + 21, ... (each rung four times the one before, plus one). The first 3^j rungs land on every remainder on division by 3^j exactly once."
+    plain: "Climb the ladder u, 4u + 1, 16u + 5, 64u + 21, … (each rung four times the one before, plus one). Any 3^j rungs in a row land on every remainder on division by 3^j exactly once."
     math: |
       Let $L(x) = 4x + 1$. For every $j \ge 0$, every $u \ge 0$ and every $r < 3^j$ there is exactly one $i < 3^j$ with
 
@@ -142,10 +142,10 @@ conclusions:
     imports_status: none
     justifications:
       - id: lean-proof
-        kind: lean-draft
+        kind: lean-noncompliant
         solution: RNSSolutions/CollatzLaws.lean
         declaration: RNS.CollatzLaws.ladder_remainders_holds
-        note: "Draft, waiting for the GitHub build."
+        note: "Complete Lean proof checked by `lake build RNSSolutions` (standard axioms only, 2026-12-31). Recorded as noncompliant only because no Comparator receipt exists yet."
     designated: lean-proof
 
 related:
@@ -182,3 +182,5 @@ history:
     note: "CollatzLaws: base-3 zeros of 2^e + 2 (Lemma 1 of KokunoYumeto's all-even note), built clean (standard axioms)"
   - date: "2026-12-31"
     note: "CollatzLaws: ladder remainders, the ladder x -> 4x + 1 takes every remainder modulo 3^j once per 3^j rungs (draft)"
+  - date: "2026-12-31"
+    note: "CollatzLaws: ladder remainders, built clean (standard axioms)"

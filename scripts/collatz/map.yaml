@@ -37,7 +37,7 @@ themes:
       The map on the residues 6n, 6n±1, 6n±2, 6n+3, the hub 6n − 2 and its
       three loops, runs and their exits, the linking sieve and chunks grown
       backward from 1.
-    sections: [1, 2, 3, 4, 5, 38, 52]
+    sections: [1, 2, 3, 4, 5, 38, 52, 55]
     nodes: [CollatzHub]
 
   - key: literature
@@ -61,8 +61,9 @@ themes:
     title: Terras and paradoxical trips
     summary: >-
       A certificate for Terras's conjecture and the finite-block law: only the
-      climbs of 7 and 27 carry a start back above itself.
-    sections: [39, 40]
+      climbs of 7 and 27 carry a start back above itself. Each long trip drops
+      onto 27's path from above and rides its small runs (section 54).
+    sections: [39, 40, 54]
     nodes: [TerrasStoppingTime]
 
   - key: mountains

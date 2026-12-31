@@ -82,3 +82,6 @@ the same numbers.
 | `small_cycles/offset_check.py` | The offset bound 2^(m-u)(3^u - 2^u) over every step pattern up to 16 steps (notes section 50) | 50 | about 30 s |
 | `fair_block_depth.py` | The fair block at every depth: the constant D_k on aligned blocks of 4^k hub indices, and the average slope exactly 1 (notes section 51) | 51 | about 3 min |
 | `climb_joins.py` | Joining a climb on the way up: where smaller paths join, and through which ladder number (notes section 53) | 53 | about 1 min |
+| `paradox_runs.py` | The paradoxical trips through runs: the run push law, each run's push, the loss from joining a run partway, the near misses, and the finite proof that every trip of 9 to 92 steps passes through 137, 206, 103, 155, 233 (notes section 54) | 54 | a few seconds |
+| `paradox_backward.py` | The long paradoxical trips rebuilt backward from 27's path, how each one joins it, and the split into descent and ride (notes section 54) | 54 | about 1 s |
+| `ladder_remainders.py` | The ladder x → 4x + 1 takes every remainder on division by 3^j once per 3^j rungs (notes section 55) | 55 | a few seconds |

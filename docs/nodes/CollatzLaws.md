@@ -193,9 +193,46 @@ def ternary_zeros_two_pow : Prop :=
 
 **Proof:** `RNS.CollatzLaws.ternary_zeros_two_pow_holds` in [`RNSSolutions/CollatzLaws.lean`](../../RNSSolutions/CollatzLaws.lean)
 
+<a id="ladder_remainders"></a>
+### `ladder_remainders`
+
+Climb the ladder u, 4u + 1, 16u + 5, 64u + 21, … (each rung four times the one before, plus one). Any 3^j rungs in a row land on every remainder on division by 3^j exactly once.
+
+Any 3^j consecutive rungs of the ladder u, 4u + 1, 16u + 5, ... take every remainder on division by 3^j exactly once.
+
+**In mathematical notation:**
+
+Let $`L(x) = 4x + 1`$. For every $`j \ge 0`$, every $`u \ge 0`$ and every $`r < 3^j`$ there is exactly one $`i < 3^j`$ with
+
+
+```math
+L^i(u) \equiv r \pmod{3^j}
+```
+
+
+The proof: $`3L^i(u) + 1 = 4^i(3u + 1)`$, and $`\nu_3(4^d - 1) = 1 + \nu_3(d)`$ (lifting the exponent).
+
+```lean
+/-- In plain words: Climb the ladder u, 4u + 1, 16u + 5, 64u + 21, … (each rung four times the one
+before, plus one). Any 3^j rungs in a row land on every remainder on division by 3^j exactly once.
+
+**Ladder remainders** (notes section 55). For every `j` and every starting rung `u`, each
+remainder `r` below `3^j` is taken by exactly one of the first `3^j` rungs of the ladder
+`x ↦ 4x + 1`. (These ladders are the numbers that reach a target by one odd step and a run of
+halvings, notes sections 5 and 53; Applegate and Lagarias (1995) and Mazur (2026) use the fact
+that they visit every remainder modulo `3^j`.) -/
+def ladder_remainders : Prop :=
+  ∀ j u r : Nat, r < 3 ^ j →
+    ∃! i, i < 3 ^ j ∧ (fun x : Nat => 4 * x + 1)^[i] u % 3 ^ j = r
+```
+
+**Rests on:** no other node (Mathlib and the Vocabulary only)
+
+**Proof:** `RNS.CollatzLaws.ladder_remainders_holds` in [`RNSSolutions/CollatzLaws.lean`](../../RNSSolutions/CollatzLaws.lean)
+
 ## Explanation
 
-Exact results from COLLATZ_NOTES sections 42, 44 and 49, with CollatzHub's one-digit step. The same-quotient law: after any number of steps, the number reached divided by 3 to the number of odd steps, rounded down, equals the start divided by 2 to the number of steps, rounded down. Pioneer climbs never share a value: two pioneers whose climbs to their peaks meet are the same number. Powers of 3 repeat modulo powers of 2 (3^(2^(j+1)) leaves remainder 1 on division by 2^(j+3)), so what follows a run is periodic in the run length. The mirror law, powers of 2 against powers of 3: for even e, 2^e + 2 ends in one more base-3 zero than e - 1 does (Lemma 1 of KokunoYumeto's all-even note, added 2026-12-27).
+Exact results from COLLATZ_NOTES sections 42, 44 and 49, with CollatzHub's one-digit step. The same-quotient law: after any number of steps, the number reached divided by 3 to the number of odd steps, rounded down, equals the start divided by 2 to the number of steps, rounded down. Pioneer climbs never share a value: two pioneers whose climbs to their peaks meet are the same number. Powers of 3 repeat modulo powers of 2 (3^(2^(j+1)) leaves remainder 1 on division by 2^(j+3)), so what follows a run is periodic in the run length. The mirror law, powers of 2 against powers of 3: for even e, 2^e + 2 ends in one more base-3 zero than e - 1 does (Lemma 1 of KokunoYumeto's all-even note, added 2026-12-27). Ladder remainders (added 2026-12-31): the ladder u, 4u + 1, 16u + 5, ... of numbers reaching a target by one odd step takes every remainder on division by 3^j exactly once in any 3^j consecutive rungs (notes section 55).
 
 **Key step:** below_window: a start below 2^k ends below 3^(number of odd steps) after k steps; combined with CollatzHub's carry law (the top part of a number just gets multiplied by 3 per odd step), the top part survives as the whole quotient.
 
@@ -205,6 +242,8 @@ Published work this node rests on or relates to; each entry says how.
 
 - [Collatz notes, sections 42, 44 and 49 (docs/COLLATZ_NOTES.md)](https://github.com/golfbum71/RNS-Sieve-Network/blob/main/docs/COLLATZ_NOTES.md) — original to this project; the periodicity of 3 modulo powers of 2 is classical
 - [KokunoYumeto, collatz-workbench: all even interior exponents (note of 16 September 2026), Lemma 1](https://github.com/KokunoYumeto/collatz-workbench/blob/main/collatz_reconstruction/research_program/all_even_join_extension_20260916/note.md) — states and proves ternary_zeros_two_pow (its Lemma 1), which places each of its families of shared-future pairs on its base-3 layer; the Lean proof here uses Mathlib's lifting-the-exponent lemma instead of the note's cubing argument
+- [Applegate and Lagarias, The distribution of 3x+1 trees, Experimental Mathematics 4 (1995)](https://projecteuclid.org/euclid.em/1062621078) — use the ladders of predecessors and the remainders they visit modulo powers of 3 (ladder_remainders); the statement and Lean proof here are this project's
+- [Lech Mazur, Positive Lower Density of Collatz Predecessors (ProofAtlas, September 2026)](https://proofatlas.ai/) — chooses seeds on the ladder 7 · 4^k by the remainders it visits modulo powers of 3; ladder_remainders states that fact exactly
 
 ## Related nodes
 
@@ -221,6 +260,8 @@ How this node was found and built, including changes of approach that the final 
 - 2026-12-01: CollatzLaws: same-quotient law, pioneer peaks, run periodicity, built clean (standard axioms); the Collatz map page
 - 2026-12-01: CollatzLaws: build date in local time (Nov 30), section 52 heading to match
 - 2026-12-27: CollatzLaws: base-3 zeros of 2^e + 2 (Lemma 1 of KokunoYumeto's all-even note), built clean (standard axioms)
+- 2026-12-31: CollatzLaws: ladder remainders, the ladder x -> 4x + 1 takes every remainder modulo 3^j once per 3^j rungs (draft)
+- 2026-12-31: CollatzLaws: ladder remainders, built clean (standard axioms)
 
 ## Files
 
